@@ -106,37 +106,29 @@ main {
   width: 100%;
   margin: 0;
 }
-.papier-titre img {
+.papier-titre img,
+.papier-cours img {
   display: block;
   width: 100%;
   height: auto;
   filter: drop-shadow(.14rem .26rem .24rem #10291da0);
 }
 .papier-cours {
-  --angle: 5deg;
-  --feuille: #e6f0f3;
-  --texture: right top;
-  --ruban: radial-gradient(circle, #f5eed5 1px, transparent 1.5px) 0 0 / 6px 6px, #527867dc;
-  justify-self: center;
-  padding: 1rem 1.4rem;
+  justify-self: end;
+  width: 73%;
+  margin: clamp(-1.75rem, -2.2vw, -1rem) 0 0;
 }
-.papier-cours::before, .papier-qcm::before {
+.papier-qcm::before {
   right: -.22rem;
   left: auto;
   transform: rotate(19deg);
 }
-.papier-cours::before { --largeur-ruban: 2.45rem; --hauteur-ruban: .78rem; }
-.papier-cours::after {
-  --largeur-ruban: 3.6rem;
-  top: -.59rem;
-  bottom: auto;
-  left: 23%;
-}
-.papier-cours::after, .papier-qcm::after {
+.papier-qcm::after {
   right: auto;
+  left: -.22rem;
+  --hauteur-ruban: .65rem;
   transform: rotate(19deg);
 }
-.papier-qcm::after { left: -.22rem; --hauteur-ruban: .65rem; }
 .papier-pdf { --angle: 7deg; --feuille: #e8d2a8; --texture: left bottom; --ruban: #f0bf71bb; margin-inline-start: 1.15rem; }
 .papier-pdf::before { --largeur-ruban: 2.1rem; }
 .papier-pdf::after { --largeur-ruban: 1.8rem; --hauteur-ruban: .67rem; background: #fff3d4c9; }
@@ -251,7 +243,9 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: #e2ee
     <h2 class="papier-titre" id="titre-guide">
       <img src="etiquette-titre-croquis.png" width="1774" height="887" alt="Ressources pour les mathématiques au lycée">
     </h2>
-    <p class="papier papier-cours"><span class="surface-papier" aria-hidden="true"></span>Des cours et des exercices à consulter en ligne</p>
+    <p class="papier-cours">
+      <img src="etiquette-cours-croquis.png" width="1536" height="1024" alt="Cours et exercices en ligne">
+    </p>
     <p class="papier papier-pdf"><span class="surface-papier" aria-hidden="true"></span>Des fiches PDF à venir</p>
     <p class="papier papier-qcm"><span class="surface-papier" aria-hidden="true"></span>Des QCM à venir pour s’entraîner et vérifier ses connaissances<span class="ruban-qcm" aria-hidden="true"></span></p>
   </section>
