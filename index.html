@@ -51,30 +51,61 @@ main {
   padding-block: clamp(1.7rem, 5vw, 4rem);
 }
 .enseignements { display: grid; gap: .85rem; }
-.guide {
+.guide-pile {
   position: relative;
-  margin: .9rem .35rem 0;
-  padding: clamp(1.2rem, 3vw, 2rem);
-  background: color-mix(in srgb, #f8d694 14%, var(--papier));
-  border: 1px solid var(--trait);
-  border-radius: .2rem .35rem .25rem .4rem;
-  box-shadow: .2rem .45rem .9rem #17241e29;
-  transform: rotate(1.6deg);
+  isolation: isolate;
+  margin: 1.15rem .65rem .8rem;
+}
+.guide-pile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .15rem -.35rem -.4rem .6rem;
+  background: #d3a66d;
+  box-shadow: .2rem .35rem .7rem #17241e30;
+  transform: rotate(-5deg);
+  clip-path: polygon(0 1%, 100% 0, 98% 100%, 2% 98%);
+}
+.guide {
+  --feuille: #fff7e2;
+  --carreaux: #537f9224;
+  position: relative;
+  padding: clamp(1.5rem, 3.8vw, 2.45rem);
+  color: #23342b;
+  background-color: var(--feuille);
+  background-image: linear-gradient(var(--carreaux) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--carreaux) 1px, transparent 1px);
+  background-size: .82rem .82rem;
+  box-shadow: .14rem .36rem .7rem #17241e40;
+  transform: rotate(3deg);
 }
 .guide::before,
 .guide::after {
   content: "";
   position: absolute;
-  top: -.56rem;
-  width: 3.8rem;
-  height: 1.15rem;
-  background: repeating-linear-gradient(105deg, #f1d79baa 0 3px, #f5dfaca6 3px 6px);
+  width: 5.2rem;
+  height: 1.5rem;
   clip-path: polygon(2% 0, 98% 0, 95% 23%, 100% 48%, 96% 72%, 99% 100%, 0 100%, 4% 76%, 0 51%, 5% 25%);
   pointer-events: none;
 }
-.guide::before { left: .55rem; transform: rotate(-17deg); }
-.guide::after { right: .6rem; transform: rotate(15deg); }
-.guide h2 { margin: 0 0 .8rem; font-size: 1.45rem; }
+.guide::before {
+  top: -.7rem;
+  left: -.5rem;
+  background: repeating-linear-gradient(110deg, #b55f4eeb 0 5px, #eaa590ed 5px 10px);
+  transform: rotate(-21deg);
+}
+.guide::after {
+  right: -.55rem;
+  bottom: -.57rem;
+  background: radial-gradient(circle, #f5eed5 1px, transparent 1.5px) 0 0 / 6px 6px, #527867e8;
+  transform: rotate(-13deg);
+}
+.guide h2 { margin: 0 0 .8rem; font-size: 1.45rem; line-height: 1.24; }
+.guide h2 span {
+  background: linear-gradient(transparent 62%, #efcb6cab 62% 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .guide p { margin: .65rem 0 0; }
 .enseignement {
   --accent: #286349;
@@ -152,7 +183,8 @@ summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outli
 footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(--secondaire); font-size: .85rem; }
 @media (max-width: 42rem) {
   main { grid-template-columns: minmax(0, 1fr); }
-  .guide { transform: rotate(.7deg); }
+  .guide { transform: rotate(1.3deg); }
+  .guide-pile::before { transform: rotate(-2.5deg); }
 }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
@@ -160,7 +192,6 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
   .premiere { --accent: #e7bf83; }
   .terminale { --accent: #a8c9f2; }
   .maths-expertes { --accent: #e0b5eb; }
-  .guide { background: color-mix(in srgb, #f8d694 7%, var(--papier)); }
   .zone-corps::before { opacity: .26; }
 }
 </style>
@@ -329,12 +360,14 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
     <p class="attente">Chapitres à venir.</p>
   </details>
   </div>
+  <div class="guide-pile">
   <section class="guide" aria-labelledby="titre-guide">
-    <h2 id="titre-guide">Ressources pour les mathématiques au lycée</h2>
+    <h2 id="titre-guide"><span>Ressources pour les mathématiques au lycée</span></h2>
     <p>Des cours et des fiches d’exercices à consulter en ligne, classés par enseignement et par chapitre.</p>
     <p>Des fiches au format PDF pourront compléter ces ressources.</p>
     <p>Des QCM en ligne seront également proposés pour s’entraîner et vérifier ses connaissances.</p>
   </section>
+  </div>
 </main>
 <footer class="largeur">Luc Pierrejean — Lycée Sainte-Anne</footer>
 </div>
