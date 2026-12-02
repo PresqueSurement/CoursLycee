@@ -73,7 +73,6 @@ main {
 summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: .75rem;
   min-height: clamp(4.5rem, 8vw, 6rem);
   padding: clamp(1rem, 3vw, 1.8rem);
@@ -83,6 +82,23 @@ summary {
   cursor: pointer;
   list-style: none;
 }
+summary .icone {
+  display: grid;
+  place-items: center;
+  flex: 0 0 clamp(2.4rem, 5vw, 3.25rem);
+  aspect-ratio: 1;
+  border-radius: .75rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--papier));
+}
+.icone svg {
+  width: 70%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 summary::-webkit-details-marker { display: none; }
 summary::after {
   content: "";
@@ -90,6 +106,7 @@ summary::after {
   width: .56em;
   height: .56em;
   margin-inline-end: .12em;
+  margin-inline-start: auto;
   border: solid var(--accent);
   border-width: 0 2px 2px 0;
   transform: translateY(-20%) rotate(45deg);
@@ -137,7 +154,7 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
 <main class="largeur">
   <div class="enseignements">
   <details class="enseignement seconde">
-    <summary>Seconde</summary>
+    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M6 6v20h21z"/><path d="M6 21h5v5"/><circle cx="6" cy="6" r="1.2"/><circle cx="27" cy="26" r="1.2"/></svg></span><span>Seconde</span></summary>
     <ul class="chapitres">
       <li>
         <h2><span>1</span> Ensembles de nombres</h2>
@@ -247,11 +264,11 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
     </ul>
   </details>
   <details class="enseignement premiere">
-    <summary>Première spécialité</summary>
+    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 5v22h22M8 10c6 0 5 13 10 13 4 0 4-7 9-12"/><circle cx="18" cy="23" r="1.5"/></svg></span><span>Première spécialité</span></summary>
     <p class="attente">Chapitres à venir.</p>
   </details>
   <details class="enseignement terminale">
-    <summary>Terminale spécialité</summary>
+    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 5v22h22M8 24c6 0 10-2 13-7 2-3 3-6 4-10M11 25l13-10" stroke-dasharray="0"/><circle cx="21" cy="17" r="1.25"/></svg></span><span>Terminale spécialité</span></summary>
     <ul class="chapitres">
       <li>
         <h2><span>1</span> Le raisonnement par récurrence</h2>
@@ -270,7 +287,7 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
     </ul>
   </details>
   <details class="enseignement maths-expertes">
-    <summary>Terminale maths expertes</summary>
+    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 4l10 6v12l-10 6-10-6V10zM6 10l10 6 10-6M16 16v12M16 4v7"/><path d="M6 22l10-6 10 6" stroke-dasharray="2 3"/></svg></span><span>Terminale maths expertes</span></summary>
     <p class="attente">Chapitres à venir.</p>
   </details>
   </div>
