@@ -6,222 +6,265 @@
 <title>Mathématiques au lycée</title>
 <link rel="stylesheet" href="commun/typographie.css">
 <style>
-:root{color-scheme:light;--fond:#eef3f0;--papier:#fff;--texte:#192e27;--secondaire:#4a6257;--trait:#d6e1d9;--sapin:#194737;--cours:#542d61;--exos:#234b74}
-*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.04rem/1.53 var(--police-chapitre,system-ui,sans-serif)}[hidden]{display:none!important}.largeur{width:min(68rem,calc(100% - 2rem));margin:auto}
-header{background:#123b2e;color:white;border-bottom:4px solid #90bd9a}header .largeur{padding:clamp(2rem,6vw,4.2rem) 0}
-header a{color:#c4e6cc;font-weight:700;text-underline-offset:.2em}.sur-titre{margin:0 0 .4rem;color:#c4e6cc;font-weight:700;font-size:.86rem;text-transform:uppercase;letter-spacing:.07em}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.02;max-width:22ch;letter-spacing:-.03em}.intro{margin-top:.8rem;color:#e3efe7}
-main{padding:clamp(1.35rem,4vw,2.4rem) 0 3rem}h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.85rem;line-height:1.15}
-.niveaux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.niveau{display:flex;flex-direction:column;justify-content:center;min-height:8.6rem;gap:.45rem;background:var(--papier);border:1px solid var(--trait);border-left:.42rem solid var(--sapin);border-radius:.7rem;padding:1.05rem 1.2rem;text-decoration:none;color:var(--texte)}.niveau strong{font-size:clamp(1.22rem,2.6vw,1.62rem);line-height:1.13}.niveau span{color:var(--secondaire)}.niveau:hover{border-color:var(--sapin);background:#f8fbf8}.niveau.pr{border-left-color:#326351}.niveau.te{border-left-color:#3e5878}.niveau.ex{border-left-color:#684b72}
-a:focus-visible,summary:focus-visible,h1:focus-visible{outline:3px solid #b66b22;outline-offset:3px}
-#entree{margin-bottom:1rem}.chapitre{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.85rem 1rem;margin-bottom:.6rem;background:var(--papier);border:1px solid var(--trait);border-radius:.65rem}.chapitre h3{font-size:1.16rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.action{display:inline-block;padding:.32rem .62rem;border-radius:.4rem;font-size:.91rem;font-weight:700}.cours{background:#eee3f1;color:var(--cours)}.exercices{background:#e2ebf5;color:var(--exos)}.note{color:var(--secondaire);margin:.8rem 0 0}
-header .entete-niveau {
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:.95rem 1.8rem;
+:root {
+  color-scheme: light;
+  --fond: #eef3f0;
+  --papier: #fff;
+  --texte: #192e27;
+  --secondaire: #4a6257;
+  --trait: #d6e1d9;
 }
-.marque {
-  display:inline-block;
-  margin-bottom:.45rem;
-  font-size:.86rem;
-  letter-spacing:.045em;
-  text-decoration:none;
+* { box-sizing: border-box; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 1.04rem/1.53 var(--police-chapitre, system-ui, sans-serif);
 }
-.marque:hover { color:white; }
-.onglets { position:relative; z-index:2; background:var(--papier); border-bottom:1px solid var(--trait); }
-.onglets ul { list-style:none; margin:0; padding:0; }
-.onglets .barre-onglets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 .8rem; margin-inline:auto; }
-.onglet { position:relative; display:flex; align-items:stretch; min-width:0; border-bottom:2px solid transparent; }
-.onglet:hover,.onglet:focus-within,.onglet:has([aria-current]) { border-bottom-color:var(--sapin); }
-.onglet > a { display:flex; align-items:center; flex:1; padding:.75rem .4rem; color:var(--texte); font-weight:700; line-height:1.2; text-decoration:none; }
-.onglet > a[aria-current] { color:var(--sapin); }
-.onglet button { display:grid; place-items:center; min-width:2.6rem; padding:.25rem; border:0; color:var(--sapin); background:transparent; cursor:pointer; }
-.onglet button::before { content:""; width:.42rem; height:.42rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
-.onglet button[aria-expanded="true"]::before { transform:rotate(225deg); }
-.onglets .chapitres-menu {
-  position:absolute;
-  z-index:1;
-  top:calc(100% + 2px);
-  inset-inline-start:0;
-  min-width:100%;
-  width: min(18rem, 90vw);
-  display:grid;
-  grid-template-rows:0fr;
-  overflow:hidden;
-  visibility:hidden;
-  pointer-events:none;
-  background:var(--papier);
-  border-inline:1px solid var(--trait);
-  border-radius:0 0 .45rem .45rem;
-  box-shadow:0 .65rem 1rem #122d2426;
-  transition:grid-template-rows .32s cubic-bezier(.45,.02,.72,.47), visibility 0s .32s;
+.largeur { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+header {
+  padding-block: clamp(2rem, 6vw, 4.2rem);
+  color: white;
+  background: linear-gradient(112deg, #123b2e 20%, #205340);
+  border-bottom: 4px solid #90bd9a;
 }
-.onglets .chapitres-menu.menu-affiche {
-  grid-template-rows:1fr;
-  visibility:visible;
-  pointer-events:auto;
-  transition:grid-template-rows .44s cubic-bezier(.28,.65,.38,1), visibility 0s;
-}
-.onglet:last-child .chapitres-menu { inset-inline: auto 0; }
-.chapitres-menu > ul {
-  min-height:0;
-  overflow:hidden;
-}
-.chapitres-menu li:first-child a { padding-top:.7rem; }
-.chapitres-menu li:last-child a { padding-bottom:.7rem; }
-@media (prefers-reduced-motion:reduce) {
-  .onglets .chapitres-menu, .onglets .chapitres-menu.menu-affiche { transition:none; }
-}
-.chapitres-menu a { display:block; padding:.5rem .65rem; color:var(--texte); text-decoration:none; white-space:normal; }
-.chapitres-menu a:hover,.chapitres-menu a:focus-visible { background:var(--fond); }
-.chapitre-cible { outline:2px solid var(--sapin); outline-offset:3px; }
-@media(max-width:42rem) {
-  .onglets .barre-onglets { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .onglet > a { font-size:.91rem; }
-  .onglet:nth-child(even) .chapitres-menu { inset-inline:auto 0; }
-}
-@media(max-width:39rem){.niveaux{grid-template-columns:1fr}.niveau{min-height:5.7rem}.chapitre{align-items:flex-start;flex-direction:column}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#151f1b;--papier:#202e27;--texte:#edf5ee;--secondaire:#c0d0c4;--trait:#41584b;--sapin:#a5d5ae}.niveau:hover{background:#273a30}}
-
-body { display:flex; flex-direction:column; min-height:100vh; }
-.zone-corps { position:relative; isolation:isolate; flex:1; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.05; }
+header p { margin: .8rem 0 0; color: #e3efe7; }
+.zone-corps { display: flex; flex: 1; flex-direction: column; position: relative; isolation: isolate; }
 .zone-corps::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  background:url("maquette-tableau-craie-v3.png") center 44% / cover no-repeat;
-  opacity:.17;
-  pointer-events:none;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("maquette-tableau-craie-v3.png") center 44% / cover no-repeat;
+  opacity: .17;
+  pointer-events: none;
 }
-header { background:linear-gradient(112deg,#123b2e 20%,#205340); }
-main { padding-top:clamp(1.7rem,4vw,3rem); }
-.niveaux { gap:clamp(.65rem,2vw,1.3rem); }
-.niveau, .niveau.pr, .niveau.te, .niveau.ex {
-  --couverture:#1c6249; --papier-niveau:#f6faf1;
-  min-height:10.4rem; position:relative; overflow:hidden;
-  display:grid; grid-template-columns:auto minmax(0,1fr); align-content:center; align-items:center;
-  gap:clamp(.7rem,2vw,1.35rem);
-  border:1px solid var(--trait); border-left:.4rem solid var(--couverture); border-radius:.4rem 1.65rem 1.65rem .4rem;
-  padding:clamp(.8rem,2.7vw,1.7rem);
-  background:var(--papier-niveau); box-shadow:0 .28rem 0 color-mix(in srgb,var(--couverture) 16%,transparent);
-  transition:transform .18s ease, box-shadow .18s ease;
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.85rem, 2.6vw, 1.7rem);
+  padding-block: clamp(1.7rem, 5vw, 4rem);
 }
-.niveau.pr { --couverture:#8b581e; --papier-niveau:#fcf6eb; }
-.niveau.te { --couverture:#375c8b; --papier-niveau:#f1f6fc; }
-.niveau.ex { --couverture:#765381; --papier-niveau:#f8f2f9; }
-.niveau:hover { transform:translateY(-3px); border-color:var(--couverture); box-shadow:0 .5rem 1rem #193b2e17; background:var(--papier-niveau); }
-.niveau .libelle { display:grid; gap:.3rem; position:relative; color:var(--texte); }
-.niveau .libelle small { font-size:.94rem; color:var(--secondaire); }
-.niveau .icone {
-  display:grid; place-items:center; width:clamp(2.85rem,7vw,4.6rem); aspect-ratio:1;
-  color:var(--couverture); background:color-mix(in srgb,var(--couverture) 11%,var(--papier-niveau));
-  border:1px solid color-mix(in srgb,var(--couverture) 24%,transparent);
-  border-radius:.85rem 1.1rem .85rem 1.1rem;
+.enseignement {
+  --accent: #286349;
+  background: var(--papier);
+  border: 1px solid var(--trait);
+  border-inline-start: .4rem solid var(--accent);
+  border-radius: .65rem 1.1rem 1.1rem .65rem;
+  box-shadow: 0 .25rem .7rem #173d2914;
 }
-.icone svg { width:68%; height:68%; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
-@media(max-width:39rem){ .niveau,.niveau.pr,.niveau.te,.niveau.ex{min-height:6.25rem} .zone-corps::before{background-position:66% center} }
-@media(prefers-color-scheme:dark){
- .zone-corps::before { opacity:.26; }
- .niveaux .niveau, #cartouche-niveau .niveau { --couverture:#99d2a8; --papier-niveau:#24392d; }
- .niveaux .niveau.pr, #cartouche-niveau .niveau.pr { --couverture:#e7bf83; --papier-niveau:#393025; }
- .niveaux .niveau.te, #cartouche-niveau .niveau.te { --couverture:#a8c9f2; --papier-niveau:#253445; }
- .niveaux .niveau.ex, #cartouche-niveau .niveau.ex { --couverture:#e0b5eb; --papier-niveau:#392d3e; }
+.premiere { --accent: #97612d; }
+.terminale { --accent: #416591; }
+.maths-expertes { --accent: #795885; }
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: clamp(5rem, 12vw, 8rem);
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border-radius: inherit;
+  font-size: clamp(1.25rem, 2.7vw, 1.8rem);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
 }
-@media(prefers-reduced-motion:reduce){.niveau{transition:none}}
-#cartouche-niveau { margin-bottom:1.55rem; }
-#cartouche-niveau .niveau {
-  width:fit-content;
-  max-width:100%;
-  min-height:0;
-  padding:.65rem 1.15rem .65rem .75rem;
-  border-color:var(--trait);
-  border-left-color:var(--couverture);
-  background:var(--papier-niveau);
-  box-shadow:none;
-  transform:none;
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  flex: none;
+  width: .56em;
+  height: .56em;
+  margin-inline-end: .12em;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-20%) rotate(45deg);
 }
-#cartouche-niveau .icone { width:3.1rem; }
-#cartouche-niveau .libelle strong { font-size:1.22rem; }
-
-.zone-corps { display:flex; flex-direction:column; }
-.zone-corps main { margin-block:0; flex:1; }
-.signature {
-  padding:0 0 1rem;
-  text-align:right;
-  font-size:.8rem;
-  color:#56625b;
+details[open] > summary::after { transform: translateY(20%) rotate(225deg); }
+summary:hover { background: color-mix(in srgb, var(--accent) 8%, var(--papier)); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.chapitres { margin: 0; padding: 0 1rem .5rem; list-style: none; }
+.chapitres li { padding: .8rem 0; border-top: 1px solid var(--trait); }
+.chapitres h2 { margin: 0 0 .45rem; font-size: 1.04rem; }
+.chapitres h2 span {
+  display: inline-block;
+  min-width: 1.65rem;
+  margin-inline-end: .2rem;
+  border-radius: .3rem;
+  text-align: center;
+  background: var(--accent);
+  color: var(--papier);
 }
-@media (prefers-color-scheme:dark) { .signature { color:#b3beb7; } }
+.ressources { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ressources a { padding: .35rem .65rem; border-radius: .4rem; font-size: .94rem; font-weight: 700; }
+.cours { color: #542d61; background: #eee3f1; }
+.exercices { color: #234b74; background: #e2ebf5; }
+.attente { margin: 0 1rem 1rem; padding-top: .75rem; border-top: 1px solid var(--trait); color: var(--secondaire); }
+footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(--secondaire); font-size: .85rem; }
+@media (max-width: 42rem) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
+  .seconde { --accent: #99d2a8; }
+  .premiere { --accent: #e7bf83; }
+  .terminale { --accent: #a8c9f2; }
+  .maths-expertes { --accent: #e0b5eb; }
+  .zone-corps::before { opacity: .26; }
+}
 </style>
 </head>
 <body>
-<header><div class="largeur">
-  <div class="entete-niveau">
-    <div>
-      <p class="sur-titre" id="contexte">Cours et fiches d’exercices</p>
-      <a class="marque" id="marque" href="./" aria-label="Mathématiques au lycée, accueil" hidden>Mathématiques au lycée</a>
-      <h1 id="titre" tabindex="-1">Mathématiques au lycée</h1>
-      <p class="intro" id="accroche">Retrouve les cours et les fiches d’exercices de ta classe.</p>
-    </div>
+<header>
+  <div class="largeur">
+    <h1>Mathématiques au lycée</h1>
+    <p>Choisis ton enseignement pour retrouver tes cours et tes fiches d’exercices.</p>
   </div>
-</div></header>
-<nav class="onglets" aria-label="Niveaux et chapitres">
-<ul class="largeur barre-onglets">
-  <li class="onglet"><a href="seconde/">Seconde</a><button type="button" aria-label="Chapitres — Seconde" aria-expanded="false" aria-controls="menu-seconde"></button><div class="chapitres-menu" id="menu-seconde" inert><ul><li><a href="seconde/#chapitre-1">Chapitre 1 — Ensembles de nombres</a></li><li><a href="seconde/#chapitre-2">Chapitre 2 — Fonctions : étude graphique</a></li><li><a href="seconde/#chapitre-3">Chapitre 3 — Calculs algébriques</a></li><li><a href="seconde/#chapitre-4">Chapitre 4 — Géométrie plane, vecteurs</a></li><li><a href="seconde/#chapitre-5">Chapitre 5 — Variations d'une fonction</a></li><li><a href="seconde/#chapitre-6">Chapitre 6 — Information chiffrée</a></li><li><a href="seconde/#chapitre-7">Chapitre 7 — Équations de droite et fonctions affines</a></li><li><a href="seconde/#chapitre-8">Chapitre 8 — Calcul algébrique (partie 2)</a></li><li><a href="seconde/#chapitre-9">Chapitre 9 — Géométrie plane et repérage</a></li><li><a href="seconde/#chapitre-10">Chapitre 10 — Statistiques</a></li><li><a href="seconde/#chapitre-11">Chapitre 11 — Fonctions de référence (partie 1)</a></li><li><a href="seconde/#chapitre-12">Chapitre 12 — Probabilités</a></li><li><a href="seconde/#chapitre-13">Chapitre 13 — Fonctions de référence (partie 2)</a></li><li><a href="seconde/#chapitre-14">Chapitre 14 — Arithmétique</a></li><li><a href="seconde/#chapitre-15">Chapitre 15 — Équations de droite (alignement, position relative de droites)</a></li></ul></div></li>
-  <li class="onglet"><a href="premiere/">Première spécialité</a><button type="button" aria-label="Chapitres — Première spécialité" aria-expanded="false" aria-controls="menu-premiere"></button><div class="chapitres-menu" id="menu-premiere" inert><ul><li><a href="premiere/">Chapitres à venir</a></li></ul></div></li>
-  <li class="onglet"><a href="terminale/">Terminale spécialité</a><button type="button" aria-label="Chapitres — Terminale spécialité" aria-expanded="false" aria-controls="menu-terminale"></button><div class="chapitres-menu" id="menu-terminale" inert><ul><li><a href="terminale/#chapitre-1">Chapitre 1 — Le raisonnement par récurrence</a></li><li><a href="terminale/#chapitre-2">Chapitre 2 — Combinatoire et dénombrement</a></li></ul></div></li>
-  <li class="onglet"><a href="maths-expertes/">Terminale maths expertes</a><button type="button" aria-label="Chapitres — Terminale maths expertes" aria-expanded="false" aria-controls="menu-maths-expertes"></button><div class="chapitres-menu" id="menu-maths-expertes" inert><ul><li><a href="maths-expertes/">Chapitres à venir</a></li></ul></div></li>
-</ul>
-</nav>
+</header>
 <div class="zone-corps">
-
-<footer class="largeur signature">Luc Pierrejean — Lycée Sainte-Anne</footer>
+<main class="largeur">
+  <details class="enseignement seconde">
+    <summary>Seconde</summary>
+    <ul class="chapitres">
+      <li>
+        <h2><span>1</span> Ensembles de nombres</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%201%20-%20Ensembles%20de%20nombres/Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%201%20-%20Ensembles%20de%20nombres/Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>2</span> Fonctions : étude graphique</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%202%20-%20Fonctions%2C%20etude%20graphique/Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%202%20-%20Fonctions%2C%20etude%20graphique/Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>3</span> Calculs algébriques</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%203%20-%20Calculs%20alg%C3%A9briques/Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%203%20-%20Calculs%20alg%C3%A9briques/Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>4</span> Géométrie plane, vecteurs</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%204%20-%20Geometrie%20plane%2C%20vecteurs/Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%204%20-%20Geometrie%20plane%2C%20vecteurs/Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>5</span> Variations d'une fonction</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%205%20-%20Variations%20d%27une%20fonction/Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%205%20-%20Variations%20d%27une%20fonction/Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>6</span> Information chiffrée</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%206%20-%20Information%20chiffree/Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%206%20-%20Information%20chiffree/Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>7</span> Équations de droite et fonctions affines</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%207%20-%20Equations%20de%20droite%20et%20fonctions%20affines/Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%207%20-%20Equations%20de%20droite%20et%20fonctions%20affines/Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>8</span> Calcul algébrique (partie 2)</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%208%20-%20Calcul%20algebrique%20%28partie%202%29/Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%208%20-%20Calcul%20algebrique%20%28partie%202%29/Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>9</span> Géométrie plane et repérage</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%209%20-%20Geometrie%20plane%20et%20reperage/Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%209%20-%20Geometrie%20plane%20et%20reperage/Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>10</span> Statistiques</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%2010%20-%20Statistiques/Chapitre%2010%20-%20Statistiques%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%2010%20-%20Statistiques/Chapitre%2010%20-%20Statistiques%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>11</span> Fonctions de référence (partie 1)</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%2011%20-%20Fonctions%20de%20reference%20%28partie%201%29/Chapitre%2011%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%201%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%2011%20-%20Fonctions%20de%20reference%20%28partie%201%29/Chapitre%2011%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%201%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>12</span> Probabilités</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%2012%20-%20Probabilites/Chapitre%2012%20-%20Probabilit%C3%A9s%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%2012%20-%20Probabilites/Chapitre%2012%20-%20Probabilit%C3%A9s%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>13</span> Fonctions de référence (partie 2)</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%2013%20-%20Fonctions%20de%20reference%20%28partie%202%29/Chapitre%2013%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%2013%20-%20Fonctions%20de%20reference%20%28partie%202%29/Chapitre%2013%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>14</span> Arithmétique</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%2014%20-%20Arithmetique/Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%2014%20-%20Arithmetique/Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>15</span> Équations de droite (alignement, position relative de droites)</h2>
+        <div class="ressources">
+          <a class="cours" href="seconde/Chapitre%2015%20-%20Equations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites/Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="seconde/Chapitre%2015%20-%20Equations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites/Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+    </ul>
+  </details>
+  <details class="enseignement premiere">
+    <summary>Première spécialité</summary>
+    <p class="attente">Chapitres à venir.</p>
+  </details>
+  <details class="enseignement terminale">
+    <summary>Terminale spécialité</summary>
+    <ul class="chapitres">
+      <li>
+        <h2><span>1</span> Le raisonnement par récurrence</h2>
+        <div class="ressources">
+          <a class="cours" href="terminale/Chapitre%201%20-%20Recurrence/Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="terminale/Chapitre%201%20-%20Recurrence/Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+      <li>
+        <h2><span>2</span> Combinatoire et dénombrement</h2>
+        <div class="ressources">
+          <a class="cours" href="terminale/Chapitre%202%20-%20Combinatoire%20et%20denombrement/Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
+          <a class="exercices" href="terminale/Chapitre%202%20-%20Combinatoire%20et%20denombrement/Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
+        </div>
+      </li>
+    </ul>
+  </details>
+  <details class="enseignement maths-expertes">
+    <summary>Terminale maths expertes</summary>
+    <p class="attente">Chapitres à venir.</p>
+  </details>
+</main>
+<footer class="largeur">Luc Pierrejean — Lycée Sainte-Anne</footer>
 </div>
-<script>
-const onglets = [...document.querySelectorAll(".onglet")];
-
-function ouvrirOnglet(onglet, ouvert) {
-  for (const candidat of onglets) {
-    if (!ouvert && candidat !== onglet) continue;
-    const visible = ouvert && candidat === onglet;
-    candidat.querySelector('button').setAttribute('aria-expanded', String(visible));
-    const menu = candidat.querySelector('.chapitres-menu');
-    menu.inert = !visible;
-    menu.classList.toggle('menu-affiche', visible);
-  }
-}
-
-for (const onglet of onglets) {
-  const bouton = onglet.querySelector('button');
-  onglet.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') ouvrirOnglet(onglet, true);
-  });
-  onglet.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !onglet.querySelector('.chapitres-menu').contains(document.activeElement)) {
-      ouvrirOnglet(onglet, false);
-    }
-  });
-  bouton.addEventListener('click', () => ouvrirOnglet(onglet, bouton.getAttribute('aria-expanded') !== 'true'));
-  onglet.addEventListener('focusout', event => {
-    if (!onglet.contains(event.relatedTarget) && !onglet.matches(':hover')) ouvrirOnglet(onglet, false);
-  });
-  onglet.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    ouvrirOnglet(onglet, false);
-    bouton.focus();
-  });
-  onglet.addEventListener('click', event => {
-    if (event.target.closest('a')) ouvrirOnglet(onglet, false);
-  });
-}
-document.addEventListener('pointerdown', event => {
-  if (!event.target.closest('.onglets')) {
-    for (const onglet of onglets) ouvrirOnglet(onglet, false);
-  }
-});
-</script>
 </body>
 </html>
