@@ -46,27 +46,9 @@ header p { margin: .8rem 0 0; color: #e3efe7; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("tableau-accueil.png") center top / cover no-repeat;
+  background: url("fond-tableau-formules.png") center top / cover no-repeat;
   pointer-events: none;
 }
-.tableau-craie {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  overflow: hidden;
-  color: #e2eee2;
-  opacity: .49;
-  pointer-events: none;
-}
-.craie {
-  position: absolute;
-  top: var(--haut);
-  left: var(--gauche);
-  white-space: nowrap;
-  font: italic clamp(1.05rem, 2.4vw, 2.15rem)/1.15 Georgia, serif;
-  transform: rotate(var(--pente));
-}
-.craie math { font-size: 1.12em; }
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -239,8 +221,6 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: #e2ee
 @media (max-width: 42rem) {
   main { grid-template-columns: minmax(0, 1fr); padding-block: 4rem; }
   .papier { transform: rotate(calc(var(--angle) / 2)); }
-  .craie-pascal { left: 47%; font-size: .84rem; }
-  .craie-gauss { left: 29%; }
 }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
@@ -260,28 +240,6 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: #e2ee
   </div>
 </header>
 <div class="zone-corps">
-<div class="tableau-craie" aria-hidden="true">
-  <span class="craie" style="--haut:3%;--gauche:5%;--pente:-13deg">y′ + 2y = eˣ</span>
-  <span class="craie craie-pascal" style="--haut:3%;--gauche:60%;--pente:8deg">
-    <math><mrow>
-      <mo>(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo>)</mo><mo>=</mo>
-      <mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>)</mo><mo>+</mo>
-      <mo>(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo>
-    </mrow></math>
-  </span>
-  <span class="craie" style="--haut:19%;--gauche:30%;--pente:18deg">cos² x + sin² x = 1</span>
-  <span class="craie" style="--haut:20%;--gauche:85%;--pente:-22deg">(eˣ)′ = eˣ</span>
-  <span class="craie" style="--haut:33%;--gauche:2%;--pente:-16deg">a² + b² = c²</span>
-  <span class="craie" style="--haut:41%;--gauche:47%;--pente:-24deg">(uv)′ = u′v + uv′</span>
-  <span class="craie" style="--haut:49%;--gauche:78%;--pente:14deg">eⁱᶿ = cos θ + i sin θ</span>
-  <span class="craie" style="--haut:57%;--gauche:10%;--pente:21deg">∫ x² dx = x³/3 + C</span>
-  <span class="craie" style="--haut:66%;--gauche:39%;--pente:-15deg">x² − 3x + 2 = 0</span>
-  <span class="craie" style="--haut:72%;--gauche:84%;--pente:-17deg">ln(ab) = ln a + ln b</span>
-  <span class="craie" style="--haut:85%;--gauche:8%;--pente:10deg">(a + b)² = a² + 2ab + b²</span>
-  <span class="craie craie-gauss" style="--haut:89%;--gauche:57%;--pente:-6deg">
-    <math><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math>
-  </span>
-</div>
 <main class="largeur">
   <section class="guide" aria-labelledby="titre-guide">
     <h2 class="papier papier-titre" id="titre-guide"><span class="surface-papier" aria-hidden="true"></span>Ressources pour les mathématiques au lycée</h2>
