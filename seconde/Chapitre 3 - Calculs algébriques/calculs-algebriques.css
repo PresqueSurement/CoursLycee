@@ -1,0 +1,125 @@
+/* Le chapitre reprend la charte et la navigation communes. */
+.exercices .bandeau { background: #192b4d; }
+.titre img { width: clamp(4.5rem, 15vw, 7rem); }
+.exercices .actions a:first-child {
+  background: #f2e0f7;
+  border-color: #e6caee;
+  color: var(--couleur-cours);
+}
+
+.fil { --accent: var(--bleu); }
+.autonomie { --accent: var(--sarcelle); }
+.plus-loin { --accent: var(--ambre); }
+.reponses, .erreurs { --accent: var(--accent-cours); }
+.exercices .partie h2 { border-color: var(--accent); color: var(--accent); }
+.exercices .num-partie,
+.exercices .sommaire .sommaire-numero {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.exercice, .activite, .reponse { margin-block: 1.65rem; }
+.exercice > h3, .activite > h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem .65rem;
+  margin: 0 0 .45rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--ligne);
+  color: var(--bleu);
+  font-size: 1.12rem;
+}
+.activite > h3, .activite h4 { color: var(--ambre); }
+.numero {
+  flex: none;
+  padding: .18rem .48rem;
+  border-radius: .25rem;
+  background: var(--bleu);
+  color: var(--page);
+}
+.activite .numero { background: var(--ambre); }
+.reponse { margin-block: .9rem; }
+.reponse h3 { margin: 0; font-size: 1rem; }
+.reponse p { margin-top: .2rem; }
+.exercice:target > h3 { outline: 2px solid var(--bleu); outline-offset: .25rem; }
+.fusées { white-space: nowrap; }
+
+.cours-a-lire {
+  display: grid;
+  gap: .3rem;
+  margin-block: 1.7rem 1rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--accent-cours);
+  border-radius: .6rem;
+  background: color-mix(in srgb, var(--accent-cours) 6%, var(--page));
+  color: var(--accent-cours);
+}
+.cours-a-lire a { justify-self: start; color: inherit; }
+.cours-a-lire a span { white-space: nowrap; }
+
+.indices {
+  margin-block: .65rem 1rem;
+  padding: .45rem .7rem;
+  border: 1px solid var(--ligne);
+  border-inline-start: .2rem solid var(--sarcelle);
+  border-radius: .45rem;
+  background: color-mix(in srgb, var(--sarcelle) 5%, var(--page));
+}
+.indices .question-indices { margin: .15rem 0; font-size: .9rem; font-weight: 700; }
+.indices summary {
+  align-content: center;
+  min-height: 2.5rem;
+  color: var(--sarcelle);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.indices details + details { border-top: 1px solid var(--ligne); }
+.indices details p { margin: 0 0 .6rem; }
+.taches { display: grid; gap: .45rem 1.1rem; }
+.taches-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.taches-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.taches li { min-width: 0; margin: 0; }
+.taches .pleine-largeur, .taches li:has(> .indices) { grid-column: 1 / -1; }
+.calculs, .objectifs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .2rem 1rem;
+}
+.calculs:has(> .indices) { grid-template-columns: minmax(0, 1fr); }
+.note-historique {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 1rem;
+}
+.figure-historique { font-size: .9rem; }
+.figure-historique figure { margin-block: .65rem; }
+.figure-historique + div > :last-child { margin-bottom: 0; }
+.illustration-activite {
+  float: inline-end;
+  margin: .3rem .4rem .8rem 1.2rem;
+}
+.activite { display: flow-root; }
+.objectifs li::marker { content: "✓  "; color: var(--vert); }
+.tableau { max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; margin-block: .5rem; }
+th, td { min-width: 2.4em; padding: .2rem .4rem; border: 1px solid var(--ligne); text-align: center; }
+th[scope="row"] { text-align: start; }
+.petites-capitales { font-variant: small-caps; }
+figure:target { outline: 2px solid var(--bleu); outline-offset: .25rem; }
+.reponse p, .exercice li { overflow-wrap: break-word; }
+
+@media (max-width: 42rem) {
+  .taches, .calculs, .objectifs, .note-historique {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note-historique { gap: .25rem; }
+  .illustration-activite { float: none; margin: .75rem auto; }
+}
+@media (max-width: 24rem) {
+  .titre img { display: block; width: 3.2rem; }
+}
+@media print {
+  .indices { display: none; }
+  .exercices .bandeau { background: white; }
+}

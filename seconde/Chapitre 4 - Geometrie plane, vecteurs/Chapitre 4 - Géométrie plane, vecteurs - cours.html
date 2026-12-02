@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Géométrie plane, vecteurs · Cours de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {vecteur: ['\\overrightarrow{#1}', 1], degres: '{}^\\circ', norme: ['\\left\\lVert #1\\right\\rVert', 1]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div>
+      <p class="niveau">Seconde · Chapitre 4 · <strong>Cours</strong></p>
+      <h1>Géométrie plane, vecteurs</h1>
+    </div>
+    <img src="figures-cours/figure-00.svg" width="170" alt="Les vecteurs AB, BC et AC">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20exercice.html">Voir les exercices</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du cours">
+  <details open>
+    <summary>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Sommaire</span>
+    </summary>
+    <ol>
+<li><a href="#triangles"><span class="sommaire-numero">1</span><span>Triangles : droites remarquables et trigonométrie</span></a></li>
+<li><a href="#parallelogrammes"><span class="sommaire-numero">2</span><span>Parallélogrammes</span></a></li>
+<li><a href="#translations"><span class="sommaire-numero">3</span><span>Translations et vecteurs</span></a></li>
+<li><a href="#egalite"><span class="sommaire-numero">4</span><span>Égalité de deux vecteurs</span></a></li>
+<li><a href="#somme"><span class="sommaire-numero">5</span><span>Somme de vecteurs</span></a></li>
+<li><a href="#produit"><span class="sommaire-numero">6</span><span>Produit d'un vecteur par un réel</span></a></li>
+<li><a href="#colinearite"><span class="sommaire-numero">7</span><span>Vecteurs colinéaires, alignement et parallélisme</span></a></li>
+<li><a href="#memo"><span class="sommaire-numero">8</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-vecteurs">
+<h3>Note historique : d'où viennent les vecteurs&nbsp;?</h3>
+<figure><img src="figures-cours/figure-01.svg" width="158" alt="Parallélogramme des forces"><figcaption><span>Deux forces qui tirent sur un même objet ont le même effet qu’une seule force</span> : la diagonale du parallélogramme.</figcaption></figure>
+<p>Les vecteurs sont nés de la <strong>physique</strong>. En 1586, le Flamand Simon <strong>Stevin</strong> étudie l'équilibre des objets et comprend que des forces se combinent selon une règle géométrique : c'est le « parallélogramme des forces » (ci-contre).</p>
+<p>En 1835, l'Italien Giusto <strong>Bellavitis</strong> définit des segments « équipollents » : deux segments \([AB]\) et \([CD]\) sont équipollents lorsque \(ABDC\) est un parallélogramme. C'est exactement notre égalité \(\vecteur{AB}=\vecteur{CD}\). Le mot « vecteur » (du latin <em>vehere</em>, « transporter ») est employé par l'Irlandais William <strong>Hamilton</strong> vers 1845 ; la relation \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\) porte le nom du géomètre français Michel <strong>Chasles</strong> (1793-1880).</p>
+<p class="source">Source : Wikipédia, articles « Vecteur », « Simon Stevin » et « Giusto Bellavitis ».</p>
+</section>
+<section class="encadre vert" id="objectifs">
+<h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Utiliser cosinus, sinus et tangente.</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Reconnaître un parallélogramme particulier.</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Construire l'image par une translation.</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Traduire un parallélogramme en vecteurs.</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Construire \(\vec{u}+\vec{v}\) et \(k\vec{u}\).</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Utiliser la relation de Chasles.</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Caractériser le milieu d'un segment.</span></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><span>Démontrer un alignement, un parallélisme.</span></div></li>
+</ul>
+</section>
+<section class="partie partie-1" id="triangles">
+<h2><span>1</span> Triangles : droites remarquables et trigonométrie</h2>
+<p>On rappelle d'abord quelques résultats du collège : ils servent dans tout le chapitre et dans les exercices.</p>
+<section class="encadre bleu" id="rappels-college">
+<h3>Rappels du collège</h3>
+<ul>
+<li><strong>Somme des angles.</strong> Dans un triangle, la somme des mesures des trois angles est égale à \(180\degres\).</li>
+<li><strong>Théorème de Pythagore.</strong> Si \(ABC\) est rectangle en \(A\), alors \(BC^2=AB^2+AC^2\) (\([BC]\) est l'hypoténuse).<br>
+
+        <strong>Réciproque.</strong> Si \(BC^2=AB^2+AC^2\), alors le triangle \(ABC\) est rectangle en \(A\).</li>
+<li><strong>Théorème de Thalès.</strong> Soient \(d\) et \(d&#x27;\) deux droites sécantes en \(A\), \(B\) et \(M\) deux points de \(d\) distincts de \(A\),
+        \(C\) et \(N\) deux points de \(d&#x27;\) distincts de \(A\).<br>
+ Si \((MN)\) et \((BC)\) sont parallèles,
+        alors  \(\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}\).<br>
+
+        <strong>Réciproque.</strong> Avec les mêmes hypothèses, si les points \(A\), \(M\), \(B\) et les points \(A\), \(N\), \(C\) sont dans le <strong>même ordre</strong>
+        et si \(\dfrac{AM}{AB}=\dfrac{AN}{AC}\), alors \((MN)\) et \((BC)\) sont parallèles.</li>
+<li><strong>Théorème des milieux.</strong> Dans un triangle, la droite qui joint les milieux de deux côtés est parallèle au troisième côté,
+        et le segment qui joint ces milieux mesure la moitié du troisième côté.</li>
+<li><strong>Médiatrice.</strong> La médiatrice d'un segment \([AB]\) est la droite perpendiculaire à \([AB]\) qui passe par son milieu ;
+        c'est l'ensemble des points situés à égale distance de \(A\) et de \(B\).</li>
+</ul>
+</section>
+<section class="encadre definition" id="def:remarquables">
+<h3>Définition 1 <span>(droites remarquables d'un triangle)</span></h3>
+<p>Soit \(ABC\) un triangle et \(A&#x27;\) le milieu de \([BC]\).</p>
+<ul>
+<li>La <strong>médiatrice</strong> du côté \([BC]\) est la droite perpendiculaire à \((BC)\) qui passe par \(A&#x27;\).</li>
+<li>La <strong>hauteur</strong> issue de \(A\) est la droite qui passe par \(A\) et qui est perpendiculaire à \((BC)\).</li>
+<li>La <strong>médiane</strong> issue de \(A\) est la droite \((AA&#x27;)\), qui passe par \(A\) et par le milieu du côté opposé.</li>
+</ul>
+<p>On définit de même les médiatrices de \([AC]\) et \([AB]\), les hauteurs et les médianes issues de \(B\) et de \(C\).</p>
+</section>
+<section class="encadre proposition" id="prop:mediatrices">
+<h3>Proposition 2 <span>(les médiatrices)</span></h3>
+<p>Les trois médiatrices d'un triangle \(ABC\) sont concourantes en un point \(O\), qui est le <strong>centre du cercle circonscrit</strong> au triangle (le cercle qui passe par \(A\), \(B\) et \(C\)).</p>
+</section>
+<section class="encadre preuvep" id="preuve-mediatrices">
+<h3>Preuve</h3>
+<p>Les droites \((AB)\) et \((BC)\) ne sont pas parallèles, donc leurs perpendiculaires (les médiatrices de \([AB]\) et de \([BC]\)) se coupent en un point \(O\). \(O\) est sur la médiatrice de \([AB]\), donc \(OA=OB\) ; il est sur la médiatrice de \([BC]\), donc \(OB=OC\). Ainsi \(OA=OC\) : \(O\) est aussi sur la médiatrice de \([AC]\). Les trois médiatrices passent donc par \(O\), et le cercle de centre \(O\) et de rayon \(OA=OB=OC\) passe par \(A\), \(B\) et \(C\).</p>
+</section>
+<section class="encadre proposition" id="prop:hauteursmedianes">
+<h3>Proposition 3 <span>(hauteurs et médianes)</span></h3>
+<p>Soit \(ABC\) un triangle, et \(A&#x27;\), \(B&#x27;\), \(C&#x27;\) les milieux respectifs de \([BC]\), \([AC]\) et \([AB]\).</p>
+<ul>
+<li>Les trois hauteurs sont concourantes en un point \(H\), appelé <strong>orthocentre</strong> du triangle.</li>
+<li>Les trois médianes sont concourantes en un point \(G\), appelé <strong>centre de gravité</strong> du triangle.
+        \(G\) est situé aux deux tiers de chaque médiane à partir du sommet : \(AG=\tfrac23AA&#x27;\), \(BG=\tfrac23BB&#x27;\), \(CG=\tfrac23CC&#x27;\).</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuve-hauteursmedianes">
+<h3>Preuve</h3>
+<p>Admis.</p>
+</section>
+<figure class="droites-remarquables">
+  <ul aria-label="Les trois constructions">
+    <li><img src="figures-cours/figure-02.svg" width="220" height="204" alt="Trois médiatrices concourantes en O. Un angle droit et des marques de milieu sont tracés sur chaque côté. Le cercle de centre O passe par A, B et C."><strong>Médiatrices</strong><span>Centre du cercle circonscrit</span></li>
+    <li><img src="figures-cours/figure-02-hauteurs.svg" width="220" height="204" alt="Les trois hauteurs passent par H. Un angle droit est marqué à chacun des trois pieds."><strong>Hauteurs</strong><span>Orthocentre</span></li>
+    <li><img src="figures-cours/figure-02-medianes.svg" width="220" height="204" alt="Les trois médianes passent par G. Les marques de longueur indiquent les milieux A′, B′ et C′."><strong>Médianes</strong><span>Centre de gravité</span></li>
+  </ul>
+  <figcaption><strong>Figure 1</strong> : Les trois familles de droites remarquables d’un triangle et leur point de concours.</figcaption>
+</figure>
+<section class="encadre definition" id="def:trigo">
+<h3>Définition 4 <span>(cosinus, sinus, tangente)</span></h3>
+<p>Soit \(ABC\) un triangle rectangle en \(A\). On définit, pour l'angle aigu \(\widehat{B}\) :</p>
+<div class="formule">\[ \cos\widehat{B}=\frac{\text{adjacent}}{\text{hypoténuse}}=\frac{AB}{BC},\]</div>
+<div class="formule">\[ \sin\widehat{B}=\frac{\text{opposé}}{\text{hypoténuse}}=\frac{AC}{BC},\]</div>
+<div class="formule">\[ \tan\widehat{B}=\frac{\text{opposé}}{\text{adjacent}}=\frac{AC}{AB}. \]</div>
+</section>
+<figure><img src="figures-cours/figure-03.svg" width="276" alt="Triangle rectangle et côtés vus depuis B"><figcaption><strong>Figure 2</strong> : Les côtés vus depuis l'angle \(\widehat{B}\).</figcaption></figure>
+<section class="encadre remarque" id="remarque-rapports-trigonometriques">
+<h3>Remarque</h3>
+<p>Ces rapports ne dépendent que de la mesure de l'angle, pas de la taille du triangle : si on agrandit ou réduit le triangle, les longueurs sont toutes multipliées par un même nombre (théorème de Thalès), et les quotients ne changent pas. Pour l'angle \(\widehat{C}\), les rôles s'échangent : \([AC]\) devient le côté adjacent et \([AB]\) le côté opposé. Moyen mnémotechnique : <strong>SOH CAH TOA</strong> (Sinus = Opposé sur Hypoténuse, etc.).</p>
+</section>
+<section class="encadre proposition" id="prop:tan">
+<h3>Proposition 5</h3>
+<p>Pour tout angle aigu \(\alpha\) d'un triangle rectangle :</p>
+<div class="formule">\[ 0&lt;\cos\alpha&lt;1,\qquad 0&lt;\sin\alpha&lt;1\qquad\text{et}\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}. \]</div>
+</section>
+<section class="encadre preuvep" id="preuve-tan">
+<h3>Preuve</h3>
+<p>On reprend les notations de la définition <a href="#def:trigo">4</a> avec \(\alpha=\widehat{B}\). D'après le théorème de Pythagore, \(BC^2=AB^2+AC^2&gt;AB^2\), donc \(BC&gt;AB\) : l'hypoténuse est le plus grand côté. De même \(BC&gt;AC\). Les quotients \(\dfrac{AB}{BC}\) et \(\dfrac{AC}{BC}\) sont donc strictement compris entre \(0\) et \(1\). Enfin,</p>
+<div class="formule">\[ \frac{\sin\alpha}{\cos\alpha}=\frac{AC}{BC}\div\frac{AB}{BC}=\frac{AC}{BC}\times\frac{BC}{AB}=\frac{AC}{AB}=\tan\alpha. \]</div>
+</section>
+<section class="encadre methode" id="methode-calculer-longueur-angle">
+<h3>Méthode : calculer une longueur ou un angle</h3>
+<ul>
+<li>On repère l'angle connu (ou cherché), puis l'<strong>hypoténuse</strong>, le côté <strong>opposé</strong> et le côté <strong>adjacent</strong> à cet angle.</li>
+<li>On choisit la formule qui relie l'angle, la longueur connue et la longueur cherchée (SOH CAH TOA).</li>
+<li>Pour retrouver un angle à partir de son cosinus, on utilise la touche \(\cos^{-1}\) (ou Arccos) de la calculatrice, réglée en <strong>degrés</strong> ;
+        de même avec \(\sin^{-1}\) et \(\tan^{-1}\).</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-1">
+<h3>Exemple 1 : une longueur, puis un angle</h3>
+<p>1. \(ABC\) est rectangle en \(A\), avec \(BC=7\) cm et \(\widehat{B}=40\degres\). Calculer \(AC\), arrondi au millimètre.<br></p>
+<p>2. \(EFG\) est rectangle en \(E\), avec \(EF=6\) cm et \(FG=10\) cm. Déterminer une mesure de l'angle \(\widehat{F}\) au dixième de degré.</p>
+<figure><img src="figures-cours/figure-04.svg" width="124" alt="Triangle ABC, angle B de 40 degrés et hypoténuse BC de longueur 7"></figure>
+</section>
+<section class="encadre redaction" id="redaction-exemple-1">
+<h3>Rédaction</h3>
+<p><strong>1.</strong> Dans le triangle \(ABC\) rectangle en \(A\), \([BC]\) est l'hypoténuse et \([AC]\) est le côté opposé à \(\widehat{B}\), donc</p>
+<div class="formule">\[ \sin\widehat{B}=\frac{AC}{BC},\quad\text{soit}\quad AC=BC\times\sin\widehat{B}=7\times\sin 40\degres\approx 4{,}5\text{ cm}. \]</div>
+<p><strong>2.</strong> Dans le triangle \(EFG\) rectangle en \(E\), \([FG]\) est l'hypoténuse et \([EF]\) est le côté adjacent à \(\widehat{F}\), donc</p>
+<div class="formule">\[ \cos\widehat{F}=\frac{EF}{FG}=\frac{6}{10}=0{,}6,\quad\text{donc}\quad \widehat{F}=\cos^{-1}(0{,}6)\approx 53{,}1\degres. \]</div>
+</section>
+<section class="encadre attention" id="attention-calculatrice-degres">
+<h3>Attention : la calculatrice en degrés</h3>
+<p>Si la calculatrice est réglée en radians, elle donne \(\sin 40\approx 0{,}745\) au lieu de \(\sin 40\degres\approx 0{,}643\). Vérifie toujours le mode avant de calculer. Et le cosinus ne s'utilise que pour un angle aigu d'un <strong>triangle rectangle</strong>.</p>
+</section>
+</section>
+<section class="partie partie-2" id="parallelogrammes">
+<h2><span>2</span> Parallélogrammes</h2>
+<section class="encadre definition" id="def:parallelogramme">
+<h3>Définition 6 <span>(parallélogramme)</span></h3>
+<p>Un <strong>parallélogramme</strong> est un quadrilatère dont les côtés opposés sont parallèles deux à deux.</p>
+</section>
+<section class="encadre proposition" id="prop:parallelogramme">
+<h3>Proposition 7 <span>(caractérisations)</span></h3>
+<p>Soit \(ABCD\) un quadrilatère non croisé. Les affirmations suivantes sont équivalentes :</p>
+<ol class="numerote">
+<li>\(ABCD\) est un parallélogramme ;</li>
+<li>ses diagonales \([AC]\) et \([BD]\) ont le même milieu ;</li>
+<li>ses côtés opposés ont deux à deux la même longueur ;</li>
+<li>deux de ses côtés opposés sont parallèles et de même longueur.</li>
+</ol>
+</section>
+<figure><img src="figures-cours/figure-05.svg" width="218" alt="Parallélogramme ABCD et diagonales de milieu O"><figcaption><strong>Figure 3</strong> : Les diagonales d'un parallélogramme se coupent en leur milieu \(O\), centre de symétrie.</figcaption></figure>
+<section class="encadre preuvep" id="preuve-parallelogramme">
+<h3>Preuve</h3>
+<p>Admis (ces propriétés ont été vues au collège). Le milieu \(O\) des diagonales est le <strong>centre de symétrie</strong> du parallélogramme.</p>
+</section>
+<section class="encadre definition" id="def:particuliers">
+<h3>Définition 8 <span>(parallélogrammes particuliers)</span></h3>
+<ul>
+<li>Un <strong>rectangle</strong> est un quadrilatère qui a quatre angles droits.</li>
+<li>Un <strong>losange</strong> est un quadrilatère qui a quatre côtés de même longueur.</li>
+<li>Un <strong>carré</strong> est un quadrilatère qui est à la fois un rectangle et un losange.</li>
+</ul>
+<p>Un rectangle, un losange et un carré sont des parallélogrammes (d'après la proposition <a href="#prop:parallelogramme">7</a>).</p>
+</section>
+<section class="encadre proposition" id="prop:particuliers">
+<h3>Proposition 9 <span>(reconnaître un parallélogramme particulier)</span></h3>
+<ul>
+<li>Un parallélogramme qui a un angle droit, ou des diagonales de même longueur, est un <strong>rectangle</strong>.</li>
+<li>Un parallélogramme qui a deux côtés consécutifs de même longueur, ou des diagonales perpendiculaires, est un <strong>losange</strong>.</li>
+<li>Un parallélogramme qui est à la fois un rectangle et un losange est un <strong>carré</strong>.</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuve-particuliers">
+<h3>Preuve</h3>
+<p>Admis (vu au collège).</p>
+</section>
+<figure><img src="figures-cours/figure-06.svg" width="611" alt="Conditions pour obtenir un rectangle, un losange ou un carré"><figcaption><strong>Figure 4</strong> : Ce qu'il faut ajouter à un parallélogramme pour obtenir un rectangle, un losange ou un carré.</figcaption></figure>
+</section>
+<section class="partie partie-3" id="translations">
+<h2><span>3</span> Translations et vecteurs</h2>
+<section class="encadre definition" id="def:translation">
+<h3>Définition 10 <span>(translation)</span></h3>
+<p>Soient \(M\) et \(M&#x27;\) deux points du plan. La <strong>translation qui transforme \(M\) en \(M&#x27;\)</strong> associe à tout point \(N\) du plan l'unique point \(N&#x27;\) tel que les segments \([MN&#x27;]\) et \([M&#x27;N]\) ont le même milieu.<br></p>
+<p>Si \(N\) n'est pas sur la droite \((MM&#x27;)\), cela signifie que \(MM&#x27;N&#x27;N\) est un <strong>parallélogramme</strong>.</p>
+</section>
+<figure><img src="figures-cours/figure-07.svg" width="182" alt="Translation de M vers M prime et de N vers N prime"><figcaption><strong>Figure 5</strong> : La translation qui transforme \(M\) en \(M&#x27;\) transforme \(N\) en \(N&#x27;\).</figcaption></figure>
+<p>Une translation fait « glisser » toute la figure, sans la tourner ni la déformer : tous les points se déplacent dans la même <strong>direction</strong>, dans le même <strong>sens</strong> et de la même <strong>longueur</strong>.</p>
+<section class="encadre definition" id="def:vecteur">
+<h3>Définition 11 <span>(vecteur)</span></h3>
+<p>La translation qui transforme \(M\) en \(M&#x27;\) est appelée <strong>translation de vecteur \(\vecteur{MM&#x27;}\)</strong>. Lorsque \(M\neq M&#x27;\), le vecteur \(\vecteur{MM&#x27;}\) est caractérisé par :</p>
+<ul>
+<li>sa <strong>direction</strong> : celle de la droite \((MM&#x27;)\) ;</li>
+<li>son <strong>sens</strong> : de \(M\) vers \(M&#x27;\) ;</li>
+<li>sa <strong>norme</strong> (ou longueur) : la longueur \(MM&#x27;\).</li>
+</ul>
+<p>On le représente par une flèche qui va de \(M\) (l'<strong>origine</strong>) à \(M&#x27;\) (l'<strong>extrémité</strong>). Le vecteur \(\vecteur{MM}\), dont l'origine et l'extrémité sont confondues, est le <strong>vecteur nul</strong>, noté \(\vec{0}\) ; la translation de vecteur \(\vec{0}\) ne déplace aucun point.</p>
+</section>
+<section class="encadre attention" id="attention-direction-sens">
+<h3>Attention : direction et sens</h3>
+<p>La direction est celle d'une droite : \(\vecteur{AB}\) et \(\vecteur{BA}\) ont la même direction, mais des <strong>sens contraires</strong>. « Vers le haut » ou « vers la gauche » sont des sens, pas des directions.</p>
+</section>
+</section>
+<section class="partie partie-4" id="egalite">
+<h2><span>4</span> Égalité de deux vecteurs</h2>
+<section class="encadre definition" id="def:egalite">
+<h3>Définition 12 <span>(vecteurs égaux)</span></h3>
+<p>Soient \(A\), \(B\), \(C\), \(D\) quatre points. Les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont <strong>égaux</strong> lorsque la translation de vecteur \(\vecteur{AB}\) transforme \(C\) en \(D\), c'est-à-dire lorsque les segments \([AD]\) et \([BC]\) ont le même milieu : \(ABDC\) est un parallélogramme, éventuellement « aplati » (si les quatre points sont alignés). On note \(\vecteur{AB}=\vecteur{CD}\).</p>
+</section>
+<figure><img src="figures-cours/figure-08.svg" width="211" alt="Parallélogramme ABDC et vecteurs AB et CD"><figcaption><strong>Figure 6</strong> : \(\vecteur{AB}=\vecteur{CD}\) : \(ABDC\) est un parallélogramme (attention à l'ordre des lettres).</figcaption></figure>
+<figure><img src="figures-cours/figure-09.svg" width="247" alt="Deux vecteurs égaux sur une même droite"><figcaption><strong>Figure 7</strong> : Un parallélogramme « aplati » : \([AD]\) et \([BC]\) ont le même milieu, donc \(\vecteur{AB}=\vecteur{CD}\).</figcaption></figure>
+<section class="encadre proposition" id="prop:caracteristiques">
+<h3>Proposition 13</h3>
+<p>Deux vecteurs non nuls sont égaux si et seulement s'ils ont la même direction, le même sens et la même norme.</p>
+</section>
+<section class="encadre preuvep" id="preuve-caracteristiques">
+<h3>Preuve</h3>
+<p>Admis.</p>
+</section>
+<section class="encadre proposition" id="prop:echange">
+<h3>Proposition 14</h3>
+<p>Soient \(A\), \(B\), \(C\), \(D\) quatre points. \(\vecteur{AB}=\vecteur{CD}\) si et seulement si \(\vecteur{AC}=\vecteur{BD}\).</p>
+</section>
+<section class="encadre preuvep" id="preuve-echange">
+<h3>Preuve</h3>
+<p>D'après la définition <a href="#def:egalite">12</a>, \(\vecteur{AB}=\vecteur{CD}\) signifie que \([AD]\) et \([BC]\) ont le même milieu, et \(\vecteur{AC}=\vecteur{BD}\) signifie que \([AD]\) et \([CB]\) ont le même milieu. Comme \([BC]\) et \([CB]\) sont le même segment, c'est la même condition.</p>
+</section>
+<section class="encadre proposition" id="prop:milieu">
+<h3>Proposition 15 <span>(caractérisation du milieu)</span></h3>
+<p>Le point \(I\) est le milieu du segment \([AB]\) si et seulement si \(\vecteur{AI}=\vecteur{IB}\).</p>
+</section>
+<figure><img src="figures-cours/figure-10.svg" width="167" alt="Vecteurs AI et IB égaux"></figure>
+<section class="encadre preuvep" id="preuve-milieu">
+<h3>Preuve</h3>
+<p>D'après la définition <a href="#def:egalite">12</a>, \(\vecteur{AI}=\vecteur{IB}\) signifie que les segments \([AB]\) et \([II]\) ont le même milieu. Or le « segment » \([II]\) est réduit au point \(I\), qui est donc son milieu. Ainsi \(\vecteur{AI}=\vecteur{IB}\) si et seulement si \(I\) est le milieu de \([AB]\).</p>
+</section>
+<section class="encadre remarque" id="remarque-representants-vecteur">
+<h3>Remarque</h3>
+<p>Si \(\vecteur{AB}=\vecteur{CD}=\vecteur{EF}=\cdots\), tous ces vecteurs sont des <strong>représentants</strong> d'un même vecteur, que l'on note souvent avec une seule lettre : \(\vec{u}=\vecteur{AB}\). À partir de n'importe quel point, on peut tracer un unique représentant de \(\vec{u}\). La norme de \(\vec{u}\) se note \(\norme{\vec{u}}\) : par exemple, \(\norme{\vecteur{AB}}=AB\).</p>
+</section>
+<figure><img src="figures-cours/figure-11.svg" width="381" alt="Quatre représentants d’un même vecteur"><figcaption><strong>Figure 8</strong> : Quatre représentants du même vecteur : \(\vecteur{AB}=\vecteur{CD}=\vecteur{EF}=\vecteur{GH}=\vec{u}\) (deux carreaux vers la droite, un vers le haut).</figcaption></figure>
+<section class="encadre methode" id="methode-egalites-vecteurs">
+<h3>Méthode : utiliser les égalités de vecteurs</h3>
+<ul>
+<li>Pour montrer que \(ABDC\) est un parallélogramme, il suffit de montrer que \(\vecteur{AB}=\vecteur{CD}\) (en vérifiant que les points ne sont pas alignés).</li>
+<li>Pour montrer que \(I\) est le milieu de \([AB]\), il suffit de montrer que \(\vecteur{AI}=\vecteur{IB}\).</li>
+<li>Inversement, un parallélogramme ou un milieu de l'énoncé se traduit par une égalité de vecteurs.</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-2">
+<h3>Exemple 2 : un nouveau parallélogramme</h3>
+<p>\(ABCD\) est un parallélogramme et \(E\) est le symétrique de \(A\) par rapport à \(B\). Démontrer que \(BECD\) est un parallélogramme.</p>
+</section>
+<section class="encadre redaction" id="redaction-exemple-2">
+<h3>Rédaction</h3>
+<p>\(E\) est le symétrique de \(A\) par rapport à \(B\), donc \(B\) est le milieu de \([AE]\) : \(\vecteur{AB}=\vecteur{BE}\) (proposition <a href="#prop:milieu">15</a>). \(ABCD\) est un parallélogramme, donc \(\vecteur{AB}=\vecteur{DC}\). Ainsi \(\vecteur{BE}=\vecteur{DC}\). Comme les points \(B\), \(E\), \(C\), \(D\) ne sont pas alignés, \(BECD\) est un parallélogramme.</p>
+<figure><img src="figures-cours/figure-12.svg" width="172" alt="Parallélogrammes ABCD et BECD"></figure>
+</section>
+</section>
+<section class="partie partie-5" id="somme">
+<h2><span>5</span> Somme de vecteurs</h2>
+<section class="encadre definition" id="def:somme">
+<h3>Définition 16 <span>(somme de deux vecteurs)</span></h3>
+<p>Enchaîner la translation de vecteur \(\vec{u}\) puis la translation de vecteur \(\vec{v}\) revient à faire une seule translation. Son vecteur s'appelle la <strong>somme</strong> de \(\vec{u}\) et \(\vec{v}\), et se note \(\vec{u}+\vec{v}\).</p>
+</section>
+<section class="encadre proposition" id="prop:chasles">
+<h3>Proposition 17 <span>(relation de Chasles)</span></h3>
+<p>Pour tous points \(A\), \(B\), \(C\) du plan :</p>
+<div class="formule">\[ \vecteur{AB}+\vecteur{BC}=\vecteur{AC}. \]</div>
+</section>
+<figure><img src="figures-cours/figure-13.svg" width="189" alt="Relation de Chasles : de A à B, puis de B à C"></figure>
+<section class="encadre preuvep" id="preuve-chasles">
+<h3>Preuve</h3>
+<p>La translation de vecteur \(\vecteur{AB}\) transforme \(A\) en \(B\), puis la translation de vecteur \(\vecteur{BC}\) transforme \(B\) en \(C\). La translation obtenue en les enchaînant transforme donc \(A\) en \(C\) : c'est la translation de vecteur \(\vecteur{AC}\). D'après la définition <a href="#def:somme">16</a>, \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\).</p>
+</section>
+<section class="encadre proposition" id="prop:regleparallelogramme">
+<h3>Proposition 18 <span>(règle du parallélogramme)</span></h3>
+<p>Soient \(A\), \(B\), \(C\) trois points. Si \(ABDC\) est un parallélogramme, alors</p>
+<div class="formule">\[ \vecteur{AB}+\vecteur{AC}=\vecteur{AD}. \]</div>
+</section>
+<figure><img src="figures-cours/figure-14.svg" width="162" alt="Somme de deux vecteurs par la règle du parallélogramme"></figure>
+<section class="encadre preuvep" id="preuve-regleparallelogramme">
+<h3>Preuve</h3>
+<p>\(ABDC\) est un parallélogramme, donc \(\vecteur{AB}=\vecteur{CD}\), puis \(\vecteur{AC}=\vecteur{BD}\) (proposition <a href="#prop:echange">14</a>). Ainsi \(\vecteur{AB}+\vecteur{AC}=\vecteur{AB}+\vecteur{BD}=\vecteur{AD}\) d'après la relation de Chasles.</p>
+</section>
+<section class="encadre proposition" id="prop:reglessomme">
+<h3>Proposition 19 <span>(règles de calcul)</span></h3>
+<p>Pour tous vecteurs \(\vec{u}\), \(\vec{v}\), \(\vec{w}\) : \(\vec{u}+\vec{v}=\vec{v}+\vec{u}\)   \(\vec{u}+\vec{0}=\vec{u}\)   \(\left(\vec{u}+\vec{v}\right)+\vec{w}=\vec{u}+\left(\vec{v}+\vec{w}\right)\).</p>
+</section>
+<section class="encadre preuvep" id="preuve-reglessomme">
+<h3>Preuve</h3>
+<p>Admis. La première égalité se voit sur la règle du parallélogramme : on peut parcourir le parallélogramme par \(B\) ou par \(C\).</p>
+</section>
+<section class="encadre definition" id="def:oppose">
+<h3>Définition 20 <span>(opposé, différence)</span></h3>
+<p>L'<strong>opposé</strong> du vecteur \(\vec{u}\) est le vecteur, noté \(-\vec{u}\), tel que \(\vec{u}+\left(-\vec{u}\right)=\vec{0}\). Il a la même direction et la même norme que \(\vec{u}\), mais le sens contraire. La <strong>différence</strong> de \(\vec{u}\) et \(\vec{v}\) est le vecteur \(\vec{u}-\vec{v}=\vec{u}+\left(-\vec{v}\right)\).</p>
+</section>
+<section class="encadre remarque" id="remarque-oppose-vecteur">
+<h3>Remarque</h3>
+<p>D'après la relation de Chasles, \(\vecteur{AB}+\vecteur{BA}=\vecteur{AA}=\vec{0}\), donc \(-\vecteur{AB}=\vecteur{BA}\) : pour prendre l'opposé, on échange l'origine et l'extrémité.</p>
+</section>
+<section class="encadre methode" id="methode-construire-somme">
+<h3>Méthode : construire une somme de vecteurs</h3>
+<p>On place les vecteurs <strong>bout à bout</strong> : à partir d'un point \(O\), on trace un représentant de \(\vec{u}\), puis, à partir de son extrémité, un représentant de \(\vec{v}\). Le vecteur \(\vec{u}+\vec{v}\) va de \(O\) à l'extrémité du second. Sur un quadrillage, on compte les carreaux : « \(3\) à droite, \(1\) en haut » suivi de « \(1\) à droite, \(2\) en bas » donne « \(4\) à droite, \(1\) en bas ».</p>
+</section>
+<figure><img src="figures-cours/figure-15.svg" width="495" alt="Somme et différence de deux vecteurs sur quadrillage"><figcaption><strong>Figure 9</strong> : Construction de \(\vec{u}+\vec{v}\) à partir de \(O\), et de \(\vec{u}-\vec{v}=\vec{u}+\left(-\vec{v}\right)\) à partir de \(O&#x27;\).</figcaption></figure>
+<section class="encadre exemple" id="exemple-3">
+<h3>Exemple 3 : simplifier avec la relation de Chasles</h3>
+<p>Soient \(A\), \(B\), \(C\), \(D\) quatre points. Simplifier \(\vec{w}=\vecteur{AB}-\vecteur{CB}+\vecteur{CD}-\vecteur{AD}\).</p>
+</section>
+<section class="encadre redaction" id="redaction-exemple-3">
+<h3>Rédaction</h3>
+<p>On remplace chaque soustraction par l'addition de l'opposé, puis on enchaîne les vecteurs bout à bout :</p>
+<div class="formule">\[ \vec{w}=\vecteur{AB}+\vecteur{BC}+\vecteur{CD}+\vecteur{DA}=\vecteur{AC}+\vecteur{CD}+\vecteur{DA}=\vecteur{AD}+\vecteur{DA}=\vecteur{AA}=\vec{0}. \]</div>
+</section>
+<section class="encadre attention" id="attention-somme-longueurs">
+<h3>Attention : une somme de vecteurs n'est pas une somme de longueurs</h3>
+<p>En général, \(\norme{\vec{u}+\vec{v}}\neq\norme{\vec{u}}+\norme{\vec{v}}\) : avec la relation de Chasles, \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\), mais \(AB+BC\neq AC\) sauf si \(B\) est sur le segment \([AC]\). Et on n'écrit jamais \(\vecteur{AB}=AB\) : un vecteur n'est pas un nombre.</p>
+</section>
+</section>
+<section class="partie partie-6" id="produit">
+<h2><span>6</span> Produit d'un vecteur par un réel</h2>
+<section class="encadre definition" id="def:produit">
+<h3>Définition 21 <span>(produit d'un vecteur par un réel)</span></h3>
+<p>Soient \(\vec{u}\) un vecteur non nul et \(k\) un réel non nul. Le vecteur \(k\vec{u}\) est le vecteur :</p>
+<ul>
+<li>de même <strong>direction</strong> que \(\vec{u}\) ;</li>
+<li>de même <strong>sens</strong> que \(\vec{u}\) si \(k&gt;0\), de sens contraire si \(k&lt;0\) ;</li>
+<li>de <strong>norme</strong> \(\norme{k\vec{u}}=|k|\times\norme{\vec{u}}\).</li>
+</ul>
+<p>Si \(k=0\) ou \(\vec{u}=\vec{0}\), on pose \(k\vec{u}=\vec{0}\).</p>
+</section>
+<figure><img src="figures-cours/figure-16.svg" width="495" alt="Produit de vecteurs par des réels sur quadrillage"><figcaption><strong>Figure 10</strong> : Le vecteur \(\vec{u}\) (deux carreaux à droite, un en haut) et les vecteurs \(3\vec{u}\), \(\tfrac12\vec{u}\), \(-2\vec{u}\) : tous ont la même direction.</figcaption></figure>
+<section class="encadre remarque" id="remarque-produit-quadrillage">
+<h3>Remarque</h3>
+<p>\(1\vec{u}=\vec{u}\) et \((-1)\vec{u}=-\vec{u}\). Pour construire \(k\vec{u}\) sur un quadrillage, on multiplie par \(k\) les déplacements horizontal et vertical de \(\vec{u}\) : si \(\vec{u}\) fait « \(2\) à droite, \(1\) en haut », alors \(-2\vec{u}\) fait « \(4\) à gauche, \(2\) en bas ».</p>
+</section>
+<section class="encadre proposition" id="prop:reglesproduit">
+<h3>Proposition 22 <span>(règles de calcul)</span></h3>
+<p>Pour tous vecteurs \(\vec{u}\), \(\vec{v}\) et tous réels \(k\), \(k&#x27;\) :</p>
+<div class="formule">\[ k\left(\vec{u}+\vec{v}\right)=k\vec{u}+k\vec{v}\qquad \left(k+k&#x27;\right)\vec{u}=k\vec{u}+k&#x27;\vec{u}\qquad k\left(k&#x27;\vec{u}\right)=\left(kk&#x27;\right)\vec{u}. \]</div>
+<p>De plus, \(k\vec{u}=\vec{0}\) si et seulement si \(k=0\) ou \(\vec{u}=\vec{0}\).</p>
+</section>
+<section class="encadre preuvep" id="preuve-reglesproduit">
+<h3>Preuve</h3>
+<p>Admis. On calcule donc avec les vecteurs comme avec les nombres : par exemple, \(2\vec{u}+3\vec{u}=5\vec{u}\) et \(3\left(\vec{u}-2\vec{v}\right)=3\vec{u}-6\vec{v}\).</p>
+</section>
+<section class="encadre proposition" id="prop:milieu2">
+<h3>Proposition 23 <span>(milieu, autres écritures)</span></h3>
+<p>Soient \(A\), \(B\), \(I\) trois points. Les affirmations suivantes sont équivalentes :</p>
+<div class="formule">\[\begin{aligned}
+I \text{ est le milieu de } [AB] &amp;\iff \vecteur{AB}=2\vecteur{AI} \iff \vecteur{AI}=\tfrac12\vecteur{AB}\\
+&amp;\iff \vecteur{IA}+\vecteur{IB}=\vec{0}.
+\end{aligned}\]</div>
+</section>
+<figure><img src="figures-cours/figure-17.svg" width="179" alt="I milieu de AB, et vecteurs AI et AB"></figure>
+<section class="encadre preuvep" id="preuve-milieu2">
+<h3>Preuve</h3>
+<p>D'après la relation de Chasles, \(\vecteur{AB}=\vecteur{AI}+\vecteur{IB}\).</p>
+<ul>
+<li>Si \(I\) est le milieu de \([AB]\), alors \(\vecteur{IB}=\vecteur{AI}\) (proposition <a href="#prop:milieu">15</a>), donc \(\vecteur{AB}=\vecteur{AI}+\vecteur{AI}=2\vecteur{AI}\).</li>
+<li>Si \(\vecteur{AB}=2\vecteur{AI}\), alors \(\vecteur{AI}+\vecteur{IB}=\vecteur{AI}+\vecteur{AI}\), donc \(\vecteur{IB}=\vecteur{AI}\) et \(I\) est le milieu de \([AB]\).</li>
+<li>\(\vecteur{AB}=2\vecteur{AI}\) équivaut à \(\vecteur{AI}=\frac12\vecteur{AB}\) (on multiplie par \(\frac12\) ou par \(2\)).</li>
+<li>Enfin, \(\vecteur{IA}+\vecteur{IB}=\vec{0}\) équivaut à \(\vecteur{IB}=-\vecteur{IA}=\vecteur{AI}\), c'est-à-dire à « \(I\) milieu de \([AB]\) ».</li>
+</ul>
+</section>
+</section>
+<section class="partie partie-7" id="colinearite">
+<h2><span>7</span> Vecteurs colinéaires, alignement et parallélisme</h2>
+<section class="encadre definition" id="def:colineaires">
+<h3>Définition 24 <span>(vecteurs colinéaires)</span></h3>
+<p>Deux vecteurs non nuls \(\vec{u}\) et \(\vec{v}\) sont <strong>colinéaires</strong> lorsqu'il existe un réel \(k\) tel que \(\vec{u}=k\vec{v}\). Par convention, le vecteur nul est colinéaire à tout vecteur.</p>
+</section>
+<section class="encadre proposition" id="prop:colinedirection">
+<h3>Proposition 25</h3>
+<p>Deux vecteurs non nuls sont colinéaires si et seulement s'ils ont la même direction.</p>
+</section>
+<section class="encadre preuvep" id="preuve-colinedirection">
+<h3>Preuve</h3>
+<p>Soient \(\vec{u}\) et \(\vec{v}\) deux vecteurs non nuls.</p>
+<ul>
+<li>Si \(\vec{u}=k\vec{v}\), alors \(\vec{u}\) a la même direction que \(\vec{v}\), par définition de \(k\vec{v}\).</li>
+<li>Si \(\vec{u}\) et \(\vec{v}\) ont la même direction, on pose \(k=\dfrac{\norme{\vec{u}}}{\norme{\vec{v}}}\) s'ils ont le même sens,
+        et \(k=-\dfrac{\norme{\vec{u}}}{\norme{\vec{v}}}\) sinon. Alors \(k\vec{v}\) a la même direction, le même sens et la même norme
+        que \(\vec{u}\), donc \(k\vec{v}=\vec{u}\) (proposition <a href="#prop:caracteristiques">13</a>).</li>
+</ul>
+</section>
+<section class="encadre proposition" id="prop:alignement">
+<h3>Proposition 26 <span>(parallélisme et alignement)</span></h3>
+<ul>
+<li>Soient \(A\), \(B\), \(C\), \(D\) quatre points avec \(A\neq B\) et \(C\neq D\). Les droites \((AB)\) et \((CD)\) sont <strong>parallèles</strong>
+        si et seulement si les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont colinéaires.</li>
+<li>Soient \(A\), \(B\), \(C\) trois points distincts. Les points \(A\), \(B\), \(C\) sont <strong>alignés</strong>
+        si et seulement si les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires.</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuve-alignement">
+<h3>Preuve</h3>
+<p>La direction de \(\vecteur{AB}\) est celle de la droite \((AB)\), et celle de \(\vecteur{CD}\) est celle de \((CD)\). D'après la proposition <a href="#prop:colinedirection">25</a>, \(\vecteur{AB}\) et \(\vecteur{CD}\) sont colinéaires si et seulement si \((AB)\) et \((CD)\) ont la même direction, c'est-à-dire sont parallèles.<br></p>
+<p>Pour le second point, \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires si et seulement si \((AB)\) et \((AC)\) sont parallèles. Or ces deux droites ont le point \(A\) en commun : elles sont parallèles si et seulement si elles sont confondues, c'est-à-dire si et seulement si \(C\) est sur la droite \((AB)\).</p>
+</section>
+<figure><img src="figures-cours/figure-18.svg" width="502" alt="Vecteurs colinéaires, droites parallèles et points alignés"><figcaption><strong>Figure 11</strong> : Les vecteurs colinéaires traduisent le parallélisme et l'alignement.</figcaption></figure>
+<section class="encadre methode" id="methode-alignement-parallelisme">
+<h3>Méthode : démontrer un alignement ou un parallélisme</h3>
+<ul>
+<li>On exprime les deux vecteurs utiles (par exemple \(\vecteur{DE}\) et \(\vecteur{DI}\)) en fonction de deux mêmes vecteurs
+        de l'énoncé (par exemple \(\vecteur{AB}\) et \(\vecteur{AD}\)), à l'aide de la relation de Chasles : on « passe par » des points connus.</li>
+<li>On cherche un réel \(k\) tel que \(\vecteur{DE}=k\vecteur{DI}\) : les vecteurs sont colinéaires.</li>
+<li>On conclut avec la proposition <a href="#prop:alignement">26</a>.</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-4">
+<h3>Exemple 4 : trois points alignés</h3>
+<p>\(ABCD\) est un parallélogramme, \(I\) est le milieu de \([AB]\) et \(E\) est le point tel que \(\vecteur{AE}=\frac13\vecteur{AC}\). Démontrer que les points \(D\), \(E\) et \(I\) sont alignés.</p>
+</section>
+<section class="encadre redaction" id="redaction-exemple-4">
+<h3>Rédaction</h3>
+<p>On exprime \(\vecteur{DI}\) et \(\vecteur{DE}\) en fonction de \(\vecteur{AB}\) et \(\vecteur{AD}\). D'après la relation de Chasles,</p>
+<div class="formule">\[ \vecteur{DI}=\vecteur{DA}+\vecteur{AI}=-\vecteur{AD}+\tfrac12\vecteur{AB}. \]</div>
+<p>Comme \(ABCD\) est un parallélogramme, \(\vecteur{AC}=\vecteur{AB}+\vecteur{AD}\) (règle du parallélogramme), donc</p>
+<div class="formule">\[ \vecteur{DE}=\vecteur{DA}+\vecteur{AE}=-\vecteur{AD}+\tfrac13\left(\vecteur{AB}+\vecteur{AD}\right)=\tfrac13\vecteur{AB}-\tfrac23\vecteur{AD}. \]</div>
+<figure><img src="figures-cours/figure-19.svg" width="247" alt="Parallélogramme ABCD et points D, E, I alignés"></figure>
+<p>Or \(\frac23\vecteur{DI}=\frac23\left(-\vecteur{AD}+\frac12\vecteur{AB}\right)=\frac13\vecteur{AB}-\frac23\vecteur{AD}\). Ainsi \(\vecteur{DE}=\frac23\vecteur{DI}\) : les vecteurs \(\vecteur{DE}\) et \(\vecteur{DI}\) sont colinéaires, donc les points \(D\), \(E\) et \(I\) sont alignés (proposition <a href="#prop:alignement">26</a>).</p>
+</section>
+<section class="encadre remarque" id="remarque-determinant">
+<h3>Remarque</h3>
+<p>Au chapitre 9, avec des coordonnées, on disposera d'un calcul direct (le <strong>déterminant</strong>) pour savoir si deux vecteurs sont colinéaires.</p>
+</section>
+</section>
+<section class="partie partie-8" id="memo">
+<h2><span>8</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre retenir" id="memo-a-retenir">
+<h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>Médiatrices : cercle circonscrit ; médianes : \(G\) aux \(\frac23\).</li>
+<li>SOH CAH TOA ;  \(\tan\alpha=\dfrac{\sin\alpha}{\cos\alpha}\).</li>
+<li>Parallélogramme : diagonales de même milieu.</li>
+<li>\(\vecteur{AB}=\vecteur{CD}\) : \(ABDC\) parallélogramme.</li>
+<li>\(I\) milieu de \([AB]\) : \(\vecteur{AI}=\vecteur{IB}=\frac12\vecteur{AB}\).</li>
+<li>Chasles : \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\) ;  \(-\vecteur{AB}=\vecteur{BA}\).</li>
+<li>\(ABDC\) parallélogramme : \(\vecteur{AB}+\vecteur{AC}=\vecteur{AD}\).</li>
+<li>\(k\vec{u}\) : même direction, norme \(|k|\norme{\vec{u}}\).</li>
+<li>Colinéaires : \(\vec{u}=k\vec{v}\) ; parallélisme, alignement.</li>
+</ul>
+</section>
+<section class="encadre erreurs" id="memo-erreurs">
+<h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li><strong>Calculatrice en radians</strong> au lieu de degrés.</li>
+<li><strong>Utiliser la trigonométrie</strong> hors d'un triangle rectangle.</li>
+<li><strong>Mélanger l'ordre des lettres</strong> : \(\vecteur{AB}=\vecteur{CD}\) donne \(ABDC\), pas \(ABCD\).</li>
+<li><strong>Confondre</strong> \(\vecteur{AB}\) et \(\vecteur{BA}\) : ce sont des opposés.</li>
+<li><strong>Additionner des longueurs</strong> : \(AB+BC\neq AC\) en général.</li>
+<li><strong>Écrire</strong> \(\vecteur{AB}=AB\) : un vecteur n'est pas un nombre.</li>
+</ul>
+</section>
+</div>
+
+</section>
+<footer>
+  <span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span>
+  <a href="#haut">Haut de page</a>
+</footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">&#8593;</span></a>
+
+</body>
+</html>

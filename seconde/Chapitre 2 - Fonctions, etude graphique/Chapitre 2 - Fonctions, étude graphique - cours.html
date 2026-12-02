@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Fonctions : étude graphique · Cours de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="fonctions.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {
+        Cf: '\\mathscr{C}_f', Cg: '\\mathscr{C}_g',
+        R: '\\mathbb{R}', N: '\\mathbb{N}', Z: '\\mathbb{Z}', Q: '\\mathbb{Q}', D: '\\mathbb{D}',
+        pv: '\\:;\\,', degres: '{}^\\circ',
+        Intff: ['\\left[#1\\pv #2\\right]', 2],
+        Intfo: ['\\left[#1\\pv #2\\right[', 2],
+        Intof: ['\\left]#1\\pv #2\\right]', 2],
+        Intoo: ['\\left]#1\\pv #2\\right[', 2]
+      }},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body class="cours">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Seconde · Chapitre 2 · <strong>Cours</strong></p>
+        <h1>Fonctions : étude graphique</h1>
+      </div>
+      <img src="figures-cours/figure-00.svg" width="150" alt="">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20exercice.html">Voir les exercices</a>
+      <a href="../index.html">Seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class="partie-1"><a href="#notion-de-fonction"><span class="sommaire-numero">1</span><span>Notion de fonction</span></a></li>
+<li class="partie-2"><a href="#courbe-representative"><span class="sommaire-numero">2</span><span>Courbe représentative d'une fonction</span></a></li>
+<li class="partie-3"><a href="#equations"><span class="sommaire-numero">3</span><span>Résolution graphique d'équations</span></a></li>
+<li class="partie-4"><a href="#inequations"><span class="sommaire-numero">4</span><span>Résolution graphique d'inéquations</span></a></li>
+<li class="partie-5"><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1">
+<h3>Note historique <span>· d'où vient le mot « fonction » ?</span></h3><p><img class="figure-source" src="figures-cours/figure-01.svg" width="171" height="67" alt="Figure du cours" loading="lazy"><br>
+   À la manière d'Oresme : une grandeur qui varie, représentée par des segments verticaux.</p><p>Vers 1350, <strong>Nicole Oresme</strong> représente déjà une grandeur qui varie (une vitesse, une chaleur)
+par des segments verticaux dont les extrémités dessinent une courbe. Au <span class="petites-capitales">xvii</span><sup>e</sup>
+siècle, <strong>Descartes</strong> et <strong>Fermat</strong> associent une équation à chaque courbe. Le mot
+<em>fonction</em> apparaît chez <strong>Leibniz</strong>, à la fin du <span class="petites-capitales">xvii</span><sup>e</sup> siècle ; la
+notation \(f(x)\) est due à <strong>Euler</strong> (vers 1734). Il faut attendre <strong>Dirichlet</strong> (1837) pour
+la définition de ce chapitre : une fonction associe à chaque nombre \(x\) un <em>unique</em> nombre, sans
+qu'il y ait forcément une formule.</p><p class="source">Source : Wikipédia, article « Fonction (mathématiques) ».</p></section>
+
+
+<section class="encadre vert" id="tcolorbox-1">
+<h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Image, antécédent, ensemble de définition.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Calculer une image, chercher un antécédent.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Tableau de valeurs, fonction en Python.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Savoir si un point est sur une courbe.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Lire images et antécédents sur \(\Cf\).</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Résoudre graphiquement \(f(x)=k\).</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Idem \(f(x)=g(x)\), \(f(x)&lt;k\), \(f(x)\leqslant g(x)\).</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Interpréter dans un contexte.</div></li>
+</ul>
+</section>
+
+
+<section class="partie partie-1" id="notion-de-fonction">
+<h2><span class="pastille">1</span> Notion de fonction</h2><p>Au collège, tu as rencontré des programmes de calcul et des fonctions affines (voir activité 1).
+Une fonction traduit une <strong>dépendance</strong> entre deux grandeurs : l'aire d'un carré dépend de son
+côté, le prix payé dépend de la masse de fruits achetée…</p>
+<section class="encadre definition" id="definition-1">
+<h3>Définition 1 <span>· fonction</span></h3><p>Soit \(D\) un intervalle ou une réunion d'intervalles de \(\R\). <strong>Définir une fonction</strong> \(f\) sur \(D\),
+c'est associer à <strong>chaque</strong> réel \(x\) de \(D\) un <strong>unique</strong> réel, noté \(f(x)\) (lire « \(f\) de \(x\) »).</p><ul><li>\(D\) est l'<strong>ensemble de définition</strong> de \(f\) ; on le note parfois \(D_f\).</li><li>On écrit \(f:x\longmapsto f(x)\) (lire « \(f\) est la fonction qui à \(x\) associe \(f(x)\) »).</li></ul></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-02.svg" width="428" height="97" alt="Figure du cours" loading="lazy"><figcaption id="figure-1"><strong>Figure 1 :</strong> Une fonction est une « machine » qui transforme chaque nombre \(x\) de \(D\) en un seul nombre \(f(x)\).</figcaption></figure>
+<section class="encadre definition" id="definition-2">
+<h3>Définition 2 <span>· image, antécédent</span></h3><p>Soit \(f\) une fonction définie sur \(D\), \(a\) un réel de \(D\) et \(b\) un réel. Si \(f(a)=b\), on dit que :</p><ul><li>\(b\) est <strong>l'image</strong> de \(a\) par la fonction \(f\) ;</li><li>\(a\) est <strong>un antécédent</strong> de \(b\) par la fonction \(f\).</li></ul></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-03.svg" width="555" height="200" alt="Figure du cours" loading="lazy"><figcaption id="figure-2"><strong>Figure 2 :</strong> Quelques flèches de la fonction \(f:x\longmapsto x^2+3\). De chaque nombre de \(D\) part <strong>une seule</strong> flèche.</figcaption></figure>
+<section class="encadre remarque" id="remarque-1">
+<h3>Remarque</h3><ul><li>Chaque réel \(x\) de \(D\) a <strong>une et une seule</strong> image : on dit « <em>l'</em>image de \(x\) ».</li><li>Un réel \(y\) peut avoir <strong>aucun, un ou plusieurs</strong> antécédents : on dit « <em>un</em> antécédent de \(y\) ».
+        Sur la figure <a href="#figure-2">2</a>, \(1\) n'a pas d'antécédent car \(x^2+3\geqslant 3\) pour tout réel \(x\).</li></ul></section>
+<section class="encadre methode" id="methode-1">
+<h3>Méthode <span>· calculer une image</span></h3><p>Pour calculer l'image de \(a\), on <strong>remplace</strong> \(x\) par \(a\) dans l'expression de \(f(x)\), en mettant \(a\)
+<strong>entre parenthèses</strong>, puis on calcule (en respectant les priorités).</p></section>
+<section class="encadre methode" id="methode-2">
+<h3>Méthode <span>· chercher les antécédents d'un nombre</span></h3><p>Pour trouver les antécédents de \(b\), on <strong>résout l'équation</strong> \(f(x)=b\) d'inconnue \(x\) dans \(D\).
+Les antécédents de \(b\) sont les solutions de cette équation.</p></section>
+<section class="encadre exemple" id="exemple-1">
+<h3>Exemple 1 <span>· images et antécédents</span></h3><ol><li>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2+3\). Calculer l'image de \(-2\), puis celle de \(\dfrac12\).
+        Déterminer les antécédents de \(7\), puis ceux de \(1\).</li><li>Soit \(g\) la fonction définie sur \(\R\) par \(g(x)=3x-5\). Calculer \(g(-2)\) et déterminer l'antécédent de \(7\) par \(g\).</li></ol></section>
+<section class="encadre redaction" id="redaction-1">
+<h3>Rédaction</h3><p><strong>1.</strong>  \(f(-2)=(-2)^2+3=4+3=7\)  et  \(f\left(\dfrac12\right)=\left(\dfrac12\right)^2+3=\dfrac14+\dfrac{12}{4}=\dfrac{13}{4}\).</p><p>On résout \(f(x)=7\) :  \(x^2+3=7\iff x^2=4\iff x=2\) ou \(x=-2\). Les antécédents de \(7\) sont \(-2\) et \(2\).</p><p>On résout \(f(x)=1\) :  \(x^2+3=1\iff x^2=-2\). Un carré est positif : pas de solution. \(1\) n'a pas d'antécédent.</p><p><strong>2.</strong>  \(g(-2)=3\times(-2)-5=-6-5=-11\).  
+On résout \(g(x)=7\) :  \(3x-5=7\iff 3x=12\iff x=4\). L'antécédent de \(7\) par \(g\) est \(4\).</p></section>
+<section class="encadre attention" id="attention-1">
+<h3>Attention <span>· les parenthèses autour d'un nombre négatif</span></h3><p>\((-2)^2=(-2)\times(-2)=4\), mais \(-2^2=-(2\times 2)=-4\). Sans parenthèses, on calcule \(f(-2)=-2^2+3=-1\) : c'est faux !</p></section><h3>L’ensemble de définition.</h3><p>
+Il est souvent donné par l'énoncé. Sinon, on cherche les réels \(x\) pour lesquels on <strong>peut</strong> calculer \(f(x)\) :
+on ne peut pas diviser par \(0\), ni prendre la racine carrée d'un nombre négatif.</p>
+<section class="encadre exemple" id="exemple-2">
+<h3>Exemple 2 <span>· des ensembles de définition</span></h3><ul><li><p>\(h(x)=\dfrac{3}{x-2}\) : le calcul est impossible quand \(x-2=0\), c'est-à-dire pour \(x=2\) (on dit que \(2\) est
+        une <strong>valeur interdite</strong>). On peut calculer \(h(x)\) pour tous les autres réels :</p><div class="formule">\[D_h=\Intoo{-\infty}{2}\cup\Intoo{2}{+\infty},\quad\text{que l'on note aussi } D_h=\R\setminus\{2\}
+        \]</div><p>(lire « \(\R\) privé de \(2\) »).</p></li><li>\(r(x)=\sqrt{x}\) : la racine carrée n'existe que pour \(x\geqslant 0\), donc \(D_r=\Intfo{0}{+\infty}\).</li></ul></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-04.svg" width="386" height="77" alt="Figure du cours" loading="lazy"><figcaption id="figure-3"><strong>Figure 3 :</strong> L'ensemble de définition de \(h\) : tous les réels sauf \(2\).</figcaption></figure><h3>Quatre façons de donner une fonction.</h3><p>Voici la même fonction \(f\), donnée de quatre façons.</p>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-05.svg" width="761" height="140" alt="Figure du cours" loading="lazy"><figcaption id="figure-4"><strong>Figure 4 :</strong> Une même fonction, quatre écritures. La cinquième, la courbe, est l'objet de la partie <a href="#courbe-representative">2</a>.</figcaption></figure>
+<section class="encadre remarque" id="remarque-2">
+<h3>Remarque</h3><ul><li>En Python, <code>x**2</code> signifie \(x^2\), et l'instruction <code>f(-2)</code> <strong>renvoie</strong> l'image de \(-2\), c'est-à-dire \(7\).</li><li>Un tableau de valeurs ne donne que <strong>quelques</strong> images. Il ne permet pas toujours de trouver tous les
+        antécédents d'un nombre : ici, \(-2\) est aussi un antécédent de \(7\), mais il n'est pas dans le tableau.</li></ul></section>
+<section class="encadre methode" id="methode-3">
+<h3>Méthode <span>· obtenir un tableau de valeurs en Python</span></h3><pre><code>def f(x):
+    return x**2 + 3
+
+for x in range(-2, 3):
+    print(x, f(x))</code></pre><p>La boucle donne à \(x\) les valeurs entières de \(-2\) à \(2\) (<code>range(-2, 3)</code> s'arrête <strong>avant</strong> \(3\)) et
+affiche chaque fois \(x\) et \(f(x)\) :</p><div class="centre"><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th></tr><tr><td>\(f(x)\)</td><td>\(7\)</td><td>\(4\)</td><td>\(3\)</td><td>\(4\)</td><td>\(7\)</td></tr></tbody></table></div></div><p>La calculatrice (menu « table ») fait de même.</p></section></section>
+<section class="partie partie-2" id="courbe-representative">
+<h2><span class="pastille">2</span> Courbe représentative d'une fonction</h2>
+<section class="encadre definition" id="definition-3">
+<h3>Définition 3 <span>· courbe représentative</span></h3><p>Soit \(f\) une fonction définie sur \(D\). Dans un repère du plan, la <strong>courbe représentative</strong> de \(f\), notée \(\Cf\),
+est l'ensemble des points \(M\) de coordonnées \((x\pv y)\) tels que</p><div class="formule">\[x\in D\qquad\text{et}\qquad y=f(x).\]</div><p>On dit que \(\Cf\) a pour <strong>équation</strong> \(y=f(x)\).</p></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-06.svg" width="488" height="303" alt="Figure du cours" loading="lazy"><figcaption id="figure-5"><strong>Figure 5 :</strong> La courbe \(\Cf\) d'une fonction \(f\) définie sur \(D=\Intff{-3}{4}\) : le point de \(\Cf\) d'abscisse \(x\) a pour ordonnée \(f(x)\).</figcaption></figure><p>Cette fonction \(f\), définie par sa courbe, nous servira de « fil rouge » dans tout le chapitre.</p>
+<section class="encadre remarque" id="remarque-3">
+<h3>Remarque</h3><p>Un point \(M(a\pv b)\) appartient à \(\Cf\) si, et seulement si, \(a\in D\) et \(f(a)=b\). Sur une courbe représentative,
+les <strong>abscisses</strong> sont les antécédents et les <strong>ordonnées</strong> sont les images.</p></section>
+<section class="encadre methode" id="methode-4">
+<h3>Méthode <span>· savoir si un point appartient à une courbe</span></h3><p>Pour savoir si le point \(M(a\pv b)\) appartient à \(\Cf\) : on vérifie que \(a\in D\), on <strong>calcule</strong> \(f(a)\), et on compare à \(b\).</p><ul><li>Si \(f(a)=b\), alors \(M\in\Cf\).</li><li>Si \(f(a)\neq b\), alors \(M\notin\Cf\).</li></ul></section>
+<section class="encadre exemple" id="exemple-3">
+<h3>Exemple 3 <span>· un point est-il sur la courbe ?</span></h3><p>Soit \(p\) la fonction définie sur \(\Intff{-3}{4}\) par \(p(x)=0{,}5x^2-x-3\), de courbe \(\mathscr{C}_p\).
+Les points \(A(-2\pv 1)\) et \(B(3{,}1\pv -1{,}3)\) appartiennent-ils à \(\mathscr{C}_p\) ?</p></section>
+<section class="encadre redaction" id="redaction-2">
+<h3>Rédaction</h3><ul><li>\(-2\in\Intff{-3}{4}\) et \(p(-2)=0{,}5\times(-2)^2-(-2)-3=2+2-3=1\).<br> Donc \(A(-2\pv 1)\in\mathscr{C}_p\).</li><li>\(3{,}1\in\Intff{-3}{4}\) et \(p(3{,}1)=0{,}5\times 3{,}1^2-3{,}1-3=-1{,}295\).<br>
+        Or \(-1{,}295\neq-1{,}3\), donc \(B\notin\mathscr{C}_p\).</li></ul><p>Sur la figure <a href="#figure-6">6</a>, à l'œil, \(B\) semble pourtant sur la courbe : il n'est qu'à \(0{,}005\) unité
+en dessous. <strong>Seul le calcul permet de conclure.</strong></p>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-07.svg" width="228" height="241" alt="Figure du cours" loading="lazy"><figcaption id="figure-6"><strong>Figure 6 :</strong> \(A\in\mathscr{C}_p\), mais \(B\notin\mathscr{C}_p\).</figcaption></figure></section>
+<section class="encadre methode" id="methode-5">
+<h3>Méthode <span>· lire une image et des antécédents sur une courbe</span></h3><ul><li><strong>Image de \(a\)</strong> : on part de \(a\) sur l'axe des abscisses, on monte (ou on descend) <strong>verticalement</strong>
+        jusqu'à la courbe, puis on lit l'ordonnée du point obtenu.</li><li><strong>Antécédents de \(b\)</strong> : on part de \(b\) sur l'axe des ordonnées, on trace la droite <strong>horizontale</strong>
+        passant par ce point, puis on lit les abscisses de <strong>tous</strong> les points où elle coupe la courbe.</li></ul></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-08.svg" width="279" height="232" alt="Figure du cours" loading="lazy"> 
+<img class="figure-source" src="figures-cours/figure-09.svg" width="280" height="232" alt="Figure du cours" loading="lazy"><figcaption id="figure-7"><strong>Figure 7 :</strong> À gauche : \(f(2)=-1\) et \(f(-1)=2\).  À droite : les antécédents de \(1\) par \(f\) sont \(-2\), \(0\) et \(3\).</figcaption></figure>
+<section class="encadre attention" id="attention-2">
+<h3>Attention <span>· une lecture graphique est approchée</span></h3><p>Une lecture graphique dépend de la précision du dessin : elle donne en général des <strong>valeurs approchées</strong>.
+Quand on connaît l'expression de \(f(x)\), on peut vérifier (ou obtenir les valeurs exactes) par le calcul.</p></section>
+<section class="encadre proposition" id="proposition-1">
+<h3>Proposition 4 <span>· intersection avec les axes</span></h3><p>Soit \(f\) une fonction définie sur \(D\) et \(\Cf\) sa courbe représentative.</p><ul><li>Si \(0\in D\), \(\Cf\) coupe l'axe des ordonnées en un seul point : le point de coordonnées \(\big(0\pv f(0)\big)\).</li><li>Les points d'intersection de \(\Cf\) et de l'axe des abscisses ont pour abscisses les antécédents de \(0\),
+        c'est-à-dire les solutions de l'équation \(f(x)=0\).</li></ul></section>
+<section class="encadre preuvep" id="preuvep-1">
+<h3>Preuve</h3><ul><li>Les points de l'axe des ordonnées sont les points d'abscisse \(0\). Le seul point de \(\Cf\) d'abscisse \(0\)
+        est le point \(\big(0\pv f(0)\big)\), car \(0\) a une seule image.</li><li>Les points de l'axe des abscisses sont les points d'ordonnée \(0\). Le point \((x\pv 0)\) est sur \(\Cf\) si, et
+        seulement si, \(x\in D\) et \(f(x)=0\).</li></ul></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-10.svg" width="295" height="245" alt="Figure du cours" loading="lazy"><figcaption id="figure-8"><strong>Figure 8 :</strong> \(\Cf\) coupe l'axe des ordonnées en \((0\pv 1)\) et l'axe des abscisses en trois points :
+l'équation \(f(x)=0\) a trois solutions : \(x_1\approx-2{,}6\), \(x_2\approx 0{,}8\) et \(x_3\approx 2{,}6\).</figcaption></figure>
+<section class="encadre methode" id="methode-6">
+<h3>Méthode <span>· tracer une courbe à partir d'un tableau de valeurs</span></h3><p>On calcule un tableau de valeurs (calculatrice ou Python), on place les points obtenus, puis on les relie
+<strong>à main levée</strong> par une courbe « lisse », sans règle (sauf si l'on sait que la courbe est une droite).
+Plus on calcule de points, plus le tracé est précis.</p></section>
+<section class="encadre exemple" id="exemple-4">
+<h3>Exemple 4 <span>· tracer la courbe de \(q:x\longmapsto x^2-2x-3\) sur \(\Intff{-2}{4}\)</span></h3><div class="centre"><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th><th>\(4\)</th></tr><tr><td>\(q(x)\)</td><td>\(5\)</td><td>\(0\)</td><td>\(-3\)</td><td>\(-4\)</td><td>\(-3\)</td><td>\(0\)</td><td>\(5\)</td></tr></tbody></table></div></div></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-11.svg" width="185" height="227" alt="Figure du cours" loading="lazy">
+<img class="figure-source" src="figures-cours/figure-12.svg" width="215" height="227" alt="Figure du cours" loading="lazy">
+<img class="figure-source" src="figures-cours/figure-13.svg" width="185" height="225" alt="Figure du cours" loading="lazy"><figcaption id="figure-9"><strong>Figure 9 :</strong> La courbe d'une fonction qui n'est pas affine « s'arrondit » entre les points : on ne la trace pas à la règle.</figcaption></figure></section>
+<section class="partie partie-3" id="equations">
+<h2><span class="pastille">3</span> Résolution graphique d'équations</h2>
+<section class="encadre definition" id="definition-4">
+<h3>Définition 5 <span>· résoudre une équation, une inéquation</span></h3><p><strong>Résoudre</strong> dans \(D\) une équation (ou une inéquation) d'inconnue \(x\), c'est trouver <strong>tous</strong> les réels \(x\)
+de \(D\) qui la vérifient. Ces réels sont les <strong>solutions</strong> ; leur ensemble est souvent noté \(S\).
+S'il n'y a aucune solution, on écrit \(S=\varnothing\) (l'ensemble vide).</p></section><p>Soit \(k\) un réel. Les points d'ordonnée \(k\) forment une droite parallèle à l'axe des abscisses : on dit que c'est
+la <strong>droite d'équation \(y=k\)</strong>.</p>
+<section class="encadre proposition" id="proposition-2">
+<h3>Proposition 6 <span>· équation \(f(x)=k\)</span></h3><p>Les solutions de l'équation \(f(x)=k\) sont les <strong>abscisses des points d'intersection</strong> de la courbe \(\Cf\) et de la
+droite d'équation \(y=k\).</p></section>
+<section class="encadre preuvep" id="preuvep-2">
+<h3>Preuve</h3><p>Un réel \(x\) de \(D\) est solution de \(f(x)=k\) si, et seulement si, le point \(\big(x\pv f(x)\big)\) de \(\Cf\) a pour ordonnée \(k\),
+c'est-à-dire s'il est aussi sur la droite d'équation \(y=k\).</p></section>
+<section class="encadre exemple" id="exemple-5">
+<h3>Exemple 5 <span>· résoudre graphiquement \(f(x)=k\)</span></h3><p>Avec la fonction \(f\) du fil rouge (figure <a href="#figure-5">5</a>), résoudre graphiquement les équations
+ \(f(x)=-1\),  \(f(x)=2\)  et  \(f(x)=5\).</p></section>
+<section class="encadre redaction" id="redaction-3">
+<h3>Rédaction</h3><p>On trace les droites d'équations \(y=-1\), \(y=2\) et \(y=5\) (figure <a href="#figure-10">10</a>).</p><ul><li>La droite d'équation \(y=-1\) coupe \(\Cf\) en deux points, d'abscisses \(-3\) et \(2\) : \ \(S=\{-3\pv 2\}\).</li><li>La droite d'équation \(y=2\) coupe \(\Cf\) en deux points, d'abscisses \(-1\) et environ \(3{,}4\) :
+        \ \(S=\{-1\pv \alpha\}\) avec \(\alpha\approx 3{,}4\).</li><li>La droite d'équation \(y=5\) ne coupe pas \(\Cf\) : \ \(S=\varnothing\).</li></ul>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-14.svg" width="348" height="289" alt="Figure du cours" loading="lazy"><figcaption id="figure-10"><strong>Figure 10 :</strong> Trois droites horizontales.</figcaption></figure></section>
+<section class="encadre remarque" id="remarque-4">
+<h3>Remarque</h3><p>En \(-1\), la droite d'équation \(y=2\) « touche » la courbe sans la traverser : c'est quand même un point
+d'intersection, donc \(-1\) est bien une solution. La solution \(\alpha\), elle, n'est connue que de façon approchée.</p></section>
+<section class="encadre proposition" id="proposition-3">
+<h3>Proposition 7 <span>· équation \(f(x)=g(x)\)</span></h3><p>Soient \(f\) et \(g\) deux fonctions définies sur \(D\), de courbes \(\Cf\) et \(\Cg\). Les solutions de l'équation \(f(x)=g(x)\)
+sont les <strong>abscisses des points d'intersection</strong> des courbes \(\Cf\) et \(\Cg\).</p></section>
+<section class="encadre preuvep" id="preuvep-3">
+<h3>Preuve</h3><p>Un réel \(x\) de \(D\) est solution de \(f(x)=g(x)\) si, et seulement si, les points \(\big(x\pv f(x)\big)\) de \(\Cf\) et
+\(\big(x\pv g(x)\big)\) de \(\Cg\) ont la même ordonnée. Comme ils ont aussi la même abscisse, c'est le même point :
+il est sur les deux courbes.</p></section>
+<section class="encadre exemple" id="exemple-6">
+<h3>Exemple 6 <span>· résoudre graphiquement \(f(x)=g(x)\)</span></h3><p>On considère les fonctions \(u\) et \(v\) définies sur \(\Intff{-2}{2{,}5}\) par \(u(x)=x^2-1\) et \(v(x)=x+1\).
+Résoudre graphiquement l'équation \(u(x)=v(x)\), puis vérifier par le calcul.</p></section>
+<section class="encadre redaction" id="redaction-4">
+<h3>Rédaction</h3><p>Les courbes \(\mathscr{C}_u\) et \(\mathscr{C}_v\) se coupent en deux points, d'abscisses \(-1\) et \(2\) (figure <a href="#figure-11">11</a>).
+Donc</p><div class="formule">\[S=\{-1\pv 2\}.\]</div><p><strong>Vérification.</strong> \(u(-1)=(-1)^2-1=0\) et \(v(-1)=-1+1=0\) : on a bien \(u(-1)=v(-1)\).<br>
+\(u(2)=2^2-1=3\) et \(v(2)=2+1=3\) : on a bien \(u(2)=v(2)\).</p>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-15.svg" width="219" height="220" alt="Figure du cours" loading="lazy"><figcaption id="figure-11"><strong>Figure 11 :</strong> Deux points d'intersection.</figcaption></figure></section></section>
+<section class="partie partie-4" id="inequations">
+<h2><span class="pastille">4</span> Résolution graphique d'inéquations</h2>
+<section class="encadre proposition" id="proposition-4">
+<h3>Proposition 8 <span>· inéquation \(f(x)&lt;k\)</span></h3><p>Les solutions de l'inéquation \(f(x)&lt;k\) sont les <strong>abscisses des points de \(\Cf\) situés strictement en dessous</strong>
+de la droite d'équation \(y=k\).</p><p>De même, les solutions de \(f(x)&gt;k\) sont les abscisses des points de \(\Cf\) situés strictement au-dessus de cette droite.
+Pour \(f(x)\leqslant k\) et \(f(x)\geqslant k\), on ajoute les points d'intersection.</p></section>
+<section class="encadre preuvep" id="preuvep-4">
+<h3>Preuve</h3><p>Soit \(x\) un réel de \(D\). Les points \(M\big(x\pv f(x)\big)\) de \(\Cf\) et \(P(x\pv k)\) de la droite ont la même abscisse :
+\(M\) est sur la verticale de \(P\). Il est strictement en dessous de \(P\) si, et seulement si, son ordonnée est plus
+petite : \(f(x)&lt;k\).</p></section>
+<section class="encadre methode" id="methode-7">
+<h3>Méthode <span>· résoudre graphiquement une inéquation \(f(x)&lt;k\)</span></h3><ol><li>On trace la droite d'équation \(y=k\) et on repère ses points d'intersection avec \(\Cf\).</li><li>On repasse en couleur les morceaux de \(\Cf\) situés <strong>en dessous</strong> de la droite.</li><li>On « projette » ces morceaux sur l'axe des abscisses et on écrit l'ensemble obtenu avec des intervalles.</li></ol></section>
+<section class="encadre exemple" id="exemple-7">
+<h3>Exemple 7 <span>· résoudre graphiquement \(f(x)&lt;k\)</span></h3><p>Avec la fonction \(f\) du fil rouge, résoudre graphiquement  \(f(x)&lt;1\)  puis  \(f(x)\geqslant 1\).</p></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-16.svg" width="385" height="254" alt="Figure du cours" loading="lazy"><figcaption id="figure-12"><strong>Figure 12 :</strong> En orange, les points de \(\Cf\) strictement en dessous de la droite d'équation \(y=1\) ; en violet, leurs abscisses.</figcaption></figure>
+<section class="encadre redaction" id="redaction-5">
+<h3>Rédaction</h3><p>Les points de \(\Cf\) strictement en dessous de la droite d'équation \(y=1\) ont pour abscisses les réels de
+\(\Intfo{-3}{-2}\) et de \(\Intoo{0}{3}\) (figure <a href="#figure-12">12</a>). Donc l'ensemble des solutions de \(f(x)&lt;1\) est</p><div class="formule">\[S=\Intfo{-3}{-2}\cup\Intoo{0}{3}.\]</div><p>Les solutions de \(f(x)\geqslant 1\) sont les autres réels de \(D\) (points sur la droite ou au-dessus) :</p><div class="formule">\[S=\Intff{-2}{0}\cup\Intff{3}{4}.\]</div></section>
+<section class="encadre attention" id="attention-3">
+<h3>Attention <span>· bien choisir les crochets</span></h3><ul><li>Avec une inégalité <strong>stricte</strong> (\(&lt;\) ou \(&gt;\)), les abscisses des points d'intersection ne sont pas solutions :
+        crochets <strong>ouverts</strong>. Avec \(\leqslant\) ou \(\geqslant\), elles sont solutions : crochets <strong>fermés</strong>.</li><li>Aux bornes de \(D\), on regarde si la borne appartient à \(D\) et si elle vérifie l'inéquation : ici \(f(-3)=-1&lt;1\),
+        donc \(-3\) est solution et le crochet est fermé en \(-3\).</li></ul></section>
+<section class="encadre proposition" id="proposition-5">
+<h3>Proposition 9 <span>· inéquation \(f(x)\leqslant g(x)\)</span></h3><p>Soient \(f\) et \(g\) deux fonctions définies sur \(D\). Les solutions de l'inéquation \(f(x)\leqslant g(x)\) sont les
+<strong>abscisses des points de \(\Cf\) situés en dessous de \(\Cg\)</strong> (ou sur \(\Cg\)).
+Pour \(f(x)&lt;g(x)\), on exclut les points d'intersection.</p></section>
+<section class="encadre preuvep" id="preuvep-5">
+<h3>Preuve</h3><p>Soit \(x\) un réel de \(D\). Les points \(\big(x\pv f(x)\big)\) de \(\Cf\) et \(\big(x\pv g(x)\big)\) de \(\Cg\) sont sur une même
+verticale. Le premier est en dessous du second (ou confondu avec lui) si, et seulement si, \(f(x)\leqslant g(x)\).</p></section>
+<section class="encadre exemple" id="exemple-8">
+<h3>Exemple 8 <span>· résoudre graphiquement \(f(x)\leqslant g(x)\)</span></h3><p>Avec les fonctions \(u\) et \(v\) de l'exemple <a href="#exemple-6">6</a>, résoudre graphiquement \(u(x)\leqslant v(x)\), puis \(u(x)&gt;v(x)\).</p></section>
+<section class="encadre redaction" id="redaction-6">
+<h3>Rédaction</h3><p><strong>1.</strong>  \(\mathscr{C}_u\) est en dessous de \(\mathscr{C}_v\) (ou la coupe) entre les abscisses \(-1\) et \(2\)
+(figure <a href="#figure-13">13</a>) :</p><div class="formule">\[S=\Intff{-1}{2}.\]</div><p><strong>2.</strong>  \(\mathscr{C}_u\) est strictement au-dessus de \(\mathscr{C}_v\) pour les autres réels de \(D=\Intff{-2}{2{,}5}\) :</p><div class="formule">\[S=\Intfo{-2}{-1}\cup\Intof{2}{2{,}5}.\]</div>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-17.svg" width="219" height="220" alt="Figure du cours" loading="lazy"><figcaption id="figure-13"><strong>Figure 13 :</strong> \(\mathscr{C}_u\) sous \(\mathscr{C}_v\) : \(x\in\Intff{-1}{2}\).</figcaption></figure></section>
+<section class="encadre remarque" id="remarque-5">
+<h3>Remarque</h3><p>Résoudre \(f(x)&gt;0\), c'est chercher les abscisses des points de \(\Cf\) situés strictement <strong>au-dessus de l'axe des
+abscisses</strong> (qui est la droite d'équation \(y=0\)). Avec la fonction \(q\) de l'exemple <a href="#exemple-4">4</a> (figure <a href="#figure-14">14</a>) :
+\(q(x)&gt;0\) pour \(x\in\Intfo{-2}{-1}\cup\Intof{3}{4}\) et \(q(x)&lt;0\) pour \(x\in\Intoo{-1}{3}\).</p></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-18.svg" width="220" height="186" alt="Figure du cours" loading="lazy"><figcaption id="figure-14"><strong>Figure 14 :</strong> Le signe de \(q(x)\) se lit sur la position de \(\mathscr{C}_q\) par rapport à l'axe des abscisses.</figcaption></figure>
+<section class="encadre exemple" id="exemple-9">
+<h3>Exemple 9 <span>· dans un contexte : la température d'une journée d'été</span></h3><p>La courbe ci-dessous représente la température \(T(t)\), en degrés Celsius, relevée à Strasbourg au cours d'une journée
+d'été, en fonction de l'heure \(t\) (en heures, \(t\in\Intff{0}{24}\)).</p><ol><li>Quelle est la température à \(16\) h ?</li><li>Résoudre graphiquement \(T(t)=20\), puis \(T(t)\geqslant 25\). Interpréter.</li></ol></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-19.svg" width="690" height="304" alt="Figure du cours" loading="lazy"><figcaption id="figure-15"><strong>Figure 15 :</strong> La température au cours de la journée. En orange : \(T(t)\geqslant 25\), de \(12\) h à \(19\) h.</figcaption></figure>
+<section class="encadre redaction" id="redaction-7">
+<h3>Rédaction</h3><p><strong>1.</strong>  On lit \(T(16)=28\) : à \(16\) h, il fait \(28\) °C (c'est la température la plus élevée de la journée).</p><p><strong>2.</strong>  La droite d'équation \(T=20\) coupe la courbe en deux points, d'abscisses environ \(10\) et \(22\) :
+\(S\approx\{10\pv 22\}\). Il fait \(20\) °C vers \(10\) h et vers \(22\) h.</p><p>Les points de la courbe situés sur ou au-dessus de la droite d'équation \(T=25\) ont pour abscisses les réels de
+\(\Intff{12}{19}\) : \(S=\Intff{12}{19}\). Il fait au moins \(25\) °C de \(12\) h à \(19\) h, soit pendant \(7\) heures.</p></section></section>
+<section class="partie partie-5" id="memo">
+<h2><span class="pastille">5</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre retenir">
+<h3>À retenir</h3><ul class="memo-retenir"><li>Chaque \(x\) de \(D\) a <strong>une seule</strong> image \(f(x)\) ; un réel a \(0\), \(1\) ou plusieurs antécédents.</li><li>Image : on calcule \(f(a)\). Antécédents de \(b\) : on résout \(f(x)=b\).</li><li>\(M(a\pv b)\in\Cf\iff a\in D\) et \(f(a)=b\).</li><li>Sur \(\Cf\) : abscisse = antécédent, ordonnée = image.</li><li>\(f(x)=k\) : abscisses des points communs à \(\Cf\) et à la droite \(y=k\).</li><li>\(f(x)=g(x)\) : abscisses des points communs à \(\Cf\) et \(\Cg\).</li><li>\(f(x)&lt;k\) : \(\Cf\) strictement sous la droite \(y=k\) ; \(f(x)\leqslant g(x)\) : \(\Cf\) sous \(\Cg\).</li></ul></section>
+<section class="encadre attention">
+<h3>Erreurs à éviter</h3><ul class="memo-erreurs"><li><strong>Oublier les parenthèses</strong> : \(f(-2)=(-2)^2+3\), pas \(-2^2+3\).</li><li><strong>Dire « l'antécédent »</strong> : il peut y en avoir plusieurs, ou aucun.</li><li><strong>Conclure à l'œil</strong> qu'un point est sur une courbe : on calcule.</li><li><strong>Oublier une solution</strong> : on lit <strong>tous</strong> les points d'intersection.</li><li><strong>Donner des ordonnées</strong> comme solutions : les solutions se lisent sur l'axe des abscisses.</li><li><strong>Se tromper de crochets</strong> : ouverts pour \(&lt;\), fermés pour \(\leqslant\) ; regarder les bornes de \(D\).</li><li><strong>Relier les points à la règle</strong> quand la fonction n'est pas affine.</li></ul></section>
+</div>
+</section>
+    </div>
+  </div>
+  <footer>
+    <span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+  </footer>
+  <a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</main>
+</body>
+</html>

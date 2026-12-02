@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <link rel="icon" href="data:,">
+  <title>Chapitre 9 — Géométrie plane et repérage · Fiche d’exercices</title>
+  <style>
+:root{--numero-sur-accent:#fff;color-scheme:light dark;--fond:#eaf0f5;--page:#fff;--texte:#182333;--liens:#194781;--bleu:#194582;--ligne:#afc2db;--badge:#194582;--encart:#f1f6fc;--sep:#dce4ed;--orange:#9b4508;--orange-fond:#fbf2e8;--nav:#dceaff;--nav-texte:#132f55}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.1rem/1.63 var(--police-chapitre)}main{max-width:57rem;margin:auto;background:var(--page);min-height:100vh;padding:clamp(.85rem,4vw,2.5rem)}
+.bandeau{border-radius:1rem;background:#173861;color:white;padding:clamp(1.15rem,4vw,2.35rem);font-family:var(--police-chapitre)}.niveau{font-size:.85rem;margin:0;color:#d7e9ff;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(1.75rem,5vw,3.05rem);line-height:1.13;margin:.35rem 0 1.15rem;letter-spacing:-.035em}.actions{display:flex;flex-wrap:wrap;gap:.55rem}.actions a{display:inline-flex;align-items:center;padding:.47rem .78rem;min-height:2.75rem;background:var(--nav);color:var(--nav-texte);text-decoration:none;border:1px solid transparent;border-radius:.52rem;font-size:.9rem;font-weight:720;line-height:1.25}.actions a:hover{background:white;border-color:#8bb7e8}.actions a.pdf{background:transparent;color:white;border-color:#9bb9de}.actions a.pdf:hover{background:#244e7f}
+a{color:var(--liens)}a:focus-visible{outline:3px solid #b96317;outline-offset:3px}
+.partie{--accent:var(--bleu);margin-top:1.85rem}.autonomie{--accent:#13676a}.plus-loin{--accent:var(--orange)}.reponses{--accent:#65478a}
+h2,h3,h4{font-family:var(--police-chapitre);line-height:1.25;scroll-margin-top:1rem}h2{color:var(--accent);border-bottom:3px solid currentColor;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;font-size:clamp(1.27rem,3vw,1.75rem);margin:0 0 1.15rem}h2 span:first-child{background:var(--accent);color:white;border-radius:.33rem;padding:.25rem .53rem;font-size:.8em;color:var(--numero-sur-accent)}
+h3{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .6rem;font-size:1.12rem;color:var(--bleu);margin:0 0 .58rem}.numero,.activite h3 span{background:var(--badge);color:white;border-radius:.26rem;padding:.22rem .47rem;font-size:.85em}.rocket{color:var(--orange);font-size:.8em;letter-spacing:.13em}
+.activite h3,.activite h4{color:var(--orange)}.activite h3 span{background:#a3480c}.activite h4{font-size:1.03rem;margin:1.05rem 0 .35rem}.exercice,.activite{padding:1rem 0;border-bottom:1px solid var(--sep);scroll-margin-top:1rem}.activite{padding-top:.35rem}
+.renvoi{background:color-mix(in srgb,var(--accent-cours) 8%,var(--page));border:1px solid color-mix(in srgb,var(--accent-cours) 35%,var(--page));border-left:.25rem solid var(--accent-cours);padding:.55rem .82rem;margin:1rem 0 .4rem;border-radius:.42rem}.renvoi strong{font:750 .92rem/1.2 var(--police-chapitre);color:var(--accent-cours)}.renvoi div{font-size:1rem}.renvoi span{white-space:normal}
+ol,ul{margin:.48rem 0 .55rem;padding-inline-start:1.65em}li+li{margin-top:.3rem}.tasks{display:grid;grid-template-columns:repeat(var(--colonnes,1),minmax(0,1fr));gap:.35rem 1.45rem}.tasks li+li{margin:0}.tasks .large{grid-column:1/-1}.figure{margin:.8rem auto;max-width:min(var(--figure-width),100%);text-align:center}.figure img,.figure svg{display:block;width:100%;height:auto;background:#fff;border-radius:.3rem}.figures{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.35rem}.figures .figure{margin:.6rem 0;max-width:min(var(--figure-width),46%)}.definitions{position:absolute;width:0;height:0;overflow:hidden}
+.math-display{overflow-x:auto}mjx-container[jax="SVG"]:not([display]){display:inline-block;max-width:100%}mjx-container[jax="SVG"]:not([display])>svg{max-width:100%;height:auto}.reponse{margin:.55rem 0}.reponse a{font:750 .91rem var(--police-chapitre)}.credits{font: .86rem/1.5 var(--police-chapitre);border-top:1px solid var(--sep);padding-top:1rem;margin-top:1.5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+@media(max-width:38rem){.tasks{grid-template-columns:repeat(min(var(--colonnes,1),2),minmax(0,1fr))}.actions a{font-size:.85rem}body{font-size:1.02rem}}
+@media(max-width:29rem){.tasks{display:block}.tasks li+li{margin-top:.3rem}}
+
+:root[data-theme="sombre"]{--numero-sur-accent:#152338;color-scheme:dark;--fond:#131a25;--page:#1a2330;--texte:#edf2fa;--liens:#a9cefb;--bleu:#a7cdfc;--ligne:#4c637e;--badge:#254e81;--encart:#233247;--sep:#36455a;--orange:#ffb77f}
+[data-theme="sombre"] .autonomie{--accent:#80cbd0}
+[data-theme="sombre"] .reponses{--accent:#c8b1ee}
+:root[data-theme="clair"]{color-scheme:light}
+.bandeau{padding:clamp(.65rem,2.2vw,1.3rem) clamp(.8rem,3vw,1.55rem)}
+.bandeau h1{font-size:clamp(1.35rem,4vw,2.35rem);margin:.18rem 0 .55rem}
+.actions button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;padding:.44rem .68rem;border:1px solid #9bb9de;border-radius:.52rem;background:#244e7f;color:white;font-family:var(--police-chapitre);font-size:.9rem;font-weight:720;line-height:1.25}
+.actions button:hover{background:#32639b}
+.actions button[aria-pressed="true"]{background:#dceaff;color:#132f55;border-color:#dceaff;box-shadow:inset 0 0 0 2px #32639b}
+.actions button:focus-visible{outline:3px solid #ffd090;outline-offset:3px}
+@media(max-width:38rem){.bandeau .niveau{font-size:.7rem;letter-spacing:.04em}.actions{gap:.32rem}.actions a,.actions button{padding:.32rem .48rem;font-size:.79rem;min-height:2.35rem}}
+@media print{body,main{background:white;color:black}.bandeau{background:white;color:#172c4a;padding:0}.niveau{color:#172c4a}.actions{display:none}.figures,.figure,h3,h2{break-inside:avoid}h2,h3{break-after:avoid}}
+
+.indices { margin-top: .8rem; font-size: .98rem; }
+.indices details { border: 1px solid var(--ligne); border-radius: .48rem; background: var(--encart); }
+.indices summary { cursor: pointer; padding: .43rem .7rem; color: var(--bleu); font: 650 .88rem/1.4 var(--police-chapitre); }
+.indice-contenu { padding: 0 .55rem .5rem; }
+.indice-contenu > p { margin: .15rem .15rem .4rem; }
+.indice-contenu details { background: var(--page); }
+.sommaire .sommaire-numero { border-radius: .33rem; color: var(--numero-sur-accent); }
+.actions .lien-cours { background: #f2e0f7; color: var(--couleur-cours); }
+.actions .lien-cours:hover { background: #fff; border-color: #f2e0f7; }
+.renvoi a { display: inline-flex; align-items: center; gap: .55rem; margin-top: .35rem; min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid color-mix(in srgb, var(--accent-cours) 50%, var(--page)); border-radius: .5rem; background: var(--page); color: var(--accent-cours); font-weight: 700; }
+.renvoi a:hover { border-color: var(--accent-cours); background: color-mix(in srgb, var(--accent-cours) 13%, var(--page)); }
+.renvoi-icone { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; flex: none; border-radius: .25rem; background: var(--accent-cours); color: var(--page); text-decoration: none; }
+</style>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <style>
+    .bandeau .titre {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .bandeau .titre img {max-width:22%;height:auto;border-radius:.25rem}
+    .actions .icone-nouvel-onglet {margin-inline-start:.35rem}
+    .paragraphe {display:block;height:.5rem}
+    .petites-capitales {font-variant:small-caps}
+    .formule, pre {max-width:100%;overflow-x:auto}
+    .contenu-chapitre {min-width:0;overflow-x:clip}
+    mjx-container[jax="SVG"]:not([display]) {display:inline-block;max-width:100%}
+    mjx-container[jax="SVG"]:not([display]) > svg {max-width:100%;height:auto}
+    mjx-assistive-mml {contain:strict}
+    pre {padding:.65rem;background:var(--fond);border:1px solid var(--ligne);border-radius:.35rem}
+    figure {margin:.7rem auto;text-align:center}
+    figure img {max-width:100%;height:auto;background:white;border-radius:.25rem}
+    figcaption {font-size:.9rem}
+    ol ol {list-style-type:lower-alpha}
+    .proportion {display:inline-table;vertical-align:middle;border-collapse:collapse;margin:.15rem .65rem .5rem 0}
+    .proportion caption {text-align:left;font-weight:bold}
+    .proportion td,.proportion th {border:1px solid var(--ligne);min-width:2rem;padding:.1rem .42rem;text-align:center}
+    .sommaire a.autonomie .sommaire-numero,.sommaire a.plus-loin .sommaire-numero,.sommaire a.reponses .sommaire-numero {background:var(--accent);border-color:var(--accent);color:var(--numero-sur-accent)}
+    .sommaire a:is(.autonomie,.plus-loin,.reponses) {color:var(--accent);border-color:var(--accent)}
+    @media(max-width:35rem) {.indices .indice-contenu {padding-inline:.4rem}.tasks {display:block}}
+  </style>
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {tex: {macros: {"vecteur": ["\\overrightarrow{#1}", 1], "pv": "\\:;\\,", "norme": ["\\left\\lVert #1\\right\\rVert", 1], "coord": ["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "dt": ["\\det\\left(#1,#2\\right)", 2], "vi": "\\vec{\\imath}", "vj": "\\vec{\\jmath}", "oij": "(O\\,;\\vec{\\imath},\\vec{\\jmath}\\,)", "R": "\\mathbb R", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, svg: {fontCache: 'global'}};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 9 · <strong>Fiche d’exercices</strong></p><h1>Géométrie plane et repérage</h1></div>
+    <img src="figures-exercices/figure-00.svg" width="134" alt="Segment AB et son milieu M">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="../index.html">Seconde</a>
+    <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html" class="lien-cours" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span>Sommaire</span></summary>
+    <ol><li><a href="#au-fil-du-cours" class=""><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li><a href="#autonomie" class="autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li><a href="#pour-aller-plus-loin" class="plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin&emsp;<span class="rocket" role="img" aria-label="1 fusée">🚀</span></span></a></li>
+<li><a href="#reponses" class="reponses"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie "><h2 id="au-fil-du-cours"><span>1</span> Au fil du cours</h2>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Révisions : proportionnalité et vecteurs</h3>
+<h4>Partie A. Tableaux de proportionnalité</h4>
+<ol><li>Indiquer si les tableaux ci-dessous sont des tableaux de proportionnalité.<span class="paragraphe"></span>
+  <span class="paragraphe"></span>
+  <table class="proportion"><caption>a.</caption><tbody><tr><th scope="row">x</th><td>\(2\)</td><td>\(3\)</td></tr><tr><th scope="row">y</th><td>\(6\)</td><td>\(9\)</td></tr></tbody></table><table class="proportion"><caption>b.</caption><tbody><tr><th scope="row">x</th><td>\(9\)</td><td>\(11\)</td></tr><tr><th scope="row">y</th><td>\(10\)</td><td>\(12\)</td></tr></tbody></table><table class="proportion"><caption>c.</caption><tbody><tr><th scope="row">x</th><td>\(-3\)</td><td>\(-9\)</td></tr><tr><th scope="row">y</th><td>\(2\)</td><td>\(6\)</td></tr></tbody></table>
+  <span class="paragraphe"></span></li><li>Compléter les tableaux ci-dessous afin qu&#x27;ils soient des tableaux de
+  proportionnalité.<span class="paragraphe"></span><span class="paragraphe"></span>
+  <table class="proportion"><caption>a.</caption><tbody><tr><th scope="row">x</th><td>\(2\)</td><td>\(5\)</td></tr><tr><th scope="row">y</th><td>\(-4\)</td><td>\(\ldots\)</td></tr></tbody></table><table class="proportion"><caption>b.</caption><tbody><tr><th scope="row">x</th><td>\(3\)</td><td>\(\ldots\)</td></tr><tr><th scope="row">y</th><td>\(4\)</td><td>\(8\)</td></tr></tbody></table>
+  <table class="proportion"><caption>c.</caption><tbody><tr><th scope="row">x</th><td>\(\ldots\)</td><td>\(5\)</td></tr><tr><th scope="row">y</th><td>\(3\)</td><td>\(7{,}5\)</td></tr></tbody></table>
+  <span class="paragraphe"></span></li><li>Chacun des tableaux ci-dessous est un tableau de proportionnalité. Calculer le
+  coefficient de proportionnalité, noté \(k\) (tel que \(y=kx\)).<span class="paragraphe"></span><span class="paragraphe"></span>
+  <table class="proportion"><caption>a.</caption><tbody><tr><th scope="row">x</th><td>\(2\)</td><td>\(3\)</td></tr><tr><th scope="row">y</th><td>\(7\)</td><td>\(10{,}5\)</td></tr></tbody></table><table class="proportion"><caption>b.</caption><tbody><tr><th scope="row">x</th><td>\(-3\)</td><td>\(10\)</td></tr><tr><th scope="row">y</th><td>\(2{,}4\)</td><td>\(-8\)</td></tr></tbody></table>
+  <table class="proportion"><caption>c.</caption><tbody><tr><th scope="row">x</th><td>\(0{,}3\)</td><td>\(1{,}5\)</td></tr><tr><th scope="row">y</th><td>\(4{,}2\)</td><td>\(21\)</td></tr></tbody></table></li></ol>
+
+<span class="paragraphe"></span><h4>Partie B. Revoir les vecteurs</h4>
+
+<ol><li>Recopier et compléter chacune des égalités suivantes avec la lettre qui convient.
+  <ol type="a" class="tasks" style="--colonnes:2"><li>\(\vecteur{LW}=\vecteur{C\ldots}\)</li><li>\(\vecteur{FO}+\vecteur{UN}=\vecteur{R\ldots}\)</li><li>\(\vecteur{P\ldots}=-\dfrac23\vecteur{IL}\)</li><li>\(\vecteur{A\ldots}=3\vecteur{AB}+2\vecteur{AG}\)</li><li>\(\vecteur{Q\ldots}=-\vecteur{AB}-2\vecteur{AG}\)</li><li>\(\vecteur{H\ldots}=\dfrac12\vecteur{UK}\)</li></ol></li><li><strong>Vrai ou faux ?</strong> Pour chaque affirmation, préciser si elle est vraie ou
+  fausse.
+  <ol type="a"><li>Les vecteurs \(\vecteur{BI}\) et \(\vecteur{VA}\) sont colinéaires.</li><li>Les vecteurs \(\vecteur{PE}\) et \(\vecteur{TC}\) sont colinéaires.</li><li>Les vecteurs \(\vecteur{UG}\) et \(\vecteur{CX}\) sont colinéaires.</li></ol></li></ol>
+
+
+
+
+<figure><img src="figures-exercices/figure-01.svg" width="210" alt="Quadrillage portant les points A à X"></figure>
+
+</article>
+
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Repère, coordonnées d&#x27;un point, d&#x27;un vecteur (déf.&nbsp;1 à prop.&nbsp;7)</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:repere" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:vecteurs" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> </h3>
+Dans un repère orthonormé \(\oij\), on donne les points \(A(3\pv2)\) et \(B(-4\pv2)\).
+<ol><li>Faire une figure.</li><li>Représenter :
+  <ol type="a"><li>un vecteur \(\vec u\) d&#x27;origine \(O\) et de coordonnées \(\coord{1}{-3}\) ;</li><li>un vecteur \(\vec v\) d&#x27;origine \(A\) et de coordonnées \(\coord{-1}{3}\).</li></ol></li><li>Placer les points \(C\) et \(D\) tels que \(\vecteur{AC}\coord{3}{1}\) et
+  \(\vecteur{BD}\coord{3}{-1}\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> </h3>
+Lire les coordonnées de tous les vecteurs tracés sur la figure ci-dessous.
+
+<figure><img src="figures-exercices/figure-02.svg" width="248" alt="Vecteurs u₁ à u₅ dans un repère"></figure>
+
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> </h3>
+Lire graphiquement les coordonnées des vecteurs dans le repère \(\oij\) de la figure.
+
+<figure><img src="figures-exercices/figure-03.svg" width="209" alt="Vecteurs z, v, u et w dans un repère"></figure>
+
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> </h3>
+\(ABCD\) et \(ADEF\) sont deux carrés.
+
+<figure><img src="figures-exercices/figure-04.svg" width="118" alt="Deux carrés accolés ABCD et ADEF"></figure>
+
+<ol><li>On se place dans le repère \(\big(A\pv\vecteur{AB},\vecteur{AD}\big)\). Lire les
+  coordonnées de tous les points et des vecteurs \(\vecteur{AB}\), \(\vecteur{FC}\),
+  \(\vecteur{BC}\), \(\vecteur{DF}\) et \(\vecteur{BE}\).
+  <div class="indices"><details><summary>Indice 1 · questions 1 et 2</summary><div class="indice-contenu"><p>Dans chaque repère, repère d’abord l’origine et les deux flèches qui fixent le sens des axes et leurs unités.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compte les déplacements horizontaux puis verticaux depuis l’origine pour un point. Pour un vecteur comme \(\vecteur{FC}\), pars de \(F\) et compte jusqu’à \(C\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>De \(A\) à \(F\), on recule d’une unité horizontalement. Avec \(F\) pour origine, comment changent les abscisses des points ? Compare ensuite les différences « arrivée moins départ » dans les deux repères.</p></div></details></div></details></div></details></div></li><li><ol type="a"><li>Reprendre la question 1 si on se place maintenant dans le repère
+    \(\big(F\pv\vecteur{FA},\vecteur{FE}\big)\).</li><li>Que constate-t-on ?</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> </h3>
+Dans chacun des cas, on donne les coordonnées d&#x27;un point \(B\) et celles d&#x27;un vecteur \(\vec v\).
+Déterminer les coordonnées du point \(A\) tel que \(\vecteur{AB}=\vec v\).
+<ol type="a" class="tasks" style="--colonnes:2"><li>\(B(6\pv4)\) et \(\vec v\coord{2}{2}\)</li><li>\(B(5\pv2)\) et \(\vec v\coord{3}{4}\)</li><li>\(B(0\pv3)\) et \(\vec v\coord{-2}{-5}\)</li><li>\(B(-1\pv0)\) et \(\vec v\coord{4}{-6}\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> </h3>
+Dans un repère orthonormé \(\oij\), soient \(A(0\pv4)\), \(B(-2\pv0)\) et \(C(6\pv-2)\). Le point
+\(M(x\pv y)\) vérifie :
+<div class="formule">\[\vecteur{MA}+\vecteur{MB}+2\vecteur{MC}=\vec 0.\]</div>
+<ol><li>Écrire les coordonnées des vecteurs \(\vecteur{MA}\), \(\vecteur{MB}\) et
+  \(\vecteur{MC}\) en fonction de \(x\) et \(y\).</li><li>Calculer les coordonnées de \(M\).
+<div class="indices"><details><summary>Indice 1 · question 2</summary><div class="indice-contenu"><p>Reprends les coordonnées des trois vecteurs de la question 1. Le vecteur nul a deux composantes nulles.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Double les deux composantes de \(\vecteur{MC}\). Additionne séparément les composantes horizontales, puis les composantes verticales.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>L’équation des abscisses est \(-x+(-2-x)+2(6-x)=0\). Construis l’équation des ordonnées de la même façon, puis résous les deux équations.</p></div></details></div></details></div></details></div></li></ol>
+</article>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol><li>Les solutions de l&#x27;équation \((x+3)(2x-4)=0\) sont :<br>
+  <strong>a)</strong> \(-3\) et \(2\)&emsp; <strong>b)</strong> \(3\) et \(-2\)&emsp; <strong>c)</strong> \(-3\) et \(4\)</li><li>L&#x27;inéquation \(2x-5\leqslant7\) équivaut à :<br>
+  <strong>a)</strong> \(x\leqslant6\)&emsp; <strong>b)</strong> \(x\geqslant6\)&emsp; <strong>c)</strong> \(x\in\Intof{-\infty}{6}\)</li><li>Si \(x\leqslant3\), alors :<br>
+  <strong>a)</strong> \(-2x\leqslant-6\)&emsp; <strong>b)</strong> \(-2x\geqslant-6\)&emsp; <strong>c)</strong> \(x-3\leqslant0\)</li><li>L&#x27;équation \(\dfrac3{x-1}=0\) :<br>
+  <strong>a)</strong> a pour solution \(1\)&emsp; <strong>b)</strong> n&#x27;a pas de solution&emsp; <strong>c)</strong> a pour valeur interdite \(1\)</li><li>La droite qui passe par \(A(1\pv2)\) et \(B(3\pv6)\) :<br>
+  <strong>a)</strong> a pour coefficient directeur \(2\)&emsp; <strong>b)</strong> a pour équation \(y=2x\)&emsp; <strong>c)</strong> passe par l&#x27;origine du repère</li><li>La fonction \(f\) définie par \(f(x)=-0{,}5x+1\) est :<br>
+  <strong>a)</strong> décroissante sur \(\R\)&emsp; <strong>b)</strong> positive ou nulle sur \(\Intof{-\infty}{2}\)&emsp; <strong>c)</strong> négative ou nulle sur \(\Intof{-\infty}{2}\)</li><li>Baisser une quantité de \(30\,\%\) revient à la multiplier par :<br>
+  <strong>a)</strong> \(0{,}7\)&emsp; <strong>b)</strong> \(0{,}3\)&emsp; <strong>c)</strong> \(1{,}3\)</li><li>\(\vecteur{MA}-\vecteur{MB}\) est égal à :<br>
+  <strong>a)</strong> \(\vecteur{BA}\)&emsp; <strong>b)</strong> \(\vecteur{AB}\)&emsp; <strong>c)</strong> \(\vecteur{MA}+\vecteur{BM}\)</li><li>\(f\) est décroissante sur \(\Intff{0}{4}\), avec \(f(0)=5\) et \(f(4)=1\). Alors :<br>
+  <strong>a)</strong> \(1\leqslant f(2)\leqslant5\)&emsp; <strong>b)</strong> \(5\) est le maximum de \(f\) sur \(\Intff{0}{4}\)&emsp; <strong>c)</strong> \(f(3)\leqslant f(1)\)</li><li>\(\big(\sqrt3+1\big)^2\) est égal à :<br>
+  <strong>a)</strong> \(4\)&emsp; <strong>b)</strong> \(4+2\sqrt3\)&emsp; <strong>c)</strong> \(3+2\sqrt3+1\)</li></ol>
+</article>
+
+<span class="paragraphe"></span>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Milieu d&#x27;un segment, distance, norme (prop.&nbsp;8 à prop.&nbsp;10)</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:milieu" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:distance" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> </h3>
+Dans un repère orthonormé \(\oij\), on considère les points \(A(-3\pv1)\), \(B(6\pv4)\),
+\(C(3\pv-1)\) et \(D(13\pv2)\).
+<ol><li><ol type="a"><li>Placer les points dans le repère.</li><li>Lire les coordonnées des vecteurs \(\vecteur{AB}\), \(\vecteur{AC}\) et \(\vecteur{CD}\).</li></ol></li><li><ol type="a"><li>Calculer les coordonnées des vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\).</li><li>\(ABCD\) est-il un parallélogramme ? Justifier.</li></ol></li><li>Soit \(E(0\pv t)\), où \(t\) est un nombre réel.
+  <ol type="a"><li>Exprimer en fonction de \(t\) les coordonnées de \(\vecteur{AE}\).</li><li>Déterminer la valeur de \(t\) pour que le quadrilatère \(ACBE\) soit un
+    parallélogramme.</li><li>Calculer les coordonnées du centre \(K\) du parallélogramme \(ACBE\).</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> </h3>
+Dans un repère orthonormé \(\oij\), on place les points \(A\), \(B\) et \(C\).
+
+<figure><img src="figures-exercices/figure-05.svg" width="154" alt="Points A, B et C dans un repère orthonormé"></figure>
+
+<ol><li>Conjecturer graphiquement la nature du triangle \(ABC\).</li><li>Démontrer cette conjecture.</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> </h3>
+Dans un repère orthonormé \((O\pv I,J)\) du plan, on considère les points \(A(-5\pv5)\),
+\(B(-2\pv-3)\) et \(C(3\pv-1)\).
+<ol><li>Le triangle \(ABC\) est-il rectangle ?
+  <div class="indices"><details><summary>Indice 1 · questions 1 à 3</summary><div class="indice-contenu"><p>Pour la question 1, travaille avec \(AB^2\), \(AC^2\) et \(BC^2\). Quelle égalité faudrait-il obtenir avec le plus grand de ces carrés ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour la question 2, fais la moyenne des abscisses et la moyenne des ordonnées de \(A\) et \(B\) pour \(I\). Recommence avec \(A\) et \(C\) pour \(J\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour une première preuve à la question 3, compare \(BC^2\) et \(IJ^2\) avec la formule de distance. Quel facteur lie ces carrés ?</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Pour une seconde preuve, utilise le théorème des milieux dans le triangle \(ABC\) en identifiant les deux côtés dont \(I\) et \(J\) sont les milieux.</p></div></details></div></details></div></details></div></details></div></li><li>Déterminer par le calcul les coordonnées des milieux \(I\) et \(J\) respectifs de \([AB]\)
+  et de \([AC]\).</li><li>Démontrer de deux façons différentes que \(BC=2IJ\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> </h3>
+Dans un repère orthonormé \(\oij\), soient les points \(P(-1\pv2)\), \(I(5\pv-2)\) et \(E(7\pv1)\).
+<ol><li>Déterminer la nature du triangle \(PIE\).</li><li>En déduire la valeur exacte du rayon du cercle circonscrit au triangle \(PIE\).</li></ol>
+<em>Déterminer la nature d&#x27;un triangle, c&#x27;est préciser s&#x27;il est isocèle, équilatéral,
+rectangle, isocèle rectangle, ou rien de tout cela.</em>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> </h3>
+Dans un repère orthonormé \(\oij\), soient les points \(G(0\pv1)\), \(R(-2\pv-4)\), \(I(-6\pv6)\) et
+\(S(2\pv6)\).
+<ol><li>Déterminer la nature du triangle \(RIS\).</li><li>Justifier que le point \(G\) est le milieu du segment \([RS]\).</li><li>Soit \(A(0\pv y)\) où \(y\) est un réel quelconque. On veut que le triangle \(RAS\) soit
+  rectangle en \(A\).
+  <ol type="a"><li>Justifier que \(GA^2=29\).</li><li>En déduire les valeurs possibles de l&#x27;ordonnée de \(A\).</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> </h3>
+Dans un repère orthonormé \(\oij\), on considère les quatre points \(A(3\pv1)\), \(B(2\pv4)\),
+\(C(8\pv6)\) et \(D(9\pv3)\).
+<ol><li>Déterminer les coordonnées des milieux des segments \([AC]\) et \([BD]\).
+  <div class="indices"><details><summary>Indice 1 · questions 1 à 4</summary><div class="indice-contenu"><p>Calcule séparément le milieu de \([AC]\) et celui de \([BD]\). Compare les deux couples de coordonnées.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour comparer les longueurs des diagonales, calcule les composantes de \(\vecteur{AC}\) et de \(\vecteur{BD}\), puis la somme de leurs carrés.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise d’abord la propriété des diagonales qui ont le même milieu. Dans le quadrilatère ainsi obtenu, que permet de conclure l’égalité de leurs longueurs ?</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Pour l’aire, trace la diagonale \(AC\). Dans \(ACD\), le segment \(IJ\) joint les milieux de deux côtés. Compare une longueur de \(AIJ\) à la longueur correspondante de \(ACD\), puis passe aux aires.</p></div></details></div></details></div></details></div></details></div></li><li>Calculer la norme des vecteurs \(\vecteur{AC}\) et \(\vecteur{BD}\).</li><li>Que peut-on affirmer concernant le quadrilatère \(ABCD\) ?</li><li>On appelle \(I\) le point d&#x27;intersection des diagonales de \(ABCD\) et \(J\) le milieu du
+  côté \([AD]\). Quel est le rapport entre l&#x27;aire du triangle \(AIJ\) et l&#x27;aire du quadrilatère
+  \(ABCD\) ?</li><li>On appelle \(F\) le symétrique de \(C\) par rapport à \(D\). Quelle est la nature du
+  triangle \(AFC\) ?</li><li>Le point \(G\) est le pied de la hauteur issue de \(C\) dans le triangle \(AFC\).
+  Déterminer la distance \(CG\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> </h3>
+Dans un repère orthonormé \(\oij\), on considère le cercle \(\mathscr{C}\) de centre \(A(2\pv3)\) et
+de rayon \(5\). On s&#x27;intéresse aux points d&#x27;intersection de \(\mathscr{C}\) avec les axes de
+coordonnées.
+<ol><li><ol type="a"><li>Soit un point \(M(x\pv0)\) sur l&#x27;axe des abscisses. Justifier que \(M\) appartient à
+    \(\mathscr{C}\) si, et seulement si, \((x-2)^2=16\).</li><li>Déterminer les points d&#x27;intersection de \(\mathscr{C}\) avec l&#x27;axe des abscisses.</li></ol>
+  <div class="indices"><details><summary>Indice 1 · questions 1 et 2</summary><div class="indice-contenu"><p>Pour savoir si un point est sur le cercle, compare sa distance au centre \(A\) avec le rayon \(5\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Travaille avec \(AM^2\) et \(AN^2\). Remplace l’ordonnée de \(M\) par \(0\) et l’abscisse de \(N\) par \(0\) dans la formule de distance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour l’axe des abscisses, sépare les deux cas \(x-2=4\) et \(x-2=-4\), puis écris les coordonnées des points correspondants.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Pour l’axe des ordonnées, le même raisonnement donne \(y-3=\sqrt{21}\) ou \(y-3=-\sqrt{21}\). Garde la valeur exacte dans les coordonnées.</p></div></details></div></details></div></details></div></details></div></li><li><ol type="a"><li>Soit un point \(N(0\pv y)\) sur l&#x27;axe des ordonnées. Justifier que \(N\) appartient à
+    \(\mathscr{C}\) si, et seulement si, \((y-3)^2=21\).</li><li>Déterminer les points d&#x27;intersection de \(\mathscr{C}\) avec l&#x27;axe des ordonnées.</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Colinéarité et déterminant (déf.&nbsp;11 à prop.&nbsp;14)</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:determinant" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> </h3>
+Dans un repère orthonormé, on considère les points \(A(-5\pv8)\), \(B(6\pv5)\), \(C(-1\pv3)\),
+\(D(3\pv2)\) et \(E(7\pv-7)\).
+<ol><li>Les points \(A\), \(C\) et \(E\) sont-ils alignés ?
+  <div class="indices"><details><summary>Indice 1 · questions 1 et 2</summary><div class="indice-contenu"><p>Les deux questions se ramènent à un test de colinéarité.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour l’alignement, choisis \(\vecteur{AC}\) et \(\vecteur{AE}\), qui partent du même point. Pour le parallélisme, prends un vecteur directeur de chaque droite, par exemple \(\vecteur{AB}\) et \(\vecteur{CD}\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour chaque paire, calcule les coordonnées « arrivée moins départ », puis le déterminant \(xy&#x27;-yx&#x27;\). Un déterminant nul établit la colinéarité. Un déterminant non nul l’exclut.</p></div></details></div></details></div></details></div></li><li>Les droites \((AB)\) et \((CD)\) sont-elles parallèles ?</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Vrai ou faux ?</h3>
+Dans un repère orthonormé, on considère les points \(A(-1\pv5)\), \(B(1\pv1)\), \(C(4\pv-5)\),
+\(D(2\pv3)\) et \(E(3\pv5)\). Pour chaque affirmation, préciser si elle est vraie ou fausse.
+<ol><li>Les vecteurs \(\vecteur{AB}\) et \(\vecteur{BC}\) sont colinéaires.</li><li>Les vecteurs \(\vecteur{AB}\) et \(\vecteur{AD}\) sont colinéaires.</li><li>Les points \(B\), \(D\) et \(E\) sont alignés.</li><li>Les droites \((AC)\) et \((DE)\) sont parallèles.</li></ol>
+</article>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol><li>\((x-2)(x+1)&lt;0\) pour :<br>
+  <strong>a)</strong> \(x\in\Intoo{-1}{2}\)&emsp; <strong>b)</strong> \(x\in\Intoo{-\infty}{-1}\)&emsp; <strong>c)</strong> \(x&gt;2\)</li><li>L&#x27;inéquation \(-3x+6&gt;0\) équivaut à :<br>
+  <strong>a)</strong> \(x&lt;2\)&emsp; <strong>b)</strong> \(x&gt;2\)&emsp; <strong>c)</strong> \(x&gt;-2\)</li><li>L&#x27;équation \(2(x-1)=2x-2\) :<br>
+  <strong>a)</strong> n&#x27;a pas de solution&emsp; <strong>b)</strong> a pour solutions tous les réels&emsp; <strong>c)</strong> a une seule solution</li><li>Pour \(A(-1\pv3)\) et \(B(2\pv3)\), la droite \((AB)\) :<br>
+  <strong>a)</strong> a pour coefficient directeur \(0\)&emsp; <strong>b)</strong> a pour équation \(y=3\)&emsp; <strong>c)</strong> est parallèle à l&#x27;axe des abscisses</li><li>Deux hausses successives de \(5\,\%\) donnent :<br>
+  <strong>a)</strong> une hausse de \(10\,\%\)&emsp; <strong>b)</strong> une hausse de \(10{,}25\,\%\)&emsp; <strong>c)</strong> un coefficient multiplicateur de \(1{,}05^2\)</li><li>La fonction \(f\) est définie sur \(\R\) par \(f(x)=(x-2)^2-1\) :<br>
+  <strong>a)</strong> \(f\) a pour minimum \(-1\)&emsp; <strong>b)</strong> ce minimum est atteint en \(2\)&emsp; <strong>c)</strong> \(f(0)=3\)</li><li>\(ABC\) est rectangle en \(A\), avec \(AB=3\), \(AC=4\) et \(BC=5\). Alors \(\sin\widehat{B}\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac45\)&emsp; <strong>b)</strong> \(\dfrac35\)&emsp; <strong>c)</strong> \(\dfrac43\)</li><li>\(\dfrac6{\sqrt3}\) est égal à :<br>
+  <strong>a)</strong> \(2\sqrt3\)&emsp; <strong>b)</strong> \(2\)&emsp; <strong>c)</strong> \(\dfrac{6\sqrt3}3\)</li><li>Le nombre \(\dfrac17\) est :<br>
+  <strong>a)</strong> rationnel&emsp; <strong>b)</strong> décimal&emsp; <strong>c)</strong> réel</li><li>Dans un repère orthonormé, \(A(1\pv2)\) et \(B(4\pv6)\). Alors \(AB\) est égal à :<br>
+  <strong>a)</strong> \(5\)&emsp; <strong>b)</strong> \(25\)&emsp; <strong>c)</strong> \(\sqrt{9+16}\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> </h3>
+Dans chaque cas, déterminer le réel \(t\) tel que les vecteurs soient colinéaires.
+<ol type="a" class="tasks" style="--colonnes:1"><li>\(\vecteur{CH}\coord{-9}{5}\) ; \(\vecteur{AT}\coord{3}{t}\)
+  <div class="indices"><details><summary>Indice 1 · cas a à d</summary><div class="indice-contenu"><p>Pour chaque paire, le réel \(t\) doit annuler le déterminant des deux vecteurs.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Dans le premier cas, écris les deux colonnes côte à côte. Le produit de la diagonale descendante vaut \(-9t\), celui de l’autre diagonale vaut \(5\times3\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pose \(-9t-15=0\) dans le premier cas et isole \(t\). Dans le dernier, simplifie le produit \((1+\sqrt5)(1-\sqrt5)\) comme une différence de deux carrés avant d’isoler \(t\).</p></div></details></div></details></div></details></div></li><li>\(\vecteur{LO}\coord{3-t}{8}\) ; \(\vecteur{UP}\coord{10}{16}\)</li><li>\(\vecteur{DA}\coord{t-5}{t+3}\) ; \(\vecteur{IM}\coord{5}{4}\)</li><li>\(\vecteur{PA}\coord{3}{1+\sqrt5}\) ; \(\vecteur{ON}\coord{1-\sqrt5}{t}\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> </h3>
+Dans chaque cas, déterminer le réel \(t\) tel que les droites \((AB)\) et \((CD)\) soient
+parallèles.
+<ol type="a" class="tasks" style="--colonnes:1"><li>\(A(-3\pv2)\) ; \(B(4\pv4)\) ; \(C(-1\pv-3)\) ; \(D(13\pv t)\)</li><li>\(A(2\pv5)\) ; \(B(10\pv1)\) ; \(C(-2\pv5)\) ; \(D(t\pv-3)\)</li><li>\(A(2\pv4)\) ; \(B(12\pv t)\) ; \(C(-2\pv3)\) ; \(D(18\pv t)\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> </h3>
+On admet que l&#x27;aire d&#x27;un triangle \(ABC\) est égale à
+<div class="formule">\[\frac12\,\Big|\det\big(\vecteur{AB},\vecteur{AC}\big)\Big|.\]</div>
+Utiliser cette formule pour
+calculer l&#x27;aire du triangle \(ABC\), avec \(A(-3\pv2)\), \(B(1\pv-1)\) et \(C(-3\pv5)\).
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Vrai ou faux ?</h3>
+Pour chaque affirmation, préciser si elle est vraie ou fausse.
+<ol><li>Pour tous vecteurs \(\vec u\) et \(\vec v\), \(\det(\vec u,\vec v)=\det(\vec v,\vec u)\).</li><li>Pour tous vecteurs \(\vec u\) et \(\vec v\), \(\det(2\vec u,\vec v)=2\det(\vec u,\vec v)\).</li><li>Pour tous vecteurs \(\vec u\) et \(\vec v\) et tout réel \(k\),
+  \(\det(\vec u,k\vec v)=k\det(\vec u,\vec v)\).</li><li>Pour tous vecteurs \(\vec u\), \(\vec v\) et \(\vec w\) :
+  \(\det(\vec u+\vec v,\vec w)=\det(\vec u,\vec w)+\det(\vec v,\vec w)\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Points sur une courbe</h3>
+Dans le repère orthogonal représenté ci-dessous, \(\mathscr{C}\) est la courbe de la fonction
+carré \(x\longmapsto x^2\), et \(A\), \(B\) et \(C\) sont les points de \(\mathscr{C}\) d&#x27;abscisses
+respectives \(-1\), \(2\) et \(3\).
+
+<figure><img src="figures-exercices/figure-06.svg" width="251" alt="Parabole, points A, B, C et M et droites parallèles"></figure>
+
+<ol><li>Quelles sont les coordonnées des points \(A\), \(B\) et \(C\) ?</li><li>On cherche un point \(M\) de la courbe \(\mathscr{C}\), distinct de \(C\), tel que les
+  droites \((AB)\) et \((MC)\) soient parallèles.
+  <ol type="a"><li>Soit \(x\) l&#x27;abscisse de \(M\). Quelle est son ordonnée ?</li><li>En déduire que les coordonnées du vecteur \(\vecteur{MC}\) sont \(\coord{3-x}{9-x^2}\).</li><li>Montrer que \(\det\big(\vecteur{AB},\vecteur{MC}\big)=3(3-x)(2+x)\).</li><li>En déduire les coordonnées de \(M\) telles que les droites \((AB)\) et \((MC)\) soient
+    parallèles.</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Problème ouvert</h3>
+La figure ci-dessous est dessinée à main levée. Les points \(A\), \(D\), \(E\) sont alignés, ainsi
+que les points \(A\), \(B\), \(F\). De plus, le quadrilatère \(ABCD\) est un carré.
+Les points \(E\), \(C\) et \(F\) sont-ils alignés ?
+
+<figure><img src="figures-exercices/figure-07.svg" width="312" alt="Carré ABCD et positions de E et F avec les longueurs données"></figure>
+
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Puissance d&#x27;un point</h3>
+Dans un repère orthonormé, on considère les points \(O(4\pv4)\), \(A(-1\pv4)\), \(B(8\pv7)\),
+\(C(0\pv1)\), \(D(7\pv0)\), \(T(1\pv8)\) et \(M(-7\pv2)\).
+
+<figure><img src="figures-exercices/figure-08.svg" width="307" alt="Cercle de centre O et trois droites passant par M"></figure>
+
+<ol><li>Justifier que les points \(A\), \(B\), \(C\), \(D\) et \(T\) appartiennent à un même cercle
+  \(\mathscr{C}\) de centre \(O\).</li><li>Les points \(M\), \(A\) et \(B\) sont-ils alignés ?</li><li>Les points \(M\), \(C\) et \(D\) sont-ils alignés ?</li><li>Comparer les produits \(MA\times MB\), \(MC\times MD\) et \(MT^2\).</li></ol>
+<em>La valeur commune trouvée au 4. ne dépend pas de la droite passant par \(M\) qui coupe le
+cercle : elle ne dépend que du point \(M\). On l&#x27;appelle la puissance du point \(M\) par rapport
+au cercle \(\mathscr{C}\).</em>
+</article>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+</section><section class="partie autonomie"><h2 id="autonomie"><span>2</span> Autonomie</h2>
+
+
+<span class="paragraphe"></span><aside class="renvoi"><strong>Cours à lire</strong><div>Repère, coordonnées d&#x27;un point, d&#x27;un vecteur (déf.&nbsp;1 à prop.&nbsp;7)</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:repere" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:vecteurs" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Calcul mental</h3>
+Dans un repère orthonormé, calculer mentalement les coordonnées du vecteur \(\vecteur{AB}\).
+<ol type="a" class="tasks" style="--colonnes:1"><li>\(A(1\pv2)\) et \(B(4\pv1)\)</li><li>\(A(-5\pv1)\) et \(B(6\pv-2)\)</li><li>\(A(10\pv-5)\) et \(B(10\pv0)\)</li><li>\(A\Big(-\dfrac12\pv1\Big)\) et \(B\Big(\dfrac12\pv1\Big)\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Image par une translation</h3>
+Dans un repère, on donne le point \(A(-2\pv3)\) et le vecteur \(\vec u\coord{4}{-2}\).
+Calculer les coordonnées du point \(B\), image du point \(A\) par la translation de vecteur
+\(\vec u\).
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Combinaisons de vecteurs</h3>
+On donne les vecteurs \(\vec u\coord{1}{-2}\) et \(\vec v\coord{4}{3}\). Calculer les
+coordonnées des vecteurs suivants.
+<ol type="a" class="tasks" style="--colonnes:4"><li>\(2\vec u\)</li><li>\(-3\vec v\)</li><li>\(\vec u-\vec v\)</li><li>\(\vec u+2\vec v\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Deux points à construire</h3>
+On donne les points \(A(3\pv5)\), \(B(-1\pv4)\) et \(C(0\pv2)\). Déterminer les coordonnées des
+points \(D\) et \(E\) tels que :
+<ol type="a" class="tasks" style="--colonnes:2"><li>\(\vecteur{AD}=3\vecteur{AB}\)</li><li>\(\vecteur{AE}=\dfrac13\vecteur{AC}+2\vecteur{BC}\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Un point défini par une égalité</h3>
+On donne les points \(A(4\pv2)\), \(B(-2\pv1)\) et \(C(-3\pv5)\).
+<ol><li>Déterminer les coordonnées des vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\).</li><li>Calculer les coordonnées du vecteur \(\vecteur{AM}=2\vecteur{AB}-3\vecteur{AC}\).</li><li>En déduire les coordonnées du point \(M\).</li></ol>
+</article>
+
+<span class="paragraphe"></span>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> </h3>
+Lire graphiquement les coordonnées des vecteurs dans le repère \(\oij\) de la figure.
+
+<figure><img src="figures-exercices/figure-09.svg" width="210" alt="Vecteurs z, w, v et u"></figure>
+
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> </h3>
+Lire graphiquement les coordonnées des vecteurs dans le repère \(\oij\) de la figure
+(attention aux graduations).
+
+<figure><img src="figures-exercices/figure-10.svg" width="275" alt="Vecteurs u, v, z et w avec les vecteurs de base"></figure>
+
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> </h3>
+Soient \(A(4\pv0)\) et \(B(10\pv7)\). Le point \(M(x\pv y)\) vérifie :
+<div class="formule">\[\vecteur{MA}+2\vecteur{MB}+3\vecteur{MO}=\vec 0.\]</div>
+<ol><li>Écrire les coordonnées des vecteurs \(\vecteur{MA}\), \(\vecteur{MB}\) et \(\vecteur{MO}\)
+  en fonction de \(x\) et \(y\).</li><li>Calculer les coordonnées de \(M\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><aside class="renvoi"><strong>Cours à lire</strong><div>Milieu d&#x27;un segment, distance, norme (prop.&nbsp;8 à prop.&nbsp;10)</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:milieu" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:distance" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Calcul mental</h3>
+Dans un repère orthonormé, calculer mentalement les coordonnées du milieu \(I\) du segment
+\([AB]\).
+<ol type="a" class="tasks" style="--colonnes:1"><li>\(A(1\pv3)\) et \(B(1\pv5)\)</li><li>\(A(-2\pv1)\) et \(B(2\pv7)\)</li><li>\(A(-1\pv10)\) et \(B(3\pv0)\)</li><li>\(A(3\pv4)\) et \(B(2\pv-1)\)</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Parallélogramme</h3>
+On donne les points \(A(-2\pv-1)\), \(B(3\pv1)\), \(C(1\pv3)\) et \(D(-4\pv1)\).
+<ol><li>Démontrer que \(ABCD\) est un parallélogramme en calculant les coordonnées des vecteurs
+  \(\vecteur{AB}\) et \(\vecteur{DC}\).</li><li>Calculer les coordonnées du point d&#x27;intersection des diagonales \([AC]\) et \([BD]\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Le centre est donné</h3>
+On donne les points \(A(-2\pv-1)\), \(B(4\pv1)\) et \(I(0\pv1)\). Calculer les coordonnées des
+points \(C\) et \(D\) tels que \(ABCD\) soit un parallélogramme de centre \(I\).
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Normes</h3>
+Dans une base orthonormée, on donne les vecteurs \(\vec u\coord{3}{4}\), \(\vec v\coord{-2}{0}\),
+\(\vec w\coord{1}{\sqrt3}\) et \(\vec t\coord{2}{1}\). Calculer mentalement la norme de chacun
+d&#x27;eux.
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Médiatrice</h3>
+Dans un repère orthonormé, on donne les points \(A(-1\pv5)\), \(B(3\pv1)\) et \(M(-5\pv-3)\).
+<ol><li>Calculer les distances \(MA\) et \(MB\).</li><li>Expliquer pourquoi le point \(M\) appartient à la médiatrice du segment \([AB]\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Triangle rectangle</h3>
+Dans un repère orthonormé, on donne les points \(A(6\pv5)\), \(B(2\pv-3)\) et \(C(-4\pv0)\).
+<ol><li>Calculer les distances \(AB\), \(AC\) et \(BC\).</li><li>Démontrer que le triangle \(ABC\) est rectangle.</li><li>Calculer l&#x27;aire du triangle \(ABC\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Un carré</h3>
+Dans un repère orthonormé, on donne les points \(A(-1\pv1)\), \(B(3\pv2)\), \(C(-2\pv5)\) et
+\(D(2\pv6)\). Démontrer que le triangle \(ABC\) est rectangle isocèle, puis que \(ABDC\) est un
+carré.
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Cercle circonscrit</h3>
+Dans un repère orthonormé, on donne les points \(A(-2\pv3)\), \(B(4\pv1)\) et \(C(3\pv-2)\).
+<ol><li>Démontrer que le triangle \(ABC\) est rectangle en \(B\).</li><li>Calculer les coordonnées du milieu \(I\) du segment \([AC]\).</li><li>On note \(\mathscr{C}\) le cercle de centre \(I\) qui passe par \(A\). Calculer son rayon.</li><li>Les points \(B\) et \(C\) appartiennent-ils au cercle \(\mathscr{C}\) ?</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> À égale distance</h3>
+Dans un repère orthonormé, on donne les points \(A(-3\pv1)\) et \(B(1\pv4)\). On cherche le
+point \(M\) de l&#x27;axe des abscisses qui est à égale distance de \(A\) et de \(B\) ; on note
+\((x\pv0)\) ses coordonnées.
+<ol><li>Exprimer \(MA^2\) et \(MB^2\) en fonction de \(x\).</li><li>Résoudre l&#x27;équation \(MA^2=MB^2\).</li><li>Conclure.</li></ol>
+</article>
+
+<span class="paragraphe"></span>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> </h3>
+Dans un repère orthonormé, soient les points \(C(2\pv1)\), \(E(6\pv4)\), \(R(8\pv-1)\) et
+\(F(4\pv-2)\).
+<ol><li>Placer les points dans le repère.</li><li>Lire les coordonnées des vecteurs \(\vecteur{CF}\) et \(\vecteur{ER}\).</li><li>Retrouver ces coordonnées par le calcul.</li><li>Le quadrilatère \(CERF\) est-il un parallélogramme ? Justifier.</li><li>Déterminer par le calcul les coordonnées du point \(D\) tel que \(DERF\) soit un
+  parallélogramme.</li><li>Calculer les coordonnées du centre du parallélogramme \(DERF\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><aside class="renvoi"><strong>Cours à lire</strong><div>Colinéarité et déterminant (déf.&nbsp;11 à prop.&nbsp;14)</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html#sec:determinant" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Colinéaires ?</h3>
+Dans une base orthonormée, on donne les vecteurs \(\vec u\coord{4}{-2}\) et
+\(\vec v\coord{-1}{\frac12}\). Ces vecteurs sont-ils colinéaires ?
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> L&#x27;ordre compte</h3>
+Dans une base orthonormée, on donne \(\vec u\coord{3}{-2}\) et \(\vec v\coord{7}{2}\).
+<ol><li>Calculer le déterminant \(\det(\vec u,\vec v)\).</li><li>Calculer le déterminant \(\det(\vec v,\vec u)\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Avec un paramètre</h3>
+Dans une base orthonormée, on donne les vecteurs \(\vec u\coord{3}{-1}\) et
+\(\vec v\coord{4}{m}\), où \(m\) est un nombre réel.
+<ol><li>Calculer \(\det(\vec u,\vec v)\) en fonction de \(m\).</li><li>Pour quelle valeur de \(m\) les vecteurs \(\vec u\) et \(\vec v\) sont-ils colinéaires ?</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Alignés ?</h3>
+Dans un repère orthonormé, on donne les points \(A(2\pv3)\), \(B(5\pv7)\) et \(C(-7\pv-9)\).
+Les points \(A\), \(B\) et \(C\) sont-ils alignés ?
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Alignement et parallélisme</h3>
+Dans un repère orthonormé, on donne les points \(A(-1\pv4)\), \(B\Big(\dfrac12\pv1\Big)\),
+\(C(3\pv-4)\), \(D(-1\pv0)\) et \(E(0\pv-2)\).
+<ol><li>Placer ces cinq points.</li><li>Démontrer que les points \(A\), \(B\) et \(C\) sont alignés.</li><li>Démontrer que les droites \((AB)\) et \((DE)\) sont parallèles.</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Sur une droite</h3>
+Dans un repère orthonormé, on donne les points \(A(2\pv3)\) et \(B(-1\pv4)\). \(M\) est un point
+quelconque, de coordonnées \((x\pv y)\).
+<ol><li>À quelle condition, portant sur \(x\) et \(y\), les vecteurs \(\vecteur{AM}\) et
+  \(\vecteur{AB}\) sont-ils colinéaires ?</li><li><ol type="a"><li>Un point \(P\) a pour abscisse \(-4\) et appartient à la droite \((AB)\). Quelle est son
+    ordonnée ?</li><li>Un point \(Q\) a pour ordonnée \(7\) et appartient à la droite \((AB)\). Quelle est son
+    abscisse ?</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Chercher les alignements</h3>
+Dans un repère orthonormé, on donne les points \(A\Big(-1\pv-\dfrac32\Big)\),
+\(B\Big(0\pv\dfrac12\Big)\), \(C\Big(-2\pv\dfrac32\Big)\), \(D\Big(\dfrac32\pv\dfrac72\Big)\),
+\(E(1\pv-2)\) et \(F(3\pv-1)\).
+<ol><li>Placer ces points.</li><li>Conjecturer des alignements de trois points.</li><li>Démontrer ces conjectures par le calcul.</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Python</h3>
+Dans un repère, on donne quatre points \(A\), \(B\), \(C\), \(D\). Dans la fonction ci-dessous, les
+paramètres <code>xA</code>, <code>yA</code>, … sont leurs
+coordonnées.
+
+
+<pre><code>def mystere(xA,yA,xB,yB,xC,yC,xD,yD):
+    a = xB - xA
+    b = yB - yA
+    c = xD - xC
+    d = yD - yC
+    if a*d == c*b:
+        return &quot;...&quot;
+    else:
+        return &quot;...&quot;</code></pre>
+
+
+<ol><li>Que représentent <code>a</code>, <code>b</code>,
+  <code>c</code> et <code>d</code> ? Expliquer le rôle de cette
+  fonction et compléter les messages qu&#x27;elle renvoie.</li><li>Que renvoie l&#x27;appel suivant ?<span class="paragraphe"></span>
+  <code>mystere(5, 2, -3, 0, 1, -4, 5, -3)</code></li></ol>
+</article>
+
+<span class="paragraphe"></span>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Prise d&#x27;initiatives</h3>
+Dans un repère orthonormé, on considère la courbe \(\mathscr{H}\) d&#x27;équation \(y=\dfrac1x\)
+(pour \(x&gt;0\)) et quatre points distincts \(A\), \(B\), \(C\) et \(D\) sur \(\mathscr{H}\), d&#x27;abscisses
+respectives \(a\), \(b\), \(c\) et \(d\) strictement positives.
+
+<figure><img src="figures-exercices/figure-11.svg" width="216" alt="Courbe de la fonction inverse et cordes AB et CD"></figure>
+
+À quelle condition sur les réels \(a\), \(b\), \(c\) et \(d\) les cordes \([AB]\) et \([CD]\)
+sont-elles parallèles ?
+</article>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+
+</section><section class="partie plus-loin"><h2 id="pour-aller-plus-loin"><span>3</span> Pour aller plus loin&emsp;<span class="rocket" role="img" aria-label="1 fusée">🚀</span></h2>
+
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Coordonnées du milieu&emsp;<span class="rocket" role="img" aria-label="1 fusée">🚀</span></h3>
+Dans un repère \(\oij\), on considère deux points \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\), et le
+milieu \(K\) du segment \([AB]\). Démontrer que :
+<div class="formule">\[x_K=\frac{x_A+x_B}{2}\qquad\text{et}\qquad y_K=\frac{y_A+y_B}{2}.\]</div>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Points entiers sur un cercle&emsp;<span class="rocket" role="img" aria-label="1 fusée">🚀</span></h3>
+Dans un repère orthonormé \(\oij\), on considère le cercle \(\mathscr{C}\) de centre \(O\) et de
+rayon \(5\).
+<ol><li>Démontrer qu&#x27;un point \(M(x\pv y)\) appartient à \(\mathscr{C}\) si, et seulement si,
+  \(x^2+y^2=25\).</li><li>Trouver tous les points de \(\mathscr{C}\) dont les deux coordonnées sont des entiers.</li><li>Même question pour le cercle de centre \(O\) et de rayon \(3\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Centre de gravité&emsp;<span class="rocket" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+<ol><li>Dans un repère, on donne \(A(1\pv5)\), \(B(-3\pv-1)\) et \(C(5\pv2)\). Calculer les
+  coordonnées du point \(G\) tel que \(\vecteur{GA}+\vecteur{GB}+\vecteur{GC}=\vec 0\).</li><li>On revient au cas général : \(ABC\) est un triangle quelconque et \(G\) est le point tel
+  que \(\vecteur{GA}+\vecteur{GB}+\vecteur{GC}=\vec 0\).
+  <ol type="a"><li>Exprimer les coordonnées de \(G\) en fonction de celles de \(A\), \(B\) et \(C\).</li><li>On note \(A&#x27;\) le milieu de \([BC]\). Démontrer que \(\vecteur{AG}=\dfrac23\vecteur{AA&#x27;}\).</li><li>En déduire que \(G\) appartient aux trois médianes du triangle \(ABC\).</li></ol></li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Parabole&emsp;<span class="rocket" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+Dans un repère, on considère la courbe \(\mathscr{P}\) d&#x27;équation \(y=x^2\). Démontrer que trois
+points distincts de \(\mathscr{P}\) ne sont jamais alignés.
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Diagonales&emsp;<span class="rocket" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+\(ABCD\) est un parallélogramme. On munit le plan d&#x27;un repère orthonormé d&#x27;origine \(A\) dont
+l&#x27;axe des abscisses est la droite \((AB)\) : on a donc \(A(0\pv0)\), \(B(a\pv0)\) et on note
+\(D(b\pv c)\).
+<ol><li>Démontrer que \(AC^2+BD^2=AB^2+BC^2+CD^2+DA^2\).</li><li>Les côtés d&#x27;un parallélogramme mesurent \(5\)&nbsp;cm et \(7\)&nbsp;cm et l&#x27;une de ses diagonales
+  mesure \(8\)&nbsp;cm. Quelle est la longueur exacte de l&#x27;autre diagonale ?</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Python&emsp;<span class="rocket" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+<ol><li>Écrire une fonction Python<span class="paragraphe"></span>
+  <code>nature(xA, yA, xB, yB, xC, yC)</code><span class="paragraphe"></span>
+  qui reçoit les coordonnées (entières) des sommets d&#x27;un triangle \(ABC\) dans un repère
+  orthonormé et qui renvoie sa nature : «&nbsp;isocèle&nbsp;», «&nbsp;rectangle&nbsp;», «&nbsp;isocèle
+  rectangle&nbsp;», «&nbsp;équilatéral&nbsp;» ou «&nbsp;quelconque&nbsp;».</li><li>Pourquoi vaut-il mieux comparer les carrés des longueurs plutôt que les longueurs
+  elles-mêmes ?</li><li>Tester la fonction avec les triangles \(OUI\), \(SAM\), \(EST\) et \(ZEN\) :
+  \(O(0\pv0)\), \(U(10\pv4)\), \(I(1\pv12)\) ; \(S(-3\pv-2)\), \(A(-4\pv4)\), \(M(8\pv6)\) ;
+  \(E(1\pv7)\), \(S(13\pv2)\), \(T(-4\pv-5)\) ; \(Z(-3\pv-1)\), \(E(6\pv1)\), \(N(-1\pv5)\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Dans une autre base&emsp;<span class="rocket" role="img" aria-label="1 fusée">🚀</span></h3>
+Dans un repère orthonormé, on considère les points \(A(-2\pv4)\), \(B(5\pv7)\) et \(C(3\pv1)\).
+<ol><li>Justifier que tout vecteur \(\vec w\) du plan s&#x27;écrit d&#x27;une seule façon sous la forme
+  \(\vec w=\alpha\vecteur{AB}+\beta\vecteur{AC}\), avec \(\alpha\) et \(\beta\) réels.</li><li>Soit \(M(15\pv1)\). Déterminer le réel \(\alpha\) tel que
+  \(\vecteur{AM}=\vecteur{AB}+\alpha\vecteur{AC}\).</li><li>Soit \(N\Big(\dfrac{13}{2}\pv\dfrac52\Big)\). Déterminer le réel \(\beta\) tel que
+  \(\vecteur{AN}=\beta\vecteur{AB}+\vecteur{AC}\).</li><li>Soit \(P(14\pv16)\). Déterminer les réels \(\gamma\) et \(\mu\) tels que
+  \(\vecteur{AP}=\gamma\vecteur{AB}+\mu\vecteur{AC}\).</li></ol>
+</article>
+
+<span class="paragraphe"></span><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Deux médianes&emsp;<span class="rocket" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+\(ABC\) est un triangle, \(I\) est le milieu de \([BC]\) et \(J\) celui de \([AC]\). Les médianes
+\((AI)\) et \((BJ)\) se coupent en \(G\). En travaillant dans la base
+\(\big(\vecteur{AB},\vecteur{AC}\big)\), démontrer que \(\vecteur{AG}=\dfrac23\vecteur{AI}\).
+</article>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+
+<span class="paragraphe"></span>
+</section><section class="partie reponses"><h2 id="reponses"><span>4</span> Réponses de l&#x27;Autonomie</h2>
+
+
+
+<span class="paragraphe"></span><div class="reponse"><a href="#exercice-25">Exercice 25.</a>  <strong>a)</strong> \(\coordp{3}{-1}\).&ensp; <strong>b)</strong> \(\coordp{11}{-3}\).&ensp;
+<strong>c)</strong> \(\coordp{0}{5}\).&ensp; <strong>d)</strong> \(\coordp{1}{0}\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-26">Exercice 26.</a>  \(B(2\pv1)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-27">Exercice 27.</a>  <strong>a)</strong> \(\coordp{2}{-4}\).&ensp; <strong>b)</strong> \(\coordp{-12}{-9}\).&ensp;
+<strong>c)</strong> \(\coordp{-3}{-5}\).&ensp; <strong>d)</strong> \(\coordp{9}{4}\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-28">Exercice 28.</a>  <strong>a)</strong> \(D(-9\pv2)\).&ensp; <strong>b)</strong> \(E(4\pv0)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-29">Exercice 29.</a>  <strong>1.</strong> \(\vecteur{AB}\coordp{-6}{-1}\) et
+\(\vecteur{AC}\coordp{-7}{3}\).&ensp; <strong>2.</strong> \(\coordp{9}{-11}\).&ensp;
+<strong>3.</strong> \(M(13\pv-9)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-30">Exercice 30.</a>  \(\vec z\coordp{-3}{2}\), \(\vec w\coordp{3}{-2}\), \(\vec v\coordp{0}{1}\),
+\(\vec u\coordp{-1}{-2}\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-31">Exercice 31.</a>  On compte en carreaux, car \(\vec\imath\) et \(\vec\jmath\) mesurent un carreau :
+\(\vec u\coordp{4}{2}\), \(\vec v\coordp{2}{0}\), \(\vec z\coordp{-1}{3}\), \(\vec w\coordp{1}{-2}\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-32">Exercice 32.</a>  <strong>1.</strong> \(\vecteur{MA}\coordp{4-x}{-y}\), \(\vecteur{MB}\coordp{10-x}{7-y}\),
+\(\vecteur{MO}\coordp{-x}{-y}\).&ensp; <strong>2.</strong> \(M\Big(4\pv\dfrac73\Big)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-33">Exercice 33.</a>  <strong>a)</strong> \(I(1\pv4)\).&ensp; <strong>b)</strong> \(I(0\pv4)\).&ensp;
+<strong>c)</strong> \(I(1\pv5)\).&ensp; <strong>d)</strong> \(I(2{,}5\pv1{,}5)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-34">Exercice 34.</a>  <strong>1.</strong> \(\vecteur{AB}=\vecteur{DC}\), de coordonnées
+\(\coordp{5}{2}\).&ensp; <strong>2.</strong> \((-0{,}5\pv1)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-35">Exercice 35.</a>  \(C(2\pv3)\) et \(D(-4\pv1)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-36">Exercice 36.</a>  \(\norme{\vec u}=5\), \(\norme{\vec v}=2\), \(\norme{\vec w}=2\),
+\(\norme{\vec t}=\sqrt5\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-37">Exercice 37.</a>  <strong>1.</strong> \(MA=MB=\sqrt{80}=4\sqrt5\).&ensp; <strong>2.</strong> \(M\) est à égale
+distance de \(A\) et de \(B\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-38">Exercice 38.</a>  <strong>1.</strong> \(AB=4\sqrt5\), \(AC=5\sqrt5\), \(BC=3\sqrt5\).&ensp; <strong>2.</strong>
+\(AB^2+BC^2=80+45=125=AC^2\) : rectangle en \(B\).&ensp; <strong>3.</strong> \(30\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-39">Exercice 39.</a>  \(AB^2=AC^2=17\) et \(BC^2=34=AB^2+AC^2\) : rectangle isocèle en \(A\). Puis
+\(\vecteur{AB}=\vecteur{CD}\), de coordonnées \(\coordp{4}{1}\) : \(ABDC\) est un parallélogramme
+avec un angle droit et deux côtés consécutifs égaux.
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-40">Exercice 40.</a>  <strong>1.</strong> \(AB^2=40\), \(BC^2=10\), \(AC^2=50\).&ensp; <strong>2.</strong>
+\(I(0{,}5\pv0{,}5)\).&ensp; <strong>3.</strong> \(\sqrt{12{,}5}=\dfrac{5\sqrt2}{2}\).&ensp; <strong>4.</strong> Oui
+(\(IB^2=IC^2=12{,}5\)).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-41">Exercice 41.</a>  <strong>1.</strong> \(MA^2=(x+3)^2+1\) et \(MB^2=(x-1)^2+16\).&ensp; <strong>2.</strong>
+\(x=\dfrac78\).&ensp; <strong>3.</strong> \(M\Big(\dfrac78\pv0\Big)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-42">Exercice 42.</a>  <strong>2. et 3.</strong> \(\vecteur{CF}\coordp{2}{-3}\),
+\(\vecteur{ER}\coordp{2}{-5}\).&ensp; <strong>4.</strong> Non : \(\vecteur{CE}\coordp{4}{3}\) et
+\(\vecteur{FR}\coordp{4}{1}\) ne sont pas égaux.&ensp; <strong>5.</strong> \(D(2\pv3)\).&ensp;
+<strong>6.</strong> \((5\pv1)\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-43">Exercice 43.</a>  Oui : \(\det(\vec u,\vec v)=4\times\frac12-(-2)\times(-1)=0\)
+(et \(\vec u=-4\vec v\)).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-44">Exercice 44.</a>  <strong>1.</strong> \(20\).&ensp; <strong>2.</strong> \(-20\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-45">Exercice 45.</a>  <strong>1.</strong> \(3m+4\).&ensp; <strong>2.</strong> \(m=-\dfrac43\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-46">Exercice 46.</a>  Oui : \(\vecteur{AC}=-3\vecteur{AB}\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-47">Exercice 47.</a>  <strong>2.</strong> \(\vecteur{AB}\coordp{1{,}5}{-3}\), \(\vecteur{AC}\coordp{4}{-8}\),
+déterminant nul.&ensp; <strong>3.</strong> \(\vecteur{DE}\coordp{1}{-2}\) et
+\(\det\big(\vecteur{AB},\vecteur{DE}\big)=0\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-48">Exercice 48.</a>  <strong>1.</strong> \(x+3y-11=0\).&ensp; <strong>2.&thinsp;a)</strong> \(5\).&ensp; <strong>b)</strong>
+\(-10\).
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-49">Exercice 49.</a>  \(A\), \(B\), \(D\) sont alignés (\(\vecteur{AD}=2{,}5\,\vecteur{AB}\)) ; \(C\), \(B\), \(F\)
+sont alignés (\(\vecteur{CF}=2{,}5\,\vecteur{CB}\)). Aucun autre alignement.
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-50">Exercice 50.</a>  <strong>1.</strong> Les coordonnées de \(\vecteur{AB}\) et de \(\vecteur{CD}\) ; la
+fonction teste si les droites \((AB)\) et \((CD)\) sont parallèles.&ensp; <strong>2.</strong>
+\(a=-8\), \(b=-2\), \(c=4\), \(d=1\) : \(ad=cb=-8\), les droites sont parallèles.
+
+<span class="paragraphe"></span></div><div class="reponse"><a href="#exercice-51">Exercice 51.</a>  Si, et seulement si, \(ab=cd\).
+</div>
+
+<span class="paragraphe"></span></div></section>
+</div>
+</div>
+<footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

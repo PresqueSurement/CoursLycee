@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Chapitre 15 – Équations de droite, alignement, position relative de droites · Cours</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="chapitre-15.css">
+<script src="../../commun/theme.js"></script>
+<script src="mathjax-chapitre-15.js"></script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 15 · <strong>Cours</strong></p><h1>Équations de droite <span>(alignement, position relative de droites)</span></h1></div>
+    <img class="illustration-bandeau" src="figures/bandeau.svg" alt="">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20exercice.html">Voir les exercices</a>
+    <a href="../index.html">Seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+<details open>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+<ol>
+<li class=""><a href="#sec-directeur"><span class="sommaire-numero">1</span><span>Vecteur directeur d'une droite</span></a></li>
+<li class=""><a href="#sec-cartesienne"><span class="sommaire-numero">2</span><span>Équation cartésienne d'une droite</span></a></li>
+<li class=""><a href="#sec-reduite"><span class="sommaire-numero">3</span><span>Équation réduite et pente</span></a></li>
+<li class=""><a href="#sec-position"><span class="sommaire-numero">4</span><span>Position relative de deux droites</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
+</ol>
+</details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique: une équation, une droite</h3>
+<figure><img src="figures/cours-01.svg" width="176" alt="Droite d’équation x + 2y = 6 et quatre couples solutions"></figure>
+<p>Les couples solutions de \(x+2y=6\) forment une droite.</p>
+<p>Vers 1636, <strong>Pierre de Fermat</strong>, magistrat à Toulouse et mathématicien à ses heures, rédige une courte <em>Introduction aux lieux plans et solides</em>. Il y pose le principe de la géométrie analytique : « toutes les fois que dans une équation finale on trouve deux quantités inconnues, on a un lieu, l'extrémité de l'une d'elles décrivant une ligne droite ou courbe  ». Le cas le plus simple est celui d'une équation du premier degré, comme \(x+2y=6\) : le lieu est une <strong>droite</strong>. Fermat ne publie rien de son vivant ; ce texte n'est imprimé qu'en 1679, après sa mort. Entre-temps, <strong>Descartes</strong> a fait connaître la même idée dans sa <em>Géométrie</em> (1637).</p>
+<p>Source : Wikipédia, articles « Pierre de Fermat  » et « Géométrie analytique  ».</p>
+</section>
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Vecteur directeur d'une droite.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Équation cartésienne \(ax+by+c=0\).</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Équation réduite \(y=mx+p\) ou \(x=k\).</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Tracer une droite donnée par une équation.</div></li>
+
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Pente et vecteur directeur.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Trois points alignés ou non.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Droites parallèles ou sécantes.</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>Point d'intersection de deux droites.</div></li>
+</ul></section>
+<p>Dans tout le chapitre, le plan est muni d'un <strong>repère orthonormé</strong> \((O\pv\vi,\vj)\). Rappels (chapitre 9) : le <strong>déterminant</strong> de \(\vec{u}\coordp{x}{y}\) et \(\vec{v}\coordp{x'}{y'}\) est \(\dt{\vec{u}}{\vec{v}}=xy'-yx'\) (définition 11), et \(\vec{u}\) et \(\vec{v}\) sont colinéaires si et seulement si \(\dt{\vec{u}}{\vec{v}}=0\) (théorème 12).</p>
+<section class="partie " id="sec-directeur"><h2><span>1</span> <b>Vecteur directeur d'une droite</b></h2>
+<section class="encadre definition" id="def-directeur"><h3>Définition 1 <span>(vecteur directeur)</span></h3>
+<p>Soient \(A\) et \(B\) deux points distincts d'une droite \(d\). On appelle <strong>vecteur directeur</strong> de \(d\) tout vecteur \(\vec{u}\) <strong>non nul</strong> et <strong>colinéaire</strong> au vecteur \(\vecteur{AB}\).</p>
+</section>
+<p><strong>Exemple.</strong> Sur la figure ci-contre, la droite \(d\) passe par \(A(-3\pv -1)\) et \(B(3\pv 2)\).</p>
+<ul>
+<li>\(\vecteur{AB}\coordp{6}{3}\) est un vecteur directeur de \(d\).</li>
+<li>\(\vec{u}\coordp{2}{1}\) aussi, car \(\vecteur{AB}=3\vec{u}\).</li>
+<li>\(\vec{v}\coordp{-2}{-1}\) aussi, car \(\vec{v}=-\vec{u}\) : un vecteur directeur peut « aller  » dans un sens ou dans l'autre, et son représentant n'a pas besoin d'être tracé sur \(d\).</li>
+</ul>
+<figure id="fig-directeur"><img src="figures/cours-02.svg" width="260" alt="Trois vecteurs directeurs de la droite d passant par A et B"><figcaption>Figure 1 : Trois vecteurs directeurs de \(d\) : \(\vecteur{AB}\), \(\vec{u}\) et \(\vec{v}\).</figcaption></figure>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul>
+<li>Une droite a une infinité de vecteurs directeurs : si \(\vec{u}\) en est un, \(k\vec{u}\) aussi, pour tout réel \(k\neq0\). Ils sont tous colinéaires entre eux : ils ont tous la direction de \(d\).</li>
+<li>Deux droites parallèles ont la même direction : tout vecteur directeur de l'une est un vecteur directeur de l'autre.</li>
+</ul>
+</section>
+<section class="encadre proposition" id="prop-pointvecteur"><h3>Proposition 2 <span>(droite définie par un point et un vecteur directeur)</span></h3>
+<p>Soit \(d\) une droite passant par un point \(A\), de vecteur directeur \(\vec{u}\). Pour tout point \(M\) du plan,</p>
+<div class="formule">\[M\in d \iff \text{les vecteurs } \vecteur{AM} \text{ et } \vec{u} \text{ sont colinéaires.}\]</div>
+<p>Une droite est donc entièrement déterminée par un de ses points et un vecteur directeur.</p>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+<p>Soit \(B\) un point de \(d\) distinct de \(A\). Comme \(\vec{u}\) est non nul et colinéaire à \(\vecteur{AB}\), il existe un réel \(k\neq0\) tel que \(\vec{u}=k\vecteur{AB}\). Si \(M=A\), \(\vecteur{AM}=\vec{0}\) est colinéaire à \(\vec{u}\), et \(A\in d\). Sinon, d'après le chapitre 4 (proposition 26), \(M\in d\) si et seulement si \(A\), \(B\), \(M\) sont alignés, c'est-à-dire si et seulement s'il existe un réel \(t\) tel que \(\vecteur{AM}=t\vecteur{AB}\). Or \(\vecteur{AM}=t\vecteur{AB}\) équivaut à \(\vecteur{AM}=\dfrac{t}{k}\,\vec{u}\) : \(\vecteur{AM}\) est colinéaire à \(\vecteur{AB}\) si et seulement s'il l'est à \(\vec{u}\).</p>
+</section>
+<section class="encadre methode" id="methode-3"><h3>Méthode: vérifier qu'un vecteur dirige une droite, qu'un point est sur une droite</h3>
+<p>On calcule un déterminant (chapitre 9, théorème 12) :</p>
+<ul>
+<li>\(\vec{w}\) (non nul) est un vecteur directeur de \((AB)\) si et seulement si \(\dt{\vecteur{AB}}{\vec{w}}=0\) ;</li>
+<li>\(M\) est sur la droite passant par \(A\) de vecteur directeur \(\vec{u}\) si et seulement si \(\dt{\vecteur{AM}}{\vec{u}}=0\).</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-verifdirecteur"><h3>Exemple 1: avec la droite \(d\) de la figure <a href="#fig-directeur">1</a></h3>
+<p>Les vecteurs \(\vec{w}_1\coordp{-4}{-2}\) et \(\vec{w}_2\coordp{3}{2}\) sont-ils des vecteurs directeurs de \(d\) ? Le point \(M(5\pv 3)\) est-il sur \(d\) ?</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>\(\vecteur{AB}\coordp{6}{3}\).  \(\dt{\vecteur{AB}}{\vec{w}_1}=6\times(-2)-3\times(-4)=-12+12=0\) : \(\vec{w}_1\) est un vecteur directeur de \(d\).  \(\dt{\vecteur{AB}}{\vec{w}_2}=6\times2-3\times3=3\neq0\) : \(\vec{w}_2\) n'en est pas un.</p>
+<p>\(\vecteur{AM}\coord{5-(-3)}{3-(-1)}\), soit \(\vecteur{AM}\coordp{8}{4}\), et \(\dt{\vecteur{AM}}{\vecteur{AB}}=8\times3-4\times6=0\) : les vecteurs sont colinéaires, donc \(M\in d\) (proposition <a href="#prop-pointvecteur">2</a>).</p>
+</section>
+</section>
+<section class="partie " id="sec-cartesienne"><h2><span>2</span> <b>Équation cartésienne d'une droite</b></h2>
+<section class="encadre theoreme" id="th-cartesienne"><h3>Théorème 3 <span>(forme générale d'une équation de droite)</span></h3>
+<p>Soit \(d\) une droite. Il existe trois réels \(a\), \(b\), \(c\), avec \(a\) et \(b\) <strong>non tous les deux nuls</strong>, tels que</p>
+<div class="formule">\[M(x\pv y)\in d \iff ax+by+c=0.\]</div>
+</section>
+<section class="encadre preuvet preuvep"><h3>Preuve</h3>
+<p>Soit \(A(x_A\pv y_A)\) un point de \(d\) et \(\vec{u}\coordp{\alpha}{\beta}\) un vecteur directeur de \(d\). Pour tout point \(M(x\pv y)\), on a \(\vecteur{AM}\coordp{x-x_A}{y-y_A}\) et :</p>
+<div class="formule">\[\begin{aligned}M\in d &amp;\iff \vecteur{AM} \text{ et } \vec{u} \text{ sont colinéaires} \quad \text{(proposition~2)}\\
+       &amp;\iff \dt{\vecteur{AM}}{\vec{u}}=0 \quad \text{(chapitre~9, théorème~12)}\\
+       &amp;\iff (x-x_A)\beta-(y-y_A)\alpha=0\\
+       &amp;\iff \beta x-\alpha y+(\alpha y_A-\beta x_A)=0.\end{aligned}\]</div>
+<figure><img src="figures/cours-03.svg" width="167" alt="Droite d passant par A, point M et vecteur directeur u"></figure>
+<p>On pose \(a=\beta\), \(b=-\alpha\) et \(c=\alpha y_A-\beta x_A\) : alors \(M\in d\iff ax+by+c=0\). Enfin, \(\vec{u}\) n'est pas nul, donc \(\alpha\) et \(\beta\) ne sont pas tous les deux nuls : \(a\) et \(b\) non plus.</p>
+</section>
+<section class="encadre definition" id="def-cartesienne"><h3>Définition 4 <span>(équation cartésienne)</span></h3>
+<p>Une égalité \(ax+by+c=0\) comme dans le théorème <a href="#th-cartesienne">3</a> s'appelle une <strong>équation cartésienne</strong> de la droite \(d\). On note souvent \(d : ax+by+c=0\).</p>
+</section>
+<section class="encadre proposition" id="prop-reciproque"><h3>Proposition 5 <span>(réciproque ; vecteur directeur)</span></h3>
+<p>Soient \(a\), \(b\), \(c\) trois réels, avec \(a\) et \(b\) non tous les deux nuls. L'ensemble des points \(M(x\pv y)\) tels que \(ax+by+c=0\) est une <strong>droite</strong>, et le vecteur \(\vec{u}\coord{-b}{a}\) en est un vecteur directeur.</p>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+<p>Il existe au moins un point \(A(x_A\pv y_A)\) dont les coordonnées vérifient l'équation : si \(b\neq0\), le point \(\left(0\pv -\frac{c}{b}\right)\) ; si \(b=0\), alors \(a\neq0\) et le point \(\left(-\frac{c}{a}\pv 0\right)\). On a donc \(ax_A+by_A+c=0\), c'est-à-dire \(c=-ax_A-by_A\). Le vecteur \(\vec{u}\coordp{-b}{a}\) n'est pas nul. Soit \(d\) la droite passant par \(A\) de vecteur directeur \(\vec{u}\). Pour tout point \(M(x\pv y)\) :</p>
+<div class="formule">\[\dt{\vecteur{AM}}{\vec{u}}=(x-x_A)\times a-(y-y_A)\times(-b)=ax+by-ax_A-by_A=ax+by+c.\]</div>
+<p>Donc \(ax+by+c=0\iff\dt{\vecteur{AM}}{\vec{u}}=0\iff M\in d\) (proposition <a href="#prop-pointvecteur">2</a>).</p>
+</section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<ul>
+<li>Une droite a une <strong>infinité</strong> d'équations cartésiennes : en multipliant les deux membres de \(ax+by+c=0\) par un réel \(k\neq0\), on obtient une équation équivalente, \(kax+kby+kc=0\). Par exemple, \(2x-4y+10=0\) et \(x-2y+5=0\) sont deux équations de la même droite.</li>
+<li>Un point \(M(x\pv y)\) est sur \(d : ax+by+c=0\) si et seulement si ses coordonnées vérifient l'équation : on les remplace dans \(ax+by+c\) et l'on regarde si l'on trouve \(0\).</li>
+</ul>
+</section>
+<section class="encadre methode" id="methode-4"><h3>Méthode: déterminer une équation cartésienne d'une droite</h3>
+<ul>
+<li><strong>Un point \(A\) et un vecteur directeur \(\vec{u}\)</strong> : on écrit \(M(x\pv y)\in d\iff\dt{\vecteur{AM}}{\vec{u}}=0\), puis on développe (c'est la démarche de la preuve du théorème <a href="#th-cartesienne">3</a>).</li>
+<li><strong>Deux points \(A\) et \(B\)</strong> : \(\vecteur{AB}\) est un vecteur directeur ; on est ramené au cas précédent.</li>
+</ul>
+<p>On vérifie à la fin que les coordonnées des points donnés vérifient l'équation trouvée.</p>
+</section>
+<section class="encadre exemple" id="ex-equationAB"><h3>Exemple 2: équation de la droite \((AB)\)</h3>
+<p>Déterminer une équation cartésienne de la droite \((AB)\), avec \(A(-1\pv 2)\) et \(B(3\pv 4)\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>\(\vecteur{AB}\coord{3-(-1)}{4-2}\), soit \(\vecteur{AB}\coordp{4}{2}\) : c'est un vecteur directeur de \((AB)\). Pour tout point \(M(x\pv y)\), \(\vecteur{AM}\coord{x+1}{y-2}\) et :</p>
+<div class="formule">\[\begin{aligned}M\in(AB)&amp;\iff\dt{\vecteur{AM}}{\vecteur{AB}}=0\iff(x+1)\times2-(y-2)\times4=0\\
+        &amp;\iff2x+2-4y+8=0\iff2x-4y+10=0.\end{aligned}\]</div>
+<p>En divisant les deux membres par \(2\) : \((AB) : x-2y+5=0\).  Vérification : \(-1-2\times2+5=0\) et \(3-2\times4+5=0\).</p>
+</section>
+<section class="encadre methode" id="methode-1"><h3>Méthode: tracer une droite donnée par une équation cartésienne</h3>
+<p>On place deux points de la droite et on les relie. Pour trouver un point, on choisit une valeur de \(x\) (ou de \(y\)) et on calcule l'autre coordonnée ; les points d'intersection avec les axes (\(x=0\), puis \(y=0\)) sont souvent les plus simples. On peut aussi placer un seul point \(A\) et tracer un représentant d'origine \(A\) du vecteur directeur \(\vec{u}\coordp{-b}{a}\).</p>
+</section>
+<section class="encadre exemple" id="ex-tracer"><h3>Exemple 3: tracer la droite \(d : 2x+3y-6=0\)</h3>
+<ul>
+<li>Pour \(x=0\) : \(3y-6=0\), donc \(y=2\) ; le point \(E(0\pv 2)\) est sur \(d\).</li>
+<li>Pour \(y=0\) : \(2x-6=0\), donc \(x=3\) ; le point \(F(3\pv 0)\) est sur \(d\).</li>
+<li>Contrôle : \(\vec{u}\coordp{-3}{2}\) est un vecteur directeur de \(d\) (proposition <a href="#prop-reciproque">5</a>, avec \(a=2\) et \(b=3\)) ; et en effet, partant de \(F\), on recule de \(3\) et on monte de \(2\) pour arriver en \(E\).</li>
+</ul>
+<figure><img src="figures/cours-04.svg" width="225" alt="Droite d passant par E et F, et vecteur directeur u"></figure>
+</section>
+<section class="encadre methode" id="methode-5"><h3>Méthode: établir que trois points sont alignés ou non</h3>
+<p>Pour savoir si \(A\), \(B\), \(C\) (distincts) sont alignés, deux possibilités :</p>
+<ul>
+<li>calculer \(\dt{\vecteur{AB}}{\vecteur{AC}}\) : les points sont alignés si et seulement s'il est nul (chapitre 9, corollaire 13) ;</li>
+<li>déterminer une équation de la droite \((AB)\), puis regarder si les coordonnées de \(C\) la vérifient : \(A\), \(B\), \(C\) sont alignés si et seulement si \(C\in(AB)\).</li>
+</ul>
+<p>La seconde méthode est la plus rapide quand on a plusieurs points à tester.</p>
+</section>
+<section class="encadre exemple" id="ex-alignes"><h3>Exemple 4: alignés ?</h3>
+<p>Avec \(A(-1\pv 2)\) et \(B(3\pv 4)\) (exemple <a href="#ex-equationAB">2</a>), les points \(A\), \(B\), \(C(7\pv 6)\) sont-ils alignés ? Et \(A\), \(B\), \(D(5\pv 6)\) ?</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>\((AB) : x-2y+5=0\). Pour \(C\) : \(7-2\times6+5=0\), donc \(C\in(AB)\) : \(A\), \(B\), \(C\) sont alignés. Pour \(D\) : \(5-2\times6+5=-2\neq0\), donc \(D\notin(AB)\) : \(A\), \(B\), \(D\) ne sont pas alignés.</p>
+</section>
+<section class="encadre methode" id="methode-6"><h3>Méthode: une équation de droite en Python</h3>
+<pre><code>def equation(xA, yA, xB, yB):
+    # vecteur directeur AB
+    alpha, beta = xB - xA, yB - yA
+    # det(AM, AB) = beta*(x-xA) - alpha*(y-yA)
+    a, b = beta, -alpha
+    c = alpha*yA - beta*xA
+    return a, b, c
+
+a, b, c = equation(-1, 2, 3, 4)
+print(a, b, c)
+print(a*7 + b*6 + c == 0)</code></pre>
+<p>La fonction <code>equation</code> renvoie les coefficients \(a\), \(b\), \(c\) d'une équation cartésienne de la droite \((AB)\), calculés comme dans la preuve du théorème <a href="#th-cartesienne">3</a>.</p>
+<p>Ici, elle affiche <code>2 -4 10</code> : c'est l'équation \(2x-4y+10=0\) de l'exemple <a href="#ex-equationAB">2</a>. La dernière ligne teste si \(C(7\pv 6)\) est sur \((AB)\) : elle affiche <code>True</code>.</p>
+</section>
+</section>
+<section class="partie " id="sec-reduite"><h2><span>3</span> <b>Équation réduite et pente</b></h2>
+<section class="encadre proposition" id="prop-reduite"><h3>Proposition 6 <span>(équation réduite)</span></h3>
+<p>Soit \(d\) une droite d'équation cartésienne \(ax+by+c=0\), avec \(a\) et \(b\) non tous les deux nuls.</p>
+<ul>
+<li>Si \(b=0\), la droite \(d\) est <strong>parallèle à l'axe des ordonnées</strong> : elle a une équation de la forme \(x=k\), où \(k\) est un réel.</li>
+<li>Si \(b\neq0\), la droite \(d\) a une <strong>unique</strong> équation de la forme \(y=mx+p\), où \(m\) et \(p\) sont des réels.</li>
+</ul>
+<p>Cette équation (\(x=k\) ou \(y=mx+p\)) s'appelle l'<strong>équation réduite</strong> de \(d\).</p>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+<ul>
+<li>Si \(b=0\), alors \(a\neq0\) et \(ax+c=0\iff x=-\dfrac{c}{a}\) : on pose \(k=-\dfrac{c}{a}\). Le vecteur directeur \(\coordp{-b}{a}=\coordp{0}{a}\) est colinéaire à \(\vj\) : \(d\) est parallèle à l'axe des ordonnées.</li>
+<li>Si \(b\neq0\) : on soustrait \(ax+c\) aux deux membres, puis on divise par \(b\) : \(ax+by+c=0\iff by=-ax-c\iff y=-\dfrac{a}{b}\,x-\dfrac{c}{b}\). On pose \(m=-\dfrac{a}{b}\) et \(p=-\dfrac{c}{b}\).<br> Unicité : si \(y=mx+p\) et \(y=m'x+p'\) sont deux équations de \(d\), le point de \(d\) d'abscisse \(0\) est \((0\pv p)\), et il vérifie \(p=m'\times0+p'\), donc \(p=p'\) ; le point de \(d\) d'abscisse \(1\) est \((1\pv m+p)\), donc \(m+p=m'+p'\), d'où \(m=m'\).</li>
+</ul>
+</section>
+<section class="encadre definition" id="def-pente"><h3>Définition 7 <span>(pente, ordonnée à l'origine)</span></h3>
+<p>Soit \(d\) une droite <strong>non parallèle à l'axe des ordonnées</strong>, d'équation réduite \(y=mx+p\).</p>
+<ul>
+<li>Le réel \(m\) est la <strong>pente</strong> (ou le <strong>coefficient directeur</strong>) de \(d\).</li>
+<li>Le réel \(p\) est l'<strong>ordonnée à l'origine</strong> de \(d\) : \(d\) coupe l'axe des ordonnées au point \((0\pv p)\).</li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+<ul>
+<li>On retrouve le chapitre 7 (définition 5) : la droite d'équation \(y=mx+p\) est la courbe représentative de la fonction affine \(x\longmapsto mx+p\), et \(m\) est son taux d'accroissement.</li>
+<li>Une droite parallèle à l'axe des ordonnées (\(x=k\)) n'a <strong>pas</strong> de pente, et ne représente aucune fonction.</li>
+</ul>
+</section>
+<section class="encadre proposition" id="prop-pente"><h3>Proposition 8 <span>(pente et vecteur directeur)</span></h3>
+<p>Soit \(d\) une droite de pente \(m\).</p>
+<ul>
+<li>Le vecteur \(\vec{u}\coord{1}{m}\) est un vecteur directeur de \(d\) : quand on avance de \(1\), on monte de \(m\).</li>
+<li>Si \(\vec{v}\coordp{\alpha}{\beta}\) est un vecteur directeur de \(d\), alors \(\alpha\neq0\) et \(m=\dfrac{\beta}{\alpha}\).</li>
+<li><p>Si \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\) sont deux points distincts de \(d\), alors \(x_A\neq x_B\) et</p>
+<div class="formule">\[m=\frac{y_B-y_A}{x_B-x_A}.\]</div></li>
+</ul>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+<ul>
+<li>\(y=mx+p\iff mx-y+p=0\) : c'est une équation cartésienne avec \(a=m\) et \(b=-1\), donc \(\coordp{-b}{a}=\coordp{1}{m}\) est un vecteur directeur (proposition <a href="#prop-reciproque">5</a>).</li>
+<li>\(\vec{v}\) est colinéaire à \(\vec{u}\), donc \(\dt{\vec{u}}{\vec{v}}=1\times\beta-m\times\alpha=0\), soit \(\beta=m\alpha\). Si l'on avait \(\alpha=0\), on aurait aussi \(\beta=0\), et \(\vec{v}\) serait nul : donc \(\alpha\neq0\) et \(m=\dfrac{\beta}{\alpha}\).</li>
+<li>On applique le point précédent au vecteur directeur \(\vecteur{AB}\coordp{x_B-x_A}{y_B-y_A}\), qui n'est pas nul.</li>
+</ul>
+</section>
+<p>Sur la figure ci-contre, la droite \(d : 2x+3y-6=0\) de l'exemple <a href="#ex-tracer">3</a> a pour équation réduite</p>
+<div class="formule">\[y=-\frac23\,x+2\]</div>
+<p>(on soustrait \(2x-6\) aux deux membres, puis on divise par \(3\)). Sa pente est \(m=-\dfrac23\) et son ordonnée à l'origine \(p=2\). De \(E\) à \(F\), on avance de \(3\) et on descend de \(2\) : \(m=\dfrac{-2}{3}\). Les vecteurs \(\coordp{1}{-2/3}\) et \(\coordp{3}{-2}\) sont deux vecteurs directeurs de \(d\).</p>
+<figure id="fig-pente"><img src="figures/cours-05.svg" width="217" alt="Lecture de la pente de la droite d entre E et F"><figcaption>Figure 2 : \(\vec{u}\coordp{1}{m}\) : on avance de \(1\), on monte de \(m=-\frac23\).</figcaption></figure>
+<section class="encadre methode" id="methode-7"><h3>Méthode: déterminer l'équation réduite d'une droite</h3>
+<ul>
+<li><strong>À partir d'une équation cartésienne</strong> (avec \(b\neq0\)) : on exprime \(y\) en fonction de \(x\).</li>
+<li><strong>À partir de deux points \(A\) et \(B\)</strong> : si \(x_A=x_B\), l'équation est \(x=x_A\). Sinon, on calcule \(m=\dfrac{y_B-y_A}{x_B-x_A}\), puis on trouve \(p\) en écrivant que \(A\) est sur la droite : \(y_A=mx_A+p\).</li>
+<li><strong>À partir d'un point et de la pente</strong> : on trouve directement \(p\) comme ci-dessus.</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-reduite"><h3>Exemple 5: équation réduite par deux points</h3>
+<p>Déterminer l'équation réduite de la droite \((EF)\), avec \(E(-2\pv 5)\) et \(F(4\pv 2)\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>\(x_E\neq x_F\) : la droite \((EF)\) n'est pas parallèle à l'axe des ordonnées, elle a une équation de la forme \(y=mx+p\).</p>
+<p><strong>1.</strong>  \(m=\dfrac{y_F-y_E}{x_F-x_E}=\dfrac{2-5}{4-(-2)}=\dfrac{-3}{6}=-0{,}5\).</p>
+<p><strong>2.</strong>  \(E\in(EF)\), donc \(5=-0{,}5\times(-2)+p\), soit \(5=1+p\), d'où \(p=4\).</p>
+<p><strong>3.</strong>  Vérification avec \(F\) : \(-0{,}5\times4+4=2\).  Conclusion : \((EF) : y=-0{,}5x+4\).</p>
+</section>
+<section class="encadre methode" id="methode-8"><h3>Méthode: lire une équation de droite sur un graphique</h3>
+<ul>
+<li>Si la droite est <strong>parallèle à l'axe des ordonnées</strong>, tous ses points ont la même abscisse \(k\) : \(x=k\).</li>
+<li>Sinon, \(p\) est l'ordonnée du point d'intersection avec l'axe des ordonnées, et l'on lit \(m\) entre deux points situés sur des nœ uds du quadrillage : \(m=\dfrac{\text{montée}}{\text{avancée}}\) (chapitre 7).</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-lire"><h3>Exemple 6: lire trois équations</h3>
+<p>Lire l'équation réduite de chacune des droites \(d_1\), \(d_2\), \(d_3\) ci-contre.</p>
+<ul>
+<li>\(d_1\) coupe l'axe des ordonnées en \((0\pv 1)\) : \(p=1\). De \((0\pv 1)\) à \((3\pv 2)\), on avance de \(3\) et on monte de \(1\) : \(m=\dfrac13\). Donc \(d_1 : y=\dfrac13\,x+1\).</li>
+<li>De \((0\pv 3)\) à \((3\pv 0)\), on avance de \(3\) et on descend de \(3\) : \(m=-1\), \(p=3\). Donc \(d_2 : y=-x+3\).</li>
+<li>\(d_3\) est parallèle à l'axe des ordonnées : \(d_3 : x=-2\).</li>
+</ul>
+<figure><img src="figures/cours-06.svg" width="222" alt="Trois droites dans un repère, dont une verticale"></figure>
+</section>
+</section>
+<section class="partie " id="sec-position"><h2><span>4</span> <b>Position relative de deux droites</b></h2>
+<p>Rappel : deux droites sont <strong>parallèles</strong> si elles ont la même direction ; elles peuvent alors être <strong>confondues</strong> (égales) ou <strong>strictement parallèles</strong> (sans point commun). Deux droites non parallèles sont <strong>sécantes</strong> : elles ont exactement un point commun, leur <strong>point d'intersection</strong>.</p>
+<section class="encadre proposition" id="prop-paralleles"><h3>Proposition 9 <span>(parallélisme et vecteurs directeurs)</span></h3>
+<p>Soient \(d\) et \(d'\) deux droites de vecteurs directeurs respectifs \(\vec{u}\) et \(\vec{u}\,'\).</p>
+<div class="formule">\[d \text{ et } d' \text{ sont parallèles} \iff \vec{u} \text{ et } \vec{u}\,' \text{ sont colinéaires}
+   \iff \dt{\vec{u}}{\vec{u}\,'}=0.\]</div>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+<p>Soient \(A\), \(B\) deux points distincts de \(d\), et \(C\), \(D\) deux points distincts de \(d'\). Comme \(\vec{u}=k\vecteur{AB}\) et \(\vec{u}\,'=k'\vecteur{CD}\), avec \(k\) et \(k'\) non nuls, \(\vec{u}\) et \(\vec{u}\,'\) sont colinéaires si et seulement si \(\vecteur{AB}\) et \(\vecteur{CD}\) le sont, c'est-à-dire si et seulement si \((AB)\) et \((CD)\) sont parallèles (chapitre 4, proposition 26). La seconde équivalence est le théorème 12 du chapitre 9.</p>
+</section>
+<section class="encadre corollaire proposition" id="cor-reduites"><h3>Corollaire 10 <span>(avec les équations réduites)</span></h3>
+<p>Soient \(d : y=mx+p\) et \(d' : y=m'x+p'\).</p>
+<ul>
+<li>\(d\) et \(d'\) sont parallèles si et seulement si elles ont la <strong>même pente</strong> : \(m=m'\). Elles sont de plus confondues si \(p=p'\), et strictement parallèles si \(p\neq p'\).</li>
+<li>Si \(m\neq m'\), les droites \(d\) et \(d'\) sont sécantes.</li>
+</ul>
+</section>
+<section class="encadre preuvec preuvep"><h3>Preuve</h3>
+<p>\(\vec{u}\coordp{1}{m}\) et \(\vec{u}\,'\coordp{1}{m'}\) sont des vecteurs directeurs de \(d\) et \(d'\) (proposition <a href="#prop-pente">8</a>), et \(\dt{\vec{u}}{\vec{u}\,'}=1\times m'-m\times1=m'-m\). D'après la proposition <a href="#prop-paralleles">9</a>, \(d\) et \(d'\) sont parallèles si et seulement si \(m'-m=0\), c'est-à-dire \(m=m'\) ; sinon, elles sont sécantes. Si \(m=m'\) et \(p=p'\), les deux équations sont les mêmes : les droites sont confondues. Si \(m=m'\) et \(p\neq p'\), aucun point ne vérifie les deux équations, car \(mx+p\neq mx+p'\) : les droites sont strictement parallèles.</p>
+</section>
+<figure id="fig-positions"><img src="figures/cours-07.svg" width="539" alt="Trois positions relatives : droites sécantes, strictement parallèles et confondues"><figcaption>Figure 3 : En bleu, \(d : y=0{,}5x+1\). En orange, à gauche \(y=-x+4\) (point d'intersection \((2\pv 2)\)) ; au milieu \(y=0{,}5x+3{,}5\) ; à droite, la même droite que \(d\).</figcaption></figure>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<p>Deux droites parallèles à l'axe des ordonnées (\(x=k\) et \(x=k'\)) sont parallèles entre elles. Une droite \(x=k\) et une droite \(y=mx+p\) sont toujours sécantes, au point \((k\pv mk+p)\).</p>
+</section>
+<section class="encadre exemple" id="ex-paralleles"><h3>Exemple 7: parallèles ? (équations cartésiennes)</h3>
+<p>Les droites \(d : -3x+2y+1=0\) et \(d' : 6x-4y+5=0\) sont-elles parallèles ? Si oui, sont-elles confondues ?</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>\(\vec{u}\coordp{-2}{-3}\) dirige \(d\) et \(\vec{u}\,'\coordp{4}{6}\) dirige \(d'\) (proposition <a href="#prop-reciproque">5</a>). \(\dt{\vec{u}}{\vec{u}\,'}=(-2)\times6-(-3)\times4=-12+12=0\) : les droites \(d\) et \(d'\) sont parallèles. Le point \((1\pv 1)\) est sur \(d\), car \(-3+2+1=0\) ; il n'est pas sur \(d'\), car \(6-4+5=7\neq0\). Les droites sont donc strictement parallèles.</p>
+</section>
+<section class="encadre methode" id="methode-9"><h3>Méthode: déterminer le point d'intersection de deux droites sécantes</h3>
+<p>Les droites \(d : y=mx+p\) et \(d' : y=m'x+p'\) (avec \(m\neq m'\)) ont un unique point commun \(I(x_I\pv y_I)\). Ses coordonnées vérifient les deux équations : \(y_I=mx_I+p\) et \(y_I=m'x_I+p'\).</p>
+<ol>
+<li>On résout l'équation \(mx+p=m'x+p'\), d'inconnue \(x\) : on trouve \(x_I\).</li>
+<li>On calcule \(y_I\) avec l'une des équations, et on vérifie avec l'autre.</li>
+</ol>
+<p>Si une droite est donnée par une équation cartésienne, on commence par chercher son équation réduite.</p>
+</section>
+<section class="encadre exemple" id="ex-intersection"><h3>Exemple 8: point d'intersection</h3>
+<p>Montrer que les droites \(d : y=0{,}5x+1\) et \(d' : y=-2x+6\) sont sécantes, puis déterminer les coordonnées de leur point d'intersection \(I\).</p>
+<figure><img src="figures/cours-08.svg" width="175" alt="Deux droites d et d′ sécantes en I"></figure>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>Les pentes \(0{,}5\) et \(-2\) sont différentes : \(d\) et \(d'\) sont sécantes (corollaire <a href="#cor-reduites">10</a>).</p>
+<p><strong>1.</strong>  \(0{,}5x+1=-2x+6\iff2{,}5x+1=6\) (on ajoute \(2x\) aux deux membres) \(\iff2{,}5x=5\) (on soustrait \(1\)) \(\iff x=2\) (on divise par \(2{,}5\)).</p>
+<p><strong>2.</strong>  \(y_I=0{,}5\times2+1=2\) ; vérification : \(-2\times2+6=2\).  Conclusion : \(I(2\pv 2)\).</p>
+</section>
+<section class="encadre methode" id="methode-2"><h3>Méthode: la parallèle à une droite passant par un point</h3>
+<p>Une parallèle à \(d : y=mx+p\) a la même pente \(m\) : son équation est \(y=mx+p'\), et l'on trouve \(p'\) en écrivant que le point donné est sur la droite. Par exemple, la parallèle à \(d : y=0{,}5x+1\) passant par \(C(4\pv -1)\) a pour équation \(y=0{,}5x+p'\) avec \(-1=0{,}5\times4+p'\), donc \(p'=-3\) : c'est la droite \(y=0{,}5x-3\).</p>
+</section>
+<section class="encadre attention" id="attention-1"><h3>Attention: une figure ne prouve rien !</h3>
+<p>Deux droites qui « semblent  » parallèles sur un dessin peuvent se couper très loin ; un point qui « semble  » être sur une droite peut en être tout proche. Seul le calcul (pentes, déterminant, équation) permet de conclure.</p>
+</section>
+</section>
+<section class="partie " id="memo"><h2><span>5</span> <b>Mémo</b></h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3><ul class="memo-retenir">
+<li>Vecteur directeur de \(d\) : non nul, colinéaire à \(\vecteur{AB}\).</li>
+<li>\(M\in d\iff\dt{\vecteur{AM}}{\vec{u}}=0\).</li>
+<li>Équation cartésienne : \(ax+by+c=0\), vecteur directeur \(\coordp{-b}{a}\).</li>
+<li>Équation réduite : \(x=k\) (parallèle à l'axe des ordonnées) ou \(y=mx+p\).</li>
+<li>Pente \(m=\dfrac{y_B-y_A}{x_B-x_A}\) ; vecteur directeur \(\coordp{1}{m}\).</li>
+<li>Alignés : \(C\in(AB)\), ou déterminant de \(\vecteur{AB}\) et \(\vecteur{AC}\) nul.</li>
+<li>Parallèles \(\iff\) même pente \(\iff\) déterminant nul.</li>
+<li>Intersection : résoudre \(mx+p=m'x+p'\).</li>
+</ul></section><section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li><strong>Se tromper de signe</strong> : le vecteur directeur de \(ax+by+c=0\) est \(\coordp{-b}{a}\), pas \(\coordp{b}{a}\).</li>
+<li><strong>Inverser le quotient</strong> : \(m=\dfrac{y_B-y_A}{x_B-x_A}\), et non l'inverse.</li>
+<li><strong>Donner une pente</strong> à une droite d'équation \(x=k\).</li>
+<li><strong>Oublier de vérifier</strong> l'équation avec les points donnés.</li>
+<li><strong>Conclure sur une figure</strong> au lieu de calculer.</li>
+</ul></section></div>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

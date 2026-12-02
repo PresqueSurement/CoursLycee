@@ -1,0 +1,44 @@
+:root[data-page="exercices"] {
+  --fond: #eaf0f5;
+  --page: #f7faff;
+}
+:root[data-page="exercices"][data-theme="sombre"] {
+  --fond: #101721;
+  --page: #17212f;
+}
+:root[data-page="cours"] {
+  --page: #fbf8fc;
+}
+:root[data-page="cours"][data-theme="sombre"] {
+  --page: #231e2a;
+}
+.actions .icone-nouvel-onglet { margin-inline-start: .45rem; }
+#objectifs { --lignes-objectifs: 3; }
+.illustration img { max-width: 100%; }
+.fusees {
+  display: inline-flex;
+  gap: .15rem;
+  vertical-align: middle;
+  color: var(--orange);
+}
+#pour-aller-plus-loin > h2 { align-items: center; }
+.indices { margin: .55rem 0 .85rem; }
+.indices summary { cursor: pointer; }
+.exercice > ol > li > p:first-child { margin-block-start: .3rem; }
+#histoire .illustration, #activite-1 .illustration { margin-block: .5rem; }
+@media (min-width: 41rem) {
+  #histoire .illustration {
+    float: inline-start;
+    width: 10rem;
+    margin-inline-end: 1.15rem;
+  }
+  #histoire { display: flow-root; }
+  #activite-1 { display: flow-root; }
+  #activite-1 > p:first-of-type {
+    float: inline-start;
+    width: calc(100% - 7rem);
+  }
+  #activite-1 .illustration { float: inline-end; width: 6rem; }
+  #activite-1 ol:first-of-type { clear: both; }
+}
+.histoire .graphique + p { text-align: start; font-size: inherit; }

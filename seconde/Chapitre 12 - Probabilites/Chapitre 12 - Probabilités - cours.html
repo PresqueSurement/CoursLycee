@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 12 — Probabilités · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 12 · Cours</p><h1>Probabilités</h1></div>
+    <img src="figures/cours-bandeau.svg" alt="Illustration du bandeau de chapitre" width="113" height="60" style="--largeur-figure:113" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre 12 - Probabilités - exercice.html">Voir la fiche d’exercices</a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du cours">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class=""><a href="#sec-vocabulaire"><span class="sommaire-numero" aria-hidden="true">1</span><span>Vocabulaire des événements</span></a></li>
+<li class=""><a href="#sec-fluctuation"><span class="sommaire-numero" aria-hidden="true">2</span><span>Fluctuation d'échantillonnage et loi des grands nombres</span></a></li>
+<li class=""><a href="#sec-loi"><span class="sommaire-numero" aria-hidden="true">3</span><span>Loi de probabilité</span></a></li>
+<li class=""><a href="#sec-conditionnelles"><span class="sommaire-numero" aria-hidden="true">4</span><span>Probabilités conditionnelles</span></a></li>
+<li class=""><a href="#sec-arbres"><span class="sommaire-numero" aria-hidden="true">5</span><span>Arbres pondérés</span></a></li>
+<li class=""><a href="#sec-inversion"><span class="sommaire-numero" aria-hidden="true">6</span><span>Distinguer \(\p_A(B)\) et \(\p_B(A)\) : les tests de dépistage</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">7</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique<span> : le problème des partis</span></h3>
+<figure class="graphique"><img src="figures/cours-01.svg" alt="Deux dés" width="93" height="52" style="--largeur-figure:93" loading="lazy"></figure>
+<p>
+   Le hasard mis en équations.</p>
+<p>En 1654, le chevalier de Méré, grand joueur, pose à <strong>Blaise Pascal</strong> le « problème des partis » : deux
+joueurs misent la même somme et le premier qui gagne trois manches emporte tout. La partie est interrompue alors que
+l'un mène deux manches à une : comment partager équitablement les mises ? Pascal en discute par lettres avec
+<strong>Pierre de Fermat</strong> ; leurs réponses, qui comptent les cas possibles de la suite de la partie, marquent la
+naissance du calcul des probabilités. Le Néerlandais <strong>Christiaan Huygens</strong> publie en 1657 le premier traité sur
+le sujet.</p>
+<p> Source : Wikipédia, articles « Problème des partis » et « Histoire des probabilités ».</p>
+</section>
+<section aria-labelledby="objectifs"><h2 id="objectifs">Objectifs du chapitre</h2><ul class="liste-objectifs"><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Décrire un univers, des événements.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Contraire, intersection, réunion.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Simuler une expérience avec Python.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Utiliser une loi de probabilité.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Calculer une probabilité conditionnelle.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Construire et utiliser un arbre pondéré.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Distinguer \(\p_A(B)\) et \(\p_B(A)\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Lire un test de dépistage.</p></li></ul></section>
+<section class="partie " aria-labelledby="sec-vocabulaire"><h2 id="sec-vocabulaire"><span>1</span> <b>Vocabulaire des événements</b></h2>
+<section class="encadre definition" id="def-univers"><h3>Définition 1 <span>(expérience aléatoire, univers, événement)</span></h3>
+<ul>
+<li>
+<p>Une <strong>expérience aléatoire</strong> est une expérience dont on connaît tous les résultats possibles, sans
+        savoir à l'avance lequel on va obtenir.</p>
+</li>
+<li>
+<p>Chaque résultat possible est une <strong>issue</strong>. L'ensemble de toutes les issues est l'<strong>univers</strong>,
+        noté \(\Omega\) (« oméga »).</p>
+</li>
+<li>
+<p>Un <strong>événement</strong> est une partie de l'univers : un ensemble d'issues. Un événement formé d'une seule
+        issue est un <strong>événement élémentaire</strong>.</p>
+</li>
+<li>
+<p>Quand on fait l'expérience, si l'issue obtenue appartient à l'événement \(A\), on dit que \(A\) est
+        <strong>réalisé</strong>.</p>
+</li>
+<li>
+<p>L'événement \(\varnothing\), qui ne contient aucune issue, est l'<strong>événement impossible</strong> ;
+        l'événement \(\Omega\) est l'<strong>événement certain</strong>.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-de"><h3>Exemple 1<span> : un lancer de dé</span></h3>
+<p>On lance un dé à six faces et on note le nombre obtenu. L'univers est \(\Omega=\{1\pv2\pv3\pv4\pv5\pv6\}\).</p>
+<p>L'événement \(A\) : « obtenir un nombre pair » s'écrit \(A=\{2\pv4\pv6\}\). Si on obtient \(4\), \(A\) est réalisé ;
+si on obtient \(1\), \(A\) n'est pas réalisé. L'événement « obtenir \(7\) » est impossible.</p>
+</section>
+<section class="encadre definition" id="def-cardinal"><h3>Définition 2 <span>(cardinal)</span></h3>
+<p>Le <strong>cardinal</strong> d'un ensemble fini \(A\), noté \(\Card(A)\), est le nombre d'éléments de \(A\).</p>
+</section>
+<p>Dans l'exemple <a href="#ex-de">1</a>, \(\Card(\Omega)=6\), \(\Card(A)=3\) et \(\Card(\varnothing)=0\).</p>
+<section class="encadre definition" id="def-contraire"><h3>Définition 3 <span>(événement contraire)</span></h3>
+<p>Soit \(A\) un événement. L'<strong>événement contraire</strong> de \(A\), noté \(\nA\) (on lit « \(A\) barre »), est formé de
+toutes les issues de l'univers qui ne sont <strong>pas</strong> dans \(A\). C'est le complémentaire de \(A\) dans \(\Omega\).</p>
+<figure class="graphique"><img src="figures/cours-02.svg" alt="Complémentaire du disque A dans l’univers" width="121" height="67" style="--largeur-figure:121" loading="lazy"></figure>
+</section>
+<p>Dans l'exemple <a href="#ex-de">1</a>, \(\nA=\{1\pv3\pv5\}\) : c'est l'événement « obtenir un nombre impair ».</p>
+<section class="encadre definition" id="def-interunion"><h3>Définition 4 <span>(intersection et réunion)</span></h3>
+<p>Soient \(A\) et \(B\) deux événements.</p>
+<ul>
+<li>
+<p>L'<strong>intersection</strong> de \(A\) et \(B\), notée \(A\cap B\) (« \(A\) inter \(B\) »), est l'événement formé des
+        issues qui sont à la fois dans \(A\) <strong>et</strong> dans \(B\).</p>
+</li>
+<li>
+<p>La <strong>réunion</strong> de \(A\) et \(B\), notée \(A\cup B\) (« \(A\) union \(B\) »), est l'événement formé des issues
+        qui sont dans \(A\) <strong>ou</strong> dans \(B\) (dans l'un, dans l'autre, ou dans les deux).</p>
+</li>
+</ul>
+<figure class="graphique"><img src="figures/cours-03.svg" alt="Intersection de A et B en couleur" width="118" height="81" style="--largeur-figure:118" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/cours-04.svg" alt="Réunion de A et B en couleur" width="120" height="81" style="--largeur-figure:120" loading="lazy"></figure>
+</section>
+<section class="encadre exemple" id="exemple-2"><h3>Exemple 2<span> : intersection et réunion</span></h3>
+<p>Avec le dé de l'exemple <a href="#ex-de">1</a>, soient \(A=\{2\pv4\pv6\}\) (« pair ») et \(B\) : « obtenir au plus \(3\) »,
+soit \(B=\{1\pv2\pv3\}\). Alors :</p>
+<ul>
+<li>
+<p>\(A\cap B=\{2\}\) : « obtenir un nombre pair et inférieur ou égal à \(3\) » ;</p>
+</li>
+<li>
+<p>\(A\cup B=\{1\pv2\pv3\pv4\pv6\}\) : « obtenir un nombre pair ou inférieur ou égal à \(3\) ».</p>
+</li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<p>Deux événements peuvent n'avoir aucune issue en commun : par exemple, avec le dé, \(\{1\pv3\}\cap\{2\pv6\}=\varnothing\).
+Ils ne peuvent alors pas être réalisés en même temps. C'est le cas de \(A\) et \(\nA\) :  \(A\cap\nA=\varnothing\) et
+\(A\cup\nA=\Omega\).</p>
+</section>
+<section class="encadre methode" id="methode-1"><h3>Méthode<span> : décrire un univers avec un tableau ou un arbre</span></h3>
+<ul>
+<li>
+<p>Quand l'expérience a <strong>deux étapes</strong>, un <strong>tableau à double entrée</strong> donne toutes les issues.</p>
+</li>
+<li>
+<p>Quand elle a <strong>plusieurs étapes</strong>, un <strong>arbre</strong> les donne : chaque chemin de la racine à une
+        extrémité est une issue.</p>
+</li>
+</ul>
+<p><strong>Exemple 1.</strong> On lance deux dés tétraédriques (faces \(1\) à \(4\)) et on fait la somme des résultats. Le tableau
+donne les \(16\) cas ; l'univers est \(\Omega=\{2\pv3\pv4\pv5\pv6\pv7\pv8\}\), donc \(\Card(\Omega)=7\).</p>
+<p>Attention : les issues de \(\Omega\) ne sont pas toutes aussi fréquentes (\(8\) apparaît une fois dans le
+tableau, \(5\) quatre fois).</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><span class="entete-double"><span> 2<sup>e</sup></span><span> 1<sup>er</sup></span></span></th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th></tr></thead><tbody><tr><th scope="row">\(1\)</th><td>\(2\)</td><td>\(3\)</td><td>\(4\)</td><td>\(5\)</td></tr><tr><th scope="row">\(2\)</th><td>\(3\)</td><td>\(4\)</td><td>\(5\)</td><td>\(6\)</td></tr><tr><th scope="row">\(3\)</th><td>\(4\)</td><td>\(5\)</td><td>\(6\)</td><td>\(7\)</td></tr><tr><th scope="row">\(4\)</th><td>\(5\)</td><td>\(6\)</td><td>\(7\)</td><td>\(8\)</td></tr></tbody></table></div>
+<p><strong>Exemple 2.</strong> On lance trois fois une pièce et on note la suite des côtés obtenus (\(P\) pour pile, \(F\) pour
+face). L'arbre ci-contre donne les \(2\times2\times2=8\) issues :
+<div class="formule">\[\Omega=\{PPP\pv PPF\pv PFP\pv PFF\pv FPP\pv FPF\pv FFP\pv FFF\}.\]</div>
+L'événement « obtenir exactement deux fois pile » est \(\{PPF\pv PFP\pv FPP\}\) : il contient \(3\) issues.</p>
+<figure class="graphique"><img src="figures/cours-05.svg" alt="Arbre des trois lancers de pièce" width="112" height="133" style="--largeur-figure:112" loading="lazy"></figure>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-fluctuation"><h2 id="sec-fluctuation"><span>2</span> <b>Fluctuation d'échantillonnage et loi des grands nombres</b></h2>
+<section class="encadre definition" id="def-echantillon"><h3>Définition 5 <span>(échantillon, fréquence observée, fluctuation)</span></h3>
+<ul>
+<li>
+<p>Répéter \(n\) fois une même expérience aléatoire, dans les mêmes conditions et de façon indépendante, c'est
+        constituer un <strong>échantillon de taille \(n\)</strong>.</p>
+</li>
+<li>
+<p>La <strong>fréquence observée</strong> d'un événement dans cet échantillon est le quotient du nombre de fois où
+        l'événement est réalisé par la taille \(n\) de l'échantillon.</p>
+</li>
+<li>
+<p>D'un échantillon à l'autre, la fréquence observée varie : c'est la <strong>fluctuation d'échantillonnage</strong>.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-fluctuation"><h3>Exemple 3<span> : lancer 100 fois ou 1 000 fois un dé</span></h3>
+<p>On lance un dé équilibré et on s'intéresse à l'événement « obtenir \(6\) ». On a simulé avec Python
+\(50\) échantillons de taille \(n=100\), puis \(50\) échantillons de taille \(n=1\,000\), et on a placé la fréquence de \(6\)
+observée dans chacun (figure <a href="#fig-fluctuation">1</a>).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-06.svg" alt="Fréquences observées dans des échantillons de 100 et 1 000 lancers" width="368" height="146" style="--largeur-figure:368" loading="lazy"><figcaption id="fig-fluctuation">Figure 1 : Fréquences de 6 observées dans 50 échantillons ; en pointillés, \(\frac16\approx0{,}167\).</figcaption></figure>
+</div>
+<p>Les fréquences fluctuent autour de \(\frac16\approx0{,}167\). Avec \(n=100\), elles vont de \(0{,}10\) à \(0{,}28\) ; avec
+\(n=1\,000\), seulement de \(0{,}136\) à \(0{,}192\) : plus l'échantillon est grand, moins elles s'écartent de \(\frac16\).</p>
+</section>
+<section class="encadre theoreme" id="th-lgn"><h3>Théorème 6 <span>(loi des grands nombres, version simplifiée)</span></h3>
+<p>Lorsque \(n\) est grand, sauf exception, la fréquence observée d'un événement dans un échantillon de taille \(n\) est
+proche de sa probabilité.</p>
+</section>
+<section class="encadre preuvet" id="preuvet-1"><h3>Preuve</h3>
+<p>Admis (un énoncé précis de cette loi et sa démonstration relèvent des études supérieures).</p>
+</section>
+<section class="encadre methode" id="methode-2"><h3>Méthode<span> : simuler une expérience avec Python</span></h3>
+<pre><code>from random import randint
+
+def frequence_six(n):
+    nb_six = 0
+    for k in range(n):
+        if randint(1, 6) == 6:
+            nb_six = nb_six + 1
+    return nb_six / n
+
+for n in [10, 100, 1000, 100000]:
+    print(n, frequence_six(n))</code></pre>
+<p><code>randint(1, 6)</code> renvoie un entier au hasard entre \(1\) et \(6\) (bornes comprises) : c'est un lancer de dé.</p>
+<p><code>frequence_six(n)</code> lance \(n\) fois le dé, compte les \(6\) dans <code>nb_six</code>, puis renvoie la fréquence
+observée.</p>
+<p>La boucle finale affiche la fréquence pour des tailles de plus en plus grandes : on observe qu'elle se rapproche de
+\(\frac16\approx0{,}167\) (théorème <a href="#th-lgn">6</a>).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-loi"><h2 id="sec-loi"><span>3</span> <b>Loi de probabilité</b></h2>
+<section class="encadre definition" id="def-loi"><h3>Définition 7 <span>(loi de probabilité, probabilité d'un événement)</span></h3>
+<p>Soit une expérience aléatoire d'univers fini \(\Omega=\{e_1\pv e_2\pv\dots\pv e_n\}\).</p>
+<ul>
+<li>
+<p>Définir une <strong>loi de probabilité</strong> sur \(\Omega\), c'est associer à chaque issue \(e_i\) un nombre \(p_i\),
+        sa <strong>probabilité</strong>, de sorte que :
+        <div class="formule">\[\text{chaque } p_i \text{ est positif ou nul} \qquad\text{et}\qquad p_1+p_2+\dots+p_n=1.\]</div></p>
+</li>
+<li>
+<p>La <strong>probabilité d'un événement</strong> \(A\), notée \(\p(A)\), est la <strong>somme des probabilités des issues
+        qui le composent</strong>. Par convention, \(\p(\varnothing)=0\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-4"><h3>Exemple 4<span> : des jetons dans un sac</span></h3>
+<p>Un sac contient dix jetons indiscernables au toucher : trois portent le numéro \(1\), deux le numéro \(2\) et cinq le
+numéro \(3\). On tire un jeton au hasard et on note son numéro : \(\Omega=\{1\pv2\pv3\}\), avec la loi ci-contre.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(\frac{3}{10}\)</td><td>\(\frac{2}{10}\)</td><td>\(\frac{5}{10}\)</td></tr></tbody></table></div>
+<p>On vérifie que \(\frac{3}{10}+\frac{2}{10}+\frac{5}{10}=1\). Pour \(A\) : « le numéro est impair »,
+\(A=\{1\pv3\}\), donc \(\p(A)=\frac{3}{10}+\frac{5}{10}=\frac{8}{10}=0{,}8\).</p>
+</section>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<p>La loi de probabilité est une <strong>hypothèse du modèle</strong> : elle ne se démontre pas. On la choisit :</p>
+<ul>
+<li>
+<p>soit à partir d'une hypothèse d'équiprobabilité (définition suivante), souvent sous-entendue par
+        les mots « dé équilibré », « pièce équilibrée », « indiscernables au toucher »,
+        « au hasard » ;</p>
+</li>
+<li>
+<p>soit à partir de fréquences observées sur un grand nombre d'expériences (théorème <a href="#th-lgn">6</a>) : par
+        exemple, pour une punaise lancée \(10\,000\) fois qui retombe \(6\,180\) fois pointe en haut, on choisit
+        la probabilité \(0{,}618\) pour « pointe en haut ».</p>
+</li>
+</ul>
+<p>On distingue ainsi la <strong>situation réelle</strong> (le dé en plastique, la punaise) et le <strong>modèle</strong> mathématique
+(l'univers et sa loi de probabilité).</p>
+</section>
+<section class="encadre definition" id="def-equiprobabilite"><h3>Définition 8 <span>(équiprobabilité)</span></h3>
+<p>On est en situation d'<strong>équiprobabilité</strong> lorsque toutes les issues de l'univers ont la même probabilité.</p>
+</section>
+<section class="encadre proposition" id="prop-cardinal"><h3>Proposition 9 <span>(probabilité en situation d'équiprobabilité)</span></h3>
+<p>En situation d'équiprobabilité, chaque issue a pour probabilité \(\dfrac{1}{\Card(\Omega)}\) et, pour tout événement \(A\),
+<div class="formule">\[\p(A)=\dfrac{\Card(A)}{\Card(\Omega)}=\dfrac{\text{nombre d'issues de }A}{\text{nombre total d'issues}}.\]</div></p>
+</section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+<p>Notons \(N=\Card(\Omega)\) et \(p\) la probabilité commune des issues. Leur somme vaut \(1\) (définition <a href="#def-loi">7</a>),
+donc \(N\times p=1\), d'où \(p=\dfrac1N\). Ensuite, \(\p(A)\) est la somme de \(\Card(A)\) fois le nombre \(\dfrac1N\), donc
+\(\p(A)=\Card(A)\times\dfrac1N=\dfrac{\Card(A)}{N}\).</p>
+</section>
+<section class="encadre exemple" id="exemple-5"><h3>Exemple 5<span> : une carte au hasard</span></h3>
+<p>On tire une carte au hasard dans un jeu de \(32\) cartes (\(4\) couleurs : pique, cœur, carreau, trèfle ; dans chaque
+couleur : 7, 8, 9, 10, valet, dame, roi, as). On est en situation d'équiprobabilité, avec \(\Card(\Omega)=32\).</p>
+<p>Pour \(R\) : « tirer un roi »,  \(\p(R)=\dfrac{4}{32}=\dfrac18\).  Pour \(C\) : « tirer un cœur »,
+ \(\p(C)=\dfrac{8}{32}=\dfrac14\).  Et \(\p(R\cap C)=\dfrac{1}{32}\) (le roi de cœur).</p>
+</section>
+<section class="encadre attention" id="attention-1"><h3>Attention<span> : équiprobabilité seulement si elle est justifiée</span></h3>
+<p>Avec deux dés tétraédriques (méthode de la partie <a href="#sec-vocabulaire">1</a>), l'univers des sommes
+\(\{2\pv3\pv\dots\pv8\}\) a \(7\) issues, mais elles <strong>ne sont pas</strong> équiprobables : \(\p(\{8\})=\frac1{16}\), pas
+\(\frac17\). Pour utiliser la proposition <a href="#prop-cardinal">9</a>, on revient aux \(16\) cases du tableau, qui, elles, sont
+équiprobables si les dés sont équilibrés.</p>
+</section>
+<section class="encadre proposition" id="prop-contraire"><h3>Proposition 10 <span>(probabilité entre 0 et 1, événement contraire)</span></h3>
+<p>Pour tout événement \(A\) :
+<div class="formule">\[0\leqslant \p(A)\leqslant 1 \qquad\text{et}\qquad \p(\nA)=1-\p(A).\]</div>
+En particulier, \(\p(\Omega)=1\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+<p>Chaque issue de \(\Omega\) est soit dans \(A\), soit dans \(\nA\) (et pas dans les deux). Donc, en additionnant les
+probabilités de toutes les issues : \(\p(A)+\p(\nA)=p_1+p_2+\dots+p_n=1\), d'où \(\p(\nA)=1-\p(A)\).</p>
+<p>De plus, \(\p(A)\) et \(\p(\nA)\) sont des sommes de nombres positifs ou nuls, donc \(\p(A)\geqslant0\) et
+\(\p(\nA)\geqslant0\), c'est-à-dire \(1-\p(A)\geqslant0\), soit \(\p(A)\leqslant1\).</p>
+</section>
+<section class="encadre methode" id="methode-3"><h3>Méthode<span> : passer par l'événement contraire</span></h3>
+<p>Quand un événement contient « au moins un », il est souvent plus simple de calculer la probabilité de son contraire,
+« aucun ».</p>
+<p><strong>Exemple.</strong> On lance deux dés équilibrés à six faces. Soit \(A\) : « obtenir au moins un \(6\) ». Son
+contraire est \(\nA\) : « n'obtenir aucun \(6\) ». Le tableau des \(6\times6=36\) couples équiprobables contient
+\(5\times5=25\) couples sans \(6\), donc \(\p(\nA)=\dfrac{25}{36}\) et
+<div class="formule">\[\p(A)=1-\p(\nA)=1-\dfrac{25}{36}=\dfrac{11}{36}.\]</div></p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-conditionnelles"><h2 id="sec-conditionnelles"><span>4</span> <b>Probabilités conditionnelles</b></h2>
+<p>Dans toute la suite, \(A\) et \(B\) sont deux événements d'un même univers \(\Omega\).</p>
+<section class="encadre definition" id="def-conditionnelle"><h3>Définition 11 <span>(probabilité conditionnelle)</span></h3>
+<p>Soit \(A\) un événement de probabilité non nulle. La <strong>probabilité de \(B\) sachant \(A\)</strong>, notée \(\p_A(B)\), est la
+probabilité que \(B\) soit réalisé quand on sait que \(A\) est réalisé. Elle est définie par
+<div class="formule">\[\p_A(B)=\dfrac{\p(A\cap B)}{\p(A)}.\]</div></p>
+</section>
+<section class="encadre proposition" id="prop-condcard"><h3>Proposition 12 <span>(tirage au hasard dans une population)</span></h3>
+<p>On choisit au hasard (avec équiprobabilité) un individu d'une population \(\Omega\). Si \(A\) n'est pas vide,
+<div class="formule">\[\p_A(B)=\dfrac{\Card(A\cap B)}{\Card(A)}.\]</div>
+C'est la fréquence conditionnelle \(f_A(B)\) du chapitre 10 : la proportion d'individus de \(B\) parmi ceux de \(A\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+<p>D'après la proposition <a href="#prop-cardinal">9</a>, \(\p(A\cap B)=\dfrac{\Card(A\cap B)}{\Card(\Omega)}\) et
+\(\p(A)=\dfrac{\Card(A)}{\Card(\Omega)}\). Donc
+\(\p_A(B)=\dfrac{\Card(A\cap B)}{\Card(\Omega)}\times\dfrac{\Card(\Omega)}{\Card(A)}=\dfrac{\Card(A\cap B)}{\Card(A)}\).</p>
+</section>
+<section class="encadre exemple" id="ex-lecture"><h3>Exemple 6<span> : lecture et tableau croisé</span></h3>
+<p>Dans une classe de \(36\) élèves, on a relevé le genre du dernier livre lu. On choisit un élève au hasard ; on note
+\(F\) : « c'est une fille » et \(R\) : « il a lu un roman ».</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col"><strong>Roman</strong></th><th scope="col"><strong>BD</strong></th><th scope="col"><strong>Total</strong></th></tr></thead><tbody><tr><th scope="row"><strong>Filles</strong></th><td>\(8\)</td><td>\(10\)</td><td>\(18\)</td></tr><tr><th scope="row"><strong>Garçons</strong></th><td>\(4\)</td><td>\(14\)</td><td>\(18\)</td></tr><tr><th scope="row"><strong>Total</strong></th><td>\(12\)</td><td>\(24\)</td><td>\(36\)</td></tr></tbody></table></div>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<p>Parmi les \(18\) filles, \(8\) ont lu un roman : \(\p_F(R)=\dfrac{\Card(F\cap R)}{\Card(F)}=\dfrac{8}{18}=\dfrac49\).</p>
+<p>Parmi les \(12\) lecteurs de romans, \(8\) sont des filles : \(\p_R(F)=\dfrac{\Card(R\cap F)}{\Card(R)}=\dfrac{8}{12}=\dfrac23\).</p>
+<p>Avec la définition <a href="#def-conditionnelle">11</a> : \(\p(F)=\dfrac{18}{36}=\dfrac12\) et \(\p(F\cap R)=\dfrac{8}{36}=\dfrac29\),
+donc \(\p_F(R)=\dfrac29\div\dfrac12=\dfrac29\times2=\dfrac49\) : on retrouve le même résultat.</p>
+</section>
+<section class="encadre attention" id="attention-2"><h3>Attention<span> : l'ordre compte</span></h3>
+<p>\(\p_F(R)=\frac49\) (la part des lecteurs de romans parmi les filles) et \(\p_R(F)=\frac23\) (la part des filles parmi les
+lecteurs de romans) sont deux nombres différents. L'événement écrit en indice est celui que l'on <strong>sait</strong>
+réalisé : il est au dénominateur. Les mots « sachant que », « parmi », « chez les » l'annoncent.</p>
+</section>
+<section class="encadre proposition" id="prop-intersection"><h3>Proposition 13 <span>(probabilité d'une intersection)</span></h3>
+<p>Si \(\p(A)\neq0\), alors  \(\p(A\cap B)=\p(A)\times\p_A(B)\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-4"><h3>Preuve</h3>
+<p>On multiplie par \(\p(A)\) les deux membres de l'égalité de la définition <a href="#def-conditionnelle">11</a>.</p>
+</section>
+<section class="encadre exemple" id="exemple-7"><h3>Exemple 7<span> : probabilité d'une intersection</span></h3>
+<p>Dans un lycée, \(60\,\%\) des élèves sont demi-pensionnaires (\(D\)) et, parmi eux, \(25\,\%\) prennent un dessert (\(S\)).
+On choisit un élève au hasard : \(\p(D)=0{,}6\) et \(\p_D(S)=0{,}25\), donc la probabilité qu'il soit demi-pensionnaire et
+prenne un dessert est \(\p(D\cap S)=\p(D)\times\p_D(S)=0{,}6\times0{,}25=0{,}15\).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-arbres"><h2 id="sec-arbres"><span>5</span> <b>Arbres pondérés</b></h2>
+<section class="encadre definition" id="def-arbre"><h3>Définition 14 <span>(arbre pondéré)</span></h3>
+<p>Un <strong>arbre pondéré</strong> (ou arbre de probabilités) représente une expérience où l'on s'intéresse à deux événements
+\(A\) et \(B\), de probabilités non nulles :</p>
+<ul>
+<li>
+<p>le premier niveau sépare \(A\) et \(\nA\) ;</p>
+</li>
+<li>
+<p>le second niveau sépare \(B\) et \(\nB\) ;</p>
+</li>
+<li>
+<p>chaque branche porte une probabilité.</p>
+</li>
+</ul>
+<p>Un <strong>nœud</strong> est un point d'où partent plusieurs branches. Un <strong>chemin</strong> est une suite de branches de
+la racine à une extrémité : il représente l'intersection des événements rencontrés.</p>
+<figure class="graphique"><img src="figures/cours-07.svg" alt="Arbre pondéré de A puis B, avec les branches complémentaires" width="147" height="127" style="--largeur-figure:147" loading="lazy"></figure>
+<p> Chemin du haut : \(A\cap B\).</p>
+<p>Sur les branches du second niveau, on lit des <strong>probabilités conditionnelles</strong> : la branche qui va de \(A\) à \(B\)
+porte \(\p_A(B)\), la probabilité de l'événement d'arrivée sachant l'événement de départ.</p>
+</section>
+<section class="encadre proposition" id="prop-arbre"><h3>Proposition 15 <span>(règles de calcul sur un arbre pondéré)</span></h3>
+<ol>
+<li>
+<p>La somme des probabilités des branches issues d'un même nœud vaut \(1\).</p>
+</li>
+<li>
+<p>La probabilité d'un chemin est le <strong>produit</strong> des probabilités des branches qui le composent. Par exemple :
+        \(\p(A\cap B)=\p(A)\times\p_A(B)\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuvep" id="preuvep-5"><h3>Preuve</h3>
+<p>1. À la racine : \(\p(A)+\p(\nA)=1\) (proposition <a href="#prop-contraire">10</a>). Au nœud \(A\) : chaque issue de \(A\) est soit
+dans \(B\), soit dans \(\nB\), donc \(\p(A\cap B)+\p(A\cap\nB)=\p(A)\) ; en divisant par \(\p(A)\), on obtient
+\(\p_A(B)+\p_A(\nB)=1\). De même au nœud \(\nA\).</p>
+<p>2. C'est la proposition <a href="#prop-intersection">13</a>.</p>
+</section>
+<section class="encadre methode" id="methode-4"><h3>Méthode<span> : construire et utiliser un arbre pondéré</span></h3>
+<ol>
+<li>
+<p>Traduire chaque donnée de l'énoncé par une probabilité : un pourcentage « parmi » ou « sachant » est
+        une probabilité conditionnelle (second niveau).</p>
+</li>
+<li>
+<p>Compléter les branches manquantes avec la règle 1 de la proposition <a href="#prop-arbre">15</a>.</p>
+</li>
+<li>
+<p>Calculer la probabilité d'une intersection en multipliant le long du chemin (règle 2).</p>
+</li>
+</ol>
+<p><strong>Exemple.</strong> Dans une ville, il pleut \(30\,\%\) des jours (\(P\)). Quand il pleut,
+Léa va au lycée en bus (\(B\)) dans \(90\,\%\) des cas ; quand il ne pleut pas, dans \(20\,\%\) des cas. On choisit un jour
+au hasard.</p>
+<p>\(\p(P)=0{,}3\), \(\p_P(B)=0{,}9\), \(\p_{\overline{P}}(B)=0{,}2\). On complète : \(\p(\overline{P})=1-0{,}3=0{,}7\),
+\(\p_P(\nB)=0{,}1\), \(\p_{\overline{P}}(\nB)=0{,}8\).</p>
+<p>Probabilité qu'il pleuve et que Léa prenne le bus :
+\(\p(P\cap B)=0{,}3\times0{,}9=0{,}27\).</p>
+<p>Probabilité qu'il ne pleuve pas et que Léa ne prenne pas le bus :
+\(\p(\overline{P}\cap\nB)=0{,}7\times0{,}8=0{,}56\).</p>
+<figure class="graphique"><img src="figures/cours-08.svg" alt="Arbre pondéré pour pluie ou non et bus ou non" width="143" height="120" style="--largeur-figure:143" loading="lazy"></figure>
+<p> En bleu : les probabilités complétées.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-inversion"><h2 id="sec-inversion"><span>6</span> <b>Distinguer \(\p_A(B)\) et \(\p_B(A)\) : les tests de dépistage</b></h2>
+<p>Un test de dépistage d'une maladie peut se tromper. On choisit une personne au hasard dans une population et on note
+\(M\) : « la personne est malade » et \(T\) : « son test est positif ».</p>
+<section class="encadre definition" id="def-tests"><h3>Définition 16 <span>(vocabulaire des tests de dépistage)</span></h3>
+<ul>
+<li>
+<p>Un <strong>faux positif</strong> est une personne non malade dont le test est positif ; un <strong>faux négatif</strong> est
+        une personne malade dont le test est négatif.</p>
+</li>
+<li>
+<p>La <strong>sensibilité</strong> du test est \(\p_M(T)\) : la probabilité que le test soit positif sachant que la personne
+        est malade.</p>
+</li>
+<li>
+<p>La <strong>spécificité</strong> du test est \(\p_{\overline{M}}(\overline{T})\) : la probabilité que le test soit négatif
+        sachant que la personne n'est pas malade.</p>
+</li>
+</ul>
+</section>
+<p>Le patient, lui, connaît son test, pas son état : la question qui l'intéresse est \(\p_T(M)\), la probabilité
+d'être malade sachant que le test est positif. Ce n'est pas la sensibilité \(\p_M(T)\) : le conditionnement est
+<strong>inversé</strong>.</p>
+<section class="encadre methode" id="methode-5"><h3>Méthode<span> : inverser un conditionnement avec un tableau</span></h3>
+<p>On imagine une population d'effectif commode (par exemple \(10\,000\) personnes), on la répartit à l'aide des
+probabilités de l'énoncé dans un tableau croisé, puis on lit la probabilité cherchée avec la
+proposition <a href="#prop-condcard">12</a>.</p>
+<p><strong>Exemple.</strong> Une maladie touche \(2\,\%\) de la population. Un test a une sensibilité de \(95\,\%\) et une
+spécificité de \(90\,\%\). Une personne a un test positif : quelle est la probabilité qu'elle soit malade ?</p>
+<p>Sur \(10\,000\) personnes :</p>
+<ul>
+<li>
+<p>\(2\,\%\) sont malades : \(200\) ;</p>
+</li>
+<li>
+<p>\(95\,\%\) des malades sont positifs : \(190\) ;</p>
+</li>
+<li>
+<p>\(90\,\%\) des \(9\,800\) non malades sont négatifs : \(8\,820\).</p>
+</li>
+</ul>
+<p>On complète par soustractions et additions.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col"><strong>Positif</strong></th><th scope="col"><strong>Négatif</strong></th><th scope="col"><strong>Total</strong></th></tr></thead><tbody><tr><th scope="row"><strong>Malade</strong></th><td>\(190\)</td><td>\(10\)</td><td>\(200\)</td></tr><tr><th scope="row"><strong>Non malade</strong></th><td>\(980\)</td><td>\(8\,820\)</td><td>\(9\,800\)</td></tr><tr><th scope="row"><strong>Total</strong></th><td>\(1\,170\)</td><td>\(8\,830\)</td><td>\(10\,000\)</td></tr></tbody></table></div>
+<p>Parmi les \(1\,170\) personnes positives, \(190\) seulement sont malades :
+<div class="formule">\[\p_T(M)=\dfrac{\Card(T\cap M)}{\Card(T)}=\dfrac{190}{1\,170}\approx0{,}16.\]</div>
+Le test est sensible (\(\p_M(T)=0{,}95\)), et pourtant une personne positive n'a qu'environ \(16\,\%\) de risque d'être malade :
+les \(980\) faux positifs sont bien plus nombreux que les \(190\) malades positifs, car la maladie est rare.</p>
+</section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<p>Ce n'est pas une raison pour se méfier des tests : un test positif fait passer la probabilité d'être malade de
+\(2\,\%\) à environ \(16\,\%\), et l'on confirme ensuite par un second examen. Mais confondre \(\p_M(T)\) et \(\p_T(M)\)
+mène à de fausses affirmations, très fréquentes dans les médias.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="memo"><h2 id="memo"><span>7</span> <b>Mémo</b></h2>
+<div class="grille-memo">
+<section class="encadre"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>
+<p>Événement = ensemble d'issues ; \(\nA\) : « pas \(A\) » ; \(A\cap B\) : « \(A\) et \(B\) » ; \(A\cup B\) :
+        « \(A\) ou \(B\) ».</p>
+</li>
+<li>
+<p>Loi des grands nombres : pour \(n\) grand, fréquence \(\approx\) probabilité.</p>
+</li>
+<li>
+<p>\(\p(A)\) = somme des probabilités des issues de \(A\) ; \(0\leqslant\p(A)\leqslant1\).</p>
+</li>
+<li>
+<p>Équiprobabilité : \(\p(A)=\dfrac{\Card(A)}{\Card(\Omega)}\).</p>
+</li>
+<li>
+<p>\(\p(\nA)=1-\p(A)\) (pensez-y pour « au moins un »).</p>
+</li>
+<li>
+<p>\(\p_A(B)=\dfrac{\p(A\cap B)}{\p(A)}\) ; tirage dans une population : \(\dfrac{\Card(A\cap B)}{\Card(A)}\).</p>
+</li>
+<li>
+<p>Arbre : somme \(=1\) à chaque nœud ; chemin = produit.</p>
+</li>
+</ul>
+</section>
+<section class="encadre"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li>
+<p><strong>Supposer l'équiprobabilité</strong> sans justification (somme de deux dés).</p>
+</li>
+<li>
+<p><strong>Oublier</strong> que la somme des probabilités de toutes les issues vaut \(1\).</p>
+</li>
+<li>
+<p><strong>Confondre</strong> \(\p_A(B)\), \(\p_B(A)\) et \(\p(A\cap B)\).</p>
+</li>
+<li>
+<p><strong>Mettre</strong> au premier niveau d'un arbre une probabilité conditionnelle.</p>
+</li>
+<li>
+<p><strong>Additionner</strong> les probabilités le long d'un chemin au lieu de les multiplier.</p>
+</li>
+<li>
+<p><strong>Croire</strong> qu'un test positif rend la maladie presque certaine.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 8 — Calcul algébrique (partie 2) · Fiche d’exercices</title>
+  <style>
+:root{--numero-sur-accent:#fff;color-scheme:light dark;--fond:#eaf0f5;--page:#fff;--texte:#182333;--liens:#194781;--bleu:#194582;--ligne:#afc2db;--badge:#194582;--encart:#f1f6fc;--sep:#dce4ed;--orange:#9b4508;--orange-fond:#fbf2e8;--nav:#dceaff;--nav-texte:#132f55}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.1rem/1.63 var(--police-chapitre)}main{max-width:57rem;margin:auto;background:var(--page);min-height:100vh;padding:clamp(.85rem,4vw,2.5rem)}
+.bandeau{border-radius:1rem;background:#173861;color:white;padding:clamp(1.15rem,4vw,2.35rem);font-family:var(--police-chapitre)}.niveau{font-size:.85rem;margin:0;color:#d7e9ff;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(1.75rem,5vw,3.05rem);line-height:1.13;margin:.35rem 0 1.15rem;letter-spacing:-.035em}.actions{display:flex;flex-wrap:wrap;gap:.55rem}.actions a{display:inline-flex;align-items:center;padding:.47rem .78rem;min-height:2.75rem;background:var(--nav);color:var(--nav-texte);text-decoration:none;border:1px solid transparent;border-radius:.52rem;font-size:.9rem;font-weight:720;line-height:1.25}.actions a:hover{background:white;border-color:#8bb7e8}.actions a.pdf{background:transparent;color:white;border-color:#9bb9de}.actions a.pdf:hover{background:#244e7f}
+a{color:var(--liens)}a:focus-visible{outline:3px solid #b96317;outline-offset:3px}
+.partie{--accent:var(--bleu);margin-top:1.85rem}.autonomie{--accent:#13676a}.plus-loin{--accent:var(--orange)}.reponses{--accent:#65478a}
+h2,h3,h4{font-family:var(--police-chapitre);line-height:1.25;scroll-margin-top:1rem}h2{color:var(--accent);border-bottom:3px solid currentColor;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;font-size:clamp(1.27rem,3vw,1.75rem);margin:0 0 1.15rem}h2 span:first-child{background:var(--accent);color:white;border-radius:.33rem;padding:.25rem .53rem;font-size:.8em;color:var(--numero-sur-accent)}
+h3{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .6rem;font-size:1.12rem;color:var(--bleu);margin:0 0 .58rem}.numero,.activite h3 span{background:var(--badge);color:white;border-radius:.26rem;padding:.22rem .47rem;font-size:.85em}.rocket{color:var(--orange);font-size:.8em;letter-spacing:.13em}
+.activite h3,.activite h4{color:var(--orange)}.activite h3 span{background:#a3480c}.activite h4{font-size:1.03rem;margin:1.05rem 0 .35rem}.exercice,.activite{padding:1rem 0;border-bottom:1px solid var(--sep);scroll-margin-top:1rem}.activite{padding-top:.35rem}
+.renvoi{background:color-mix(in srgb,var(--accent-cours) 8%,var(--page));border:1px solid color-mix(in srgb,var(--accent-cours) 35%,var(--page));border-left:.25rem solid var(--accent-cours);padding:.55rem .82rem;margin:1rem 0 .4rem;border-radius:.42rem}.renvoi strong{font:750 .92rem/1.2 var(--police-chapitre);color:var(--accent-cours)}.renvoi div{font-size:1rem}.renvoi span{white-space:normal}
+ol,ul{margin:.48rem 0 .55rem;padding-inline-start:1.65em}li+li{margin-top:.3rem}.tasks{display:grid;grid-template-columns:repeat(var(--colonnes,1),minmax(0,1fr));gap:.35rem 1.45rem}.tasks li+li{margin:0}.tasks .large{grid-column:1/-1}.figure{margin:.8rem auto;max-width:min(var(--figure-width),100%);text-align:center}.figure img,.figure svg{display:block;width:100%;height:auto;background:#fff;border-radius:.3rem}.figures{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.35rem}.figures .figure{margin:.6rem 0;max-width:min(var(--figure-width),46%)}.definitions{position:absolute;width:0;height:0;overflow:hidden}
+.math-display{overflow-x:auto}mjx-container[jax="SVG"]:not([display]){display:inline-block;max-width:100%}mjx-container[jax="SVG"]:not([display])>svg{max-width:100%;height:auto}.reponse{margin:.55rem 0}.reponse a{font:750 .91rem var(--police-chapitre)}.credits{font: .86rem/1.5 var(--police-chapitre);border-top:1px solid var(--sep);padding-top:1rem;margin-top:1.5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+@media(max-width:38rem){.tasks{grid-template-columns:repeat(min(var(--colonnes,1),2),minmax(0,1fr))}.actions a{font-size:.85rem}body{font-size:1.02rem}}
+@media(max-width:29rem){.tasks{display:block}.tasks li+li{margin-top:.3rem}}
+
+:root[data-theme="sombre"]{--numero-sur-accent:#152338;color-scheme:dark;--fond:#131a25;--page:#1a2330;--texte:#edf2fa;--liens:#a9cefb;--bleu:#a7cdfc;--ligne:#4c637e;--badge:#254e81;--encart:#233247;--sep:#36455a;--orange:#ffb77f}
+[data-theme="sombre"] .autonomie{--accent:#80cbd0}
+[data-theme="sombre"] .reponses{--accent:#c8b1ee}
+:root[data-theme="clair"]{color-scheme:light}
+.bandeau{padding:clamp(.65rem,2.2vw,1.3rem) clamp(.8rem,3vw,1.55rem)}
+.bandeau h1{font-size:clamp(1.35rem,4vw,2.35rem);margin:.18rem 0 .55rem}
+.actions button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;padding:.44rem .68rem;border:1px solid #9bb9de;border-radius:.52rem;background:#244e7f;color:white;font-family:var(--police-chapitre);font-size:.9rem;font-weight:720;line-height:1.25}
+.actions button:hover{background:#32639b}
+.actions button[aria-pressed="true"]{background:#dceaff;color:#132f55;border-color:#dceaff;box-shadow:inset 0 0 0 2px #32639b}
+.actions button:focus-visible{outline:3px solid #ffd090;outline-offset:3px}
+@media(max-width:38rem){.bandeau .niveau{font-size:.7rem;letter-spacing:.04em}.actions{gap:.32rem}.actions a,.actions button{padding:.32rem .48rem;font-size:.79rem;min-height:2.35rem}}
+@media print{body,main{background:white;color:black}.bandeau{background:white;color:#172c4a;padding:0}.niveau{color:#172c4a}.actions{display:none}.figures,.figure,h3,h2{break-inside:avoid}h2,h3{break-after:avoid}}
+
+.indices { margin-top: .8rem; font-size: .98rem; }
+.indices details { border: 1px solid var(--ligne); border-radius: .48rem; background: var(--encart); }
+.indices summary { cursor: pointer; padding: .43rem .7rem; color: var(--bleu); font: 650 .88rem/1.4 var(--police-chapitre); }
+.indice-contenu { padding: 0 .55rem .5rem; }
+.indice-contenu > p { margin: .15rem .15rem .4rem; }
+.indice-contenu details { background: var(--page); }
+.sommaire .sommaire-numero { border-radius: .33rem; color: var(--numero-sur-accent); }
+.actions .lien-cours { background: #f2e0f7; color: var(--couleur-cours); }
+.actions .lien-cours:hover { background: #fff; border-color: #f2e0f7; }
+.renvoi a { display: inline-flex; align-items: center; gap: .55rem; margin-top: .35rem; min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid color-mix(in srgb, var(--accent-cours) 50%, var(--page)); border-radius: .5rem; background: var(--page); color: var(--accent-cours); font-weight: 700; }
+.renvoi a:hover { border-color: var(--accent-cours); background: color-mix(in srgb, var(--accent-cours) 13%, var(--page)); }
+.renvoi-icone { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; flex: none; border-radius: .25rem; background: var(--accent-cours); color: var(--page); text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="chapitre-8.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {"N": "\\mathbb N", "D": "\\mathbb D", "R": "\\mathbb R", "pv": "\\,;\\,", "Intoo": ["]#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intff": ["[#1\\,;\\,#2]", 2]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 8 · <strong>Fiche d’exercices</strong></p>
+    <h1>Calcul algébrique (partie 2)</h1></div>
+    <img class="balance" width="115" src="figures/exercice-01.svg" alt="Balance en équilibre, avec une masse x et un poids à gauche et cinq poids à droite">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du chapitre">
+  <details open>
+    <summary>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Sommaire</span>
+    </summary>
+    <ol>
+<li class="partie partie-1"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="partie partie-2 autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="partie partie-3 plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="partie partie-4 reponses"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1" id="au-fil-du-cours">
+<h2><span>1</span> Au fil du cours</h2>
+<article class="activite" id="activite-1">
+<h3><span class="numero">Activité 1</span> Révisions : équations et factorisation</h3>
+<h4>Partie A. Résoudre un problème à l'aide d'une équation</h4>
+<p>La facture d'eau d'un jardinier s'élève à \(545\) € par an. Il prévoit d'économiser \(55\) € d'eau par an en installant un récupérateur d'eau de pluie. Le récupérateur a coûté \(168\) € à l'achat et va nécessiter chaque année \(13\) € pour l'entretien (nettoyage, tuyaux…). Le jardinier souhaite savoir au bout de combien de temps l'installation du récupérateur sera remboursée.</p>
+<ol>
+<li><p>Au bout de deux ans, sera-t-elle remboursée ?</p>
+</li>
+<li><p>On note \(x\) le nombre d'années passées depuis l'installation du récupérateur. Montrer que le problème revient à résoudre l'équation \(168=42x\).</p>
+</li>
+<li><p>En déduire la solution du problème.</p>
+</li>
+</ol>
+<h4>Partie B. Différence de deux carrés</h4>
+<ol>
+<li><p>Si \(a\) et \(b\) sont deux nombres réels quelconques, rappeler la forme factorisée de l'expression \(a^2-b^2\).</p>
+</li>
+<li><p>Utiliser cette identité remarquable pour déterminer les formes factorisées des expressions suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:3">
+<li><p>\(x^2-16\)</p>
+</li>
+<li><p>\(4x^2-9\)</p>
+</li>
+<li><p>\((3x+1)^2-(x+2)^2\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#equations" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Équations, équations du premier degré (déf. 1 à prop. 4)</span></div></aside>
+<article class="exercice" id="exercice-1">
+<h3><span class="numero">Exercice 1</span></h3>
+<p>Résoudre dans \(\N\) les équations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(x+5=0\)</p>
+</li>
+<li><p>\(3x+1=0\)</p>
+</li>
+<li><p>\(-4x+3=-1\)</p>
+</li>
+<li><p>\(2x=3-x\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2">
+<h3><span class="numero">Exercice 2</span></h3>
+<p>Résoudre dans \(\D\) les équations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(3-4x=2x\)</p>
+</li>
+<li><p>\(6x-3=2x\)</p>
+</li>
+<li><p>\(4x-3=5+2x\)</p>
+</li>
+<li><p>\(x+2=3-2x\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3">
+<h3><span class="numero">Exercice 3</span></h3>
+<p>Résoudre dans \(\R\) les équations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(3x=7-5x\)</p>
+</li>
+<li><p>\(4x+13=x-10\)</p>
+</li>
+<li><p>\(x-2=8-9x\)</p>
+</li>
+<li><p>\(2x+3=3x-13\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#produit-nul-quotient" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Équations produit nul, équations quotient (prop. 5 à prop. 7)</span></div></aside>
+<article class="exercice" id="exercice-4">
+<h3><span class="numero">Exercice 4</span></h3>
+<p>Pour tout nombre réel \(x\), on considère l'expression :</p>
+<div class="math-display">\[A(x)=5(9-3x)-(9-3x)(x+1).\]</div>
+<ol>
+<li><p>Développer et réduire \(A(x)\).</p>
+</li>
+<li><p>Factoriser \(A(x)\).</p>
+</li>
+<li><ol type="a">
+<li><p>Résoudre l'équation \(A(x)=0\).</p>
+</li>
+<li><p>Déterminer \(A\big(\sqrt2\big)\) puis \(A(3)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+<p>Pour chaque question, utiliser la forme la plus adaptée.</p>
+<div class="indices"><details><summary>Indice 1 · Questions 1 à 3</summary><div class="indice-contenu"><p>Observe la structure de \(A(x)\). Quelle opération demande chaque question, et quelle forme rend cette opération plus simple ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Question 1. Distribue \(5\) dans le premier produit, puis développe \((9-3x)(x+1)\) séparément. Pense à soustraire tout ce second développement.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Question 2. Repère le facteur \(9-3x\) dans les deux termes. Après l’avoir mis en facteur, le second facteur s’écrit \(5-(x+1)\) avant réduction.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Question 3. Pour 3.a, applique la règle du produit nul à la forme factorisée. Pour 3.b, repère ce qui s’annule à \(x=3\). Pour \(\sqrt2\), la forme développée permet d’utiliser \((\sqrt2)^2=2\).</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-5">
+<h3><span class="numero">Exercice 5</span></h3>
+<p>Pour tout nombre réel \(x\), on considère l'expression :</p>
+<div class="math-display">\[A(x)=(x-3)(2x+1)-(x-3)^2.\]</div>
+<ol>
+<li><p>Développer et réduire \(A(x)\).</p>
+</li>
+<li><p>Factoriser \(A(x)\).</p>
+</li>
+<li><ol type="a">
+<li><p>Résoudre l'équation \(A(x)=0\).</p>
+</li>
+<li><p>Déterminer \(A(1)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-6">
+<h3><span class="numero">Exercice 6</span></h3>
+<p>On souhaite résoudre l'équation \((E)\) : \(\dfrac{x+1}{x-2}=3\).</p>
+<ol>
+<li><p>Quelle est la valeur interdite ?</p>
+</li>
+<li><ol type="a">
+<li><p>Montrer que l'équation est équivalente à \(\dfrac{-2x+7}{x-2}=0\).</p>
+</li>
+<li><p>En déduire les solutions de \((E)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Questions 1 et 2</summary><div class="indice-contenu"><p>Question 1. Cherche d’abord la valeur qui annule le dénominateur \(x-2\). Écarte-la avant de transformer l’équation.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Question 2.a. Soustrais \(3\) aux deux membres. Pour mettre le membre de gauche au même dénominateur, écris \(3=\dfrac{3(x-2)}{x-2}\) sur le domaine autorisé.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Question 2.b. Un quotient défini est nul exactement quand son numérateur est nul. Résous l’équation obtenue avec \(-2x+7\) et compare la valeur trouvée à la valeur interdite.</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-7">
+<h3><span class="numero">Exercice 7</span></h3>
+<p>Résoudre les équations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((5x-3)(2x+7)=0\)</p>
+</li>
+<li><p>\((2x-1)(3x+12)=0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8">
+<h3><span class="numero">Exercice 8</span></h3>
+<p>Résoudre les équations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\dfrac{x+3}{x-1}=0\)</p>
+</li>
+<li><p>\(\dfrac{3x-6}{2x-1}=0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-9">
+<h3><span class="numero">Exercice 9</span></h3>
+<p>Résoudre l'équation \(\dfrac{5-3x}{1+x}=1\).</p>
+</article>
+<article class="exercice" id="exercice-10">
+<h3><span class="numero">Exercice 10</span></h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par :</p>
+<div class="math-display">\[f(x)=(x+6)^2-1.\]</div>
+<p>Dans chaque cas, choisir la forme la plus adaptée (initiale, développée, factorisée), puis répondre à la question.</p>
+<ol>
+<li><p>Résoudre \(f(x)=0\).</p>
+</li>
+<li><p>Trouver le (ou les) antécédent(s) de \(35\).</p>
+</li>
+<li><p>Trouver le (ou les) antécédent(s) de \(-1\).</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Questions 1 à 3</summary><div class="indice-contenu"><p>Pour chaque cible \(k\), écris \(f(x)=k\). Demande-toi si tu peux obtenir directement un produit nul ou isoler un carré.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Question 1. Reconnais dans \((x+6)^2-1\) la différence de deux carrés. Factorise, puis applique la règle du produit nul.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Question 2. Garde la forme initiale et ajoute \(1\) aux deux membres. Pense aux deux nombres dont le carré vaut \(36\).</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Question 3. Quand la cible est \(-1\), ajouter \(1\) donne un carré nul. Quelle valeur doit alors prendre \(x+6\) ?</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-11">
+<h3><span class="numero">Exercice 11</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>La droite d'équation \(y=2x-4\) :<br> <strong>a)</strong> coupe l'axe des ordonnées au point \((0\pv-4)\) <strong>b)</strong> passe par le point \((2\pv0)\) <strong>c)</strong> a pour coefficient directeur \(-4\)</p>
+</li>
+<li><p>\(f\) est une fonction affine avec \(f(1)=3\) et \(f(3)=7\). Son coefficient directeur est :<br> <strong>a)</strong> \(2\) <strong>b)</strong> \(4\) <strong>c)</strong> \(\dfrac12\)</p>
+</li>
+<li><p>La fonction \(x\longmapsto5-x\) est positive ou nulle sur :<br> <strong>a)</strong> \(\Intof{-\infty}{5}\) <strong>b)</strong> \(\Intfo{5}{+\infty}\) <strong>c)</strong> \(\Intfo{-5}{+\infty}\)</p>
+</li>
+<li><p>Un article coûte \(72\) € après une remise de \(10\,\%\). Son prix initial était :<br> <strong>a)</strong> \(79{,}20\) € <strong>b)</strong> \(80\) € <strong>c)</strong> \(\dfrac{72}{0{,}9}\) €</p>
+</li>
+<li><p>\(f\) est croissante sur \(\Intff{-2}{3}\), avec \(f(-2)=-4\) et \(f(3)=6\). Pour tout \(x\) de \(\Intff{-2}{3}\) :<br> <strong>a)</strong> \(-4\leqslant f(x)\leqslant6\) <strong>b)</strong> \(f(x)\geqslant0\) <strong>c)</strong> \(f(0)\leqslant6\)</p>
+</li>
+<li><p>\(\sqrt{50}-\sqrt{18}\) est égal à :<br> <strong>a)</strong> \(\sqrt{32}\) <strong>b)</strong> \(2\sqrt2\) <strong>c)</strong> \(4\sqrt2\)</p>
+</li>
+<li><p>\((x+4)^2\) est égal à :<br> <strong>a)</strong> \(x^2+16\) <strong>b)</strong> \(x^2+8x+16\) <strong>c)</strong> \(x^2+4x+16\)</p>
+</li>
+<li><p>Sur \(\Intff{1}{3}\), la courbe de \(f\) est au-dessus de celle de \(g\). Alors :<br> <strong>a)</strong> \(f(2)\geqslant g(2)\) <strong>b)</strong> \(f(x)-g(x)\geqslant0\) pour tout \(x\) de \(\Intff{1}{3}\) <strong>c)</strong> \(f(x)\leqslant g(x)\) pour tout \(x\) de \(\Intff{1}{3}\)</p>
+</li>
+<li><p>La solution de l'équation \(3x+6=0\) est :<br> <strong>a)</strong> \(-2\) <strong>b)</strong> \(2\) <strong>c)</strong> \(-\dfrac63\)</p>
+</li>
+<li><p>Le nombre \(1{,}5\times10^{-2}\) :<br> <strong>a)</strong> est égal à \(0{,}015\) <strong>b)</strong> est décimal <strong>c)</strong> est égal à \(150\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12">
+<h3><span class="numero">Exercice 12</span> La rencontre</h3>
+<p>Deux amis, Alric et Bart, partent en même temps de deux villes, respectivement la ville \(A\) et la ville \(B\). Le trajet de Bart passe par la ville \(A\) et emprunte ensuite la même route qu'Alric. Alric a dû parcourir \(100\) km et Bart \(132\) km pour que la rencontre s'effectue.</p>
+<figure class="figure" style="--figure-width:362px"><img width="362" src="figures/exercice-02.svg" alt="Schéma de la rencontre : 100 km entre le point de rencontre et A, puis 32 km entre A et B"></figure>
+<p>En moyenne, Bart a roulé à une vitesse supérieure de \(20\) km\(\cdot\)h\(^{-1}\) à celle d'Alric. On cherche à quelles vitesses moyennes ils ont roulé. On note \(x\) la vitesse moyenne d'Alric, en km\(\cdot\)h\(^{-1}\).</p>
+<ol>
+<li><p>Parmi les grandeurs temps, distance et vitesse, laquelle se traduit par une égalité dans le problème ci-dessus ?</p>
+</li>
+<li><p>Montrer que le problème peut revenir à résoudre l'équation</p>
+<div class="math-display">\[\frac{100}{x}=\frac{132}{x+20}.\]</div>
+</li>
+<li><p>Trouver la solution du problème.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13">
+<h3><span class="numero">Exercice 13</span> Python</h3>
+<p>Pour trouver une solution de l'équation \(\dfrac1x+\dfrac{2}{x+3}=0\), Gaïa utilise la fonction Python <code>A</code> ci-dessous.</p>
+<pre><code>def A(x):
+    if x != 0 and x != -3:
+        return 1/x + 2/(x+3)
+    else:
+        return "impossible"</code></pre>
+<ol>
+<li><p>Pourquoi a-t-elle utilisé une instruction conditionnelle <code>if ... else</code> ?</p>
+</li>
+<li><p>Que renvoie la fonction <code>A</code> si <code>x</code> vaut \(1\) ?</p>
+</li>
+<li><p>Elle complète son programme ainsi :</p>
+<pre><code>for x in range(-100, 100):
+    if A(x) == 0:
+        print(x)</code></pre>
+<ol type="a">
+<li><p>Parmi quels nombres cherche-t-elle une solution ?</p>
+</li>
+<li><p>Que va afficher le programme ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#inegalites" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Inégalités et comparaison de deux nombres (déf. 8 à prop. 11)</span></div></aside>
+<article class="exercice" id="exercice-14">
+<h3><span class="numero">Exercice 14</span></h3>
+<p>\(a\) et \(b\) sont deux nombres réels tels que \(a&lt;b\). Dans chaque cas, comparer les nombres donnés.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(a-5\) et \(b-5\)</p>
+</li>
+<li><p>\(3a\) et \(3b\)</p>
+</li>
+<li><p>\(-0{,}2a\) et \(-0{,}2b\)</p>
+</li>
+<li><p>\(\dfrac{a}{6}\) et \(\dfrac{b}{6}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15">
+<h3><span class="numero">Exercice 15</span></h3>
+<p>Même consigne qu'à l'exercice précédent.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(a+8\) et \(b+8\)</p>
+</li>
+<li><p>\(4a+1\) et \(4b+1\)</p>
+</li>
+<li><p>\(-a\) et \(-b\)</p>
+</li>
+<li><p>\(3-2a\) et \(3-2b\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16">
+<h3><span class="numero">Exercice 16</span></h3>
+<p>Soit \(x\) un nombre réel. On considère les nombres \(A=x^2+5\) et \(B=6x-4\).</p>
+<ol>
+<li><p>Étudier le signe de \(A-B\).</p>
+</li>
+<li><p>En déduire la comparaison de \(A\) et \(B\).</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Questions 1 et 2</summary><div class="indice-contenu"><p>Question 1. Calcule \(A-B\) en mettant d’abord \(6x-4\) entre parenthèses. Réduis avant d’étudier le signe.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Reconnais une identité remarquable : le terme constant de \(A-B\) est \(9\) et le terme en \(x\) vaut \(-6x\). Réécris la différence comme un carré.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Question 2. Un carré peut être nul mais jamais négatif. Repère quand il est nul, puis traduis chacun des deux cas en une comparaison de \(A\) et \(B\).</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-17">
+<h3><span class="numero">Exercice 17</span></h3>
+<p>Soit \(x\) un nombre réel. Comparer les nombres \((x+1)^2\) et \(2x+1\).</p>
+</article>
+<article class="exercice" id="exercice-18">
+<h3><span class="numero">Exercice 18</span></h3>
+<p>Soit \(x\) un nombre réel positif. Comparer les nombres \(\dfrac{6x+2}{3x+5}\) et \(2\).</p>
+</article>
+<article class="exercice" id="exercice-19">
+<h3><span class="numero">Exercice 19</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>Le taux d'accroissement de \(f:x\longmapsto-x+3\) entre \(1\) et \(4\) est :<br> <strong>a)</strong> \(-1\) <strong>b)</strong> \(1\) <strong>c)</strong> \(3\)</p>
+</li>
+<li><p>La fonction affine dont la droite passe par \((0\pv-2)\) et \((1\pv1)\) est définie par :<br> <strong>a)</strong> \(f(x)=3x-2\) <strong>b)</strong> \(f(x)=-2x+3\) <strong>c)</strong> \(f(x)=x-2\)</p>
+</li>
+<li><p>Une hausse de \(20\,\%\) suivie d'une baisse de \(10\,\%\) donne :<br> <strong>a)</strong> une hausse de \(10\,\%\) <strong>b)</strong> une hausse de \(8\,\%\) <strong>c)</strong> un coefficient multiplicateur de \(1{,}08\)</p>
+</li>
+<li><p>Un effectif passe de \(200\) à \(150\) :<br> <strong>a)</strong> son taux d'évolution est \(-25\,\%\) <strong>b)</strong> son taux d'évolution est \(-50\,\%\) <strong>c)</strong> sa variation absolue est \(-50\)</p>
+</li>
+<li><p>Pour un vecteur \(\vec u\) non nul, les vecteurs \(\vec u\) et \(-2\vec u\) :<br> <strong>a)</strong> sont colinéaires <strong>b)</strong> sont de sens contraires <strong>c)</strong> ont la même norme</p>
+</li>
+<li><p>\(\dfrac{x+1}2+\dfrac x3\) est égal à :<br> <strong>a)</strong> \(\dfrac{5x+3}6\) <strong>b)</strong> \(\dfrac{2x+1}5\) <strong>c)</strong> \(\dfrac{3x+3+2x}6\)</p>
+</li>
+<li><p>\(4x^2-1\) est égal à :<br> <strong>a)</strong> \((2x-1)(2x+1)\) <strong>b)</strong> \((2x-1)^2\) <strong>c)</strong> \((4x-1)(4x+1)\)</p>
+</li>
+<li><p>L'équation \(\dfrac{x-2}{x+1}=0\) :<br> <strong>a)</strong> a pour solution \(2\) <strong>b)</strong> a pour solution \(-1\) <strong>c)</strong> a pour valeur interdite \(-1\)</p>
+</li>
+<li><p>\(|x-4|&lt;2\) signifie que :<br> <strong>a)</strong> \(x\in\Intoo{2}{6}\) <strong>b)</strong> \(x\in\Intoo{-2}{2}\) <strong>c)</strong> \(x\in\Intoo{-6}{-2}\)</p>
+</li>
+<li><p>Si \(a&lt;b\), alors :<br> <strong>a)</strong> \(-2a&lt;-2b\) <strong>b)</strong> \(a+3&lt;b+3\) <strong>c)</strong> \(-2a&gt;-2b\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#inequations-premier-degre" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Inéquations du premier degré (déf. 12)</span></div></aside>
+<article class="exercice" id="exercice-20">
+<h3><span class="numero">Exercice 20</span> Spectacles</h3>
+<p>Une association culturelle organise chaque année des spectacles et propose les deux formules suivantes.</p>
+<ul>
+<li><p>Formule A : une adhésion annuelle de \(60\) € puis \(8\) € par spectacle.</p>
+</li>
+<li><p>Formule B : une adhésion annuelle de \(80\) € puis \(6\) € par spectacle.</p>
+</li>
+</ul>
+<p>À partir de combien de spectacles par an la formule B est-elle plus avantageuse que la formule A ?</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Note \(n\) le nombre de spectacles. Pour chaque formule, distingue le coût fixe d’adhésion et le coût qui dépend de \(n\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compare \(80+6n\) et \(60+8n\) avec un signe strict, car la formule B doit coûter moins cher. Regroupe les termes en \(n\) du même côté.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Après avoir résolu l’inéquation, cherche le plus petit entier naturel qui la vérifie. Si les tarifs sont égaux au seuil, il faut passer à l’entier suivant.</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-21">
+<h3><span class="numero">Exercice 21</span> Cylindre</h3>
+<p>Un cylindre a pour rayon \(3\) cm. Quelle doit être sa hauteur pour que son volume soit inférieur ou égal à \(126\) cm\(^3\) ?</p>
+</article>
+<article class="exercice" id="exercice-22">
+<h3><span class="numero">Exercice 22</span> Saint-Valentin</h3>
+<p>Les élèves de la Maison des lycéens veulent organiser une vente de roses à l'occasion de la Saint-Valentin. Ils s'interrogent sur le nombre de roses à acheter. Chaque rose coûte \(2\) € mais le fleuriste leur consent une réduction de \(5\)\,% s'ils achètent plus de \(100\) roses. Ils ont fixé le prix de vente d'une rose à \(3\) €. Ils ont également acheté de quoi décorer le stand pour un montant de \(45\) €.</p>
+<ol>
+<li><p>Quel sera le bénéfice s'ils achètent et vendent \(100\) roses ?</p>
+</li>
+<li><p>Pour réaliser un bénéfice d'au moins \(150\) €, combien devront-ils acheter et vendre de roses ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-23">
+<h3><span class="numero">Exercice 23</span> Au théâtre</h3>
+<p>Un théâtre propose trois tarifications possibles pour la saison de spectacles 2025-2026.</p>
+<ul>
+<li><p>Tarif A : \(150\) € pour une carte permettant d'assister à tous les spectacles de la saison.</p>
+</li>
+<li><p>Tarif B : \(75\) € pour un abonnement qui permet d'acheter chaque place à \(6\) €.</p>
+</li>
+<li><p>Tarif C : \(19\) € pour chaque place à « plein tarif  ».</p>
+</li>
+</ul>
+<p>On appelle \(x\) le nombre de spectacles auxquels Nolwenn veut assister pendant la saison.</p>
+<ol>
+<li><p>Exprimer en fonction de \(x\) les prix \(P_A(x)\), \(P_B(x)\) et \(P_C(x)\) que devrait payer Nolwenn selon le tarif utilisé.</p>
+</li>
+<li><p>Quel est le tarif le plus intéressant pour \(8\) spectacles ?</p>
+</li>
+<li><p>En résolvant des inéquations, déterminer le tarif le plus intéressant pour Nolwenn en fonction du nombre de spectacles auxquels elle doit assister.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#signes-inequations" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Signe d'un produit, d'un quotient ; inéquations</span></div></aside>
+<article class="exercice" id="exercice-24">
+<h3><span class="numero">Exercice 24</span></h3>
+<ol>
+<li><p>Recopier et compléter le tableau de signes suivant.</p>
+<figure class="figure" style="--figure-width:346px"><img width="346" src="figures/exercice-03.svg" alt="Tableau à compléter avec les lignes −2x + 6, 3x + 12 et leur produit. Une borne est −4, l’autre est à compléter."></figure>
+</li>
+<li><p>En déduire l'ensemble des solutions de l'inéquation :</p>
+<div class="math-display">\[(-2x+6)(3x+12)\geqslant0.\]</div>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Questions 1 et 2</summary><div class="indice-contenu"><p>Question 1. Repère quel facteur s’annule en \(-4\). Résous \(-2x+6=0\) pour trouver l’abscisse manquante.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Complète les deux lignes de facteurs séparément. \(-2x+6\) décroît et \(3x+12\) croît. Sur chaque intervalle, combine ensuite les deux signes pour compléter la ligne du produit.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Question 2. Lis uniquement la ligne du produit. Garde les intervalles où il est positif et vérifie si le symbole \(\geqslant\) inclut les zéros.</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-25">
+<h3><span class="numero">Exercice 25</span></h3>
+<p>Résoudre, à l'aide d'un tableau de signes, les inéquations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((2x+10)(7-x)&lt;0\)</p>
+</li>
+<li><p>\(\dfrac{-3x+6}{-2x+1}\leqslant0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26">
+<h3><span class="numero">Exercice 26</span></h3>
+<p>Résoudre les inéquations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((3x+1)(2x-2)-3x\leqslant1\)</p>
+</li>
+<li><p>\(\dfrac{2x+1}{3-x}\geqslant5\)</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Questions a et b</summary><div class="indice-contenu"><p>Ramène les deux inéquations à une comparaison avec \(0\). Dans b), commence par repérer la valeur qui annule \(3-x\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>a) Après avoir soustrait \(1\), repère que \(-3x-1=-(3x+1)\). Mets alors \(3x+1\) en facteur.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>b) Soustrais \(5\) et écris les deux termes sur le dénominateur \(3-x\). Réduis le numérateur \((2x+1)-5(3-x)\).</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Dans chaque tableau, combine le signe des deux expressions obtenues. En a), cherche un produit négatif ou nul. En b), cherche un quotient positif ou nul et laisse la valeur interdite hors de l’ensemble des solutions.</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-27">
+<h3><span class="numero">Exercice 27</span></h3>
+<ol>
+<li><p>Recopier et compléter le tableau de signes suivant.</p>
+<figure class="figure" style="--figure-width:306px"><img width="306" src="figures/exercice-04.svg" alt="Tableau de signes à compléter. Ligne de x : de moins l’infini à plus l’infini, avec une borne en −4. La ligne Signe de 3x + … porte un zéro en −4."></figure>
+</li>
+<li><p>Pour tout réel \(x\), on note \(f(x)\) l'expression déterminée dans la question précédente. Résoudre l'inéquation \(f(x)&lt;0\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28">
+<h3><span class="numero">Exercice 28</span></h3>
+<ol>
+<li><p>Recopier et compléter le tableau de signes suivant par les nombres et les signes qui conviennent.</p>
+<figure class="figure" style="--figure-width:347px"><img width="347" src="figures/exercice-05.svg" alt="Tableau de signes à compléter pour 2x + …, 4 − x et leur produit. Première borne −2, où le premier facteur s’annule. Seconde borne à compléter, où le second facteur s’annule. Le produit s’annule aux deux bornes."></figure>
+</li>
+<li><p>Proposer une inéquation que ce tableau de signes permet de résoudre, puis la résoudre.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-29">
+<h3><span class="numero">Exercice 29</span></h3>
+<p>À l'aide d'un tableau de signes, résoudre les inéquations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\(-2(x+1)(x-5)&gt;0\)</p>
+</li>
+<li><p>\(\dfrac{5x(3-x)}{2x+8}\leqslant0\)</p>
+</li>
+<li><p>\(x^2(3x-1)&lt;0\)</p>
+</li>
+<li><p>\(\dfrac{3x+1}{x-2}\times\dfrac{x}{x+1}\geqslant0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30">
+<h3><span class="numero">Exercice 30</span> Calculatrice</h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par :</p>
+<div class="math-display">\[f(x)=9x^3-17x^2+8x.\]</div>
+<p>À l'aide de la calculatrice, on obtient la représentation ci-dessous.</p>
+<figure class="figure" style="--figure-width:269px"><img width="269" src="figures/exercice-06.svg" alt="Écran de calculatrice avec un repère et une courbe"></figure>
+<ol>
+<li><p>Conjecturer graphiquement l'ensemble des solutions de l'inéquation \(f(x)&lt;0\).</p>
+</li>
+<li><ol type="a">
+<li><p>Justifier que, pour tout réel \(x\), on a :</p>
+<div class="math-display">\[f(x)=x(9x-8)(x-1).\]</div>
+</li>
+<li><p>Résoudre alors algébriquement l'inéquation \(f(x)&lt;0\) et confronter cette résolution avec le résultat obtenu à la question 1.</p>
+</li>
+<li><p>En exploitant les fonctionnalités de la calculatrice, retrouver le résultat obtenu à la question 2.\,b.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-2 autonomie" id="autonomie">
+<h2><span>2</span> Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#equations" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Équations, équations du premier degré (déf. 1 à prop. 4)</span></div></aside>
+<article class="exercice" id="exercice-31">
+<h3><span class="numero">Exercice 31</span> Avec des fractions</h3>
+<p>Résoudre dans \(\R\) chaque équation.</p>
+<ol class="tasks" type="a" style="--colonnes:3">
+<li><p>\(4x=\dfrac{1}{3}\)</p>
+</li>
+<li><p>\(\dfrac25x=3\)</p>
+</li>
+<li><p>\(\dfrac37x=\dfrac29\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32">
+<h3><span class="numero">Exercice 32</span> Trois entiers</h3>
+<p>On souhaite trouver trois nombres entiers consécutifs dont la somme est égale à \(2026\), puis à \(2025\).</p>
+<ol>
+<li><p>Traduire le problème posé à l'aide d'une équation.</p>
+</li>
+<li><p>Résoudre l'équation et conclure dans chacun des deux cas.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33">
+<h3><span class="numero">Exercice 33</span> Âges</h3>
+<p>Un père de \(41\) ans a trois enfants âgés de \(6\) ans, \(9\) ans et \(12\) ans. Dans combien d'années l'âge du père sera-t-il égal à la somme des âges de ses enfants ?</p>
+</article>
+<article class="exercice" id="exercice-34">
+<h3><span class="numero">Exercice 34</span> Moyenne</h3>
+<p>Ce trimestre, Laure a obtenu les notes suivantes en SVT.</p>
+<table class="notes"><tbody><tr><th scope="row">Note</th><td>\(14\)</td><td>\(17\)</td><td>\(18\)</td><td>\(16\)</td></tr><tr><th scope="row">Coefficient</th><td>\(3\)</td><td>\(2\)</td><td>\(1\)</td><td>\(2\)</td></tr></tbody></table>
+<p>Elle souhaite calculer la note qu'elle doit obtenir à son dernier contrôle, coefficient \(2\), pour avoir une moyenne trimestrielle de \(16\) en SVT. On note \(x\) la note cherchée (avec \(0\leqslant x\leqslant20\)).</p>
+<ol>
+<li><p>Justifier que le problème se traduit par l'équation \(\dfrac{126+2x}{10}=16\).</p>
+</li>
+<li><p>Résoudre cette équation et conclure.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#produit-nul-quotient" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Équations produit nul, équations quotient (prop. 5 à prop. 7)</span></div></aside>
+<article class="exercice" id="exercice-35">
+<h3><span class="numero">Exercice 35</span> Produit nul</h3>
+<p>Résoudre dans \(\R\) chaque équation.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((7x+14)(-x-3)=0\)</p>
+</li>
+<li><p>\(x^2-16=0\)</p>
+</li>
+<li><p>\(4x^2=9\)</p>
+</li>
+<li><p>\(x(x+1)(1-2x)=0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-36">
+<h3><span class="numero">Exercice 36</span> Se ramener à un produit nul</h3>
+<p>Résoudre chaque équation dans \(\R\) en se ramenant à une équation du premier degré ou à une équation produit nul.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((2x-1)(x+3)-(2x-1)(3x-1)=0\)</p>
+</li>
+<li><p>\((x-2)(x+3)=(x-5)(x+1)\)</p>
+</li>
+<li><p>\(5x^2=3x\)</p>
+</li>
+<li><p>\((x-1)^2-(x-2)^2=0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37">
+<h3><span class="numero">Exercice 37</span> Deux méthodes</h3>
+<p>On se propose de résoudre de deux façons l'équation \((E)\) : \((x-2)^2=9\).</p>
+<ol>
+<li><p><strong>Méthode de Raphaël.</strong></p>
+<ol type="a">
+<li><p>Justifier que l'équation \((E)\) est équivalente à : \(x-2=3\) ou \(x-2=-3\).</p>
+</li>
+<li><p>En déduire les solutions de l'équation \((E)\).</p>
+</li>
+</ol>
+</li>
+<li><p><strong>Méthode de Carla.</strong></p>
+<ol type="a">
+<li><p>Factoriser \((x-2)^2-9\).</p>
+</li>
+<li><p>En déduire les solutions de l'équation \((E)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38">
+<h3><span class="numero">Exercice 38</span> Quotient nul</h3>
+<p>Résoudre dans \(\R\) chaque équation.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\dfrac{2x+1}{x-2}=0\)</p>
+</li>
+<li><p>\(\dfrac{(4x-5)^2}{x-2}=0\)</p>
+</li>
+<li><p>\(\dfrac{(x-5)(x+6)}{x-2}=0\)</p>
+</li>
+<li><p>\(\dfrac{(x-2)(x+2)}{x-2}=0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-39">
+<h3><span class="numero">Exercice 39</span> Équations quotient</h3>
+<p>Résoudre chaque équation.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\dfrac{-3x+1}{x-5}=1\)</p>
+</li>
+<li><p>\(\dfrac{3-x}{x+7}=2\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40">
+<h3><span class="numero">Exercice 40</span></h3>
+<p>Pour tout nombre réel \(x\), on considère l'expression :</p>
+<div class="math-display">\[A(x)=(2x-4)^2-(x-3)^2.\]</div>
+<ol>
+<li><p>Développer et réduire \(A(x)\).</p>
+</li>
+<li><p>Factoriser \(A(x)\) à l'aide d'une identité remarquable.</p>
+</li>
+<li><ol type="a">
+<li><p>Résoudre l'équation \(A(x)=0\).</p>
+</li>
+<li><p>Déterminer \(A\Big(\dfrac32\Big)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41">
+<h3><span class="numero">Exercice 41</span></h3>
+<p>On considère l'expression \(C(x)=\dfrac{x+6}{3x-2}\). Résoudre \(C(x)=0\), \(C(x)=-5\) et \(C(x)=4\).</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#inegalites" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Inégalités et comparaison de deux nombres (déf. 8 à prop. 11)</span></div></aside>
+<article class="exercice" id="exercice-42">
+<h3><span class="numero">Exercice 42</span> Comparer</h3>
+<p>\(a\) et \(b\) désignent deux nombres réels tels que \(a\leqslant b\). Dans chaque cas, comparer les nombres.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(6a-12\) et \(6b-12\)</p>
+</li>
+<li><p>\(-a\) et \(-b\)</p>
+</li>
+<li class="large"><p>\(\dfrac{-3a+1}{5}\) et \(\dfrac{-3b+1}{5}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-43">
+<h3><span class="numero">Exercice 43</span> Encadrements</h3>
+<p>\(x\) et \(y\) désignent deux nombres réels tels que \(-2\leqslant x\leqslant6\) et \(1\leqslant y\leqslant4\). Justifier que :</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(-1\leqslant x+y\leqslant10\)</p>
+</li>
+<li><p>\(-1\leqslant2x+3y\leqslant24\)</p>
+</li>
+<li><p>\(-4\leqslant-y\leqslant-1\)</p>
+</li>
+<li><p>\(-6\leqslant x-y\leqslant5\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44">
+<h3><span class="numero">Exercice 44</span> Entre 0 et 1</h3>
+<p>\(x\) désigne un nombre réel tel que \(0\leqslant x\leqslant1\). Justifier que \(x^2\leqslant x\). En déduire que \(x^3\leqslant x\).</p>
+</article>
+<article class="exercice" id="exercice-45">
+<h3><span class="numero">Exercice 45</span> Par le quotient</h3>
+<p>\(a\) désigne un nombre réel strictement positif. Comparer les deux nombres \(\sqrt a\) et \(\dfrac{1}{\sqrt a}\) en étudiant leur quotient, dans chaque cas :</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(a\leqslant1\)</p>
+</li>
+<li><p>\(a&gt;1\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-46">
+<h3><span class="numero">Exercice 46</span></h3>
+<p>\(a\) et \(b\) sont deux nombres réels tels que \(a&lt;b\). Dans chaque cas, comparer les nombres donnés.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\dfrac{a-2}{7}\) et \(\dfrac{b-2}{7}\)</p>
+</li>
+<li><p>\(4(a-5)\) et \(4(b-5)\)</p>
+</li>
+<li><p>\(\dfrac{-3a}{11}\) et \(\dfrac{-3b}{11}\)</p>
+</li>
+<li><p>\(-3(a+1)\) et \(-3(b+1)\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#inequations-premier-degre" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Inéquations du premier degré (déf. 12)</span></div></aside>
+<article class="exercice" id="exercice-47">
+<h3><span class="numero">Exercice 47</span> Sur une droite graduée</h3>
+<p>Romane a représenté l'ensemble des solutions de l'inéquation \(-2x+1\geqslant0\) à l'aide d'une droite graduée.</p>
+<figure class="figure" style="--figure-width:253px"><img width="253" src="figures/exercice-07.svg" alt="Droite proposée par Romane, surlignée à droite de un demi, borne incluse"></figure>
+<p>Que penser de cette représentation ?</p>
+</article>
+<article class="exercice" id="exercice-48">
+<h3><span class="numero">Exercice 48</span> Résoudre et représenter</h3>
+<p>Résoudre dans \(\R\) chaque inéquation et représenter l'ensemble des solutions sur une droite graduée.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(2x-8\leqslant-3x-10\)</p>
+</li>
+<li><p>\(-6x+1&gt;4x+9\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-49">
+<h3><span class="numero">Exercice 49</span> Trapèze et triangle</h3>
+<p>\(ABCD\) est un rectangle tel que \(AB=8\) et \(AD=5\). \(M\) est un point mobile du côté \([AB]\). Pour quelle position du point \(M\) l'aire du trapèze \(AMCD\) est-elle supérieure ou égale au triple de l'aire du triangle \(BCM\) ?</p>
+<figure class="figure" style="--figure-width:200px"><img width="200" src="figures/exercice-08.svg" alt="Rectangle ABCD de côtés 8 et 5, M sur AB. Le segment MC délimite le trapèze AMCD et le triangle BCM"></figure>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html#signes-inequations" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></span></a><span> Signe d'un produit, d'un quotient ; inéquations</span></div></aside>
+<article class="exercice" id="exercice-50">
+<h3><span class="numero">Exercice 50</span> Un produit</h3>
+<ol>
+<li><p>Dresser le tableau de signes de \((2x-5)(-x+1)\).</p>
+</li>
+<li><p>Écrire une inéquation qui peut être résolue grâce à ce tableau et donner son ensemble de solutions.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-51">
+<h3><span class="numero">Exercice 51</span> Inéquations produit</h3>
+<p>Résoudre dans \(\R\) chaque inéquation.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((2x-6)(-x+1)\leqslant0\)</p>
+</li>
+<li><p>\((-3x-4)(-x-5)&gt;0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-52">
+<h3><span class="numero">Exercice 52</span> Un quotient</h3>
+<ol>
+<li><p>Dresser le tableau de signes de \(\dfrac{5x+2}{1-3x}\).</p>
+</li>
+<li><p>Résoudre l'inéquation \(\dfrac{5x+2}{1-3x}\leqslant0\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-53">
+<h3><span class="numero">Exercice 53</span> Inéquations quotient</h3>
+<p>Résoudre chaque inéquation.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\dfrac{-4x-1}{-x+1}\geqslant0\)</p>
+</li>
+<li><p>\(\dfrac{x-1}{-6x+1}\geqslant0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-54">
+<h3><span class="numero">Exercice 54</span> Factoriser d'abord</h3>
+<ol>
+<li><p>Factoriser chaque expression.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\(2x^2+3x\)</p>
+</li>
+<li><p>\(3(x-1)+(x-1)(x+2)\)</p>
+</li>
+</ol>
+</li>
+<li><p>En déduire la résolution de chaque inéquation.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\(2x^2+3x&lt;0\)</p>
+</li>
+<li><p>\(3(x-1)+(x-1)(x+2)&gt;0\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-55">
+<h3><span class="numero">Exercice 55</span> Un seul quotient</h3>
+<ol>
+<li><p>Montrer que, pour tout nombre réel \(x\) différent de \(-1\) :</p>
+<div class="math-display">\[\frac{2x-1}{x+1}+2=\frac{4x+1}{x+1}.\]</div>
+</li>
+<li><p>En déduire la résolution de l'inéquation \(\dfrac{2x-1}{x+1}+2\geqslant0\).</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-3 plus-loin" id="pour-aller-plus-loin">
+<h2><span>3</span> Pour aller plus loin <span class="rocket" role="img" aria-label="Niveau de difficulté 1">🚀</span></h2>
+<article class="exercice" id="exercice-56">
+<h3><span class="numero">Exercice 56</span> Une équation piège <span class="rocket" role="img" aria-label="Niveau de difficulté 1">🚀</span></h3>
+<ol>
+<li><p>Résoudre l'équation \(\dfrac{x^2-4}{x-2}=5\).</p>
+</li>
+<li><p>Résoudre l'équation \(\dfrac{x^2-4}{x-2}=4\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-57">
+<h3><span class="numero">Exercice 57</span> Le bon rectangle <span class="rocket" role="img" aria-label="Niveau de difficulté 1">🚀</span></h3>
+<p>Un rectangle a pour périmètre \(20\) cm. On note \(x\) la longueur d'un de ses côtés, en cm.</p>
+<ol>
+<li><p>Exprimer l'aire du rectangle en fonction de \(x\).</p>
+</li>
+<li><p>Vérifier que, pour tout réel \(x\), \(x^2-10x+21=(x-5)^2-4\). En déduire les dimensions du rectangle lorsque son aire est égale à \(21\) cm\(^2\).</p>
+</li>
+<li><p>L'aire du rectangle peut-elle être égale à \(26\) cm\(^2\) ? Quelle est l'aire la plus grande possible ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-58">
+<h3><span class="numero">Exercice 58</span> Plus de deux facteurs <span class="rocket" role="img" aria-label="Niveau de difficulté 1">🚀</span></h3>
+<p>Résoudre dans \(\R\) les inéquations suivantes.</p>
+<ol class="tasks" type="a" style="--colonnes:1">
+<li><p>\((x-1)(x-2)(x-3)&gt;0\)</p>
+</li>
+<li><p>\((x-1)^2(x+2)\leqslant0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-59">
+<h3><span class="numero">Exercice 59</span> Avec un paramètre {<span class="rocket" role="img" aria-label="Niveau de difficulté 2">🚀🚀</span>}</h3>
+<p>\(m\) est un nombre réel. On considère l'inéquation, d'inconnue \(x\) :</p>
+<div class="math-display">\[mx+1&gt;2x+m.\]</div>
+<ol>
+<li><p>Résoudre cette inéquation lorsque \(m=3\), puis lorsque \(m=0\), puis lorsque \(m=2\).</p>
+</li>
+<li><p>Résoudre cette inéquation selon les valeurs de \(m\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-60">
+<h3><span class="numero">Exercice 60</span> Deux moyennes {<span class="rocket" role="img" aria-label="Niveau de difficulté 2">🚀🚀</span>}</h3>
+<p>Pour deux réels \(a\) et \(b\) strictement positifs, on appelle <em>moyenne arithmétique</em> de \(a\) et \(b\) le nombre \(\dfrac{a+b}{2}\), et <em>moyenne géométrique</em> de \(a\) et \(b\) le nombre \(\sqrt{ab}\).</p>
+<ol>
+<li><p>Calculer ces deux moyennes pour \(a=4\) et \(b=9\).</p>
+</li>
+<li><p>Comparer, dans le cas général, la moyenne arithmétique et la moyenne géométrique de \(a\) et \(b\). Dans quel cas sont-elles égales ?</p>
+</li>
+<li><p>Un rectangle a pour aire \(36\) cm\(^2\). Montrer que son périmètre est supérieur ou égal à \(24\) cm.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-61">
+<h3><span class="numero">Exercice 61</span> Racines voisines {<span class="rocket" role="img" aria-label="Niveau de difficulté 3">🚀🚀🚀</span>}</h3>
+<p>\(n\) est un entier naturel non nul.</p>
+<ol>
+<li><p>Calculer \(\big(\sqrt{n+1}-\sqrt n\big)\big(\sqrt{n+1}+\sqrt n\big)\).</p>
+</li>
+<li><p>Comparer \(\sqrt{n+1}-\sqrt n\) et \(\dfrac{1}{2\sqrt n}\).</p>
+</li>
+<li><p>Sans calculatrice, montrer que \(\sqrt{10\,001}-100&lt;0{,}005\).</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-4 reponses" id="reponses">
+<h2><span>4</span> Réponses de l'Autonomie</h2>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> <strong>a)</strong> \(\frac{1}{12}\). <strong>b)</strong> \(\frac{15}{2}\).  <strong>c)</strong> \(\frac{14}{27}\).</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> <strong>1.</strong> \(n+(n+1)+(n+2)=2026\), soit \(3n+3=2026\). <strong>2.</strong> \(n=\frac{2023}{3}\) n'est pas entier : impossible pour \(2026\). Pour \(2025\) : \(3n+3=2025\), \(n=674\) : \(674\), \(675\), \(676\).</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> \(41+x=27+3x\), d'où \(x=7\) : dans \(7\) ans.</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> <strong>1.</strong> \(14\times3+17\times2+18+16\times2=126\) et \(3+2+1+2+2=10\).  <strong>2.</strong> \(x=17\).</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>a)</strong> \(\{-3\pv-2\}\). <strong>b)</strong> \(\{-4\pv4\}\).  <strong>c)</strong> \(\big\{-\frac32\pv\frac32\big\}\). <strong>d)</strong> \(\big\{-1\pv0\pv\frac12\big\}\).</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> <strong>a)</strong> \((2x-1)(-2x+4)=0\) : \(\big\{\frac12\pv2\big\}\). <strong>b)</strong> \(5x-1=0\) : \(\big\{\frac15\big\}\). <strong>c)</strong> \(x(5x-3)=0\) : \(\big\{0\pv\frac35\big\}\).  <strong>d)</strong> \(2x-3=0\) : \(\big\{\frac32\big\}\).</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> <strong>1.</strong> \(\{-1\pv5\}\). <strong>2.</strong> \((x-5)(x+1)\) ; même ensemble \(\{-1\pv5\}\).</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> Valeur interdite : \(2\). <strong>a)</strong> \(\big\{-\frac12\big\}\).  <strong>b)</strong> \(\big\{\frac54\big\}\). <strong>c)</strong> \(\{-6\pv5\}\). <strong>d)</strong> \(\{-2\}\) (\(2\) est interdit).</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> <strong>a)</strong> \(\big\{\frac32\big\}\). <strong>b)</strong> \(\big\{-\frac{11}{3}\big\}\).</p>
+<p class="reponse"><a href="#exercice-40">Exercice 40.</a> <strong>1.</strong> \(3x^2-10x+7\). <strong>2.</strong> \((x-1)(3x-7)\).  <strong>3.\,a)</strong> \(\big\{1\pv\frac73\big\}\). <strong>b)</strong> \(-\frac54\).</p>
+<p class="reponse"><a href="#exercice-41">Exercice 41.</a> Valeur interdite \(\frac23\). \(C(x)=0\) : \(x=-6\) ; \(C(x)=-5\) : \(x=\frac14\) ; \(C(x)=4\) : \(x=\frac{14}{11}\).</p>
+<p class="reponse"><a href="#exercice-42">Exercice 42.</a> <strong>a)</strong> \(6a-12\leqslant6b-12\). <strong>b)</strong> \(-a\geqslant-b\).  <strong>c)</strong> \(\frac{-3a+1}{5}\geqslant\frac{-3b+1}{5}\).</p>
+<p class="reponse"><a href="#exercice-43">Exercice 43.</a> <strong>b)</strong> \(-4\leqslant2x\leqslant12\) et \(3\leqslant3y\leqslant12\), puis on additionne. <strong>d)</strong> \(x-y=x+(-y)\), avec l'encadrement du c).</p>
+<p class="reponse"><a href="#exercice-44">Exercice 44.</a> On multiplie \(x\leqslant1\) par \(x\geqslant0\) : \(x^2\leqslant x\). Puis \(x^3\leqslant x^2\leqslant x\).</p>
+<p class="reponse"><a href="#exercice-45">Exercice 45.</a> Le quotient vaut \(a\). <strong>a)</strong> \(\sqrt a\leqslant\frac{1}{\sqrt a}\).  <strong>b)</strong> \(\sqrt a&gt;\frac{1}{\sqrt a}\).</p>
+<p class="reponse"><a href="#exercice-46">Exercice 46.</a> <strong>a)</strong> et <strong>b)</strong> : le premier est le plus petit ; <strong>c)</strong> et <strong>d)</strong> : le premier est le plus grand.</p>
+<p class="reponse"><a href="#exercice-47">Exercice 47.</a> Elle est fausse : \(-2x+1\geqslant0\iff x\leqslant\frac12\), donc \(S=\Intof{-\infty}{\frac12}\) (le crochet est bon, mais pas le côté).</p>
+<p class="reponse"><a href="#exercice-48">Exercice 48.</a> <strong>a)</strong> \(x\leqslant-\frac25\). <strong>b)</strong> \(x&lt;-\frac45\).</p>
+<p class="reponse"><a href="#exercice-49">Exercice 49.</a> Avec \(AM=x\) : \(\frac{5(x+8)}{2}\geqslant3\times\frac{5(8-x)}{2}\iff x\geqslant4\). Il faut \(4\leqslant AM\leqslant8\).</p>
+<p class="reponse"><a href="#exercice-50">Exercice 50.</a> \(-\) avant \(1\), \(+\) entre \(1\) et \(\frac52\), \(-\) après ; par exemple \((2x-5)(-x+1)&gt;0\) : \(S=\Intoo{1}{\frac52}\).</p>
+<p class="reponse"><a href="#exercice-51">Exercice 51.</a> <strong>a)</strong> \(\Intof{-\infty}{1}\cup\Intfo{3}{+\infty}\). <strong>b)</strong> \(\Intoo{-\infty}{-5}\cup\Intoo{-\frac43}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-52">Exercice 52.</a> <strong>1.</strong> \(-\), puis \(0\) en \(-\frac25\), \(+\), double barre en \(\frac13\), \(-\). <strong>2.</strong> \(\Intof{-\infty}{-\frac25}\cup\Intoo{\frac13}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-53">Exercice 53.</a> <strong>a)</strong> \(\Intof{-\infty}{-\frac14}\cup\Intoo{1}{+\infty}\).  <strong>b)</strong> \(\Intof{\frac16}{1}\).</p>
+<p class="reponse"><a href="#exercice-54">Exercice 54.</a> <strong>1.</strong> \(x(2x+3)\) et \((x-1)(x+5)\). <strong>2.\,a)</strong> \(\Intoo{-\frac32}{0}\). <strong>b)</strong> \(\Intoo{-\infty}{-5}\cup\Intoo{1}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-55">Exercice 55.</a> <strong>2.</strong> \(\Intoo{-\infty}{-1}\cup\Intfo{-\frac14}{+\infty}\).</p>
+</section>
+
+<footer class="credits"><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 1 - Le raisonnement par récurrence · Cours</title>
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="recurrence.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {tex: {macros: {N: '\\mathbb{N}', R: '\\mathbb{R}', e: '\\mathrm{e}'}}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Terminale spécialité mathématiques · Chapitre 1 · <strong>Cours</strong></p>
+        <h1>Le raisonnement par récurrence</h1>
+      </div>
+      <img src="figures/dominos-bandeau.svg" width="170" alt="">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20exercice.html">Voir les exercices</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li><a href="#pourquoi"><span class="sommaire-numero">1</span><span>Pourquoi une démonstration par récurrence ?</span></a></li>
+<li><a href="#principe"><span class="sommaire-numero">2</span><span>Le principe de récurrence</span></a></li>
+<li><a href="#rediger"><span class="sommaire-numero">3</span><span>Comment rédiger une récurrence</span></a></li>
+<li><a href="#memo"><span class="sommaire-numero">4</span><span>Mémo</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<div class="encadre histoire" id="note-historique"><h3>Note historique : aux origines de la récurrence</h3>
+<div class="note-historique"><figure><img src="figures/blaise-pascal.png" width="145" alt="Portrait de Blaise Pascal"><figcaption>Blaise Pascal (1623–1662)</figcaption></figure><div><p>L'idée de raisonner « de proche en proche » est très ancienne : on en trouve des traces chez Euclide, puis, aux X<sup>e</sup>–XI<sup>e</sup> siècles, chez les mathématiciens du monde arabo-musulman Al-Karaji (953–1029) et Alhazen (953–1039). En 1575, l'Italien Francesco Maurolico (1494–1575) démontre un résultat sur les nombres impairs par un passage de \(n\) à \(n+1\).</p>
+<p>La première utilisation généralement considérée comme explicite est celle de <strong>Blaise Pascal</strong> dans son <em>Traité du triangle arithmétique</em>, rédigé en 1654 et publié en 1665 : il s'en sert pour démontrer les propriétés de son célèbre triangle. Le principe est ensuite repris par Jacques et Jean Bernoulli, puis érigé en axiome de l'ensemble des entiers naturels par Dedekind (1888) et Peano (1889).</p>
+<p class="source">Source : Wikipédia, article « Raisonnement par récurrence ».</p></div></div>
+</div>
+<div class="encadre vert objectifs" id="objectifs"><h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Comprendre le principe de récurrence : <em>initialisation</em>, <em>hérédité</em>, <em>conclusion</em>.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Savoir rédiger proprement une démonstration par récurrence.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Choisir son point de départ dans l'hérédité : partir de \(P(k+1)\) ou de \(P(k)\).</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Utiliser la récurrence pour des sommes, des divisibilités, des égalités, des inégalités, …</p></li>
+</ul>
+</div>
+<section class="partie " aria-labelledby="pourquoi"><h2 id="pourquoi"><span>1</span>Pourquoi une démonstration par récurrence ?</h2>
+
+<p>On veut très souvent démontrer qu'une propriété est vraie <em>pour tout entier naturel</em> \(n\). Par exemple :</p>
+<div class="formule">\[
+  1+2+3+\cdots+n=\frac{n(n+1)}{2}\qquad\text{pour tout entier } n\geqslant 1 .
+\]</div>
+<p>On peut vérifier cette égalité pour \(n=1\), \(n=2\), \(n=3\), … mais on ne pourra jamais tester la totalité des entiers, car il y en a une infinité. Il faut donc un raisonnement qui démontre le résultat « une fois pour toutes ».</p>
+<div class="encadre attention" id="quelques-verifications"><h3>Attention : quelques vérifications ne prouvent rien !</h3>
+<p>Considérons la propriété : « \(n^2+n+41\) est un nombre premier ». Elle est vraie pour \(n=0,\,1,\,2,\,\ldots,\,39\) : cela fait quarante vérifications consécutives ! Pourtant, pour \(n=40\) on obtient</p>
+<div class="formule">\[ 40^2+40+41=1681=41^2, \]</div>
+<p>qui n'est pas premier : la propriété est fausse en général.</p>
+</div>
+</section>
+<section class="partie " aria-labelledby="principe"><h2 id="principe"><span>2</span>Le principe de récurrence</h2>
+
+<h3 id="idee-dominos">D’une idée informelle : la chute des dominos…</h3>
+<div class="introduction-dominos"><div><p>Imaginonsune file infinie de dominos numérotés \(0,\,1,\,2,\,3,\,\ldots\) Pour être sûr que <em>tous</em> les dominos tombent, il suffit de s'assurer de deux choses :</p>
+<ol>
+<li>
+<p>le premier domino (le numéro \(0\)) tombe ;</p>
+</li>
+<li>
+<p><em>chaque</em> domino qui tombe fait tomber le suivant : si le domino \(k\) tombe,         alors le domino \(k+1\) tombe.</p>
+</li></ol></div><figure><img src="figures/dominos.png" width="245" alt="Une personne fait tomber le premier domino d’une file."></figure></div>
+<figure><div class="schema-dominos" role="region" aria-label="Schéma des dominos" tabindex="0"><img src="figures/principe-dominos.svg" width="620" alt="Dominos numérotés de 0 à 4, puis k et k+1. Initialisation : le domino 0 tombe. Hérédité : si le domino k tombe, alors le domino k+1 tombe."></div><figcaption><strong>Figure 1</strong> : Le principe de récurrence : la chute des dominos.</figcaption></figure>
+<h3 id="enonce-formel">… à l’énoncé formel du principe de récurrence</h3>
+<div class="encadre theoreme" id="theoreme-1"><h3>Théorème 1 <span>(principe de récurrence)</span></h3>
+<p>Soit \(n_0\) un entier naturel et soit \(P(n)\) une propriété dépendant d'un entier \(n\geqslant n_0\). Si les deux conditions suivantes sont remplies :</p>
+<ol>
+<li>
+<p><strong>(Initialisation)</strong> la propriété \(P(n_0)\) est vraie ;</p>
+</li>
+<li>
+<p><strong>(Hérédité)</strong> pour tout entier \(k\geqslant n_0\), « si \(P(k)\) est vraie, alors \(P(k+1)\) est vraie » ;</p>
+</li></ol>
+<p>alors la propriété \(P(n)\) est vraie pour tout entier \(n\geqslant n_0\).</p>
+</div>
+<div class="encadre preuvep" id="preuve-theoreme-1"><h3>Preuve</h3>
+<p>Admis.</p>
+</div>
+<div class="encadre remarque" id="remarque-principe"><h3>Remarque</h3>
+<ul>
+<li>
+<p>La plupart du temps, le rang initial est \(n_0=0\) : on démontre alors la propriété pour tout         entier naturel \(n\). Il arrive que l'on prenne \(n_0=1\), ou un autre rang, lorsque la propriété         n'a de sens (ou n'est vraie) qu'à partir d'un certain rang, comme dans l'<a href="#exemple-3">exemple 3</a> ci-dessous.</p>
+</li>
+<li>
+<p>Dans l'hérédité, l'hypothèse « \(P(k)\) est vraie » s'appelle l'<strong>hypothèse de récurrence</strong>.         On <em>ne suppose pas</em> que \(P(k)\) est vraie pour tous les entiers \(k\) : ce serait supposer         ce qu'on veut démontrer. On fixe <em>un</em> entier \(k\) et on suppose que \(P(k)\) est vraie pour lui seul.</p>
+</li>
+<li>
+<p>C'est pourquoi on énonce la propriété avec la lettre \(n\) (« pour tout \(n\) »), puis on         utilise une <em>autre</em> lettre, \(k\), pour le rang fixé dans l'hérédité.</p>
+</li>
+<li>
+<p>Une démonstration par récurrence ne <em>trouve</em> pas la formule : elle sert à <em>démontrer</em> une formule qu'on a conjecturée ou qui nous a été donnée dans l'énoncé.</p>
+</li></ul>
+</div>
+<div class="tableau tableau-trace"><table><thead><tr><th scope="col"><strong>Dominos</strong></th><th scope="col"><strong>Récurrence</strong></th></tr></thead><tbody><tr><td>Le domino \(0\) tombe.</td><td><strong>Initialisation</strong> : \(P(n_0)\) est vraie.</td></tr><tr><td>Si le domino \(k\) tombe, il fait tomber le domino \(k+1\).</td><td><strong>Hérédité</strong> : si \(P(k)\) est vraie, alors \(P(k+1)\) est vraie.</td></tr><tr><td>Tous les dominos tombent.</td><td><strong>Conclusion</strong> : \(P(n)\) est vraie pour tout \(n\geqslant n_0\).</td></tr></tbody></table></div>
+</section>
+<section class="partie " aria-labelledby="rediger"><h2 id="rediger"><span>3</span>Comment rédiger une récurrence</h2>
+
+<div class="encadre methode" id="methode-redaction"><h3>Méthode : les étapes d’une démonstration par récurrence</h3>
+<ol>
+<li>
+<p><strong>Énoncer</strong> clairement la propriété : « Soit \(P(n)\) la propriété … ».</p>
+</li>
+<li>
+<p><strong>Initialisation</strong> : calculer les deux membres au premier rang \(n_0\) et constater qu'ils coïncident.</p>
+</li>
+<li>
+<p><strong>Hérédité</strong> : « Soit \(k\geqslant n_0\). Supposons que \(P(k)\) est vraie (hypothèse de récurrence). »         Écrire (au brouillon) l'énoncé de \(P(k+1)\), c'est ce que l'on veut obtenir. Puis choisir         l'une des deux approches suivantes (toutes les deux sont correctes) :</p>
+<ul>
+<li>
+<p><strong>Approche A : on part de \(P(k+1)\).</strong> On prend l'un des membres de \(P(k+1)\), on fait             apparaître l'expression de \(P(k)\), on la remplace grâce à l'hypothèse de récurrence, puis on             manipule l'expression pour retrouver l'autre membre de \(P(k+1)\).</p>
+</li>
+<li>
+<p><strong>Approche B : on part de \(P(k)\).</strong> On écrit l'hypothèse de récurrence et, par             manipulations algébriques,  on aboutit à             \(P(k+1)\).</p>
+</li></ul>
+</li>
+<li>
+<p><strong>Conclure</strong> par une phrase : « \(P(n_0)\) est vraie et \(P\) est héréditaire, donc d'après le principe de récurrence, \(P(n)\) est vraie pour tout \(n\geqslant n_0\). »</p>
+</li></ol>
+<p>En général, l'approche A convient bien aux égalités (sommes, dérivées, …) et l'approche B aux inégalités et aux divisibilités, mais le choix reste libre.</p>
+</div>
+<div class="encadre redaction" id="redaction-modele"><h3>Rédaction</h3>
+<p>Soit \(P(n)\) la propriété : « … ».</p>
+<p><strong>Initialisation.</strong> Pour \(n=n_0\) : … Donc \(P(n_0)\) est vraie.</p>
+<p><strong>Hérédité.</strong> Soit \(k\geqslant n_0\). Supposons que \(P(k)\) est vraie (hypothèse de récurrence) et montrons que \(P(k+1)\) est vraie. … Donc \(P(k+1)\) est vraie.</p>
+<p><strong>Conclusion.</strong> \(P(n_0)\) est vraie et \(P\) est héréditaire, donc, d'après le principe de récurrence, \(P(n)\) est vraie pour tout entier \(n\geqslant n_0\).</p>
+</div>
+<div class="encadre exemple" id="exemple-1"><h3>Exemple 1 : première somme de Gauss</h3>
+<p>Démontrer que, pour tout entier \(n\geqslant 1\),</p>
+<div class="formule">\[ 1+2+3+\cdots+n=\frac{n(n+1)}{2}. \]</div>
+</div>
+<div class="encadre redaction" id="redaction-exemple-1"><h3>Rédaction</h3>
+<p>Soit \(P(n)\) la propriété : « \(1+2+\cdots+n=\dfrac{n(n+1)}{2}\) ».</p>
+<p><strong>Initialisation.</strong> Pour \(n=1\), le membre de gauche vaut \(1\) et celui de droite vaut \(\dfrac{1\times 2}{2}=1\). Donc \(P(1)\) est vraie.</p>
+<p><strong>Hérédité.</strong> Soit \(k\geqslant 1\). Supposons que \(P(k)\) est vraie, c'est-à-dire \(1+2+\cdots+k=\dfrac{k(k+1)}{2}\). Montrons que \(P(k+1)\) est vraie, c'est-à-dire que \(1+2+\cdots+k+(k+1)=\dfrac{(k+1)(k+2)}{2}\).</p>
+<p><em>Approche A : on part du membre de gauche de \(P(k+1)\), on y fait apparaître \(1+2+\cdots+k\) et on utilise l'hypothèse de récurrence pour obtenir le membre de droite.</em></p>
+<div class="formule">\begin{align*}
+1+2+\cdots+k+(k+1)&amp;=\dfrac{k(k+1)}{2}+(k+1) &amp;&amp;\text{(hypothèse de récurrence)}\\
+&amp;=(k+1)\left(\dfrac{k}{2}+1\right)=\dfrac{(k+1)(k+2)}{2}.
+\end{align*}</div>
+<p>Donc \(P(k+1)\) est vraie.</p>
+<p><strong>Conclusion.</strong> \(P(1)\) est vraie et \(P\) est héréditaire, donc d'après le principe de récurrence, \(P(n)\) est vraie pour tout entier \(n\geqslant 1\).</p>
+</div>
+<div class="encadre exemple" id="exemple-2"><h3>Exemple 2 : un peu d'arithmétique</h3>
+<p>Démontrer que, pour tout entier naturel \(n\), le nombre \(7^n-1\) est un multiple de \(6\).</p>
+</div>
+<div class="encadre redaction" id="redaction-exemple-2"><h3>Rédaction</h3>
+<p>Soit \(P(n)\) la propriété : « \(7^n-1\) est un multiple de \(6\) ».</p>
+<p><strong>Initialisation.</strong> Pour \(n=0\) : \(7^0-1=0=6\times 0\). Donc \(P(0)\) est vraie.</p>
+<p><strong>Hérédité.</strong> Soit \(k\in\mathbb{N}\). Supposons que \(P(k)\) est vraie et montrons que \(7^{k+1}-1\) est un multiple de \(6\).</p>
+<p><em>Approche B : on part de l'hypothèse de récurrence et on la transforme pour obtenir \(P(k+1)\).</em> Par hypothèse, il existe un entier \(m\) tel que \(7^k-1=6m\), c'est-à-dire \(7^k=6m+1\). En multipliant par \(7\) :</p>
+<div class="formule">\[ 7^{k+1}=7(6m+1)=42m+7, \quad\text{donc}\quad 7^{k+1}-1=42m+6=6(7m+1). \]</div>
+<p>Comme \(7m+1\) est un entier, \(7^{k+1}-1\) est un multiple de \(6\) : \(P(k+1)\) est vraie.</p>
+<p><strong>Conclusion.</strong> \(P(0)\) est vraie et \(P\) est héréditaire, donc \(P(n)\) est vraie pour tout \(n\in\mathbb{N}\).</p>
+</div>
+<div class="encadre exemple" id="exemple-3"><h3>Exemple 3 : un premier rang différent de \(0\)</h3>
+<p>Démontrer que, pour tout entier \(n\geqslant 5\), on a \(2^n&gt;n^2\).</p>
+</div>
+<div class="encadre redaction" id="redaction-exemple-3"><h3>Rédaction</h3>
+<p>Soit \(P(n)\) la propriété : « \(2^n&gt;n^2\) ».</p>
+<p><strong>Initialisation.</strong> Pour \(n=5\) : \(2^5=32\) et \(5^2=25\), donc \(2^5&gt;5^2\) : \(P(5)\) est vraie.</p>
+<p><strong>Hérédité.</strong> Soit \(k\geqslant 5\). Supposons que \(P(k)\) est vraie, c'est-à-dire \(2^k&gt;k^2\), et montrons que \(2^{k+1}&gt;(k+1)^2\).</p>
+<p><em>Approche B : on part de l'hypothèse de récurrence \(2^k&gt;k^2\) et on la transforme.</em> En multipliant par \(2\) : \(2^{k+1}=2\times 2^k&gt;2k^2\). Il reste à comparer \(2k^2\) et \((k+1)^2\) :</p>
+<div class="formule">\[ 2k^2-(k+1)^2=k^2-2k-1=(k-1)^2-2\geqslant 4^2-2=14&gt;0 \qquad(\text{car } k\geqslant 5), \]</div>
+<p>donc \(2k^2&gt;(k+1)^2\). On en déduit \(2^{k+1}&gt;(k+1)^2\) : \(P(k+1)\) est vraie.</p>
+<p><strong>Conclusion.</strong> \(P(5)\) est vraie et \(P\) est héréditaire, donc \(P(n)\) est vraie pour tout entier \(n\geqslant 5\).</p>
+</div>
+<div class="encadre remarque" id="remarque-rang-initial"><h3>Remarque</h3>
+<p>Le choix de \(n_0=5\) est imposé par la propriété : elle est fausse pour \(n=3\) (\(8&lt;9\)) et il y a égalité pour \(n=2\) et \(n=4\), donc elle est fausse dans ces deux cas également. En revanche, elle est vraie pour \(n=0\) et \(n=1\)  mais aucun de ces deux cas ne peut servir d'initialisation puisque l'hérédité n'a lieu que pour \(k\geq 3\).</p>
+</div>
+</section>
+<section class="partie " aria-labelledby="memo"><h2 id="memo"><span>4</span>Mémo</h2>
+
+<div class="grille-memo">
+<div class="encadre retenir"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>
+<p><strong>Initialisation</strong> : \(P(n_0)\) est vraie.</p>
+</li>
+<li>
+<p><strong>Hérédité</strong> : pour <em>un</em> entier \(k\geqslant n_0\) fixé, si \(P(k)\) est vraie (hypothèse de récurrence), alors \(P(k+1)\) est vraie.</p>
+<ul>
+<li>
+<p>partir de \(P(k+1)\) et y faire apparaître \(P(k)\) (égalités) ;</p>
+</li>
+<li>
+<p>partir de \(P(k)\) et la transformer jusqu'à \(P(k+1)\) (inégalités, divisibilités).</p>
+</li></ul>
+</li>
+<li>
+<p><strong>Conclusion</strong> : \(P(n)\) est vraie pour tout \(n\geqslant n_0\), d'après le principe de récurrence.</p>
+</li></ul>
+</div>
+<div class="encadre remarque"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li>
+<p><strong>Oublier l'initialisation</strong> : sans premier domino, rien ne tombe.</p>
+</li>
+<li>
+<p><strong>Se contenter de quelques valeurs</strong> : \(n^2+n+41\) est premier de \(0\) à \(39\), pas pour \(40\).</p>
+</li>
+<li>
+<p><strong>Supposer \(P(n)\) vraie pour tout \(n\)</strong> dans l'hérédité : raisonnement circulaire.</p>
+</li>
+<li>
+<p><strong>Ne pas utiliser l'hypothèse de récurrence</strong> pour obtenir \(P(k+1)\).</p>
+</li></ul>
+</div>
+</div>
+</section>
+    </div>
+  </div>
+  <footer><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span></footer>
+  <a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body>
+</html>

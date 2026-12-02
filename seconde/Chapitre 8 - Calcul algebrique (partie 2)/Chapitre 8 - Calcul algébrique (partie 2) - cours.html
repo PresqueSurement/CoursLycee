@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 8 — Calcul algébrique (partie 2) · Cours</title>
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="chapitre-8.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {"N": "\\mathbb N", "D": "\\mathbb D", "R": "\\mathbb R", "pv": "\\,;\\,", "Intoo": ["]#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intff": ["[#1\\,;\\,#2]", 2]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 8 · <strong>Cours</strong></p>
+    <h1>Calcul algébrique (partie 2)</h1></div>
+    <img class="balance" width="115" src="figures/cours-01.svg" alt="Balance en équilibre, avec une masse x et un poids à gauche et cinq poids à droite">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20exercice.html">Voir les exercices</a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du chapitre">
+  <details open>
+    <summary>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Sommaire</span>
+    </summary>
+    <ol>
+<li class="partie partie-1"><a href="#equations"><span class="sommaire-numero">1</span><span>Équations, équations du premier degré</span></a></li>
+<li class="partie partie-2"><a href="#produit-nul-quotient"><span class="sommaire-numero">2</span><span>Équations produit nul, équations quotient</span></a></li>
+<li class="partie partie-3"><a href="#inegalites"><span class="sommaire-numero">3</span><span>Inégalités et comparaison de deux nombres</span></a></li>
+<li class="partie partie-4"><a href="#inequations-premier-degre"><span class="sommaire-numero">4</span><span>Inéquations du premier degré</span></a></li>
+<li class="partie partie-5"><a href="#signes-inequations"><span class="sommaire-numero">5</span><span>Signe d'un produit, d'un quotient ; inéquations</span></a></li>
+<li class="partie partie-6"><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-intro-les-symboles-et">
+<h3>Note historique : les symboles \(=\), \(&lt;\) et \(&gt;\)</h3>
+<figure class="figure" style="--figure-width:147px"><img width="147" src="figures/cours-02.svg" alt="Les deux traits parallèles du signe égal de Recorde, puis les signes supérieur et inférieur"></figure>
+<p class="legende"> Deux droites parallèles de même longueur : rien n'est plus égal.</p>
+<p>Pendant des siècles, les équations s'écrivent en phrases : « la chose ajoutée à son septième donne \(19\) ». En 1557, le médecin gallois <strong>Robert Recorde</strong>, lassé de répéter « est égal à », invente le signe \(=\) : il choisit deux traits parallèles de même longueur, car, écrit-il, « aucune paire de choses ne peut être plus égale ». Ses traits sont alors beaucoup plus longs que les nôtres. Les signes \(&lt;\) et \(&gt;\) apparaissent en 1631 dans un livre de l'Anglais <strong>Thomas Harriot</strong>, publié dix ans après sa mort. Avec ces symboles, résoudre une équation ou une inéquation devient une suite de transformations d'écritures, comme celles de ce chapitre.</p>
+<p class="source">Source : Wikipédia, articles « Robert Recorde », « Signe égal » et « Thomas Harriot ».</p>
+</section>
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre une équation du premier degré.</p>
+</li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre une équation produit nul.</p>
+</li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre une équation quotient.</p>
+</li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Comparer deux nombres.</p>
+</li>
+
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Utiliser les règles sur les inégalités.</p>
+</li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre une inéquation du premier degré.</p>
+</li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Signe d'un produit, d'un quotient.</p>
+</li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre une inéquation produit ou quotient.</p>
+</li>
+</ul>
+</section>
+<section class="partie partie-1" id="equations">
+<h2><span>1</span> Équations, équations du premier degré</h2>
+<section class="encadre definition" id="def:equation">
+<h3>Définition 1 (équation, solution)</h3>
+<p>Une <strong>équation d'inconnue \(x\)</strong> est une égalité dans laquelle figure un nombre inconnu, noté \(x\).</p>
+<ul>
+<li><p>Une <strong>solution</strong> de l'équation est une valeur de \(x\) pour laquelle l'égalité est vraie.</p>
+</li>
+<li><p><strong>Résoudre</strong> l'équation dans un ensemble \(E\), c'est trouver <strong>toutes</strong> ses solutions qui appartiennent à \(E\). On note souvent \(S\) l'ensemble des solutions.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:tester">
+<h3>Exemple 1 : tester une valeur</h3>
+<p>Les nombres \(1\), \(-2\) et \(0\) sont-ils solutions de l'équation \(x^2+x-2=0\) ?</p>
+</section>
+<section class="encadre redaction" id="redaction-equations-2838">
+<h3>Rédaction</h3>
+<p>\(1^2+1-2=0\) et \((-2)^2+(-2)-2=4-2-2=0\) : \(1\) et \(-2\) sont solutions. En revanche, \(0^2+0-2=-2\neq0\) : \(0\) n'est pas solution. On ne sait pas encore s'il y a d'autres solutions : on le saura dans l'exemple <a href="#ex:retour">4</a> (partie 2).</p>
+</section>
+<section class="encadre definition" id="def:equivalentes">
+<h3>Définition 2 (équations équivalentes)</h3>
+<p>Deux équations sont <strong>équivalentes</strong> si elles ont exactement les mêmes solutions. On écrit alors le symbole \(\iff\) entre elles (on lit « équivaut à »).</p>
+</section>
+<p>Pour résoudre une équation, on la transforme pas à pas en équations équivalentes de plus en plus simples, jusqu'à pouvoir lire les solutions. Les transformations permises sont les suivantes.</p>
+<section class="encadre proposition" id="prop:transfo">
+<h3>Proposition 3 (transformations d'une équation)</h3>
+<p>On obtient une équation équivalente quand :</p>
+<ol>
+<li><p>on <strong>ajoute</strong> (ou on <strong>soustrait</strong>) un même nombre, ou une même expression en \(x\), aux deux membres ;</p>
+</li>
+<li><p>on <strong>multiplie</strong> (ou on <strong>divise</strong>) les deux membres par un même nombre <strong>non nul</strong> ;</p>
+</li>
+<li><p>on remplace un membre par une expression égale (en le développant, en le factorisant, en le réduisant).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuvep" id="preuvep-equations-4074">
+<h3>Preuve</h3>
+<p>Notons \(A=B\) l'équation de départ.</p>
+<ol>
+<li><p>Si une valeur de \(x\) vérifie \(A=B\), elle vérifie aussi \(A+c=B+c\). Inversement, si elle vérifie \(A+c=B+c\), on soustrait \(c\) : elle vérifie \(A=B\). Les deux équations ont donc les mêmes solutions.</p>
+</li>
+<li><p>Même raisonnement avec \(k\neq0\) : de \(A=B\) on passe à \(kA=kB\) ; et de \(kA=kB\) on revient à \(A=B\) en divisant par \(k\), ce qui est possible parce que \(k\neq0\).</p>
+</li>
+<li><p>Pour chaque valeur de \(x\), le membre remplacé prend la même valeur : l'égalité est vraie pour les mêmes valeurs de \(x\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre attention" id="attention-equations-jamais-de-multiplication-par-0">
+<h3>Attention : jamais de multiplication par \(0\)</h3>
+<p>L'équation \(x=1\) a une seule solution. Si l'on multiplie ses deux membres par \(0\), on obtient \(0=0\), qui est vraie pour tout \(x\) : ce n'est plus la même équation. C'est pour cela qu'on ne multiplie (et qu'on ne divise) que par un nombre <strong>non nul</strong>.</p>
+</section>
+<section class="encadre proposition" id="prop:premierdegre">
+<h3>Proposition 4 (équation \(mx+p=0\))</h3>
+<p>Soit \(m\) et \(p\) deux réels, avec \(m\neq0\). L'équation \(mx+p=0\) a une <strong>unique</strong> solution :</p>
+<div class="math-display">\[x=-\frac{p}{m}, \qquad\text{donc}\qquad S=\left\{-\frac{p}{m}\right\}.\]</div>
+</section>
+<section class="encadre preuvep" id="preuvep-equations-5283">
+<h3>Preuve</h3>
+<p>D'après la proposition <a href="#prop:transfo">3</a> : \(mx+p=0\iff mx=-p\) (on soustrait \(p\)) \(\iff x=-\dfrac{p}{m}\) (on divise par \(m\), qui n'est pas nul).</p>
+</section>
+<section class="encadre remarque" id="remarque-equations-5460">
+<h3>Remarque</h3>
+<p>On retrouve le résultat du chapitre 7 : \(-\dfrac{p}{m}\) est l'abscisse du point où la droite d'équation \(y=mx+p\) coupe l'axe des abscisses.</p>
+</section>
+<section class="encadre methode" id="methode-equations-resoudre-une-equation-du-premier-degre">
+<h3>Méthode : résoudre une équation du premier degré</h3>
+<p>Pour une équation comme \(ax+b=cx+d\) :</p>
+<ol>
+<li><p>on développe et on réduit chaque membre, si besoin ;</p>
+</li>
+<li><p>on regroupe les termes en \(x\) dans un membre et les nombres dans l'autre (on ajoute ou on soustrait) ;</p>
+</li>
+<li><p>on divise par le coefficient de \(x\) (s'il n'est pas nul) ;</p>
+</li>
+<li><p>on conclut en donnant l'ensemble \(S\) des solutions.</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex:premierdegre">
+<h3>Exemple 2 : équations du premier degré</h3>
+<p>Résoudre dans \(\R\) :  1. \(5x-7=2x+8\)  2. \(2(x+1)-(3x-4)=4x+1\).</p>
+</section>
+<section class="encadre redaction" id="redaction-equations-6241">
+<h3>Rédaction</h3>
+<p><strong class="etape">1.</strong> \(5x-7=2x+8\iff 5x-2x=8+7\iff 3x=15\iff x=\dfrac{15}{3}=5\).  Donc \(S=\{5\}\).</p>
+<p><strong class="etape">2.</strong> On développe le membre de gauche, sans oublier que le signe \(-\) porte sur toute la parenthèse :</p>
+<div class="math-display">\[2(x+1)-(3x-4)=4x+1\iff 2x+2-3x+4=4x+1\iff -x+6=4x+1\]</div>
+<div class="math-display">\[\iff -5x=-5\iff x=1.\]</div>
+<p>Donc \(S=\{1\}\). Vérification : \(2\times2-(-1)=5\) et \(4\times1+1=5\).</p>
+</section>
+<section class="encadre remarque" id="remarque-equations-6622">
+<h3>Remarque</h3>
+<ul>
+<li><p><strong>Résoudre dans un autre ensemble.</strong> On résout dans \(\R\), puis on garde les solutions qui sont dans l'ensemble demandé. Par exemple, \(3x+1=0\iff x=-\dfrac{1}{3}\) ; dans \(\R\), \(S=\left\{-\dfrac{1}{3}\right\}\), mais dans \(\N\) ou dans \(\D\), il n'y a aucune solution : \(S=\varnothing\).</p>
+</li>
+<li><p><strong>Quand les \(x\) disparaissent.</strong> \(2x+1=2x+5\iff 1=5\) : cette égalité est toujours fausse, donc \(S=\varnothing\). Au contraire, \(2(x+1)=2x+2\iff 2x+2=2x+2\) est vraie pour tout réel \(x\), donc \(S=\R\).</p>
+</li>
+</ul>
+</section>
+</section>
+<section class="partie partie-2" id="produit-nul-quotient">
+<h2><span>2</span> Équations produit nul, équations quotient</h2>
+<p>Beaucoup d'équations ne sont pas du premier degré, par exemple \(x^2=3x\). On les ramène alors à des équations du premier degré grâce à la règle suivante.</p>
+<section class="encadre proposition" id="prop:produitnul">
+<h3>Proposition 5 (règle du produit nul)</h3>
+<p>Un produit de deux réels est nul si et seulement si l'un au moins de ses facteurs est nul : pour tous réels \(a\) et \(b\),</p>
+<div class="math-display">\[a\times b=0\iff a=0\ \text{ ou }\ b=0.\]</div>
+</section>
+<section class="encadre preuvep" id="preuvep-produit-nul-quotient-7698">
+<h3>Preuve</h3>
+<p>Si \(a=0\) ou si \(b=0\), le produit \(ab\) est nul. Inversement, supposons \(ab=0\). Si \(a=0\), c'est terminé. Sinon, \(a\neq0\) et l'on peut diviser par \(a\) : \(b=\dfrac{ab}{a}=\dfrac{0}{a}=0\). Dans tous les cas, \(a=0\) ou \(b=0\).</p>
+</section>
+<section class="encadre methode" id="methode-produit-nul-quotient-resoudre-une-equation-en-se-ramenant-a-un-produit-nul">
+<h3>Méthode : résoudre une équation en se ramenant à un produit nul</h3>
+<ol>
+<li><p>On <strong>vide</strong> le second membre (on soustrait aux deux membres ce qu'il contient), pour avoir une équation de la forme \(\ldots=0\) ;</p>
+</li>
+<li><p>on factorise ce membre (chapitre 3, partie 5) : facteur commun, ou identité remarquable ;</p>
+</li>
+<li><p>on applique la règle du produit nul : \(A(x)\times B(x)=0\iff A(x)=0\) ou \(B(x)=0\) ;</p>
+</li>
+<li><p>on résout chaque équation obtenue et on réunit les solutions.</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex:produitnul">
+<h3>Exemple 3 : équations produit nul</h3>
+<p>Résoudre dans \(\R\) :  1. \((2x-3)(x+5)=0\)  2. \(x^2=3x\)  3. \((x-1)^2=9\).</p>
+</section>
+<section class="encadre redaction" id="redaction-produit-nul-quotient-8643">
+<h3>Rédaction</h3>
+<p><strong class="etape">1.</strong> C'est déjà un produit nul : \(2x-3=0\) ou \(x+5=0\), soit \(x=\dfrac32\) ou \(x=-5\).  \(S=\left\{-5\pv\dfrac32\right\}\).</p>
+<p><strong class="etape">2.</strong> \(x^2=3x\iff x^2-3x=0\iff x(x-3)=0\iff x=0\) ou \(x-3=0\).  \(S=\{0\pv 3\}\).</p>
+<p><strong class="etape">3.</strong> \((x-1)^2=9\) <wbr>\(\iff  (x-1)^2-3^2=0\) <wbr>\(\iff  \Big((x-1)-3\Big)\Big((x-1)+3\Big)=0\) <wbr>\(\iff  (x-4)(x+2)=0\), avec l'identité \(a^2-b^2=(a-b)(a+b)\). Donc \(x=4\) ou \(x=-2\).  \(S=\{-2\pv 4\}\).</p>
+</section>
+<section class="encadre attention" id="attention-produit-nul-quotient-ne-pas-diviser-par-une-expression-qui-contient-x">
+<h3>Attention : ne pas diviser par une expression qui contient \(x\)</h3>
+<p>Pour résoudre \(x^2=3x\), il est tentant de « diviser par \(x\) » et de trouver seulement \(x=3\). Mais \(x\) peut être nul, et diviser par \(0\) est impossible : on <strong>perd</strong> la solution \(0\). On factorise plutôt.</p>
+</section>
+<section class="encadre exemple" id="ex:retour">
+<h3>Exemple 4 : retour sur l'exemple <a href="#ex:tester">1</a></h3>
+<p>Vérifier que \(x^2+x-2=(x-1)(x+2)\), puis résoudre l'équation \(x^2+x-2=0\).</p>
+</section>
+<section class="encadre redaction" id="redaction-produit-nul-quotient-9542">
+<h3>Rédaction</h3>
+<p>\((x-1)(x+2)=x^2+2x-x-2=x^2+x-2\). Donc \(x^2+x-2=0\iff(x-1)(x+2)=0\iff x=1\) ou \(x=-2\). L'équation a exactement deux solutions : \(S=\{-2\pv 1\}\).</p>
+</section>
+<p>Passons aux équations où l'inconnue figure dans un dénominateur. Au chapitre 3, on supposait que les dénominateurs n'étaient pas nuls ; dans une équation, il faut dire pour quelles valeurs de \(x\) c'est le cas.</p>
+<section class="encadre definition" id="def:interdite">
+<h3>Définition 6 (valeur interdite)</h3>
+<p>Une <strong>valeur interdite</strong> d'une expression est une valeur de \(x\) qui annule l'un de ses dénominateurs : l'expression n'est pas définie pour cette valeur, car on ne divise pas par \(0\). L'ensemble de définition de l'expression (chapitre 2) est formé de tous les réels sauf les valeurs interdites.</p>
+</section>
+<p><strong>Exemple.</strong> \(\dfrac{5x-1}{x+1}\) :  \(x+1=0\iff x=-1\). La valeur interdite est \(-1\), et l'expression est définie sur \(\R\setminus\{-1\}=\Intoo{-\infty}{-1}\cup\Intoo{-1}{+\infty}\).</p>
+<section class="encadre proposition" id="prop:quotientnul">
+<h3>Proposition 7 (quotient nul)</h3>
+<p>Un quotient est nul si et seulement si son numérateur est nul (et son dénominateur non nul) : pour tous réels \(a\) et \(b\) avec \(b\neq0\),</p>
+<div class="math-display">\[\frac{a}{b}=0\iff a=0.\]</div>
+<p>Ainsi, \(\dfrac{A(x)}{B(x)}=0\iff A(x)=0\) et \(B(x)\neq0\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-produit-nul-quotient-10800">
+<h3>Preuve</h3>
+<p>Si \(a=0\), alors \(\dfrac{a}{b}=\dfrac{0}{b}=0\). Inversement, si \(\dfrac{a}{b}=0\), on multiplie par \(b\) : \(a=0\times b=0\).</p>
+</section>
+<section class="encadre methode" id="methode-produit-nul-quotient-resoudre-une-equation-quotient-dfrac-a-x-b-x-k">
+<h3>Méthode : résoudre une équation quotient \(\dfrac{A(x)}{B(x)}=k\)</h3>
+<ol>
+<li><p>On cherche les valeurs interdites : elles ne peuvent <strong>jamais</strong> être solutions.</p>
+</li>
+<li><p>On <strong>vide</strong> le second membre en soustrayant \(k\) aux deux membres (\(\ldots-k=0\)), puis on réduit au même dénominateur (chapitre 3, partie 6) pour obtenir un seul quotient égal à \(0\).</p>
+</li>
+<li><p>On résout « numérateur \(=0\) » et on élimine les valeurs interdites.</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex:quotient">
+<h3>Exemple 5 : équations quotient</h3>
+<p>Résoudre :  1. \(\dfrac{x^2-4}{x-2}=0\)  2. \(\dfrac{2x+1}{x-3}=3\).</p>
+</section>
+<section class="encadre redaction" id="redaction-produit-nul-quotient-11607">
+<h3>Rédaction</h3>
+<p><strong class="etape">1.</strong> Valeur interdite : \(x-2=0\iff x=2\). Pour \(x\neq2\) : \(\dfrac{x^2-4}{x-2}=0\iff x^2-4=0\iff(x-2)(x+2)=0\iff x=2\) ou \(x=-2\). Mais \(2\) est une valeur interdite : on l'élimine.  \(S=\{-2\}\).</p>
+<p><strong class="etape">2.</strong> Valeur interdite : \(3\). Pour \(x\neq3\) :</p>
+<div class="math-display">\[\frac{2x+1}{x-3}=3\iff\frac{2x+1}{x-3}-\frac{3(x-3)}{x-3}=0\iff\frac{2x+1-3x+9}{x-3}=0\]</div>
+<div class="math-display">\[\iff\frac{-x+10}{x-3}=0\iff -x+10=0\iff x=10.\]</div>
+<p>\(10\) n'est pas une valeur interdite.  \(S=\{10\}\). Vérification : \(\dfrac{21}{7}=3\).</p>
+</section>
+<section class="encadre methode" id="methode-produit-nul-quotient-le-produit-en-croix">
+<h3>Méthode : le produit en croix</h3>
+<p>Pour \(b\neq0\) et \(d\neq0\) :  \(\dfrac{a}{b}=\dfrac{c}{d}\iff a\times d=b\times c\).</p>
+<p>En effet, on passe d'une égalité à l'autre en multipliant les deux membres par \(bd\), qui n'est pas nul, ou en les divisant par \(bd\) (proposition <a href="#prop:transfo">3</a>). Exemple : les valeurs interdites de \(\dfrac{3}{x+1}=\dfrac{2}{x}\) sont \(-1\) et \(0\) ; pour \(x\neq-1\) et \(x\neq0\), l'équation équivaut à \(3x=2(x+1)\), soit \(x=2\). Ce n'est pas une valeur interdite : \(S=\{2\}\).</p>
+</section>
+</section>
+<section class="partie partie-3" id="inegalites">
+<h2><span>3</span> Inégalités et comparaison de deux nombres</h2>
+<section class="encadre definition" id="def:ordre">
+<h3>Définition 8 (comparer deux réels)</h3>
+<p>Soit \(a\) et \(b\) deux réels.</p>
+<ul>
+<li><p>\(a&lt;b\) signifie que la différence \(b-a\) est <strong>strictement positive</strong> ;</p>
+</li>
+<li><p>\(a\leqslant b\) signifie que la différence \(b-a\) est <strong>positive ou nulle</strong>.</p>
+</li>
+</ul>
+<p>Comparer \(a\) et \(b\), c'est dire s'ils sont égaux, et sinon lequel est le plus grand. Sur une droite graduée, \(a&lt;b\) signifie que \(a\) est <strong>à gauche</strong> de \(b\).</p>
+</section>
+<section class="encadre remarque" id="remarque-inegalites-13195">
+<h3>Remarque</h3>
+<ul>
+<li><p>Puisque \(a-b=-(b-a)\), on a aussi : \(a&lt;b\iff a-b&lt;0\). Pour comparer deux nombres, on peut donc <strong>étudier le signe de leur différence</strong> (dans l'ordre que l'on veut).</p>
+</li>
+<li><p>Si \(a\leqslant b\) et \(b\leqslant c\), alors \(a\leqslant c\), car \(c-a=(c-b)+(b-a)\) est une somme de deux nombres positifs. C'est ce qui permet d'enchaîner les inégalités : \(a\leqslant b\leqslant c\).</p>
+</li>
+</ul>
+</section>
+<p>Dans les propositions qui suivent, tout reste vrai en remplaçant les inégalités larges (\(\leqslant\)) par des inégalités strictes (\(&lt;\)).</p>
+<section class="encadre proposition" id="prop:somme">
+<h3>Proposition 9 (inégalités et addition)</h3>
+<p>Soit \(a\), \(b\), \(c\), \(d\) des réels.</p>
+<ol>
+<li><p>On peut ajouter (ou soustraire) un même nombre aux deux membres d'une inégalité, <strong>sans changer son sens</strong> :  <span>\(a\leqslant b\iff a+c\leqslant b+c\)</span>.</p>
+</li>
+<li><p>On peut additionner membre à membre deux inégalités <strong>de même sens</strong> : si \(a\leqslant b\) et \(c\leqslant d\), alors \(a+c\leqslant b+d\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuvep" id="preuvep-inegalites-14289">
+<h3>Preuve</h3>
+<p>On étudie le signe de la différence.</p>
+<ol>
+<li><p>\((b+c)-(a+c)=b-a\) : les deux différences sont égales, donc elles ont le même signe.</p>
+</li>
+<li><p>\((b+d)-(a+c)=(b-a)+(d-c)\) est une somme de deux nombres positifs, donc elle est positive.</p>
+</li>
+</ol>
+</section>
+<section class="encadre proposition" id="prop:produit">
+<h3>Proposition 10 (inégalités et multiplication)</h3>
+<p>Soit \(a\), \(b\) et \(k\) des réels.</p>
+<ul>
+<li><p>Si \(k&gt;0\), multiplier (ou diviser) les deux membres par \(k\) <strong>conserve</strong> le sens de l'inégalité : <span>\(a\leqslant b\iff ka\leqslant kb\)</span>.</p>
+</li>
+<li><p>Si \(k&lt;0\), multiplier (ou diviser) les deux membres par \(k\) <strong>change</strong> le sens de l'inégalité : <span>\(a\leqslant b\iff ka\geqslant kb\)</span>.</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-inegalites-15071">
+<h3>Preuve</h3>
+<p>On a \(kb-ka=k(b-a)\). Supposons \(a\leqslant b\), c'est-à-dire \(b-a\geqslant0\). Par la règle des signes d'un produit : si \(k&gt;0\), \(k(b-a)\geqslant0\), donc \(ka\leqslant kb\) ; si \(k&lt;0\), \(k(b-a)\leqslant0\), donc \(ka\geqslant kb\). Pour la réciproque, on multiplie par \(\dfrac1k\), qui a le même signe que \(k\). Diviser par \(k\), c'est multiplier par \(\dfrac1k\) : même conclusion.</p>
+</section>
+<section class="encadre remarque" id="remarque-inegalites-15472">
+<h3>Remarque</h3>
+<p>C'est le théorème 7 du chapitre 7 appliqué à la fonction linéaire \(x\longmapsto kx\) : elle est croissante si \(k&gt;0\) (elle conserve l'ordre) et décroissante si \(k&lt;0\) (elle le renverse).</p>
+</section>
+<section class="encadre exemple" id="ex:encadrer">
+<h3>Exemple 6 : encadrer</h3>
+<p>On sait que \(2\leqslant x\leqslant3\) et \(1\leqslant y\leqslant4\). Encadrer \(x+y\), puis \(-2x\), puis \(5-2x\).</p>
+</section>
+<section class="encadre redaction" id="redaction-inegalites-15862">
+<h3>Rédaction</h3>
+<p>On additionne membre à membre (proposition <a href="#prop:somme">9</a>) : \(3\leqslant x+y\leqslant7\). On multiplie par \(-2&lt;0\), ce qui change le sens (proposition <a href="#prop:produit">10</a>) : \(-4\geqslant-2x\geqslant-6\), soit \(-6\leqslant-2x\leqslant-4\). Enfin, on ajoute \(5\) : \(-1\leqslant5-2x\leqslant1\).</p>
+</section>
+<section class="encadre attention" id="attention-inegalites-pas-de-soustraction-ni-de-multiplication-membre-a-membre">
+<h3>Attention : pas de soustraction ni de multiplication membre à membre</h3>
+<p>On peut additionner des inégalités de même sens, mais <strong>pas les soustraire</strong> : \(1\leqslant3\) et \(0\leqslant5\), et pourtant \(1-0=1\) n'est pas inférieur à \(3-5=-2\). Pour encadrer \(x-y\), on encadre d'abord \(-y\), puis on additionne.</p>
+</section>
+<section class="encadre proposition" id="prop:quotient">
+<h3>Proposition 11 (comparer par quotient)</h3>
+<p>Soit \(a\) et \(b\) deux réels <strong>strictement positifs</strong>. Alors :</p>
+<div class="math-display">\[\frac{a}{b}&lt;1\iff a&lt;b,\qquad \frac{a}{b}&gt;1\iff a&gt;b,\qquad \frac{a}{b}=1\iff a=b.\]</div>
+</section>
+<section class="encadre preuvep" id="preuvep-inegalites-16751">
+<h3>Preuve</h3>
+<p>On multiplie par \(b\), strictement positif, ce qui conserve le sens (proposition <a href="#prop:produit">10</a>) : \(\dfrac{a}{b}&lt;1\iff\dfrac{a}{b}\times b&lt;1\times b\iff a&lt;b\). Même chose pour les deux autres.</p>
+</section>
+<section class="encadre methode" id="methode-inegalites-comparer-deux-nombres">
+<h3>Méthode : comparer deux nombres</h3>
+<ul>
+<li><p><strong>Par différence</strong> (toujours possible) : on calcule \(A-B\), on le simplifie (développer, réduire, factoriser, reconnaître un carré) et on cherche son signe.</p>
+</li>
+<li><p><strong>Par quotient</strong> (si \(A\) et \(B\) sont strictement positifs) : on calcule \(\dfrac{A}{B}\) et on le compare à \(1\). C'est souvent pratique avec des puissances.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:comparer">
+<h3>Exemple 7 : comparer</h3>
+<ol>
+<li><p>Pour tout réel \(x\), comparer \(A=(x+3)^2\) et \(B=x(x+6)\).</p>
+</li>
+<li><p>Soit \(a\) un réel. Comparer \(C=(a+1)^2\) et \(D=a^2+1\).</p>
+</li>
+<li><p>Comparer \(E=2^{31}\) et \(F=3\times2^{29}\), puis, pour \(0&lt;t&lt;1\), comparer \(t^3\) et \(t^2\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-inegalites-17747">
+<h3>Rédaction</h3>
+<p><strong class="etape">1.</strong> \(A-B=x^2+6x+9-x^2-6x=9\). Donc \(A-B&gt;0\) : pour tout réel \(x\), \(A&gt;B\).</p>
+<p><strong class="etape">2.</strong> \(C-D=a^2+2a+1-a^2-1=2a\), qui a le signe de \(a\) : si \(a&gt;0\), \(C&gt;D\) ; si \(a&lt;0\), \(C&lt;D\) ; si \(a=0\), \(C=D\). La réponse <strong>dépend</strong> de \(a\).</p>
+<p><strong class="etape">3.</strong> \(E\) et \(F\) sont strictement positifs et \(\dfrac{E}{F}=\dfrac{2^{31}}{3\times2^{29}}=\dfrac{2^2}{3}=\dfrac43&gt;1\), donc \(E&gt;F\). De même, \(t^3\) et \(t^2\) sont strictement positifs et \(\dfrac{t^3}{t^2}=t&lt;1\), donc \(t^3&lt;t^2\).</p>
+</section>
+</section>
+<section class="partie partie-4" id="inequations-premier-degre">
+<h2><span>4</span> Inéquations du premier degré</h2>
+<section class="encadre definition" id="def:inequation">
+<h3>Définition 12 (inéquation)</h3>
+<p>Une <strong>inéquation d'inconnue \(x\)</strong> est une inégalité (\(&lt;\), \(\leqslant\), \(&gt;\) ou \(\geqslant\)) dans laquelle figure un nombre inconnu \(x\). Une <strong>solution</strong> est une valeur de \(x\) pour laquelle l'inégalité est vraie ; <strong>résoudre</strong> l'inéquation, c'est trouver <strong>toutes</strong> ses solutions. Deux inéquations sont <strong>équivalentes</strong> si elles ont les mêmes solutions.</p>
+</section>
+<section class="encadre remarque" id="remarque-inequations-premier-degre-18752">
+<h3>Remarque</h3>
+<p>Pour tester si un nombre est solution, on calcule <strong>séparément</strong> chaque membre, puis on compare. Par exemple, pour \(6x+5\geqslant4x-3\) : avec \(x=2\), \(17\geqslant5\), donc \(2\) est solution ; avec \(x=-5\), on trouve \(-25\) et \(-23\), et \(-25&lt;-23\), donc \(-5\) n'est pas solution. En général, une inéquation a une <strong>infinité</strong> de solutions : on les donne sous la forme d'un intervalle (chapitre 1).</p>
+</section>
+<section class="encadre methode" id="methode-inequations-premier-degre-resoudre-une-inequation-du-premier-degre">
+<h3>Méthode : résoudre une inéquation du premier degré</h3>
+<p>On transforme l'inéquation en inéquations équivalentes, avec les propositions <a href="#prop:somme">9</a> et <a href="#prop:produit">10</a> :</p>
+<ol>
+<li><p>on développe et on réduit chaque membre, si besoin ;</p>
+</li>
+<li><p>on regroupe les termes en \(x\) dans un membre et les nombres dans l'autre : le sens ne change pas ;</p>
+</li>
+<li><p>on divise par le coefficient de \(x\) : le sens <strong>ne change pas</strong> s'il est positif, il <strong>change</strong> s'il est négatif ;</p>
+</li>
+<li><p>on écrit l'ensemble \(S\) des solutions sous la forme d'un intervalle, et on peut le colorier sur une droite graduée.</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex:inequations">
+<h3>Exemple 8 : inéquations du premier degré</h3>
+<p>Résoudre dans \(\R\) :  1. \(2x+5\leqslant5x-4\)  2. \(3(x-1)&gt;5x+1\).</p>
+</section>
+<section class="encadre redaction" id="redaction-inequations-premier-degre-20020">
+<h3>Rédaction</h3>
+<p><strong class="etape">1.</strong> \(2x+5\leqslant5x-4\) <wbr>\(\iff  2x-5x\leqslant-4-5\) <wbr>\(\iff  -3x\leqslant-9\) <wbr>\(\iff  x\geqslant\dfrac{-9}{-3}\) <wbr>\(\iff  x\geqslant3\) (on a divisé par \(-3&lt;0\) : le sens change).  \(S=\Intfo{3}{+\infty}\).</p>
+<figure class="figure" style="--figure-width:322px"><img width="322" src="figures/cours-03.svg" alt="Droite graduée : demi-droite des solutions à partir de 3, borne incluse"></figure>
+<p><strong class="etape">2.</strong> \(3(x-1)&gt;5x+1\) <wbr>\(\iff  3x-3&gt;5x+1\) <wbr>\(\iff  3x-5x&gt;1+3\) <wbr>\(\iff  -2x&gt;4\) <wbr>\(\iff  x&lt;\dfrac{4}{-2}\) <wbr>\(\iff  x&lt;-2\) (division par \(-2&lt;0\)).  \(S=\Intoo{-\infty}{-2}\).</p>
+<figure class="figure" style="--figure-width:323px"><img width="323" src="figures/cours-04.svg" alt="Droite graduée : demi-droite des solutions à gauche de −2, borne exclue"></figure>
+<p>Le crochet est tourné vers l'extérieur quand la borne n'est pas une solution (\(-2\) n'est pas solution car l'inégalité est stricte).</p>
+</section>
+<section class="encadre attention" id="attention-inequations-premier-degre-diviser-par-un-nombre-negatif">
+<h3>Attention : diviser par un nombre négatif</h3>
+<p>C'est l'erreur la plus fréquente : quand on multiplie ou divise par un nombre <strong>négatif</strong>, on <strong>retourne</strong> le symbole. De \(-3x\leqslant-9\), on déduit \(x\geqslant3\), et non \(x\leqslant3\). Pour vérifier, on teste une valeur : \(x=4\) donne \(13\leqslant16\), vrai ; \(4\) doit donc être dans \(S\).</p>
+</section>
+<section class="encadre remarque" id="remarque-inequations-premier-degre-21236">
+<h3>Remarque</h3>
+<p>Résoudre \(mx+p&gt;0\), c'est chercher où \(mx+p\) est positif : le tableau de signes de \(mx+p\) (chapitre 7, proposition 9) donne directement la réponse.</p>
+</section>
+<section class="encadre methode" id="methode-inequations-premier-degre-modeliser-un-probleme-par-une-inequation">
+<h3>Méthode : modéliser un problème par une inéquation</h3>
+<p>On choisit l'inconnue (et on dit ce qu'elle représente), on traduit l'énoncé par une inéquation, on la résout, puis on répond à la question posée dans le contexte (par exemple, l'inconnue est parfois un nombre entier).</p>
+</section>
+<section class="encadre exemple" id="ex:modeliser">
+<h3>Exemple 9 : deux formules de salle de sport</h3>
+<p>Une salle de sport propose deux formules : A, \(8\) € par séance ; B, un abonnement de \(45\) € par an plus \(3\) € par séance. À partir de combien de séances par an la formule B est-elle plus avantageuse ?</p>
+</section>
+<section class="encadre redaction" id="redaction-inequations-premier-degre-22014">
+<h3>Rédaction</h3>
+<p>Notons \(n\) le nombre de séances dans l'année. La formule A coûte \(8n\) euros, la formule B \(45+3n\) euros. B est plus avantageuse quand \(45+3n&lt;8n\iff 45&lt;5n\iff n&gt;9\). Comme \(n\) est un entier, la formule B est plus avantageuse à partir de \(10\) séances par an (pour \(9\) séances, les deux formules coûtent \(72\) €).</p>
+</section>
+</section>
+<section class="partie partie-5" id="signes-inequations">
+<h2><span>5</span> Signe d'un produit, d'un quotient ; inéquations</h2>
+<section class="encadre remarque" id="remarque-signes-inequations-22438">
+<h3>Remarque</h3>
+<p><strong>Rappel : la règle des signes.</strong> Le produit (ou le quotient) de deux nombres non nuls est <strong>positif</strong> s'ils ont le même signe, <strong>négatif</strong> s'ils sont de signes contraires. Un produit est nul si l'un de ses facteurs est nul (proposition <a href="#prop:produitnul">5</a>) ; un quotient est nul si son numérateur est nul (proposition <a href="#prop:quotientnul">7</a>), et il n'existe pas si son dénominateur est nul.</p>
+</section>
+<section class="encadre methode" id="methode-signes-inequations-dresser-le-tableau-de-signes-d-un-produit">
+<h3>Méthode : dresser le tableau de signes d'un produit</h3>
+<p>Pour étudier le signe de \(A(x)\times B(x)\) :</p>
+<ol>
+<li><p>on cherche les valeurs de \(x\) qui annulent chaque facteur, et on les range dans l'ordre croissant sur la première ligne ;</p>
+</li>
+<li><p>on fait une ligne par facteur, avec son signe (pour un facteur \(mx+p\) : chapitre 7, proposition 9) ;</p>
+</li>
+<li><p>la dernière ligne s'obtient, colonne par colonne, avec la règle des signes ; on y met un \(0\) sous chaque valeur qui annule un facteur.</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex:signeproduit">
+<h3>Exemple 10 : signe d'un produit</h3>
+<p>Étudier le signe de \(f(x)=(x+2)(6-2x)\) sur \(\R\).</p>
+</section>
+<section class="encadre redaction" id="redaction-signes-inequations-23564">
+<h3>Rédaction</h3>
+<p>\(x+2=0\iff x=-2\) ;  \(m=1&gt;0\).<br> \(6-2x=0\iff x=3\) ;  \(m=-2&lt;0\).<br> Donc \(f(x)&gt;0\) sur \(\Intoo{-2}{3}\), \(f(x)&lt;0\) sur \(\Intoo{-\infty}{-2}\cup\Intoo{3}{+\infty}\), et \(f(x)=0\) pour \(x=-2\) ou \(x=3\).</p>
+<figure class="figure" style="--figure-width:392px"><img width="392" src="figures/cours-05.svg" alt="Tableau de signes de (x + 2)(6 − 2x), avec zéros en −2 et 3"></figure>
+</section>
+<section class="encadre methode" id="methode-signes-inequations-tableau-de-signes-d-un-quotient">
+<h3>Méthode : tableau de signes d'un quotient</h3>
+<p>On procède de même pour \(\dfrac{A(x)}{B(x)}\), une ligne pour le numérateur et une pour le dénominateur. Une valeur qui annule le dénominateur est une <strong>valeur interdite</strong> : dans la dernière ligne, on la signale par une <strong>double barre</strong> (le quotient n'existe pas).</p>
+</section>
+<section class="encadre exemple" id="ex:signequotient">
+<h3>Exemple 11 : signe d'un quotient</h3>
+<p>Étudier le signe de \(g(x)=\dfrac{x-1}{2x+4}\).</p>
+</section>
+<section class="encadre redaction" id="redaction-signes-inequations-24672">
+<h3>Rédaction</h3>
+<p>\(x-1=0\iff x=1\) ;  \(m=1&gt;0\).<br> \(2x+4=0\iff x=-2\) : valeur interdite ; \(m=2&gt;0\).<br> Donc \(g(x)&gt;0\) sur \(\Intoo{-\infty}{-2}\cup\Intoo{1}{+\infty}\), \(g(x)&lt;0\) sur \(\Intoo{-2}{1}\), \(g(1)=0\), et \(g(-2)\) n'existe pas.</p>
+<figure class="figure" style="--figure-width:392px"><img width="392" src="figures/cours-06.svg" alt="Tableau de signes de (x − 1)/(2x + 4), avec valeur interdite −2 et zéro en 1"></figure>
+</section>
+<section class="encadre methode" id="methode-signes-inequations-resoudre-une-inequation-produit-ou-quotient">
+<h3>Méthode : résoudre une inéquation produit ou quotient</h3>
+<ol>
+<li><p>On <strong>vide</strong> le second membre (on soustrait aux deux membres ce qu'il contient), pour comparer à \(0\) ;</p>
+</li>
+<li><p>on factorise, ou on réduit au même dénominateur, pour obtenir un produit ou un quotient ;</p>
+</li>
+<li><p>on dresse son tableau de signes ;</p>
+</li>
+<li><p>on lit \(S\) : les valeurs qui annulent sont solutions pour \(\leqslant\) et \(\geqslant\), pas pour \(&lt;\) et \(&gt;\) ; les valeurs interdites ne sont <strong>jamais</strong> solutions (crochets ouverts).</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex:inequationsproduit">
+<h3>Exemple 12 : inéquations produit et quotient</h3>
+<p>Résoudre dans \(\R\) :  1. \((x+1)(x-3)&gt;2(x+1)\)  2. \(\dfrac{x+1}{x-2}\leqslant2\).</p>
+</section>
+<section class="encadre redaction" id="redaction-signes-inequations-26090">
+<h3>Rédaction</h3>
+<p><strong class="etape">1.</strong> \((x+1)(x-3)&gt;2(x+1)\) <wbr>\(\iff (x+1)(x-3)-2(x+1)&gt;0\) <wbr>\(\iff (x+1)\Big((x-3)-2\Big)&gt;0\) <wbr>\(\iff (x+1)(x-5)&gt;0\).</p>
+<p>On cherche où le produit est strictement positif ; \(-1\) et \(5\) sont exclus :<br> \(S=\Intoo{-\infty}{-1}\cup\Intoo{5}{+\infty}\).</p>
+<figure class="figure" style="--figure-width:392px"><img width="392" src="figures/cours-07.svg" alt="Tableau de signes de (x + 1)(x − 5), avec zéros en −1 et 5"></figure>
+<p><strong class="etape">2.</strong> Valeur interdite : \(2\). Pour \(x\neq2\) :</p>
+<div class="math-display">\[\frac{x+1}{x-2}\leqslant2\iff\frac{x+1}{x-2}-\frac{2(x-2)}{x-2}\leqslant0\iff\frac{x+1-2x+4}{x-2}\leqslant0
+   \iff\frac{-x+5}{x-2}\leqslant0.\]</div>
+<p>On cherche où le quotient est négatif ou nul : \(5\) est solution (le quotient y est nul), \(2\) est interdit :<br> \(S=\Intoo{-\infty}{2}\cup\Intfo{5}{+\infty}\).</p>
+<figure class="figure" style="--figure-width:392px"><img width="392" src="figures/cours-08.svg" alt="Tableau de signes de (−x + 5)/(x − 2), avec valeur interdite 2 et zéro en 5"></figure>
+</section>
+<section class="encadre attention" id="attention-signes-inequations-ne-pas-diviser-par-une-expression-de-signe-inconnu">
+<h3>Attention : ne pas diviser par une expression de signe inconnu</h3>
+<p>Dans le 1, il est tentant de diviser les deux membres par \(x+1\) et d'écrire \(x-3&gt;2\), soit \(x&gt;5\). C'est faux : \(x+1\) peut être nul, ou négatif, et alors le sens de l'inégalité changerait. On <strong>perd</strong> ainsi les solutions de \(\Intoo{-\infty}{-1}\) (par exemple, \(x=-2\) donne \((-1)\times(-5)=5&gt;-2\)). On vide plutôt le second membre et on factorise.</p>
+</section>
+</section>
+<section class="partie partie-6" id="memo">
+<h2><span>6</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre" id="memo-retenir"><h3>À retenir</h3><ul class="memo-retenir">
+<li><p>Équations : ajouter, ou multiplier par un nombre <strong>non nul</strong>.</p>
+</li>
+<li><p>\(mx+p=0\) (\(m\neq0\)) :  \(x=-\dfrac{p}{m}\).</p>
+</li>
+<li><p>\(AB=0\iff A=0\) ou \(B=0\).</p>
+</li>
+<li><p>\(\dfrac{A}{B}=0\iff A=0\) et \(B\neq0\).</p>
+</li>
+<li><p>\(a&lt;b\iff b-a&gt;0\) : comparer, c'est étudier le signe de la différence.</p>
+</li>
+<li><p>Inégalités : multiplier par \(k&lt;0\) change le sens.</p>
+</li>
+<li><p>Si \(a,b&gt;0\) : \(\dfrac{a}{b}&lt;1\iff a&lt;b\).</p>
+</li>
+<li><p>Signe d'un produit ou d'un quotient : tableau de signes.</p>
+</li>
+</ul>
+</section>
+<section class="encadre" id="memo-erreurs"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li><p><strong>Diviser par \(x\)</strong> (ou par une expression en \(x\)) : on perd des solutions.</p>
+</li>
+<li><p><strong>Oublier les valeurs interdites</strong> d'une équation quotient.</p>
+</li>
+<li><p><strong>Oublier de retourner</strong> le symbole en divisant par un négatif.</p>
+</li>
+<li><p><strong>Soustraire</strong> deux inégalités membre à membre.</p>
+</li>
+<li><p><strong>Mal orienter les crochets</strong> : une valeur interdite est toujours exclue.</p>
+</li>
+<li><p><strong>Développer</strong> au lieu de factoriser pour un produit nul ou un tableau de signes.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+
+<footer class="credits"><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 14 — Arithmétique · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="arithmetique.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "R": "\\mathbb{R}", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 14 · <strong>Fiche d’exercices</strong></p><h1>Arithmétique</h1></div>
+    <img class="illustration-bandeau" src="figures/bandeau-exercices.svg" width="175" alt="Douze jetons en trois rangées de quatre, puis quatre paires et un jeton isolé">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a>
+    <a href="../index.html">Seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg> <span>Sommaire</span></summary>
+    <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie fil" id="au-fil-du-cours"><h2><span>1</span> <b>Au fil du cours</b></h2><article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Jetons en rectangles</h3><p><strong>A. Ranger des jetons.</strong> On range des jetons identiques en un rectangle plein : toutes les lignes ont le même nombre de jetons, sans trou. Ci-contre, \(12\) jetons rangés en \(3\) lignes de \(4\). Ranger \(12\) jetons en \(4\) lignes de \(3\) compte comme un autre rangement.</p>
+<figure class="graphique illustration" style="--largeur-figure:51.61"><img src="figures/activite-jetons.svg" width="80" alt="Douze jetons disposés en trois lignes de quatre"></figure>
+<ol>
+<li>
+<p>Trouver tous les rangements possibles de \(12\) jetons (on pourra les décrire par un produit, comme \(3\times4\)). Combien y en a-t-il ?</p>
+</li>
+<li>
+<p>Même question avec \(18\) jetons, puis avec \(13\) jetons.</p>
+</li>
+<li>
+<p>On veut ranger les jetons en exactement \(3\) lignes. Parmi les nombres de jetons \(12\), \(13\), \(18\), \(20\), \(27\) et \(100\), lesquels conviennent ? Comment appelle-t-on ces nombres par rapport à \(3\) ?</p>
+</li>
+<li>
+<p>Avec \(36\) jetons, combien y a-t-il de rangements ? Ce nombre est impair, alors qu'il était pair pour \(12\) et \(18\) jetons. Pourquoi ? Trouver un autre nombre de jetons qui donne un nombre impair de rangements.</p>
+</li>
+</ol>
+<p><strong>B. Des nombres amis.</strong> Dans le roman <em>La Formule préférée du professeur</em> de Yoko Ogawa, un vieux professeur de mathématiques remarque que la date d'anniversaire de son aide-ménagère, le 20 février (« 220 »), et le numéro de sa montre, \(284\), sont des « nombres amis ».</p>
+<ol start="5">
+<li>
+<p>Écrire la liste des diviseurs positifs de \(220\), puis celle de \(284\).</p>
+</li>
+<li>
+<p>Calculer la somme des diviseurs positifs de \(220\) autres que \(220\) lui-même, puis la somme des diviseurs positifs de \(284\) autres que \(284\). Que remarque-t-on ?</p>
+</li>
+</ol></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Multiples et diviseurs dans \(\Z\) (déf. 1 à prop. 2)</div><div class="renvoi-liens"><a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html#definition-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3><p>Déterminer :</p>
+<ol>
+<li>
+<p>les multiples positifs de \(7\) inférieurs à \(60\) ;</p>
+
+</li>
+<li>
+<p>les diviseurs de \(100\) supérieurs ou égaux à \(11\) ;</p>
+
+</li>
+<li>
+<p>les diviseurs positifs communs à \(36\) et à \(60\).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3><p>Soit \(a\) un entier relatif. Démontrer que la différence de deux multiples de \(a\) est un multiple de \(a\).</p></article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3><p>Démontrer que la somme d'un multiple de \(5\) et d'un multiple de \(20\) est un multiple de \(5\).</p></article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3><p>Déterminer le plus petit entier naturel non nul qui est à la fois multiple de \(15\) et de \(20\).</p></article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> Vrai ou faux ?</h3><p>Justifier chaque réponse.</p>
+<ol>
+<li>
+<p>La somme d'un multiple de \(9\) et d'un multiple de \(12\) est un multiple de \(3\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Écris un multiple de \(9\) sous la forme \(9a\) et un multiple de \(12\) sous la forme \(12b\). Quel facteur peux-tu mettre en évidence dans leur somme ?</p></div></details></div>
+</li>
+<li>
+<p>Si un entier est à la fois divisible par \(4\) et par \(6\), alors il est divisible par \(24\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Pour chercher un contre-exemple, commence par lister les multiples positifs de \(4\) inférieurs à \(24\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Dans ta liste, repère un nombre qui est aussi dans la table de \(6\). Vérifie les deux divisibilités par des égalités, puis compare ce nombre au premier multiple positif de \(24\).</p></div></details></div></details></div>
+</li>
+</ol></article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3><p>Compléter les phrases suivantes avec le mot « multiple » ou « diviseur », et justifier par une égalité.</p>
+<ol>
+<li>
+<p>\(27\) est un … de \(3\) car \(27=3\times\dots\)</p>
+
+</li>
+<li>
+<p>\(4\) est un … de \(24\) car …</p>
+
+</li>
+<li>
+<p>\(18\) est un … de \(90\) car …</p>
+
+</li>
+<li>
+<p>\(12\) est un … de \(480\) car …</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> Vrai ou faux ?</h3><p>Préciser si les affirmations suivantes sont vraies ou fausses. Justifier. Dans tout l'exercice, \(n\) désigne un entier naturel.</p>
+<ol>
+<li>
+<p>Le plus grand multiple de \(6\) inférieur ou égal à \(121\) est \(120\).</p>
+
+</li>
+<li>
+<p>Si \(n=3k+1\), avec \(k\) entier, alors \(2n+1\) est un multiple de \(3\).</p>
+
+</li>
+<li>
+<p>Si \(3\) divise \(n\), alors \(9\) divise \(n^2\).</p>
+
+</li>
+<li>
+<p>Si \(5\) divise \(n\), alors \(4n\) est divisible par \(10\).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3><p>Soient \(a\), \(m\) et \(n\) trois entiers relatifs. On suppose que \(m\) et \(n\) sont des multiples de \(a\).</p>
+<ol>
+<li>
+<p>Comment peut-on traduire cette hypothèse ?</p>
+
+</li>
+<li>
+<p>Montrer que :</p>
+<ol class="sous-questions" type="a">
+<li>
+<p>la somme \(m+n\) est divisible par \(a\) ;</p>
+</li>
+<li>
+<p>la différence \(m-n\) est un multiple de \(a\) ;</p>
+</li>
+<li>
+<p>le produit \(m\times n\) est un multiple de \(a\).</p>
+</li>
+</ol>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> QCM de révision</h3><p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>\(2^5\times2^3\) est égal à :<br> <strong>a)</strong> \(2^8\)  <strong>b)</strong> \(2^{15}\)  <strong>c)</strong> \(256\)</p>
+
+</li>
+<li>
+<p>\(\sqrt{50}\) est égal à :<br> <strong>a)</strong> \(5\sqrt2\)  <strong>b)</strong> \(25\)  <strong>c)</strong> \(\sqrt{25}\times\sqrt2\)</p>
+
+</li>
+<li>
+<p>Le nombre \(30\) est un multiple de :<br> <strong>a)</strong> \(6\)  <strong>b)</strong> \(60\)  <strong>c)</strong> \(15\)</p>
+
+</li>
+<li>
+<p>Les diviseurs positifs de \(18\) sont :<br> <strong>a)</strong> \(1\), \(2\), \(3\), \(6\), \(9\), \(18\)  <strong>b)</strong> \(2\), \(3\), \(6\), \(9\)  <strong>c)</strong> \(18\), \(36\), \(54\)</p>
+
+</li>
+<li>
+<p>L'ensemble des réels \(x\) tels que \(|x-2|\leqslant3\) est :<br> <strong>a)</strong> \(\Intff{-1}{5}\)  <strong>b)</strong> \(\Intff{2}{5}\)  <strong>c)</strong> \(\Intff{-5}{5}\)</p>
+
+</li>
+<li>
+<p>Une hausse de \(10\,\%\) suivie d'une baisse de \(10\,\%\) :<br> <strong>a)</strong> ne change rien  <strong>b)</strong> correspond au coefficient multiplicateur \(0{,}99\)  <strong>c)</strong> correspond à une baisse de \(1\,\%\)</p>
+
+</li>
+<li>
+<p>La fonction \(f\) définie sur \(\R\) par \(f(x)=3x-6\) :<br> <strong>a)</strong> est croissante  <strong>b)</strong> s'annule en \(2\)  <strong>c)</strong> vérifie \(f(0)=6\)</p>
+
+</li>
+<li>
+<p>Dans un repère, \(A(-1\pv3)\) et \(B(5\pv1)\). Le milieu de \([AB]\) a pour coordonnées :<br> <strong>a)</strong> \((2\pv2)\)  <strong>b)</strong> \((3\pv-1)\)  <strong>c)</strong> \((4\pv4)\)</p>
+
+</li>
+<li>
+<p>On lance un dé équilibré à six faces. La probabilité d'obtenir un nombre pair est :<br> <strong>a)</strong> \(\dfrac12\)  <strong>b)</strong> \(\dfrac36\)  <strong>c)</strong> \(\dfrac13\)</p>
+
+</li>
+<li>
+<p>Pour \(x&gt;0\), l'inéquation \(\dfrac1x&lt;\dfrac12\) équivaut à :<br> <strong>a)</strong> \(x&gt;2\)  <strong>b)</strong> \(x&lt;2\)  <strong>c)</strong> \(x\in\Intoo{2}{+\infty}\)</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> Vrai ou faux ?</h3><p>Soient \(N\), \(a\) et \(b\) trois entiers relatifs. Pour chaque affirmation suivante, préciser si elle est vraie ou fausse.</p>
+<ol>
+<li>
+<p>Si \(a\) divise \(N\) et si \(b\) divise \(N\), alors \(N\) est un multiple de \(a\times b\).</p>
+
+</li>
+<li>
+<p>Si \(a\) et \(b\) sont des multiples de \(N\), alors \(a+3b\) est divisible par \(N\).</p>
+
+</li>
+<li>
+<p>Si \(a\) est un diviseur de \(N\), alors \(N\) est un multiple de \(a^2\).</p>
+
+</li>
+<li>
+<p>Si \(a\) et \(b\) divisent \(N\), alors \(a+b\) divise \(N\).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3><p>Montrer que la somme de cinq entiers consécutifs est toujours un multiple de \(5\).</p></article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> Réciproque, contraposée</h3><p>On considère l'affirmation suivante : « Si un entier est un multiple de \(4\), alors il est pair. »</p>
+<ol>
+<li>
+<p>Dire en justifiant si cette affirmation est vraie ou fausse.</p>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Écris un multiple de \(4\) sous la forme \(4k\), avec \(k\) entier. Comment faire apparaître le facteur \(2\) ?</p></div></details></div>
+</li>
+<li>
+<p>Écrire la réciproque de cette affirmation. Est-elle vraie ou fausse ? Justifier.</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Intervertis l’hypothèse et la conclusion. Pour tester cette nouvelle affirmation, examine les petits entiers pairs et regarde s’ils sont tous dans la table de \(4\).</p></div></details></div>
+</li>
+<li>
+<p>Écrire la contraposée de cette affirmation. Est-elle vraie ou fausse ?</p>
+<div class="indices"><details><summary>Indice 1 · Question 3</summary><div class="indice-contenu"><p>Commence par la négation de la conclusion, puis écris la négation de l’hypothèse. Compare la valeur de vérité de cette implication avec celle de la question 1.</p></div></details></div>
+</li>
+</ol></article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> Réciproque</h3><p>On considère l'affirmation suivante : « Si un entier est divisible par \(60\), alors il est divisible par \(6\) et par \(10\). »</p>
+<ol>
+<li>
+<p>Cette affirmation est-elle vraie ou fausse ? Justifier.</p>
+
+</li>
+<li>
+<p>Écrire la réciproque de cette affirmation. Est-elle vraie ou fausse ? Justifier.</p>
+
+</li>
+</ol></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fractions irréductibles (déf. 3)</div><div class="renvoi-liens"><a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html#definition-3" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3><p>Écrire sous la forme d'une fraction irréductible les nombres suivants.</p>
+<div class="formule">\[A=\frac23-\frac4{15}-\frac7{12}\]</div><div class="indices"><details><summary>Indice 1 · A</summary><div class="indice-contenu"><p>Cherche un multiple commun à \(3\), \(15\) et \(12\). Tu peux partir des multiples de \(15\) et vérifier chaque fois s’il est aussi divisible par \(12\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Une fois les trois fractions au même dénominateur, effectue les deux soustractions au numérateur. Cherche ensuite un diviseur positif commun au dénominateur et à la valeur absolue du numérateur.</p></div></details></div></details></div>
+<div class="formule">\[B=\frac5{14}-\frac72\times\frac13\]</div><div class="indices"><details><summary>Indice 1 · B</summary><div class="indice-contenu"><p>Calcule d’abord le produit \(\frac72\times\frac13\). Garde le résultat sous forme de fraction.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Choisis un multiple commun à \(14\) et au dénominateur du produit. Après la soustraction, vérifie si le numérateur et le dénominateur ont un diviseur positif commun autre que \(1\).</p></div></details></div></details></div></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Nombres pairs, nombres impairs (déf. 4 à prop. 6)</div><div class="renvoi-liens"><a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html#definition-4" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3><p>Soit \(n\) un entier pair. Déterminer la parité de :</p>
+<ol class="tasks sous-questions" style="--colonnes:4" type="a">
+<li>
+<p>\(n+1\)</p>
+
+</li>
+<li>
+<p>\(n-1\)</p>
+
+</li>
+<li>
+<p>\(n+2\)</p>
+
+</li>
+<li>
+<p>\(n^2+2\)</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3><p>Démontrer que :</p>
+<ol>
+<li>
+<p>la différence de deux nombres pairs est paire ;</p>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Appelle les deux nombres \(2k\) et \(2q\), avec \(k,q\) entiers. Quel facteur peux-tu mettre en évidence dans \(2k-2q\) ?</p></div></details></div>
+</li>
+<li>
+<p>la différence de deux nombres impairs est paire ;</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Écris la différence \((2k+1)-(2q+1)\). En enlevant la deuxième parenthèse, pense à changer le signe du \(+1\).</p></div></details></div>
+</li>
+<li>
+<p>la différence d'un nombre pair et d'un nombre impair est impaire.</p>
+<div class="indices"><details><summary>Indice 1 · Question 3</summary><div class="indice-contenu"><p>Pars de \(2k-(2q+1)\). Pour retrouver la forme \(2m+1\), tu peux écrire \(-1=-2+1\). Quel entier joue alors le rôle de \(m\) ?</p></div></details></div>
+</li>
+</ol></article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3><p>Le produit de deux nombres entiers est impair. Que peut-on affirmer de ces deux nombres ?</p></article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> QCM de révision</h3><p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>\((x-3)(x+3)\) est égal à :<br> <strong>a)</strong> \(x^2-9\)  <strong>b)</strong> \(x^2-6x+9\)  <strong>c)</strong> \(x^2+9\)</p>
+
+</li>
+<li>
+<p>La somme de deux multiples de \(7\) est toujours :<br> <strong>a)</strong> un multiple de \(7\)  <strong>b)</strong> un multiple de \(14\)  <strong>c)</strong> un nombre pair</p>
+
+</li>
+<li>
+<p>Si \(n\) est un entier, le nombre \(2n+1\) est :<br> <strong>a)</strong> impair  <strong>b)</strong> pair  <strong>c)</strong> un multiple de \(2\)</p>
+
+</li>
+<li>
+<p>Le carré d'un nombre impair est :<br> <strong>a)</strong> impair  <strong>b)</strong> pair  <strong>c)</strong> toujours un multiple de \(3\)</p>
+
+</li>
+<li>
+<p>La fraction \(\dfrac{42}{56}\) s'écrit sous forme irréductible :<br> <strong>a)</strong> \(\dfrac34\)  <strong>b)</strong> \(\dfrac{21}{28}\)  <strong>c)</strong> \(\dfrac68\)</p>
+
+</li>
+<li>
+<p>Les vecteurs \(\vec u\left(\begin{smallmatrix}2\\-1\end{smallmatrix}\right)\) et \(\vec v\left(\begin{smallmatrix}-4\\2\end{smallmatrix}\right)\) :<br> <strong>a)</strong> sont colinéaires  <strong>b)</strong> ont un déterminant nul  <strong>c)</strong> sont égaux</p>
+
+</li>
+<li>
+<p>La moyenne de la série \(8\) ; \(12\) ; \(13\) est :<br> <strong>a)</strong> \(11\)  <strong>b)</strong> \(12\)  <strong>c)</strong> \(33\)</p>
+
+</li>
+<li>
+<p>Sur \(\Intof{-\infty}{0}\), la fonction carré est :<br> <strong>a)</strong> décroissante  <strong>b)</strong> croissante  <strong>c)</strong> positive</p>
+
+</li>
+<li>
+<p>La droite passant par \(A(0\pv1)\) et \(B(2\pv5)\) a pour équation :<br> <strong>a)</strong> \(y=2x+1\)  <strong>b)</strong> \(y=x+1\)  <strong>c)</strong> \(y=4x+1\)</p>
+
+</li>
+<li>
+<p>Le nombre \(\dfrac13\) est :<br> <strong>a)</strong> décimal  <strong>b)</strong> rationnel  <strong>c)</strong> égal à \(0{,}33\)</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3><ol>
+<li>
+<p>Démontrer que :</p>
+<ol class="sous-questions" type="a">
+<li>
+<p>le cube d'un entier pair est pair ;</p>
+</li>
+<li>
+<p>le cube d'un entier impair est impair.</p>
+</li>
+</ol>
+
+</li>
+<li>
+<p>Préciser la parité des nombres suivants, sans effectuer de calcul :</p>
+<div class="formule">\[14^3\pv\quad15^3\pv\quad101^3\pv\quad1\,024^3\times5^3.\]</div>
+<p>Puis vérifier à la calculatrice.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3><p>Démontrer que :</p>
+<ol>
+<li>
+<p>la somme de deux entiers consécutifs est impaire ;</p>
+
+</li>
+<li>
+<p>le produit de deux entiers consécutifs est pair.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Disjonction des cas</h3><ol>
+<li>
+<p>Soit \(n\) un entier naturel et \(3k\) le plus grand multiple de \(3\) inférieur ou égal à \(n\) (\(k\) entier naturel). Justifier que \(n=3k\), \(n=3k+1\) ou \(n=3k+2\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Que peux-tu dire de \(n\) par rapport à \(3k+3\), le multiple suivant ? Soustrais ensuite \(3k\) aux deux bornes de ton encadrement.</p></div></details></div>
+</li>
+<li>
+<p>En raisonnant par disjonction des cas, justifier alors que, pour tout entier naturel \(n\), l'entier \(n\big(2n^2+1\big)\) est divisible par \(3\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Dans le produit, commence par repérer le cas où le facteur \(n\) suffit. Dans les deux autres cas, essaie de montrer que \(2n^2+1\) est divisible par \(3\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Dans chacun des deux cas restants, remplace \(n\) par \(3k+1\) ou \(3k+2\) dans \(2n^2+1\). Développe le carré et regroupe les termes contenant \(k\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Les termes contenant \(k\) ont tous un facteur \(3\). Vérifie aussi les termes constants \(2\cdot1^2+1\) et \(2\cdot2^2+1\), puis factorise.</p></div></details></div></details></div></details></div>
+</li>
+</ol></article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Nombres de Mersenne</h3><p>On considère, pour tout entier naturel \(n\) non nul, le nombre \(M_n=2^n-1\), appelé \(n\)-ième nombre de Mersenne.</p>
+<ol>
+<li>
+<p>Quelle est la parité du nombre \(M_n\) pour tout entier naturel \(n\) non nul ? Justifier.</p>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Comme \(n\geqslant 1\), écris \(2^n\) sous la forme \(2\times2^{n-1}\). Réécris ensuite \(-1\) sous la forme \(-2+1\) pour faire apparaître la forme d’un entier impair.</p></div></details></div>
+</li>
+<li>
+<p>Calculer les cinq premiers nombres \(M_1\), \(M_2\), \(M_3\), \(M_4\) et \(M_5\). Lesquels sont des multiples de \(3\) ?</p>
+
+</li>
+<li>
+<p>On suppose désormais que \(n\) est un entier pair et que \(n\geqslant4\). À l'aide d'une identité remarquable, justifier que \(M_n\) peut toujours s'écrire sous la forme d'un produit de deux entiers à préciser. En déduire que \(M_n\) a un diviseur positif autre que \(1\) et \(M_n\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 3</summary><div class="indice-contenu"><p>Pose \(n=2k\). Quelle borne obtiens-tu pour \(k\) ? Écris \(2^{2k}\) comme un carré.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise \(u^2-1=(u-1)(u+1)\), avec \(u=2^k\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise \(k\geqslant2\) pour montrer que chacun des deux facteurs est strictement supérieur à \(1\). Que peux-tu alors dire du plus petit facteur par rapport à leur produit ?</p></div></details></div></details></div></details></div>
+</li>
+</ol></article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Nature d'un nombre</h3><p>On définit, pour tout entier naturel \(n\), le nombre</p>
+<div class="formule">\[S(n)=\frac{n(n+1)(2n+1)}6.\]</div>
+<ol>
+<li>
+<p>Calculer \(S(1)\), \(S(2)\), \(S(3)\) et \(S(4)\). Que peut-on remarquer ?</p>
+
+</li>
+<li>
+<p>L'objectif est de démontrer que \(S(n)\) est toujours un entier. Pour cela, on va démontrer que \(A(n)=n(n+1)(2n+1)\) est toujours un multiple de \(6\).</p>
+<ol class="sous-questions" type="a">
+<li>
+<p>Justifier que \(A(n)\) est toujours un entier pair.</p>
+</li>
+<li>
+<p>En raisonnant par disjonction des cas (voir l'exercice <a href="#exercice-21">21</a>), démontrer que, pour tout entier naturel \(n\), \(A(n)\) est un multiple de \(3\).</p>
+</li>
+<li>
+<p>On peut donc écrire \(A(n)=3m\), avec \(m\) entier. En utilisant la question a), justifier que \(m\) est pair.</p>
+</li>
+<li>
+<p>En conclure la nature de \(S(n)\) pour \(n\) entier naturel.</p>
+</li>
+</ol>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Irrationalité de \(\sqrt3\)</h3><p>On souhaite démontrer, par l'absurde et par disjonction des cas, que le nombre réel \(\sqrt3\) est irrationnel. On suppose qu'il existe deux entiers naturels \(p\) et \(q\), avec \(q\neq0\), tels que \(\sqrt3=\dfrac pq\), la fraction \(\dfrac pq\) étant irréductible.</p>
+<ol>
+<li>
+<p>Justifier que \(p^2=3q^2\).</p>
+
+</li>
+<li>
+<p><strong>Premier cas : \(p\) est pair.</strong></p>
+<ol class="sous-questions" type="a">
+<li>
+<p>Étudier la parité de \(p^2\), puis celle de \(q^2\).</p>
+</li>
+<li>
+<p>En déduire la parité de \(q\) et conclure dans ce cas.</p>
+</li>
+</ol>
+
+</li>
+<li>
+<p><strong>Second cas : \(p\) est impair.</strong></p>
+<ol class="sous-questions" type="a">
+<li>
+<p>Étudier la parité de \(p^2\), puis celle de \(q^2\).</p>
+</li>
+<li>
+<p>En déduire la parité de \(q\).</p>
+</li>
+<li>
+<p>D'après les questions précédentes, il existe donc deux entiers naturels \(k\) et \(n\) tels que \(p=2k+1\) et \(q=2n+1\). En utilisant \(p^2=3q^2\), montrer que</p>
+<div class="formule">\[2k^2+2k=6n^2+6n+1.\]</div>
+<p>Déterminer la parité de chaque membre, puis conclure.</p>
+</li>
+</ol>
+
+</li>
+<li>
+<p>En déduire la nature de \(\sqrt3\).</p>
+
+</li>
+</ol></article></section>
+<section class="partie autonomie" id="autonomie"><h2><span>2</span> <b>Autonomie</b></h2><aside class="renvoi"><strong>Cours à lire</strong><div>Multiples et diviseurs dans \(\Z\) (déf. 1 à prop. 2)</div><div class="renvoi-liens"><a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html#definition-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Questions flash</h3><ol>
+<li>
+<p>Citer un multiple de \(7\) compris entre \(75\) et \(80\).</p>
+
+</li>
+<li>
+<p>Loris affirme : « \(-121\) est un multiple de \(11\). » A-t-il raison ?</p>
+
+</li>
+<li>
+<p>Laquelle de ces affirmations est exacte ?<br> (1) \(81\) est un diviseur de \(3\).  (2) \(185\) est divisible par \(5\).  (3) \(253\) est un multiple de \(3\).</p>
+
+</li>
+<li>
+<p>Compléter par « un multiple de », « un diviseur de » ou « divisible par ».<br> <strong>a)</strong> \(-28\) est … \(4\).  <strong>b)</strong> \(9\) est … \(72\).<br> <strong>c)</strong> \(0\) est … tout entier non nul.  <strong>d)</strong> \(1\) est … tous les entiers.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Traduire par une égalité</h3><p>Traduire chaque affirmation par une égalité.</p>
+<ol>
+<li>
+<p>\(-132\) est un multiple de \(11\).</p>
+
+</li>
+<li>
+<p>\(18\) divise \(-270\).</p>
+
+</li>
+<li>
+<p>\(32\,058\) est divisible par \(9\).</p>
+
+</li>
+<li>
+<p>\(29\) est un diviseur de \(406\).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Sans calcul</h3><p>On sait que \(216=24\times9\). Sans calcul, expliquer pourquoi \(216\) est un multiple de :</p>
+<ol class="tasks sous-questions" style="--colonnes:5" type="a">
+<li>
+<p>\(2\)</p>
+
+</li>
+<li>
+<p>\(8\)</p>
+
+</li>
+<li>
+<p>\(18\)</p>
+
+</li>
+<li>
+<p>\(27\)</p>
+
+</li>
+<li>
+<p>\(72\)</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Diviseurs communs</h3><ol>
+<li>
+<p>Le nombre \(56\) est-il un diviseur commun à \(280\) et à \(448\) ?</p>
+
+</li>
+<li>
+<p>Le nombre \(37\) est-il un diviseur commun à \(518\) et à \(714\) ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> La tombola</h3><p>Jade a un ticket gagnant d'une tombola. Elle dit : « C'est le ticket ci-dessous qui porte un numéro multiple à la fois de \(15\) et de \(19\). » Quel est le ticket de Jade ?</p>
+<div class="formule">\[\boxed{5\,095}\qquad\boxed{4\,245}\qquad\boxed{4\,845}\qquad\boxed{5\,035}\]</div></article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Le plus petit</h3><p>Quel est le plus petit entier naturel non nul qui est à la fois divisible :</p>
+<ol class="tasks sous-questions" style="--colonnes:2" type="a">
+<li>
+<p>par \(2\) et par \(9\) ?</p>
+
+</li>
+<li>
+<p>par \(4\) et par \(8\) ?</p>
+
+</li>
+<li>
+<p>par \(6\) et par \(9\) ?</p>
+
+</li>
+<li>
+<p>par \(12\) et par \(16\) ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Le plus de diviseurs</h3><p>Parmi les nombres ci-dessous, quel est celui qui a le plus grand nombre de diviseurs ?</p>
+<div class="formule">\[24\qquad35\qquad42\qquad58\qquad60\qquad85\]</div></article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Multiples communs</h3><ol>
+<li>
+<p>Écrire la liste des multiples positifs de \(15\) inférieurs à \(200\).</p>
+
+</li>
+<li>
+<p>Écrire la liste des multiples positifs de \(24\) inférieurs à \(200\).</p>
+
+</li>
+<li>
+<p>Quel est le plus petit multiple commun positif à \(15\) et à \(24\) ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Diviseurs communs (bis)</h3><ol>
+<li>
+<p>Écrire la liste des diviseurs positifs de \(72\), puis de \(84\). Quel est le plus grand diviseur commun à \(72\) et à \(84\) ?</p>
+
+</li>
+<li>
+<p>Écrire la liste des diviseurs positifs de \(135\), puis de \(75\). En déduire la liste des diviseurs positifs communs à \(75\) et à \(135\).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Écritures littérales</h3><p>Voici des nombres, où \(k\) désigne un nombre entier relatif :</p>
+<div class="formule">\[5(2k)\qquad5k\qquad5k-1\qquad5k+1\]</div>
+<ol>
+<li>
+<p>Parmi ces nombres, lequel désigne : a) un multiple quelconque de \(5\) ? b) le suivant d'un multiple de \(5\) ? c) un multiple pair de \(5\) ?</p>
+
+</li>
+<li>
+<p>Décrire le nombre non utilisé.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Un quotient</h3><p>Mariam affirme : « Le quotient de deux multiples non nuls d'un même nombre est un multiple de ce nombre. » Que peut-on en penser ?</p></article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Trois entiers consécutifs</h3><p>\(n\) désigne un nombre entier relatif.</p>
+<ol>
+<li>
+<p>Écrire le nombre entier qui précède \(n\) et celui qui le suit.</p>
+
+</li>
+<li>
+<p>Additionner ces trois nombres. De quel nombre la somme est-elle un multiple ?</p>
+
+</li>
+<li>
+<p>Énoncer une propriété traduisant ce résultat.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Trou de mémoire</h3><p>Zorana a effectué la somme de cinq entiers consécutifs, mais elle ne sait plus si elle a obtenu \(567\), \(657\) ou \(765\).</p>
+<ol>
+<li>
+<p>Déterminer la somme qu'elle a obtenue.</p>
+
+</li>
+<li>
+<p>Donner les cinq entiers.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Multiples de 3</h3><p>\(n\) et \(m\) sont des entiers relatifs. Les entiers suivants sont-ils des multiples de \(3\) ? Justifier.</p>
+<ol class="tasks sous-questions" style="--colonnes:2" type="a">
+<li>
+<p>\(3n+6m\)</p>
+
+</li>
+<li>
+<p>\(6n+1\)</p>
+
+</li>
+<li>
+<p>\(n(3m-12)\)</p>
+
+</li>
+<li>
+<p>\(35n+n(3n+1)\)</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Qui suis-je ?</h3><p>Déterminer, dans chaque cas, quel entier naturel \(N\) vérifie la condition donnée.</p>
+<ol>
+<li>
+<p>\(N\) divise tous les entiers.</p>
+
+</li>
+<li>
+<p>\(N\) admet un seul diviseur positif.</p>
+
+</li>
+<li>
+<p>\(N\) a quatre diviseurs positifs, dont \(5\) et \(7\).</p>
+
+</li>
+<li>
+<p>\(N\) est un entier à deux chiffres, multiple de \(3\), dont le chiffre des unités est \(7\) (plusieurs solutions possibles).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Devinette</h3><p>Je suis un entier naturel à trois chiffres. Je suis un multiple de \(5\) et de \(9\). Mon chiffre des dizaines est impair et mon chiffre des centaines est le triple de celui des dizaines. Qui suis-je ?</p></article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Compter ensemble</h3><ol>
+<li>
+<p>En partant de \(0\), Léna compte de \(5\) en \(5\), Adam compte de \(6\) en \(6\) et Zoé compte de \(7\) en \(7\). Pour la première fois, ils parviennent à un même nombre. Lequel ?</p>
+
+</li>
+<li>
+<p>Ils recommencent, mais cette fois, Léna compte de \(2\) en \(2\), Adam de \(9\) en \(9\) et Zoé de \(10\) en \(10\). Pour la première fois, ils parviennent à un même nombre. Lequel ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Combien de multiples ?</h3><ol>
+<li>
+<p>Combien y a-t-il de multiples de \(53\) entre \(-1\,027\) et \(1\,112\) ?</p>
+
+</li>
+<li>
+<p>Combien y a-t-il d'entiers compris entre \(1\) et \(999\) qui ne sont pas divisibles par \(37\) ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Un produit égal à 56</h3><p>Déterminer tous les couples d'entiers relatifs \((a\pv b)\) tels que \(a\times b=56\).</p></article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Les plaques de métal</h3><ol>
+<li>
+<p>Déterminer les diviseurs positifs communs aux entiers \(110\) et \(88\).</p>
+
+</li>
+<li>
+<p>Un ouvrier dispose de plaques de métal de \(110\) cm de long et de \(88\) cm de large. Il doit découper dans ces plaques des carrés tous identiques, les plus grands possibles, sans perte. Quelle sera la longueur du côté d'un carré ?</p>
+
+</li>
+<li>
+<p>Combien peut-il découper de carrés par plaque ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Le cross</h3><p>Un lycée organise un cross par équipes. Les professeurs constituent le plus grand nombre possible d'équipes ; chaque équipe doit comprendre le même nombre de filles et le même nombre de garçons.</p>
+<ol>
+<li>
+<p>Sachant qu'il y a \(588\) garçons et \(420\) filles, quel est le plus grand nombre d'équipes que l'on peut composer ?</p>
+
+</li>
+<li>
+<p>Combien y a-t-il de filles et de garçons dans chaque équipe ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Avec Python</h3><p>On considère les deux fonctions Python ci-dessous, où <code>a</code> et <code>b</code> sont des entiers naturels non nuls. L'instruction <code>a % b</code> donne le reste de la division de <code>a</code> par <code>b</code>.</p>
+<pre><code>def est_multiple(a, b):
+    return a % b == 0
+
+def plus_grand_multiple(a, b):
+    m = 0
+    while m + a &lt;= b:
+        m = m + a
+    return m</code></pre>
+<ol>
+<li>
+<p>Que renvoient <code>est_multiple(91, 7)</code> et <code>est_multiple(7, 91)</code> ?</p>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Dans chaque appel, repère quel entier est divisé par lequel. La comparaison <code>== 0</code> est vraie exactement quand le reste vaut zéro.</p></div></details></div>
+</li>
+<li>
+<p>Que renvoie <code>plus_grand_multiple(7, 100)</code> ? Que fait cette fonction ?</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Pars de \(m=0\). À chaque tour, regarde si la prochaine valeur \(m+7\) peut encore être inférieure ou égale à \(100\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Cherche deux multiples consécutifs de \(7\) qui encadrent \(100\). Lequel peut être affecté à <code>m</code> ? Vérifie pourquoi la boucle s’arrête à cette valeur.</p></div></details></div></details></div>
+</li>
+<li>
+<p>Programmer ces fonctions et déterminer le plus grand multiple de \(37\) inférieur ou égal à \(1\,000\).</p>
+
+</li>
+</ol></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fractions irréductibles (déf. 3)</div><div class="renvoi-liens"><a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html#definition-3" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Fractions irréductibles</h3><ol>
+<li>
+<p>Écrire sous forme irréductible : \(\dfrac24\) ; \(\dfrac{36}{24}\) ; \(\dfrac{42}{28}\) ; \(\dfrac{117}{63}\).</p>
+
+</li>
+<li>
+<p>Timéo affirme : « La fraction \(\dfrac{228}{144}\) est irréductible. » Que peut-on en penser ?</p>
+
+</li>
+<li>
+<p>Calculer et donner le résultat sous forme irréductible :</p>
+<ol class="tasks sous-questions" style="--colonnes:3" type="a">
+<li>
+<p>\(\dfrac3{16}+\dfrac7{12}\)</p>
+</li>
+<li>
+<p>\(\dfrac95-\dfrac7{15}\)</p>
+</li>
+<li>
+<p>\(\dfrac3{10}+\dfrac{11}4\)</p>
+</li>
+<li>
+<p>\(\dfrac27+\dfrac5{10}\)</p>
+</li>
+<li>
+<p>\(\dfrac23\times\dfrac9{16}\)</p>
+</li>
+<li>
+<p>\(\dfrac{28}{15}\times\dfrac{35}{44}\)</p>
+</li>
+</ol>
+
+</li>
+<li>
+<p>Un sac contient \(186\) jetons noirs et \(264\) jetons blancs. Exprimer la proportion de jetons blancs dans le sac sous forme d'une fraction irréductible.</p>
+
+</li>
+</ol></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Nombres pairs, nombres impairs (déf. 4 à prop. 6)</div><div class="renvoi-liens"><a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html#definition-4" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5H5v14h14v-8M14 4h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Questions flash</h3><p>\(n\) désigne un nombre entier relatif.</p>
+<ol>
+<li>
+<p>Lesquelles de ces écritures désignent un nombre pair ?<br> (1) \(2n\)  (2) \(4n\)  (3) \(2n+3\)  (4) \(2n-2\)</p>
+
+</li>
+<li>
+<p>Lesquelles de ces écritures désignent un nombre impair ?<br> (1) \(2n+1\)  (2) \(2n-1\)  (3) \(4n+3\)  (4) \(2n+4\)</p>
+
+</li>
+<li>
+<p>Sam affirme : « La somme de trois nombres entiers consécutifs est toujours paire. » Que peut-on en penser ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Parité d'expressions</h3><p>Déterminer la parité des expressions suivantes (\(n\) et \(k\) sont des entiers).</p>
+<ol class="tasks sous-questions" style="--colonnes:2" type="a">
+<li>
+<p>\(A=6n+12\)</p>
+
+</li>
+<li>
+<p>\(B=10k+5\)</p>
+
+</li>
+<li>
+<p>\(C=3(n+5)-(n+15)\)</p>
+
+</li>
+<li>
+<p>\(D=4n^2+4n+1\)</p>
+
+</li>
+<li>
+<p>\(E=3k^2+13(k+1)^2\)</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Produits</h3><ol>
+<li>
+<p>Démontrer que le produit de deux nombres pairs est pair. Est-il même un multiple de \(4\) ?</p>
+
+</li>
+<li>
+<p>Démontrer que le produit de deux nombres impairs est impair.</p>
+
+</li>
+<li>
+<p>Montrer que le produit de plusieurs nombres entiers dont au moins un est pair est un nombre pair.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Deux impairs consécutifs</h3><p>\(k\) désigne un nombre entier relatif.</p>
+<ol>
+<li>
+<p>Le nombre \(2k+1\) est impair. Exprimer en fonction de \(k\) le nombre impair qui le suit.</p>
+
+</li>
+<li>
+<p>Additionner ces deux nombres impairs. De quel nombre la somme est-elle un multiple ?</p>
+
+</li>
+<li>
+<p>Énoncer une propriété traduisant ce résultat.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Toujours un entier</h3><p>On désigne par \(n\) et \(n+1\) deux entiers consécutifs quelconques.</p>
+<ol>
+<li>
+<p>Justifier que l'un des deux est pair.</p>
+
+</li>
+<li>
+<p>En déduire que \(\dfrac{n(n+1)}2\) est toujours un entier.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Trois premiers multiples</h3><ol>
+<li>
+<p>Choisir un entier et observer la parité de la somme de ses trois premiers multiples (par exemple, pour \(17\), les trois premiers multiples sont \(17\), \(34\) et \(51\)).</p>
+
+</li>
+<li>
+<p>Recommencer avec d'autres entiers et émettre une conjecture sur la parité de la somme.</p>
+
+</li>
+<li>
+<p>Démontrer cette conjecture.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Disjonction des cas</h3><p>\(n\) désigne un entier naturel. On note \(A=3n^2+2n+1\). Étudier la parité de \(A\) selon les valeurs de \(n\) (on pourra envisager le cas où \(n\) est pair, puis le cas où \(n\) est impair).</p></article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Triangles rectangles à côtés entiers</h3><p>Dans un triangle rectangle, les côtés ont pour mesures les entiers \(a\), \(b\) et \(c\), avec \(a\leqslant b&lt;c\) ; on a donc \(a^2+b^2=c^2\).</p>
+<ol>
+<li>
+<p>Déterminer la parité de \(c\), sachant que \(a\) et \(b\) sont des entiers pairs.</p>
+
+</li>
+<li>
+<p>Démontrer que les entiers \(a\), \(b\) et \(c\) ne peuvent pas être tous les trois impairs.</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Un carré</h3><p>Soit \(a\) un entier tel que \(a^2=4q+1\), avec \(q\in\N\).</p>
+<ol>
+<li>
+<p>Déterminer la parité de \(a\).</p>
+
+</li>
+<li>
+<p>Démontrer que \((a+5)^2\) est divisible par \(4\).</p>
+
+</li>
+</ol></article></section>
+<section class="partie plus-loin" id="pour-aller-plus-loin"><h2><span>3</span> <b>Pour aller plus loin</b> <span class="fusees" role="img" aria-label="Défi · 1 fusée"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h2><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Divisibilité par 3 et par 9 <span class="fusees" role="img" aria-label="Défi · 1 fusée"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>On considère un entier \(N\) à trois chiffres. On note \(c\) son chiffre des centaines, \(d\) celui des dizaines et \(u\) celui des unités, de sorte que \(N=100c+10d+u\).</p>
+<ol>
+<li>
+<p>Justifier que \(N=3(33c+3d)+(c+d+u)\).</p>
+
+</li>
+<li>
+<p>Montrer que \(N\) est divisible par \(3\) si, et seulement si, la somme de ses chiffres est divisible par \(3\).</p>
+
+</li>
+<li>
+<p>Montrer de même que \(N\) est divisible par \(9\) si, et seulement si, la somme de ses chiffres est divisible par \(9\).</p>
+
+</li>
+<li>
+<p>Parmi les entiers \(324\), \(568\), \(678\), \(791\) et \(914\), lesquels sont divisibles par \(3\) ? par \(9\) ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Différences de carrés <span class="fusees" role="img" aria-label="Défi · 1 fusée"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>Soit \(n\) un entier relatif.</p>
+<ol>
+<li>
+<p>Simplifier l'expression \((n+1)^2-n^2\).</p>
+
+</li>
+<li>
+<p>En déduire que tout nombre impair est égal à la différence des carrés de deux entiers consécutifs. Écrire ainsi \(49\), puis \(51\).</p>
+
+</li>
+<li>
+<p>On définit la fonction Python suivante.</p>
+<pre><code>def carres_consecutifs(k):
+    n = k // 2
+    return n, n + 1</code></pre>
+<p>L'instruction <code>k // 2</code> donne le quotient entier de \(k\) par \(2\) (par exemple, <code>23 // 2</code> vaut \(11\)). Que renvoie <code>carres_consecutifs(23)</code> ? Que permet de faire cette fonction lorsqu'on lui donne un entier \(k\) impair ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Sommes de deux carrés <span class="fusees" role="img" aria-label="Défi · 2 fusées"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>Soit un entier naturel \(N\) impair. On cherche une condition nécessaire pour qu'on puisse écrire \(N=a^2+b^2\) avec \(a\) et \(b\) entiers naturels.</p>
+<ol>
+<li>
+<p>Recopier et compléter le tableau donnant la parité de \(a^2+b^2\).</p>
+<div class="tableau tableau-trace" tabindex="0"><table aria-label="Parité de la somme des carrés"><thead><tr><th scope="col">\(a\)</th><th scope="col">\(b\)</th><th scope="col">\(a^2\)</th><th scope="col">\(b^2\)</th><th scope="col">\(a^2+b^2\)</th></tr></thead><tbody><tr><td>pair</td><td>pair</td><td></td><td></td><td></td></tr><tr><td>pair</td><td>impair</td><td></td><td></td><td></td></tr><tr><td>impair</td><td>pair</td><td></td><td></td><td></td></tr><tr><td>impair</td><td>impair</td><td></td><td></td><td></td></tr></tbody></table></div>
+
+</li>
+<li>
+<p>On suppose que \(N=a^2+b^2\).</p>
+<ol class="sous-questions" type="a">
+<li>
+<p>Justifier que \(a\) et \(b\) n'ont pas la même parité.</p>
+</li>
+<li>
+<p>Démontrer que \(N\) est de la forme \(4k+1\), où \(k\in\N\).</p>
+</li>
+</ol>
+
+</li>
+<li>
+<p>Les entiers impairs de la forme \(4k+1\) peuvent-ils tous s'écrire comme la somme de deux carrés ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Somme de cubes <span class="fusees" role="img" aria-label="Défi · 2 fusées"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><ol>
+<li>
+<p>Choisir trois nombres entiers consécutifs et calculer la somme \(C\) de leurs cubes. Vérifier que \(C\) est divisible par \(9\). Recommencer avec trois autres entiers.</p>
+
+</li>
+<li>
+<p>Démontrer que la somme des cubes de trois entiers naturels consécutifs est toujours un multiple de \(9\).</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> L'échiquier tronqué <span class="fusees" role="img" aria-label="Défi · 2 fusées"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>Un échiquier est composé de \(64\) cases, alternativement blanches et noires.</p>
+<figure class="graphique illustration" style="--largeur-figure:116.13"><img src="figures/echiquier.svg" width="180" alt="Échiquier à huit lignes et huit colonnes. Les cases opposées A1 et H8 sont marquées d’une croix."></figure>
+<ol>
+<li>
+<p>Montrer qu'on peut le découper en \(32\) dominos de taille \(1\times2\) (chaque domino recouvre deux cases voisines).</p>
+
+</li>
+<li>
+<p>On enlève les cases A1 et H8 (marquées d'une croix). Peut-on découper l'échiquier tronqué en \(31\) dominos de taille \(1\times2\) ? Si cela semble impossible, il faut le prouver !</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Alignement de planètes <span class="fusees" role="img" aria-label="Défi · 1 fusée"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>En simplifiant les données et en comptant en jours terrestres, Vénus tourne autour du Soleil en \(225\) jours et la Terre en \(365\) jours. On suppose qu'un jour donné, le Soleil, Vénus et la Terre sont alignés, dans cet ordre, comme au départ.</p>
+<p>Calculer la durée minimale pour que cette situation se reproduise, et donner le nombre de tours du Soleil effectués par chaque planète pendant cette durée.</p></article>
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Nombres parfaits <span class="fusees" role="img" aria-label="Défi · 1 fusée"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>Un entier naturel est dit <strong>parfait</strong> lorsqu'il est égal à la somme de ses diviseurs positifs autres que lui-même. Par exemple, \(6=1+2+3\) est parfait.</p>
+<ol>
+<li>
+<p>Déterminer les nombres parfaits inférieurs à \(30\).</p>
+
+</li>
+<li>
+<p>Écrire un programme Python qui affiche tous les nombres parfaits inférieurs à \(1\,000\). Combien y en a-t-il ?</p>
+
+</li>
+</ol></article>
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Un diviseur commun <span class="fusees" role="img" aria-label="Défi · 3 fusées"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 16c-1.6 0-3 1.1-3 4 2.9 0 4-1.4 4-3m-2-3-3-1 4-4h3m0 8 1 3 4-4v-3m-7 0 3 3c5-2 8-7 8-12-5 0-10 3-12 8z"/><circle cx="15" cy="9" r="1"/></svg></span></h3><p>Pour tout entier naturel \(k\) non nul, on pose \(N_k=k(k+1)(2k+2\,026)\). On cherche le plus grand entier naturel qui divise tous les entiers \(N_k\).</p>
+<ol>
+<li>
+<p>Calculer \(N_1\), \(N_2\) et \(N_3\), puis trouver le plus grand entier qui divise ces trois nombres.</p>
+
+</li>
+<li>
+<p>Démontrer que, pour tout entier naturel \(k\) non nul, \(4\) est un diviseur de \(N_k\).</p>
+
+</li>
+<li>
+<p>En remarquant que \(k+1\,013=(k+2)+1\,011\), démontrer que \(N_k\) est toujours un multiple de \(3\).</p>
+
+</li>
+<li>
+<p>Conclure (on pourra remarquer que \(N_k=4N_k-3N_k\)).</p>
+
+</li>
+</ol></article></section>
+<section class="partie reponses" id="reponses"><h2><span>4</span> <b>Réponses de l'Autonomie</b></h2><div class="reponse" id="reponse-25"><p><a href="#exercice-25">Exercice 25.</a> <strong>1.</strong> \(77\).  <strong>2.</strong> Oui : \(-121=11\times(-11)\).  <strong>3.</strong> (2).  <strong>4.</strong> a) un multiple de (ou divisible par) ; b) un diviseur de ; c) divisible par (ou un multiple de) ; d) un diviseur de.</p></div>
+<div class="reponse" id="reponse-26"><p><a href="#exercice-26">Exercice 26.</a> \(-132=11\times(-12)\) ; \(-270=18\times(-15)\) ; \(32\,058=9\times3\,562\) ; \(406=29\times14\).</p></div>
+<div class="reponse" id="reponse-27"><p><a href="#exercice-27">Exercice 27.</a> \(216=2\times(12\times9)=8\times(3\times9)=18\times(12)=27\times8=72\times3\).</p></div>
+<div class="reponse" id="reponse-28"><p><a href="#exercice-28">Exercice 28.</a> <strong>1.</strong> Oui : \(280=56\times5\) et \(448=56\times8\).  <strong>2.</strong> Non : \(518=37\times14\), mais \(714\) n'est pas un multiple de \(37\).</p></div>
+<div class="reponse" id="reponse-29"><p><a href="#exercice-29">Exercice 29.</a> \(4\,845=285\times17=15\times323=19\times255\).</p></div>
+<div class="reponse" id="reponse-30"><p><a href="#exercice-30">Exercice 30.</a> a) \(18\) ; b) \(8\) ; c) \(18\) ; d) \(48\).</p></div>
+<div class="reponse" id="reponse-31"><p><a href="#exercice-31">Exercice 31.</a> \(60\) (douze diviseurs positifs).</p></div>
+<div class="reponse" id="reponse-32"><p><a href="#exercice-32">Exercice 32.</a> <strong>1.</strong> \(15\), \(30\), …, \(195\) (treize multiples).  <strong>2.</strong> \(24\), \(48\), …, \(192\) (huit multiples).  <strong>3.</strong> \(120\).</p></div>
+<div class="reponse" id="reponse-33"><p><a href="#exercice-33">Exercice 33.</a> <strong>1.</strong> \(72\) : \(1\), \(2\), \(3\), \(4\), \(6\), \(8\), \(9\), \(12\), \(18\), \(24\), \(36\), \(72\) ; \(84\) : \(1\), \(2\), \(3\), \(4\), \(6\), \(7\), \(12\), \(14\), \(21\), \(28\), \(42\), \(84\) ; le plus grand diviseur commun est \(12\).  <strong>2.</strong> \(135\) : \(1\), \(3\), \(5\), \(9\), \(15\), \(27\), \(45\), \(135\) ; \(75\) : \(1\), \(3\), \(5\), \(15\), \(25\), \(75\) ; communs : \(1\), \(3\), \(5\), \(15\).</p></div>
+<div class="reponse" id="reponse-34"><p><a href="#exercice-34">Exercice 34.</a> <strong>1.</strong> a) \(5k\) ; b) \(5k+1\) ; c) \(5(2k)\).  <strong>2.</strong> \(5k-1\) est le nombre qui précède un multiple de \(5\).</p></div>
+<div class="reponse" id="reponse-35"><p><a href="#exercice-35">Exercice 35.</a> Faux : \(6\) et \(3\) sont des multiples de \(3\), mais \(6\div3=2\) n'est pas un multiple de \(3\).</p></div>
+<div class="reponse" id="reponse-36"><p><a href="#exercice-36">Exercice 36.</a> <strong>2.</strong> \((n-1)+n+(n+1)=3n\) : un multiple de \(3\).  <strong>3.</strong> La somme de trois entiers consécutifs est un multiple de \(3\).</p></div>
+<div class="reponse" id="reponse-37"><p><a href="#exercice-37">Exercice 37.</a> <strong>1.</strong> \(765\) (la somme est un multiple de \(5\)).  <strong>2.</strong> \(151\), \(152\), \(153\), \(154\), \(155\).</p></div>
+<div class="reponse" id="reponse-38"><p><a href="#exercice-38">Exercice 38.</a> a) Oui : \(3(n+2m)\).  b) Non : \(6n\) est un multiple de \(3\), donc \(6n+1\) n'en est pas un.  c) Oui : \(3n(m-4)\).  d) Oui : \(3n^2+36n=3(n^2+12n)\).</p></div>
+<div class="reponse" id="reponse-39"><p><a href="#exercice-39">Exercice 39.</a> <strong>1.</strong> \(1\).  <strong>2.</strong> \(1\).  <strong>3.</strong> \(35\).  <strong>4.</strong> \(27\), \(57\) ou \(87\).</p></div>
+<div class="reponse" id="reponse-40"><p><a href="#exercice-40">Exercice 40.</a> \(315\).</p></div>
+<div class="reponse" id="reponse-41"><p><a href="#exercice-41">Exercice 41.</a> <strong>1.</strong> \(210\).  <strong>2.</strong> \(90\).</p></div>
+<div class="reponse" id="reponse-42"><p><a href="#exercice-42">Exercice 42.</a> <strong>1.</strong> \(40\) (de \(53\times(-19)\) à \(53\times20\), en comptant \(0\)).  <strong>2.</strong> \(999-27=972\).</p></div>
+<div class="reponse" id="reponse-43"><p><a href="#exercice-43">Exercice 43.</a> Seize couples : \((1\pv56)\), \((2\pv28)\), \((4\pv14)\), \((7\pv8)\), \((8\pv7)\), \((14\pv4)\), \((28\pv2)\), \((56\pv1)\) et les mêmes avec deux nombres négatifs, comme \((-1\pv-56)\).</p></div>
+<div class="reponse" id="reponse-44"><p><a href="#exercice-44">Exercice 44.</a> <strong>1.</strong> \(1\), \(2\), \(11\), \(22\).  <strong>2.</strong> \(22\) cm.  <strong>3.</strong> \(5\times4=20\) carrés.</p></div>
+<div class="reponse" id="reponse-45"><p><a href="#exercice-45">Exercice 45.</a> <strong>1.</strong> \(84\) équipes.  <strong>2.</strong> \(5\) filles et \(7\) garçons.</p></div>
+<div class="reponse" id="reponse-46"><p><a href="#exercice-46">Exercice 46.</a> <strong>1.</strong> <code>True</code>, puis <code>False</code>.  <strong>2.</strong> \(98\) : elle renvoie le plus grand multiple de <code>a</code> inférieur ou égal à <code>b</code>.  <strong>3.</strong> \(999=37\times27\).</p></div>
+<div class="reponse" id="reponse-47"><p><a href="#exercice-47">Exercice 47.</a> <strong>1.</strong> \(\frac12\) ; \(\frac32\) ; \(\frac32\) ; \(\frac{13}7\).  <strong>2.</strong> Faux : \(\frac{228}{144}=\frac{19}{12}\) (on divise par \(12\)).  <strong>3.</strong> \(\frac{37}{48}\) ; \(\frac43\) ; \(\frac{61}{20}\) ; \(\frac{11}{14}\) ; \(\frac38\) ; \(\frac{49}{33}\).  <strong>4.</strong> \(\frac{264}{450}=\frac{44}{75}\).</p></div>
+<div class="reponse" id="reponse-48"><p><a href="#exercice-48">Exercice 48.</a> <strong>1.</strong> (1), (2), (4).  <strong>2.</strong> (1), (2), (3).  <strong>3.</strong> Faux : \(2+3+4=9\).</p></div>
+<div class="reponse" id="reponse-49"><p><a href="#exercice-49">Exercice 49.</a> \(A\) pair ; \(B\) impair ; \(C=2n\) pair ; \(D=2(2n^2+2n)+1\) impair ; \(E=16k^2+26k+13\) impair.</p></div>
+<div class="reponse" id="reponse-50"><p><a href="#exercice-50">Exercice 50.</a> <strong>1.</strong> \((2n)(2m)=4nm\) : pair, et même multiple de \(4\).  <strong>2.</strong> \((2n+1)(2m+1)=2(2nm+n+m)+1\).</p></div>
+<div class="reponse" id="reponse-51"><p><a href="#exercice-51">Exercice 51.</a> <strong>1.</strong> \(2k+3\).  <strong>2.</strong> \(4k+4=4(k+1)\) : un multiple de \(4\).  <strong>3.</strong> La somme de deux nombres impairs consécutifs est un multiple de \(4\).</p></div>
+<div class="reponse" id="reponse-52"><p><a href="#exercice-52">Exercice 52.</a> <strong>2.</strong> Le produit \(n(n+1)\) est pair, donc divisible par \(2\).</p></div>
+<div class="reponse" id="reponse-53"><p><a href="#exercice-53">Exercice 53.</a> <strong>2.</strong> La somme est toujours paire.  <strong>3.</strong> \(n+2n+3n=6n=2(3n)\).</p></div>
+<div class="reponse" id="reponse-54"><p><a href="#exercice-54">Exercice 54.</a> Si \(n=2k\) : \(A=2(6k^2+2k)+1\) est impair. Si \(n=2k+1\) : \(A=12k^2+16k+6=2(6k^2+8k+3)\) est pair.</p></div>
+<div class="reponse" id="reponse-55"><p><a href="#exercice-55">Exercice 55.</a> <strong>1.</strong> \(c^2\) est pair, donc \(c\) est pair (sinon \(c^2\) serait impair).  <strong>2.</strong> Sinon \(a^2+b^2\) serait pair et \(c^2\) impair.</p></div>
+<div class="reponse" id="reponse-56"><p><a href="#exercice-56">Exercice 56.</a> <strong>1.</strong> \(a^2\) est impair, donc \(a\) est impair.  <strong>2.</strong> \(a+5\) est pair : \(a+5=2m\), donc \((a+5)^2=4m^2\).</p></div></section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

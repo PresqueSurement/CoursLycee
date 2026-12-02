@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 7 — Équations de droite et fonctions affines · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="chapitre-7.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {"R": "\\mathbb{R}", "Q": "\\mathbb{Q}", "Dte": "\\mathscr{D}", "Cf": "\\mathscr{C}_f", "pv": "\\,;\\,", "degres": "{}^\\circ", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body class="cours">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Seconde · Chapitre 7 · <strong>Cours</strong></p>
+        <h1>Équations de droite et fonctions affines</h1>
+      </div>
+      <img class="bandeau-figure" src="figures/cours-00.svg" width="174" alt="Schéma de la pente m et de l’ordonnée à l’origine p">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20exercice.html">Voir les exercices</a>
+      <a href="../index.html">Index de seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Sommaire</span>
+        </summary>
+        <ol>
+<li class=""><a href="#sec:affines"><span class="sommaire-numero">1</span><span>Fonctions affines et droites</span></a></li>
+<li class=""><a href="#sec:taux"><span class="sommaire-numero">2</span><span>Taux d'accroissement et coefficient directeur</span></a></li>
+<li class=""><a href="#sec:variation"><span class="sommaire-numero">3</span><span>Sens de variation d'une fonction affine</span></a></li>
+<li class=""><a href="#sec:signe"><span class="sommaire-numero">4</span><span>Signe d'une fonction</span></a></li>
+<li class=""><a href="#sec:signeaffine"><span class="sommaire-numero">5</span><span>Signe d'une fonction affine</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique <span>— dessiner une grandeur qui varie</span></h3>
+<figure><img src="figures/cours-01.svg" width="168" alt="Configuration d’Oresme, avec des segments verticaux aux sommets alignés"><figcaption>Une vitesse qui augmente régulièrement : les segments ont leurs sommets alignés.</figcaption></figure>
+<p>Vers 1350, l'évêque normand <strong>Nicole Oresme</strong> a l'idée de <strong>dessiner</strong> une grandeur qui varie (une
+vitesse, une chaleur) : le long d'une ligne horizontale qui représente le temps, il trace des segments verticaux
+dont la longueur représente la grandeur. Quand la grandeur augmente <strong>régulièrement</strong> (de la même quantité
+à chaque instant), il remarque que les sommets des segments sont <strong>alignés</strong>. C'est l'ancêtre de nos
+représentations graphiques et de nos fonctions affines. Trois siècles plus tard, en 1637, <strong>René Descartes</strong>
+décrit les lignes par des <strong>équations</strong> entre les coordonnées de leurs points : une droite non verticale
+a une équation de la forme \(y=mx+p\).</p>
+<p class="source">Source : Wikipédia, articles «&nbsp;Nicole Oresme&nbsp;» et «&nbsp;La Géométrie&nbsp;».</p>
+</section>
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs">
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Reconnaître une fonction affine.</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Tracer la droite d'équation \(y=mx+p\).</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Calculer un taux d'accroissement.</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Lire \(m\) et \(p\) sur un graphique.</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Trouver \(f(x)\) avec deux valeurs.</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Variations selon le signe de \(m\).</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Tableau de signes d'une fonction.</span></li>
+<li><span class="coche-objectif" aria-hidden="true">&#10003;</span><span>Signe de \(mx+p\).</span></li></ul></section>
+<section class="partie " id="sec:affines">
+<h2><span class="numero-section">1</span>Fonctions affines et droites</h2>
+<section class="encadre definition" id="def:affine"><h3>Définition 1 <span>— fonction affine</span></h3>
+<p>Une fonction \(f\) définie sur \(\R\) est <strong>affine</strong> s'il existe deux réels \(m\) et \(p\) tels que, pour tout réel \(x\),</p>
+<div class="math-display">\[f(x)=mx+p.\]</div>
+<p>Deux cas particuliers :</p>
+<ul>
+<li><p>si \(p=0\), \(f(x)=mx\) : on dit que \(f\) est <strong>linéaire</strong> (situation de proportionnalité) ;</p></li>
+<li><p>si \(m=0\), \(f(x)=p\) : on dit que \(f\) est <strong>constante</strong> (toutes les images sont égales à \(p\)).</p></li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:reconnaitre"><h3>Exemple 1 <span>— reconnaître une fonction affine</span></h3>
+<p>Les fonctions suivantes, définies sur \(\R\), sont-elles affines ? Si oui, donner \(m\) et \(p\).</p>
+<div class="formules-groupees"><span>\(\displaystyle f(x)=3-2x\)</span><span>\(\displaystyle g(x)=\frac{x}{4}\)</span><span>\(\displaystyle h(x)=-5\)</span><span>\(\displaystyle k(x)=(x+1)^2-x^2\)</span><span>\(\displaystyle u(x)=x^2+1\)</span></div>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<ul>
+<li><p>\(f(x)=-2x+3\) : \(f\) est affine, avec \(m=-2\) et \(p=3\) (l'ordre des termes ne compte pas).</p></li>
+<li><p>\(g(x)=\dfrac14\,x\) : \(g\) est linéaire (donc affine), avec \(m=\dfrac14\) et \(p=0\).</p></li>
+<li><p>\(h(x)=-5=0\times x+(-5)\) : \(h\) est constante (donc affine), avec \(m=0\) et \(p=-5\).</p></li>
+<li><p>\(k(x)=x^2+2x+1-x^2=2x+1\) : après développement, \(k\) est affine, avec \(m=2\) et \(p=1\).</p></li>
+<li><p>\(u\) n'est pas affine : \(u(0)=1\), \(u(1)=2\) et \(u(2)=5\) ; si l'on avait \(u(x)=mx+p\), alors \(p=u(0)=1\),
+        puis \(m+1=2\), donc \(m=1\), et l'on devrait avoir \(u(2)=2\times1+1=3\), ce qui est faux.</p></li>
+</ul>
+</section>
+<section class="encadre proposition" id="prop:droite"><h3>Proposition 2 <span>— représentation graphique</span></h3>
+<p>Dans un repère, la courbe représentative de la fonction affine \(f:x\longmapsto mx+p\) est une <strong>droite</strong> \(\Dte\).
+On dit que \(\Dte\) a pour <strong>équation</strong> \(y=mx+p\) : un point \(M(x\pv y)\) appartient à \(\Dte\) si et seulement si
+\(y=mx+p\).</p>
+<ul>
+<li><p>Si \(f\) est linéaire (\(p=0\)), \(\Dte\) passe par l'origine \(O\) du repère.</p></li>
+<li><p>Si \(f\) est constante (\(m=0\)), \(\Dte\) est parallèle à l'axe des abscisses : c'est la droite d'équation \(y=p\).</p></li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+<p>Admis (vu au collège). La seconde phrase est la définition de la courbe d'une fonction (chapitre&nbsp;2) :
+\(M(x\pv y)\) est sur la courbe de \(f\) si et seulement si \(y=f(x)\).</p>
+</section>
+<figure><img src="figures/cours-02.svg" width="702" alt="Trois droites : une fonction affine, une fonction linéaire et une fonction constante"><figcaption id="fig:troiscas"><strong>Figure 1</strong> — Les droites qui représentent une fonction affine, une fonction linéaire (elle passe par \(O\)) et une
+fonction constante (elle est horizontale).</figcaption></figure>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<p>Une droite <strong>parallèle à l'axe des ordonnées</strong> (verticale) ne représente aucune fonction : elle contient
+plusieurs points de même abscisse, et un réel \(x\) ne peut pas avoir plusieurs images.</p>
+</section>
+<section class="encadre methode" id="methode-1"><h3>Méthode <span>— tracer la droite d'équation \(y=mx+p\)</span></h3>
+<p>Une droite est déterminée par <strong>deux points</strong>. On choisit deux valeurs de \(x\) (simples, et assez éloignées
+l'une de l'autre), on calcule leurs images, on place les deux points et on trace la droite qui les relie.
+Le point d'abscisse \(0\) est souvent le plus simple : c'est \((0\pv p)\).</p>
+</section>
+<section class="encadre exemple" id="ex:tracer"><h3>Exemple 2 <span>— tracer une droite</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\R\) par</p>
+<div class="math-display">\[f(x)=-0{,}5x+2.\]</div>
+<ol>
+<li><p>Tracer sa courbe représentative \(\Dte\).</p></li>
+<li><p>Les points \(A(6\pv -1)\) et \(B(-3\pv 3)\) appartiennent-ils à \(\Dte\) ?</p></li>
+</ol>
+<figure><img src="figures/cours-03.svg" width="251" alt="Droite de f(x) = −0,5x + 2 et points A et B"></figure>
+</section>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3>
+<p><strong>1.</strong> \(f(0)=2\) et \(f(4)=-0{,}5\times4+2=0\) : la droite \(\Dte\) passe par les points \((0\pv 2)\) et \((4\pv 0)\).</p>
+<p><strong>2.</strong> \(f(6)=-0{,}5\times6+2=-1\) : l'ordonnée de \(A\) est bien \(f(6)\), donc \(A\in\Dte\).
+\(f(-3)=-0{,}5\times(-3)+2=3{,}5\neq3\) : donc \(B\notin\Dte\) (il est juste en dessous de la droite).</p>
+</section>
+</section>
+<section class="partie " id="sec:taux">
+<h2><span class="numero-section">2</span>Taux d'accroissement et coefficient directeur</h2>
+<section class="encadre definition" id="def:taux"><h3>Définition 3 <span>— taux d'accroissement</span></h3>
+<p>Soit \(f\) une fonction définie sur un intervalle \(I\), et \(x_1\), \(x_2\) deux réels <strong>distincts</strong> de \(I\).
+Le <strong>taux d'accroissement</strong> de \(f\) entre \(x_1\) et \(x_2\) est le quotient</p>
+<div class="math-display">\[\frac{f(x_2)-f(x_1)}{x_2-x_1}=\frac{\text{variation de } f(x)}{\text{variation de } x}.\]</div>
+</section>
+<p>Si \(M_1\) et \(M_2\) sont les points de la courbe d'abscisses \(x_1\) et \(x_2\), quand on va de \(M_1\) à \(M_2\) :</p>
+<ul>
+<li><p>on avance de \(x_2-x_1\) (horizontalement) ;</p></li>
+<li><p>on monte de \(f(x_2)-f(x_1)\) (verticalement ; si ce nombre est négatif, on descend).</p></li>
+</ul>
+<p>Le taux d'accroissement dit de combien \(f(x)\) augmente <strong>en moyenne</strong> quand \(x\) augmente de \(1\)
+entre \(x_1\) et \(x_2\).</p>
+<p><strong>Exemple.</strong> Pour la fonction carré \(x\longmapsto x^2\) :</p>
+<ul>
+<li><p>entre \(1\) et \(3\), le taux vaut \(\dfrac{3^2-1^2}{3-1}=\dfrac{8}{2}=4\) ;</p></li>
+<li><p>entre \(0\) et \(1\), il vaut \(\dfrac{1^2-0^2}{1-0}=1\).</p></li>
+</ul>
+<p>Pour la fonction carré, le taux d'accroissement <strong>dépend</strong> des deux réels choisis.</p>
+<figure><img src="figures/cours-04.svg" width="214" alt="Courbe de la fonction carré, avec les accroissements +2 et +8"><figcaption id="fig:taux"><strong>Figure 2</strong> — De \(M_1\) à \(M_2\) : on avance de \(2\), on monte de \(8\) ; le taux vaut \(\frac82=4\).</figcaption></figure>
+<section class="encadre proposition" id="prop:tauxaffine"><h3>Proposition 4 <span>— taux d'accroissement d'une fonction affine</span></h3>
+<p>Soit \(f\) la fonction affine définie sur \(\R\) par \(f(x)=mx+p\). Pour tous réels distincts \(x_1\) et \(x_2\), le taux
+d'accroissement de \(f\) entre \(x_1\) et \(x_2\) est égal à \(m\) :</p>
+<div class="math-display">\[\frac{f(x_2)-f(x_1)}{x_2-x_1}=m.\]</div>
+</section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+<div class="math-display">\[
+\begin{aligned}
+f(x_2)-f(x_1)&amp;=(mx_2+p)-(mx_1+p)\\
+&amp;=mx_2+p-mx_1-p\\
+&amp;=mx_2-mx_1\\
+&amp;=m(x_2-x_1).
+\end{aligned}
+\]</div>
+<p>
+Comme \(x_2-x_1\neq0\), on peut diviser : \(\dfrac{f(x_2)-f(x_1)}{x_2-x_1}=\dfrac{m(x_2-x_1)}{x_2-x_1}=m\).</p>
+</section>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul>
+<li><p>Contrairement à la fonction carré, une fonction affine a un taux d'accroissement <strong>constant</strong> : quand \(x\)
+        augmente de \(1\), \(f(x)\) augmente toujours de \(m\) (où que l'on soit).</p></li>
+<li><p>La preuve montre que \(f(x_2)-f(x_1)=m(x_2-x_1)\) : les accroissements de \(f(x)\) sont
+        <strong>proportionnels</strong> aux accroissements de \(x\), et \(m\) est le coefficient de proportionnalité.</p></li>
+</ul>
+</section>
+<section class="encadre definition" id="def:coefdir"><h3>Définition 5 <span>— coefficient directeur, ordonnée à l'origine</span></h3>
+<p>Soit \(\Dte\) la droite d'équation \(y=mx+p\), qui représente la fonction affine \(f:x\longmapsto mx+p\).</p>
+<ul>
+<li><p>Le réel \(m\) est le <strong>coefficient directeur</strong> (ou la <strong>pente</strong>) de \(\Dte\) : c'est le taux
+        d'accroissement de \(f\). Quand on avance de \(1\) sur \(\Dte\), on monte de \(m\).</p></li>
+<li><p>Le réel \(p\) est l'<strong>ordonnée à l'origine</strong> de \(\Dte\) : \(f(0)=p\), donc \(\Dte\) coupe l'axe des ordonnées au
+        point \((0\pv p)\).</p></li>
+</ul>
+</section>
+<figure><img src="figures/cours-05.svg" width="573" alt="Lecture des coefficients de deux droites, l’une montante et l’autre descendante"><figcaption id="fig:pente"><strong>Figure 3</strong> — À gauche, on avance de \(1\) et on monte de \(1{,}5\) : \(m=1{,}5\). À droite, on avance de \(2\) et on descend de
+\(1\) : \(m=\frac{-1}{2}=-0{,}5\).</figcaption></figure>
+<section class="encadre proposition" id="cor:deuxpoints"><h3>Corollaire 6 <span>— coefficient directeur et deux points</span></h3>
+<p>Si \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\) sont deux points distincts de la droite \(\Dte\) d'équation \(y=mx+p\), alors
+\(x_A\neq x_B\) et</p>
+<div class="math-display">\[m=\frac{y_B-y_A}{x_B-x_A}.\]</div>
+</section>
+<section class="encadre preuvep" id="preuvec-1"><h3>Preuve</h3>
+<p>\(A\) et \(B\) sont sur \(\Dte\), donc \(y_A=f(x_A)\) et \(y_B=f(x_B)\). Si l'on avait \(x_A=x_B\), on aurait aussi \(y_A=y_B\),
+et les points seraient confondus : donc \(x_A\neq x_B\). D'après la proposition&nbsp;<a href="#prop:tauxaffine">4</a>,
+\(\dfrac{y_B-y_A}{x_B-x_A}=\dfrac{f(x_B)-f(x_A)}{x_B-x_A}=m\).</p>
+</section>
+<section class="encadre methode" id="methode-2"><h3>Méthode <span>— lire \(m\) et \(p\) sur un graphique</span></h3>
+<ul>
+<li><p>\(p\) : on lit l'ordonnée du point où la droite coupe l'axe des ordonnées.</p></li>
+<li><p>\(m\) : on choisit deux points de la droite situés sur des <strong>nœuds du quadrillage</strong> ; on compte de
+        combien on <strong>avance</strong> (vers la droite) puis de combien on <strong>monte</strong> (compté négativement si l'on
+        descend) pour aller de l'un à l'autre ; \(m=\dfrac{\text{montée}}{\text{avancée}}\).</p></li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:lire"><h3>Exemple 3 <span>— lire une équation de droite</span></h3>
+<p>Donner l'équation de chacune des droites \(d_1\), \(d_2\) et \(d_3\) ci-contre, puis l'expression de la fonction affine
+qu'elle représente.</p>
+<figure><img src="figures/cours-06.svg" width="222" alt="Trois droites d₁, d₂ et d₃ dans un même repère"></figure>
+</section>
+<section class="encadre redaction" id="redaction-3"><h3>Rédaction</h3>
+<ul>
+<li><p>\(d_1\) coupe l'axe des ordonnées en \((0\pv -1)\), donc \(p=-1\). De \((0\pv -1)\) à \((2\pv 3)\), on avance de \(2\) et
+        on monte de \(4\) : \(m=\dfrac42=2\). Donc \(d_1\) a pour équation \(y=2x-1\) : elle représente \(x\longmapsto 2x-1\).</p></li>
+<li><p>De \((-1\pv 3)\) à \((3\pv 1)\), on avance de \(4\) et on descend de \(2\) : \(m=\dfrac{-2}{4}=-0{,}5\). La droite \(d_2\)
+        coupe l'axe des ordonnées en \((0\pv 2{,}5)\), mais ce point n'est pas sur un nœud : on calcule \(p\) avec le
+        point \((3\pv 1)\) : \(1=-0{,}5\times3+p\), donc \(p=2{,}5\). Ainsi \(d_2\) a pour équation \(y=-0{,}5x+2{,}5\).</p></li>
+<li><p>\(d_3\) est horizontale : elle a pour équation \(y=-2\) et représente la fonction constante \(x\longmapsto -2\).</p></li>
+</ul>
+</section>
+<section class="encadre methode" id="methode-3"><h3>Méthode <span>— trouver \(f(x)\) connaissant deux valeurs (ou une droite connaissant deux points)</span></h3>
+<p>Si \(f\) est affine et si l'on connaît \(f(x_1)\) et \(f(x_2)\) (c'est-à-dire deux points de sa droite) :</p>
+<ol>
+<li><p>on calcule \(m=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}\) (proposition&nbsp;<a href="#prop:tauxaffine">4</a>) ;</p></li>
+<li><p>on trouve \(p\) en écrivant \(f(x_1)=m\times x_1+p\) et en résolvant cette équation d'inconnue \(p\) ;</p></li>
+<li><p>on vérifie avec l'autre valeur.</p></li>
+</ol>
+<p>Si l'on connaît la pente \(m\) et un point, on commence directement à l'étape 2.</p>
+</section>
+<section class="encadre exemple" id="ex:deuxvaleurs"><h3>Exemple 4 <span>— une fonction affine connue par deux valeurs</span></h3>
+<p>Soit \(f\) une fonction affine telle que \(f(-1)=5\) et \(f(3)=-3\). Déterminer l'expression de \(f(x)\).</p>
+</section>
+<section class="encadre redaction" id="redaction-4"><h3>Rédaction</h3>
+<p>\(f\) est affine, donc il existe deux réels \(m\) et \(p\) tels que \(f(x)=mx+p\) pour tout réel \(x\).</p>
+<p><strong>1.</strong> \(m=\dfrac{f(3)-f(-1)}{3-(-1)}=\dfrac{-3-5}{4}=\dfrac{-8}{4}=-2\).</p>
+<p><strong>2.</strong> \(f(3)=-3\), donc \(-2\times3+p=-3\), soit \(-6+p=-3\), d'où \(p=3\).</p>
+<p><strong>3.</strong> Vérification : \(f(-1)=-2\times(-1)+3=5\). &ensp;Conclusion : pour tout réel \(x\), \(f(x)=-2x+3\).</p>
+</section>
+<section class="encadre exemple" id="ex:fahrenheit"><h3>Exemple 5 <span>— interpréter \(m\) et \(p\) : degrés Celsius et Fahrenheit</span></h3>
+<p>Aux États-Unis, on mesure les températures en degrés Fahrenheit (\degres F). Une température de \(x\)&nbsp;\degres C vaut
+\(f(x)\)&nbsp;\degres F, où \(f(x)=1{,}8x+32\). Interpréter les nombres \(1{,}8\) et \(32\).</p>
+</section>
+<section class="encadre redaction" id="redaction-5"><h3>Rédaction</h3>
+<p>\(f\) est affine, avec \(m=1{,}8\) et \(p=32\).</p>
+<ul>
+<li><p>\(p=f(0)=32\) : l'eau gèle à \(0\)&nbsp;\degres C, soit \(32\)&nbsp;\degres F.</p></li>
+<li><p>\(m=1{,}8\) est le taux d'accroissement : chaque fois que la température augmente de \(1\)&nbsp;\degres C, elle
+        augmente de \(1{,}8\)&nbsp;\degres F. Par exemple, \(10\)&nbsp;\degres C de plus, c'est \(18\)&nbsp;\degres F de plus.</p></li>
+</ul>
+</section>
+</section>
+<section class="partie " id="sec:variation">
+<h2><span class="numero-section">3</span>Sens de variation d'une fonction affine</h2>
+<section class="encadre theoreme" id="th:variations"><h3>Théorème 7 <span>— variations d'une fonction affine</span></h3>
+<p>Soit \(f\) la fonction affine définie sur \(\R\) par \(f(x)=mx+p\). Son sens de variation ne dépend que du
+<strong>signe de \(m\)</strong> :</p>
+<ul>
+<li><p>si \(m&gt;0\), \(f\) est strictement croissante sur \(\R\) ;</p></li>
+<li><p>si \(m&lt;0\), \(f\) est strictement décroissante sur \(\R\) ;</p></li>
+<li><p>si \(m=0\), \(f\) est constante sur \(\R\).</p></li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvet-1"><h3>Preuve</h3>
+<p>Soit \(a\) et \(b\) deux réels tels que \(a&lt;b\). On compare \(f(a)\) et \(f(b)\) en étudiant le signe de leur différence.
+D'après la preuve de la proposition&nbsp;<a href="#prop:tauxaffine">4</a>,</p>
+<div class="math-display">\[f(b)-f(a)=m(b-a),\]</div>
+<p>et \(b-a&gt;0\) puisque \(a&lt;b\). Par la règle des signes d'un produit :</p>
+<ul>
+<li><p>si \(m&gt;0\), alors \(f(b)-f(a)&gt;0\), donc \(f(a)&lt;f(b)\) : \(f\) est strictement croissante sur \(\R\) ;</p></li>
+<li><p>si \(m&lt;0\), alors \(f(b)-f(a)&lt;0\), donc \(f(a)&gt;f(b)\) : \(f\) est strictement décroissante sur \(\R\) ;</p></li>
+<li><p>si \(m=0\), alors \(f(b)-f(a)=0\), donc \(f(a)=f(b)\) : \(f\) est constante sur \(\R\).</p></li>
+</ul>
+</section>
+<figure><img src="figures/cours-07.svg" width="234" alt="Tableau de variations d’une fonction affine lorsque m est positif"></figure>
+<figure><img src="figures/cours-08.svg" width="234" alt="Tableau de variations d’une fonction affine lorsque m est négatif"></figure>
+<figure><img src="figures/cours-09.svg" width="659" alt="Trois droites illustrant les cas m positif, négatif et nul"><figcaption id="fig:variations"><strong>Figure 4</strong> — Le signe du coefficient directeur se voit sur la droite, lue de gauche à droite.</figcaption></figure>
+<section class="encadre exemple" id="ex:variations"><h3>Exemple 6 <span>— sens de variation</span></h3>
+<p>Donner le sens de variation sur \(\R\) des fonctions définies par
+\(f(x)=3x-4\),  \(g(x)=-2x+1\),  \(h(x)=5-\dfrac{x}{3}\)  et  \(k(x)=-7\).</p>
+</section>
+<section class="encadre redaction" id="redaction-6"><h3>Rédaction</h3>
+<ul>
+<li><p>\(f\) est affine, de coefficient \(m=3&gt;0\) : \(f\) est strictement croissante sur \(\R\).</p></li>
+<li><p>\(g\) est affine, de coefficient \(m=-2&lt;0\) : \(g\) est strictement décroissante sur \(\R\).</p></li>
+<li><p>\(h(x)=-\dfrac13\,x+5\) : \(m=-\dfrac13&lt;0\), donc \(h\) est strictement décroissante sur \(\R\).</p></li>
+<li><p>\(k\) est constante sur \(\R\) (\(m=0\)).</p></li>
+</ul>
+</section>
+<section class="encadre attention" id="attention-1"><h3>Attention <span>— c'est le signe de \(m\) qui compte</span></h3>
+<p>Le sens de variation ne dépend <strong>pas</strong> de \(p\) : \(x\longmapsto 2x-100\) est croissante, \(x\longmapsto -2x+100\)
+est décroissante. Repère bien \(m\), le nombre qui multiplie \(x\), même s'il est écrit en second : dans
+\(5-\dfrac{x}{3}\), c'est \(-\dfrac13\).</p>
+</section>
+</section>
+<section class="partie " id="sec:signe">
+<h2><span class="numero-section">4</span>Signe d'une fonction</h2>
+<section class="encadre definition" id="def:signe"><h3>Définition 8 <span>— fonction positive, négative ; tableau de signes</span></h3>
+<p>Soit \(f\) une fonction et \(I\) un intervalle inclus dans son ensemble de définition.</p>
+<ul>
+<li><p>\(f\) est <strong>positive</strong> sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\geqslant 0\) ;
+        \(f\) est <strong>négative</strong> sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\leqslant 0\).</p></li>
+<li><p><strong>Étudier le signe</strong> de \(f\), c'est trouver les intervalles où \(f(x)\) est positif et ceux où il est
+        négatif. On résume ces informations dans un <strong>tableau de signes</strong> : la première ligne donne les bornes
+        et les valeurs de \(x\) où \(f(x)\) s'annule ou change de signe ; la seconde ligne donne le signe de \(f(x)\)
+        (\(+\) ou \(-\)) entre ces valeurs, et un \(0\) sur un trait vertical là où \(f(x)=0\).</p></li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<p>Graphiquement (voir le chapitre&nbsp;2), \(f(x)&gt;0\) quand le point de la courbe d'abscisse \(x\) est
+<strong>au-dessus</strong> de l'axe des abscisses, \(f(x)&lt;0\) quand il est <strong>en dessous</strong>, et \(f(x)=0\) quand il est
+<strong>sur</strong> l'axe des abscisses.</p>
+</section>
+<section class="encadre exemple" id="ex:lireSigne"><h3>Exemple 7 <span>— lire un tableau de signes sur une courbe</span></h3>
+<p>On a tracé ci-contre la courbe \(\Cf\) d'une fonction \(f\) définie sur \(\Intff{-2{,}5}{3{,}5}\).
+Dresser le tableau de signes de \(f\).</p>
+<figure><img src="figures/cours-10.svg" width="262" alt="Courbe C_f sur [−2,5 ; 3,5], avec les portions positives et négatives colorées"></figure>
+</section>
+<section class="encadre redaction" id="redaction-7"><h3>Rédaction</h3>
+<p>La courbe coupe l'axe des abscisses en \(-2\), \(1\) et \(3\) : ce sont les solutions de \(f(x)=0\).
+Elle est en dessous de l'axe sur \(\Intfo{-2{,}5}{-2}\), au-dessus sur \(\Intoo{-2}{1}\), en dessous sur \(\Intoo{1}{3}\)
+et au-dessus sur \(\Intof{3}{3{,}5}\).</p>
+<figure><img src="figures/cours-11.svg" width="390" alt="Tableau de signes de f sur [−2,5 ; 3,5], avec les zéros −2, 1 et 3"></figure>
+</section>
+<section class="encadre attention" id="attention-2"><h3>Attention <span>— ne pas confondre les deux tableaux</span></h3>
+<p>Le tableau de signes ne dit <strong>pas</strong> si la courbe monte ou descend : il dit si elle est au-dessus ou en dessous de
+l'axe des abscisses. Dans un tableau de signes, on écrit des \(+\), des \(-\) et des \(0\) ; jamais de flèches.</p>
+</section>
+</section>
+<section class="partie " id="sec:signeaffine">
+<h2><span class="numero-section">5</span>Signe d'une fonction affine</h2>
+<section class="encadre proposition" id="prop:signeaffine"><h3>Proposition 9 <span>— signe de \(mx+p\)</span></h3>
+<p>Soit \(f\) la fonction affine définie sur \(\R\) par \(f(x)=mx+p\), avec \(m\neq0\). Alors \(f(x)\) s'annule pour
+\(x_0=-\dfrac{p}{m}\) (seule solution de l'équation \(mx+p=0\)), et \(f(x)\) <strong>change de signe en \(x_0\)</strong> :</p>
+<p>si \(m&gt;0\) : \(f(x)\) est négatif puis positif</p>
+<figure><img src="figures/cours-12.svg" width="322" alt="Signe de mx+p pour m positif : moins, zéro, plus"></figure>
+<p>si \(m&lt;0\) : \(f(x)\) est positif puis négatif</p>
+<figure><img src="figures/cours-13.svg" width="322" alt="Signe de mx+p pour m négatif : plus, zéro, moins"></figure>
+</section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+<p>\(mx+p=0\iff mx=-p\iff x=-\dfrac{p}{m}\) (on peut diviser par \(m\), qui n'est pas nul). Donc \(f(x_0)=0\).</p>
+<ul>
+<li><p>Si \(m&gt;0\), \(f\) est strictement croissante sur \(\R\) (théorème&nbsp;<a href="#th:variations">7</a>). Donc si \(x&lt;x_0\),
+        \(f(x)&lt;f(x_0)=0\), et si \(x&gt;x_0\), \(f(x)&gt;f(x_0)=0\).</p></li>
+<li><p>Si \(m&lt;0\), \(f\) est strictement décroissante sur \(\R\). Donc si \(x&lt;x_0\), \(f(x)&gt;f(x_0)=0\), et si \(x&gt;x_0\),
+        \(f(x)&lt;f(x_0)=0\).</p></li>
+</ul>
+</section>
+<figure><img src="figures/cours-14.svg" width="515" alt="Deux droites coupant l’axe des abscisses et changeant de signe"><figcaption id="fig:signeaffine"><strong>Figure 5</strong> — La droite coupe l'axe des abscisses en \(x_0=-\frac{p}{m}\) : avant, elle est d'un côté de l'axe ; après, de
+l'autre. Quand elle monte, elle passe de dessous à dessus.</figcaption></figure>
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+<p>Si \(m=0\), \(f(x)=p\) pour tout \(x\) : \(f\) a le signe de \(p\) sur tout \(\R\) (et elle ne s'annule jamais si \(p\neq0\)).</p>
+</section>
+<section class="encadre methode" id="methode-4"><h3>Méthode <span>— dresser le tableau de signes de \(mx+p\)</span></h3>
+<ol>
+<li><p>On résout \(mx+p=0\) : on trouve \(x_0\), que l'on place dans la première ligne avec un \(0\) en dessous.</p></li>
+<li><p>On regarde le signe de \(m\) : si \(m&gt;0\), on écrit \(-\) puis \(+\) ; si \(m&lt;0\), on écrit \(+\) puis \(-\).</p></li>
+</ol>
+<p>Moyen mnémotechnique : à droite de \(x_0\), \(mx+p\) a le <strong>signe de \(m\)</strong>.</p>
+</section>
+<section class="encadre exemple" id="ex:tableausignes"><h3>Exemple 8 <span>— tableaux de signes</span></h3>
+<p>Dresser le tableau de signes sur \(\R\) de \(f(x)=2x+6\), puis de \(h(x)=-\dfrac13\,x+1\).</p>
+</section>
+<section class="encadre redaction" id="redaction-8"><h3>Rédaction</h3>
+<p>\(2x+6=0\iff 2x=-6\iff x=-3\).<br>
+\(m=2&gt;0\) : \(f(x)\) est négatif puis positif.</p>
+<figure><img src="figures/cours-15.svg" width="317" alt="Tableau de signes de f, avec zéro en −3"></figure>
+<p>\(-\dfrac13\,x+1=0\iff -\dfrac13\,x=-1\iff x=3\).<br>
+\(m=-\dfrac13&lt;0\) : \(h(x)\) est positif puis négatif.</p>
+<figure><img src="figures/cours-16.svg" width="318" alt="Tableau de signes de h, avec zéro en 3"></figure>
+</section>
+<section class="encadre methode" id="methode-5"><h3>Méthode <span>— relier sens de variation, signe et droite</span></h3>
+<p>Pour une fonction affine \(f:x\longmapsto mx+p\), tout se lit sur la droite \(\Dte\) qui la représente :</p>
+<ul>
+<li><p>le <strong>sens de variation</strong> : \(\Dte\) monte si \(m&gt;0\), descend si \(m&lt;0\) (théorème&nbsp;<a href="#th:variations">7</a>) ;</p></li>
+<li><p>le <strong>signe</strong> : \(\Dte\) est en dessous de l'axe des abscisses avant \(x_0\) et au-dessus après si elle monte,
+        l'inverse si elle descend (proposition&nbsp;<a href="#prop:signeaffine">9</a>) ;</p></li>
+<li><p>l'<strong>ordonnée à l'origine</strong> \(p\) et le <strong>zéro</strong> \(x_0\) sont les points où \(\Dte\) coupe les axes.</p></li>
+</ul>
+<p>Un petit croquis de la droite (montante ou descendante, coupant l'axe des abscisses en \(x_0\)) permet de vérifier un
+tableau de signes.</p>
+</section>
+<section class="encadre attention" id="attention-3"><h3>Attention <span>— ne pas confondre \(-\dfrac{p}{m}\) et \(-\dfrac{m}{p}\)</span></h3>
+<p>La valeur qui annule \(mx+p\) s'obtient en résolvant l'équation \(mx+p=0\) : mieux vaut résoudre cette équation à
+chaque fois plutôt qu'appliquer une formule apprise par cœur. Pour \(2x+6\), c'est \(-3\), pas \(-\dfrac13\).</p>
+</section>
+</section>
+<section class="partie " id="memo">
+<h2><span class="numero-section">6</span>Mémo</h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3><ul class="memo-retenir">
+<li><p>Affine : \(f(x)=mx+p\) ; linéaire si \(p=0\), constante si \(m=0\).</p></li>
+<li><p>Sa courbe : la droite d'équation \(y=mx+p\).</p></li>
+<li><p>\(p\) : ordonnée à l'origine, \(f(0)=p\), point \((0\pv p)\).</p></li>
+<li><p>\(m\) : coefficient directeur (pente) ; on avance de \(1\), on monte de \(m\).</p></li>
+<li><p>\(m=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}=\dfrac{y_B-y_A}{x_B-x_A}\) (taux d'accroissement).</p></li>
+<li><p>\(m&gt;0\) : croissante ; \(m&lt;0\) : décroissante ; \(m=0\) : constante.</p></li>
+<li><p>\(mx+p\) s'annule en \(-\dfrac{p}{m}\) ; à droite, il a le signe de \(m\).</p></li>
+</ul></section><section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li><p><strong>Prendre \(p\) pour la pente</strong> quand \(f(x)\) s'écrit \(p+mx\) : dans \(5-\dfrac{x}{3}\), \(m=-\dfrac13\).</p></li>
+<li><p><strong>Inverser le quotient</strong> : \(m=\dfrac{\text{montée}}{\text{avancée}}\), et non l'inverse.</p></li>
+<li><p><strong>Oublier le signe</strong> de la montée quand la droite descend.</p></li>
+<li><p><strong>Mettre des flèches</strong> dans un tableau de signes.</p></li>
+<li><p><strong>Se tromper de zéro</strong> : résoudre \(mx+p=0\) plutôt que réciter une formule.</p></li>
+</ul></section></div>
+</section>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

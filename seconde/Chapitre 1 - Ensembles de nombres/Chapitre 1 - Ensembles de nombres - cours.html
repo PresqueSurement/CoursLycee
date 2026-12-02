@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Ensembles de nombres · Cours de seconde</title>
+
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<style>
+.contenu-chapitre { min-width: 0; }
+.partie { scroll-margin-top: 1rem; }
+.math-display { overflow-x: auto; }
+.tableau { overflow-x: auto; margin-block: .8rem; }
+.tableau table { border-collapse: collapse; margin-inline: auto; }
+.tableau :is(th, td) { border: 1px solid var(--ligne); padding: .35rem .6rem; text-align: center; }
+.tableau th { background: color-mix(in srgb, var(--bleu) 9%, var(--page)); }
+figure { margin: .85rem auto; text-align: center; }
+.diagramme { max-width: 100%; height: auto; background: #fff; border-radius: .25rem; vertical-align: middle; }
+ol ol:not(.tasks) { list-style-type: lower-alpha; }
+figcaption { margin-top: .35rem; font-size: .92rem; }
+.petites-capitales { font-variant: small-caps; }
+.difficulte { font-size: .75em; color: var(--orange, currentColor); }
+</style>
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      degres: '{}^\\circ',
+      pv: '\\,;\\,',
+      Intff: ['\\left[#1\\pv #2\\right]', 2],
+      Intfo: ['\\left[#1\\pv #2\\right[', 2],
+      Intof: ['\\left]#1\\pv #2\\right]', 2],
+      Intoo: ['\\left]#1\\pv #2\\right[', 2]
+    }
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div>
+      <p class="niveau">Seconde · Chapitre 1 · <strong>Cours</strong></p>
+      <h1>Ensembles de nombres</h1>
+    </div>
+    <img src="figures-cours/ensembles-bandeau.svg" width="170" alt="Ensembles emboîtés de ℕ à ℝ">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20exercice.html">Voir les exercices</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Sommaire</span>
+    </summary>
+    <ol>
+<li><a href="#ensembles"><span class="sommaire-numero">1</span><span>Les ensembles de nombres</span></a></li>
+<li><a href="#encadrement"><span class="sommaire-numero">2</span><span>Encadrement décimal d'un nombre réel</span></a></li>
+<li><a href="#irrationalite"><span class="sommaire-numero">3</span><span>Un nombre irrationnel : \(\sqrt{2}\)</span></a></li>
+<li><a href="#intervalles"><span class="sommaire-numero">4</span><span>Intervalles de \(\mathbb{R}\)</span></a></li>
+<li><a href="#valeur-absolue"><span class="sommaire-numero">5</span><span>Valeur absolue</span></a></li>
+<li><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+
+<section class="encadre histoire" id="histoire-1">
+<h3>Note historique : la diagonale du carré</h3>
+<figure><img class="diagramme" src="figures-cours/diagonale.svg" width="102" alt="Carré de côté 1 et diagonale de longueur racine de 2"><figcaption>La diagonale d'un carré de côté \(1\) mesure \(\sqrt{2}\).</figcaption></figure>
+<p>Pour les <strong>pythagoriciens</strong> (<span class="petites-capitales">vi</span><sup>e</sup>–<span class="petites-capitales">v</span><sup>e</sup> siècles
+avant J.-C.), «  tout est nombre  » : toute longueur devait pouvoir s'écrire comme un
+quotient de deux nombres entiers. La découverte que la diagonale d'un carré et son côté sont
+<em>incommensurables</em> (en langage moderne : \(\sqrt{2}\) n'est pas un quotient d'entiers) fut un
+choc ; la légende l'attribue à Hippase de Métaponte. Aristote évoque déjà la démonstration
+«  par le pair et l'impair  » que l'on retrouve dans ce chapitre (théorème <a href="#th-racine2">11</a>).</p>
+<p>Les notations sont bien plus récentes (fin du <span class="petites-capitales">xix</span><sup>e</sup> siècle et
+<span class="petites-capitales">xx</span><sup>e</sup> siècle) : \(\mathbb{N}\) pour les entiers <em>naturels</em>, \(\mathbb{Z}\) pour l'allemand
+<em>Zahlen</em> («  nombres  »), \(\mathbb{Q}\) pour <em>quotient</em>, \(\mathbb{R}\) pour <em>réel</em>. La notation \(\mathbb{D}\)
+des décimaux est surtout utilisée dans l'enseignement français.</p>
+<p> Source : Wikipédia, articles «  Racine carrée de deux  » et «  Nombre irrationnel  ».</p>
+</section>
+
+<section class="encadre vert" id="objectifs">
+<h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Connaître \(\mathbb{N}\), \(\mathbb{Z}\), \(\mathbb{D}\), \(\mathbb{Q}\), \(\mathbb{R}\) ; \(\in\), \(\notin\), \(\subset\).</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Démontrer que \(\frac13\) n'est pas décimal.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Démontrer que \(\sqrt{2}\) est irrationnel.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Encadrer et arrondir un réel.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Passer d'une inégalité à un intervalle.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Trouver une réunion, une intersection.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Interpréter \(|b-a|\) comme une distance.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Traduire \(|x-a|\leqslant r\) par un intervalle.</p></div></li>
+</ul>
+</section>
+
+<section class="partie" id="ensembles">
+<h2><span>1</span> Les ensembles de nombres</h2>
+
+
+<section class="encadre definition" id="def-r">
+<h3>Définition 1 <span>(droite des réels)</span></h3>
+<p>On place sur une droite une origine \(O\) (d'abscisse \(0\)) et un point d'abscisse \(1\) : on obtient
+une <strong>droite graduée</strong>. L'ensemble des abscisses de tous les points de cette droite est
+l'ensemble des <strong>nombres réels</strong>. On le note \(\mathbb{R}\).</p>
+</section>
+<figure id="fig-droite"><img class="diagramme" src="figures-cours/droite-des-reels.svg" width="364" alt="Droite des réels graduée avec les points B, A, C et D"><figcaption>Figure 1 : Les points \(A\), \(B\), \(C\) et \(D\) ont pour abscisses \(0{,}5\), \(-2\), \(\sqrt{2}\) et \(\pi\).</figcaption></figure>
+<p>La droite graduée s'appelle aussi «  droite des réels  » ou «  droite numérique  ».
+À chaque point correspond un réel (son abscisse) et, inversement, à chaque réel correspond un point.</p>
+<section class="encadre definition" id="def-ensembles">
+<h3>Définition 2 <span>(des ensembles de nombres particuliers)</span></h3>
+<ul>
+<li><p>Les entiers positifs ou nuls \(0\), \(1\), \(2\), \(3\), … sont les <strong>entiers naturels</strong>.
+        Leur ensemble est noté \(\mathbb{N}\).</p></li>
+<li><p>Les entiers positifs et négatifs …, \(-2\), \(-1\), \(0\), \(1\), \(2\), … sont les
+        <strong>entiers relatifs</strong>. Leur ensemble est noté \(\mathbb{Z}\).</p></li>
+<li><p>Les nombres qui peuvent s'écrire \(\dfrac{a}{10^n}\), où \(a\) est un entier relatif et \(n\) un
+        entier naturel, sont les <strong>nombres décimaux</strong>. Leur ensemble est noté \(\mathbb{D}\).</p></li>
+<li><p>Les nombres qui peuvent s'écrire \(\dfrac{a}{b}\), où \(a\) et \(b\) sont des entiers relatifs avec
+        \(b\neq 0\), sont les <strong>nombres rationnels</strong>. Leur ensemble est noté \(\mathbb{Q}\).</p></li>
+</ul>
+</section>
+
+<section class="encadre exemple" id="exemple-1">
+<h3>Exemple 1 : à quel ensemble appartient ce nombre ?</h3>
+<p>Pour dire qu'un nombre appartient à un ensemble, on utilise le symbole \(\in\) («  appartient à  ») ;
+pour dire le contraire, le symbole \(\notin\) («  n'appartient pas à  »).</p>
+<ul>
+<li><p>\(12\in\mathbb{N}\) ; \(\ -3\notin\mathbb{N}\) mais \(-3\in\mathbb{Z}\).</p></li>
+<li><p>\(3{,}8=\dfrac{38}{10^1}\), donc \(3{,}8\in\mathbb{D}\) ; de même \(-0{,}012=\dfrac{-12}{10^3}\in\mathbb{D}\).</p></li>
+<li><p>\(\dfrac{7}{6}\in\mathbb{Q}\) ; \(\ \dfrac{12}{4}=3\), donc \(\dfrac{12}{4}\in\mathbb{N}\).</p></li>
+<li><p>\(\sqrt{2}\in\mathbb{R}\) et \(\pi\in\mathbb{R}\).</p></li>
+</ul>
+</section>
+
+<section class="encadre attention" id="attention-1">
+<h3>Attention : la nature dépend du nombre, pas de son écriture !</h3>
+<p>\(\dfrac{12}{4}\) est écrit comme une fraction, mais c'est l'entier \(3\). De même
+\(\dfrac{7}{20}=\dfrac{35}{100}=0{,}35\) est décimal. Avant de conclure, on simplifie l'écriture.</p>
+</section>
+
+<section class="encadre definition" id="def-inclusion">
+<h3>Définition 3 <span>(inclusion)</span></h3>
+<p>On dit qu'un ensemble \(A\) est <strong>inclus</strong> dans un ensemble \(B\), et on note \(A\subset B\), lorsque
+tout élément de \(A\) est aussi un élément de \(B\).
+On dit aussi que \(B\) <strong>contient</strong> \(A\), et on note \(B\supset A\).</p>
+</section>
+
+<section class="encadre proposition" id="prop-inclusions">
+<h3>Proposition 4 <span>(les ensembles emboîtés)</span></h3>
+<div class="math-display">\[ \mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}. \]</div>
+</section>
+<section class="encadre preuvep" id="preuveP-1">
+<h3>Preuve</h3>
+<ul>
+<li><p>Un entier naturel est un entier relatif (positif) : \(\mathbb{N}\subset\mathbb{Z}\).</p></li>
+<li><p>Un entier relatif \(a\) s'écrit \(a=\dfrac{a}{10^0}\) (car \(10^0=1\)) : il est décimal, donc \(\mathbb{Z}\subset\mathbb{D}\).</p></li>
+<li><p>Un décimal s'écrit \(\dfrac{a}{10^n}\) avec \(a\) et \(10^n\) entiers, et \(10^n\neq 0\) : c'est un
+        quotient d'entiers, donc \(\mathbb{D}\subset\mathbb{Q}\).</p></li>
+<li><p>Un rationnel est l'abscisse d'un point de la droite graduée : c'est un réel, donc \(\mathbb{Q}\subset\mathbb{R}\).</p></li>
+</ul>
+</section>
+<figure id="fig-emboites"><img class="diagramme" src="figures-cours/ensembles-emboites.svg" width="384" alt="Diagramme des cinq ensembles emboîtés avec leurs exemples"><figcaption>Figure 2 : Les ensembles de nombres, emboîtés les uns dans les autres.</figcaption></figure>
+<section class="encadre remarque" id="remarque-1">
+<h3>Remarque</h3>
+<ul>
+<li><p>Les inclusions sont «  strictes  » : chaque ensemble contient des nombres qui ne sont pas dans
+        le précédent. Par exemple \(-1\in\mathbb{Z}\) mais \(-1\notin\mathbb{N}\) ; \(0{,}5\in\mathbb{D}\) mais \(0{,}5\notin\mathbb{Z}\) ; \(\dfrac13\in\mathbb{Q}\)
+        mais \(\dfrac13\notin\mathbb{D}\) (proposition <a href="#prop-untiers">5</a>) ; \(\sqrt{2}\in\mathbb{R}\) mais \(\sqrt{2}\notin\mathbb{Q}\)
+        (théorème <a href="#th-racine2">11</a>).</p></li>
+<li><p>Déterminer la <strong>nature</strong> d'un nombre, c'est donner le plus petit des ensembles \(\mathbb{N}\), \(\mathbb{Z}\),
+        \(\mathbb{D}\), \(\mathbb{Q}\), \(\mathbb{R}\) auquel il appartient.</p></li>
+</ul>
+</section>
+<p>Pour démontrer qu'un nombre <em>n'est pas</em> décimal, on ne peut pas essayer toutes les écritures
+\(\frac{a}{10^n}\) : il y en a une infinité. On utilise un raisonnement d'un genre nouveau.</p>
+<section class="encadre methode" id="methode-1">
+<h3>Méthode : raisonner par l'absurde</h3>
+<p>Pour démontrer qu'une affirmation est vraie, on <strong>suppose qu'elle est fausse</strong> et on en tire
+des conséquences jusqu'à tomber sur une <strong>contradiction</strong> (une chose impossible, par exemple
+«  \(1\) est un multiple de \(3\)  »). La supposition de départ était donc fausse : l'affirmation est vraie.</p>
+</section>
+
+<section class="encadre proposition" id="prop-untiers">
+<h3>Proposition 5</h3>
+<p>Le nombre \(\dfrac13\) n'est pas un nombre décimal.</p>
+</section>
+<section class="encadre preuvep" id="preuveP-2">
+<h3>Preuve</h3>
+<p>On raisonne par l'absurde : supposons que \(\dfrac13\) est décimal. Il existe alors un entier relatif \(a\) et
+un entier naturel \(n\) tels que \(\dfrac13=\dfrac{a}{10^n}\). En faisant les produits en croix,
+</p><div class="math-display">\[ 10^n=3a, \]</div><p>
+donc \(10^n\) est un multiple de \(3\). Or \(10^n\) s'écrit avec un \(1\) suivi de \(n\) zéros : la somme de ses chiffres vaut \(1\),
+qui n'est pas un multiple de \(3\). D'après le critère de divisibilité par \(3\) (vu au collège), \(10^n\) n'est donc pas
+un multiple de \(3\) : c'est une contradiction. Donc \(\dfrac13\) n'est pas décimal.</p>
+</section>
+
+<section class="encadre remarque" id="remarque-2">
+<h3>Remarque</h3>
+<p>L'écriture décimale illimitée \(\dfrac13=0{,}333\ldots\) «  ne s'arrête jamais  » : c'est une autre façon de
+voir que \(\dfrac13\) n'est pas décimal, mais ce n'est pas une démonstration (on ne peut pas écrire une infinité
+de chiffres pour le vérifier).</p>
+</section>
+
+</section>
+<section class="partie" id="encadrement">
+<h2><span>2</span> Encadrement décimal d'un nombre réel</h2>
+
+<p>Un nombre comme \(\dfrac13\) ou \(\pi\) n'est pas décimal : on ne peut pas l'écrire avec un nombre fini de
+chiffres après la virgule. On le remplace alors par des décimaux «  proches  ».</p>
+<section class="encadre definition" id="def-encadrement">
+<h3>Définition 6 <span>(encadrement décimal)</span></h3>
+<p>Soit \(x\) un nombre réel et \(n\) un entier naturel. Donner un <strong>encadrement décimal de \(x\) à \(10^{-n}\)
+près</strong>, c'est trouver deux nombres décimaux \(a\) et \(b\) tels que
+</p><div class="math-display">\[ a\leqslant x\leqslant b \qquad\text{avec}\qquad b-a=10^{-n}. \]</div><p>
+Le nombre \(b-a\) est l'<strong>amplitude</strong> de l'encadrement.</p>
+</section>
+
+<section class="encadre exemple" id="exemple-2">
+<h3>Exemple 2 : des encadrements</h3>
+<ul>
+<li><p>À \(10^{-3}\) près (c'est-à-dire au millième) : \(3{,}141\leqslant\pi\leqslant 3{,}142\).</p></li>
+<li><p>À \(10^{-2}\) près (au centième) : \(-0{,}15\leqslant -\dfrac17\leqslant -0{,}14\), car la calculatrice donne
+        \(-\dfrac17\approx-0{,}1428\).</p></li>
+</ul>
+</section>
+
+<section class="encadre attention" id="attention-2">
+<h3>Attention : l'ordre change avec les nombres négatifs !</h3>
+<p>\(-0{,}1428\) est compris entre \(-0{,}15\) et \(-0{,}14\) : le plus petit des deux est \(-0{,}15\). Sur la droite des réels,
+le nombre de gauche est toujours le plus petit.</p>
+</section>
+
+<section class="encadre definition" id="def-arrondi">
+<h3>Définition 7 <span>(arrondi)</span></h3>
+<p>L'<strong>arrondi</strong> d'un réel \(x\) à \(10^{-n}\) près est le nombre décimal ayant \(n\) chiffres après la virgule
+le plus proche de \(x\). Si \(x\) est exactement au milieu de deux tels nombres, on prend le plus grand.</p>
+</section>
+
+<section class="encadre exemple" id="exemple-3">
+<h3>Exemple 3 : des arrondis</h3>
+<ul>
+<li><p>\(\dfrac23=0{,}6666\ldots\) : son arrondi au millième est \(0{,}667\) ; on écrit \(\dfrac23\approx 0{,}667\).</p></li>
+<li><p>\(\pi=3{,}14159\ldots\) : son arrondi au centième est \(3{,}14\), son arrondi au dix-millième est \(3{,}1416\).</p></li>
+<li><p>L'arrondi de \(2{,}45\) au dixième est \(2{,}5\) (cas du milieu : on prend le plus grand).</p></li>
+</ul>
+</section>
+
+<section class="encadre methode" id="methode-2">
+<h3>Méthode : arrondir de façon adaptée à la situation</h3>
+<p>On fait tous les calculs avec des valeurs exactes (fractions, racines carrées), et on n'arrondit
+<strong>qu'à la fin</strong>. On choisit alors une précision qui a du sens dans le contexte.</p>
+<p>Un carré a une aire de \(300\ \text{cm}^2\). Son côté mesure \(\sqrt{300}\ \text{cm}\) (valeur exacte).
+La calculatrice affiche \(17{,}32050808\ldots\) : au millimètre près, le côté mesure environ \(17{,}3\ \text{cm}\).
+Donner huit décimales n'aurait aucun sens pour une longueur mesurée à la règle.</p>
+<p>On parle aussi de <strong>chiffres significatifs</strong> : ce sont les chiffres de l'écriture décimale comptés
+à partir du premier chiffre non nul, en partant de la gauche. Ainsi \(17{,}3\) a trois chiffres significatifs
+et \(0{,}0072\) en a deux (\(7\) et \(2\)). Ici, on donne le résultat avec trois chiffres significatifs.</p>
+</section>
+
+</section>
+<section class="partie" id="irrationalite">
+<h2><span>3</span> Un nombre irrationnel : \(\sqrt{2}\)</h2>
+
+
+<section class="encadre definition" id="def-irrationnel">
+<h3>Définition 8 <span>(nombre irrationnel)</span></h3>
+<p>Un nombre réel qui n'est pas rationnel est appelé un nombre <strong>irrationnel</strong>.</p>
+</section>
+<p>On rappelle que \(\sqrt{2}\) est le nombre positif dont le carré vaut \(2\) : \(\sqrt{2}\geqslant 0\) et \(\left(\sqrt{2}\right)^2=2\).
+Pour démontrer que \(\sqrt{2}\) est irrationnel, on a besoin de quelques résultats sur les nombres pairs et
+impairs (on les retrouvera au chapitre 14).</p>
+<section class="encadre remarque" id="remarque-3">
+<h3>Remarque</h3>
+<p>Un entier \(n\) est <strong>pair</strong> s'il peut s'écrire \(n=2k\) avec \(k\) entier, et <strong>impair</strong> s'il peut
+s'écrire \(n=2k+1\) avec \(k\) entier. Tout entier est soit pair, soit impair.</p>
+</section>
+
+<section class="encadre proposition" id="prop-impair">
+<h3>Proposition 9 <span>(carré d'un nombre impair)</span></h3>
+<p>Le carré d'un nombre impair est impair.</p>
+</section>
+<section class="encadre preuvep" id="preuveP-3">
+<h3>Preuve</h3>
+<p>Soit \(n\) un nombre impair : il existe un entier \(k\) tel que \(n=2k+1\). Alors
+</p><div class="math-display">\[ n^2=(2k+1)^2=4k^2+4k+1=2\left(2k^2+2k\right)+1. \]</div><p>
+Comme \(2k^2+2k\) est un entier, \(n^2\) est impair.</p>
+</section>
+
+<section class="encadre proposition" id="cor-pair">
+<h3>Corollaire 10</h3>
+<p>Si le carré d'un entier \(n\) est pair, alors \(n\) est pair.</p>
+</section>
+<section class="encadre preuvep" id="preuveC-1">
+<h3>Preuve</h3>
+<p>Par l'absurde : supposons que \(n^2\) est pair mais que \(n\) n'est pas pair. Alors \(n\) est impair, donc
+\(n^2\) est impair d'après la proposition <a href="#prop-impair">9</a> : c'est une contradiction, car \(n^2\) est pair.
+Donc \(n\) est pair.</p>
+</section>
+
+<section class="encadre remarque" id="remarque-4">
+<h3>Remarque</h3>
+<p>La proposition <a href="#prop-impair">9</a> dit : «  si \(n\) est impair, alors \(n^2\) est impair  ». Le corollaire <a href="#cor-pair">10</a>
+dit : «  si \(n^2\) n'est pas impair, alors \(n\) n'est pas impair  ». On a échangé les deux parties de la phrase
+<em>et</em> on les a remplacées par leurs contraires : on dit que le corollaire est la <strong>contraposée</strong> de la
+proposition.</p>
+</section>
+
+<section class="encadre theoreme" id="th-racine2">
+<h3>Théorème 11 <span>(irrationalité de \(\sqrt{2}\))</span></h3>
+<p>Le nombre \(\sqrt{2}\) est irrationnel.</p>
+</section>
+<section class="encadre preuvep" id="preuveT-1">
+<h3>Preuve</h3>
+<p>On raisonne par l'absurde : supposons que \(\sqrt{2}\) est rationnel. Comme \(\sqrt{2}&gt;0\), on peut l'écrire
+\(\sqrt{2}=\dfrac{p}{q}\) avec \(p\) et \(q\) entiers strictement positifs, et on choisit cette fraction
+<strong>irréductible</strong> (on peut toujours simplifier une fraction jusqu'à ce qu'elle le soit).</p>
+<ul>
+<li><p>En élevant au carré : \(2=\dfrac{p^2}{q^2}\), donc \(p^2=2q^2\). Ainsi \(p^2\) est pair, donc \(p\) est pair
+        d'après le corollaire <a href="#cor-pair">10</a> : il existe un entier \(k\) tel que \(p=2k\).</p></li>
+<li><p>On remplace : \((2k)^2=2q^2\), soit \(4k^2=2q^2\), donc \(q^2=2k^2\). Ainsi \(q^2\) est pair, donc \(q\) est pair
+        (corollaire <a href="#cor-pair">10</a>).</p></li>
+</ul>
+<p>Alors \(p\) et \(q\) sont tous les deux pairs : la fraction \(\dfrac{p}{q}\) se simplifie par \(2\), ce qui contredit
+le fait qu'elle est irréductible. Donc \(\sqrt{2}\) n'est pas rationnel : il est irrationnel.</p>
+</section>
+
+<section class="encadre remarque" id="remarque-5">
+<h3>Remarque</h3>
+<ul>
+<li><p>Le nombre \(\pi\) est lui aussi irrationnel (démontré par Lambert en 1761, mais c'est beaucoup plus difficile).</p></li>
+<li><p>La calculatrice affiche \(\sqrt{2}\approx 1{,}414213562\) : elle ne donne qu'une <em>valeur approchée</em>.
+        La valeur exacte est \(\sqrt{2}\), et le théorème <a href="#th-racine2">11</a> dit qu'aucune fraction ne lui est égale.</p></li>
+</ul>
+</section>
+
+</section>
+<section class="partie" id="intervalles">
+<h2><span>4</span> Intervalles de \(\mathbb{R}\)</h2>
+
+
+<section class="encadre definition" id="def-intervalles">
+<h3>Définition 12 <span>(intervalles)</span></h3>
+<p>Soient \(a\) et \(b\) deux réels tels que \(a\leqslant b\).</p>
+<ul>
+<li><p>L'<strong>intervalle</strong> \(\Intff{a}{b}\) est l'ensemble des réels \(x\) tels que \(a\leqslant x\leqslant b\).
+        Sur la droite des réels, il est représenté par le segment d'extrémités les points d'abscisses \(a\) et \(b\).</p></li>
+<li><p>L'intervalle \(\Intfo{a}{+\infty}\) est l'ensemble des réels \(x\) tels que \(x\geqslant a\).
+        Il est représenté par une demi-droite d'origine le point d'abscisse \(a\).</p></li>
+</ul>
+<p>On définit de la même façon les intervalles du tableau ci-dessous. Les réels \(a\) et \(b\) sont les
+<strong>bornes</strong> de l'intervalle.</p>
+</section>
+<figure id="fig-intervalles"><div class="tableau"><table>
+<thead>
+<tr><th scope="col"><strong> Les réels \(x\) tels que…</strong></th><th scope="col"><strong> Intervalle</strong></th><th scope="col"><strong> Représentation</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>\(a\leqslant x\leqslant b\)</td><td>\(x\in\Intff{a}{b}\)</td><td><img class="diagramme" src="figures-cours/intervalle-1.svg" width="143" alt="Segment avec les deux bornes incluses"></td></tr>
+<tr><td>\(a&lt;x&lt;b\)</td><td>\(x\in\Intoo{a}{b}\)</td><td><img class="diagramme" src="figures-cours/intervalle-2.svg" width="143" alt="Segment avec les deux bornes exclues"></td></tr>
+<tr><td>\(a\leqslant x&lt;b\)</td><td>\(x\in\Intfo{a}{b}\)</td><td><img class="diagramme" src="figures-cours/intervalle-3.svg" width="143" alt="Segment avec la borne gauche incluse"></td></tr>
+<tr><td>\(a&lt;x\leqslant b\)</td><td>\(x\in\Intof{a}{b}\)</td><td><img class="diagramme" src="figures-cours/intervalle-4.svg" width="143" alt="Segment avec la borne droite incluse"></td></tr>
+<tr><td>\(x\geqslant a\)</td><td>\(x\in\Intfo{a}{+\infty}\)</td><td><img class="diagramme" src="figures-cours/intervalle-5.svg" width="143" alt="Demi-droite à droite, borne incluse"></td></tr>
+<tr><td>\(x&gt;a\)</td><td>\(x\in\Intoo{a}{+\infty}\)</td><td><img class="diagramme" src="figures-cours/intervalle-6.svg" width="143" alt="Demi-droite à droite, borne exclue"></td></tr>
+<tr><td>\(x\leqslant b\)</td><td>\(x\in\Intof{-\infty}{b}\)</td><td><img class="diagramme" src="figures-cours/intervalle-7.svg" width="143" alt="Demi-droite à gauche, borne incluse"></td></tr>
+<tr><td>\(x&lt;b\)</td><td>\(x\in\Intoo{-\infty}{b}\)</td><td><img class="diagramme" src="figures-cours/intervalle-8.svg" width="143" alt="Demi-droite à gauche, borne exclue"></td></tr>
+</tbody>
+</table></div><figcaption>Sur chaque droite, la borne \(a\) est à l'abscisse \(1\) et la borne \(b\) à l'abscisse \(3\).</figcaption></figure>
+<section class="encadre remarque" id="remarque-6">
+<h3>Remarque</h3>
+<ul>
+<li><p>Le crochet est <strong>tourné vers l'intervalle</strong> quand la borne en fait partie («  crochet fermé  »),
+        et tourné vers l'extérieur quand elle n'en fait pas partie («  crochet ouvert  »).
+        Par exemple \(3\in\Intff{1}{3}\) mais \(3\notin\Intfo{1}{3}\).</p></li>
+<li><p>Du côté de \(+\infty\) ou de \(-\infty\), le crochet est <strong>toujours ouvert</strong> : \(+\infty\) et
+        \(-\infty\) ne sont pas des nombres réels.</p></li>
+<li><p>L'ensemble \(\mathbb{R}\) tout entier s'écrit \(\Intoo{-\infty}{+\infty}\).</p></li>
+</ul>
+</section>
+
+<section class="encadre definition" id="def-interunion">
+<h3>Définition 13 <span>(intersection et réunion)</span></h3>
+<p>Soient \(I\) et \(J\) deux intervalles.</p>
+<ul>
+<li><p>L'<strong>intersection</strong> de \(I\) et \(J\), notée \(I\cap J\) (lire «  \(I\) inter \(J\)  »), est l'ensemble
+        des réels qui appartiennent à \(I\) <strong>et</strong> à \(J\).</p></li>
+<li><p>La <strong>réunion</strong> de \(I\) et \(J\), notée \(I\cup J\) (lire «  \(I\) union \(J\)  »), est l'ensemble des
+        réels qui appartiennent à \(I\) <strong>ou</strong> à \(J\).</p></li>
+</ul>
+</section>
+
+<section class="encadre attention" id="attention-3">
+<h3>Attention : le «  ou  » des mathématiques est inclusif !</h3>
+<p>Une entreprise cherche une secrétaire «  qui parle allemand ou anglais  ». Si une candidate parle
+les deux langues, elle convient évidemment aussi ! C'est le «  ou  » des mathématiques : il est
+<strong>inclusif</strong>, il autorise les deux à la fois. Ainsi, un réel qui appartient à \(I\) <em>et</em> à \(J\)
+appartient aussi à \(I\cup J\).</p>
+<p>Dans la vie courante, il existe aussi un «  ou  » <strong>exclusif</strong>, qui interdit les deux à la fois :
+au restaurant, «  fromage ou dessert  » veut dire l'un ou l'autre, mais pas les deux. Ce n'est pas le
+«  ou  » des mathématiques.</p>
+</section>
+
+<section class="encadre methode" id="methode-3">
+<h3>Méthode : déterminer une intersection et une réunion</h3>
+<p>On représente les deux intervalles sur la même droite, dans deux couleurs.</p>
+<ul>
+<li><p>\(I\cap J\) : la partie coloriée <strong>deux fois</strong> (là où les couleurs se superposent).</p></li>
+<li><p>\(I\cup J\) : la partie coloriée <strong>au moins une fois</strong>.</p></li>
+</ul>
+</section>
+
+<section class="encadre exemple" id="ex-interunion">
+<h3>Exemple 4 : intersection et réunion de deux intervalles</h3>
+<ol>
+<li><p>\(I=\Intff{-3}{6}\) et \(J=\Intff{1}{9}\).</p></li>
+<li><p>\(I=\Intff{-5}{2}\) et \(J=\Intof{2}{8}\).</p></li>
+</ol>
+</section>
+
+<section class="encadre redaction" id="redaction-1">
+<h3>Rédaction</h3>
+<p><strong>1.</strong>  On lit sur la figure <a href="#fig-inter1">4</a> :
+</p><div class="math-display">\[ I\cap J=\Intff{1}{6}\quad\text{et}\quad I\cup J=\Intff{-3}{9}. \]</div>
+<figure id="fig-inter1"><img class="diagramme" src="figures-cours/intersection.svg" width="222" alt="I en bleu de −3 à 6 et J en orange de 1 à 9"><figcaption>Figure 4 : \(I\) en bleu, \(J\) en orange.</figcaption></figure>
+<p><strong>2.</strong>  Les réels de \(\Intff{-5}{2}\) sont tous inférieurs ou égaux à \(2\) ; ceux de \(\Intof{2}{8}\) sont
+strictement supérieurs à \(2\). Aucun réel n'est dans les deux intervalles :
+</p><div class="math-display">\[ I\cap J=\varnothing\quad(\text{l'ensemble vide})\qquad\text{et}\qquad I\cup J=\Intff{-5}{8}. \]</div>
+</section>
+
+</section>
+<section class="partie" id="valeur-absolue">
+<h2><span>5</span> Valeur absolue</h2>
+
+<p>Sur une droite graduée, la distance entre deux points est la plus grande des deux abscisses moins la plus petite.
+Par exemple, la distance entre les points d'abscisses \(-2\) et \(3\) est \(3-(-2)=5\).</p>
+<section class="encadre definition" id="def-valabs">
+<h3>Définition 14 <span>(valeur absolue)</span></h3>
+<p>Soit \(x\) un réel et \(M\) le point d'abscisse \(x\) sur la droite des réels. La <strong>valeur absolue</strong> de \(x\),
+notée \(|x|\), est la distance \(OM\) entre l'origine \(O\) et le point \(M\).</p>
+</section>
+<figure id="fig-valabs"><img class="diagramme" src="figures-cours/distance-origine.svg" width="331" alt="Distances de −3 et 5 à l’origine"><figcaption>Figure 5 : La valeur absolue est une distance à l'origine : \(|{-3}|=3\) et \(|5|=5\).</figcaption></figure>
+<section class="encadre proposition" id="prop-valabs">
+<h3>Proposition 15 <span>(calcul d'une valeur absolue)</span></h3>
+<p>Soit \(x\) un réel.
+</p><div class="math-display">\[ \text{Si } x\geqslant 0,\ |x|=x \qquad\text{et}\qquad \text{si } x\leqslant 0,\ |x|=-x. \]</div>
+</section>
+<section class="encadre preuvep" id="preuveP-4">
+<h3>Preuve</h3>
+<p>Si \(x\geqslant 0\), la plus grande des abscisses \(0\) et \(x\) est \(x\), donc \(OM=x-0=x\).
+Si \(x\leqslant 0\), la plus grande est \(0\), donc \(OM=0-x=-x\).</p>
+</section>
+
+<section class="encadre remarque" id="remarque-7">
+<h3>Remarque</h3>
+<p>Une valeur absolue est toujours positive ou nulle : si \(x&lt;0\), alors \(-x&gt;0\). Par exemple
+\(|{-7}|=-(-7)=7\). Ainsi «  \(|x|=-x\)  » ne veut pas dire que \(|x|\) est négatif !</p>
+</section>
+
+<section class="encadre proposition" id="prop-distance">
+<h3>Proposition 16 <span>(distance entre deux réels)</span></h3>
+<p>Soient \(A\) et \(B\) deux points de la droite des réels, d'abscisses respectives \(a\) et \(b\). Alors
+</p><div class="math-display">\[ AB=|b-a|=|a-b|. \]</div><p>
+On dit aussi que \(|b-a|\) est la <strong>distance entre les réels \(a\) et \(b\)</strong>.</p>
+</section>
+<section class="encadre preuvep" id="preuveP-5">
+<h3>Preuve</h3>
+<p>Si \(b\geqslant a\), alors \(b-a\geqslant 0\), donc \(|b-a|=b-a\) (proposition <a href="#prop-valabs">15</a>), et c'est bien
+la plus grande abscisse moins la plus petite : \(AB=|b-a|\).
+Si \(b&lt;a\), alors \(b-a&lt;0\), donc \(|b-a|=-(b-a)=a-b\), qui est encore la plus grande abscisse moins la plus petite.
+Enfin \(AB=BA\), donc \(|b-a|=|a-b|\).</p>
+</section>
+
+<section class="encadre exemple" id="exemple-5">
+<h3>Exemple 5 : une distance</h3>
+<p>La distance entre \(-4{,}5\) et \(2\) est \(|2-(-4{,}5)|=|6{,}5|=6{,}5\). Et \(|3-\pi|=\pi-3\), car \(3-\pi&lt;0\).</p>
+</section>
+
+<section class="encadre proposition" id="prop-absintervalle">
+<h3>Proposition 17 <span>(valeur absolue et intervalle)</span></h3>
+<p>Soient \(a\) un réel et \(r\) un réel strictement positif. Pour tout réel \(x\) :
+</p><div class="math-display">\[ |x-a|\leqslant r \iff x\in\Intff{a-r}{a+r}. \]</div>
+</section>
+<section class="encadre preuvep" id="preuveP-6">
+<h3>Preuve</h3>
+<p>D'après la proposition <a href="#prop-distance">16</a>, \(|x-a|\) est la distance entre \(x\) et \(a\). Les réels situés à une
+distance inférieure ou égale à \(r\) de \(a\) sont ceux qui ne sont pas plus à gauche que \(a-r\) ni plus à droite
+que \(a+r\) (figure <a href="#fig-centre">6</a>) : ce sont les réels de \(\Intff{a-r}{a+r}\).</p>
+</section>
+<figure id="fig-centre"><img class="diagramme" src="figures-cours/centre-rayon.svg" width="258" alt="Deux rayons de longueur r de part et d’autre du centre a"><figcaption>Figure 6 : \(|x-a|\leqslant r\) : \(x\) est à une distance au plus \(r\) du centre \(a\).</figcaption></figure>
+<section class="encadre remarque" id="remarque-8">
+<h3>Remarque</h3>
+<p>De même, \(|x-a|&lt;r\) équivaut à \(x\in\Intoo{a-r}{a+r}\). Le réel \(a\) est le <strong>centre</strong> de l'intervalle
+et \(r\) son <strong>rayon</strong>.</p>
+</section>
+
+<section class="encadre methode" id="methode-4">
+<h3>Méthode : traduire une condition avec une valeur absolue</h3>
+<p>On écrit la condition sous la forme \(|x-a|\leqslant r\) (ou \(&lt;r\)), on repère le centre \(a\) et le rayon \(r\),
+puis on écrit l'intervalle \(\Intff{a-r}{a+r}\) (ou \(\Intoo{a-r}{a+r}\)).</p>
+</section>
+
+<section class="encadre exemple" id="exemple-6">
+<h3>Exemple 6 : des conditions sur \(x\)</h3>
+<p>Déterminer l'ensemble des réels \(x\) tels que :   1. \(|x-3|&lt;1\) ;   2. \(|x+4|\leqslant 0{,}2\).</p>
+</section>
+
+<section class="encadre redaction" id="redaction-2">
+<h3>Rédaction</h3>
+<p><strong>1.</strong>  Le centre est \(3\) et le rayon \(1\) : \(|x-3|&lt;1\iff x\in\Intoo{3-1}{3+1}\), c'est-à-dire \(x\in\Intoo{2}{4}\).
+<strong>2.</strong>  On écrit d'abord \(x+4=x-(-4)\) : le centre est \(-4\) et le rayon \(0{,}2\). Donc
+</p><div class="math-display">\[ |x+4|\leqslant 0{,}2\iff x\in\Intff{-4-0{,}2}{-4+0{,}2},\quad\text{c'est-à-dire}\quad x\in\Intff{-4{,}2}{-3{,}8}. \]</div>
+</section>
+
+<section class="encadre methode" id="methode-5">
+<h3>Méthode : trouver le centre et le rayon d'un intervalle</h3>
+<p>Pour traduire \(x\in\Intff{a}{b}\) par une inégalité de la forme \(|x-c|\leqslant r\) :</p>
+<ul>
+<li><p>le <strong>centre</strong> \(c\) est le milieu des bornes : \(c=\dfrac{a+b}{2}\) ;</p></li>
+<li><p>le <strong>rayon</strong> \(r\) est la moitié de la longueur de l'intervalle : \(r=\dfrac{b-a}{2}\).</p></li>
+</ul>
+<p>Alors \(x\in\Intff{a}{b}\iff|x-c|\leqslant r\) (figure <a href="#fig-centre">6</a>, avec \(c\) à la place de \(a\)).
+On fait de même avec un intervalle ouvert et \(&lt;\).</p>
+</section>
+
+<section class="encadre exemple" id="exemple-7">
+<h3>Exemple 7 : du centre et du rayon à la valeur absolue</h3>
+<p>Traduire la condition \(x\in\Intff{-3}{5}\) par une inégalité avec une valeur absolue.</p>
+</section>
+
+<section class="encadre redaction" id="redaction-3">
+<h3>Rédaction</h3>
+<p>Le centre est \(c=\dfrac{-3+5}{2}=1\) et le rayon est \(r=\dfrac{5-(-3)}{2}=4\). Donc
+</p><div class="math-display">\[ x\in\Intff{-3}{5}\iff |x-1|\leqslant 4. \]</div><p>
+Vérification : \(1-4=-3\) et \(1+4=5\).</p>
+</section>
+
+</section>
+<section class="partie" id="memo">
+<h2><span>6</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre vert" id="a-retenir"><h3>À retenir</h3><ul class="memo-retenir">
+<li><p>\(\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}\).</p></li>
+<li><p>Décimal : \(\dfrac{a}{10^n}\) ; rationnel : \(\dfrac{a}{b}\) (\(b\neq 0\)).</p></li>
+<li><p>\(\dfrac13\notin\mathbb{D}\) et \(\sqrt{2}\notin\mathbb{Q}\) : démonstrations <strong>par l'absurde</strong>.</p></li>
+<li><p>Encadrement à \(10^{-n}\) près : \(a\leqslant x\leqslant b\), \(b-a=10^{-n}\).</p></li>
+<li><p>\(x\in\Intfo{a}{b}\iff a\leqslant x&lt;b\) ; crochet toujours ouvert en \(\pm\infty\).</p></li>
+<li><p>\(\cap\) : «  et  » ; \(\cup\) : «  ou  ».</p></li>
+<li><p>\(|b-a|\) : distance entre \(a\) et \(b\) ; \(|x-a|\leqslant r\iff x\in\Intff{a-r}{a+r}\).</p></li>
+<li><p>Centre de \(\Intff{a}{b}\) : \(\dfrac{a+b}{2}\) ; rayon : \(\dfrac{b-a}{2}\).</p></li>
+</ul></section>
+<section class="encadre attention" id="erreurs-a-eviter"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li><p><strong>Juger sur l'écriture</strong> : \(\dfrac{12}{4}\) est un entier.</p></li>
+<li><p><strong>Prendre l'affichage de la calculatrice pour la valeur exacte</strong> : \(\sqrt{2}\neq 1{,}414213562\).</p></li>
+<li><p><strong>Arrondir trop tôt</strong> dans un calcul.</p></li>
+<li><p><strong>Fermer le crochet en \(\pm\infty\)</strong> : \(\Intfo{2}{+\infty}\), jamais \([2\pv +\infty]\).</p></li>
+<li><p><strong>Croire que \(|x|=-x\) est négatif</strong> : si \(x&lt;0\), \(-x&gt;0\).</p></li>
+<li><p><strong>Oublier de réécrire \(x+4\) en \(x-(-4)\)</strong> : le centre est \(-4\).</p></li>
+</ul></section>
+</div>
+</section>
+</div>
+</div>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</main>
+</body>
+</html>

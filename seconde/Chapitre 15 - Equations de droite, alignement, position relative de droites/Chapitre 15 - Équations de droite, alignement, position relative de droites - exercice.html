@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Chapitre 15 – Équations de droite, alignement, position relative de droites · Fiche d’exercices</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="chapitre-15.css">
+<script src="../../commun/theme.js"></script>
+<script src="mathjax-chapitre-15.js"></script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 15 · <strong>Fiche d’exercices</strong></p><h1>Équations de droite, alignement, position relative</h1></div>
+    <img class="illustration-bandeau" src="figures/bandeau.svg" alt="">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <a href="../index.html">Seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+<details open>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+<ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+</ol>
+</details>
+</nav>
+<div class="contenu-chapitre">
+<p>Dans toute la fiche, le plan est muni d'un repère orthonormé \((O\pv\vi,\vj)\).</p>
+<section class="partie fil" id="au-fil-du-cours"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Le jeu des pastilles</h3>
+<p>On a posé une pastille blanche sur chacun des \(25\) points du repère ci-contre dont les deux coordonnées \(x\) et \(y\) sont des entiers compris entre \(-2\) et \(2\).</p>
+<ol>
+<li>Pour chaque pastille, calculer \(x+y\), puis la colorier : en <strong>rouge</strong> si le résultat est \(0\), en <strong>bleu</strong> s'il est strictement négatif, en <strong>vert</strong> s'il est strictement positif.</li>
+<li>Que remarque-t-on pour les pastilles rouges ? Pour passer d'une pastille rouge à la suivante, de quel vecteur se déplace-t-on ? Et pour les pastilles vertes, que voit-on ?</li>
+</ol>
+<figure><img src="figures/exercices-01.svg" width="184" alt="Repère avec 25 pastilles blanches, aux coordonnées entières de −2 à 2"></figure>
+<ol start="3">
+<li>On ne se limite plus aux pastilles : on considère tous les points \(M(x\pv y)\) du plan, où \(x\) et \(y\) sont des réels quelconques. Tracer en rouge l'ensemble \(E\) des points \(M(x\pv
+  y)\) tels que \(x+y=0\). On dit que \(x+y=0\) est une <strong>équation</strong> de l'ensemble \(E\).</li>
+<li><p>Parmi les égalités suivantes, lesquelles sont aussi des équations de \(E\) (elles sont vérifiées exactement par les mêmes points) ?</p>
+<div class="formule">\[x-y=0\qquad\qquad -2x-2y=0\qquad\qquad -3x+3y=0\qquad\qquad y=-x\]</div></li>
+<li>On rejoue avec l'expression \(2x-y+1\). Quelles pastilles donnent \(0\) ? Tracer l'ensemble des points \(M(x\pv y)\) du plan tels que \(2x-y+1=0\). Quelle est la nature de cet ensemble ?</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Parties 1 et 2 : Vecteur directeur, équation cartésienne (déf. 1 à prop. 5)</div><div class="renvoi-liens"><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-directeur" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-cartesienne" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>Soient \(A(-5\pv4)\), \(B(2\pv3)\) et \(C(-5\pv3)\). Déterminer une équation cartésienne de chacune des droites \((AB)\), \((AC)\) et \((BC)\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour chaque droite, commence par former le vecteur qui joint les deux points donnés.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour \((AB)\), prends un point \(M(x\pv y)\) quelconque. Quel déterminant permet de traduire \(M\in(AB)\) ?</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour \((AC)\) et \((BC)\), compare les coordonnées des points deux à deux. Quelle coordonnée garde la même valeur sur toute la droite ?</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<ol>
+<li>Déterminer une équation cartésienne de la droite passant par \(T(-10\pv5)\) et de vecteur directeur \(\vec u\coord{5}{-1}\).</li>
+<li>Déterminer une équation cartésienne de la droite passant par les points \(F(5\pv2)\) et \(G(25\pv-2)\).</li>
+<li>Que constate-t-on ? Que peut-on en déduire ?</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Soient \(M(-2\pv5)\), \(N(8\pv0)\) et \(P(-3\pv3)\).</p>
+<ol>
+<li>Déterminer une équation cartésienne de la droite \(d\) passant par \(P\) et parallèle à la droite \((MN)\).<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Calcule \(\vecteur{MN}\). Quel lien y a-t-il entre ce vecteur et la direction de \(d\) ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour \(X(x\pv y)\) sur \(d\), écris que \(\vecteur{PX}\) et \(\vecteur{MN}\) sont colinéaires. Développe le déterminant.</p></div></details></div></details></div></li>
+<li>Le point \(R(15\pv-6)\) est-il sur la droite \(d\) ? Justifier.<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Remplace \(x\) et \(y\) par les coordonnées de \(R\) dans l’équation trouvée et vérifie l’égalité.</p></div></details></div></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>On a tracé cinq droites sur le graphique ci-dessous. Associer chaque droite à son équation cartésienne.</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(y-4=0\)</li>
+<li>\(-2x+3y+5=0\)</li>
+<li>\(x+y-3=0\)</li>
+<li>\(3x-y=0\)</li>
+<li>\(x+2=0\)</li>
+</ol>
+<figure><img src="figures/exercices-02.svg" width="203" alt="Repère avec les cinq droites d₁ à d₅ de l’exercice 4"></figure>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>Pour chacune des droites ci-dessous, lire les coordonnées d'un vecteur directeur.</p>
+<figure><img src="figures/exercices-03.svg" width="333" alt="Repère avec les cinq droites d₁ à d₅ et les points repérés de l’exercice 5"></figure>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>Dans chacun des cas suivants, calculer les coordonnées de trois vecteurs directeurs de la droite \((AB)\).</p>
+<ol>
+<li>\(A(2\pv3)\) et \(B(-1\pv2)\).</li>
+<li>\(A(-5\pv4)\) et \(B(3\pv1)\).</li>
+<li>\(A(7\pv8)\) et \(B(7\pv9)\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>Les vecteurs \(\vec u\coordp{4}{6}\) et \(\vec v\coordp{6}{9}\) :<br> <strong>a)</strong> sont colinéaires <strong>b)</strong> ont un déterminant nul <strong>c)</strong> sont égaux</li>
+<li>Le milieu du segment \([AB]\), avec \(A(2\pv-3)\) et \(B(-4\pv5)\), a pour coordonnées :<br> <strong>a)</strong> \((-1\pv1)\) <strong>b)</strong> \((-3\pv4)\) <strong>c)</strong> \((3\pv-4)\)</li>
+<li>La somme de deux nombres impairs est :<br> <strong>a)</strong> paire <strong>b)</strong> impaire <strong>c)</strong> un multiple de \(2\)</li>
+<li>La fonction affine \(f\) définie sur \(\R\) par \(f(x)=-2x+5\) :<br> <strong>a)</strong> est décroissante <strong>b)</strong> vérifie \(f(0)=5\) <strong>c)</strong> a une courbe qui passe par le point \((1\pv3)\)</li>
+<li>\((2x-1)^2\) est égal à :<br> <strong>a)</strong> \(4x^2-4x+1\) <strong>b)</strong> \(4x^2-1\) <strong>c)</strong> \(2x^2-4x+1\)</li>
+<li>La médiane de la série \(3\) ; \(5\) ; \(8\) ; \(10\) ; \(20\) est :<br> <strong>a)</strong> \(8\) <strong>b)</strong> \(9{,}2\) <strong>c)</strong> \(10\)</li>
+<li>\(\sqrt{12}\) est égal à :<br> <strong>a)</strong> \(2\sqrt3\) <strong>b)</strong> \(6\) <strong>c)</strong> \(\sqrt4\times\sqrt3\)</li>
+<li>Un article à \(80\) € baisse de \(25\,\%\). Son nouveau prix :<br> <strong>a)</strong> est \(60\) € <strong>b)</strong> est \(55\) € <strong>c)</strong> s'obtient en multipliant \(80\) par \(0{,}75\)</li>
+<li>Avec \(A(1\pv2)\) et \(B(3\pv8)\), un vecteur directeur de la droite \((AB)\) est :<br> <strong>a)</strong> \(\vec u\coordp{2}{6}\) <strong>b)</strong> \(\vec v\coordp{1}{3}\) <strong>c)</strong> \(\vec w\coordp{4}{10}\)</li>
+<li>Le point \((1\pv2)\) appartient à la droite d'équation :<br> <strong>a)</strong> \(2x-y=0\) <strong>b)</strong> \(x+y-3=0\) <strong>c)</strong> \(x-2y=0\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>On considère la droite \(d\) d'équation cartésienne \(2x-3y-5=0\). Déterminer les valeurs des nombres réels \(a\), \(b\) et \(c\) tels que les points \(A(a\pv2)\), \(B(-3\pv b)\) et \(C(c\pv c)\) appartiennent à la droite \(d\).</p>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>On considère la droite \(d\) d'équation cartésienne \(-5x+8y-c=0\), où \(c\) est un nombre réel. Dans chaque cas, déterminer la valeur de \(c\) telle que le point \(A\) appartienne à \(d\).</p>
+<ol class="tasks sous-questions" style="--colonnes:3">
+<li>\(A(5\pv3)\)</li>
+<li>\(A(-1\pv2)\)</li>
+<li>\(A(6\pv0)\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>Construire les droites \(d_1\) à \(d_4\) d'équations cartésiennes respectives :</p>
+<div class="formule">\[d_1 : -3x+4y+9=0\qquad d_2 : y=4\]</div>
+<div class="formule">\[d_3 : x+2y+4=0\qquad d_4 : 2x-5=0\]</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Partie 3 : Équation réduite et pente (prop. 6 à prop. 8)</div><div class="renvoi-liens"><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-reduite" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>On considère la droite \(d\) d'équation cartésienne \(3x-2y+1=0\).</p>
+<ol>
+<li>Donner un vecteur directeur, l'équation réduite et la pente (coefficient directeur) de \(d\).<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Dans \(3x-2y+1=0\), isole \(y\) et repère le coefficient de \(x\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Si la pente est \(m\), quel vecteur directeur correspond à un déplacement horizontal de \(1\) ?</p></div></details></div></details></div></li>
+<li>Construire la droite \(d\).<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Place d’abord le point d’intersection avec l’axe des ordonnées. Utilise ensuite la pente pour trouver un second point avec un déplacement horizontal de deux unités.</p></div></details></div></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+<p>Soient \(d_1\) et \(d_2\) les droites d'équations cartésiennes respectives \(x-y-5=0\) et \(2x-3y+7=0\). Donner les équations réduites de \(d_1\) et \(d_2\).</p>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+<p>Tracer les droites \(d_1\) à \(d_4\) en utilisant la pente et l'ordonnée à l'origine.</p>
+<div class="formule">\[d_1 : y=2x-3\qquad d_2 : y=-3x+1\]</div>
+<div class="formule">\[d_3 : y=\frac12x+4\qquad d_4 : y=\frac23x-2\]</div>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+<p>Par lecture graphique, préciser les équations réduites des droites tracées ci-dessous.</p>
+<figure><img src="figures/exercices-04.svg" width="316" alt="Repère avec les cinq droites d₁ à d₅ de l’exercice 14"></figure>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la droite verticale. Quelle coordonnée est constante sur cette droite ? Quelle forme d’équation cela donne-t-il ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour chacune des autres droites, relève l’ordonnée du point où elle coupe l’axe des ordonnées. C’est \(p\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Choisis deux points lisibles et divise la variation d’ordonnée par la variation d’abscisse, dans le même ordre. Pour l’horizontale, que vaut la variation d’ordonnée ?</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>Avec \(A(-1\pv2)\) et \(B(2\pv6)\), la distance \(AB\) est égale à :<br> <strong>a)</strong> \(5\) <strong>b)</strong> \(\sqrt7\) <strong>c)</strong> \(25\)</li>
+<li>L'inéquation \(x^2&lt;4\) a pour ensemble de solutions :<br> <strong>a)</strong> \(\Intoo{-2}{2}\) <strong>b)</strong> \(\Intoo{-\infty}{2}\) <strong>c)</strong> l'ensemble des \(x\) tels que \(-2&lt;x&lt;2\)</li>
+<li>Sur \(\Intoo{0}{+\infty}\), la fonction inverse est :<br> <strong>a)</strong> décroissante <strong>b)</strong> croissante <strong>c)</strong> positive</li>
+<li>Si \(\mathbb{P}(A)=0{,}3\), alors \(\mathbb{P}\big(\overline{A}\big)\) est égale à :<br> <strong>a)</strong> \(0{,}7\) <strong>b)</strong> \(0{,}3\) <strong>c)</strong> \(-0{,}3\)</li>
+<li>\(x^2-9\) se factorise en :<br> <strong>a)</strong> \((x-3)(x+3)\) <strong>b)</strong> \((x-3)^2\) <strong>c)</strong> \((x-9)(x+1)\)</li>
+<li>\(\Intff{-1}{3}\cap\Intff{0}{5}\) est égal à :<br> <strong>a)</strong> \(\Intff{0}{3}\) <strong>b)</strong> \(\Intff{-1}{5}\) <strong>c)</strong> \(\Intoo{0}{3}\)</li>
+<li>La pente de la droite d'équation \(2x+y-3=0\) est :<br> <strong>a)</strong> \(-2\) <strong>b)</strong> \(2\) <strong>c)</strong> \(3\)</li>
+<li>Un vecteur directeur de la droite d'équation \(y=3x-1\) est :<br> <strong>a)</strong> \(\vec u\coordp{1}{3}\) <strong>b)</strong> \(\vec v\coordp{3}{-1}\) <strong>c)</strong> \(\vec w\coordp{2}{6}\)</li>
+<li>La droite d'équation \(x=2\) :<br> <strong>a)</strong> est parallèle à l'axe des ordonnées <strong>b)</strong> a pour pente \(2\) <strong>c)</strong> passe par le point \((2\pv5)\)</li>
+<li>Un prix passe de \(120\) € à \(150\) €. C'est :<br> <strong>a)</strong> une hausse de \(25\,\%\) <strong>b)</strong> une hausse de \(30\,\%\) <strong>c)</strong> un coefficient multiplicateur de \(1{,}25\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+<p>Déterminer algébriquement l'équation réduite de la droite \(d\) passant par le point \(A\) et de pente \(m\). Tracer \(d\).</p>
+<ol>
+<li>\(A(2\pv8)\) et \(m=-5\).</li>
+<li>\(A(-3\pv-5)\) et \(m=3\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> Vrai ou faux ?</h3>
+<p>Justifier chaque réponse.</p>
+<ol>
+<li>La droite passant par \(A(2\pv5)\) et \(B(2\pv-9)\) est parallèle à l'axe des abscisses.</li>
+<li>La droite passant par \(A(8\pv1)\) et \(B(2\pv19)\) a pour pente \(m=-\dfrac13\).</li>
+<li>Le point \(A(1\pv1)\) est le point d'intersection des droites d'équations \(y=-2x+3\) et \(y=3x-4\).</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Partie 4 : Position relative de deux droites (prop. 9 et cor. 10)</div><div class="renvoi-liens"><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-position" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+<p>Indiquer si les droites \(d\) et \(d'\) sont strictement parallèles, confondues ou sécantes. Justifier.</p>
+<ol>
+<li>\(d : 2x-6y+5=0\) et \(d' : x-3y+2=0\).<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>À partir de chaque équation \(ax+by+c=0\), forme le vecteur directeur \(\coordp{-b}{a}\), puis compare les directions.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Si les directions coïncident, multiplie la seconde équation par le facteur qui aligne les coefficients de x et de y. Compare ensuite les termes constants.</p></div></details></div></details></div></li>
+<li>\(d : 4x-3y+1=0\) et \(d' : 5x-4y+2=0\).<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Calcule le déterminant de deux vecteurs directeurs. Quelle est la position des droites si le déterminant est non nul ?</p></div></details></div></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<p>Même consigne qu'à l'exercice précédent.</p>
+<ol>
+<li>\(d : 3x+9y-2=0\) et \(d' : x+3y-\dfrac23=0\).</li>
+<li>\(d : y=3x-6\) et \(d' : y=-4x+1\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Au concert</h3>
+<p>Une salle de concert propose des places à \(5\) € et des places à \(9{,}50\) €. Lors du dernier concert, la recette a été de \(29\,375\) € pour \(4\,300\) spectateurs. On note \(x\) le nombre de places à \(5\) € et \(y\) le nombre de places à \(9{,}50\) € vendues.</p>
+<ol>
+<li>Écrire deux égalités vérifiées par \(x\) et \(y\).<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Une égalité compte les spectateurs. Dans l’autre, multiplie \(x\) et \(y\) par les prix des places correspondantes.</p></div></details></div></li>
+<li>Écrire chacune de ces égalités sous la forme \(y=mx+p\). Comment s'interprète graphiquement, dans un repère, le problème à résoudre ?<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Isole \(y\) dans chaque égalité. Graphiquement, quel point doit appartenir aux deux droites ?</p></div></details></div></li>
+<li>En déterminant le point d'intersection de deux droites, déterminer le nombre de places de chaque sorte qui ont été vendues.<div class="indices"><details><summary>Indice 1 · Question 3</summary><div class="indice-contenu"><p>Au point commun, les deux expressions de \(y\) sont égales. Écris l’équation d’inconnue \(x\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Après avoir trouvé \(x\), calcule \(y\) avec l’une des équations. Vérifie l’effectif et la recette, puis associe chaque coordonnée à son prix.</p></div></details></div></details></div></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+<p>On considère les points \(A(-1\pv3)\) et \(B(2\pv3)\), et la droite \(\Delta\) d'équation \(y=-x+3\).</p>
+<ol>
+<li>Construire la droite \(\Delta\), puis placer \(A\) et \(B\).</li>
+<li>Déterminer par lecture graphique l'équation réduite de la droite \((AB)\).</li>
+<li><p>On donne \(C(-1\pv4)\) et \(D(2\pv13)\).</p>
+<ol>
+<li>Montrer que \(C\) appartient à la droite \(\Delta\).</li>
+<li>Déterminer par le calcul l'équation réduite de la droite \((CD)\).</li>
+<li>Pourquoi les droites \((CD)\) et \((AB)\) sont-elles sécantes ?</li>
+<li>Déterminer les coordonnées du point d'intersection \(E\) des droites \((CD)\) et \((AB)\).</li>
+</ol></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+<p>Soient trois droites :</p>
+<div class="formule">\[d_1 : 7x-4y+13=0\qquad d_2 : -21x+12y-4=0\]</div>
+<div class="formule">\[d_3 : x-10y+5=0\]</div>
+<ol>
+<li>Les droites \(d_1\) et \(d_2\) sont-elles sécantes ?</li>
+<li><ol>
+<li>Déterminer les équations réduites des droites \(d_1\) et \(d_3\).</li>
+<li>Calculer les coordonnées du point d'intersection de ces deux droites.</li>
+</ol></li>
+</ol>
+</article>
+</section>
+<section class="partie autonomie" id="autonomie"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Parties 1 et 2 : Vecteur directeur, équation cartésienne (déf. 1 à prop. 5)</div><div class="renvoi-liens"><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-directeur" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-cartesienne" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Questions flash</h3>
+<ol>
+<li>La droite \(d\) a pour vecteur directeur \(\vec u\coordp{3}{-2}\). Parmi les vecteurs \(\vec u_1\coordp{-3}{2}\), \(\vec u_2\coordp{6}{4}\), \(\vec u_3\coordp{-10}{5}\) et \(\vec u_4\coordp{12}{-8}\), lesquels sont aussi des vecteurs directeurs de \(d\) ?</li>
+<li>Erika affirme : « Si \(\vec u\) est un vecteur directeur d'une droite \(d\), alors \(-\vec u\) et \(2\vec u\) le sont aussi.  » A-t-elle raison ?</li>
+<li>Edwyn affirme : « \(x^2+y^2=0\) est une équation cartésienne de droite.  » A-t-il raison ?</li>
+<li>Parmi les points \(A(2\pv0)\), \(B(3\pv-2)\), \(C(1\pv2)\) et \(D(2\pv2)\), lesquels appartiennent à la droite d'équation \(y-2=0\) ?</li>
+<li>Parmi les points \(A(1\pv1)\), \(B(3{,}7\pv-3{,}7)\), \(C(0\pv0)\) et \(D(1{,}5\pv-0{,}5)\), lesquels appartiennent à la droite d'équation \(x+y=0\) ?</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Une même droite ?</h3>
+<p>Dans chaque cas, dire si les vecteurs \(\vec u\) et \(\vec v\) peuvent être des vecteurs directeurs d'une même droite.</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(\vec u\coordp{12}{-16}\) et \(\vec v\coordp{-30}{40}\)</li>
+<li>\(\vec u\coordp{7}{6}\) et \(\vec v\coordp{6}{5}\)</li>
+<li>\(\vec u\coordp{3{,}5}{2}\) et \(\vec v\coordp{-10{,}5}{-6}\)</li>
+<li>\(\vec u\coordp{\frac14}{\frac56}\) et \(\vec v\coordp{-\frac16}{\frac59}\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Vecteur \(\vecteur{CD}\)</h3>
+<p>La droite \(d\) passe par les points \(A(8\pv7)\) et \(B(4\pv-4)\). Dans chaque cas, dire si le vecteur \(\vecteur{CD}\) est un vecteur directeur de \(d\).</p>
+<ol class="tasks sous-questions" style="--colonnes:1">
+<li>\(C(29\pv3)\), \(D(21\pv-19)\)</li>
+<li>\(C(-15\pv-3)\), \(D(-11\pv9)\)</li>
+<li>\(C(-7{,}8\pv-5{,}45)\), \(D(-8\pv-6)\)</li>
+<li>\(C(147\pv35)\), \(D(99\pv167)\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Un point et un vecteur</h3>
+<p>Déterminer une équation cartésienne de la droite \(d\) passant par le point \(A\) et de vecteur directeur \(\vec u\).</p>
+<ol>
+<li>\(A(-2\pv-4)\) et \(\vec u\coordp{3}{7}\).</li>
+<li>\(A(-6\pv14)\) et \(\vec u\coordp{5}{-8}\).</li>
+<li>\(A(-9\pv-12)\) et \(\vec u\coordp{13}{6}\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Deux points</h3>
+<p>Déterminer une équation cartésienne de la droite \((AB)\).</p>
+<ol>
+<li>\(A(-3\pv-2)\) et \(B(1\pv1)\).</li>
+<li>\(A(4{,}5\pv2{,}5)\) et \(B(1{,}5\pv0{,}5)\).</li>
+<li>\(A\left(\dfrac45\pv-\dfrac65\right)\) et \(B\left(-\dfrac65\pv\dfrac{19}5\right)\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Est-ce une droite ?</h3>
+<p>Parmi les égalités suivantes, dire lesquelles sont des équations de droites.</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(\dfrac1x+\dfrac1y-1=0\)</li>
+<li>\(-2x+y+2=0\)</li>
+<li>\(y+3=0\)</li>
+<li>\(-y+5x-8=0\)</li>
+<li>\(-3x+15=0\)</li>
+<li>\(x^2+y=0\)</li>
+<li>\(1{,}5x+2{,}5y-0{,}5=0\)</li>
+<li>\(x=2-3y\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Une même droite ? (bis)</h3>
+<p>Que penser de chacune des affirmations suivantes ?</p>
+<ol>
+<li>« \(x+y-2=0\) et \(3x+3y+6=0\) sont des équations cartésiennes d'une même droite.  »</li>
+<li>« \(7x+3y-5=0\) et \(-7x-3y+5=0\) sont des équations cartésiennes d'une même droite.  »</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Appartenance</h3>
+<ol>
+<li>La droite \(d\) a pour équation \(2x-3y+1=0\). Les points \(A(4\pv3)\), \(B(-2\pv-1)\) et \(C\left(-4\pv-\dfrac73\right)\) appartiennent-ils à \(d\) ?</li>
+<li>La droite \(d'\) a pour vecteur directeur \(\vec u\coordp13\) et passe par \(A(-2\pv4)\). Déterminer une équation cartésienne de \(d'\). Le point \(B(5\pv5)\) appartient-il à \(d'\) ?</li>
+<li>Déterminer une équation cartésienne de la droite passant par \(A(2\pv4)\) et \(B(-1\pv3)\). Le point \(C(10\pv7)\) appartient-il à la droite \((AB)\) ?</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Tracer des droites</h3>
+<p>Tracer les droites d'équations :</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(5x+4y-2=0\)</li>
+<li>\(2x-9y-19=0\)</li>
+<li>\(y=3\)</li>
+<li>\(x=-2\)</li>
+<li>\(x+y=0\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Trois points alignés ?</h3>
+<p>On donne la fonction Python ci-dessous, où <code>A</code>, <code>B</code> et <code>C</code> sont des listes de deux nombres : les coordonnées de trois points (par exemple <code>A = [19, 1]</code> ; alors <code>A[0]</code> vaut \(19\) et <code>A[1]</code> vaut \(1\)).</p>
+<pre><code>def alignes(A, B, C):
+    x = B[0] - A[0]
+    y = B[1] - A[1]
+    x2 = C[0] - A[0]
+    y2 = C[1] - A[1]
+    d = x * y2 - x2 * y
+    return d == 0</code></pre>
+<ol>
+<li>Que représentent <code>x</code> et <code>y</code>, <code>x2</code> et <code>y2</code>, puis le nombre <code>d</code> ?<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Quel vecteur obtient-on en soustrayant les coordonnées de \(A\) à celles de \(B\) ? Pose la même question pour \(C\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compare \(x\,y_2-x_2\,y\) à la formule du déterminant de deux vecteurs du cours.</p></div></details></div></details></div></li>
+<li>Appliquer à la main cette fonction aux points \((19\pv1)\), \((27\pv-15)\) et \((25\pv-11)\). Que renvoie-t-elle ? Qu'en déduit-on ?<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Calcule d’abord les deux différences de coordonnées pour chacun des vecteurs. Compare ensuite les produits croisés pour savoir si le test renvoie \(\mathrm{True}\).</p></div></details></div></li>
+<li>Saisir cette fonction et l'utiliser pour savoir si les points \((65\pv160)\), \((285\pv138)\) et \((-56\pv170)\) sont alignés.</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Que fait ce programme ?</h3>
+<p>La droite \(d\) a pour équation cartésienne \(2x-3y+1=0\). On considère le programme ci-dessous.</p>
+<pre><code>for i in range(0, 101):
+    for j in range(0, 101):
+        if 2*i - 3*j + 1 == 0:
+            print(&quot;(&quot;, i, &quot;;&quot;, j, &quot;)&quot;)</code></pre>
+<ol>
+<li>Expliquer le rôle de ce programme.</li>
+<li>Le saisir et l'exécuter. Combien de lignes affiche-t-il ?</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Partie 3 : Équation réduite et pente (prop. 6 à prop. 8)</div><div class="renvoi-liens"><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-reduite" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Vecteur directeur et pente</h3>
+<p>Déterminer un vecteur directeur et la pente de chaque droite.</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(d_1 : 2x+3y+7=0\)</li>
+<li>\(d_2 : y=3x+4\)</li>
+<li>\(d_3 : -6x+2y+5=0\)</li>
+<li>\(d_4 : y=\frac12x-1\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Un point et la pente</h3>
+<p>Déterminer l'équation réduite de la droite \(d\) :</p>
+<ol>
+<li>de pente \(m=\dfrac32\) et passant par \(A(-2\pv-4)\) ;</li>
+<li>de pente \(m=-6\) et passant par \(A(3\pv1)\) ;</li>
+<li>de pente \(m=-0{,}4\) et passant par \(A(-8\pv1)\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Pente et point</h3>
+<p>Dans chaque cas, déterminer la pente et les coordonnées d'un point de la droite.</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(d_1 : y=2x+5\)</li>
+<li>\(d_2 : y=4x+7\)</li>
+<li>\(d_3 : 5x+y-2=0\)</li>
+<li>\(d_4 : 9x+2y-4=0\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Équations réduites</h3>
+<p>Donner l'équation réduite de la droite dont une équation cartésienne est donnée.</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(-6x+2y-8=0\)</li>
+<li>\(3x+2y+4=0\)</li>
+<li>\(-12x-3y+9=0\)</li>
+<li>\(-5x+4y-7=0\)</li>
+<li>\(3x+\frac12y-1=0\)</li>
+<li>\(\frac43y-\frac16x+2=0\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Laquelle ?</h3>
+<p>La droite \(d\) a pour équation \(3x+y-1=0\). Parmi les équations réduites ci-dessous, laquelle est celle de \(d\) ?</p>
+<div class="formule">\[(1)~y=3x-1\qquad(2)~y=-2x\qquad(3)~y=-3x+1\]</div>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Bons points ?</h3>
+<p>« Pour tracer la droite d'équation \(y=5x-1\), j'utilise les points \(A(0\pv1)\) et \(B\left(\dfrac15\pv0\right)\).  » Que peut-on en penser ?</p>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Avec la pente</h3>
+<ol>
+<li>La droite \(d_1\) a pour pente \(2\) et passe par \(A(3\pv1)\). Déterminer son équation réduite et un vecteur directeur.</li>
+<li>La droite \(d_2\) a pour pente \(\dfrac12\) et passe par \(B(4\pv-3)\). Déterminer son équation réduite, puis le point de \(d_2\) dont l'abscisse est égale à l'ordonnée.</li>
+<li>La droite \(d_3\) a pour pente \(-\dfrac65\) et passe par \(C(2\pv1)\). Déterminer son équation réduite, puis l'ordonnée du point de \(d_3\) d'abscisse \(-10\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Tracer avec la pente</h3>
+<p>Tracer les droites d'équations :</p>
+<ol class="tasks sous-questions" style="--colonnes:2">
+<li>\(y=-2x+3\)</li>
+<li>\(y=x+5\)</li>
+<li>\(y=\frac12x-4\)</li>
+<li>\(y=-\frac43x+1\)</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Vrai ou faux ?</h3>
+<p>La droite \(d\) a pour équation cartésienne</p>
+<div class="formule">\[-\frac14x+y+1=0.\]</div>
+<p>Dire si chaque proposition est vraie ou fausse. Justifier.</p>
+<ol>
+<li>Il existe un point de \(d\) d'abscisse nulle.</li>
+<li>Pour tout point \(M(x\pv y)\) de \(d\), \(x\) et \(y\) sont de même signe.</li>
+<li>Il existe un point \(M(x\pv y)\) de \(d\) tel que \(x=y\).</li>
+<li>Pour tout point \(M(x\pv y)\) de \(d\), \(x&gt;4y\).</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Partie 4 : Position relative de deux droites (prop. 9 et cor. 10)</div><div class="renvoi-liens"><a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html#sec-position" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Questions flash</h3>
+<ol>
+<li>La droite \(d\) a pour équation \(y=-5x+3\). Donner les équations réduites de deux droites parallèles à \(d\).</li>
+<li>Éric affirme : « Les droites d'équations \(x+y-1=0\) et \(2x+2y+7=0\) sont parallèles. » A-t-il raison ?</li>
+<li>« \(3x+6y-9=0\) et \(0{,}5x-y-1{,}5=0\) sont des équations de droites parallèles.  » Est-ce exact ?</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Avec un déterminant</h3>
+<p>Utiliser un déterminant pour étudier la position relative des droites \(d_1\) et \(d_2\) : strictement parallèles, confondues ou sécantes ?</p>
+<ol>
+<li>\(d_1 : \dfrac83x-2y+1=0\) et \(d_2 : 4x-3y=0\).</li>
+<li>\(d_1 : 2x+3y-5=0\) et \(d_2 : 5x-7y+1=0\).</li>
+<li>\(d_1 : 3x-9y+4=0\) et \(d_2 : 4x-12y+\dfrac{16}3=0\).</li>
+<li>\(d_1 : \dfrac23x+\dfrac12y+\dfrac35=0\) et \(d_2 : 8x+6y+7=0\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Parallèles</h3>
+<ol>
+<li>La droite \(d\) a pour équation \(x+y+2=0\). Donner une équation cartésienne de la droite \(d_1\) parallèle à \(d\) passant par l'origine du repère, puis de la droite \(d_2\) parallèle à \(d\) passant par \(A(3\pv-4)\).</li>
+<li>Déterminer une équation cartésienne de la droite passant par \(A(1\pv-4)\) et parallèle à la droite \(d'\) d'équation \(\dfrac13x-y-1=0\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Points d'intersection</h3>
+<p>Dans chaque cas, les droites sont sécantes. Déterminer leurs équations réduites, puis les coordonnées de leur point d'intersection.</p>
+<ol>
+<li>\(d_1 : y=2x-1\) et \(d_2 : y=-3x+4\) (vérifier sur une figure).</li>
+<li>\(d_1 : -2x+y+9=0\) et \(d_2 : -x-2y+7=0\).</li>
+<li>\(d_1 : 2x-2y=0\) et \(d_2 : -4x+9y+15=0\).</li>
+<li>\(d_1 : x+6y+17=0\) et \(d_2 : -7x+4y-27=0\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Familles parallèles</h3>
+<p>On donne les points \(A(7\pv-6)\), \(B(9\pv-7)\), \(C(9\pv-2)\), \(D(11\pv-3)\), \(E(11\pv-6)\) et \(F(7\pv-3)\). Avec ces six points, on peut former \(15\) droites distinctes \((AB)\), \((AC)\), …, \((EF)\). Sans faire de figure, regrouper ces droites en familles de droites parallèles.</p>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Au zoo</h3>
+<p>À l'entrée d'un zoo, un groupe de \(4\) enfants et \(1\) adulte paie \(22\) €. Un autre groupe de \(6\) enfants et \(3\) adultes paie \(42\) €. On note \(x\) le prix d'une entrée pour un enfant et \(y\) celui d'une entrée pour un adulte, en euros.</p>
+<ol>
+<li>Justifier que le point \((x\pv y)\) appartient aux droites d'équations \(4x+y=22\) et \(6x+3y=42\).</li>
+<li>Déterminer les équations réduites de ces deux droites, puis les prix d'entrée.</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Dromadaires et chameaux</h3>
+<p>Dans une caravane, il y a des dromadaires (à une bosse) et des chameaux (à deux bosses). En tout, on compte \(28\) têtes et \(45\) bosses. En notant \(x\) le nombre de dromadaires et \(y\) le nombre de chameaux, et en s'inspirant de l'exercice précédent, déterminer le nombre d'animaux de chaque sorte.</p>
+</article>
+</section>
+<section class="partie plus-loin" id="pour-aller-plus-loin"><h2><span>3</span> <b>Pour aller plus loin <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span></b></h2>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Des demi-plans <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span></h3>
+<ol>
+<li>Tracer les droites \(d_1\), \(d_2\) et \(d_3\) d'équations respectives \(x=2\), \(y=-1\) et \(x+y-3=0\).</li>
+<li>Hachurer en vert l'ensemble des points \(M(x\pv y)\) tels que \(x&gt;2\), puis en rouge l'ensemble des points \(M(x\pv y)\) tels que \(y&gt;-1\).</li>
+<li>Les coordonnées de l'origine du repère vérifient-elles l'inégalité \(x+y-3&lt;0\) ?</li>
+<li>On admet que l'ensemble des points \(M(x\pv y)\) tels que \(x+y-3&lt;0\) est l'un des deux demi-plans délimités par la droite \(d_3\). Hachurer en bleu cet ensemble.</li>
+<li>Décrire l'ensemble des points du plan dont les coordonnées vérifient à la fois \(x&gt;2\), \(y&gt;-1\) et \(x+y-3&lt;0\).</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> À égale distance <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span>[2</h3>
+<p>] On considère le point \(F(0\pv1)\). On cherche l'ensemble \(\mathscr{P}\) des points \(M(x\pv y)\) du plan qui sont à égale distance du point \(F\) et de l'axe des abscisses. Pour un point \(M(x\pv y)\), on note \(H(x\pv0)\) le point de l'axe des abscisses de même abscisse que \(M\) ; on admet que la distance de \(M\) à l'axe des abscisses est la longueur \(MH\).</p>
+<ol>
+<li>Le point \(O\) appartient-il à \(\mathscr{P}\) ? Et le point \(A(2\pv1)\) ? Trouver un point de \(\mathscr{P}\) sur l'axe des ordonnées.</li>
+<li>Démontrer que \(M(x\pv y)\) appartient à \(\mathscr{P}\) si, et seulement si, \(y=\dfrac12x^2+\dfrac12\).</li>
+<li>L'ensemble \(\mathscr{P}\) est-il une droite ? Le tracer avec \(F\) et l'axe des abscisses.</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Un regard critique <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span></h3>
+<p>Ophélie a tracé les droites d'équations \(y=20x+15\) et \(y=-18x+50\) à l'écran de sa calculatrice, dans la fenêtre \(-10\leqslant x\leqslant10\) et \(-10\leqslant y\leqslant10\). Sur l'écran, les deux droites sont presque verticales et ne se coupent pas. Elle affirme : « Ces droites ne sont pas sécantes.  »</p>
+<ol>
+<li>Comment sait-on qu'Ophélie se trompe ?</li>
+<li>Proposer une fenêtre graphique qui permet de voir le point d'intersection de ces droites.</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Réciproques <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span></h3>
+<p>Pour chaque implication, énoncer sa réciproque et dire quels énoncés sont vrais.</p>
+<ol>
+<li>Si \(A(a\pv b)\) appartient à la droite d'équation \(y=3x+0{,}5\), alors ses coordonnées vérifient l'équation \(6x-2y+1=0\).</li>
+<li>Si un point \(M(a\pv b)\) appartient à la droite d'équation \(x+y=0\), alors le point \(N(2a\pv2b)\) appartient aussi à cette droite.</li>
+<li>Si un point \(M(a\pv b)\) appartient à la droite d'équation \(x-y+2=0\), alors le point \(N(a+1\pv b+1)\) appartient aussi à cette droite.</li>
+<li>Si une droite \(d\) a une équation de la forme \(ax+by=0\), avec \((a\pv b)\neq(0\pv0)\), alors elle passe par l'origine du repère.</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Parallélisme <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span></h3>
+<p>Les droites \(d\) et \(d'\) ont pour équations respectives \(ax+by+c=0\) et \(a'x+b'y+c'=0\), avec \((a\pv b)\neq(0\pv0)\) et \((a'\pv b')\neq(0\pv0)\). Démontrer que \(d\) et \(d'\) sont parallèles si, et seulement si, \(ab'=a'b\). Utiliser ce critère pour étudier les droites d'équations \(6x-4y+1=0\) et \(-9x+6y+2=0\).</p>
+</article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> L'équation \(\frac xa+\frac yb=1\) <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span></h3>
+<ol>
+<li>La droite \(d_1\) a pour équation \(\dfrac x2+\dfrac y5=1\). Déterminer les coordonnées des points d'intersection de \(d_1\) avec les axes du repère.</li>
+<li>Soient \(a\) et \(b\) deux nombres réels non nuls. Démontrer que la droite passant par les points \(A(a\pv0)\) et \(B(0\pv b)\) a pour équation \(\dfrac xa+\dfrac yb=1\).</li>
+<li>La droite \(d_3\) passe par les points \(A(3\pv0)\) et \(B(0\pv-7)\). Déterminer une équation cartésienne de \(d_3\), puis son équation réduite.</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Toujours une droite ? <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span>[2</h3>
+<p>] Soit \(k\) un nombre réel. On considère l'ensemble \(\mathscr{E}_k\) des points \(M(x\pv y)\) tels que</p>
+<div class="formule">\[(k+1)x+\big(k^2-1\big)y-3=0.\]</div>
+<ol>
+<li>Décrire l'ensemble \(\mathscr{E}_2\).</li>
+<li>Adèle affirme : « Si \(k=1\), l'ensemble \(\mathscr{E}_1\) n'est pas une droite.  » A-t-elle raison ?</li>
+<li>Charles affirme : « Pour toute valeur de \(k\), l'ensemble \(\mathscr{E}_k\) est une droite.  » A-t-il raison ?</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Le trésor <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span>[2</h3>
+<p>] Un trésor serait caché dans le puits d'un château, situé à mi-chemin entre la porte d'entrée et le portail du parc. Sur une carte munie d'un repère, la porte d'entrée est au point \((565\pv3\,854)\) et le portail au point \((8\,215\pv29)\). Une indication précise : « Le trésor est au croisement des deux chemins.  » Le premier chemin va de la porte d'entrée au portail ; le second est rectiligne et passe par les points \((3\,950\pv5\,780)\) et \((1\,235\pv350)\). Le trésor est-il dans le puits ?</p>
+</article>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Points entiers <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span>[2</h3>
+<p>] La droite \(d\) a pour équation \(5x-27y-1=0\).</p>
+<ol>
+<li>Vérifier que le point \((11\pv2)\) appartient à \(d\) et que \(\vec u\coordp{27}5\) est un vecteur directeur de \(d\). En déduire une infinité de points de \(d\) dont les deux coordonnées sont des entiers naturels.</li>
+<li>Écrire une fonction Python qui affiche tous les points de \(d\) à coordonnées entières comprises entre \(0\) et \(200\). Ces points sont-ils tous obtenus à la question 1 ?</li>
+<li>On admet que les points de \(d\) à coordonnées entières positives sont exactement ceux obtenus à la question 1, et que \((11\pv2)\) est le premier d'entre eux. Quel est le \(2\,026\)<sup>e</sup> ?</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Alignés dans un carré <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span>[2</h3>
+<p>] \(ABCD\) est un carré de côté \(1\). On note \(I\) et \(J\) les milieux respectifs des côtés \([AB]\) et \([AD]\), et \(K\) le point d'intersection des droites \((AC)\) et \((BJ)\). Démontrer que les points \(D\), \(K\) et \(I\) sont alignés.</p>
+</article>
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> La droite d'Euler <span class="fusees" role="img" aria-label="1 niveau de difficulté">🚀</span>[3</h3>
+<p>] On place les points \(A(-4\pv3)\), \(B(8\pv1)\) et \(C(1\pv4)\). On rappelle que la médiatrice d'un segment est l'ensemble des points équidistants des extrémités de ce segment.</p>
+<p><strong>Partie A. Médiatrices.</strong></p>
+<ol>
+<li>On note \(m_1\) la médiatrice du segment \([BC]\). Soit \(M(x\pv y)\) un point quelconque. Exprimer \(BM^2\) et \(CM^2\) en fonction de \(x\) et \(y\), puis en déduire qu'une équation cartésienne de \(m_1\) est \(7x-3y-24=0\).</li>
+<li>Montrer de même qu'une équation de la médiatrice \(m_2\) du segment \([AC]\) est \(5x+y+4=0\).</li>
+<li>En déduire les coordonnées du centre \(\Omega\) du cercle circonscrit au triangle \(ABC\).</li>
+</ol>
+<p><strong>Partie B. Hauteurs.</strong></p>
+<ol>
+<li>Soit \(h_1\) la hauteur issue de \(A\) du triangle \(ABC\). Justifier que \(m_1\) et \(h_1\) sont parallèles, puis déterminer une équation de \(h_1\).</li>
+<li>Déterminer une équation de la hauteur \(h_2\) issue de \(B\), puis les coordonnées de l'orthocentre \(H\) du triangle \(ABC\).</li>
+</ol>
+<p><strong>Partie C. Médianes.</strong></p>
+<ol>
+<li>Déterminer une équation de la médiane issue de \(C\) du triangle \(ABC\).</li>
+<li>Vérifier qu'une équation de la médiane issue de \(A\) est \(x+17y-47=0\), puis déterminer les coordonnées du centre de gravité \(G\) du triangle \(ABC\).</li>
+</ol>
+<p><strong>Partie D.</strong> Montrer que les points \(\Omega\), \(H\) et \(G\) sont alignés. La droite qui les porte s'appelle la <em>droite d'Euler</em> du triangle \(ABC\).</p>
+</article>
+</section>
+<section class="partie reponses" id="reponses"><h2><span>4</span> <b>Réponses de l'Autonomie</b></h2>
+<p class="reponse"><a href="#exercice-23">Exercice 23.</a> <strong>1.</strong> \(\vec u_1\) et \(\vec u_4\). <strong>2.</strong> Oui : ces vecteurs sont non nuls et colinéaires à \(\vec u\). <strong>3.</strong> Non : seul \(O\) vérifie cette égalité. <strong>4.</strong> \(C\) et \(D\). <strong>5.</strong> \(B\) et \(C\).</p>
+<p class="reponse"><a href="#exercice-24">Exercice 24.</a> a) Oui (déterminant nul). b) Non (\(\det=-1\)). c) Oui. d) Non (\(\det=\frac5{18}\)).</p>
+<p class="reponse"><a href="#exercice-25">Exercice 25.</a> \(\vecteur{AB}\) a pour coordonnées \((-4\pv-11)\). a) Oui. b) Non. c) Oui. d) Non.</p>
+<p class="reponse"><a href="#exercice-26">Exercice 26.</a> <strong>1.</strong> \(7x-3y+2=0\). <strong>2.</strong> \(8x+5y-22=0\). <strong>3.</strong> \(6x-13y-102=0\).</p>
+<p class="reponse"><a href="#exercice-27">Exercice 27.</a> <strong>1.</strong> \(3x-4y+1=0\). <strong>2.</strong> \(2x-3y-1{,}5=0\) (ou \(4x-6y-3=0\)). <strong>3.</strong> \(25x+10y-8=0\).</p>
+<p class="reponse"><a href="#exercice-28">Exercice 28.</a> Équations de droites : b, c, d, e, g, h.</p>
+<p class="reponse"><a href="#exercice-29">Exercice 29.</a> <strong>1.</strong> Faux : \(3x+3y+6=0\) équivaut à \(x+y+2=0\) ; le point \((1\pv1)\) est sur la première droite, pas sur la seconde (droites strictement parallèles). <strong>2.</strong> Vrai (on multiplie par \(-1\)).</p>
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> <strong>1.</strong> Oui pour les trois points. <strong>2.</strong> \(3x-y+10=0\) ; non (\(3\times5-5+10=20\)). <strong>3.</strong> \(x-3y+10=0\) ; non (\(10-21+10=-1\)).</p>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> Par exemple : a) \((2\pv-2)\) et \((-2\pv3)\) ; b) \((5\pv-1)\) et \((-4\pv-3)\) ; c) parallèle à l'axe des abscisses ; d) parallèle à l'axe des ordonnées ; e) \((0\pv0)\) et \((1\pv-1)\).</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> <strong>1.</strong> Les coordonnées de \(\vecteur{AB}\) et de \(\vecteur{AC}\), puis leur déterminant. <strong>2.</strong> \(d=8\times(-12)-6\times(-16)=0\) : <code>True</code>, les points sont alignés. <strong>3.</strong> \(d=-462\) : <code>False</code>, non alignés.</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> <strong>1.</strong> Il affiche les points de \(d\) dont les deux coordonnées sont des entiers compris entre \(0\) et \(100\). <strong>2.</strong> \(34\) lignes : \((1\pv1)\), \((4\pv3)\), …, \((100\pv67)\).</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> \(d_1\) : \(\coordp{-3}{2}\), pente \(-\frac23\). \(d_2\) : \(\coordp13\), pente \(3\). \(d_3\) : \(\coordp13\), pente \(3\). \(d_4\) : \(\coordp{2}{1}\), pente \(\frac12\).</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>1.</strong> \(y=\frac32x-1\). <strong>2.</strong> \(y=-6x+19\). <strong>3.</strong> \(y=-0{,}4x-2{,}2\).</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> \(d_1\) : \(2\) et \((0\pv5)\) ; \(d_2\) : \(4\) et \((0\pv7)\) ; \(d_3\) : \(-5\) et \((0\pv2)\) ; \(d_4\) : \(-4{,}5\) et \((0\pv2)\).</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> a) \(y=3x+4\) ; b) \(y=-1{,}5x-2\) ; c) \(y=-4x+3\) ; d) \(y=\frac54x+\frac74\) ; e) \(y=-6x+2\) ; f) \(y=\frac18x-\frac32\).</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> \((3)\).</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> \(B\) convient, mais pas \(A\) : \(5\times0-1=-1\neq1\).</p>
+<p class="reponse"><a href="#exercice-40">Exercice 40.</a> <strong>1.</strong> \(y=2x-5\) ; \(\coordp12\). <strong>2.</strong> \(y=\frac12x-5\) ; \((-10\pv-10)\). <strong>3.</strong> \(y=-\frac65x+\frac{17}5\) ; \(\frac{77}5\).</p>
+<p class="reponse"><a href="#exercice-41">Exercice 41.</a> Ordonnées à l'origine \(3\), \(5\), \(-4\), \(1\) ; on avance de \(1\) (ou de \(2\), de \(3\)) en abscisse et de la pente (multipliée par \(2\), par \(3\)) en ordonnée.</p>
+<p class="reponse"><a href="#exercice-42">Exercice 42.</a> Équation réduite \(y=\frac14x-1\). <strong>1.</strong> Vrai : \((0\pv-1)\). <strong>2.</strong> Faux : \((2\pv-0{,}5)\). <strong>3.</strong> Vrai : \(\left(-\frac43\pv-\frac43\right)\). <strong>4.</strong> Vrai : \(4y=x-4&lt;x\).</p>
+<p class="reponse"><a href="#exercice-43">Exercice 43.</a> <strong>1.</strong> Par exemple \(y=-5x\) et \(y=-5x+1\). <strong>2.</strong> Oui (strictement parallèles). <strong>3.</strong> Non : \(\det=-6\neq0\), elles sont sécantes.</p>
+<p class="reponse"><a href="#exercice-44">Exercice 44.</a> <strong>1.</strong> Strictement parallèles. <strong>2.</strong> Sécantes (\(\det=-29\)). <strong>3.</strong> Confondues (\(d_2\) s'obtient en multipliant \(d_1\) par \(\frac43\)). <strong>4.</strong> Strictement parallèles.</p>
+<p class="reponse"><a href="#exercice-45">Exercice 45.</a> <strong>1.</strong> \(x+y=0\) ; \(x+y+1=0\). <strong>2.</strong> \(x-3y-13=0\).</p>
+<p class="reponse"><a href="#exercice-46">Exercice 46.</a> <strong>1.</strong> \((1\pv1)\). <strong>2.</strong> \(y=2x-9\), \(y=-\frac12x+\frac72\) ; \((5\pv1)\). <strong>3.</strong> \(y=x\), \(y=\frac49x-\frac53\) ; \((-3\pv-3)\). <strong>4.</strong> \(y=-\frac16x-\frac{17}6\), \(y=\frac74x+\frac{27}4\) ; \((-5\pv-2)\).</p>
+<p class="reponse"><a href="#exercice-47">Exercice 47.</a> \(\{(AB),(CD)\}\) (pente \(-\frac12\)) ; \(\{(AC),(BD)\}\) (pente \(2\)) ; \(\{(AE),(DF)\}\) (pente \(0\)) ; \(\{(AF),(BC),(DE)\}\) (parallèles à l'axe des ordonnées) ; \(\{(BE),(CF)\}\) (pente \(\frac12\)) ; \(\{(BF),(CE)\}\) (pente \(-2\)) ; \((AD)\) et \((EF)\) seules.</p>
+<p class="reponse"><a href="#exercice-48">Exercice 48.</a> <strong>2.</strong> \(y=-4x+22\) et \(y=-2x+14\) ; enfant \(4\) €, adulte \(6\) €.</p>
+<p class="reponse"><a href="#exercice-49">Exercice 49.</a> \(x+y=28\) et \(x+2y=45\) : \(11\) dromadaires et \(17\) chameaux.</p>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

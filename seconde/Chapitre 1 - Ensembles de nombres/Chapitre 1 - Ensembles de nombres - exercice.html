@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Ensembles de nombres · Fiche d’exercices de seconde</title>
+<style>
+:root{--numero-sur-accent:#fff;color-scheme:light dark;--fond:#eaf0f5;--page:#fff;--texte:#182333;--liens:#194781;--bleu:#194582;--ligne:#afc2db;--badge:#194582;--encart:#f1f6fc;--sep:#dce4ed;--orange:#9b4508;--orange-fond:#fbf2e8;--nav:#dceaff;--nav-texte:#132f55}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.1rem/1.63 var(--police-chapitre)}main{max-width:57rem;margin:auto;background:var(--page);min-height:100vh;padding:clamp(.85rem,4vw,2.5rem)}
+.bandeau{border-radius:1rem;background:#173861;color:white;padding:clamp(1.15rem,4vw,2.35rem);font-family:var(--police-chapitre)}.niveau{font-size:.85rem;margin:0;color:#d7e9ff;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(1.75rem,5vw,3.05rem);line-height:1.13;margin:.35rem 0 1.15rem;letter-spacing:-.035em}.actions{display:flex;flex-wrap:wrap;gap:.55rem}.actions a{display:inline-flex;align-items:center;padding:.47rem .78rem;min-height:2.75rem;background:var(--nav);color:var(--nav-texte);text-decoration:none;border:1px solid transparent;border-radius:.52rem;font-size:.9rem;font-weight:720;line-height:1.25}.actions a:hover{background:white;border-color:#8bb7e8}.actions a.pdf{background:transparent;color:white;border-color:#9bb9de}.actions a.pdf:hover{background:#244e7f}
+a{color:var(--liens)}a:focus-visible{outline:3px solid #b96317;outline-offset:3px}
+.partie{--accent:var(--bleu);margin-top:1.85rem}.autonomie{--accent:#13676a}.plus-loin{--accent:var(--orange)}.reponses{--accent:#65478a}
+h2,h3,h4{font-family:var(--police-chapitre);line-height:1.25;scroll-margin-top:1rem}h2{color:var(--accent);border-bottom:3px solid currentColor;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;font-size:clamp(1.27rem,3vw,1.75rem);margin:0 0 1.15rem}h2 span:first-child{background:var(--accent);color:white;border-radius:.33rem;padding:.25rem .53rem;font-size:.8em;color:var(--numero-sur-accent)}
+h3{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .6rem;font-size:1.12rem;color:var(--bleu);margin:0 0 .58rem}.numero,.activite h3 span{background:var(--badge);color:white;border-radius:.26rem;padding:.22rem .47rem;font-size:.85em}.rocket{color:var(--orange);font-size:.8em;letter-spacing:.13em}
+.activite h3,.activite h4{color:var(--orange)}.activite h3 span{background:#a3480c}.activite h4{font-size:1.03rem;margin:1.05rem 0 .35rem}.exercice,.activite{padding:1rem 0;border-bottom:1px solid var(--sep);scroll-margin-top:1rem}.activite{padding-top:.35rem}
+.renvoi{background:color-mix(in srgb,var(--accent-cours) 8%,var(--page));border:1px solid color-mix(in srgb,var(--accent-cours) 35%,var(--page));border-left:.25rem solid var(--accent-cours);padding:.55rem .82rem;margin:1rem 0 .4rem;border-radius:.42rem}.renvoi strong{font:750 .92rem/1.2 var(--police-chapitre);color:var(--accent-cours)}.renvoi div{font-size:1rem}.renvoi span{white-space:normal}
+ol,ul{margin:.48rem 0 .55rem;padding-inline-start:1.65em}li+li{margin-top:.3rem}.tasks{display:grid;grid-template-columns:repeat(var(--colonnes,1),minmax(0,1fr));gap:.35rem 1.45rem}.tasks li+li{margin:0}.tasks .large{grid-column:1/-1}.figure{margin:.8rem auto;max-width:min(var(--figure-width),100%);text-align:center}.figure img,.figure svg{display:block;width:100%;height:auto;background:#fff;border-radius:.3rem}.figures{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.35rem}.figures .figure{margin:.6rem 0;max-width:min(var(--figure-width),46%)}.definitions{position:absolute;width:0;height:0;overflow:hidden}
+.math-display{overflow-x:auto}mjx-container[jax="SVG"]:not([display]){display:inline-block;max-width:100%}mjx-container[jax="SVG"]:not([display])>svg{max-width:100%;height:auto}.reponse{margin:.55rem 0}.reponse a{font:750 .91rem var(--police-chapitre)}.credits{font: .86rem/1.5 var(--police-chapitre);border-top:1px solid var(--sep);padding-top:1rem;margin-top:1.5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+@media(max-width:38rem){.tasks{grid-template-columns:repeat(min(var(--colonnes,1),2),minmax(0,1fr))}.actions a{font-size:.85rem}body{font-size:1.02rem}}
+@media(max-width:29rem){.tasks{display:block}.tasks li+li{margin-top:.3rem}}
+
+:root[data-theme="sombre"]{--numero-sur-accent:#152338;color-scheme:dark;--fond:#131a25;--page:#1a2330;--texte:#edf2fa;--liens:#a9cefb;--bleu:#a7cdfc;--ligne:#4c637e;--badge:#254e81;--encart:#233247;--sep:#36455a;--orange:#ffb77f}
+[data-theme="sombre"] .autonomie{--accent:#80cbd0}
+[data-theme="sombre"] .reponses{--accent:#c8b1ee}
+:root[data-theme="clair"]{color-scheme:light}
+.bandeau{padding:clamp(.65rem,2.2vw,1.3rem) clamp(.8rem,3vw,1.55rem)}
+.bandeau h1{font-size:clamp(1.35rem,4vw,2.35rem);margin:.18rem 0 .55rem}
+.actions button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;padding:.44rem .68rem;border:1px solid #9bb9de;border-radius:.52rem;background:#244e7f;color:white;font-family:var(--police-chapitre);font-size:.9rem;font-weight:720;line-height:1.25}
+.actions button:hover{background:#32639b}
+.actions button[aria-pressed="true"]{background:#dceaff;color:#132f55;border-color:#dceaff;box-shadow:inset 0 0 0 2px #32639b}
+.actions button:focus-visible{outline:3px solid #ffd090;outline-offset:3px}
+@media(max-width:38rem){.bandeau .niveau{font-size:.7rem;letter-spacing:.04em}.actions{gap:.32rem}.actions a,.actions button{padding:.32rem .48rem;font-size:.79rem;min-height:2.35rem}}
+@media print{body,main{background:white;color:black}.bandeau{background:white;color:#172c4a;padding:0}.niveau{color:#172c4a}.actions{display:none}.figures,.figure,h3,h2{break-inside:avoid}h2,h3{break-after:avoid}}
+
+.indices { margin-top: .8rem; font-size: .98rem; }
+.indices details { border: 1px solid var(--ligne); border-radius: .48rem; background: var(--encart); }
+.indices summary { cursor: pointer; padding: .43rem .7rem; color: var(--bleu); font: 650 .88rem/1.4 var(--police-chapitre); }
+.indice-contenu { padding: 0 .55rem .5rem; }
+.indice-contenu > p { margin: .15rem .15rem .4rem; }
+.indice-contenu details { background: var(--page); }
+.sommaire .sommaire-numero { border-radius: .33rem; color: var(--numero-sur-accent); }
+.actions .lien-cours { background: #f2e0f7; color: var(--couleur-cours); }
+.actions .lien-cours:hover { background: #fff; border-color: #f2e0f7; }
+.renvoi a { display: inline-flex; align-items: center; gap: .55rem; margin-top: .35rem; min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid color-mix(in srgb, var(--accent-cours) 50%, var(--page)); border-radius: .5rem; background: var(--page); color: var(--accent-cours); font-weight: 700; }
+.renvoi a:hover { border-color: var(--accent-cours); background: color-mix(in srgb, var(--accent-cours) 13%, var(--page)); }
+.renvoi-icone { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; flex: none; border-radius: .25rem; background: var(--accent-cours); color: var(--page); text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<style>
+.contenu-chapitre { min-width: 0; }
+.partie { scroll-margin-top: 1rem; }
+.math-display { overflow-x: auto; }
+.tableau { overflow-x: auto; margin-block: .8rem; }
+.tableau table { border-collapse: collapse; margin-inline: auto; }
+.tableau :is(th, td) { border: 1px solid var(--ligne); padding: .35rem .6rem; text-align: center; }
+.tableau th { background: color-mix(in srgb, var(--bleu) 9%, var(--page)); }
+figure { margin: .85rem auto; text-align: center; }
+.diagramme { max-width: 100%; height: auto; background: #fff; border-radius: .25rem; vertical-align: middle; }
+ol ol:not(.tasks) { list-style-type: lower-alpha; }
+figcaption { margin-top: .35rem; font-size: .92rem; }
+.petites-capitales { font-variant: small-caps; }
+.difficulte { font-size: .75em; color: var(--orange, currentColor); }
+.grille-memo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grille-memo > * { min-width: 0; }
+@media (max-width: 42rem) { .grille-memo { display: block; } }
+
+.bandeau .titre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.bandeau .titre img { width: clamp(4rem, 15vw, 9rem); height: auto; }
+.actions .lien-cours { gap: .4rem; }
+.indices { display: grid; gap: .35rem; }
+.activite-supports { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 1rem; }
+@media (max-width: 34rem) { .activite-supports { display: block; } }
+.tasks[type="a"] > li::marker, ol ol:not(.tasks) > li::marker { content: counter(list-item, lower-alpha) ") "; }
+.indice-contenu p { padding: 0 .15rem; }
+@media (max-width: 38rem) { .bandeau .titre img { display: none; } }
+</style>
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      degres: '{}^\\circ',
+      pv: '\\,;\\,',
+      Intff: ['\\left[#1\\pv #2\\right]', 2],
+      Intfo: ['\\left[#1\\pv #2\\right[', 2],
+      Intof: ['\\left]#1\\pv #2\\right]', 2],
+      Intoo: ['\\left]#1\\pv #2\\right[', 2]
+    }
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/renvois.css">
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div>
+      <p class="niveau">Seconde · Chapitre 1 · <strong>Fiche d’exercices</strong></p>
+      <h1>Ensembles de nombres</h1>
+    </div>
+    <img src="figures-cours/ensembles-bandeau.svg" width="170" alt="Ensembles emboîtés de ℕ à ℝ">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <span aria-hidden="true">↗</span></a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Sommaire</span>
+    </summary>
+    <ol>
+<li><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie" id="au-fil-du-cours">
+<h2><span class="sommaire-numero">1</span> Au fil du cours</h2>
+
+<article class="activite" id="activite-1">
+<h3><span class="numero">Activité 1</span> Le zoo des ensembles</h3>
+<div class="enonce">
+<p>Voici à gauche une liste d'animaux, chacun identifié par un prénom.</p>
+<div class="activite-supports"><div class="tableau"><table>
+<thead>
+<tr><th scope="col"><strong>Espèce</strong></th><th scope="col"><strong>Prénom</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>Chien</td><td>Colbert</td></tr>
+<tr><td>Chien</td><td>Céline</td></tr>
+<tr><td>Loup</td><td>Ludovic</td></tr>
+<tr><td>Jaguar</td><td>Jacqueline</td></tr>
+<tr><td>Chat</td><td>Charles</td></tr>
+<tr><td>Tigre</td><td>Thierry</td></tr>
+<tr><td>Vache</td><td>Valérie</td></tr>
+<tr><td>Mouton</td><td>Morris</td></tr>
+</tbody>
+</table></div><figure><img class="diagramme" src="figures-exercices/zoo.svg" width="348" alt="Diagramme ANIMAUX, DOMESTIQUÉS et CHIENS où Colbert est déjà placé"></figure></div>
+<ol>
+<li><p>Écrire le prénom de chaque animal dans la bonne zone du diagramme ci-dessus (appelé
+  <em>diagramme de Venn</em>). DOMESTIQUÉS désigne l'ensemble des animaux domestiqués par l'Homme.</p></li>
+<li><p>Hachurer au crayon la zone du diagramme qui correspond à l'ensemble des animaux sauvages.</p></li>
+<li><p>Colbert est un chien. On dit que Colbert <strong>appartient</strong> à l'ensemble CHIENS, ce qui se note
+  Colbert \(\in\) CHIENS. Compléter le tableau ci-dessous.</p>
+<div class="tableau"><table>
+<thead>
+<tr><th scope="col"><strong>Phrase en français</strong></th><th scope="col"><strong>Notation mathématique</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>Colbert appartient à l'ensemble CHIENS.</td><td>Colbert \(\in\) CHIENS</td></tr>
+<tr><td>Valérie appartient …</td><td></td></tr>
+<tr><td></td><td>Valérie \(\notin\) CHIENS</td></tr>
+</tbody>
+</table></div></li>
+<li><p>Cocher les cases qui conviennent : une croix signifie que l'animal appartient à l'ensemble.</p>
+<div class="tableau"><table>
+<thead>
+<tr><th scope="col"></th><th scope="col">ANIMAUX</th><th scope="col">DOMESTIQUÉS</th><th scope="col">CHIENS</th></tr>
+</thead>
+<tbody>
+<tr><td>Colbert</td><td></td><td></td><td></td></tr>
+<tr><td>Valérie</td><td></td><td></td><td></td></tr>
+<tr><td>Ludovic</td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div></li>
+<li><p>Tous les chiens sont des animaux domestiques. On dit que l'ensemble CHIENS est <strong>inclus</strong>
+  dans l'ensemble DOMESTIQUÉS, et on note CHIENS \(\subset\) DOMESTIQUÉS. Compléter le tableau ci-dessous.</p>
+<div class="tableau"><table>
+<tbody>
+<tr><td>CHIENS est inclus dans l'ensemble DOMESTIQUÉS.</td><td>CHIENS \(\subset\) DOMESTIQUÉS</td></tr>
+<tr><td>DOMESTIQUÉS est inclus …</td><td></td></tr>
+</tbody>
+</table></div></li>
+<li><p>L'ensemble CHIENS est inclus dans l'ensemble DOMESTIQUÉS, lui-même inclus dans l'ensemble
+  ANIMAUX. Écrire cette phrase en notation mathématique.</p></li>
+</ol>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#ensembles" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#encadrement" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1">
+<h3><span class="numero">Exercice 1</span></h3>
+<div class="enonce">
+<p>On considère la fonction \(f\) définie sur \(\mathbb{R}\) par
+</p><div class="math-display">\[f(x)=x^2+2x-1.\]</div><p>
+Calculer \(f\big(\sqrt3\big)\) et \(f(\pi)\). En donner un encadrement à \(10^{-3}\) près.</p>
+</div>
+<aside class="indices" aria-label="Indices de l’exercice 1">
+<details>
+<summary>Indice 1 sur 2</summary>
+<div class="indice-contenu">
+<p>Remplace \(x\) par chacun des deux nombres dans les trois termes de l’expression de \(f(x)\). Pour \(\sqrt3\), simplifie le carré avant de poursuivre. Pour \(\pi\), conserve les termes en \(\pi\) jusqu’au calcul approché.</p>
+<details>
+<summary>Indice 2 sur 2</summary>
+<div class="indice-contenu">
+<p>À partir de la valeur affichée, cherche deux millièmes consécutifs qui encadrent chaque résultat.</p>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</article>
+<article class="exercice" id="exercice-2">
+<h3><span class="numero">Exercice 2</span></h3>
+<div class="enonce">
+<ol>
+<li><p>Donner un encadrement à \(10^{-2}\) près de l'aire d'un disque de rayon \(2{,}5\) cm.</p></li>
+<li><p>Donner un encadrement puis une valeur approchée à \(10^{-3}\) près du volume d'un cône
+  de \(2\) cm de rayon et de \(3\) cm de hauteur.</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-3">
+<h3><span class="numero">Exercice 3</span></h3>
+<div class="enonce">
+<p>L'aire d'un carré est \(300\) cm\(^2\). Quelle est la mesure, en cm, de son côté ?
+Arrondir au mm près.</p>
+</div>
+</article>
+<article class="exercice" id="exercice-4">
+<h3><span class="numero">Exercice 4</span></h3>
+<div class="enonce">
+<p>Donner un encadrement de \(\dfrac{13}{7}\) :</p>
+<ol>
+<li><p>à \(10^{-1}\) près ;</p></li>
+<li><p>à \(10^{-2}\) près ;</p></li>
+<li><p>à \(10^{-3}\) près.</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-5">
+<h3><span class="numero">Exercice 5</span> Loi d'Ohm</h3>
+<div class="enonce">
+<p>La loi d'Ohm indique que la tension \(U\) (en volt) aux bornes d'une résistance est
+proportionnelle à l'intensité \(I\) (en ampère) du courant qui la traverse, selon la formule
+\(U=RI\), où \(R\) est la valeur de la résistance (en ohm).</p>
+<p>Une résistance de \(38\) ohms est traversée par un courant de \(3{,}2\) mA (milliampères).
+Quelle est la tension aux bornes de cette résistance ? Arrondir au mV près.</p>
+</div>
+</article>
+<article class="exercice" id="exercice-6">
+<h3><span class="numero">Exercice 6</span> Un jeu</h3>
+<div class="enonce">
+<p>Une grande surface organise un jeu et donne à ses clients des jetons à introduire dans une
+machine pour obtenir un éventuel lot. La machine a été paramétrée pour que, chaque jour,
+\(1{,}5\) % des joueurs gagnent un lot. Ce samedi, \(5\,319\) clients ont joué.
+Combien de clients ont gagné un lot ?</p>
+</div>
+</article>
+<article class="exercice" id="exercice-7">
+<h3><span class="numero">Exercice 7</span></h3>
+<div class="enonce">
+<p>Lire l'abscisse de chaque point placé sur la droite des réels.</p>
+<figure><img class="diagramme" src="figures-exercices/graduations-decimales.svg" width="245" alt="Droite graduée avec les points C, D, A et B"></figure>
+</div>
+</article>
+<article class="exercice" id="exercice-8">
+<h3><span class="numero">Exercice 8</span></h3>
+<div class="enonce">
+<p>Lire l'abscisse de chaque point placé sur la droite des réels.</p>
+<figure><img class="diagramme" src="figures-exercices/graduations-fractions.svg" width="262" alt="Droite graduée avec les points N, M, J, L et K"></figure>
+</div>
+</article>
+<article class="exercice" id="exercice-9">
+<h3><span class="numero">Exercice 9</span> QCM de révision</h3>
+<div class="enonce">
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>\(\dfrac23+\dfrac14\) est égal à :</p>
+<p>  <strong>a)</strong> \(\dfrac37\)  <strong>b)</strong> \(\dfrac{11}{12}\)  <strong>c)</strong> \(\dfrac8{12}+\dfrac3{12}\)</p></li>
+<li><p>\(\dfrac35\times\dfrac{10}9\) est égal à :</p>
+<p>  <strong>a)</strong> \(\dfrac23\)  <strong>b)</strong> \(\dfrac{30}{45}\)  <strong>c)</strong> \(\dfrac{13}{14}\)</p></li>
+<li><p>\(\dfrac23\div\dfrac49\) est égal à :</p>
+<p>  <strong>a)</strong> \(\dfrac8{27}\)  <strong>b)</strong> \(\dfrac32\)  <strong>c)</strong> \(\dfrac{18}{12}\)</p></li>
+<li><p>\(10^{-3}\) est égal à :</p>
+<p>  <strong>a)</strong> \(-1\,000\)  <strong>b)</strong> \(0{,}001\)  <strong>c)</strong> \(\dfrac1{1\,000}\)</p></li>
+<li><p>\(2^3\times2^4\) est égal à :</p>
+<p>  <strong>a)</strong> \(2^7\)  <strong>b)</strong> \(2^{12}\)  <strong>c)</strong> \(4^7\)</p></li>
+<li><p>\(-3^2\) est égal à :</p>
+<p>  <strong>a)</strong> \(9\)  <strong>b)</strong> \(-9\)  <strong>c)</strong> \(-6\)</p></li>
+<li><p>\(5-2\times(-3)\) est égal à :</p>
+<p>  <strong>a)</strong> \(-9\)  <strong>b)</strong> \(11\)  <strong>c)</strong> \(-1\)</p></li>
+<li><p>Le nombre \(\dfrac{12}4\) appartient à :</p>
+<p>  <strong>a)</strong> \(\mathbb{N}\)  <strong>b)</strong> \(\mathbb{Z}\)  <strong>c)</strong> \(\mathbb{D}\)</p></li>
+<li><p>L'arrondi à \(10^{-2}\) près de \(2{,}3478\) est :</p>
+<p>  <strong>a)</strong> \(2{,}34\)  <strong>b)</strong> \(2{,}35\)  <strong>c)</strong> \(2{,}3\)</p></li>
+<li><p>Le nombre \(-\dfrac72\) :</p>
+<p>  <strong>a)</strong> est un entier relatif  <strong>b)</strong> est décimal  <strong>c)</strong> vérifie \(-4&lt;-\dfrac72&lt;-3\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-10">
+<h3><span class="numero">Exercice 10</span></h3>
+<div class="enonce">
+<p>Compléter les pointillés avec le symbole \(\in\) ou \(\notin\).</p>
+<ol class="tasks" type="a" style="--colonnes:3">
+<li><p>\(-13\ldots\mathbb{N}\)</p></li>
+<li><p>\(2{,}5\ldots\mathbb{Q}\)</p></li>
+<li><p>\(\sqrt{100}\ldots\mathbb{N}\)</p></li>
+<li><p>\(\dfrac23\ldots\mathbb{D}\)</p></li>
+<li><p>\(\sqrt3\ldots\mathbb{Q}\)</p></li>
+<li><p>\(\dfrac{\pi}{3}\ldots\mathbb{Q}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-11">
+<h3><span class="numero">Exercice 11</span></h3>
+<div class="enonce">
+<p>Compléter les pointillés avec le symbole \(\in\) ou \(\notin\).</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\dfrac13\ldots\mathbb{D}\)</p></li>
+<li><p>\(\dfrac34\ldots\mathbb{D}\)</p></li>
+<li><p>\(-3{,}4\ldots\mathbb{Z}\)</p></li>
+<li><p>\(\dfrac{84}{14}\ldots\mathbb{N}\)</p></li>
+<li><p>\(-\dfrac{12}{\sqrt{100}}\ldots\mathbb{D}\)</p></li>
+<li><p>\(\dfrac{\pi+1}{\pi+2}\ldots\mathbb{R}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-12">
+<h3><span class="numero">Exercice 12</span></h3>
+<div class="enonce">
+<p>Reproduire le tableau et mettre une croix dans la case lorsque le nombre appartient à
+l'ensemble.</p>
+<div class="tableau"><table>
+<thead>
+<tr><th scope="col"></th><th scope="col">\(\mathbb{N}\)</th><th scope="col">\(\mathbb{Z}\)</th><th scope="col">\(\mathbb{D}\)</th><th scope="col">\(\mathbb{Q}\)</th><th scope="col">\(\mathbb{R}\)</th></tr>
+</thead>
+<tbody>
+<tr><td>\(-123\)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>\(\sqrt7\)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>\(\dfrac35\)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>\(\dfrac57\)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>\(10^8\)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>\(-2{,}3\)</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+</div>
+</article>
+<article class="exercice" id="exercice-13">
+<h3><span class="numero">Exercice 13</span></h3>
+<div class="enonce">
+<p>Donner, si possible :</p>
+<ol>
+<li><p>un entier qui n'est pas naturel ;</p></li>
+<li><p>un décimal qui n'est pas rationnel ;</p></li>
+<li><p>un rationnel qui n'est pas décimal ;</p></li>
+<li><p>un irrationnel ;</p></li>
+<li><p>un réel qui n'est pas décimal.</p></li>
+</ol>
+</div>
+<aside class="indices" aria-label="Indices de l’exercice 13">
+<details>
+<summary>Indice 1 sur 3</summary>
+<div class="indice-contenu">
+<p>Repars de la chaîne \(\mathbb N\subset\mathbb Z\subset\mathbb D\subset\mathbb Q\subset\mathbb R\). Repère l’ensemble demandé et celui qu’il faut éviter.</p>
+<details>
+<summary>Indice 2 sur 3</summary>
+<div class="indice-contenu">
+<p>Pour chercher un exemple, essaie un entier négatif, un quotient à écriture décimale illimitée ou un irrationnel connu. Vérifie les deux conditions sur le nombre choisi.</p>
+<details>
+<summary>Indice 3 sur 3</summary>
+<div class="indice-contenu">
+<p>Si l’ensemble demandé est entièrement inclus dans celui qu’il faudrait éviter, explique ce que cela implique pour chacun de ses éléments.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</article>
+<article class="exercice" id="exercice-14">
+<h3><span class="numero">Exercice 14</span> Vrai ou faux ?</h3>
+<div class="enonce">
+<p>Pour chaque affirmation, dire si elle est vraie ou fausse. Justifier la réponse.</p>
+<ol>
+<li><p>Si \(a\in\mathbb{Z}\), alors \(a\in\mathbb{Q}\).</p></li>
+<li><p>L'opposé d'un entier relatif est un entier naturel.</p></li>
+<li><p>L'inverse d'un entier non nul est un décimal.</p></li>
+<li><p>La racine carrée d'un entier naturel est un irrationnel.</p></li>
+</ol>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#irrationalite" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#intervalles" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-15">
+<h3><span class="numero">Exercice 15</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter sur une droite graduée et écrire sous la forme d'un intervalle
+l'ensemble des réels \(x\) vérifiant la condition.</p>
+<ol>
+<li><p>\(x\) est un réel supérieur ou égal à \(10\).</p></li>
+<li><p>\(x\) est un réel strictement positif.</p></li>
+<li><p>\(x\) est un réel compris entre \(-5\) exclu et \(7\) inclus.</p></li>
+<li><p>\(x\) est un réel strictement inférieur à \(2\).</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-16">
+<h3><span class="numero">Exercice 16</span></h3>
+<div class="enonce">
+<p>Reproduire et compléter le tableau suivant.</p>
+<div class="tableau"><table>
+<thead>
+<tr><th scope="col"><strong>Inégalité</strong></th><th scope="col"><strong>Représentation</strong></th><th scope="col"><strong>Intervalle</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>\(-3\leqslant x\leqslant1\)</td><td><img class="diagramme" src="figures-exercices/droite-vierge.svg" width="116" alt="Droite graduée avec 0 et 1"></td><td></td></tr>
+<tr><td></td><td><img class="diagramme" src="figures-exercices/droite-vierge.svg" width="116" alt="Droite graduée avec 0 et 1"></td><td>\(x\in\Intoo{0{,}5}{3}\)</td></tr>
+<tr><td></td><td><img class="diagramme" src="figures-exercices/droite-bornee.svg" width="116" alt="Zone entre −1 exclu et 2 inclus"></td><td></td></tr>
+<tr><td>\(x\geqslant0{,}5\)</td><td><img class="diagramme" src="figures-exercices/droite-vierge.svg" width="116" alt="Droite graduée avec 0 et 1"></td><td></td></tr>
+<tr><td></td><td><img class="diagramme" src="figures-exercices/droite-vierge.svg" width="116" alt="Droite graduée avec 0 et 1"></td><td>\(x\in\Intoo{-\infty}{3}\)</td></tr>
+<tr><td></td><td><img class="diagramme" src="figures-exercices/demi-droite.svg" width="116" alt="Zone à droite de −2,5 exclu"></td><td></td></tr>
+<tr><td>\(x\leqslant0\)</td><td><img class="diagramme" src="figures-exercices/droite-vierge.svg" width="116" alt="Droite graduée avec 0 et 1"></td><td></td></tr>
+</tbody>
+</table></div>
+</div>
+</article>
+<article class="exercice" id="exercice-17">
+<h3><span class="numero">Exercice 17</span></h3>
+<div class="enonce">
+<p>Représenter les intervalles \(I\) et \(J\) sur une même droite graduée, puis déterminer
+\(I\cap J\) et \(I\cup J\).</p>
+<ol>
+<li><p>\(I=\Intoo{3}{12}\) et \(J=\Intoo{6}{+\infty}\).</p></li>
+<li><p>\(I=\Intof{-\infty}{9}\) et \(J=\Intoo{5}{+\infty}\).</p></li>
+<li><p>\(I=\Intff{-2}{9}\) et \(J=\Intfo{9}{+\infty}\).</p></li>
+</ol>
+</div>
+<aside class="indices" aria-label="Indices de l’exercice 17">
+<details>
+<summary>Indice 1 sur 4</summary>
+<div class="indice-contenu">
+<p>Sur la même droite, trace \(I\) et \(J\) avec deux couleurs. Marque les bornes incluses et les bornes exclues.</p>
+<details>
+<summary>Indice 2 sur 4</summary>
+<div class="indice-contenu">
+<p>Pour \(I\cap J\), lis la zone couverte par les deux couleurs. Pour \(I\cup J\), lis tout ce qui est couvert par au moins une couleur.</p>
+<details>
+<summary>Indice 3 sur 4 · Question 3</summary>
+<div class="indice-contenu">
+<p>Dans le dernier cas, la seule abscisse qui pourrait être commune est \(9\). Lis les deux crochets et vérifie à quels intervalles elle appartient.</p>
+<details>
+<summary>Indice 4 sur 4 · Question 3</summary>
+<div class="indice-contenu">
+<p>Si un seul réel est commun aux deux intervalles, écris l’ensemble qui contient uniquement ce réel entre accolades.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</article>
+<article class="exercice" id="exercice-18">
+<h3><span class="numero">Exercice 18</span></h3>
+<div class="enonce">
+<p>Compléter les pointillés avec le symbole \(\in\) ou \(\notin\).</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(1{,}2\ldots\Intff{0}{6}\)</p></li>
+<li><p>\(-3\ldots\Intoo{-\infty}{-3{,}5}\)</p></li>
+<li><p>\(0{,}001\ldots\Intof{0}{1}\)</p></li>
+<li><p>\(2\ldots\Intoo{2}{+\infty}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-19">
+<h3><span class="numero">Exercice 19</span></h3>
+<div class="enonce">
+<p>Représenter sur la droite des réels et traduire à l'aide d'un intervalle l'ensemble des
+réels \(x\) tels que :</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(-1\leqslant x\leqslant1\)</p></li>
+<li><p>\(x&gt;3\)</p></li>
+<li><p>\(x\leqslant-5\)</p></li>
+<li><p>\(2&lt;x\leqslant6\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-20">
+<h3><span class="numero">Exercice 20</span> QCM de révision</h3>
+<div class="enonce">
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>\(ABC\) est rectangle en \(A\), avec \(AB=3\) cm et \(AC=4\) cm. Alors \(BC\) est égal à :</p>
+<p>  <strong>a)</strong> \(5\) cm  <strong>b)</strong> \(7\) cm  <strong>c)</strong> \(\sqrt{25}\) cm</p></li>
+<li><p>Un triangle a pour côtés \(4\) cm, \(5\) cm et \(6\) cm :</p>
+<p>  <strong>a)</strong> il est rectangle, car \(4^2+5^2=6^2\)  <strong>b)</strong> il n'est pas rectangle  <strong>c)</strong> on ne peut pas savoir</p></li>
+<li><p>\(30\,\%\) de \(60\) est égal à :</p>
+<p>  <strong>a)</strong> \(18\)  <strong>b)</strong> \(2\)  <strong>c)</strong> \(0{,}3\times60\)</p></li>
+<li><p>\(2(x+3)\) est égal à :</p>
+<p>  <strong>a)</strong> \(2x+3\)  <strong>b)</strong> \(2x+6\)  <strong>c)</strong> \(x+6\)</p></li>
+<li><p>La solution de l'équation \(3x-5=7\) est :</p>
+<p>  <strong>a)</strong> \(4\)  <strong>b)</strong> \(\dfrac23\)  <strong>c)</strong> \(\dfrac{12}3\)</p></li>
+<li><p>\(\sqrt{9+16}\) est égal à :</p>
+<p>  <strong>a)</strong> \(7\)  <strong>b)</strong> \(5\)  <strong>c)</strong> \(\sqrt9+\sqrt{16}\)</p></li>
+<li><p>Le nombre \(\sqrt2\) est :</p>
+<p>  <strong>a)</strong> rationnel  <strong>b)</strong> irrationnel  <strong>c)</strong> réel</p></li>
+<li><p>\(x\in\Intof{-1}{4}\) signifie que :</p>
+<p>  <strong>a)</strong> \(-1&lt;x\leqslant4\)  <strong>b)</strong> \(-1\leqslant x&lt;4\)  <strong>c)</strong> \(x&gt;-1\) et \(x\leqslant4\)</p></li>
+<li><p>\(\Intff{0}{3}\cup\Intff{2}{5}\) est égal à :</p>
+<p>  <strong>a)</strong> \(\Intff{2}{3}\)  <strong>b)</strong> \(\Intff{0}{5}\)  <strong>c)</strong> \(\varnothing\)</p></li>
+<li><p>Le nombre \(15\) :</p>
+<p>  <strong>a)</strong> est un multiple de \(5\)  <strong>b)</strong> est un diviseur de \(45\)  <strong>c)</strong> est un multiple de \(45\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-21">
+<h3><span class="numero">Exercice 21</span></h3>
+<div class="enonce">
+<p>Sur une droite graduée d'origine \(O\), on considère les points \(A\), \(B\) et \(M\) d'abscisses
+respectives \(-2\), \(3\) et \(x\), où \(x\) est un nombre réel.</p>
+<p>Dans chaque cas, traduire la condition donnée par l'appartenance de \(x\) à un intervalle.</p>
+<ol>
+<li><p>\(M\) appartient au segment \([AB]\).</p></li>
+<li><p>\(M\) appartient à la demi-droite d'origine \(A\) passant par \(B\).</p></li>
+<li><p>\(M\) appartient à la droite \((AB)\).</p></li>
+<li><p>\(M\) appartient au segment \([OB]\) et \(M\) est différent de \(B\).</p></li>
+<li><p>\(M\) appartient à la demi-droite d'origine \(B\) passant par \(A\), et \(M\) est différent de \(B\).</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-22">
+<h3><span class="numero">Exercice 22</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, traduire l'appartenance d'un réel \(x\) à la zone coloriée à l'aide
+d'inégalités, puis en utilisant des intervalles.</p>
+<p><strong>a)</strong>  <img class="diagramme" src="figures-exercices/zones-a.svg" width="192" alt="Deux zones marquées, avec les bornes −2, 3 et 5"></p>
+<p><strong>b)</strong>  <img class="diagramme" src="figures-exercices/zones-b.svg" width="192" alt="Deux zones marquées, avec les bornes −4, −3 et 1"></p>
+</div>
+</article>
+<article class="exercice" id="exercice-23">
+<h3><span class="numero">Exercice 23</span> Amplitude et centre</h3>
+<div class="enonce">
+<p>\(a\) et \(b\) sont deux nombres réels tels que \(a\leqslant b\). L'amplitude de l'intervalle
+\(\Intff{a}{b}\) est le réel \(\ell=b-a\) et son centre est le réel \(c=\dfrac{a+b}{2}\).</p>
+<ol>
+<li><p>Déterminer l'amplitude et le centre des intervalles suivants.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\Intff{-3}{2}\)</p></li>
+<li><p>\(\Intff{-\frac23}{\frac32}\)</p></li>
+<li class="large"><p>\(\Intff{1-\sqrt2}{1+\sqrt2}\)</p></li>
+</ol>
+</li>
+<li><p>Donner un intervalle d'amplitude \(10^{-2}\) contenant \(\sqrt7\).</p>
+</li>
+<li><p>Déterminer l'intervalle \(\Intff{a}{b}\) d'amplitude \(2\) et de centre \(0\).</p></li>
+<li><p>Déterminer l'intervalle de centre \(-1\) et d'amplitude \(3\).</p>
+</li>
+</ol>
+</div>
+<aside class="indices" aria-label="Indices de l’exercice 23">
+<details>
+<summary>Indice 1 sur 3 · Question 1</summary>
+<div class="indice-contenu">
+<p>Calcule séparément la différence des bornes et leur moyenne. Dans le dernier cas, repère les termes qui s’annulent.</p>
+<details>
+<summary>Indice 2 sur 3 · Question 2</summary>
+<div class="indice-contenu">
+<p>Cherche deux centièmes consécutifs de part et d’autre de \(\sqrt7\), puis vérifie leur différence.</p>
+<details>
+<summary>Indice 3 sur 3 · Questions 3 et 4</summary>
+<div class="indice-contenu">
+<p>Sur une droite, place le centre. À quelle distance du centre faut-il placer chacune des deux bornes si l’amplitude mesure la distance qui les sépare ?</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#valeur-absolue" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-24">
+<h3><span class="numero">Exercice 24</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, indiquer à quel intervalle appartient le réel \(x\).</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(|x-1|\leqslant5\)</p></li>
+<li><p>\(|x|&lt;3\)</p></li>
+<li><p>\(|x+2{,}3|&lt;4\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-25">
+<h3><span class="numero">Exercice 25</span> Vrai ou faux ?</h3>
+<div class="enonce">
+<p>Pour chaque affirmation, dire si elle est vraie ou fausse. Justifier.</p>
+<ol>
+<li><p>L'ensemble des réels \(x\) tels que \(-9&lt;x\leqslant4\) est l'intervalle \(\Intoo{-9}{4}\).</p></li>
+<li><p>\(x\in\Intoo{-\infty}{6}\) se traduit par \(x&lt;6\).</p></li>
+<li><p>\(-7{,}65\in\Intfo{-7{,}6}{-2}\).</p></li>
+<li><p>La distance entre \(\dfrac16\) et \(\dfrac38\) est \(\left|\dfrac16-\dfrac38\right|=\dfrac5{24}\).</p></li>
+<li><p>\(\Intoo{-5}{+\infty}\cup\Intof{-8}{-1}=\Intof{-5}{-1}\).</p></li>
+<li><p>On considère l'intervalle représenté ci-dessous.</p>
+<figure><img class="diagramme" src="figures-exercices/droite-vrai-faux.svg" width="202" alt="Intervalle fermé entre −3 et 13"></figure>
+<ol>
+<li><p>Le nombre \(-4\) appartient à cet intervalle.</p></li>
+<li><p>La distance entre \(-3\) et \(13\) est \(16\).</p></li>
+<li><p>Cet intervalle est centré en \(5\).</p></li>
+<li><p>Tous les réels \(x\) appartenant à cet intervalle vérifient \(|x-8|\leqslant5\).</p></li>
+</ol></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-26">
+<h3><span class="numero">Exercice 26</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter l'intervalle \(I\) sur une droite graduée et traduire la
+condition \(x\in I\) par une inégalité de la forme \(|x-a|\leqslant r\).</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(I=\Intff{-3}{3}\)</p></li>
+<li><p>\(I=\Intff{2}{6}\)</p></li>
+<li><p>\(I=\Intff{-1}{3}\)</p></li>
+</ol>
+</div>
+<aside class="indices" aria-label="Indices de l’exercice 26">
+<details>
+<summary>Indice 1 sur 2</summary>
+<div class="indice-contenu">
+<p>Trace l’intervalle et repère le point qui se trouve à égale distance des deux bornes. Ce point donne \(a\). Calcule \(r\) en prenant la moitié de la distance entre les bornes. Tu peux vérifier que \(a-r\) et \(a+r\) redonnent ces bornes.</p>
+<details>
+<summary>Indice 2 sur 2</summary>
+<div class="indice-contenu">
+<p>Lis \(|x-a|\) comme la distance entre \(x\) et \(a\). Pour \(x\) dans l’intervalle fermé, cette distance peut-elle être égale à \(r\) ?</p>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</article>
+<article class="exercice" id="exercice-27">
+<h3><span class="numero">Exercice 27</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter et déterminer l'ensemble des réels \(x\) tels que :</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(|x-2|&lt;3\)</p></li>
+<li><p>\(|x+5|\leqslant1\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-28">
+<h3><span class="numero">Exercice 28</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter sur la droite des réels et déterminer l'ensemble des nombres
+réels \(x\) tels que :</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(|x|=2\)</p></li>
+<li><p>\(|x-1|=3\)</p></li>
+<li><p>\(|x-2|\leqslant1\)</p></li>
+<li><p>\(|x+1|&lt;4\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-29">
+<h3><span class="numero">Exercice 29</span></h3>
+<div class="enonce">
+<p>Dans chaque cas, traduire la condition par une inégalité de la forme \(|x-a|\leqslant r\).</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(x\in\Intff{-5}{5}\)</p></li>
+<li><p>\(x\in\Intff{1}{3}\)</p></li>
+<li><p>\(x\in\Intff{-5}{-1}\)</p></li>
+<li><p>\(x\in\Intff{-\frac12}{\frac32}\)</p></li>
+</ol>
+</div>
+</article>
+</section>
+<section class="partie autonomie" id="autonomie">
+<h2><span class="sommaire-numero">2</span> Autonomie</h2>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#ensembles" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#encadrement" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-30">
+<h3><span class="numero">Exercice 30</span> Un nombre non décimal</h3>
+<div class="enonce">
+<p>Démontrer, par un raisonnement par l'absurde, que le nombre \(\dfrac19\) n'est pas un nombre
+décimal.</p>
+</div>
+<aside class="indices" aria-label="Indices de l’exercice 30">
+<details>
+<summary>Indice 1 sur 4</summary>
+<div class="indice-contenu">
+<p>Suppose que \(\frac19\) est décimal. Quelle écriture avec une puissance de \(10\) au dénominateur la définition fournit-elle ?</p>
+<details>
+<summary>Indice 2 sur 4</summary>
+<div class="indice-contenu">
+<p>Écris \(\frac19=\frac{a}{10^n}\) avec \(a\) entier et \(n\) naturel, puis fais un produit en croix.</p>
+<details>
+<summary>Indice 3 sur 4</summary>
+<div class="indice-contenu">
+<p>Dans l’égalité obtenue, repère le membre qui est un multiple de \(9\). Que devrait-on en déduire sur la divisibilité de l’autre membre par \(3\) ?</p>
+<details>
+<summary>Indice 4 sur 4</summary>
+<div class="indice-contenu">
+<p>Examine la somme des chiffres de \(10^n\) et applique le critère de divisibilité par \(3\).</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</article>
+<article class="exercice" id="exercice-31">
+<h3><span class="numero">Exercice 31</span> Nature d'un nombre</h3>
+<div class="enonce">
+<p>Déterminer le plus petit ensemble de nombres auquel appartient chacun des nombres suivants.</p>
+<ol class="tasks" type="a" style="--colonnes:3">
+<li><p>\(\dfrac{11}{50}\)</p></li>
+<li><p>\(\dfrac{85}{1\,500}\)</p></li>
+<li><p>\(\dfrac{\pi}{2}\)</p></li>
+<li><p>\(1-\sqrt4\)</p></li>
+<li><p>\(1-\sqrt5\)</p></li>
+<li><p>\(\dfrac{12}{6}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-32">
+<h3><span class="numero">Exercice 32</span></h3>
+<div class="enonce">
+<p>Compléter les pointillés avec le symbole \(\in\) ou \(\notin\).</p>
+<ol class="tasks" type="a" style="--colonnes:3">
+<li><p>\(-15{,}4\ldots\mathbb{Q}\)</p></li>
+<li><p>\(\dfrac1{\pi}\ldots\mathbb{R}\)</p></li>
+<li><p>\(-\sqrt4\ldots\mathbb{Z}\)</p></li>
+<li><p>\(\dfrac9{11}\ldots\mathbb{D}\)</p></li>
+<li><p>\(\dfrac{12}6\ldots\mathbb{N}\)</p></li>
+<li><p>\(\dfrac{\pi}2\ldots\mathbb{Q}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-33">
+<h3><span class="numero">Exercice 33</span> Encadrements</h3>
+<div class="enonce">
+<p>Pour chaque nombre, donner, à l'aide de la calculatrice, un encadrement décimal
+d'amplitude \(10^{-3}\), puis l'arrondi au millième.</p>
+<ol class="tasks" type="a" style="--colonnes:3">
+<li><p>\(\sqrt7\)</p></li>
+<li><p>\(-\dfrac73\)</p></li>
+<li><p>\(\pi^3\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-34">
+<h3><span class="numero">Exercice 34</span> L'encadrement d'Archimède</h3>
+<div class="enonce">
+<p>Vers \(250\) avant J.-C., le mathématicien grec Archimède démontre que
+</p><div class="math-display">\[\frac{223}{71}&lt;\pi&lt;\frac{22}{7}.\]</div>
+<ol>
+<li><p>Est-ce un encadrement décimal ?</p></li>
+<li><p>Déterminer l'amplitude de cet encadrement. Arrondir au millième.</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-35">
+<h3><span class="numero">Exercice 35</span> Triangle équilatéral</h3>
+<div class="enonce">
+<p>\(ABC\) est un triangle équilatéral de côté \(2\) cm et \(H\) est le milieu de \([BC]\).</p>
+<ol>
+<li><p>Calculer la valeur exacte de sa hauteur \(AH\), en cm, puis déterminer la nature de ce
+  nombre.</p></li>
+<li><p>Donner son arrondi au dixième.</p></li>
+</ol>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#irrationalite" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#intervalles" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-36">
+<h3><span class="numero">Exercice 36</span> Faux irrationnels</h3>
+<div class="enonce">
+<p>Dans chaque cas, expliquer pourquoi le nombre n'est pas irrationnel, puis préciser sa
+nature.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(\big(3-\sqrt2\big)\big(3+\sqrt2\big)\)</p></li>
+<li><p>\(\left(\dfrac{\sqrt2}{2}\right)^{\!2}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-37">
+<h3><span class="numero">Exercice 37</span> Avec un triangle <span class="difficulte" aria-label="Difficulté"> 🚀</span></h3>
+<div class="enonce">
+<p>On veut démontrer autrement que \(\sqrt2\) est irrationnel. On suppose, par l'absurde, que
+\(\sqrt2=\dfrac ab\), avec \(\dfrac ab\) irréductible, c'est-à-dire \(a\) et \(b\) entiers naturels
+non nuls les plus petits possibles.</p>
+<ol>
+<li><ol>
+<li><p>Un triangle est rectangle isocèle et les côtés de son angle droit mesurent \(1\).
+    Démontrer que son hypoténuse mesure \(\sqrt2\), c'est-à-dire \(\dfrac ab\).</p></li>
+<li><p>On multiplie toutes les longueurs de ce triangle par \(b\) : on obtient le triangle
+    \(ABC\) rectangle isocèle en \(B\) ci-dessous. Quelle est la longueur de \(AC\) ?</p>
+<figure><img class="diagramme" src="figures-exercices/triangle-abc.svg" width="180" alt="Triangle rectangle isocèle de côtés 1 et 1, puis triangle ABC obtenu par agrandissement de rapport b"></figure></li>
+</ol>
+<p>  Par définition de \(a\) et \(b\), \(ABC\) est donc le plus petit triangle rectangle isocèle dont
+  tous les côtés sont des entiers.</p></li>
+<li><p>L'arc de cercle de centre \(A\) et de rayon \(AB\) coupe \([AC]\) en \(D\).
+  La perpendiculaire à \((AC)\) passant par \(D\) coupe \([BC]\) en \(E\) (figure ci-dessous).</p>
+<figure><img class="diagramme" src="figures-exercices/triangle-dec.svg" width="128" alt="Construction des points D et E dans le triangle ABC"></figure>
+<ol>
+<li><p>Exprimer \(DC\) en fonction de \(a\) et \(b\).</p></li>
+<li><p>Démontrer que le triangle \(DEC\) est rectangle isocèle en \(D\). En déduire \(DE\) en
+    fonction de \(a\) et \(b\).</p>
+<aside class="indices" aria-label="Aide pour la question 2 b) de l’exercice 37">
+<details>
+<summary>Indice · Question 2 b)</summary>
+<div class="indice-contenu"><p>Observe l’angle en \(C\). Les demi-droites \([CD)\) et \([CE)\) suivent les côtés du grand triangle. Quel angle du grand triangle retrouves-tu ?</p></div>
+</details>
+</aside>
+</li>
+<li><p>Démontrer que \(BE=DE\).</p>
+<p>    <em>Indication : on pourra utiliser les triangles rectangles \(ABE\) et \(ADE\).</em></p>
+<aside class="indices" aria-label="Aide pour la question 2 c) de l’exercice 37">
+<details>
+<summary>Indice · Question 2 c)</summary>
+<div class="indice-contenu"><p>Dans les deux triangles rectangles, repère l’hypoténuse commune. Puis utilise la construction de \(D\) pour comparer un côté de chaque triangle.</p></div>
+</details>
+</aside>
+</li>
+<li><p>En déduire \(BE\), puis \(EC\), en fonction de \(a\) et \(b\).</p></li>
+</ol></li>
+<li><p>Trouver une absurdité et conclure.</p>
+<aside class="indices" aria-label="Aide pour la question 3 de l’exercice 37">
+<details>
+<summary>Indice · Question 3</summary>
+<div class="indice-contenu"><p>Reprends les expressions de \(DE\), \(DC\) et \(EC\). Que peux-tu dire de ces trois longueurs et comment la taille de \(DEC\) se compare-t-elle à celle de \(ABC\) ?</p></div>
+</details>
+</aside>
+</li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-38">
+<h3><span class="numero">Exercice 38</span> Des inégalités aux intervalles</h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter sur une droite graduée l'ensemble auquel appartient le nombre
+réel \(x\), puis écrire cet ensemble à l'aide d'un intervalle ou d'une réunion d'intervalles.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(x&lt;-6\)</p></li>
+<li><p>\(3&lt;x\leqslant7\)</p></li>
+<li class="large"><p>\(x&lt;0\) ou \(x\geqslant1\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-39">
+<h3><span class="numero">Exercice 39</span> Des phrases aux intervalles</h3>
+<div class="enonce">
+<p>Dans chaque cas, écrire à l'aide d'un ou de plusieurs intervalles l'ensemble des nombres
+réels :</p>
+<ol>
+<li><p>supérieurs ou égaux à \(8\) ;</p></li>
+<li><p>positifs ou nuls ;</p></li>
+<li><p>strictement inférieurs à \(-4\) ;</p></li>
+<li><p>strictement compris entre \(-\pi\) et \(2\pi\) ;</p></li>
+<li><p>strictement inférieurs à \(5\) ou strictement supérieurs à \(10\).</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-40">
+<h3><span class="numero">Exercice 40</span> Intersection et réunion</h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter les intervalles \(I\) et \(J\) sur une même droite graduée, puis
+déterminer \(I\cap J\) et \(I\cup J\).</p>
+<ol>
+<li><p>\(I=\Intoo{-2}{3}\) et \(J=\Intfo{-3}{2}\).</p></li>
+<li><p>\(I=\Intoo{0}{+\infty}\) et \(J=\Intof{-2}{4}\).</p></li>
+<li><p>\(I=\Intff{-10}{5}\) et \(J=\Intof{5}{8}\).</p></li>
+<li><p>\(I=\Intff{2}{9}\) et \(J=\Intoo{-7}{0}\).</p></li>
+</ol>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html#valeur-absolue" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-41">
+<h3><span class="numero">Exercice 41</span> Distances</h3>
+<div class="enonce">
+<p>Dans chaque cas, calculer la distance entre les deux nombres réels.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(-5\) et \(10\)</p></li>
+<li><p>\(-2\sqrt2\) et \(-\sqrt{12}\)</p></li>
+<li><p>\(-\pi\) et \(4\pi\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-42">
+<h3><span class="numero">Exercice 42</span> Vers les intervalles</h3>
+<div class="enonce">
+<p>Dans chaque cas, représenter sur une droite graduée l'ensemble des réels \(x\) qui vérifient
+la condition, puis écrire cet ensemble à l'aide d'intervalles si possible.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(|x-3|=4{,}5\)</p></li>
+<li><p>\(|x-5|\leqslant4\)</p></li>
+<li><p>\(|x+1|&lt;3\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-43">
+<h3><span class="numero">Exercice 43</span> Vers la valeur absolue</h3>
+<div class="enonce">
+<p>Dans chaque cas, utiliser la notation valeur absolue pour traduire l'appartenance du réel
+\(x\) à l'ensemble donné.</p>
+<ol class="tasks" type="a" style="--colonnes:2">
+<li><p>\(x\in\Intff{-1}{7}\)</p></li>
+<li><p>\(x\in\Intoo{-10}{11}\)</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-44">
+<h3><span class="numero">Exercice 44</span> La famille Muller</h3>
+<div class="enonce">
+<p>Dans la famille Muller, le père mesure \(1{,}77\) m. Le plus jeune, Rafaël, mesure \(1{,}40\) m.
+L'aînée, Allison, mesure \(1{,}81\) m.</p>
+<ol>
+<li><p>Quels sont les écarts de taille entre le père et chacun de ses deux enfants ?</p></li>
+<li><p>On note \(x\) la taille, en m, de la mère. On sait que
+  </p><div class="math-display">\[|x-1{,}81|=|x-1{,}4|.\]</div><p>
+  Interpréter cette égalité en termes de distance, puis déterminer la taille de la mère.</p>
+<aside class="indices" aria-label="Indices de l’exercice 44">
+<details>
+<summary>Indice 1 sur 2 · Question 2</summary>
+<div class="indice-contenu">
+<p>Place \(1{,}40\) et \(1{,}81\) sur un axe. Que mesure chacun des deux membres de l’égalité par rapport au point d’abscisse \(x\) ?</p>
+<details>
+<summary>Indice 2 sur 2 · Question 2</summary>
+<div class="indice-contenu">
+<p>Repère le point situé à la même distance des deux tailles. Calcule son abscisse à partir des deux extrémités.</p>
+</div>
+</details>
+</div>
+</details>
+</aside>
+</li>
+</ol>
+</div>
+</article>
+</section>
+<section class="partie plus-loin" id="pour-aller-plus-loin">
+<h2><span class="sommaire-numero">3</span> Pour aller plus loin</h2>
+
+<article class="exercice" id="exercice-45">
+<h3><span class="numero">Exercice 45</span> Irrationnels <span class="difficulte" aria-label="Difficulté"> 🚀</span></h3>
+<div class="enonce">
+<p>Soit \(r\) un nombre rationnel et \(x\) un nombre irrationnel.</p>
+<ol>
+<li><p>Démontrer que \(r+x\) est irrationnel.</p></li>
+<li><p>On suppose de plus que \(r\neq0\). Démontrer que \(rx\) est irrationnel.</p></li>
+<li><p>La somme de deux nombres irrationnels est-elle toujours irrationnelle ?
+  Et leur produit ?</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-46">
+<h3><span class="numero">Exercice 46</span> Décimaux <span class="difficulte" aria-label="Difficulté"> 🚀</span></h3>
+<div class="enonce">
+<ol>
+<li><p>Démontrer que la somme et le produit de deux nombres décimaux sont des nombres
+  décimaux.</p></li>
+<li><p>Le quotient de deux nombres décimaux (le second étant non nul) est-il toujours un
+  nombre décimal ?</p></li>
+<li><p>Un nombre réel dont le carré est un nombre décimal est-il toujours un nombre
+  décimal ?</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-47">
+<h3><span class="numero">Exercice 47</span> Plus près <span class="difficulte" aria-label="Difficulté"> 🚀</span></h3>
+<div class="enonce">
+<p>Déterminer l'ensemble des nombres réels \(x\) tels que
+</p><div class="math-display">\[|x-2|\leqslant|x+6|.\]</div>
+</div>
+</article>
+<article class="exercice" id="exercice-48">
+<h3><span class="numero">Exercice 48</span> Loin du centre <span class="difficulte" aria-label="Difficulté"> 🚀</span></h3>
+<div class="enonce">
+<ol>
+<li><p>Représenter sur une droite graduée l'ensemble des réels \(x\) tels que \(|x-6|\geqslant2\),
+  puis l'écrire à l'aide d'intervalles.</p></li>
+<li><p>Traduire la condition \(x\in\Intof{-\infty}{-3}\cup\Intfo{1}{+\infty}\) par une
+  inégalité contenant une valeur absolue.</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-49">
+<h3><span class="numero">Exercice 49</span> Python <span class="difficulte" aria-label="Difficulté"> 🚀</span></h3>
+<div class="enonce">
+<p>Écrire une fonction Python <code>encadrement(n)</code> qui renvoie deux nombres décimaux \(a\) et
+\(b\) tels que \(a\leqslant\sqrt2\leqslant b\) et \(b-a=10^{-n}\), sans utiliser la fonction
+<code>sqrt</code>.</p>
+</div>
+</article>
+<article class="exercice" id="exercice-50">
+<h3><span class="numero">Exercice 50</span> Deux distances <span class="difficulte" aria-label="Difficulté"> 🚀🚀</span></h3>
+<div class="enonce">
+<ol>
+<li><p>Déterminer les nombres réels \(x\) tels que \(|x-1|+|x+3|=6\).</p></li>
+<li><p>Déterminer l'ensemble des nombres réels \(x\) tels que \(|x-1|+|x+3|=4\).</p></li>
+<li><p>Pour quelles valeurs du réel \(k\) l'équation \(|x-1|+|x+3|=k\) a-t-elle au moins une
+  solution ?</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-51">
+<h3><span class="numero">Exercice 51</span> Entre deux réels <span class="difficulte" aria-label="Difficulté"> 🚀🚀</span></h3>
+<div class="enonce">
+<p>Soit \(a\) et \(b\) deux nombres réels tels que \(a&lt;b\).</p>
+<ol>
+<li><p>Démontrer qu'il existe un nombre décimal \(d\) tel que \(a&lt;d&lt;b\).</p></li>
+<li><p>Démontrer qu'il existe aussi un nombre irrationnel strictement compris entre \(a\)
+  et \(b\).</p></li>
+</ol>
+</div>
+</article>
+<article class="exercice" id="exercice-52">
+<h3><span class="numero">Exercice 52</span> \(\sqrt3\) <span class="difficulte" aria-label="Difficulté"> 🚀🚀</span></h3>
+<div class="enonce">
+<p>Démontrer que \(\sqrt3\) est un nombre irrationnel.</p>
+</div>
+</article>
+<article class="exercice" id="exercice-53">
+<h3><span class="numero">Exercice 53</span> \(\sqrt2+\sqrt3\) <span class="difficulte" aria-label="Difficulté"> 🚀🚀🚀</span></h3>
+<div class="enonce">
+<p>Démontrer que \(\sqrt2+\sqrt3\) est un nombre irrationnel.</p>
+</div>
+</article>
+</section>
+<section class="partie reponses" id="reponses">
+<h2><span class="sommaire-numero">4</span> Réponses de l'Autonomie</h2>
+
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> Si \(\dfrac19=\dfrac{a}{10^n}\) avec \(a\in\mathbb{Z}\) et \(n\in\mathbb{N}\), alors \(10^n=9a\) est
+un multiple de \(9\), donc de \(3\). Or la somme des chiffres de \(10^n\) vaut \(1\) : contradiction.</p>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> <strong>a)</strong> \(\mathbb{D}\) (\(0{,}22\)) ;  <strong>b)</strong> \(\mathbb{Q}\) (\(\frac{17}{300}\), non décimal) ; 
+<strong>c)</strong> \(\mathbb{R}\) (irrationnel) ;  <strong>d)</strong> \(\mathbb{Z}\) (\(-1\)) ;  <strong>e)</strong> \(\mathbb{R}\) (irrationnel) ; 
+<strong>f)</strong> \(\mathbb{N}\) (\(2\)).</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> \(\in\) ;  \(\in\) ;  \(\in\) ;  \(\notin\) ;  \(\in\) ;  \(\notin\).</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> <strong>a)</strong> \(2{,}645\leqslant\sqrt7\leqslant2{,}646\), arrondi \(2{,}646\) ; 
+<strong>b)</strong> \(-2{,}334\leqslant-\frac73\leqslant-2{,}333\), arrondi \(-2{,}333\) ; 
+<strong>c)</strong> \(31{,}006\leqslant\pi^3\leqslant31{,}007\), arrondi \(31{,}006\).</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> <strong>1.</strong> Non : \(\frac{223}{71}\) et \(\frac{22}{7}\) ne sont pas décimaux. 
+<strong>2.</strong> \(\frac{22}{7}-\frac{223}{71}=\frac{1}{497}\approx0{,}002\).</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>1.</strong> \(AH=\sqrt3\) cm, irrationnel.  <strong>2.</strong> \(AH\approx1{,}7\) cm.</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> <strong>a)</strong> \(9-2=7\) : entier naturel.  <strong>b)</strong> \(\frac24=\frac12=0{,}5\) : décimal.</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> <strong>1.a)</strong> Pythagore : \(1^2+1^2=2\), donc l'hypoténuse mesure
+\(\sqrt2=\frac ab\).  <strong>b)</strong> \(AC=\frac ab\times b=a\). 
+<strong>2.a)</strong> \(AD=AB=b\), donc \(DC=a-b\). 
+<strong>b)</strong> \(\widehat{C}=45\degres\) et \(\widehat{D}=90\degres\), donc \(\widehat{DEC}=45\degres\) :
+\(DE=DC=a-b\). 
+<strong>c)</strong> \(ABE\) et \(ADE\) sont rectangles, de même hypoténuse \([AE]\), avec \(AB=AD\) :
+d'après Pythagore, \(BE^2=AE^2-AB^2=AE^2-AD^2=DE^2\). 
+<strong>d)</strong> \(BE=a-b\) et \(EC=b-(a-b)=2b-a\). 
+<strong>3.</strong> \(DEC\) est un triangle rectangle isocèle dont les côtés \(a-b\), \(a-b\) et \(2b-a\)
+sont des entiers, et il est plus petit que \(ABC\) (\(a-b&lt;b\) car \(a&lt;2b\)) : c'est absurde.
+Donc \(\sqrt2\) est irrationnel.</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> <strong>a)</strong> \(\Intoo{-\infty}{-6}\) ;  <strong>b)</strong> \(\Intof{3}{7}\) ; 
+<strong>c)</strong> \(\Intoo{-\infty}{0}\cup\Intfo{1}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> <strong>1.</strong> \(\Intfo{8}{+\infty}\) ;  <strong>2.</strong> \(\Intfo{0}{+\infty}\) ; 
+<strong>3.</strong> \(\Intoo{-\infty}{-4}\) ;  <strong>4.</strong> \(\Intoo{-\pi}{2\pi}\) ; 
+<strong>5.</strong> \(\Intoo{-\infty}{5}\cup\Intoo{10}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-40">Exercice 40.</a> <strong>1.</strong> \(I\cap J=\Intoo{-2}{2}\), \(I\cup J=\Intfo{-3}{3}\). 
+<strong>2.</strong> \(I\cap J=\Intof{0}{4}\), \(I\cup J=\Intoo{-2}{+\infty}\). 
+<strong>3.</strong> \(I\cap J=\varnothing\), \(I\cup J=\Intff{-10}{8}\). 
+<strong>4.</strong> \(I\cap J=\varnothing\), \(I\cup J=\Intoo{-7}{0}\cup\Intff{2}{9}\).</p>
+<p class="reponse"><a href="#exercice-41">Exercice 41.</a> <strong>a)</strong> \(15\) ;  <strong>b)</strong> \(2\sqrt3-2\sqrt2\approx0{,}64\) ;  <strong>c)</strong> \(5\pi\).</p>
+<p class="reponse"><a href="#exercice-42">Exercice 42.</a> <strong>a)</strong> \(x=-1{,}5\) ou \(x=7{,}5\) (ce n'est pas un intervalle) ; 
+<strong>b)</strong> \(\Intff{1}{9}\) ;  <strong>c)</strong> \(\Intoo{-4}{2}\).</p>
+<p class="reponse"><a href="#exercice-43">Exercice 43.</a> <strong>a)</strong> \(|x-3|\leqslant4\) ;  <strong>b)</strong> \(|x-0{,}5|&lt;10{,}5\).</p>
+<p class="reponse"><a href="#exercice-44">Exercice 44.</a> <strong>1.</strong> \(0{,}37\) m avec Rafaël, \(0{,}04\) m avec Allison. 
+<strong>2.</strong> La mère est à égale distance de \(1{,}81\) et de \(1{,}4\) : \(x=\frac{1{,}81+1{,}4}{2}=1{,}605\) m,
+soit environ \(1{,}61\) m.</p></section>
+</div>
+</div>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</main>
+</body>
+</html>

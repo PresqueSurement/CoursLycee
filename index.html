@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathématiques au lycée</title>
+<link rel="stylesheet" href="commun/typographie.css">
+<style>
+:root{color-scheme:light;--fond:#eef3f0;--papier:#fff;--texte:#192e27;--secondaire:#4a6257;--trait:#d6e1d9;--sapin:#194737;--cours:#542d61;--exos:#234b74}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.04rem/1.53 var(--police-chapitre,system-ui,sans-serif)}[hidden]{display:none!important}.largeur{width:min(68rem,calc(100% - 2rem));margin:auto}
+header{background:#123b2e;color:white;border-bottom:4px solid #90bd9a}header .largeur{padding:clamp(2rem,6vw,4.2rem) 0}
+header a{color:#c4e6cc;font-weight:700;text-underline-offset:.2em}.sur-titre{margin:0 0 .4rem;color:#c4e6cc;font-weight:700;font-size:.86rem;text-transform:uppercase;letter-spacing:.07em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.02;max-width:22ch;letter-spacing:-.03em}.intro{margin-top:.8rem;color:#e3efe7}
+main{padding:clamp(1.35rem,4vw,2.4rem) 0 3rem}h2{font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:.85rem;line-height:1.15}
+.niveaux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.niveau{display:flex;flex-direction:column;justify-content:center;min-height:8.6rem;gap:.45rem;background:var(--papier);border:1px solid var(--trait);border-left:.42rem solid var(--sapin);border-radius:.7rem;padding:1.05rem 1.2rem;text-decoration:none;color:var(--texte)}.niveau strong{font-size:clamp(1.22rem,2.6vw,1.62rem);line-height:1.13}.niveau span{color:var(--secondaire)}.niveau:hover{border-color:var(--sapin);background:#f8fbf8}.niveau.pr{border-left-color:#326351}.niveau.te{border-left-color:#3e5878}.niveau.ex{border-left-color:#684b72}
+a:focus-visible,summary:focus-visible,h1:focus-visible{outline:3px solid #b66b22;outline-offset:3px}
+#entree{margin-bottom:1rem}.chapitre{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.85rem 1rem;margin-bottom:.6rem;background:var(--papier);border:1px solid var(--trait);border-radius:.65rem}.chapitre h3{font-size:1.16rem}.actions{display:flex;flex-wrap:wrap;gap:.4rem}.action{display:inline-block;padding:.32rem .62rem;border-radius:.4rem;font-size:.91rem;font-weight:700}.cours{background:#eee3f1;color:var(--cours)}.exercices{background:#e2ebf5;color:var(--exos)}.note{color:var(--secondaire);margin:.8rem 0 0}
+header .entete-niveau {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.95rem 1.8rem;
+}
+.marque {
+  display:inline-block;
+  margin-bottom:.45rem;
+  font-size:.86rem;
+  letter-spacing:.045em;
+  text-decoration:none;
+}
+.marque:hover { color:white; }
+.onglets { position:relative; z-index:2; background:var(--papier); border-bottom:1px solid var(--trait); }
+.onglets ul { list-style:none; margin:0; padding:0; }
+.onglets .barre-onglets { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 .8rem; margin-inline:auto; }
+.onglet { position:relative; display:flex; align-items:stretch; min-width:0; border-bottom:2px solid transparent; }
+.onglet:hover,.onglet:focus-within,.onglet:has([aria-current]) { border-bottom-color:var(--sapin); }
+.onglet > a { display:flex; align-items:center; flex:1; padding:.75rem .4rem; color:var(--texte); font-weight:700; line-height:1.2; text-decoration:none; }
+.onglet > a[aria-current] { color:var(--sapin); }
+.onglet button { display:grid; place-items:center; min-width:2.6rem; padding:.25rem; border:0; color:var(--sapin); background:transparent; cursor:pointer; }
+.onglet button::before { content:""; width:.42rem; height:.42rem; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+.onglet button[aria-expanded="true"]::before { transform:rotate(225deg); }
+.onglets .chapitres-menu {
+  position:absolute;
+  z-index:1;
+  top:calc(100% + 2px);
+  inset-inline-start:0;
+  min-width:100%;
+  width: min(18rem, 90vw);
+  display:grid;
+  grid-template-rows:0fr;
+  overflow:hidden;
+  visibility:hidden;
+  pointer-events:none;
+  background:var(--papier);
+  border-inline:1px solid var(--trait);
+  border-radius:0 0 .45rem .45rem;
+  box-shadow:0 .65rem 1rem #122d2426;
+  transition:grid-template-rows .32s cubic-bezier(.45,.02,.72,.47), visibility 0s .32s;
+}
+.onglets .chapitres-menu.menu-affiche {
+  grid-template-rows:1fr;
+  visibility:visible;
+  pointer-events:auto;
+  transition:grid-template-rows .44s cubic-bezier(.28,.65,.38,1), visibility 0s;
+}
+.onglet:last-child .chapitres-menu { inset-inline: auto 0; }
+.chapitres-menu > ul {
+  min-height:0;
+  overflow:hidden;
+}
+.chapitres-menu li:first-child a { padding-top:.7rem; }
+.chapitres-menu li:last-child a { padding-bottom:.7rem; }
+@media (prefers-reduced-motion:reduce) {
+  .onglets .chapitres-menu, .onglets .chapitres-menu.menu-affiche { transition:none; }
+}
+.chapitres-menu a { display:block; padding:.5rem .65rem; color:var(--texte); text-decoration:none; white-space:normal; }
+.chapitres-menu a:hover,.chapitres-menu a:focus-visible { background:var(--fond); }
+.chapitre-cible { outline:2px solid var(--sapin); outline-offset:3px; }
+@media(max-width:42rem) {
+  .onglets .barre-onglets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .onglet > a { font-size:.91rem; }
+  .onglet:nth-child(even) .chapitres-menu { inset-inline:auto 0; }
+}
+@media(max-width:39rem){.niveaux{grid-template-columns:1fr}.niveau{min-height:5.7rem}.chapitre{align-items:flex-start;flex-direction:column}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#151f1b;--papier:#202e27;--texte:#edf5ee;--secondaire:#c0d0c4;--trait:#41584b;--sapin:#a5d5ae}.niveau:hover{background:#273a30}}
+
+body { display:flex; flex-direction:column; min-height:100vh; }
+.zone-corps { position:relative; isolation:isolate; flex:1; }
+.zone-corps::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:url("maquette-tableau-craie-v3.png") center 44% / cover no-repeat;
+  opacity:.17;
+  pointer-events:none;
+}
+header { background:linear-gradient(112deg,#123b2e 20%,#205340); }
+main { padding-top:clamp(1.7rem,4vw,3rem); }
+.niveaux { gap:clamp(.65rem,2vw,1.3rem); }
+.niveau, .niveau.pr, .niveau.te, .niveau.ex {
+  --couverture:#1c6249; --papier-niveau:#f6faf1;
+  min-height:10.4rem; position:relative; overflow:hidden;
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-content:center; align-items:center;
+  gap:clamp(.7rem,2vw,1.35rem);
+  border:1px solid var(--trait); border-left:.4rem solid var(--couverture); border-radius:.4rem 1.65rem 1.65rem .4rem;
+  padding:clamp(.8rem,2.7vw,1.7rem);
+  background:var(--papier-niveau); box-shadow:0 .28rem 0 color-mix(in srgb,var(--couverture) 16%,transparent);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.niveau.pr { --couverture:#8b581e; --papier-niveau:#fcf6eb; }
+.niveau.te { --couverture:#375c8b; --papier-niveau:#f1f6fc; }
+.niveau.ex { --couverture:#765381; --papier-niveau:#f8f2f9; }
+.niveau:hover { transform:translateY(-3px); border-color:var(--couverture); box-shadow:0 .5rem 1rem #193b2e17; background:var(--papier-niveau); }
+.niveau .libelle { display:grid; gap:.3rem; position:relative; color:var(--texte); }
+.niveau .libelle small { font-size:.94rem; color:var(--secondaire); }
+.niveau .icone {
+  display:grid; place-items:center; width:clamp(2.85rem,7vw,4.6rem); aspect-ratio:1;
+  color:var(--couverture); background:color-mix(in srgb,var(--couverture) 11%,var(--papier-niveau));
+  border:1px solid color-mix(in srgb,var(--couverture) 24%,transparent);
+  border-radius:.85rem 1.1rem .85rem 1.1rem;
+}
+.icone svg { width:68%; height:68%; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+@media(max-width:39rem){ .niveau,.niveau.pr,.niveau.te,.niveau.ex{min-height:6.25rem} .zone-corps::before{background-position:66% center} }
+@media(prefers-color-scheme:dark){
+ .zone-corps::before { opacity:.26; }
+ .niveaux .niveau, #cartouche-niveau .niveau { --couverture:#99d2a8; --papier-niveau:#24392d; }
+ .niveaux .niveau.pr, #cartouche-niveau .niveau.pr { --couverture:#e7bf83; --papier-niveau:#393025; }
+ .niveaux .niveau.te, #cartouche-niveau .niveau.te { --couverture:#a8c9f2; --papier-niveau:#253445; }
+ .niveaux .niveau.ex, #cartouche-niveau .niveau.ex { --couverture:#e0b5eb; --papier-niveau:#392d3e; }
+}
+@media(prefers-reduced-motion:reduce){.niveau{transition:none}}
+#cartouche-niveau { margin-bottom:1.55rem; }
+#cartouche-niveau .niveau {
+  width:fit-content;
+  max-width:100%;
+  min-height:0;
+  padding:.65rem 1.15rem .65rem .75rem;
+  border-color:var(--trait);
+  border-left-color:var(--couverture);
+  background:var(--papier-niveau);
+  box-shadow:none;
+  transform:none;
+}
+#cartouche-niveau .icone { width:3.1rem; }
+#cartouche-niveau .libelle strong { font-size:1.22rem; }
+
+.zone-corps { display:flex; flex-direction:column; }
+.zone-corps main { margin-block:0; flex:1; }
+.signature {
+  padding:0 0 1rem;
+  text-align:right;
+  font-size:.8rem;
+  color:#56625b;
+}
+@media (prefers-color-scheme:dark) { .signature { color:#b3beb7; } }
+</style>
+</head>
+<body>
+<header><div class="largeur">
+  <div class="entete-niveau">
+    <div>
+      <p class="sur-titre" id="contexte">Cours et fiches d’exercices</p>
+      <a class="marque" id="marque" href="./" aria-label="Mathématiques au lycée, accueil" hidden>Mathématiques au lycée</a>
+      <h1 id="titre" tabindex="-1">Mathématiques au lycée</h1>
+      <p class="intro" id="accroche">Retrouve les cours et les fiches d’exercices de ta classe.</p>
+    </div>
+  </div>
+</div></header>
+<nav class="onglets" aria-label="Niveaux et chapitres">
+<ul class="largeur barre-onglets">
+  <li class="onglet"><a href="seconde/">Seconde</a></li>
+  <li class="onglet"><a href="premiere/">Première spécialité</a></li>
+  <li class="onglet"><a href="terminale/">Terminale spécialité</a></li>
+  <li class="onglet"><a href="maths-expertes/">Terminale maths expertes</a></li>
+</ul>
+</nav>
+<div class="zone-corps">
+<main class="largeur">
+  <section id="accueil" aria-labelledby="choix">
+    <h2 id="choix">Choisis ton enseignement</h2>
+    <div class="niveaux">
+      <a class="niveau" href="seconde/"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M6 6v20h21z"/><path d="M6 21h5v5"/><circle cx="6" cy="6" r="1.2"/><circle cx="27" cy="26" r="1.2"/></svg></span><span class="libelle"><strong>Seconde</strong><small>Mathématiques</small></span></a>
+      <a class="niveau pr" href="premiere/"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 5v22h22M8 10c6 0 5 13 10 13 4 0 4-7 9-12"/><circle cx="18" cy="23" r="1.5"/></svg></span><span class="libelle"><strong>Première</strong><small>Spécialité mathématiques</small></span></a>
+      <a class="niveau te" href="terminale/"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 5v22h22M8 24c6 0 10-2 13-7 2-3 3-6 4-10M11 25l13-10" stroke-dasharray="0"/><circle cx="21" cy="17" r="1.25"/></svg></span><span class="libelle"><strong>Terminale</strong><small>Spécialité mathématiques</small></span></a>
+      <a class="niveau ex" href="maths-expertes/"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 4l10 6v12l-10 6-10-6V10zM6 10l10 6 10-6M16 16v12M16 4v7"/><path d="M6 22l10-6 10 6" stroke-dasharray="2 3"/></svg></span><span class="libelle"><strong>Maths expertes</strong><small>Terminale</small></span></a>
+    </div>
+  </section>
+  
+</main>
+<footer class="largeur signature">Luc Pierrejean — Lycée Sainte-Anne</footer>
+</div>
+</body>
+</html>

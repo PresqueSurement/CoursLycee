@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Fonctions : étude graphique · Fiche d’exercices de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="fonctions.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {
+        Cf: '\\mathscr{C}_f', Cg: '\\mathscr{C}_g',
+        R: '\\mathbb{R}', N: '\\mathbb{N}', Z: '\\mathbb{Z}', Q: '\\mathbb{Q}', D: '\\mathbb{D}',
+        pv: '\\:;\\,', degres: '{}^\\circ',
+        Intff: ['\\left[#1\\pv #2\\right]', 2],
+        Intfo: ['\\left[#1\\pv #2\\right[', 2],
+        Intof: ['\\left]#1\\pv #2\\right]', 2],
+        Intoo: ['\\left]#1\\pv #2\\right[', 2]
+      }},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/renvois.css">
+</head>
+<body class="exercices">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Seconde · Chapitre 2 · <strong>Fiche d’exercices</strong></p>
+        <h1>Fonctions : étude graphique</h1>
+      </div>
+      <img src="figures-exercices/figure-00.svg" width="150" alt="">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html" class="vers-cours" target="_blank" rel="noopener">→ Voir le cours</a>
+      <a href="../index.html">Seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class="partie-1"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="partie-2"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="partie-3"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin </span></a></li>
+<li class="partie-4"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="partie partie-1" id="au-fil-du-cours">
+<h2><span class="pastille">1</span> Au fil du cours</h2>
+<article class="exercice" id="activite-1">
+<h3><span class="numero">Activité 1</span> Révisions : ce que l'on sait déjà des fonctions</h3><div class="enonce"><p>Au collège, on a déjà rencontré des fonctions : un nombre entre, un autre nombre sort.
+Cette activité réactive le vocabulaire (image, antécédent) et les trois façons de présenter
+une fonction : une formule, un tableau de valeurs, une courbe.</p>
+<h4>Partie A. Image et antécédent</h4><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=-2x+3\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-01.svg" alt="Figure de l’activité de révision" loading="lazy"></div><ol><li><ol><li>Vérifier que \(f(-1)=5\).</li><li><p>Recopier et compléter les phrases suivantes à l'aide des nombres \(-1\) ou \(5\), ou des
+    mots « image » ou « antécédent ».</p><ul><li>\(5\) est l'… de \(-1\) ;</li><li>… a pour antécédent … ;</li><li>… est l'antécédent de … ;</li><li>\(-1\) admet \(5\) comme … ;</li><li>le point \(A(\ldots\pv\ldots)\) appartient à la droite \(d\) qui représente \(f\).</li></ul></li></ol></li><li>Déterminer, sans calculatrice, l'image par \(f\) de \(\dfrac12\), puis celle de \(-\dfrac23\).</li><li>Déterminer les antécédents de \(-3\) et de \(0\) par \(f\).</li><li>Représenter graphiquement la fonction \(f\).</li></ol>
+<h4>Partie B. Différents modes de représentation</h4><p>On considère la fonction \(f\) définie sur \(\R\) par le programme de calcul ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-02.svg" alt="Figure de l’activité de révision" loading="lazy"></div><ol><li>Calculer les images par \(f\) des nombres \(-3\), \(0\) et \(4\).</li><li>On applique le programme à un réel \(x\) quelconque. Préciser l'expression de \(f(x)\) en
+  fonction de \(x\).</li><li><p>On admet que la fonction \(f\) a le tableau de valeurs et la courbe représentative \(\mathscr{C}\)
+  ci-contre.</p><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th></tr><tr><td>\(f(x)\)</td><td>\(2\)</td><td>\(-1\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(2\)</td><td>\(7\)</td></tr></tbody></table></div><p>En utilisant le mode de représentation le plus adapté, dire si chaque affirmation est vraie ou
+  fausse.</p><ol><li>L'image de \(1\) par \(f\) est égale à \(-1\).</li><li>\(-3\) n'a pas d'antécédent par \(f\).</li><li>\(2\) admet deux antécédents par \(f\).</li><li>Le point de coordonnées \(\big(\sqrt2\pv0\big)\) appartient à la courbe \(\mathscr{C}\).</li><li>La courbe \(\mathscr{C}\) coupe l'axe des ordonnées au point \((-2\pv0)\).</li></ol></li></ol><p><img class="figure-source" src="figures-exercices/figure-03.svg" alt="Figure de l’activité de révision" loading="lazy"></p>
+<h4>Partie C. Lire un tableau de valeurs</h4><p>On donne un tableau de valeurs d'une fonction \(f\).</p><div class="centre"><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th></tr><tr><td>\(f(x)\)</td><td>\(5\)</td><td>\(-3\)</td><td>\(1\)</td><td>\(3\)</td><td>\(1\)</td><td>\(-2\)</td></tr></tbody></table></div></div><p>Dire si chaque affirmation est vraie ou fausse. Justifier.</p><ol type="a"><li>L'image de \(1\) par \(f\) est \(3\).</li><li>\(1\) est un antécédent de \(2\) par \(f\).</li><li>Le point \(A(-2\pv3)\) appartient à la courbe représentative de \(f\).</li><li>Il n'existe pas de nombre qui admet plusieurs antécédents par \(f\).</li></ol>
+<h4>Partie D. Des longueurs en fonction de \(x\)</h4><p>Exprimer les longueurs \(AB\), \(CD\), \(EF\) et \(GH\) en fonction de \(x\). Des segments portant le même
+codage ont la même longueur.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-04.svg" alt="Figure de l’activité de révision" loading="lazy"></div>
+<h4>Partie E. Carrés et cubes</h4><p>Donner la liste des carrés, puis celle des cubes, de tous les entiers appartenant à l'intervalle
+\(\Intff{-4}{4}\).</p></div></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#notion-de-fonction" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#courbe-representative" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1">
+<h3><span class="numero">Exercice 1</span> </h3><div class="enonce"><p>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2-2x-3\), et \(\Cf\) sa courbe représentative.</p><ol><li><p>Le point \(A(-2\pv5)\) appartient-il à \(\Cf\) ? Justifier.</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>Pour tester si un point est sur la courbe, calcule l’image de son abscisse et compare-la à son ordonnée.</p></details></aside></li><li><p>Déterminer les coordonnées du point d'intersection de \(\Cf\) avec l'axe des ordonnées.</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Quelle est l’abscisse de tous les points de l’axe des ordonnées ? Utilise-la comme entrée de la fonction.</p></details></aside></li><li>Calculer l'ordonnée du point de \(\Cf\) d'abscisse \(1\).</li><li><p>Déterminer les abscisses des points de \(\Cf\) d'ordonnée \(-3\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 3</summary><p>Écris \(f(x)=-3\). En ramenant tout au même membre, cherche un facteur commun avant d’appliquer la règle du produit nul.</p></details></aside></li><li>Tracer \(\Cf\) à la calculatrice et vérifier les résultats précédents.</li></ol></div></article>
+<article class="exercice" id="exercice-2">
+<h3><span class="numero">Exercice 2</span> </h3><div class="enonce"><p>On a tabulé ci-dessous une fonction \(f\) à la calculatrice. On note \(\Cf\) sa courbe représentative.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-05.svg" alt="Figure de l’exercice 2" loading="lazy"></div><ol><li>Quelle est l'expression de \(f(x)\) ?</li><li>Quel point d'abscisse \(0\) appartient à \(\Cf\) ?</li><li>Quel point d'ordonnée \(-3\) appartient à \(\Cf\) ?</li><li>Le point \((4\pv3)\) appartient-il à \(\Cf\) ?</li><li>Déterminer les abscisses des points de \(\Cf\) d'ordonnée \(-5\).</li></ol></div></article>
+<article class="exercice" id="exercice-3">
+<h3><span class="numero">Exercice 3</span> </h3><div class="enonce"><p>Soit \(f\) une fonction et \(\mathscr{C}\) sa courbe représentative. Traduire chaque information par
+une égalité de la forme \(f(\ldots)=\ldots\)</p><ol><li>L'image de \(5\) par \(f\) est \(2\).</li><li>Un antécédent de \(-3\) par \(f\) est \(4\).</li><li>Le point \(A(6\pv-1)\) appartient à \(\mathscr{C}\).</li><li>La courbe \(\mathscr{C}\) coupe l'axe des abscisses en \(8\).</li><li>La courbe \(\mathscr{C}\) coupe l'axe des ordonnées en \(3\).</li></ol></div></article>
+<article class="exercice" id="exercice-4">
+<h3><span class="numero">Exercice 4</span> </h3><div class="enonce"><p>\(f\) est une fonction telle que \(f(4)=-3\). On note \(\mathscr{C}\) sa courbe représentative.
+Recopier et compléter les phrases suivantes.</p><ol><li>Un antécédent de … est …</li><li>L'image de … par \(f\) est …</li><li>\(A(\ldots\pv\ldots)\in\mathscr{C}\).</li><li>Le point de \(\mathscr{C}\) d'abscisse … a pour ordonnée …</li></ol></div></article>
+<article class="exercice" id="exercice-5">
+<h3><span class="numero">Exercice 5</span> </h3><div class="enonce"><p>Soit \(f\) une fonction et \(\mathscr{C}\) la courbe d'équation \(y=f(x)\). Le point \(A(7\pv-6)\)
+appartient à \(\mathscr{C}\). Recopier et compléter les phrases suivantes.</p><ol type="a"><li>\(f(\ldots)=\ldots\)</li><li>L'image de … par \(f\) est …</li><li>Un antécédent de … par \(f\) est …</li></ol></div></article>
+<article class="exercice" id="exercice-6">
+<h3><span class="numero">Exercice 6</span> </h3><div class="enonce"><p>\(\Cf\) est la courbe représentative d'une fonction \(f\). Les trois formulations suivantes donnent la
+même information :</p><div class="formule">\[\text{l'image de $0$ est $3$}\qquad f(0)=3\qquad M(0\pv3)\in\Cf.\]</div><p>Dans chaque cas, énoncer les deux formulations qui correspondent à celle qui est donnée.</p><ol type="a"><li>L'image de \(1\) est \(5\).</li><li>\(A(2\pv4)\in\Cf\).</li><li>\(0\) est un antécédent de \(12\).</li><li>\(f(-2)=6\).</li><li>Le point de \(\Cf\) d'abscisse \(7\) a pour ordonnée \(15\).</li></ol></div></article>
+<article class="exercice" id="exercice-7">
+<h3><span class="numero">Exercice 7</span> </h3><div class="enonce"><p>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=15x-x^2\), et \(\mathscr{C}\) sa courbe représentative.</p><ol><li>Calculer \(f(3)\). En déduire les coordonnées d'un point de \(\mathscr{C}\).</li><li>Calculer l'image de \(0\) par \(f\).</li><li>Les points \(A(-1\pv16)\) et \(B\big(\sqrt2\pv19{,}2\big)\) appartiennent-ils à \(\mathscr{C}\) ?
+  Justifier.</li><li>Résoudre l'équation \(f(x)=0\). Interpréter graphiquement les solutions.</li></ol></div></article>
+<article class="exercice" id="exercice-8">
+<h3><span class="numero">Exercice 8</span> QCM de révision</h3><div class="enonce"><p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p><ol><li>Le nombre \(\dfrac74\) est :<br>
+  <strong>a)</strong> décimal <strong>b)</strong> rationnel <strong>c)</strong> un entier</li><li>\(\Intoo{-3}{2}\cap\Intff{0}{5}\) est égal à :<br>
+  <strong>a)</strong> \(\Intfo{0}{2}\) <strong>b)</strong> \(\Intof{-3}{5}\) <strong>c)</strong> \(\Intoo{0}{2}\)</li><li>\(|x-1|\leqslant2\) signifie que :<br>
+  <strong>a)</strong> \(x\in\Intff{-1}{3}\) <strong>b)</strong> \(x\in\Intff{1}{3}\) <strong>c)</strong> la distance entre \(x\) et \(1\) est inférieure ou égale à \(2\)</li><li>La distance entre \(-3\) et \(4\) est égale à :<br>
+  <strong>a)</strong> \(1\) <strong>b)</strong> \(7\) <strong>c)</strong> \(|-3-4|\)</li><li>Le nombre \(\sqrt2\) :<br>
+  <strong>a)</strong> est décimal <strong>b)</strong> est égal à \(1{,}414\) <strong>c)</strong> est irrationnel</li><li>Un encadrement de \(\pi\) d'amplitude \(10^{-2}\) est :<br>
+  <strong>a)</strong> \(3{,}14&lt;\pi&lt;3{,}15\) <strong>b)</strong> \(3{,}1&lt;\pi&lt;3{,}2\) <strong>c)</strong> \(3{,}14&lt;\pi&lt;3{,}16\)</li><li>Si \(f(x)=x^2-1\), alors l'image de \(-2\) par \(f\) est :<br>
+  <strong>a)</strong> \(3\) <strong>b)</strong> \(-5\) <strong>c)</strong> \(5\)</li><li>Le point \(A(2\pv5)\) est sur la courbe de \(f\). Alors :<br>
+  <strong>a)</strong> \(f(2)=5\) <strong>b)</strong> \(f(5)=2\) <strong>c)</strong> \(2\) est un antécédent de \(5\) par \(f\)</li><li>\(\dfrac56-\dfrac13\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac43\) <strong>b)</strong> \(\dfrac12\) <strong>c)</strong> \(\dfrac36\)</li><li>On a :<br>
+  <strong>a)</strong> \(\N\subset\Z\) <strong>b)</strong> \(\Q\subset\D\) <strong>c)</strong> \(\D\subset\Q\)</li></ol></div></article>
+<article class="exercice" id="exercice-9">
+<h3><span class="numero">Exercice 9</span> </h3><div class="enonce"><p>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2-2x-3\), et \(\mathscr{C}\) sa courbe représentative.</p><ol><li>Justifier que le point \(A(-2\pv5)\) appartient à \(\mathscr{C}\).</li><li>Déterminer les coordonnées du point d'intersection de \(\mathscr{C}\) avec l'axe des ordonnées.</li><li>Calculer l'ordonnée du point de \(\mathscr{C}\) d'abscisse \(1\).</li><li>Déterminer les abscisses des points de \(\mathscr{C}\) d'ordonnée \(-3\).</li></ol></div></article>
+<article class="exercice" id="exercice-10">
+<h3><span class="numero">Exercice 10</span> </h3><div class="enonce"><p>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=4-x^2\), et \(\mathscr{C}\) sa courbe représentative,
+tracée ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-06.svg" alt="Figure de l’exercice 10" loading="lazy"></div><p>Dans chaque cas, déterminer par le calcul, si possible :</p><ol><li>l'ordonnée du point de \(\mathscr{C}\) d'abscisse \(-1\) ;</li><li>l'ordonnée du point de \(\mathscr{C}\) d'abscisse \(2\sqrt3\) ;</li><li>l'ordonnée du point d'intersection de \(\mathscr{C}\) et de l'axe des ordonnées ;</li><li>l'abscisse du point de \(\mathscr{C}\) d'ordonnée \(4\) ;</li><li>l'abscisse du point de \(\mathscr{C}\) d'ordonnée \(5\) ;</li><li>les abscisses des points de \(\mathscr{C}\) d'ordonnée \(2\) ;</li><li>les coordonnées des points d'intersection de \(\mathscr{C}\) et de l'axe des abscisses.</li></ol></div></article>
+<article class="exercice" id="exercice-11">
+<h3><span class="numero">Exercice 11</span> </h3><div class="enonce">
+La fonction \(f\) est définie sur \(\R\) par \(f(x)=-x^2+2x\). Dire si les points \(A(-2\pv0)\) et
+\(B(3\pv-3)\) appartiennent à la courbe \(\mathscr{C}\) représentant \(f\). Justifier.
+</div></article>
+<article class="exercice" id="exercice-12">
+<h3><span class="numero">Exercice 12</span> </h3><div class="enonce">
+La fonction \(f\) est définie sur \(\Intfo{0}{+\infty}\) par \(f(x)=\dfrac{2}{2x+3}\). Dire si les points
+\(A\Big(\dfrac12\pv\dfrac12\Big)\) et \(B\Big(1\pv\dfrac14\Big)\) appartiennent à la courbe
+\(\mathscr{C}\) représentant \(f\). Justifier.
+</div></article>
+<article class="exercice" id="exercice-13">
+<h3><span class="numero">Exercice 13</span> </h3><div class="enonce">
+La fonction \(f\) est définie sur \(\R\) par \(f(x)=x^3-2\). Dire si les points
+\(A\Big(\dfrac12\pv-\dfrac{15}8\Big)\) et \(B(-2\pv0)\) appartiennent à la courbe \(\mathscr{C}\)
+représentant \(f\). Justifier.
+</div></article>
+<article class="exercice" id="exercice-14">
+<h3><span class="numero">Exercice 14</span> Python</h3><div class="enonce"><p>On a programmé en Python la fonction <code>g</code> ci-dessous, dans laquelle <code>x</code> est un nombre
+réel. On note \(\mathscr{C}\) la courbe représentative de \(g\) dans un repère.</p><pre><code>def g(x):
+    y = -2*(x-4)**2
+    return y</code></pre><p>En Python, <code>x**2</code> signifie \(x^2\).</p><ol><li><p>Que renvoie l'instruction <code>g(0)</code> ?</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>Remplace la variable <code>x</code> par <code>0</code> et suis le calcul jusqu’à <code>return</code>. Procède de même avec l’entrée de la question 2.</p></details></aside></li><li>Quelle est l'image de \(7\) par \(g\) ?</li><li><p>Déterminer les éventuels antécédents par \(g\) de : 
+  <strong>a)</strong> \(0\) ; <strong>b)</strong> \(-32\) ; <strong>c)</strong> \(8\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Pour chaque antécédent, égalise l’expression renvoyée et la valeur demandée. Isole le carré. Quels signes un carré peut-il prendre ?</p></details></aside></li><li><p>Utiliser les résultats précédents pour donner les coordonnées de points de \(\mathscr{C}\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 3</summary><p>Si \(a\) est une entrée et \(b\) la valeur renvoyée, quelle coordonnée de \((a\,;\,b)\) correspond à l’entrée ?</p></details></aside></li></ol></div></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#equations" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#inequations" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-15">
+<h3><span class="numero">Exercice 15</span> </h3><div class="enonce"><p>Soit \(f\) la fonction définie sur \(\Intff{-2}{4}\) représentée ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-07.svg" alt="Figure de l’exercice 15" loading="lazy"></div><p>Résoudre graphiquement les équations et inéquations suivantes.</p><ol type="a"><li><p>\(f(x)=2\)</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>Trace une horizontale à la hauteur indiquée. Projette chaque intersection avec la courbe sur l’axe des abscisses. En b), regarde aussi le cas où l’horizontale touche la courbe en un seul point.</p></details></aside></li><li>\(f(x)=-2\)</li><li><p>\(f(x)&gt;-1\)</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Cherche les morceaux de courbe au-dessus de l’horizontale. Lis sur l’axe des abscisses où ces morceaux commencent et se terminent.</p></details></aside></li><li><p>\(f(x)\leqslant2\)</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 3</summary><p>Vérifie séparément si chaque borne appartient à l’ensemble de définition et si elle satisfait l’inégalité. Le même contrôle sert pour c).</p></details></aside></li></ol></div></article>
+<article class="exercice" id="exercice-16">
+<h3><span class="numero">Exercice 16</span> </h3><div class="enonce"><p>Soit \(i\) la fonction définie sur l'intervalle \(\Intff{-3}{5}\) par la courbe \(\mathscr{C}_i\) ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-08.svg" alt="Figure de l’exercice 16" loading="lazy"></div><ol><li><p>Déterminer le nombre de solutions de l'équation \(i(x)=1\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>Le nombre de solutions de \(i(x)=1\) se lit en comptant les intersections avec la droite \(y=1\).</p></details></aside></li><li><p>On considère un nombre réel \(k\). Donner une valeur possible de \(k\) pour que l'équation
+  \(i(x)=k\) admette :</p><ol type="a"><li>une solution ;</li><li>aucune solution ;</li><li>deux solutions ;</li><li>quatre solutions.</li></ol>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Fais monter ou descendre la droite \(y=k\) et compte ses intersections à chaque hauteur testée.</p></details><details><summary>Indice 3</summary><p>Regarde ce qui change quand la droite passe par un sommet, un creux ou une extrémité de la courbe. Pour chaque cas, une seule hauteur bien choisie suffit.</p></details></aside></li></ol></div></article>
+<article class="exercice" id="exercice-17">
+<h3><span class="numero">Exercice 17</span> QCM</h3><div class="enonce"><p>Pour chaque question, indiquer la (ou les) bonne(s) réponse(s). On a représenté ci-dessous deux
+fonctions \(f\) et \(g\) définies sur \(\R\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-09.svg" alt="Figure de l’exercice 17" loading="lazy"></div><ol><li>\(f(1)\) est égal à :<br>
+  <strong>a)</strong> \(0\) <strong>b)</strong> \(-2\) <strong>c)</strong> \(2\)</li><li>L'équation \(f(x)=0\) admet pour solution :<br>
+  <strong>a)</strong> \(-2\) <strong>b)</strong> \(-1\) <strong>c)</strong> \(2\)</li><li>L'équation \(g(x)=2\) admet :<br>
+  <strong>a)</strong> une solution <strong>b)</strong> deux solutions <strong>c)</strong> trois solutions</li><li>L'ensemble des solutions de l'inéquation \(f(x)&gt;4\) est :<br>
+  <strong>a)</strong> \(\Intoo{-3}{3}\) <strong>b)</strong> \(\Intoo{-\infty}{-2}\cup\Intoo{3}{+\infty}\) 
+  <strong>c)</strong> \(\Intof{-\infty}{-2}\cup\Intfo{3}{+\infty}\)</li><li>L'ensemble des solutions de l'inéquation \(g(x)\leqslant0\) est :<br>
+  <strong>a)</strong> \(\Intff{-1}{2}\) <strong>b)</strong> \(\Intff{2}{3}\) 
+  <strong>c)</strong> \(\Intof{-\infty}{-3}\cup\Intff{2}{3}\)</li><li>L'équation \(f(x)=g(x)\) admet pour solution :<br>
+  <strong>a)</strong> \(-2\) <strong>b)</strong> \(4\) <strong>c)</strong> \(2\)</li><li>L'ensemble des solutions de l'inéquation \(f(x)\leqslant g(x)\) est :<br>
+  <strong>a)</strong> \(\Intof{-\infty}{-2}\) <strong>b)</strong> \(\Intff{-2}{2}\) <strong>c)</strong> \(\Intfo{2}{+\infty}\)</li><li>\(A(4\pv3)\in\Cg\) signifie que :<br>
+  <strong>a)</strong> l'image de \(4\) par \(g\) est \(3\) <strong>b)</strong> \(g(3)=4\) <strong>c)</strong> \(g(4)=3\)</li><li>Si \(x\in\Intff{-1}{2}\), alors :<br>
+  <strong>a)</strong> \(f(x)\geqslant0\) <strong>b)</strong> \(f(x)&lt;0\) <strong>c)</strong> \(f(x)\leqslant0\)</li><li>Si \(x\in\Intoo{-2}{2}\), alors :<br>
+  <strong>a)</strong> \(f(x)\leqslant g(x)\) <strong>b)</strong> \(f(x)&lt;g(x)\) <strong>c)</strong> \(f(x)&gt;g(x)\)</li></ol></div></article>
+<article class="exercice" id="exercice-18">
+<h3><span class="numero">Exercice 18</span> Vrai ou faux ?</h3><div class="enonce"><p>On considère la fonction \(f\) définie sur \(\Intff{-6}{5}\) par sa courbe représentative ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-10.svg" alt="Figure de l’exercice 18" loading="lazy"></div><p>Pour chaque affirmation, dire si elle est vraie ou fausse, en justifiant.</p><ol><li>L'équation \(f(x)=0\) admet deux solutions, l'une positive et l'autre négative.</li><li>L'équation \(f(x)=2\) a deux solutions : \(1\) et \(5\).</li><li>L'inéquation \(f(x)&gt;-1\) a pour ensemble de solutions \(\Intoo{-3}{-1}\).</li><li>L'inéquation \(f(x)\geqslant3\) a pour ensemble de solutions \(\Intff{-6}{-5}\).</li></ol></div></article>
+<article class="exercice" id="exercice-19">
+<h3><span class="numero">Exercice 19</span> </h3><div class="enonce"><p>On a représenté ci-dessous une fonction \(f\) définie sur \(\Intff{-3}{6}\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-11.svg" alt="Figure de l’exercice 19" loading="lazy"></div><ol><li>Résoudre graphiquement les équations suivantes. 
+  <strong>a)</strong> \(f(x)=1\) <strong>b)</strong> \(f(x)=2\) <strong>c)</strong> \(f(x)=-3\)</li><li>Résoudre graphiquement les inéquations suivantes. 
+  <strong>a)</strong> \(f(x)&lt;-3\) <strong>b)</strong> \(f(x)\geqslant1\)</li><li>Donner le nombre de solutions de l'équation \(f(x)=-1\). Donner un encadrement à l'unité de
+  chaque solution.</li><li><p>La courbe \(\Cf\) coupe l'axe des abscisses au point d'abscisse \(3{,}5\).</p><ol><li>Résoudre l'inéquation \(f(x)\geqslant0\).</li><li>Déterminer, suivant les valeurs du nombre réel \(x\), le signe de \(f(x)\).</li></ol></li></ol></div></article>
+<article class="exercice" id="exercice-20">
+<h3><span class="numero">Exercice 20</span> QCM de révision</h3><div class="enonce"><p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p><ol><li>Le nombre \(-2\) appartient à :<br>
+  <strong>a)</strong> \(\N\) <strong>b)</strong> \(\Z\) <strong>c)</strong> \(\Intof{-2}{3}\)</li><li>Si \(n\) est un entier impair, alors \(n^2\) :<br>
+  <strong>a)</strong> est pair <strong>b)</strong> est impair <strong>c)</strong> est un multiple de \(n\)</li><li>L'ensemble des réels \(x\) tels que \(x\geqslant-1\) et \(x&lt;4\) est :<br>
+  <strong>a)</strong> \(\Intfo{-1}{4}\) <strong>b)</strong> \(\Intof{-1}{4}\) <strong>c)</strong> \(\Intfo{-1}{+\infty}\cap\Intoo{-\infty}{4}\)</li><li>Les réels \(x\) tels que \(|x|=3\) sont :<br>
+  <strong>a)</strong> \(3\) seulement <strong>b)</strong> \(-3\) et \(3\) <strong>c)</strong> il n'y en a aucun</li><li>Résoudre graphiquement l'équation \(f(x)=2\), c'est chercher :<br>
+  <strong>a)</strong> les abscisses des points de la courbe d'ordonnée \(2\) <strong>b)</strong> l'image de \(2\) <strong>c)</strong> les antécédents de \(2\)</li><li>Les solutions de \(f(x)&lt;g(x)\) sont les abscisses des points où :<br>
+  <strong>a)</strong> la courbe de \(f\) est strictement au-dessous de celle de \(g\) <strong>b)</strong> la courbe de \(f\) est strictement au-dessus de celle de \(g\) <strong>c)</strong> les deux courbes se coupent</li><li>\(ABC\) est rectangle en \(B\), avec \(AB=5\) et \(AC=13\). Alors \(BC\) est égal à :<br>
+  <strong>a)</strong> \(12\) <strong>b)</strong> \(\sqrt{194}\) <strong>c)</strong> \(8\)</li><li>\(10^3\times10^{-5}\) est égal à :<br>
+  <strong>a)</strong> \(10^{-2}\) <strong>b)</strong> \(10^{-15}\) <strong>c)</strong> \(0{,}01\)</li><li>Si \(f(x)=3x-2\), un antécédent de \(4\) par \(f\) est :<br>
+  <strong>a)</strong> \(10\) <strong>b)</strong> \(2\) <strong>c)</strong> \(\dfrac63\)</li><li>Un article à \(80\)€ est soldé à \(-25\,\%\). Son nouveau prix est :<br>
+  <strong>a)</strong> \(55\)€ <strong>b)</strong> \(60\)€ <strong>c)</strong> \(80\times0{,}75\)€</li></ol></div></article>
+<article class="exercice" id="exercice-21">
+<h3><span class="numero">Exercice 21</span> </h3><div class="enonce"><p>La courbe ci-dessous représente une fonction \(f\) définie sur l'intervalle \(\Intff{-6}{3}\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-12.svg" alt="Figure de l’exercice 21" loading="lazy"></div><ol><li>Résoudre graphiquement : 
+  <strong>a)</strong> l'équation \(f(x)=0\) ; <strong>b)</strong> l'inéquation \(f(x)\geqslant0\).</li><li>Dans chaque cas, donner une valeur du nombre réel \(k\) telle que l'équation \(f(x)=k\) admette :<br>
+  <strong>a)</strong> une unique solution ; <strong>b)</strong> aucune solution ; 
+  <strong>c)</strong> deux solutions strictement négatives.</li><li>Déterminer, suivant les valeurs du nombre réel \(k\), le nombre de solutions de l'équation
+  \(f(x)=k\).</li></ol></div></article>
+<article class="exercice" id="exercice-22">
+<h3><span class="numero">Exercice 22</span> </h3><div class="enonce"><p>On a représenté dans un repère deux fonctions \(f\) et \(g\) définies sur \(\Intff{-4}{6}\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-13.svg" alt="Figure de l’exercice 22" loading="lazy"></div><ol><li>Est-il vrai que \(f(4)\) est égal à \(g(0)\) ? Justifier.</li><li><p>Pour chacun des nombres suivants, dire s'il est solution de l'inéquation
+  \(f(x)\leqslant g(x)\). Justifier. 
+  <strong>a)</strong> \(3\) <strong>b)</strong> \(-2\) <strong>c)</strong> \(\dfrac32\)</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>À l’abscisse proposée, repère les deux points sur une même verticale et compare leurs ordonnées. Un croisement satisfait aussi une inégalité au sens large.</p></details></aside></li><li><p>Résoudre graphiquement les équations et inéquations suivantes. 
+  <strong>a)</strong> \(f(x)=g(x)\) <strong>b)</strong> \(f(x)&lt;g(x)\) <strong>c)</strong> \(f(x)\geqslant g(x)\)</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Commence par relever les abscisses des points communs aux deux courbes.</p></details><details><summary>Indice 3</summary><p>Entre deux points communs, repère quelle courbe est au-dessus. Vérifie les abscisses de croisement et les bornes du domaine séparément, selon le symbole demandé.</p></details></aside></li></ol></div></article>
+<article class="exercice" id="exercice-23">
+<h3><span class="numero">Exercice 23</span> Ensemble de définition</h3><div class="enonce"><p>Déterminer l'ensemble de définition de la fonction \(f\) définie par l'expression</p><div class="formule">\[f(x)=\frac{3x-5}{2x+3}.\]</div><p><strong>Comment faire ?</strong> Il s'agit de trouver l'ensemble \(D\) des nombres \(x\)
+qui ont une image par \(f\), c'est-à-dire des \(x\) pour lesquels \(f(x)\) « existe ». Ici, \(f(x)\)
+est un quotient : il faut donc que son dénominateur \(2x+3\) soit différent de \(0\).</p></div></article>
+<article class="exercice" id="exercice-24">
+<h3><span class="numero">Exercice 24</span> </h3><div class="enonce">
+Déterminer l'ensemble de définition de la fonction \(f\) définie par l'expression
+\(f(x)=\dfrac{2x+7}{x^2-1}\).
+</div></article>
+<article class="exercice" id="exercice-25">
+<h3><span class="numero">Exercice 25</span> </h3><div class="enonce"><p>Déterminer l'ensemble de définition de la fonction \(f\).</p><ol type="a"><li>\(f(x)=-2x^2+3x-1\)</li><li>\(f(x)=\dfrac2x-3\)</li><li>\(f(x)=\dfrac{x}{x-1}\)</li><li>\(f(x)=\sqrt x+2x-3\)</li></ol></div></article>
+<article class="exercice" id="exercice-26">
+<h3><span class="numero">Exercice 26</span> Python</h3><div class="enonce"><p>On considère la fonction \(f\) définie en Python ci-dessous.</p><pre><code>def f(x):
+    return x**2 - 3*x - 2</code></pre><ol><li>Déterminer l'image de \(2\), puis celle de \(-3\), par \(f\).</li><li>Déterminer les antécédents de \(-2\) par \(f\).</li><li>Le point \(A(0{,}5\pv3{,}25)\) appartient-il à la courbe \(\Cf\) ? Et le point
+  \(B\big(\sqrt2\pv-4{,}24\big)\) ?</li></ol></div></article>
+<article class="exercice" id="exercice-27">
+<h3><span class="numero">Exercice 27</span> </h3><div class="enonce"><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=(x+1)^2-(x+1)(-x+7)\).</p><ol><li><p>On donne la copie d'écran ci-dessous, obtenue avec un logiciel de calcul formel.</p><p><img class="figure-source" src="figures-exercices/figure-14.svg" alt="Figure de l’exercice 27" loading="lazy"></p><ol><li>Développer \(f(x)\) et vérifier le résultat donné à la ligne 1.</li><li>Factoriser \(f(x)\) et vérifier le résultat donné à la ligne 2.</li><li>Démontrer le résultat donné à la ligne 3.</li></ol>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>Pour retrouver la forme factorisée, repère le facteur commun dans l’expression de départ. Pour vérifier la troisième forme, développe-la et compare avec la première ligne de l’écran.</p></details></aside></li><li><p>Répondre aux questions suivantes en choisissant la forme de \(f(x)\) la plus adaptée.</p><ol><li>Calculer l'image de \(0\) par \(f\).</li><li>Le point \(S(1\pv-8)\) appartient-il à la courbe \(\Cf\) ?</li><li>Déterminer les antécédents de \(-6\) par \(f\).</li><li>Déterminer les coordonnées des points d'intersection de \(\Cf\) et de l'axe des abscisses.</li></ol>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Cherche la forme qui simplifie la substitution de \(0\) puis de \(1\). Pour les antécédents de \(-6\), cherche une forme où le terme constant disparaît après avoir ramené les deux membres du même côté.</p></details><details><summary>Indice 3</summary><p>Pour l’axe des abscisses, quelle ordonnée faut-il obtenir ? Choisis la forme qui permet d’appliquer la règle du produit nul.</p></details></aside></li></ol></div></article>
+<article class="exercice" id="exercice-28">
+<h3><span class="numero">Exercice 28</span> Le jardin</h3><div class="enonce"><p>Un jardin carré \(ABCD\) a pour côté \(8\) m. Un paysagiste souhaite semer de la pelouse sur deux
+parties de ce jardin : le carré \(AEFG\) et le triangle \(CDF\). Le reste du jardin est une terrasse.</p><p><img class="figure-source" src="figures-exercices/figure-15.svg" alt="Figure de l’exercice 28" loading="lazy"></p><p>On pose \(AE=x\) et on note \(f(x)\) l'aire de la partie en pelouse (en vert), en m\(^2\).</p><ol><li><p>Donner l'ensemble de définition de la fonction \(f\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 1</summary><p>Imagine que le point E parcourt le segment AB, extrémités comprises. Quelles longueurs AE peut-il prendre ?</p></details></aside></li><li><p>Exprimer \(f(x)\) en fonction de \(x\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 2</summary><p>Additionne l’aire du carré et celle du triangle. Prends CD comme base du triangle et repère la distance de F à la droite (CD).</p></details></aside></li><li><p>Montrer que \(f(x)=(x-2)^2+28\).</p>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 3</summary><p>Développe \((x-2)^2+28\) et compare avec l’expression trouvée. Pour la suite, cette écriture aide à repérer la plus petite aire possible.</p></details></aside></li><li><p>Dans chaque cas, déterminer, si possible, la (ou les) position(s) du point \(E\) sur le
+  segment \([AB]\) pour que :</p><ol><li>l'aire de la pelouse soit égale au quart de l'aire du jardin ;</li><li>la pelouse et la terrasse aient la même aire ;</li><li>l'aire de la pelouse soit égale à \(28\) m\(^2\).</li></ol>
+<aside class="indices" aria-label="Indices pour la question"><details><summary>Indice 4</summary><p>Exprime chaque aire demandée en mètres carrés avant de chercher les valeurs de x. Compare chaque résultat au domaine trouvé à la question 1.</p></details></aside></li></ol></div></article></section>
+<section class="partie partie-2" id="autonomie">
+<h2><span class="pastille">2</span> Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#notion-de-fonction" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#courbe-representative" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-29">
+<h3><span class="numero">Exercice 29</span> Lectures graphiques</h3><div class="enonce"><p>\(f\) est la fonction définie sur \(\Intff{-6}{4}\) par sa courbe représentative ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-16.svg" alt="Figure de l’exercice 29" loading="lazy"></div><ol><li>Lire les images : 
+  <strong>a)</strong> \(f(-5)\) ; <strong>b)</strong> \(f(2)\) ; <strong>c)</strong> \(f(-1)\) ; <strong>d)</strong> \(f(-6)\).</li><li>Lire les éventuels antécédents par \(f\) de : 
+  <strong>a)</strong> \(-3\) ; <strong>b)</strong> \(2\) ; <strong>c)</strong> \(4\).</li></ol></div></article>
+<article class="exercice" id="exercice-30">
+<h3><span class="numero">Exercice 30</span> Combien d'antécédents ?</h3><div class="enonce"><p>\(f\) est la fonction définie sur l'intervalle \(\Intff{-6}{6}\) par la courbe ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-17.svg" alt="Figure de l’exercice 30" loading="lazy"></div><ol><li>Quelle est l'image par \(f\) de chacun des nombres \(-5\), \(3\), \(-1\), \(1\) et \(4\) ?</li><li>Lire approximativement l'image de \(2\) par \(f\).</li><li>Quel est le nombre d'antécédents par \(f\) de chacun des nombres \(4\), \(2\), \(0\), \(-1\), \(-2\)
+  et \(3\) ?</li></ol></div></article>
+<article class="exercice" id="exercice-31">
+<h3><span class="numero">Exercice 31</span> Sur une droite</h3><div class="enonce"><p>Dans un repère, \(A\), \(B\) et \(C\) sont trois points de la courbe \(\mathscr{C}\) d'équation \(y=2x-3\).
+Compléter leurs coordonnées, de tête.</p><ol type="a"><li>\(A(1{,}2\pv\ldots)\)</li><li>\(B\Big(-\dfrac14\pv\ldots\Big)\)</li><li>\(C(\ldots\pv23)\)</li></ol></div></article>
+<article class="exercice" id="exercice-32">
+<h3><span class="numero">Exercice 32</span> Qui a raison ?</h3><div class="enonce"><p>Dans un repère, \(\mathscr{C}\) est la courbe d'équation \(y=x^2\).</p><p>Alix affirme : « Le point \(M\) de \(\mathscr{C}\) d'ordonnée \(81\) a pour abscisse \(9\). »<br>
+Hugo lui répond : « Tu as tort, le point \(M\) de \(\mathscr{C}\) d'ordonnée \(81\) a pour abscisse
+\(-9\). »</p><p>Qui a raison ?</p></div></article>
+<article class="exercice" id="exercice-33">
+<h3><span class="numero">Exercice 33</span> Traduire</h3><div class="enonce"><p>\(f\) est une fonction définie sur \(\R\) et \(\mathscr{C}\) est sa courbe représentative dans un repère.
+Traduire chaque information par l'appartenance de points à la courbe \(\mathscr{C}\).</p><ol><li>\(3\) est l'image de \(2\) par \(f\).</li><li>\(-1\) admet deux antécédents par \(f\), qui sont \(0\) et \(5\).</li></ol></div></article>
+<article class="exercice" id="exercice-34">
+<h3><span class="numero">Exercice 34</span> Sur la courbe ?</h3><div class="enonce"><p>La courbe \(\mathscr{C}\) ci-dessous représente une fonction \(f\) définie sur l'intervalle \(\Intff{0}{5}\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-18.svg" alt="Figure de l’exercice 34" loading="lazy"></div><ol><li><p>Parmi les points suivants, lesquels peut-on affirmer, en lisant le graphique, qu'ils
+  appartiennent à la courbe \(\mathscr{C}\) ?</p><ul><li>\(O(0\pv0)\)</li><li>\(A(1\pv1)\)</li><li>\(B(2\pv1{,}4)\)</li><li>\(C(3\pv1{,}7)\)</li><li>\(D(4\pv2)\)</li><li>\(E(2{,}25\pv1{,}5)\)</li></ul></li><li>On sait maintenant que \(f(x)=\sqrt x\). Reprendre la question précédente par le calcul.</li></ol></div></article>
+<article class="exercice" id="exercice-35">
+<h3><span class="numero">Exercice 35</span> Deux morceaux</h3><div class="enonce"><p>\(f\) est la fonction définie sur \(\R^*\) (c'est-à-dire pour \(x\neq0\)) par \(f(x)=x-\dfrac1x\).
+\(\mathscr{C}\) est sa courbe représentative, tracée ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-19.svg" alt="Figure de l’exercice 35" loading="lazy"></div><p>Pour chaque point, dire s'il appartient à la courbe \(\mathscr{C}\). Justifier.</p><ul><li>\(A(0\pv5)\)</li><li>\(B(-2\pv-1{,}5)\)</li><li>\(C(1\pv0)\)</li><li>\(D\Big(4\pv\dfrac{15}4\Big)\)</li><li>\(E(-5\pv-4{,}8)\)</li><li>\(F(9\pv9)\)</li></ul></div></article>
+<article class="exercice" id="exercice-36">
+<h3><span class="numero">Exercice 36</span> Avec une racine carrée</h3><div class="enonce"><p>\(f\) est la fonction définie sur \(\Intfo{0}{+\infty}\) par \(f(x)=\sqrt x-x^2+2\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-20.svg" alt="Figure de l’exercice 36" loading="lazy"></div><ol><li>\(M\) est le point d'abscisse \(1\) de cette courbe. Calculer son ordonnée.</li><li>Le point \(N(2\pv-0{,}5)\) appartient-il à la courbe ?</li></ol></div></article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#equations" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html#inequations" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-37">
+<h3><span class="numero">Exercice 37</span> Trois fonctions</h3><div class="enonce"><p>Voici les courbes représentatives de trois fonctions \(f\), \(g\) et \(h\) définies sur \(\R\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-21.svg" alt="Figure de l’exercice 37" loading="lazy"></div><ol><li><p>Déterminer à partir de ces courbes :</p><ol type="a"><li>\(f(1)\)</li><li>\(f(-2)\)</li><li>\(f(0)\)</li><li>\(g(1)\)</li><li>\(g(-2)\)</li><li>\(g(0)\)</li><li>\(h(1)\)</li><li>\(h(-2)\)</li><li>\(h(0)\)</li></ol></li><li><p>Compléter.</p><ul><li>Si \(f(x)=-3\), alors \(x=\ldots\)</li><li>Si \(g(x)=3\), alors \(x=\ldots\)</li><li>Si \(h(x)=0\), alors \(x=\ldots\)</li><li>Si \(f(x)=g(2)\), alors \(x=\ldots\)</li><li>Si \(f(x)=h(x)\), alors \(x=\ldots\)</li><li>Si \(g(x)&gt;f(x)\), alors \(x\ldots\)</li><li>Si \(g(x)=h(x)\), alors \(x=\ldots\)</li></ul></li><li>Sur quel ensemble \(f\) est-elle positive ? Sur quel ensemble \(g\) est-elle négative ?
+  Sur quel ensemble \(h\) est-elle strictement positive ?</li></ol></div></article>
+<article class="exercice" id="exercice-38">
+<h3><span class="numero">Exercice 38</span> Solution ou pas ?</h3><div class="enonce"><p>\(f\) est la fonction représentée ci-dessous, définie sur \(\Intff{1}{5}\). Pour chaque nombre, dire
+s'il est solution de l'équation \(f(x)=1\). 
+<strong>a)</strong> \(2\) <strong>b)</strong> \(-2\) <strong>c)</strong> \(4\)</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-22.svg" alt="Figure de l’exercice 38" loading="lazy"></div></div></article>
+<article class="exercice" id="exercice-39">
+<h3><span class="numero">Exercice 39</span> Nombre de solutions</h3><div class="enonce"><p>\(g\) est la fonction définie sur l'intervalle \(\Intff{-5}{4}\) par la courbe ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-23.svg" alt="Figure de l’exercice 39" loading="lazy"></div><ol><li>Résoudre graphiquement l'équation \(g(x)=4\).</li><li>Lire le nombre de solutions de chaque équation. 
+  <strong>a)</strong> \(g(x)=1{,}5\) <strong>b)</strong> \(g(x)=2{,}3\) <strong>c)</strong> \(g(x)=0\) <strong>d)</strong> \(g(x)=5\)</li></ol></div></article>
+<article class="exercice" id="exercice-40">
+<h3><span class="numero">Exercice 40</span> Trois inéquations</h3><div class="enonce"><p>\(f\) est la fonction définie sur l'intervalle \(\Intff{-4}{2}\) par la courbe ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-24.svg" alt="Figure de l’exercice 40" loading="lazy"></div><p>Résoudre graphiquement les inéquations : 
+<strong>a)</strong> \(f(x)\geqslant1\) ; <strong>b)</strong> \(f(x)&gt;0\) ; <strong>c)</strong> \(f(x)\geqslant-1\).</p></div></article>
+<article class="exercice" id="exercice-41">
+<h3><span class="numero">Exercice 41</span> Une parabole et une droite</h3><div class="enonce"><p>On a tracé ci-dessous les courbes représentatives des fonctions \(f\) et \(g\) définies sur
+\(\Intff{-3}{3}\) par \(f(x)=x^2-3\) et \(g(x)=2x\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-25.svg" alt="Figure de l’exercice 41" loading="lazy"></div><ol><li>Résoudre graphiquement chaque inéquation. 
+  <strong>a)</strong> \(f(x)\geqslant g(x)\) <strong>b)</strong> \(f(x)&gt;g(x)\) <strong>c)</strong> \(f(x)\leqslant g(x)\)</li><li>Vérifier par le calcul les abscisses des points d'intersection des deux courbes.</li></ol></div></article>
+<article class="exercice" id="exercice-42">
+<h3><span class="numero">Exercice 42</span> Signes et comparaison</h3><div class="enonce"><p>Dans un repère, \(\Cf\) et \(\Cg\) sont les courbes représentatives des fonctions \(f\) et \(g\) définies
+sur \(\Intff{-4}{8}\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-26.svg" alt="Figure de l’exercice 42" loading="lazy"></div><p>Déterminer graphiquement :</p><ol><li>le signe de \(f(x)\), puis celui de \(g(x)\), suivant les valeurs de \(x\) ;</li><li>l'ensemble des solutions de l'inéquation \(f(x)\geqslant g(x)\).</li></ol></div></article>
+<article class="exercice" id="exercice-43">
+<h3><span class="numero">Exercice 43</span> Une journée d'hiver</h3><div class="enonce"><p>La courbe ci-dessous représente la fonction \(f\) qui, à un instant \(t\) (en heure) de l'intervalle
+\(\Intff{0}{24}\), associe la température (en degré Celsius) relevée en un lieu.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-27.svg" alt="Figure de l’exercice 43" loading="lazy"></div><ol><li>Résoudre graphiquement l'équation \(f(t)=2\). Interpréter la réponse.</li><li>Résoudre graphiquement l'inéquation \(f(t)\geqslant-4\). Interpréter la réponse.</li></ol></div></article>
+<article class="exercice" id="exercice-44">
+<h3><span class="numero">Exercice 44</span> Lily a-t-elle raison ?</h3><div class="enonce"><p>\(g\) est la fonction définie sur \(\Intff{-3}{4}\) par la courbe ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-28.svg" alt="Figure de l’exercice 44" loading="lazy"></div><p>Lily affirme : « L'ensemble des solutions de l'inéquation \(g(x)\leqslant2\) est
+\(\Intff{-3}{-1}\). » A-t-elle raison ?</p></div></article>
+<article class="exercice" id="exercice-45">
+<h3><span class="numero">Exercice 45</span> Jad a-t-il raison ?</h3><div class="enonce"><p>Les fonctions \(f\) et \(g\) sont définies sur \(\Intff{-3}{4}\) par les courbes \(\Cf\) et \(\Cg\)
+ci-dessous ; \(\Cg\) est une droite.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-29.svg" alt="Figure de l’exercice 45" loading="lazy"></div><ol><li>Jad affirme : « L'équation \(f(x)=g(x)\) admet deux solutions. » A-t-il raison ?</li><li>Résoudre graphiquement l'inéquation \(f(x)&lt;g(x)\).</li></ol></div></article>
+<article class="exercice" id="exercice-46">
+<h3><span class="numero">Exercice 46</span> Le cycliste</h3><div class="enonce"><p>Le compteur d'un coureur cycliste a produit le graphique ci-dessous : il donne la distance
+parcourue (en km) en fonction de la durée de course (en h).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-30.svg" alt="Figure de l’exercice 46" loading="lazy"></div><ol><li>Lire la distance totale parcourue et la durée de la course.</li><li>Déterminer la vitesse moyenne du cycliste pendant la première heure.</li><li>Au bout de combien de temps le coureur a-t-il dépassé les \(80\) km parcourus ?</li></ol></div></article>
+<article class="exercice" id="exercice-47">
+<h3><span class="numero">Exercice 47</span> Le port de plaisance</h3><div class="enonce"><p>La fonction \(h\) associe, à chaque instant \(t\) entre \(0\) h et \(12\) h, la hauteur d'eau (en m) dans
+un port de plaisance. Voici sa courbe représentative.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-31.svg" alt="Figure de l’exercice 47" loading="lazy"></div><ol><li>Résoudre graphiquement l'équation \(h(t)=2{,}5\). Interpréter.</li><li>Le voilier de Nolwenn ne peut sortir du port que si la hauteur d'eau dépasse \(3\) m.
+  Quand Nolwenn peut-elle sortir son voilier ?</li></ol></div></article>
+<article class="exercice" id="exercice-48">
+<h3><span class="numero">Exercice 48</span> Carré et inverse</h3><div class="enonce"><ol><li>Tracer à la calculatrice, dans un même repère, les courbes d'équations \(y=x^2\) et
+  \(y=\dfrac1x\) (avec \(x\neq0\)), pour \(x\) entre \(-3\) et \(3\).</li><li>Résoudre graphiquement l'inéquation \(x^2\geqslant\dfrac1x\).</li></ol></div></article></section>
+<section class="partie partie-3" id="pour-aller-plus-loin">
+<h2><span class="pastille">3</span> Pour aller plus loin <span class="fusees" aria-label="niveau 1">🚀</span></h2>
+<article class="exercice" id="exercice-49">
+<h3><span class="numero">Exercice 49</span> Courbe ou pas ? <span class="fusees" aria-label="niveau 1">🚀</span></h3><div class="enonce"><p>Parmi les quatre courbes ci-dessous, lesquelles peuvent être la courbe représentative d'une
+fonction ? Pour les autres, effacer une partie de la courbe pour obtenir la courbe
+représentative d'une fonction.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-32.svg" alt="Figure de l’exercice 49" loading="lazy"></div></div></article>
+<article class="exercice" id="exercice-50">
+<h3><span class="numero">Exercice 50</span> Courbes jumelles <span class="fusees" aria-label="niveau 2">🚀🚀</span></h3><div class="enonce"><p>\(f\) est la fonction définie sur \(\Intff{-3}{3}\) par la courbe ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-33.svg" alt="Figure de l’exercice 50" loading="lazy"></div><p>On définit les fonctions \(g\) et \(h\) sur \(\Intff{-3}{3}\) par</p><div class="formule">\[g(x)=f(-x)\qquad\text{et}\qquad h(x)=-f(x).\]</div><ol><li>Tracer, dans le même repère, les courbes représentatives de \(g\) et de \(h\).</li><li>Par quelle transformation passe-t-on de \(\Cf\) à \(\Cg\) ? Et de \(\Cf\) à la courbe de \(h\) ?
+  Justifier.</li></ol></div></article>
+<article class="exercice" id="exercice-51">
+<h3><span class="numero">Exercice 51</span> Coordonnées entières <span class="fusees" aria-label="niveau 3">🚀🚀🚀</span></h3><div class="enonce"><p>\(f\) est la fonction définie pour \(x\neq1\) par</p><div class="formule">\[f(x)=\frac{x+5}{x-1}.\]</div><p>Déterminer tous les points de la courbe \(\Cf\) dont les deux coordonnées sont des nombres entiers.</p></div></article>
+<article class="exercice" id="exercice-52">
+<h3><span class="numero">Exercice 52</span> Une courbe sur mesure <span class="fusees" aria-label="niveau 1">🚀</span></h3><div class="enonce"><p>Tracer une courbe pouvant représenter une fonction \(f\) définie sur \(\Intff{-4}{4}\) telle que :</p><ul><li>\(f(-4)=3\) ;</li><li>l'équation \(f(x)=0\) a exactement trois solutions : \(-3\), \(0\) et \(2\) ;</li><li>l'ensemble des solutions de l'inéquation \(f(x)&gt;1\) est \(\Intfo{-4}{-3{,}5}\cup\Intof{3}{4}\) ;</li><li>\(-2\) est le seul antécédent de \(-1\) par \(f\).</li></ul><p>Combien existe-t-il de courbes possibles ?</p></div></article>
+<article class="exercice" id="exercice-53">
+<h3><span class="numero">Exercice 53</span> Produit et quotient <span class="fusees" aria-label="niveau 2">🚀🚀</span></h3><div class="enonce"><p>On a tracé ci-dessous les courbes des fonctions \(f\) et \(g\) définies sur \(\Intff{-4}{4}\) par
+\(f(x)=x^2-4\) et \(g(x)=x+2\).</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-34.svg" alt="Figure de l’exercice 53" loading="lazy"></div><p>Résoudre graphiquement :</p><ol><li>l'inéquation \(f(x)\leqslant g(x)\) ;</li><li>l'inéquation \(f(x)\times g(x)&lt;0\) ;</li><li>l'inéquation \(\dfrac{f(x)}{g(x)}\geqslant0\).</li></ol></div></article>
+<article class="exercice" id="exercice-54">
+<h3><span class="numero">Exercice 54</span> Une seule courbe <span class="fusees" aria-label="niveau 2">🚀🚀</span></h3><div class="enonce"><p>\(f\) est la fonction définie sur \(\Intff{-3}{3}\) par la courbe ci-dessous.</p><div class="centre"><img class="figure-source" src="figures-exercices/figure-35.svg" alt="Figure de l’exercice 54" loading="lazy"></div><ol><li>Pour tout nombre réel \(k\), on note \(N(k)\) le nombre de solutions de l'équation \(f(x)=k\).
+  Déterminer \(N(k)\) suivant les valeurs de \(k\), puis représenter graphiquement la fonction \(N\).</li><li>Résoudre l'équation \(f\big(f(x)\big)=0\).</li></ol></div></article>
+<article class="exercice" id="exercice-55">
+<h3><span class="numero">Exercice 55</span> Compter en Python <span class="fusees" aria-label="niveau 2">🚀🚀</span></h3><div class="enonce"><p>On considère la fonction \(f\) définie sur \(\Intff{-3}{3}\) par \(f(x)=x^3-3x\).</p><ol><li>Écrire une fonction Python <code>nb\_solutions(k)</code> qui parcourt l'intervalle
+  \(\Intff{-3}{3}\) avec un pas de \(0{,}001\) et qui compte le nombre de fois où \(f(x)-k\) change de
+  signe.</li><li>Tester cette fonction pour \(k=0\), \(k=1\) et \(k=3\). Tracer \(\Cf\) à la calculatrice et
+  vérifier les résultats.</li><li>Que renvoie <code>nb\_solutions(2)</code> ? Est-ce le nombre de solutions de l'équation
+  \(f(x)=2\) ? Expliquer.</li></ol></div></article></section>
+<section class="partie partie-4" id="reponses">
+<h2><span class="pastille">4</span> Réponses de l'Autonomie</h2><p><strong><a href="#exercice-29">Exercice 29.</a></strong>  <strong>1.</strong> \(f(-5)=2\) ; \(f(2)=2\) ; \(f(-1)=-4\) ; \(f(-6)=3\). 
+<strong>2.</strong> \(-3\) a deux antécédents : \(-2\) et \(0\) ; \(2\) en a deux : \(-5\) et \(2\) ; 
+\(4\) n'en a aucun.</p><p><strong><a href="#exercice-30">Exercice 30.</a></strong>  <strong>1.</strong> \(f(-5)=1\) ; \(f(3)=4\) ; \(f(-1)=4\) ; \(f(1)=3\) ; 
+\(f(4)=2\). <strong>2.</strong> \(f(2)\approx3{,}5\). 
+<strong>3.</strong> \(4\) : deux (\(-1\) et \(3\)) ; \(2\) : trois ; \(0\) : trois ; 
+\(-1\) : deux (\(-3\) et \(5\)) ; \(-2\) : un (\(6\)) ; \(3\) : quatre (dont \(-6\) et \(1\)).</p><p><strong><a href="#exercice-31">Exercice 31.</a></strong>  \(A(1{,}2\pv-0{,}6)\) ; \(B\big(-\frac14\pv-3{,}5\big)\) ; \(C(13\pv23)\).</p><p><strong><a href="#exercice-32">Exercice 32.</a></strong>  Aucun des deux n'a entièrement raison : \(9^2=81\) et \((-9)^2=81\), donc il y a
+<em>deux</em> points de \(\mathscr{C}\) d'ordonnée \(81\) : \((9\pv81)\) et \((-9\pv81)\).</p><p><strong><a href="#exercice-33">Exercice 33.</a></strong>  <strong>1.</strong> \((2\pv3)\in\mathscr{C}\). 
+<strong>2.</strong> \((0\pv-1)\in\mathscr{C}\) et \((5\pv-1)\in\mathscr{C}\).</p><p><strong><a href="#exercice-34">Exercice 34.</a></strong>  <strong>1.</strong> \(O\), \(A\) et \(D\) (sur les nœuds du quadrillage) ; pour \(B\), \(C\) et \(E\),
+la lecture ne permet pas de conclure. 
+<strong>2.</strong> \(O\), \(A\), \(D\) et \(E\) appartiennent à \(\mathscr{C}\) (\(\sqrt{2{,}25}=1{,}5\)) ; \(B\) et \(C\) non
+(\(\sqrt2\approx1{,}414\neq1{,}4\) et \(\sqrt3\approx1{,}732\neq1{,}7\)).</p><p><strong><a href="#exercice-35">Exercice 35.</a></strong>  \(A\) : non (\(0\) n'a pas d'image) ; \(B\) : oui ; \(C\) : oui ; 
+\(D\) : oui ; \(E\) : oui ; \(F\) : non (\(f(9)=\frac{80}{9}\)).</p><p><strong><a href="#exercice-36">Exercice 36.</a></strong>  <strong>1.</strong> \(f(1)=2\), donc \(M(1\pv2)\). 
+<strong>2.</strong> Non : \(f(2)=\sqrt2-2\approx-0{,}59\neq-0{,}5\).</p><p><strong><a href="#exercice-37">Exercice 37.</a></strong>  <strong>1.</strong> \(f(1)=-2\) ; \(f(-2)=-0{,}5\) ; \(f(0)=-1{,}5\) ; \(g(1)=2\) ; \(g(-2)=2\) ;
+\(g(0)=3\) ; \(h(1)=2\) ; \(h(-2)=-1\) ; \(h(0)=1\). 
+<strong>2.</strong> \(x=3\) ; \(x=-1\) ou \(x=0\) ; \(x=-1\) ; \(x=-3\) (car \(g(2)=0\)) ; 
+\(x\approx-1{,}7\) ; \(x\in\Intoo{-3}{3}\) ; \(x=-4\) ou \(x=1\). 
+<strong>3.</strong> \(f(x)\geqslant0\) sur \(\Intof{-\infty}{-3}\) ; \(g(x)\leqslant0\) sur
+\(\Intof{-\infty}{-3}\cup\Intfo{2}{+\infty}\) ; \(h(x)&gt;0\) sur \(\Intoo{-1}{+\infty}\).</p><p><strong><a href="#exercice-38">Exercice 38.</a></strong>  <strong>a)</strong> Oui ; <strong>b)</strong> non (\(-2\) n'appartient pas à \(\Intff{1}{5}\)) ; <strong>c)</strong> oui.</p><p><strong><a href="#exercice-39">Exercice 39.</a></strong>  <strong>1.</strong> \(S=\{3\}\). 
+<strong>2.</strong> <strong>a)</strong> cinq ; <strong>b)</strong> deux ; <strong>c)</strong> une (\(x=1\)) ; 
+<strong>d)</strong> aucune.</p><p><strong><a href="#exercice-40">Exercice 40.</a></strong>  <strong>a)</strong> \(\Intff{-1}{\frac12}\) ; <strong>b)</strong> \(\Intoo{-2}{1}\) ; 
+<strong>c)</strong> \(\Intff{-3}{2}\).</p><p><strong><a href="#exercice-41">Exercice 41.</a></strong>  <strong>1.</strong> <strong>a)</strong> \(\Intff{-3}{-1}\cup\{3\}\) ; <strong>b)</strong> \(\Intfo{-3}{-1}\) ; 
+<strong>c)</strong> \(\Intff{-1}{3}\). 
+<strong>2.</strong> \(f(-1)=g(-1)=-2\) et \(f(3)=g(3)=6\).</p><p><strong><a href="#exercice-42">Exercice 42.</a></strong>  <strong>1.</strong> \(f(x)\geqslant0\) sur \(\Intff{-4}{-1}\cup\Intff{3}{6}\) et \(f(x)&lt;0\) sur
+\(\Intoo{-1}{3}\cup\Intof{6}{8}\) ; 
+\(g(x)\geqslant0\) sur \(\Intff{-3}{3}\cup\Intff{6}{8}\) et \(g(x)&lt;0\) sur \(\Intfo{-4}{-3}\cup\Intoo{3}{6}\). 
+<strong>2.</strong> \(\Intff{-4}{-2}\cup\Intff{3}{6}\).</p><p><strong><a href="#exercice-43">Exercice 43.</a></strong>  <strong>1.</strong> \(S=\{4\pv13\pv21\}\) : il fait \(2\) °C à 4 h, à 13 h et à 21 h. 
+<strong>2.</strong> \(S=\Intff{0}{6}\cup\Intff{10}{24}\) : la température est d'au moins \(-4\) °C,
+sauf entre 6 h et 10 h.</p><p><strong><a href="#exercice-44">Exercice 44.</a></strong>  Non : \(g(x)\leqslant2\) pour \(x\in\Intff{-3}{-1}\cup\Intff{2}{4}\).</p><p><strong><a href="#exercice-45">Exercice 45.</a></strong>  <strong>1.</strong> Non : les courbes se coupent en trois points, d'abscisses \(-2\), \(0\) et
+\(2\). <strong>2.</strong> \(\Intfo{-3}{-2}\cup\Intoo{0}{2}\).</p><p><strong><a href="#exercice-46">Exercice 46.</a></strong>  <strong>1.</strong> \(150\) km en \(3{,}5\) h. <strong>2.</strong> \(40\) km/h. 
+<strong>3.</strong> Au bout de \(2{,}5\) h, soit \(2\) h \(30\) min.</p><p><strong><a href="#exercice-47">Exercice 47.</a></strong>  <strong>1.</strong> \(S=\{3\pv7\}\) : la hauteur d'eau est de \(2{,}5\) m à 3 h et à 7 h. 
+<strong>2.</strong> \(h(t)&gt;3\) pour \(t\in\Intfo{0}{2}\cup\Intof{8}{12}\) : avant 2 h ou après 8 h.</p><p><strong><a href="#exercice-48">Exercice 48.</a></strong>  Les courbes se coupent au point \((1\pv1)\) ; \(S=\Intoo{-\infty}{0}\cup\Intfo{1}{+\infty}\)
+(ici, pour \(x\) entre \(-3\) et \(3\) : \(\Intfo{-3}{0}\cup\Intff{1}{3}\)).</p></section>
+    </div>
+  </div>
+  <footer>
+    <span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+  </footer>
+  <a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</main>
+</body>
+</html>

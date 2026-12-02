@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Information chiffrée · Fiche d’exercices de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="information-chiffree.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {
+        Vd: 'V_{d}', Va: 'V_{a}', CM: '\\mathit{CM}', R: '\\mathbb{R}',
+        vecteur: ['\\overrightarrow{#1}', 1],
+        Intff: ['\\left[#1\\:;\\,#2\\right]', 2],
+        Intfo: ['\\left[#1\\:;\\,#2\\right[', 2],
+        Intoo: ['\\left]#1\\:;\\,#2\\right[', 2]
+      }},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/renvois.css">
+</head>
+<body class="exercices">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Seconde · Chapitre 6 · <strong>Fiche d’exercices</strong></p>
+        <h1>Information chiffrée</h1>
+      </div>
+      <img src="figures-exercices/figure-00.svg" alt="Deux barres comparées : multiplication par 1,3, soit une hausse de 30 %." width="121" height="59">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html" target="_blank" rel="noopener">Voir le cours ↗</a>
+      <a href="../index.html">Seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Sommaire</span>
+        </summary>
+        <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+
+<section class="partie fil" id="au-fil-du-cours"><h2><span class="numero-section">1</span> Au fil du cours</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#def:proportion" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>Dans une classe de \(32\) élèves, \(24\) ont eu plus de \(10\) au dernier devoir de
+mathématiques. Quelle proportion de la classe ces élèves représentent-ils ?</p>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<p>Un concessionnaire a vendu \(200\) véhicules le mois dernier. Parmi ces véhicules, \(95\)
+sont blancs. Déterminer le pourcentage de véhicules blancs vendus le mois dernier.</p>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Lors des « french days  », Mélissa achète un appareil photo. Elle a eu une
+réduction de \(8\,\%\), ce qui représente \(110\) €. Quel était le prix de l'appareil avant
+réduction ? après réduction ?</p>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Dans une société de \(300\) employés, \(45\) sont des cadres. Déterminer la proportion de
+cadres dans cette société, sous forme décimale puis en pourcentage.</p>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>En haute saison, \(30\,\%\) des plats servis par un restaurant chaque jour sont
+végétariens, soit \(150\) plats végétariens. Combien de plats sont servis par ce
+restaurant chaque jour ?</p>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>Dans l'appartement de Loéva, \(65\,\%\) des plantes sont des plantes retombantes. Il y a en
+tout \(26\) plantes retombantes. Combien Loéva a-t-elle de plantes dans son appartement ?</p>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+<p>Voici le tableau incomplet donnant la répartition des \(250\) employés d'une entreprise.</p>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Hommes</th><th scope="col">Femmes</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Moins de 40 ans</th><td>\(68\)</td><td></td><td></td></tr><tr><th scope="row">Plus de 40 ans</th><td></td><td></td><td></td></tr><tr><th scope="row">Total</th><td></td><td>\(130\)</td><td>\(250\)</td></tr></tbody></table></div>
+<ol>
+<li><p>Déterminer la proportion de femmes parmi les employés de l'entreprise.</p><div class="aides"><details><summary>Indice 1 · question 1</summary><p>Pour « parmi les employés de l’entreprise », quelle case donne le nombre de personnes de l’ensemble de référence ?</p><details><summary>Indice 2 · question 1</summary><p>Prends le total de la colonne « Femmes » au numérateur et le total général au dénominateur.</p><details><summary>Indice 3 · questions 2a et 2b</summary><p>Applique 64 % à l’effectif total. Avec le total des moins de 40 ans et les 68 hommes de cette ligne, retrouve le nombre de femmes de moins de 40 ans par différence.</p><details><summary>Indice 4 · question 2c</summary><p>Soustrais les femmes de moins de 40 ans du total de la colonne « Femmes ». Pour le pourcentage demandé dans l’entreprise, rapporte cet effectif au total général.</p></details></details></details></details></div></li>
+<li><p>On sait que \(64\,\%\) des employés ont moins de \(40\) ans.</p>
+<ol type="a">
+<li><p>Déterminer le nombre d'employés de moins de \(40\) ans.</p></li>
+<li><p>Recopier et compléter le tableau.</p></li>
+<li><p>Déterminer le pourcentage de femmes de plus de \(40\) ans dans l'entreprise.</p></li>
+</ol></li>
+</ol>
+</article>
+<article class="activite" id="activite-1"><h3><span class="numero">Activite 1</span>Gestion d'un stock</h3>
+<p>Un magasin, spécialisé dans la vente de vélos, possède un stock de \(1\,500\) vélos.
+\(60\,\%\) des vélos sont des VTT et \(15\,\%\) de ces VTT sont électriques.
+On représente les différents stocks à l'aide du schéma suivant.</p>
+<figure><img src="figures-exercices/figure-01.svg" alt="Trois cases : vélos (1 500), VTT (à compléter), électriques (à compléter). Les deux flèches portent une multiplication à compléter." width="263" height="65"></figure>
+<ol>
+<li><ol type="a">
+<li><p>Combien de VTT sont présents dans le stock du magasin ?</p></li>
+<li><p>Compléter la première flèche et la deuxième case du schéma.</p></li>
+</ol></li>
+<li><ol type="a">
+<li><p>Combien de VTT électriques le magasin a-t-il en stock ?</p></li>
+<li><p>Compléter la deuxième flèche et la dernière case du schéma.</p></li>
+</ol></li>
+<li><ol type="a">
+<li><p>Déterminer la proportion, en pourcentage, des VTT électriques parmi l'ensemble
+    du stock du magasin.</p></li>
+<li><p>Comparer le résultat obtenu avec \(0{,}6\times0{,}15\). En déduire une autre façon de
+    calculer la proportion de la question 3. a).</p></li>
+</ol></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#prop:propprop" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>Dans une boulangerie, les invendus sont constitués à \(60\,\%\) de viennoiseries. Parmi les
+viennoiseries, \(45\,\%\) sont des pains au chocolat.</p>
+<figure><img src="figures-exercices/figure-02.svg" alt="Trois rectangles emboîtés. Le plus grand indique 100 %. Les autres libellés et pourcentages sont à compléter." width="183" height="68"></figure>
+<ol>
+<li><p>Recopier et compléter le schéma ci-dessus, qui représente la situation.</p><div class="aides"><details><summary>Indice 1 · question 1</summary><p>Le plus grand rectangle représente tous les invendus. Dans quel rectangle sont regroupées les viennoiseries ?</p><details><summary>Indice 2 · question 1</summary><p>Associe 60 % au passage des invendus aux viennoiseries. Les 45 % se lisent parmi les viennoiseries, à l’intérieur de ce deuxième ensemble.</p><details><summary>Indice 3 · question 2</summary><p>Pour passer directement des invendus aux pains au chocolat, multiplie les deux proportions écrites sous forme décimale, puis exprime le produit en pourcentage.</p></details></details></details></div></li>
+<li><p>Quelle est la proportion de pains au chocolat parmi les invendus ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>Un restaurant propose une carte dont la moitié est composée de plats de résistance, un
+tiers d'entrées et le reste de desserts. \(30\,\%\) des desserts sont au chocolat.
+Déterminer la proportion de desserts au chocolat proposés dans la carte de ce restaurant.</p>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>Dans une entreprise, \(45\,\%\) des employés sont des femmes. Un tiers de ces femmes sont
+cadres. Calculer le pourcentage de femmes cadres parmi les employés de l'entreprise.</p>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>Dans une salle des fêtes, certaines personnes sont déguisées (proportion \(p\)) et, parmi
+elles, il y a des femmes (proportion \(p'\)). On note \(p''\) la proportion de femmes
+déguisées dans la salle des fêtes.</p>
+<p>Déterminer dans chaque cas la proportion manquante et interpréter la valeur obtenue.</p>
+<ol>
+<li><p>\(p=70\,\%\) et \(p'=30\,\%\).</p></li>
+<li><p>\(p'=20\,\%\) et \(p''=10\,\%\).</p></li>
+<li><p>\(p=60\,\%\) et \(p''=48\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+<p>On considère la figure ci-dessous : deux disques orange de même rayon, alignés dans un
+grand disque, et quatre petits disques violets de même rayon, alignés dans les deux
+disques orange.</p>
+<figure><img src="figures-exercices/figure-03.svg" alt="Un grand disque à contour noir contient deux disques orange de même rayon alignés sur son diamètre. Chaque disque orange contient deux disques violets de même rayon." width="105" height="105"></figure>
+<ol>
+<li><p>À quelle fraction de l'aire d'un disque orange correspond l'aire de deux disques
+  violets ?</p></li>
+<li><p>En déduire la fraction de l'aire du grand disque que représente l'aire de deux
+  disques orange.</p></li>
+<li><p>À quelle fraction de l'aire du grand disque correspond l'aire des quatre petits
+  disques violets ?</p></li>
+<li><p>Reprendre les questions précédentes en remplaçant le mot « aire  » par
+  « périmètre  ».</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+<p>Dans une association humanitaire, \(60\,\%\) des membres sont des femmes. Parmi elles,
+\(10\,\%\) sont retraitées. Parmi les hommes, \(20\,\%\) sont retraités.</p>
+<ol>
+<li><p>Déterminer le pourcentage de retraités dans l'association.</p></li>
+<li><p>On sait que \(25\,\%\) des retraités ont plus de \(70\) ans et, parmi eux, \(20\,\%\)
+  sont des hommes. Quelle est la proportion de femmes retraitées de plus de \(70\) ans dans
+  l'association ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span>QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>\(f\) est croissante sur \(\Intff{1}{6}\). Alors :<br>
+  <strong>a)</strong> \(f(2)\leqslant f(5)\) <strong>b)</strong> \(f(6)\) est le maximum de \(f\) sur \(\Intff{1}{6}\) <strong>c)</strong> \(f(1)\geqslant f(3)\)</p></li>
+<li><p>\(f\) est croissante sur \(\Intff{-3}{1}\) et décroissante sur \(\Intff{1}{4}\), avec \(f(-3)=0\), \(f(1)=5\) et \(f(4)=2\). Sur \(\Intff{-3}{4}\) :<br>
+  <strong>a)</strong> le maximum de \(f\) est \(5\) <strong>b)</strong> le minimum de \(f\) est \(2\) <strong>c)</strong> le minimum de \(f\) est \(0\)</p></li>
+<li><p>\(\vecteur{AB}+\vecteur{BC}+\vecteur{CA}\) est égal à :<br>
+  <strong>a)</strong> \(\vec0\) <strong>b)</strong> \(\vecteur{AA}\) <strong>c)</strong> \(3\vecteur{AC}\)</p></li>
+<li><p>\(I\) est le milieu de \([AB]\). Alors :<br>
+  <strong>a)</strong> \(\vecteur{AI}=\vecteur{IB}\) <strong>b)</strong> \(\vecteur{AB}=2\vecteur{AI}\) <strong>c)</strong> \(\vecteur{IA}+\vecteur{IB}=\vec0\)</p></li>
+<li><p>\(\dfrac{5^4}{5^6}\) est égal à :<br>
+  <strong>a)</strong> \(5^{-2}\) <strong>b)</strong> \(\dfrac1{25}\) <strong>c)</strong> \(-25\)</p></li>
+<li><p>\(2\sqrt5\times3\sqrt5\) est égal à :<br>
+  <strong>a)</strong> \(30\) <strong>b)</strong> \(6\sqrt5\) <strong>c)</strong> \(6\times5\)</p></li>
+<li><p>La courbe de \(f\) coupe l'axe des abscisses aux seuls points d'abscisses \(-1\) et \(3\). Alors :<br>
+  <strong>a)</strong> \(f(-1)=0\) <strong>b)</strong> les solutions de \(f(x)=0\) sont \(-1\) et \(3\) <strong>c)</strong> \(f(0)=3\)</p></li>
+<li><p>\(\Intff{-2}{1}\cap\Intoo{1}{4}\) est égal à :<br>
+  <strong>a)</strong> \(\{1\}\) <strong>b)</strong> \(\varnothing\) <strong>c)</strong> \(\Intfo{-2}{4}\)</p></li>
+<li><p>Une proportion de \(\dfrac38\) est égale à :<br>
+  <strong>a)</strong> \(37{,}5\,\%\) <strong>b)</strong> \(0{,}375\) <strong>c)</strong> \(3{,}8\,\%\)</p></li>
+<li><p>\((x+2)(x-3)\) est égal à :<br>
+  <strong>a)</strong> \(x^2-x-6\) <strong>b)</strong> \(x^2-6\) <strong>c)</strong> \(x^2+x-6\)</p></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#def:evolution" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+<p>Walter, professeur de chimie au lycée, a ouvert une chaîne YouTube. Sa chaîne compte
+\(240\,000\) abonnés.</p>
+<ol>
+<li><p>Parmi ses abonnés, \(55\,\%\) sont des étudiants. Combien y a-t-il d'étudiants parmi
+  ses abonnés ?</p></li>
+<li><p>On sait aussi que \(30\,\%\) des étudiants abonnés sont à la fac. Quel pourcentage de
+  ses abonnés représentent-ils ?</p></li>
+<li><p>Si Walter augmente son nombre d'abonnés de \(15\,\%\) cette année, combien aura-t-il
+  d'abonnés ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+<p>Début mai 2023, le prix du baril de pétrole était d'environ \(72\) dollars ; trois mois
+plus tard, il s'élevait à \(84\) dollars.</p>
+<ol>
+<li><p>Déterminer la variation absolue du prix.</p><div class="aides"><details><summary>Indice 1 · question 1</summary><p>Repère le prix de départ et le prix d’arrivée, en respectant l’ordre des dates.</p><details><summary>Indice 2 · question 1</summary><p>Soustrais le prix de départ au prix d’arrivée. La différence s’exprime en dollars.</p><details><summary>Indice 3 · question 2</summary><p>Rapporte la différence au prix de départ, 72 dollars. Si tu exprimes le taux en pourcentage, effectue la conversion avant d’arrondir le résultat dans cette écriture.</p></details></details></details></div></li>
+<li><p>Déterminer le taux d'évolution du prix sur ces trois mois. On arrondira à
+  \(10^{-2}\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+<p>Pendant des soldes, le prix d'un article est passé de \(360\) € à \(300\) €.</p>
+<ol>
+<li><p>Déterminer la variation absolue du prix.</p></li>
+<li><p>Déterminer le taux d'évolution du prix.</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+<p>Dans une réserve naturelle, la population de castors était de \(80\) début 2022. Début
+2023, on recense \(90\) castors. Déterminer le taux d'évolution de la population de castors
+entre 2022 et 2023.</p>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<p>Déterminer le coefficient multiplicateur associé à :</p>
+<ol>
+<li><p>une baisse de \(72\,\%\) ;</p></li>
+<li><p>une hausse de \(31{,}7\,\%\) ;</p></li>
+<li><p>une hausse de \(1\,\%\) ;</p></li>
+<li><p>une baisse de \(0{,}5\,\%\) ;</p></li>
+<li><p>une hausse de \(200\,\%\) ;</p></li>
+<li><p>une baisse de \(99{,}9\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+<p>Déterminer le taux d'évolution associé au coefficient multiplicateur :</p>
+<ol class="tasks" style="--colonnes:3" type="a">
+<li><p>\(0{,}45\) ;</p></li>
+<li><p>\(0{,}21\) ;</p></li>
+<li><p>\(1{,}68\) ;</p></li>
+<li><p>\(0{,}765\,5\) ;</p></li>
+<li><p>\(1{,}005\) ;</p></li>
+<li><p>\(1{,}562\,5\) ;</p></li>
+<li><p>\(0{,}01\) ;</p></li>
+<li><p>\(2\) ;</p></li>
+<li><p>\(3{,}5\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+<ol>
+<li><p>Pendant les soldes, un article est affiché à \(21\) €. Son prix a été diminué de
+  \(30\,\%\). Calculer son prix d'origine.</p><div class="aides"><details><summary>Indice 1 · question 1</summary><p>Les 21 € sont le prix après les soldes. Quel coefficient applique-t-on au prix d’origine pour obtenir ce prix ?</p><details><summary>Indice 2 · question 1</summary><p>Écris « prix d’origine × (1 − 0,30) = 21 », puis isole le prix d’origine.</p><details><summary>Indice 3 · question 2</summary><p>Le nombre d’abonnés en 2026 vaut le nombre de 2020 multiplié par le coefficient d’une hausse de 70 %. Quelle opération permet de remonter à 2020 ?</p></details></details></details></div></li>
+<li><p>Entre 2020 et 2026, un influenceur a vu son nombre d'abonnés sur les réseaux
+  sociaux augmenter de \(70\,\%\). En 2026, cet influenceur compte \(56\,950\) abonnés.
+  Déterminer son nombre d'abonnés en 2020.</p></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#prop:successives" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+<p>Dans chaque cas, déterminer le coefficient multiplicateur global, puis le taux
+d'évolution global.</p>
+<ol>
+<li><p>Une hausse de \(10\,\%\) suivie d'une hausse de \(40\,\%\).</p></li>
+<li><p>Une baisse de \(20\,\%\) suivie d'une baisse de \(30\,\%\).</p></li>
+<li><p>Une hausse de \(15\,\%\) suivie d'une baisse de \(10\,\%\).</p></li>
+<li><p>Une baisse de \(25\,\%\) suivie d'une hausse de \(30\,\%\).</p></li>
+<li><p>Deux hausses de \(20\,\%\) suivies d'une baisse de \(28\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+<p>Recopier et compléter le tableau suivant.</p>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col">1<sup>re</sup> évolution</th><th scope="col">2<sup>e</sup> évolution</th><th scope="col">Évolution globale</th></tr></thead><tbody><tr><th scope="row">\(+20\,\%\)</th><td></td><td>\(+8\,\%\)</td></tr><tr><th scope="row">\(-10\,\%\)</th><td></td><td>\(-32{,}5\,\%\)</td></tr><tr><th scope="row">\(-5\,\%\)</th><td>\(+5\,\%\)</td><td></td></tr></tbody></table></div>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span>QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>La fonction \(f\) est définie sur \(\R\) par \(f(x)=(x-1)^2-1\) :<br>
+  <strong>a)</strong> \(f\) a pour minimum \(-1\) <strong>b)</strong> ce minimum est atteint en \(1\) <strong>c)</strong> \(f\) a pour minimum \(1\)</p></li>
+<li><p>\(\vec u=3\vec v\), avec \(\vec v\neq\vec0\). Alors :<br>
+  <strong>a)</strong> \(\vec u\) et \(\vec v\) sont colinéaires <strong>b)</strong> \(\vec u\) et \(\vec v\) ont le même sens <strong>c)</strong> \(\vec u\) est trois fois plus long que \(\vec v\)</p></li>
+<li><p>\(x^2+6x+9\) est égal à :<br>
+  <strong>a)</strong> \((x+3)^2\) <strong>b)</strong> \((x+9)^2\) <strong>c)</strong> \((x+3)(x-3)\)</p></li>
+<li><p>\(\dfrac2x-\dfrac1{2x}\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac1x\) <strong>b)</strong> \(\dfrac3{2x}\) <strong>c)</strong> \(\dfrac1{-x}\)</p></li>
+<li><p>Le nombre \(0{,}1\) :<br>
+  <strong>a)</strong> est décimal <strong>b)</strong> est rationnel <strong>c)</strong> est égal à \(10^{-1}\)</p></li>
+<li><p>Les solutions de l'équation \(f(x)=g(x)\) sont :<br>
+  <strong>a)</strong> les abscisses des points d'intersection des deux courbes <strong>b)</strong> les ordonnées de ces points <strong>c)</strong> les réels \(x\) tels que \(f(x)-g(x)=0\)</p></li>
+<li><p>« La distance entre \(x\) et \(-2\) est inférieure ou égale à \(1\)  » signifie que :<br>
+  <strong>a)</strong> \(x\in\Intff{-3}{-1}\) <strong>b)</strong> \(|x+2|\leqslant1\) <strong>c)</strong> \(|x-2|\leqslant1\)</p></li>
+<li><p>Deux hausses successives de \(10\,\%\) donnent :<br>
+  <strong>a)</strong> une hausse de \(20\,\%\) <strong>b)</strong> un coefficient multiplicateur de \(1{,}21\) <strong>c)</strong> une hausse de \(21\,\%\)</p></li>
+<li><p>\(ABC\) est rectangle en \(C\). Alors \(\tan\widehat{A}\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac{BC}{AC}\) <strong>b)</strong> \(\dfrac{AC}{BC}\) <strong>c)</strong> \(\dfrac{\sin\widehat{A}}{\cos\widehat{A}}\)</p></li>
+<li><p>\(\left(10^3\right)^2\) est égal à :<br>
+  <strong>a)</strong> \(10^5\) <strong>b)</strong> \(10^6\) <strong>c)</strong> \(10^9\)</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+<ol>
+<li><p>Un article au prix de \(120\) € subit deux hausses successives de \(10\,\%\).
+  Calculer son prix final.</p></li>
+<li><p>Durant les soldes, le prix d'un article diminue successivement de \(20\,\%\) puis de
+  \(30\,\%\). Son prix initial était de \(65\) €. Calculer son prix final.</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+<p>Pendant les soldes, le prix d'un article diminue de \(30\,\%\), puis de \(10\,\%\)
+supplémentaires lors de la deuxième démarque.</p>
+<ol>
+<li><p>Quelle est, en pourcentage, la réduction globale après la deuxième démarque ?</p><div class="aides"><details><summary>Indice 1 · question 1</summary><p>La deuxième démarque s’applique au prix qui résulte de la première.</p><details><summary>Indice 2 · question 1</summary><p>Écris un coefficient multiplicateur pour chacune des baisses : 1 − 0,30 et 1 − 0,10. Comment les combiner pour aller directement du prix initial au prix final ?</p><details><summary>Indice 3 · question 1</summary><p>Le produit représente la part du prix initial qui reste à payer. Soustrais-le à 1 pour trouver la part retranchée.</p><details><summary>Indice 4 · question 2</summary><p>Le prix initial multiplié par le coefficient global donne 94,50 €. Isole le prix initial dans cette égalité.</p></details></details></details></details></div></li>
+<li><p>Le prix de l'article est de \(94{,}50\) €. Quel était son prix avant les soldes ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+<p>Anna suit le cours d'une action en bourse. En une heure, elle observe une augmentation de
+\(6\,\%\) suivie d'une diminution de \(6\,\%\). Le prix de l'action a-t-il augmenté ou
+diminué ?</p>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+<p>Valentin a eu trois devoirs surveillés (DS) en mathématiques ce trimestre. Entre les deux
+premiers DS, sa note a augmenté de \(25\,\%\), mais elle a diminué de \(10\,\%\) entre le
+deuxième et le troisième DS. Son professeur vient de lui rendre sa dernière note : il a eu
+\(13{,}5\) sur \(20\). Retrouver les deux autres notes de Valentin ce trimestre.</p>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+<p>En deux ans, le prix du kWh (kilowattheure) est passé de \(0{,}174\,0\) € à
+\(0{,}250\,56\) €.</p>
+<ol>
+<li><p>Déterminer l'évolution en pourcentage du prix du kWh entre ces deux années.</p></li>
+<li><p>On suppose que l'augmentation du prix a été la même chaque année, en pourcentage.
+  Déterminer l'évolution annuelle, en pourcentage, du prix du kWh.</p>
+<p><em>Indication : si \(t\) est le taux d'évolution annuel, le coefficient multiplicateur
+  global s'écrit \((1+t)^2\) ; or \(1+t\) est un nombre positif.</em></p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span>QCM</h3>
+<p>Pour chacune des questions, indiquer la bonne réponse.</p>
+<ol>
+<li><p>Un article initialement au prix de \(40\) € voit son prix augmenter de
+  \(8\) €. Le pourcentage d'augmentation du prix est de :</p>
+<p><strong>a)</strong> \(8\,\%\) <strong>b)</strong> environ \(17\,\%\) <strong>c)</strong> \(20\,\%\) 
+  <strong>d)</strong> \(25\,\%\).</p></li>
+<li><p>Après une hausse de \(10\,\%\) puis une baisse de \(20\,\%\), le prix d'un article est
+  de \(220\) €. Son prix initial est de :</p>
+<p><strong>a)</strong> \(193{,}60\) € <strong>b)</strong> \(250\) € <strong>c)</strong> \(237{,}60\) € 
+  <strong>d)</strong> environ \(244\) €.</p></li>
+<li><p>Le prix d'un article passe de \(400\) à \(484\) €. Cette évolution correspond à
+  deux hausses successives de :</p>
+<p><strong>a)</strong> \(21\,\%\) <strong>b)</strong> \(17\,\%\) <strong>c)</strong> \(10{,}5\,\%\) 
+  <strong>d)</strong> \(10\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span>Python</h3>
+<p>Léa a acheté un objet de collection à \(350\) € en 2020. Elle remarque que chaque année,
+la valeur de cet objet augmente d'environ \(11\,\%\).</p>
+<ol>
+<li><p>Donner la valeur de cet objet en 2021.</p></li>
+<li><p>Elle souhaite revendre l'objet lorsque celui-ci aura au minimum doublé de valeur.</p>
+<ol type="a">
+<li><p>Compléter le programme Python ci-dessous pour qu'il affiche l'année à partir de
+    laquelle la valeur aura doublé.</p>
+<pre><code>valeur = 350
+a = 2020
+while valeur &lt; ... :
+    valeur = ...
+    a = a + 1
+print(...)</code></pre></li>
+<li><p>Recopier et compléter le tableau ci-dessous en ajoutant autant de colonnes que
+    nécessaire pour répondre au problème posé, puis conclure.</p>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col">Année</th><th scope="col">2020</th><th scope="col">2021</th><th scope="col">\(\ldots\)</th></tr></thead><tbody><tr><th scope="row">Valeur</th><td>\(350\)</td><td></td><td>\(\ldots\)</td></tr></tbody></table></div></li>
+</ol><div class="aides"><details><summary>Indice 1 · question 2a</summary><p>Chaque tour simule une année supplémentaire. Appuie-toi sur le calcul de 2021 pour identifier ce qui change à chaque tour.</p><details><summary>Indice 2 · question 2a</summary><p>Commence par fixer la valeur cible : le double de la valeur en 2020. La boucle doit continuer tant que la valeur courante est strictement inférieure à cette cible.</p><details><summary>Indice 3 · questions 2a et 2b</summary><p>À chaque passage, multiplie la valeur courante par 1,11 et avance d’un an. Dans le tableau comme dans le programme, cherche la première année qui atteint ou dépasse la cible.</p><details><summary>Indice 4 · question 3</summary><p>Dans la fonction, garde la cible 2 × V fixe et fais évoluer une autre variable, initialisée à V, par le facteur 1 + t/100. Pour comprendre tes essais, regarde ce que devient la condition de doublement quand tu divises les deux membres par V.</p></details></details></details></details></div></li>
+<li><ol type="a">
+<li><p>Écrire une fonction Python <code>seuil(V, t)</code> qui prend en
+    paramètres la valeur <code>V</code> de l'objet en 2020 et le pourcentage
+    <code>t</code> d'augmentation annuel, et qui renvoie l'année à partir de
+    laquelle la valeur aura doublé.</p></li>
+<li><p>Tester la fonction avec des valeurs <code>V</code> différentes, mais
+    un pourcentage identique à chaque fois. Que remarque-t-on ?</p></li>
+</ol></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span>Hausse puis baisse</h3>
+<p>On augmente le prix d'un article de \(t\,\%\), puis on le diminue de \(t\,\%\). L'évolution
+globale est une baisse de \(36\,\%\). Déterminer \(t\).</p>
+</article>
+<article class="activite" id="activite-2"><h3><span class="numero">Activite 2</span>Retour à la situation initiale</h3>
+<p>Un prix a baissé de \(50\,\%\). Lola se demande quel taux d'augmentation appliquer au nouveau
+prix pour retrouver le prix initial.</p>
+<ol>
+<li><p>Elle pense d'abord qu'il suffit d'augmenter de \(50\,\%\).</p>
+<figure><img src="figures-exercices/figure-04.svg" alt="Quatre carrés suivis de deux flèches : diminuer de 50 %, puis augmenter de 50 %. Les deux résultats sont à compléter." width="237" height="52"></figure>
+<p>Recopier et compléter le schéma ci-dessus. Lola a-t-elle raison ?</p></li>
+<li><p>Lola se souvient qu'au collège elle a écrit :</p>
+<ul>
+<li><p>« Baisser de \(50\,\%\) revient à multiplier par \(\ldots\)  » ;</p></li>
+<li><p>« Diviser par un nombre revient à \(\ldots\)  ».</p></li>
+</ul>
+<ol type="a">
+<li><p>Compléter ces propriétés.</p></li>
+<li><p>Recopier et compléter le schéma ci-dessous.</p>
+<figure><img src="figures-exercices/figure-05.svg" alt="Deux flèches entre V_d et V_a, une dans chaque sens, avec des coefficients multiplicateurs à compléter." width="149" height="95"></figure></li>
+<li><p>Aider Lola à répondre à sa question.</p></li>
+</ol></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#def:reciproque" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span></h3>
+<p>Dans chaque cas, déterminer le coefficient multiplicateur réciproque, puis le taux
+d'évolution réciproque. On arrondira à \(0{,}01\,\%\).</p>
+<ol>
+<li><p>Une hausse de \(12\,\%\).</p></li>
+<li><p>Une baisse de \(35\,\%\).</p></li>
+<li><p>Une baisse de \(80\,\%\).</p></li>
+<li><p>Une hausse de \(115\,\%\).</p></li>
+<li><p>Une hausse de \(49\,\%\).</p></li>
+<li><p>Deux baisses de \(20\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span>Vrai ou faux ?</h3>
+<p>Indiquer si les affirmations sont vraies ou fausses. Justifier.</p>
+<ol>
+<li><p>Une hausse de \(15\,\%\) suivie d'une baisse de \(15\,\%\) se compensent.</p><div class="aides"><details><summary>Indice 1 · question 1</summary><p>Convertis la hausse et la baisse en coefficients. Les deux évolutions se compensent exactement si leur produit vaut 1.</p><details><summary>Indice 2 · question 2</summary><p>Compose les deux coefficients, puis retranche 1 au produit. Compare le taux ainsi obtenu avec le taux annoncé.</p><details><summary>Indice 3 · question 3</summary><p>Vérifie si le prix proposé, multiplié par le coefficient de hausse, donne 62,50 €.</p><details><summary>Indice 4 · question 4</summary><p>Cherche le coefficient qui, multiplié par 1,60, donne 1. Le taux de baisse se lit en retranchant ce coefficient à 1, puis en passant aux pourcentages.</p></details></details></details></details></div></li>
+<li><p>Une hausse de \(35\,\%\) suivie d'une baisse de \(7\,\%\) correspond à une hausse
+  globale de \(28\,\%\).</p></li>
+<li><p>Après avoir subi une hausse de \(56{,}25\,\%\), un article coûte \(62{,}50\) €. Le prix
+  d'origine était de \(40\) €.</p></li>
+<li><p>Pour compenser une hausse de \(60\,\%\), il faut une baisse de \(62{,}5\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span>Python</h3>
+<p>Mathieu a utilisé ce programme pour un exercice, mais il ne se souvient plus de ce qu'il
+renvoie.</p>
+<pre><code>def exercice(e):
+    c = 1 + e/100
+    t = c - 1
+    return (c, t)</code></pre>
+<ol>
+<li><ol type="a">
+<li><p>Mathieu teste son programme avec les valeurs \(40\) et \(85\). Quelles sont alors les
+    valeurs renvoyées dans chaque cas ?</p></li>
+<li><p>Si <code>e</code> est la valeur d'un pourcentage, à quoi servait le
+    programme de Mathieu ?</p></li>
+</ol></li>
+<li><p>Adapter le programme afin qu'il renvoie le coefficient multiplicateur et le taux
+  d'évolution réciproque d'une évolution de <code>e</code> %.</p></li>
+</ol>
+</article>
+</section>
+<section class="partie autonomie" id="autonomie"><h2><span class="numero-section">2</span> Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#def:proportion" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span>Chez le médecin</h3>
+<p>À la fin d'une journée, un médecin dit à son secrétaire : « \(20\,\%\) des patients que
+j'ai vus aujourd'hui sont venus pour se faire vacciner.  »</p>
+<ol>
+<li><p>Préciser la population et la sous-population associées à cette situation.</p></li>
+<li><p>Ce médecin a vu \(30\) patients ce jour-là. Combien d'entre eux ont été vaccinés ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span>Après la tempête</h3>
+<p>Jules affirme : « Pendant la tempête, les trois quarts des arbres du parc, soit \(80\,\%\)
+des arbres, sont tombés.  » Que peut-on en penser ?</p>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span>Vidéos likées</h3>
+<p>Lise a liké \(3\) des \(7\) vidéos qu'elle a regardées. On note \(p\) la proportion de vidéos
+likées par Lise. Lesquelles de ces affirmations sont exactes ?</p>
+<ol class="tasks" style="--colonnes:2" type="a">
+<li><p>\(p=\dfrac37\)</p></li>
+<li><p>\(p=\dfrac{3}{10}\)</p></li>
+<li><p>\(p\approx0{,}43\)</p></li>
+<li><p>\(p\approx4{,}3\,\%\)</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span>Vrai ou faux ?</h3>
+<p>Dans une classe, il y a \(12\) filles et \(20\) garçons. Pour chaque affirmation, dire si elle
+est vraie ou fausse.</p>
+<ol>
+<li><p>Le pourcentage de filles est \(60\,\%\).</p></li>
+<li><p>Le pourcentage de filles est \(37{,}5\,\%\).</p></li>
+<li><p>Le pourcentage de garçons est \(62{,}5\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span>Des pommes golden</h3>
+<p>Un stock contient \(1\,200\) kg de pommes, dont \(650\) kg de pommes golden. Calculer la
+proportion, en pourcentage, de pommes golden dans le stock. Arrondir au dixième.</p>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span>Du quinoa</h3>
+<p>En 2018, \(1\,800\) tonnes de quinoa ont été produites en Anjou. Cela représente \(30\,\%\) de
+la consommation annuelle en France. Quelle était la masse de quinoa consommée en France en
+2018 ?</p>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span>Les côtes françaises</h3>
+<p>La France métropolitaine comporte \(3\,427\) km de côtes en bordure de mer et \(2\,913\) km
+de frontières terrestres. Quelle proportion, en pourcentage, représente la longueur des
+côtes par rapport au périmètre de la France ? Arrondir à l'unité.</p>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span>À la médiathèque</h3>
+<p>Dans une salle de la médiathèque, on compte \(15\) lecteurs de moins de \(20\) ans parmi les
+\(30\) personnes présentes. La proportion de lecteurs de moins de \(20\) ans augmente-t-elle
+ou diminue-t-elle lorsque \(5\) nouvelles personnes, dont \(2\) ont moins de \(20\) ans,
+s'installent dans la salle ? Expliquer.</p>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span>Deux bureaux de vote</h3>
+<p>Voici les résultats obtenus par un candidat, M. Jouand, dans deux bureaux de vote.</p>
+<ul>
+<li><p>Bureau 1 : \(40\,\%\) des \(780\) bulletins exprimés.</p></li>
+<li><p>Bureau 2 : \(65\,\%\) des \(420\) bulletins exprimés.</p></li>
+</ul>
+<p>Quel pourcentage des bulletins exprimés ce candidat a-t-il obtenu dans l'ensemble des deux
+bureaux de vote ?</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#prop:propprop" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span>Au refuge</h3>
+<p>Un week-end, \(15\,\%\) des animaux d'un refuge sont adoptés, dont \(60\,\%\) de chiens.
+Calculer mentalement le pourcentage de chiens adoptés parmi les animaux du refuge.</p>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span>Vrai ou faux ?</h3>
+<p>« \(10\,\%\) de \(10\,\%\), c'est \(1\,\%\).  »</p>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span>En vacances</h3>
+<p>Cet été, \(64\,\%\) des Français sont partis en vacances et \(61\,\%\) de ceux-ci sont allés à
+la mer. Quel pourcentage de Français sont allés à la mer cet été ?</p>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span>Vélos électriques</h3>
+<p>Les trois quarts des vélos d'un magasin sont de marque française et, parmi eux, un tiers
+sont électriques. Quel est le pourcentage de vélos électriques de marque française parmi
+ces vélos ?</p>
+</article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span>Paiement en espèces</h3>
+<p>Abel : « \(80\,\%\) de mes clients font des achats de moins de \(30\) € et, parmi eux,
+\(40\,\%\) paient en espèces.  » Quel pourcentage des clients d'Abel règlent des achats de
+moins de \(30\) € autrement qu'en espèces ?</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#def:evolution" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span>Du coefficient au taux</h3>
+<p>Déterminer mentalement, en précisant s'il s'agit d'une augmentation ou d'une diminution,
+le taux d'évolution en pourcentage correspondant à un coefficient multiplicateur égal à :</p>
+<ol class="tasks" style="--colonnes:5" type="a">
+<li><p>\(1{,}2\)</p></li>
+<li><p>\(0{,}93\)</p></li>
+<li><p>\(3\)</p></li>
+<li><p>\(1{,}5\)</p></li>
+<li><p>\(0{,}7\)</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span>Qui a raison ?</h3>
+<p>William affirme : « Augmenter une quantité de \(50\,\%\) revient à la multiplier par
+\(2\).  » Justine, de son côté, dit : « Diminuer une quantité de \(50\,\%\) revient à la
+diviser par \(2\).  » Qui a raison ? Expliquer.</p>
+</article>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span>De tête</h3>
+<p>Le prix d'un objet est passé de \(200\) € à \(250\) €. Calculer mentalement sa
+variation absolue, puis sa variation relative, exprimée en pourcentage.</p>
+</article>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span>Coefficients</h3>
+<p>Déterminer le coefficient multiplicateur correspondant à :</p>
+<ol class="tasks" style="--colonnes:3" type="a">
+<li><p>une hausse de \(8\,\%\) ;</p></li>
+<li><p>une baisse de \(12\,\%\) ;</p></li>
+<li><p>une baisse de \(5\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span>Le moins cher</h3>
+<p>Pierre profite du « Black Friday  » pour acheter un blouson. Il achète le moins cher
+de ces deux modèles : le premier, affiché \(69\) €, est soldé à \(-15\,\%\) ; le second,
+affiché \(73\) €, est soldé à \(-20\,\%\). Quel blouson choisit-il ? Quel est son prix ?</p>
+</article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span>L'inflation</h3>
+<p>En France, le taux d'inflation (hausse générale des prix) a été de \(1{,}9\,\%\) en 2018.
+Voici un relevé de plusieurs prix.</p>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Fin 2017</th><th scope="col">Fin 2018</th></tr></thead><tbody><tr><th scope="row">Boule de pain</th><td>\(1{,}10\) €</td><td>\(1{,}20\) €</td></tr><tr><th scope="row">Place de cinéma</th><td>\(9{,}90\) €</td><td>\(10\) €</td></tr><tr><th scope="row">10 tickets de bus</th><td>\(14{,}80\) €</td><td>\(15{,}10\) €</td></tr></tbody></table></div>
+<p>La hausse du prix de chaque article est-elle conforme à l'inflation ?</p>
+</article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span>Reçus au bac</h3>
+<p>Le jour de la rentrée, le proviseur d'un lycée annonce : « Cette année, nous avons eu
+\(189\) élèves reçus au baccalauréat, soit une progression de \(8\,\%\) par rapport à l'année
+précédente.  » Combien de lycéens avaient eu leur baccalauréat l'année précédente dans
+cet établissement ?</p>
+</article>
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span>Une commune</h3>
+<p>En 2010, une commune comptait \(46\,800\) habitants. Elle en comptait \(50\,193\) en 2015.
+Calculer la variation absolue de cette population sur la période 2010-2015, puis sa
+variation relative, exprimée en pourcentage.</p>
+</article>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span>Une erreur de saisie</h3>
+<p>Fin 2018, il y avait \(182\,000\) sites de commerce en ligne actifs en France. Fin 2017, ils
+étaient \(173\,000\). Pour calculer le taux d'évolution de ce nombre, Alicia a tapé à la
+calculatrice :</p>
+<p><samp>182000-173000/173000 181999</samp></p>
+<p>Elle pense s'être trompée. Quelle erreur a-t-elle commise ?</p>
+</article>
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span>La banquise</h3>
+<p>En septembre 2000, la superficie minimum de la banquise arctique était de \(6{,}32\) millions
+de km<sup>2</sup>. Elle n'était plus que de \(4{,}59\) millions de km<sup>2</sup> en septembre 2018. De
+quel pourcentage la superficie de la banquise arctique a-t-elle diminué entre ces deux
+dates ? Arrondir au centième.</p>
+</article>
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span>Réseaux sociaux</h3>
+<p>Le nombre d'utilisateurs de réseaux sociaux dans le monde était de \(2{,}34\) milliards en
+2016, \(2{,}51\) milliards en 2017 et \(2{,}67\) milliards en 2018. Calculer le taux d'évolution
+en pourcentage de 2016 à 2017, puis de 2017 à 2018. Arrondir au centième.</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#prop:successives" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span>Au golf</h3>
+<p>Le nombre de joueurs de golf d'un club a baissé de \(20\,\%\) en 2017, puis il a augmenté
+de \(20\,\%\) en 2018. Adel affirme : « Fin 2018, le club a retrouvé son nombre de joueurs
+d'avant 2017.  » A-t-il raison ?</p>
+</article>
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span>Mentalement</h3>
+<p>Indiquer le taux d'évolution global dans chaque cas.</p>
+<ol>
+<li><p>Deux diminutions successives de \(50\,\%\).</p></li>
+<li><p>Deux augmentations successives de \(100\,\%\).</p></li>
+<li><p>Deux augmentations successives de \(20\,\%\).</p></li>
+<li><p>Une augmentation de \(20\,\%\) suivie d'une diminution de \(50\,\%\).</p></li>
+<li><p>Une diminution de \(40\,\%\) suivie d'une augmentation de \(50\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span>Des carottes</h3>
+<p>Au printemps, le prix moyen du kilogramme de carottes a subi une hausse de \(40\,\%\), puis
+une nouvelle hausse de \(18\,\%\).</p>
+<ol>
+<li><p>Calculer le coefficient multiplicateur global.</p></li>
+<li><p>Quel pourcentage de hausse globale a subi ce prix ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span>Une course à pied</h3>
+<p>Une commune organise chaque année une course à pied. En 2017, le nombre de participants a
+augmenté de \(20\,\%\), mais en 2018, il a baissé de \(12\,\%\) par rapport à 2017. Quel est le
+taux d'évolution du nombre de coureurs sur ces deux années ?</p>
+</article>
+<article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span>Une plante invasive</h3>
+<p>La renouée du Japon est une plante invasive. Un jardinier, qui souhaite la faire
+disparaître de son terrain, procède chaque année à un arrachage qui permet de réduire de
+\(10\,\%\) la superficie de terrain envahie l'année précédente. Calculer le taux de
+réduction global en deux ans.</p>
+</article>
+<article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span>Trois trimestres</h3>
+<p>Au cours des trois premiers trimestres d'une année, le nombre de demandeurs d'emploi a
+évolué de \(-1\,\%\), puis de \(+0{,}1\,\%\), puis de \(+0{,}4\,\%\). Calculer le taux d'évolution
+global sur ces trois trimestres. Arrondir au dixième.</p>
+</article>
+<article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span>Baisses de 1 %</h3>
+<p>On donne les deux égalités suivantes :</p>
+<div class="formule">\[0{,}99^{68}\approx0{,}505\qquad\text{et}\qquad0{,}99^{69}\approx0{,}499.\]</div>
+<p>En déduire une propriété relative à l'effet de diminutions successives de \(1\,\%\).</p>
+</article>
+<article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span>Seuil</h3>
+<ol>
+<li><p>Si on augmente un prix de \(8\,\%\) par an, au bout de combien d'années ce prix
+  aura-t-il doublé ?</p></li>
+<li><p>Si on diminue un prix de \(5\,\%\) par an, au bout de combien d'années son prix
+  aura-t-il diminué de moitié ?</p></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html#def:reciproque" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span>Retrouver ses fans</h3>
+<ol>
+<li><p>Calculer mentalement \(0{,}4\times2{,}5\).</p></li>
+<li><p>Le nombre de fans d'une chanteuse a chuté de \(60\,\%\) à la suite d'un concert raté.
+  Par quel nombre doit-il être multiplié pour retrouver son niveau d'avant ce concert ? En
+  déduire le taux d'augmentation associé.</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span>Inverses</h3>
+<ol>
+<li><p>Recopier et compléter ce tableau, où \(CM\) désigne le coefficient multiplicateur
+  d'une évolution.</p>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col">\(CM\)</th><th scope="col">\(1{,}6\)</th><th scope="col">\(0{,}8\)</th><th scope="col">\(5\)</th><th scope="col">\(0{,}25\)</th></tr></thead><tbody><tr><th scope="row">\(\dfrac{1}{CM}\)</th><td></td><td></td><td></td><td></td></tr></tbody></table></div></li>
+<li><p>Utiliser la première colonne du tableau pour calculer le taux de l'évolution de
+  coefficient multiplicateur \(1{,}6\) et le taux d'évolution réciproque.</p></li>
+<li><p>Déterminer le taux d'évolution réciproque : d'une diminution de \(20\,\%\) ; d'une
+  augmentation de \(400\,\%\) ; d'une diminution de \(75\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span>Taux réciproques</h3>
+<p>Quel est le taux d'évolution réciproque :</p>
+<ol>
+<li><p>d'une diminution de \(90\,\%\) ?</p></li>
+<li><p>d'une augmentation de \(500\,\%\) ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span>En bourse</h3>
+<p>Un jour, l'indice boursier américain NASDAQ a baissé de \(4{,}51\,\%\). Quel aurait dû être son
+taux d'évolution le lendemain pour qu'il retrouve sa valeur de la veille ? Arrondir au
+centième.</p>
+</article>
+</section>
+<section class="partie plus-loin" id="pour-aller-plus-loin"><h2><span class="numero-section">3</span> Pour aller plus loin <span class="rocket" role="img" aria-label="Défi">🚀</span></h2>
+<article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span>Points ou pourcents ? <span class="rocket" role="img" aria-label="Défi">🚀</span></h3>
+<p>Dans un pays, le taux de chômage est passé de \(8\,\%\) à \(10\,\%\) en un an. Un premier
+journal titre : « Le chômage augmente de \(2\,\%\)  ». Un second titre : « Le chômage
+augmente de \(25\,\%\)  ». Qui a raison ? Proposer un titre correct.</p>
+</article>
+<article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span>Meilleur partout ? <span class="rocket" role="img" aria-label="Défi approfondi">🚀🚀</span></h3>
+<p>Voici les résultats au baccalauréat de deux lycées, selon la voie (nombre de reçus sur
+nombre de candidats).</p>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Lycée A</th><th scope="col">Lycée B</th></tr></thead><tbody><tr><th scope="row">Voie générale</th><td>\(180\) sur \(200\)</td><td>\(46\) sur \(50\)</td></tr><tr><th scope="row">Voie technologique</th><td>\(60\) sur \(100\)</td><td>\(155\) sur \(250\)</td></tr></tbody></table></div>
+<p>Le lycée A affirme avoir un meilleur taux de réussite que le lycée B. Le lycée B affirme
+exactement le contraire. Qui a raison ? Expliquer ce paradoxe.</p>
+</article>
+<article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span>Taux réciproque <span class="rocket" role="img" aria-label="Défi approfondi">🚀🚀</span></h3>
+<ol>
+<li><p>Démontrer que, pour compenser une hausse de \(t\,\%\) (avec \(t&gt;0\)), il faut une
+  baisse de moins de \(t\,\%\).</p></li>
+<li><p>Démontrer que, pour compenser une baisse de \(t\,\%\) (avec \(0&lt;t&lt;100\)), il faut une
+  hausse de plus de \(t\,\%\).</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-76"><h3><span class="numero">Exercice 76</span>Deux hausses <span class="rocket" role="img" aria-label="Défi approfondi">🚀🚀</span></h3>
+<p>Le prix d'un premier article augmente de \(a\,\%\), puis de \(b\,\%\). Le prix d'un second
+article, égal au départ, augmente deux fois de suite de \(\dfrac{a+b}{2}\,\%\).</p>
+<p>Lequel des deux prix a le plus augmenté ? Démontrer la réponse.</p>
+</article>
+<article class="exercice" id="exercice-77"><h3><span class="numero">Exercice 77</span>La règle de 72 <span class="rocket" role="img" aria-label="Défi approfondi">🚀🚀</span></h3>
+<p>Les banquiers utilisent une règle pratique : un capital placé au taux de \(t\,\%\) par an
+double en \(\dfrac{72}{t}\) années environ.</p>
+<ol>
+<li><p>Écrire une fonction Python <code>doublement(t)</code> qui renvoie le
+  nombre d'années nécessaires pour qu'un capital placé à \(t\,\%\) par an ait au moins
+  doublé.</p></li>
+<li><p>Comparer, pour les valeurs entières de \(t\) de \(1\) à \(12\), le résultat de cette
+  fonction et le nombre \(\dfrac{72}{t}\). Que penser de cette règle ?</p></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-78"><h3><span class="numero">Exercice 78</span>Taux d'évolution moyen <span class="rocket" role="img" aria-label="Défi approfondi">🚀🚀</span></h3>
+<ol>
+<li><p>On cherche le pourcentage d'augmentation annuel moyen \(t_m\) (le même chaque année)
+  pour que le prix d'un article ait doublé au bout de \(5\) ans.</p>
+<ol type="a">
+<li><p>Justifier que cela revient à résoudre l'équation
+    \(\left(1+\dfrac{t_m}{100}\right)^5=2\).</p></li>
+<li><p>À la calculatrice ou avec Python, déterminer une valeur approchée de \(t_m\) à
+    \(0{,}01\) près.</p></li>
+</ol></li>
+<li><p>Déterminer le pourcentage de diminution annuel moyen pour qu'un prix ait été
+  divisé par deux au bout de \(10\) ans (à \(0{,}01\) près).</p></li>
+<li><p>En trois ans, un article a vu son prix diminuer de \(27{,}1\,\%\). Déterminer le taux
+  d'évolution annuel moyen du prix de cet article.</p></li>
+</ol>
+</article>
+</section>
+<section class="partie reponses" id="reponses"><h2><span class="numero-section">4</span> Réponses de l'Autonomie</h2>
+<p class="reponse"><a href="#exercice-36"><strong>Exercice 36.</strong></a> <strong>1.</strong> Population : les patients vus ce jour-là ; sous-population :
+ceux venus se faire vacciner. <strong>2.</strong> \(6\) patients.</p>
+<p class="reponse"><a href="#exercice-37"><strong>Exercice 37.</strong></a> Les trois quarts font \(75\,\%\), pas \(80\,\%\) : Jules se contredit.</p>
+<p class="reponse"><a href="#exercice-38"><strong>Exercice 38.</strong></a> La première et la troisième.</p>
+<p class="reponse"><a href="#exercice-39"><strong>Exercice 39.</strong></a> <strong>1.</strong> Faux. <strong>2.</strong> Vrai. <strong>3.</strong> Vrai.</p>
+<p class="reponse"><a href="#exercice-40"><strong>Exercice 40.</strong></a> Environ \(54{,}2\,\%\).</p>
+<p class="reponse"><a href="#exercice-41"><strong>Exercice 41.</strong></a> \(6\,000\) tonnes.</p>
+<p class="reponse"><a href="#exercice-42"><strong>Exercice 42.</strong></a> Environ \(54\,\%\).</p>
+<p class="reponse"><a href="#exercice-43"><strong>Exercice 43.</strong></a> Elle diminue : de \(50\,\%\) à \(\dfrac{17}{35}\approx48{,}6\,\%\).</p>
+<p class="reponse"><a href="#exercice-44"><strong>Exercice 44.</strong></a> \(\dfrac{585}{1\,200}=48{,}75\,\%\).</p>
+<p class="reponse"><a href="#exercice-45"><strong>Exercice 45.</strong></a> \(9\,\%\).</p>
+<p class="reponse"><a href="#exercice-46"><strong>Exercice 46.</strong></a> Vrai : \(0{,}1\times0{,}1=0{,}01\).</p>
+<p class="reponse"><a href="#exercice-47"><strong>Exercice 47.</strong></a> Environ \(39\,\%\) (\(39{,}04\,\%\)).</p>
+<p class="reponse"><a href="#exercice-48"><strong>Exercice 48.</strong></a> \(25\,\%\).</p>
+<p class="reponse"><a href="#exercice-49"><strong>Exercice 49.</strong></a> \(48\,\%\).</p>
+<p class="reponse"><a href="#exercice-50"><strong>Exercice 50.</strong></a> <strong>a)</strong> \(+20\,\%\). <strong>b)</strong> \(-7\,\%\). 
+<strong>c)</strong> \(+200\,\%\). <strong>d)</strong> \(+50\,\%\). <strong>e)</strong> \(-30\,\%\).</p>
+<p class="reponse"><a href="#exercice-51"><strong>Exercice 51.</strong></a> Justine (\(\times0{,}5\)) ; William a tort (augmenter de \(50\,\%\), c'est
+multiplier par \(1{,}5\)).</p>
+<p class="reponse"><a href="#exercice-52"><strong>Exercice 52.</strong></a> \(+50\) € ; \(+25\,\%\).</p>
+<p class="reponse"><a href="#exercice-53"><strong>Exercice 53.</strong></a> <strong>a)</strong> \(1{,}08\). <strong>b)</strong> \(0{,}88\). <strong>c)</strong> \(0{,}95\).</p>
+<p class="reponse"><a href="#exercice-54"><strong>Exercice 54.</strong></a> Le second, à \(58{,}40\) € (le premier coûte \(58{,}65\) €).</p>
+<p class="reponse"><a href="#exercice-55"><strong>Exercice 55.</strong></a> Pain : \(+9{,}09\,\%\), non. Cinéma : \(+1{,}01\,\%\), oui (moins que
+l'inflation). Bus : \(+2{,}03\,\%\), non (un peu plus).</p>
+<p class="reponse"><a href="#exercice-56"><strong>Exercice 56.</strong></a> \(175\) lycéens.</p>
+<p class="reponse"><a href="#exercice-57"><strong>Exercice 57.</strong></a> \(+3\,393\) habitants ; \(+7{,}25\,\%\).</p>
+<p class="reponse"><a href="#exercice-58"><strong>Exercice 58.</strong></a> Il manque des parenthèses : \((182\,000-173\,000)/173\,000\approx0{,}052\),
+soit environ \(+5{,}2\,\%\).</p>
+<p class="reponse"><a href="#exercice-59"><strong>Exercice 59.</strong></a> Environ \(27{,}37\,\%\).</p>
+<p class="reponse"><a href="#exercice-60"><strong>Exercice 60.</strong></a> Environ \(+7{,}26\,\%\), puis environ \(+6{,}37\,\%\).</p>
+<p class="reponse"><a href="#exercice-61"><strong>Exercice 61.</strong></a> Non : \(0{,}8\times1{,}2=0{,}96\), soit une baisse de \(4\,\%\).</p>
+<p class="reponse"><a href="#exercice-62"><strong>Exercice 62.</strong></a> <strong>1.</strong> \(-75\,\%\). <strong>2.</strong> \(+300\,\%\). 
+<strong>3.</strong> \(+44\,\%\). <strong>4.</strong> \(-40\,\%\). <strong>5.</strong> \(-10\,\%\).</p>
+<p class="reponse"><a href="#exercice-63"><strong>Exercice 63.</strong></a> <strong>1.</strong> \(1{,}652\). <strong>2.</strong> \(+65{,}2\,\%\).</p>
+<p class="reponse"><a href="#exercice-64"><strong>Exercice 64.</strong></a> \(+5{,}6\,\%\).</p>
+<p class="reponse"><a href="#exercice-65"><strong>Exercice 65.</strong></a> \(19\,\%\).</p>
+<p class="reponse"><a href="#exercice-66"><strong>Exercice 66.</strong></a> Environ \(-0{,}5\,\%\).</p>
+<p class="reponse"><a href="#exercice-67"><strong>Exercice 67.</strong></a> Il faut \(69\) baisses successives de \(1\,\%\) pour qu'une quantité perde plus
+de la moitié de sa valeur (\(68\) ne suffisent pas).</p>
+<p class="reponse"><a href="#exercice-68"><strong>Exercice 68.</strong></a> <strong>1.</strong> \(10\) ans (\(1{,}08^9\approx1{,}999\)). <strong>2.</strong> \(14\) ans.</p>
+<p class="reponse"><a href="#exercice-69"><strong>Exercice 69.</strong></a> <strong>1.</strong> \(1\). <strong>2.</strong> Par \(2{,}5\) : une hausse de \(150\,\%\).</p>
+<p class="reponse"><a href="#exercice-70"><strong>Exercice 70.</strong></a> <strong>1.</strong> \(0{,}625\) ; \(1{,}25\) ; \(0{,}2\) ; \(4\). <strong>2.</strong> \(+60\,\%\) ;
+réciproque \(-37{,}5\,\%\). <strong>3.</strong> \(+25\,\%\) ; \(-80\,\%\) ; \(+300\,\%\).</p>
+<p class="reponse"><a href="#exercice-71"><strong>Exercice 71.</strong></a> <strong>1.</strong> \(+900\,\%\). <strong>2.</strong> Environ \(-83{,}33\,\%\).</p>
+<p class="reponse"><a href="#exercice-72"><strong>Exercice 72.</strong></a> Environ \(+4{,}72\,\%\).</p>
+</section>
+      <footer><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

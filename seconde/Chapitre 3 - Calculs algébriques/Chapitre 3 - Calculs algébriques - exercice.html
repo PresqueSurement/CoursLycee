@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Calculs algébriques · Fiche d’exercices de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="calculs-algebriques.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    macros: {
+      intervalff: ['\\left[#1\\:;\\,#2\\right]', 2],
+      intervalfo: ['\\left[#1\\:;\\,#2\\right[', 2],
+      intervalof: ['\\left]#1\\:;\\,#2\\right]', 2],
+      intervaloo: ['\\left]#1\\:;\\,#2\\right[', 2]
+    }
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/renvois.css">
+</head>
+<body class="exercices">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau"><strong>Seconde</strong> · Chapitre 3 · Fiche d’exercices</p>
+        <h1>Calculs algébriques</h1>
+      </div>
+      <img src="figures/bandeau-exercices.svg" alt="Carré de côtés a+b décomposé en a², deux rectangles ab et b².">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html" target="_blank" rel="noopener">Voir le cours ↗</a>
+      <a href="../index.html">Seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Sommaire</span>
+        </summary>
+        <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="partie fil" id="au-fil-du-cours"><h2><span class="num-partie">1</span>Au fil du cours</h2>
+
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Plier, couper : des puissances de 2</h3>
+<h4><p>Partie A. Plier une feuille en deux</p>
+</h4><p>Une feuille de papier a une épaisseur de \(0{,}1\) mm. On la plie en deux, puis on plie encore
+en deux la feuille pliée, et ainsi de suite.</p>
+<ol><li><p>Recopier et compléter le tableau suivant.</p>
+<div class="tableau"><table><tr><th scope="row">Nombre de pliages</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(n\)</th></tr><tr><th scope="row">Nombre d'épaisseurs de papier</th><td>\(1\)</td><td>\(2\)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Épaisseur obtenue (en mm)</th><td>\(0{,}1\)</td><td>\(0{,}2\)</td><td></td><td></td><td></td><td></td><td></td></tr></table></div></li><li><p>On dit qu'il est impossible de plier une feuille plus de sept fois. Mais si c'était
+  possible… À l'aide de la calculatrice, déterminer le nombre de pliages à partir
+  duquel l'épaisseur dépasserait :</p>
+<ol type="a"><li><p>la hauteur de la tour Eiffel (\(330\) m) ;</p>
+</li><li><p>la distance de la Terre à la Lune (\(384\,400\) km).</p>
+</li></ol></li></ol><h4><p>Partie B. Couper une feuille en deux</p>
+</h4><figure class="illustration-activite"><img src="figures/formats-papier.svg" alt="Découpage successif d’une feuille A0 en formats A1, A2, A3 puis A4."></figure><p>Une feuille au format A0 a une aire de \(1\) m\(^2\). En la coupant en deux dans sa largeur,
+on obtient deux feuilles au format A1 ; en coupant une feuille A1 en deux, on obtient deux
+feuilles A2, et ainsi de suite jusqu'au format A4, celui des feuilles de classeur
+(voir la figure ci-contre).</p>
+<ol><li><p>Calculer, en m\(^2\), l'aire d'une feuille A1, A2, A3, puis A4. Écrire chaque résultat
+  sous la forme \(\dfrac{1}{2^n}\).</p>
+</li><li><p>On convient d'écrire \(\dfrac{1}{2^n}=2^{-n}\). Écrire l'aire d'une feuille A4 sous
+  cette forme, puis vérifier le résultat à l'aide des dimensions d'une feuille A4 :
+  \(21\) cm sur \(29{,}7\) cm.</p>
+</li><li><p>Combien de feuilles A4 peut-on découper dans une feuille A0 ?</p>
+</li><li><p>Quel format a une feuille d'aire \(2^{-6}\) m\(^2\) ?</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#def-puissance" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> </h3>
+<p>Écrire chaque nombre sous forme de fraction irréductible.</p>
+<div class="calculs"><div class="formule">\[A=\frac37+\frac4{21}-\frac52\:;\,\]</div><div class="formule">\[B=\frac32-\frac23\times\frac45\:;\,\]</div></div><div class="calculs"><div class="formule">\[C=\frac23\div\frac15-\frac15\:;\,\]</div><div class="formule">\[D=\dfrac{1-\dfrac56}{\dfrac23+\dfrac32}.\]</div></div><aside class="indices" aria-label="Indices – Calcul D"><p class="question-indices">Calcul D</p><details><summary>Indice 1</summary><p>Quels calculs peux-tu faire séparément avant de diviser ?</p></details><details><summary>Indice 2</summary><p>Mets \(1\) et \(\frac56\) au même dénominateur, puis fais de même avec \(\frac23\) et \(\frac32\).</p></details><details><summary>Indice 3</summary><p>Multiplie la fraction obtenue au numérateur par l’inverse de celle obtenue au dénominateur. Cherche ensuite les facteurs communs.</p></details></aside></article>
+
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> </h3>
+<p>Écrire chaque nombre sous la forme d'une puissance de \(3\).</p>
+<div class="calculs"><div class="formule">\[A=3^4\times3^{-7}\:;\,\]</div><div class="formule">\[B=\frac{3^8}{3^{12}}\:;\,\]</div><div class="formule">\[C=\left(3^{-2}\right)^{-3}\times3^{-6}\:;\,\]</div></div><div class="calculs"><div class="formule">\[D=\frac{(-9)^{-1}}{(-3)^{-1}}\:;\,\]</div><div class="formule">\[E=\frac{9^{-2}\times3}{27^3}.\]</div></div><aside class="indices" aria-label="Indices – Calcul E"><p class="question-indices">Calcul E</p><details><summary>Indice 1</summary><p>Réécris \(9\) et \(27\) comme des puissances de \(3\).</p></details><details><summary>Indice 2</summary><p>Pour une puissance de puissance, multiplie les exposants. Pense aussi à écrire \(3=3^1\).</p></details><details><summary>Indice 3</summary><p>Additionne les exposants des facteurs du numérateur. Pour le quotient, soustrais l’exposant du dénominateur à celui que tu viens d’obtenir.</p></details></aside></article>
+
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> En toutes lettres</h3>
+<p>Écrire, puis calculer, les nombres suivants.</p>
+<ol><li><p>La somme de \(\dfrac34\) et de \(\dfrac45\).</p>
+</li><li><p>Le produit de \(5\) par \(\dfrac{8}{15}\).</p>
+</li><li><p>La différence de \(2\) et du produit de \(2\) par \(\dfrac35\).</p>
+</li><li><p>Le quotient de \(\dfrac23\) par \(\dfrac45\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> </h3>
+<p>Exprimer chaque nombre sous forme d'une puissance de \(10\).</p>
+<ol class="taches taches-2"><li><p>\(10\,000\)</p>
+</li><li><p>\(0{,}0001\)</p>
+</li><li><p>\(100\) milliards</p>
+</li><li><p>\(10^5\times10^{-7}\)</p>
+</li><li><p>\(\left(10^{-4}\right)^6\)</p>
+</li><li><p>\(\dfrac{10^{-2}}{10^7}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> </h3>
+<p>Exprimer chaque nombre sous forme d'un produit de puissances de \(2\), \(3\) et \(5\).</p>
+<div class="calculs"><div class="formule">\[A=4^{-1}\times10^{-2}\times6^3\:;\,\]</div><div class="formule">\[B=\frac{9^{-1}\times6}{15^{-2}}.\]</div></div></article>
+
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> Des pointillés</h3>
+<p>Dans chaque cas, compléter les pointillés par une puissance de \(5\).</p>
+<ol class="taches taches-2"><li><p>\(5^4\times\ldots=5^{12}\)</p>
+</li><li><p>\(5^{-6}=5^3\times\ldots\)</p>
+</li><li><p>\(5^9=\dfrac{1}{\ldots}\)</p>
+</li><li><p>\(\dfrac{5^{-2}}{\ldots}=5^3\)</p>
+</li><li><p>\((\ldots)^{-5}=5^{10}\)</p>
+</li><li><p>\(\left(\dfrac{\ldots}{5^{-3}}\right)^3=5^6\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> Avec un entier \(n\)</h3>
+<p>Montrer, pour tout entier naturel \(n\), les égalités suivantes.</p>
+<ol class="taches taches-2"><li><p>\(\dfrac{2^n}{2^{n+2}}=\dfrac14\)</p>
+</li><li><p>\(4^{n+1}-4^n=3\times4^n\)</p>
+</li><li><p>\(\dfrac19\times3^n=3^{n-2}\)</p>
+</li><li><p>\(\dfrac{16^n}{8}=2^{4n-3}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> Le pain d'épice</h3>
+<ol><li><p>Calculer les nombres \(a\), \(b\) et \(c\).</p>
+<div class="formule">\[a=\left(1-\frac13-\frac35\right)\div2\:;\,\]</div><div class="formule">\[b=\left(\frac23-\frac35\times\frac23\right)\times2\:;\,\]</div><div class="formule">\[c=\left(1-\frac13-\frac35\times\frac23\right)\times\frac12.\]</div></li><li><p>Quatre enfants découpent un pain d'épice préparé pour leur goûter. Alice en prend le
+  tiers, Benoît prend les \(\dfrac35\) de ce qu'a laissé Alice, enfin Cécile et Clément, qui sont
+  jumeaux, se partagent de manière égale le reste.</p>
+<ol type="a"><li><p>Parmi les trois nombres \(a\), \(b\) et \(c\), quel est celui qui permet d'obtenir la
+    fraction du pain d'épice reçue par chacun des jumeaux ? Justifier.</p>
+</li><li><p>Donner la part de chacun des quatre enfants sous forme de fraction.</p>
+</li></ol></li></ol></article>
+
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> QCM</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol><li><p>Le nombre \(-\dfrac{18}{3}\) est :<br>
+  <strong>a)</strong> rationnel <strong>b)</strong> un entier relatif <strong>c)</strong> un entier naturel</p>
+</li><li><p>Le nombre \(\dfrac2{13}\left(3-\dfrac87\right)\) est :<br>
+  <strong>a)</strong> décimal <strong>b)</strong> rationnel <strong>c)</strong> réel</p>
+</li><li><p>\(\dfrac34\div\dfrac47\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac37\) <strong>b)</strong> \(\dfrac{21}{16}\) <strong>c)</strong> \(\dfrac32+\dfrac18-\dfrac5{16}\)</p>
+</li><li><p>\(6^2+8^2\) est égal à :<br>
+  <strong>a)</strong> \(10^2\) <strong>b)</strong> \(14^2\) <strong>c)</strong> \(14^4\)</p>
+</li><li><p>\(10^{-5}\) est égal à :<br>
+  <strong>a)</strong> \(0{,}00010\) <strong>b)</strong> \(0{,}00005\) <strong>c)</strong> \(0{,}00001\)</p>
+</li><li><p>\(\dfrac{10^2}{10^{-4}}\) est égal à :<br>
+  <strong>a)</strong> un million <strong>b)</strong> \(10^{-2}\) <strong>c)</strong> dix millions</p>
+</li><li><p>\(7^8\) est égal à :<br>
+  <strong>a)</strong> \(7^3\times7^5\) <strong>b)</strong> \(700\,000\,000\) <strong>c)</strong> \(\left(7^4\right)^2\)</p>
+</li><li><p>\(4^{-1}\) est égal à :<br>
+  <strong>a)</strong> \(2{,}5\times10^{-1}\) <strong>b)</strong> \(-4\) <strong>c)</strong> \(\dfrac14\)</p>
+</li><li><p>Si \(x\) est un nombre négatif, alors :<br>
+  <strong>a)</strong> \(|x|=x\) <strong>b)</strong> \(|x|=-x\) <strong>c)</strong> \(|x|\) n'existe pas</p>
+</li><li><p>L'intersection des intervalles \(\intervalof{-\infty}{7}\) et \(\intervalfo{-5}{21}\) est :<br>
+  <strong>a)</strong> \(\varnothing\) <strong>b)</strong> \(\intervaloo{-\infty}{21}\) <strong>c)</strong> \(\intervalff{-5}{7}\)</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#def-racine" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> </h3>
+<p>Écrire chaque nombre sous la forme \(a\sqrt b\), où \(a\) et \(b\) sont des entiers avec \(b\) le plus
+petit possible.</p>
+<div class="calculs"><div class="formule">\[A=5\sqrt8-\sqrt{50}\:;\,\]</div><aside class="indices" aria-label="Indices – Calcul A"><p class="question-indices">Calcul A</p><details><summary>Indice 1</summary><p>Cherche un carré parfait qui divise \(8\), puis un carré parfait qui divise \(50\).</p></details><details><summary>Indice 2</summary><p>Écris \(8=4\times2\) et \(50=25\times2\), puis utilise la règle de la racine d’un produit.</p></details><details><summary>Indice 3</summary><p>Après simplification des racines, conserve le coefficient \(5\) devant le premier terme, puis regroupe les termes en \(\sqrt2\).</p></details></aside><div class="formule">\[B=\sqrt{63}-2\sqrt{28}+\sqrt{700}.\]</div></div></article>
+
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> </h3>
+<p>Simplifier l'écriture des nombres suivants.</p>
+<ol class="taches taches-2"><li><p>\(\left(\dfrac23\right)^3\)</p>
+</li><li><p>\(\left(3\sqrt2\right)^2\)</p>
+</li><li><p>\(\dfrac{5^3}{5^{-3}}\)</p>
+</li><li><p>\(\left(\dfrac43\right)^{-1}\)</p>
+</li><li><p>\(-2^3\times\left(\dfrac52\right)^3\)</p>
+</li><li><p>\(\left(-\sqrt5\right)^3\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> QCM (suite)</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol><li><p>\(\sqrt8-\sqrt2\) est égal à :<br>
+  <strong>a)</strong> \(\sqrt6\) <strong>b)</strong> \(\sqrt2\) <strong>c)</strong> \(\dfrac{\sqrt{14}}{\sqrt7}\)</p>
+</li><li><p>\(\left(4\sqrt3\right)^2\) est égal à :<br>
+  <strong>a)</strong> \(48\) <strong>b)</strong> \(12\) <strong>c)</strong> \(36\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> </h3>
+<p>Écrire chaque nombre sous la forme \(a\sqrt b\), \(a\) et \(b\) étant des entiers et \(b\) le plus
+petit possible.</p>
+<ol class="taches taches-3"><li><p>\(\sqrt{27}\)</p>
+</li><li><p>\(\sqrt{32}\)</p>
+</li><li><p>\(\sqrt{28}\)</p>
+</li><li><p>\(\sqrt{75}\)</p>
+</li><li><p>\(\sqrt{48}\)</p>
+</li><li><p>\(\sqrt{800}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Vrai ou faux ?</h3>
+<p>Justifier la réponse.</p>
+<ol class="taches taches-2"><li><p>\(-\sqrt7^{\,2}=7\)</p>
+</li><li><p>\(\left(2\sqrt6\right)^2=12\)</p>
+</li><li><p>\(\sqrt3+2\sqrt3=3\sqrt3\)</p>
+</li><li><p>\(\sqrt{(-5)^2}=-5\)</p>
+</li><li><p>\(\dfrac{\sqrt{12}}{\sqrt{27}}\) est rationnel</p>
+</li><li><p>\(4\sqrt3\times2\sqrt3=8\sqrt3\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> Un triangle rectangle</h3>
+<p>\(ABC\) est un triangle rectangle en \(A\) tel que \(AB=\sqrt{18}\) et \(AC=\sqrt{32}\).</p>
+<ol><li><p>Montrer que \(BC=5\sqrt2\).</p>
+</li><li><p>Calculer la valeur exacte du périmètre de \(ABC\).</p>
+</li><li><p>Calculer l'aire de \(ABC\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> </h3>
+<p>Simplifier l'écriture des nombres suivants.</p>
+<ol class="taches taches-2"><li><p>\(\sqrt2\times3\sqrt2\)</p>
+</li><li><p>\(5\sqrt3\times2\sqrt3\)</p>
+</li><li><p>\(\left(-2\sqrt7\right)^2\)</p>
+</li><li><p>\(2\sqrt5\times\sqrt{15}\)</p>
+</li><li><p>\(\sqrt3\times\dfrac{\sqrt6}{\sqrt2}\)</p>
+</li><li><p>\(\dfrac{3\sqrt5}{2}\times\dfrac{\sqrt{12}}{\sqrt{15}}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> </h3>
+<p>Écrire \(A\) et \(B\) sous la forme \(a\sqrt b\), \(a\) et \(b\) étant des entiers avec \(b\) le plus petit
+possible.</p>
+<div class="calculs"><div class="formule">\[A=\sqrt8-2\sqrt2+3\sqrt{32}\:;\,\]</div><div class="formule">\[B=\sqrt{20}-\sqrt{45}-7\sqrt5.\]</div></div></article>
+
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> Sans radical au dénominateur</h3>
+<p>Écrire chaque quotient sans radical au dénominateur.</p>
+<ol class="taches taches-3"><li><p>\(\dfrac{1}{\sqrt3}\)</p>
+</li><li><p>\(\dfrac{2}{\sqrt5}\)</p>
+</li><li><p>\(\dfrac{2}{3\sqrt2}\)</p>
+</li><li><p>\(\dfrac{-\sqrt2}{\sqrt3}\)</p>
+</li><li><p>\(\dfrac{1+\sqrt2}{\sqrt2}\)</p>
+</li><li><p>\(\dfrac{\sqrt5-\sqrt2}{\sqrt{10}}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> Une fonction</h3>
+<p>Soit la fonction \(f\) définie sur \(\mathbb{R}\) par \(f(x)=\dfrac{x}{x^2+1}\).</p>
+<ol><li><p>Calculer \(f(0)\), \(f(-2)\) puis \(f(4)\). Donner la nature des nombres obtenus.</p>
+</li><li><p>Calculer \(f\left(\sqrt2\right)\). Donner sa nature et un encadrement à \(10^{-3}\) près.</p>
+</li><li><p>Donner une valeur approchée à \(10^{-3}\) près de l'image de \(\pi\) par la fonction \(f\).</p>
+</li><li><p>Mathilde affirme que \(3\) et \(\dfrac13\) ont la même image par la fonction \(f\).
+  A-t-elle raison ? Justifier.</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Un triangle et des carrés</h3>
+<p>\(ABC\) est un triangle rectangle en \(A\). À l'extérieur du triangle \(ABC\), on construit les
+carrés \(ABFG\) et \(ACDE\) d'aires respectives \(12\) cm\(^2\) et \(27\) cm\(^2\).</p>
+<figure><img src="figures/triangle-et-carres.svg" alt="Triangle ABC rectangle en A. Un carré d’aire 12 cm² est construit sur AB et un carré d’aire 27 cm² sur AC."></figure><ol><li><p>Calculer les longueurs \(AB\), \(AC\) et \(BC\). On donnera les résultats sous la forme
+  \(a\sqrt b\), où \(a\) et \(b\) sont des entiers avec \(b\) le plus petit possible.</p>
+</li><li><p>Calculer l'aire du triangle \(ABC\).</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#def-formes" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> </h3>
+<p>Développer les expressions suivantes.</p>
+<ol class="taches taches-2"><li><p>\(2(x+3)\)</p>
+</li><li><p>\(3x^2(2-x)\)</p>
+</li><li><p>\((3x-4)(1+2x)\)</p>
+<aside class="indices" aria-label="Indices – Question 3"><p class="question-indices">Question 3</p><details><summary>Indice 1</summary><p>Dans \((3x-4)(1+2x)\), chaque terme de la première parenthèse doit multiplier chaque terme de la seconde.</p></details><details><summary>Indice 2</summary><p>Écris les quatre produits séparément. Traite \(-4\) comme un terme négatif dans les deux produits où il intervient.</p></details><details><summary>Indice 3</summary><p>Repère les termes en \(x^2\), en \(x\) et le terme constant. Seuls les deux termes en \(x\) se regroupent.</p></details></aside></li><li><p>\((2x+1)(x-3)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> </h3>
+<p>Développer et réduire les expressions.</p>
+<ol class="taches taches-2"><li><p>\(6t\left(2+t^2\right)\)</p>
+</li><li><p>\(2u\left(1-2u^3\right)\)</p>
+</li><li><p>\(2b\left(5b^5+b^2\right)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> </h3>
+<p>Développer et réduire les expressions.</p>
+<ol class="taches taches-2"><li><p>\(u(3-2u)\)</p>
+</li><li><p>\(4t^2\left(2-t+5t^4\right)\)</p>
+</li><li><p>\(3tu(2t+6u)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> </h3>
+<p>Développer et réduire les expressions.</p>
+<ol class="taches taches-2"><li><p>\((2t-3)(t+8)\)</p>
+</li><li><p>\(\left(3u+u^2\right)(2-u)\)</p>
+</li><li><p>\((x+1)\left(3-2x^2\right)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> </h3>
+<p>Développer et réduire les expressions.</p>
+<ol class="taches taches-2"><li><p>\((1-t)(2+5t)\)</p>
+</li><li><p>\((2t+u)\left(3u+t^3\right)\)</p>
+</li><li><p>\(2u(u-1)(2+u)\)</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#prop-identites" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> </h3>
+<p>Compléter les égalités suivantes à l'aide des identités remarquables.</p>
+<ol><li><p>\((x-\ldots)(x+\ldots)=\ldots-25\)</p>
+</li><li><p>\((\ldots+4)^2=t^2+8t+\ldots\)</p>
+</li><li><p>\((3x-\ldots)^2=\ldots-\ldots+1\)</p>
+</li><li><p>\((\ldots+9)^2=4x^2+\ldots+\ldots\)</p>
+</li><li><p>\(9x^2+\ldots x+\ldots=(\ldots+5)^2\)</p>
+<aside class="indices" aria-label="Indices – Question 5"><p class="question-indices">Question 5</p><details><summary>Indice 1</summary><p>Quelle identité remarquable donne le développement d’un carré de somme ?</p></details><details><summary>Indice 2</summary><p>Lis \(9x^2\) comme le carré d’un terme en \(x\). Repère aussi le terme constant à l’intérieur de la parenthèse.</p></details><details><summary>Indice 3</summary><p>Avec les deux termes repérés, calcule le double produit et le carré du terme constant. Place-les dans les deux espaces du membre de gauche.</p></details></aside></li><li><p>\(16x^2-\ldots=(\ldots-7)(\ldots+7)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> </h3>
+<p>Développer et réduire les expressions.</p>
+<ol class="taches taches-2"><li><p>\((1-t)^2\)</p>
+</li><li><p>\((3u+2)^2\)</p>
+</li><li><p>\((u-1)(u+1)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> </h3>
+<p>Développer et réduire les expressions.</p>
+<ol class="taches taches-2"><li><p>\((2+5t)^2\)</p>
+</li><li><p>\((2u-3)^2\)</p>
+</li><li><p>\((3-5t)(3+5t)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> </h3>
+<p>Compléter les identités suivantes à l'aide des identités remarquables.</p>
+<ol><li><p>\((6x+\ldots)^2=\ldots+\ldots+9\)</p>
+</li><li><p>\((7-\ldots)(7+\ldots)=\ldots-16x^2\)</p>
+</li><li><p>\((5-\ldots)^2=\ldots-20x+4x^2\)</p>
+</li><li><p>\((\ldots-6)(\ldots+6)=100x^2-\ldots\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> </h3>
+<p>Compléter les identités suivantes à l'aide des identités remarquables.</p>
+<ol><li><p>\((x-\ldots)^2=\ldots-14x+\ldots\)</p>
+</li><li><p>\((\ldots-4)(\ldots+4)=x^2-\ldots\)</p>
+</li><li><p>\((2x-\ldots)^2=\ldots-8x+\ldots\)</p>
+</li><li><p>\((\ldots+\ldots)^2=4x^2+4x+\ldots\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> </h3>
+<p>Montrer que \(C=\left(\sqrt3-5\sqrt2\right)\left(\sqrt3+5\sqrt2\right)\) est un entier relatif.</p>
+</article>
+
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> </h3>
+<p>Développer et simplifier les expressions.</p>
+<ol><li><p>\(A=\sqrt2\left(2-\sqrt2\right)\)</p>
+</li><li><p>\(B=\left(\sqrt3+1\right)\left(\sqrt2-\sqrt3\right)\)</p>
+</li><li><p>\(C=2\sqrt2\left(\sqrt2+\dfrac{1}{\sqrt2}\right)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Expression conjuguée</h3>
+<ol><li><p>Montrer que \(\left(\sqrt3-1\right)\left(\sqrt3+1\right)\) est un entier.
+  (Penser à l'identité remarquable \((a-b)(a+b)=\ldots\))</p>
+</li><li><p>En déduire les égalités suivantes :</p>
+<div class="formule">\[\frac{1}{\sqrt3+1}=\frac{\sqrt3-1}{2}\quad\text{et}\quad
+    \frac{\sqrt3}{\sqrt3-1}=\frac{3+\sqrt3}{2}.\]</div><p>Pour la première égalité, la question 1 suggère de multiplier le numérateur et le
+  dénominateur du quotient par \(\sqrt3-1\). On dit que \(\sqrt3-1\) est la
+  <em>quantité conjuguée</em> de \(\sqrt3+1\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Application immédiate</h3>
+<p>Écrire les quotients suivants sans radical au dénominateur, en multipliant le numérateur et le
+dénominateur par la quantité conjuguée du dénominateur, comme dans l'exercice précédent.</p>
+<ol class="taches taches-3"><li><p>\(\dfrac{2}{\sqrt7-1}\)</p>
+</li><li><p>\(\dfrac{-1}{3+\sqrt5}\)</p>
+</li><li><p>\(\dfrac{\sqrt2-1}{\sqrt2+1}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Vrai ou faux ?</h3>
+<p>Pour chaque affirmation, dire si elle est vraie ou fausse en justifiant la réponse.</p>
+<ol><li><p>\(\mathbb{D}\subset\mathbb{Z}\)</p>
+</li><li><p>\(\left(1-2\sqrt3\right)\left(1+2\sqrt3\right)\in\mathbb{Z}\)</p>
+</li><li><p>\(2\sqrt{27}-\sqrt{48}-2\sqrt3\notin\mathbb{N}\)</p>
+</li><li><p>\(\dfrac{4\sqrt5}{3\sqrt{20}}\in\mathbb{D}\)</p>
+</li><li><p>\(\dfrac{2^{-1}\times4^2}{3\times2^3}\in\mathbb{Q}\)</p>
+</li><li><p>\(2-\dfrac52\div\dfrac{15}8\notin\mathbb{D}\)</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#factoriser-une-expression" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> </h3>
+<p>Factoriser les expressions suivantes.</p>
+<ol class="taches taches-2"><li><p>\(8x+6\)</p>
+</li><li><p>\(6t^2+12t\)</p>
+</li><li class="pleine-largeur"><p>\(4x(3-2x)+(3-2x)(x+1)\)</p>
+<aside class="indices" aria-label="Indices – Question 3"><p class="question-indices">Question 3</p><details><summary>Indice 1</summary><p>Quelle parenthèse entière apparaît dans les deux produits ?</p></details><details><summary>Indice 2</summary><p>Dans le deuxième produit, utilise la commutativité pour placer cette parenthèse en premier. Repère ce qui multiplie le facteur commun dans chaque produit.</p></details><details><summary>Indice 3</summary><p>Écris la somme des deux expressions restantes entre parenthèses. Tu peux y regrouper les termes en \(x\).</p></details></aside></li><li class="pleine-largeur"><p>\(5(x-1)-3x(x-1)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> </h3>
+<p>Factoriser les expressions.</p>
+<ol class="taches taches-2"><li><p>\(10x^3+15x\)</p>
+</li><li><p>\(21u^4-7u^3\)</p>
+</li><li><p>\(24t^2+8\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> </h3>
+<p>Factoriser les expressions.</p>
+<ol class="taches taches-2"><li><p>\(2(t-1)+t(t-1)\)</p>
+</li><li><p>\(7u(u+1)-(u+1)\)</p>
+</li><li class="pleine-largeur"><p>\((3-x)^2+5x(3-x)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> </h3>
+<p>Factoriser les expressions.</p>
+<ol class="taches taches-2"><li><p>\(49-t^2\)</p>
+</li><li><p>\(9u^2-24u+16\)</p>
+</li><li><p>\(25a^2+10a+1\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> </h3>
+<p>Factoriser les expressions.</p>
+<ol class="taches taches-2"><li><p>\(49t^2+84t+36\)</p>
+</li><li><p>\(x^2-4x+4\)</p>
+</li><li><p>\(25u^2-16t^2\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> </h3>
+<p>Factoriser les expressions suivantes.</p>
+<ol class="taches taches-3"><li><p>\(x^2-16\)</p>
+</li><li><p>\(x^2-5\)</p>
+</li><li><p>\(2x^2-4\)</p>
+</li><li><p>\((x+1)^2-2\)</p>
+</li><li class="pleine-largeur"><p>\(3-(2x+1)^2\)</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#calculer-avec-des-quotients" target="_blank" rel="noopener" aria-label="Partie 6 du cours (nouvel onglet)">Partie 6<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> </h3>
+<p>Simplifier, si possible, chacune des expressions littérales suivantes.</p>
+<ol class="taches taches-2"><li><p>\(\dfrac{5x}{x(2-x)}\)</p>
+</li><li><p>\(\dfrac{2a}{5-a}\times\dfrac{a-3}{a}\)</p>
+</li><li><p>\(\dfrac{3a}{2b+1}\times\dfrac{b}{2a^2}\)</p>
+</li><li><p>\(\dfrac{7x}{y-1}\times\dfrac{y}{7+x}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> </h3>
+<p>Réduire les expressions au même dénominateur.</p>
+<ol class="taches taches-2"><li><p>\(\dfrac{2}{2x+1}+\dfrac5x\)</p>
+</li><li><p>\(\dfrac{2}{x+1}-\dfrac{x-1}{3-4x}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Polynôme du second degré</h3>
+<p>On considère l'expression, appelée « polynôme du second degré », définie pour tout nombre
+réel \(x\) par \(P(x)=ax^2+bx+c\), où \(a\), \(b\) et \(c\) sont trois nombres réels fixés tels que
+\(a\neq0\).</p>
+<ol><li><p>On suppose que \(P(x)\) peut être factorisé par \((x-1)\). Que peut-on en déduire pour
+  \(P(1)\) ?</p>
+<aside class="indices" aria-label="Indices – Question 1"><p class="question-indices">Question 1</p><details><summary>Indice 1</summary><p>Si \(P(x)=(x-1)Q(x)\), que devient le facteur \(x-1\) quand tu remplaces \(x\) par \(1\) ?</p></details></aside></li><li><p>On suppose maintenant que l'on a : \(P(1)=0\).</p>
+<ol type="a"><li><p>Démontrer l'égalité : \(c=-a-b\).</p>
+<aside class="indices" aria-label="Indices – Question 2 a)"><p class="question-indices">Question 2 a)</p><details><summary>Indice 2</summary><p>Remplace \(x\) par \(1\) dans \(ax^2+bx+c\), puis isole \(c\) grâce à l’égalité \(P(1)=0\).</p></details></aside></li><li><p>En déduire que l'on a, pour tout réel \(x\) :</p>
+<div class="formule">\[P(x)=(x-1)\big(a(x+1)+b\big).\]</div><aside class="indices" aria-label="Indices – Question 2 b)"><p class="question-indices">Question 2 b)</p><details><summary>Indice 3</summary><p>Insère l’expression trouvée pour \(c\) dans \(P(x)\). Regroupe les termes qui contiennent \(a\), puis ceux qui contiennent \(b\).</p></details><details><summary>Indice 4</summary><p>Dans le groupe en \(a\), reconnais la différence de carrés \(x^2-1\). Quel facteur retrouve-t-on dans les deux groupes ?</p></details></aside></li><li><p>Recopier et compléter : « L'expression \(P(x)\) peut être factorisée par \((x-1)\)
+    si et seulement si … ».</p>
+</li></ol></li></ol></article>
+
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> </h3>
+<p>Réduire au même dénominateur (on suppose les dénominateurs non nuls).</p>
+<ol class="taches taches-2"><li><p>\(\dfrac{3x}{3x-1}+\dfrac{x}{4x+1}\)</p>
+</li><li><p>\(3-\dfrac{5}{2x-3}\)</p>
+</li></ol></article>
+</section>
+<section class="partie autonomie" id="autonomie"><h2><span class="num-partie">2</span>Autonomie</h2>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#def-puissance" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Puissances de 10</h3>
+<p>Dans chaque cas, donner le résultat sous la forme d'une puissance de \(10\).</p>
+<ol class="taches taches-2" type="a"><li><p>\(10^5\times10^3\)</p>
+</li><li><p>\(\left(10^5\right)^3\)</p>
+</li><li><p>\(\dfrac{10^5}{10^3}\)</p>
+</li><li><p>\(\dfrac{10^5}{10^{-3}}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Qui a raison ?</h3>
+<ol><li><p>Julia affirme : « \(\left(7^{n+1}\right)^2\times7^{-2n}\) a toujours la même valeur,
+  quel que soit le nombre entier relatif \(n\). » A-t-elle raison ?</p>
+</li><li><p>Mathias affirme : « \(10^6+10^3\) est une puissance de \(10\). » A-t-il raison ?</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Le bon nombre</h3>
+<p>Dans chaque cas, quel est l'unique nombre qui convient ?</p>
+<ol><li><p>Je suis une puissance de \(10\) supérieure à \(10\,000\) :<br>
+  <strong>(1)</strong> \(10^6-10^3\) <strong>(2)</strong> \(10^6\times10^3\) <strong>(3)</strong> \(\dfrac{10^6}{10^3}\)</p>
+</li><li><p>Je suis une puissance de \(4\) supérieure à \(10\) :<br>
+  <strong>(1)</strong> \(\dfrac{2^2}{2^{-2}}\) <strong>(2)</strong> \(4^6\times4^{-5}\) <strong>(3)</strong> \(4^2-4^3\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Une seule puissance</h3>
+<ol><li><p>Écrire \(C=\dfrac{3^{-10}\times9^2}{3^5}\) sous la forme \(3^n\), où \(n\) est un nombre
+  entier relatif.</p>
+</li><li><p>Écrire \(D=22^6\times\dfrac{33^3}{8\times6^3}\) sous la forme \(11^n\), où \(n\) est un
+  nombre entier relatif.</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Deux et trois</h3>
+<ol><li><p>Écrire \(E=12^2\times9^7\times18^{-5}\) sous la forme \(2^n\times3^p\), avec \(n\) et \(p\)
+  entiers relatifs.</p>
+</li><li><p>On considère \(G=4^3\times9^{-2}\) et \(H=6^3\times18^{-2}\).</p>
+<ol type="a"><li><p>Écrire \(G\) et \(H\) sous la forme \(2^n\times3^p\).</p>
+</li><li><p>En déduire l'écriture sous la même forme de \(\dfrac GH\).</p>
+</li></ol></li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#def-racine" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Quelques racines</h3>
+<ol><li><p>Calculer la somme \(\sqrt4+\sqrt9+\sqrt{16}+\sqrt{25}\).</p>
+</li><li><p>Voici quatre nombres :</p>
+<div class="calculs"><div class="formule">\[A=2\sqrt{2^2}\:;\,\]</div><div class="formule">\[B=\left(\sqrt3\right)^2\:;\,\]</div></div><div class="calculs"><div class="formule">\[C=\sqrt{(-4)^2}\:;\,\]</div><div class="formule">\[D=\sqrt{49}.\]</div></div><p>Quel est le plus grand ? le plus petit ?</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Positif ou négatif ?</h3>
+<p>Nadim affirme : « \(E=\sqrt{100}-(-10)^2\) est un nombre négatif » et Charlotte :
+« Non, il est positif. » Que peut-on en penser ?</p>
+</article>
+
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Des entiers ?</h3>
+<p>Reconnaître les nombres entiers parmi les nombres :</p>
+<div class="formule">\[\sqrt8\times\sqrt2\:;\,\quad\sqrt3\times\sqrt{27}\:;\,\quad\sqrt6\times\sqrt{13}\:;\,\quad
+  \sqrt{0{,}2}\times\sqrt{500}.\]</div></article>
+
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Les réponses de Mathéo</h3>
+<p>Mathéo devait calculer : <strong>a)</strong> le triple de \(\sqrt5\) ; <strong>b)</strong> la moitié de
+\(\sqrt{18}\) ; <strong>c)</strong> le double du produit de \(\sqrt2\) et \(\sqrt7\).</p>
+<p>Voici ses réponses : <strong>a)</strong> \(\sqrt{45}\) <strong>b)</strong> \(\sqrt9\) <strong>c)</strong> \(\sqrt{56}\).</p>
+<p>Pour chacune de ses réponses, dire si elle est juste ou fausse. Justifier.</p>
+</article>
+
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Un facteur commun</h3>
+<ol><li><p>Montrer que \(\sqrt{32}=4\sqrt2\). Exprimer de même \(\sqrt{50}\) et \(\sqrt{72}\) sous la
+  forme \(a\sqrt2\), avec \(a\) entier naturel. En déduire la valeur de
+  \(3\sqrt{32}-12\sqrt{50}+8\sqrt{72}\).</p>
+</li><li><p>Écrire \(\sqrt{300}\), \(\sqrt{108}\) et \(\sqrt{192}\) sous la forme \(a\sqrt3\), avec \(a\)
+  entier naturel. En déduire une écriture simplifiée de
+  \(B=\sqrt{300}-\sqrt{108}-\sqrt{192}\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Sans radical au dénominateur</h3>
+<ol><li><p>Recopier et compléter la ligne de calcul suivante :</p>
+<div class="formule">\[\frac{40}{\sqrt8}=\frac{40\times\ldots}{\sqrt8\times\ldots}=\frac{40\times\ldots}{8}=5\ldots\]</div></li><li><p>Écrire chaque nombre sous la forme \(a\sqrt b\), où \(a\) et \(b\) sont des entiers naturels.</p>
+<div class="formule">\[\frac{42}{\sqrt6}\:;\,\qquad\frac{35}{\sqrt7}\:;\,\qquad\frac{300}{\sqrt{10}}.\]</div></li></ol></article>
+
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Un carré ?</h3>
+<p>\(ABCD\) est un rectangle tel que \(AB=\sqrt{200}-\sqrt{98}\) et
+\(BC=\dfrac{\sqrt{350}}{\sqrt7}-\sqrt8\). Démontrer que \(ABCD\) est un carré et calculer son aire.</p>
+</article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#def-formes" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> La bonne réponse</h3>
+<ol><li><p>Pour tout nombre réel \(x\), \(4(-3+2x)\) est égal à :<br>
+  <strong>(1)</strong> \(1+2x\) <strong>(2)</strong> \(-12+2x\) <strong>(3)</strong> \(-12+8x\)</p>
+</li><li><p>Pour tout nombre réel \(x\), \((1+x)(1-x)\) est égal à :<br>
+  <strong>(1)</strong> \(2\) <strong>(2)</strong> \(1-x^2\) <strong>(3)</strong> \(1-2x\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Laura a-t-elle raison ?</h3>
+<p>Laura affirme : « Pour tout nombre réel \(x\), \((2x-3)(x-1)=2x^2+3\). » A-t-elle raison ?</p>
+</article>
+
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Développer</h3>
+<p>Dans chaque cas, développer et réduire.</p>
+<ol class="taches taches-1" type="a"><li><p>\(A=8(-2x+9)\)</p>
+</li><li><p>\(B=(x+2)(x-3)\)</p>
+</li><li><p>\(C=(-3x+7)(4x-1)\)</p>
+</li><li><p>\(D=(-3x+1)(-5x+2)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Un programme de calcul</h3>
+<ul><li><p>Choisir un nombre \(x\).</p>
+</li><li><p>Le multiplier par \(5\).</p>
+</li><li><p>Ajouter \(2\).</p>
+</li><li><p>Multiplier par le nombre de départ.</p>
+</li><li><p>Ôter le double du nombre de départ.</p>
+</li></ul><ol><li><p>Montrer que le programme calcule \(5x^2\).</p>
+</li><li><p>En déduire deux nombres pour lesquels on obtient \(80\) avec ce programme.</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Démontrer une égalité</h3>
+<p>Démontrer que, pour tout nombre réel \(x\) :</p>
+<ol><li><p>\((2x+5)(x-2)+4(2{,}5-10x)=2x^2-39x\) ;</p>
+</li><li><p>\((-x+5)(-6x+1)-3x(2x-10)=-x+5\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Avec des racines</h3>
+<p>Développer et réduire :</p>
+<div class="formule">\[A=\left(5+\sqrt{15}\right)\left(\sqrt5-\sqrt3\right)\:;\,\]</div><div class="formule">\[B=\left(\sqrt5+\sqrt2\right)\left(\sqrt{10}-1\right).\]</div></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#prop-identites" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Six carrés</h3>
+<p>Dans chaque cas, développer et réduire l'expression.</p>
+<ol class="taches taches-2" type="a"><li><p>\((x+4)^2\)</p>
+</li><li><p>\((-2x+4)^2\)</p>
+</li><li><p>\((x-10)^2\)</p>
+</li><li><p>\((2x-10)^2\)</p>
+</li><li><p>\((-10x-2)^2\)</p>
+</li><li><p>\((10x-2)(10x+2)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Calcul mental</h3>
+<ol><li><p>Développer \((x-1)^2\). En déduire une méthode pour calculer mentalement \(99^2\).</p>
+</li><li><p>Développer \((3x+1)^2\). Calculer mentalement \(301^2\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Le logiciel a-t-il raison ?</h3>
+<p>Un logiciel de calcul formel affiche :</p>
+<figure><img src="figures/logiciel-developpement.svg" alt="Développer((3x−2)^2+(x+6)^2) → 10x^2+40."></figure><p>Vérifier ce développement.</p>
+</article>
+
+<article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Carrés consécutifs</h3>
+<ol><li><p>Calculer chacune des différences :
+  \(11^2-10^2\) ; \(12^2-11^2\) ; \(38^2-37^2\) ; \(100^2-99^2\).</p>
+</li><li><p>Cynthia conjecture : « La différence des carrés de deux nombres entiers naturels
+  consécutifs est la somme de ces deux entiers. » Démontrer la conjecture de Cynthia.</p>
+</li><li><p>Jérémy conjecture alors : « Il n'est pas possible que la différence des carrés de
+  deux nombres entiers naturels consécutifs donne \(2018\). » Que peut-on en penser ?
+  Justifier.</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Plus de radical !</h3>
+<ol><li><p>On pose \(A=\dfrac{2}{3\sqrt2-1}\).</p>
+<ol type="a"><li><p>Calculer \(\left(3\sqrt2-1\right)\left(3\sqrt2+1\right)\).
+    On dit que \(3\sqrt2+1\) est l'expression conjuguée de \(3\sqrt2-1\).</p>
+</li><li><p>En déduire une écriture de \(A\) sans radical au dénominateur.</p>
+</li></ol></li><li><p>Écrire les nombres suivants sans radical au dénominateur.</p>
+<div class="calculs"><div class="formule">\[B=\frac{-3}{\sqrt5-2}\:;\,\]</div><div class="formule">\[C=\frac{\sqrt2}{1+2\sqrt2}\:;\,\]</div></div><div class="formule">\[D=\frac{1}{\sqrt3+2\sqrt2}.\]</div><p>L'expression conjuguée de \(a-\sqrt b\) est \(a+\sqrt b\) ; celle de \(\sqrt a+\sqrt b\)
+  est \(\sqrt a-\sqrt b\)…</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Dans une configuration</h3>
+<p>\(ABC\) est un triangle rectangle en \(A\) tel que \(AB=2\sqrt3\). \(D\) et \(E\) sont des points des
+segments \([AC]\) et \([AB]\) tels que :</p>
+<ul><li><p>les droites \((DE)\) et \((BC)\) sont parallèles ;</p>
+</li><li><p>\(BE=1\) et \(AD=\dfrac52\).</p>
+</li></ul><figure><img src="figures/triangle-thales.svg" alt="Triangle ABC rectangle en A. D est sur AC, E sur AB et DE est parallèle à BC."></figure><p>Calculer \(AC\) et \(DE\). On donnera le résultat de \(AC\) sous la forme \(a+b\sqrt3\), où \(a\) et \(b\)
+sont des nombres rationnels.</p>
+</article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#factoriser-une-expression" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> La bonne réponse</h3>
+<ol><li><p>Pour tout nombre réel \(x\), \(9x+30\) est égal à :<br>
+  <strong>(1)</strong> \(39x\) <strong>(2)</strong> \(3(3x+10)\) <strong>(3)</strong> \(9(x+21)\)</p>
+</li><li><p>Pour tout nombre réel \(x\), \(x^2-16\) est égal à :<br>
+  <strong>(1)</strong> \(x(x-16)\) <strong>(2)</strong> \((x-4)^2\) <strong>(3)</strong> \((x+4)(x-4)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Bastien ou Ilyès ?</h3>
+<p>Pour tout nombre réel \(x\), on pose \(A=(x+2)x-5(x+2)\).
+Bastien affirme : « \(A\) est égal à \((x-5)(x+2)\). » Ilyès n'est pas d'accord :
+« \(A\) est égal à \(2(x-3)\). » Lequel des deux a raison ?</p>
+</article>
+
+<article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> Un facteur commun</h3>
+<p>Repérer un facteur commun et factoriser.</p>
+<ol class="taches taches-1" type="a"><li><p>\(A=28x-21\)</p>
+</li><li><p>\(B=-4x^2+18x\)</p>
+</li><li><p>\(C=x(x-1)+2(x-1)\)</p>
+</li><li><p>\(D=-x(x+3)+4(x+3)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> Une identité remarquable</h3>
+<p>Dans chaque cas, factoriser.</p>
+<ol class="taches taches-2" type="a"><li><p>\(y^2-10y+25\)</p>
+</li><li><p>\(y^2+10y+25\)</p>
+</li><li><p>\(y^2-49\)</p>
+</li><li><p>\(4x^2-36\)</p>
+</li><li><p>\(36x^2-12x+1\)</p>
+</li><li><p>\(20-5x^2\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> Un facteur caché</h3>
+<ol><li><p>Pour tout réel \(x\), on pose \(T(x)=(2x+5)^2+2x+5\).</p>
+<ol type="a"><li><p>Justifier que \(T(x)=(2x+5)(2x+5)+(2x+5)\times1\).</p>
+</li><li><p>En déduire que \(T(x)=2(2x+5)(x+3)\).</p>
+</li></ol></li><li><p>Pour tout réel \(x\), on pose \(S(x)=2(4x-1)^2-4x+1\).</p>
+<ol type="a"><li><p>Justifier que \(S(x)=(4x-1)(8x-2)+(4x-1)\times(-1)\).</p>
+</li><li><p>Factoriser \(S(x)\).</p>
+</li></ol></li></ol></article>
+
+<article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span> Vérifier une factorisation</h3>
+<p>Un logiciel de calcul formel affiche :</p>
+<figure><img src="figures/logiciel-factorisation.svg" alt="Factoriser((3x−4)^2−(8−2x)^2) → (x+4)(5x−12)."></figure><p>Vérifier cette factorisation.</p>
+</article>
+
+<article class="exercice" id="exercice-76"><h3><span class="numero">Exercice 76</span> Un carré et un rectangle</h3>
+<p>On considère le rectangle \(AEFD\) ci-dessous, formé d'un carré \(ABCD\) de côté \(x\) cm
+(avec \(x&gt;0\)) et d'un rectangle \(BEFC\) tel que \(BE=2\) cm. On note \(\mathscr{A}\) l'aire du
+rectangle \(AEFD\) en cm\(^2\).</p>
+<figure><img src="figures/carre-et-rectangle.svg" alt="Carré ABCD de côté x, prolongé par le rectangle BEFC, avec BE = 2."></figure><ol><li><p>Exprimer \(\mathscr{A}\) en fonction de \(x\) sous forme développée.</p>
+</li><li><p>Vérifier que \(\mathscr{A}=(x+1)^2-1\).</p>
+</li><li><p>Quelles sont les dimensions du rectangle \(AEFD\) lorsque \(\mathscr{A}=48\) cm\(^2\) ?</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-77"><h3><span class="numero">Exercice 77</span> Factoriser</h3>
+<p>Factoriser les expressions.</p>
+<ol><li><p>\((1+u)\left(2+u^2\right)-5u\left(2+u^2\right)\)</p>
+</li><li><p>\(4x(1-2x)+3(1-2x)\)</p>
+</li><li><p>\((2t+1)^2-\left(4t^3+2t^2\right)\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-78"><h3><span class="numero">Exercice 78</span> Factoriser encore</h3>
+<p>Factoriser les expressions.</p>
+<ol><li><p>\((2x+1)(x-3)+x^2-6x+9\)</p>
+</li><li><p>\(\left(16x^2-25\right)-(x+2)(4x-5)\)</p>
+</li><li><p>\(\left(x^2+16x+64\right)-(3x-5)(x+8)\)</p>
+</li></ol></article>
+<aside class="cours-a-lire"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html#calculer-avec-des-quotients" target="_blank" rel="noopener" aria-label="Partie 6 du cours (nouvel onglet)">Partie 6<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-79"><h3><span class="numero">Exercice 79</span> Vrai ou faux ?</h3>
+<ol><li><p>Pour tout nombre réel \(x&gt;0\), \(\dfrac1x+\dfrac1{x+1}\) est égal à :<br>
+  <strong>(1)</strong> \(\dfrac{2}{2x+1}\) <strong>(2)</strong> \(\dfrac{2x+1}{x(x+1)}\) <strong>(3)</strong> \(\dfrac{3}{x+1}\)</p>
+</li><li><p>L'affirmation suivante est-elle vraie ou fausse ?
+  « Pour tout nombre réel \(x\), \(\dfrac{2}{x-4}-\dfrac{x}{2x-8}\) est égal à \(-\dfrac12\). » (On suppose les dénominateurs non nuls.)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-80"><h3><span class="numero">Exercice 80</span> Vincent ou Judith ?</h3>
+<p>On suppose \(x+1\neq0\). Vincent affirme : « \(\dfrac{5x+1}{x+1}=5+1\). »
+Judith répond : « Non ! \(\dfrac{5x+1}{x+1}=5-\dfrac{4}{x+1}\). »
+Lequel des deux a raison ?</p>
+</article>
+
+<article class="exercice" id="exercice-81"><h3><span class="numero">Exercice 81</span> Un seul quotient</h3>
+<p>Écrire chacune des expressions suivantes sous la forme d'un unique quotient (on suppose \(x\neq0\)).</p>
+<ol class="taches taches-1" type="a"><li><p>\(\dfrac x7+\dfrac x3\)</p>
+</li><li><p>\(\dfrac{4x}7+\dfrac{2x+1}3\)</p>
+</li><li><p>\(\dfrac4x+\dfrac{2x+1}3\)</p>
+</li><li><p>\(\dfrac1x-\dfrac1{x^2}\)</p>
+</li><li><p>\(\dfrac4x+\dfrac{2x+1}{3x}\)</p>
+</li><li><p>\(3x-\dfrac{2x+1}{3x}\)</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-82"><h3><span class="numero">Exercice 82</span> Un rectangle d'aire 1</h3>
+<p>\(ABCD\) est un rectangle d'aire constante égale à \(1\). On note \(x\) la longueur du côté \([AB]\),
+avec \(x&gt;0\).</p>
+<ol><li><p>Justifier que \(BC=\dfrac1x\).</p>
+</li><li><p>Montrer que le périmètre du rectangle \(ABCD\) est donné par \(p(x)=\dfrac{2x^2+2}{x}\).</p>
+</li><li><p>Justifier que si \(x=10^4\), alors le périmètre est environ égal à \(2\times10^4\), avec une
+  erreur inférieure au millième.</p>
+</li><li><p>Utiliser la forme la plus adaptée de \(p(x)\) pour déterminer les dimensions d'un
+  rectangle d'aire \(1\) et de périmètre \(200{,}02\).</p>
+</li></ol></article>
+</section>
+<section class="partie plus-loin" id="pour-aller-plus-loin"><h2><span class="num-partie">3</span>Pour aller plus loin <span class="fusées" aria-label="Recherche autonome">🚀</span></h2>
+
+<article class="exercice" id="exercice-83"><h3><span class="numero">Exercice 83</span> Racine d'une somme <span class="fusées" aria-label="1 fusée">🚀</span></h3>
+<ol><li><p>Comparer \(\sqrt{9+16}\) et \(\sqrt9+\sqrt{16}\).</p>
+</li><li><p>Soient \(a\) et \(b\) deux nombres réels strictement positifs. Démontrer que</p>
+<div class="formule">\[\sqrt{a+b}&lt;\sqrt a+\sqrt b.\]</div></li></ol></article>
+
+<article class="exercice" id="exercice-84"><h3><span class="numero">Exercice 84</span> Identités en images <span class="fusées" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Soient \(a\) et \(b\) deux nombres réels strictement positifs.</p>
+<figure><img src="figures/identites-en-images.svg" alt="Carré de côté a+b, avec le carré de côté a en bas à gauche et le carré de côté b en haut à droite mis en évidence."></figure><ol><li><p>Expliquer comment cette figure illustre l'égalité \((a+b)^2=a^2+2ab+b^2\).</p>
+</li><li><p>On suppose \(a&gt;b\). Dessiner une figure qui illustre l'égalité
+  \((a-b)^2=a^2-2ab+b^2\), puis une figure qui illustre l'égalité \(a^2-b^2=(a-b)(a+b)\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-85"><h3><span class="numero">Exercice 85</span> Le plus grand <span class="fusées" aria-label="1 fusée">🚀</span></h3>
+<p>Sans calculatrice, comparer :</p>
+<ol><li><p>\(2^{300}\) et \(3^{200}\) ;</p>
+</li><li><p>\(5^{30}\) et \(2^{70}\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-86"><h3><span class="numero">Exercice 86</span> Combien de chiffres ? <span class="fusées" aria-label="1 fusée">🚀</span></h3>
+<p>Combien de chiffres faut-il pour écrire le nombre \(4^{10}\times5^{25}\) ?</p>
+</article>
+
+<article class="exercice" id="exercice-87"><h3><span class="numero">Exercice 87</span> Le dernier chiffre <span class="fusées" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Quel est le chiffre des unités de \(7^{2026}\) ?</p>
+</article>
+
+<article class="exercice" id="exercice-88"><h3><span class="numero">Exercice 88</span> Racines emboîtées <span class="fusées" aria-label="2 fusées">🚀🚀</span></h3>
+<ol><li><p>Écrire \(\sqrt{3+2\sqrt2}\) sous la forme \(a+b\sqrt2\), où \(a\) et \(b\) sont des entiers.</p>
+</li><li><p>Écrire de même \(\sqrt{7-4\sqrt3}\) sous la forme \(a+b\sqrt3\).</p>
+</li><li><p>Calculer \(\sqrt{3+2\sqrt2}-\sqrt{3-2\sqrt2}\).</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-89"><h3><span class="numero">Exercice 89</span> Consécutifs <span class="fusées" aria-label="2 fusées">🚀🚀</span></h3>
+<ol><li><p>Calculer \(1\times2\times3\times4+1\), puis \(2\times3\times4\times5+1\), puis
+  \(3\times4\times5\times6+1\). Que remarque-t-on ?</p>
+</li><li><p>Démontrer que le produit de quatre entiers naturels consécutifs, augmenté de \(1\), est
+  toujours le carré d'un entier.</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-90"><h3><span class="numero">Exercice 90</span> 2025 termes <span class="fusées" aria-label="1 fusée">🚀</span></h3>
+<ol><li><p>Montrer que, pour tout entier naturel \(n\), on a :</p>
+<div class="formule">\[\frac{1}{\sqrt{n+1}+\sqrt n}=\sqrt{n+1}-\sqrt n.\]</div><p>On pourra d'abord calculer</p>
+<div class="formule">\[\left(\sqrt{n+1}-\sqrt n\right)\left(\sqrt{n+1}+\sqrt n\right).\]</div></li><li><p>Calculer \(\dfrac{1}{\sqrt2+\sqrt1}+\dfrac{1}{\sqrt3+\sqrt2}\).</p>
+</li><li><p>Montrer que la somme</p>
+<div class="formule">\[\begin{aligned}S={}&amp;\frac{1}{\sqrt1+\sqrt0}+\frac{1}{\sqrt2+\sqrt1}+\frac{1}{\sqrt3+\sqrt2}\\
+      &amp;+\cdots+\frac{1}{\sqrt{2025}+\sqrt{2024}}\end{aligned}\]</div><p>est un entier naturel.</p>
+</li></ol></article>
+
+<article class="exercice" id="exercice-91"><h3><span class="numero">Exercice 91</span> Surprenant ! <span class="fusées" aria-label="1 fusée">🚀</span></h3>
+<p>Montrer que le nombre \(\sqrt{\dfrac{4^{10}+8^{10}}{4^{11}+8^4}}\) est un entier naturel.</p>
+</article>
+
+<article class="exercice" id="exercice-92"><h3><span class="numero">Exercice 92</span> Inattendu ! <span class="fusées" aria-label="2 fusées">🚀🚀</span></h3>
+<ol><li><p>Vérifier que \(x^4+4=x^4+4x^2+4-4x^2\), puis factoriser \(x^4+4\) en un produit de deux
+  expressions du second degré.</p>
+</li><li><p>En déduire, sans calculatrice, une écriture de \(10\,004\) comme produit de deux entiers
+  supérieurs à \(1\).</p>
+</li></ol></article>
+</section>
+<section class="partie reponses" id="reponses"><h2><span class="num-partie">4</span>Réponses de l’Autonomie</h2>
+<article class="reponse" id="reponse-46"><h3><a href="#exercice-46">Exercice 46</a></h3><p><strong>a)</strong> \(10^8\) ; <strong>b)</strong> \(10^{15}\) ; <strong>c)</strong> \(10^2\) ; <strong>d)</strong> \(10^8\).</p>
+</article>
+<article class="reponse" id="reponse-47"><h3><a href="#exercice-47">Exercice 47</a></h3><p><strong>1.</strong> Oui : l'expression vaut toujours \(7^2=49\). <strong>2.</strong> Non : \(10^6+10^3=1\,001\,000\).</p>
+</article>
+<article class="reponse" id="reponse-48"><h3><a href="#exercice-48">Exercice 48</a></h3><p><strong>1.</strong> (2) : \(10^9\). <strong>2.</strong> (1) : \(2^4=16=4^2\).</p>
+</article>
+<article class="reponse" id="reponse-49"><h3><a href="#exercice-49">Exercice 49</a></h3><p><strong>1.</strong> \(C=3^{-11}\). <strong>2.</strong> \(D=11^9\).</p>
+</article>
+<article class="reponse" id="reponse-50"><h3><a href="#exercice-50">Exercice 50</a></h3><p><strong>1.</strong> \(E=2^{-1}\times3^6\). <strong>2. a)</strong> \(G=2^6\times3^{-4}\) ;
+\(H=2\times3^{-1}\). <strong>b)</strong> \(\dfrac GH=2^5\times3^{-3}\).</p>
+</article>
+<article class="reponse" id="reponse-51"><h3><a href="#exercice-51">Exercice 51</a></h3><p><strong>1.</strong> \(14\). <strong>2.</strong> \(A=4\), \(B=3\), \(C=4\), \(D=7\) : le plus grand est
+\(D\), le plus petit est \(B\).</p>
+</article>
+<article class="reponse" id="reponse-52"><h3><a href="#exercice-52">Exercice 52</a></h3><p>\(E=10-100=-90\) : Nadim a raison.</p>
+</article>
+<article class="reponse" id="reponse-53"><h3><a href="#exercice-53">Exercice 53</a></h3><p>\(\sqrt8\times\sqrt2=4\) ; \(\sqrt3\times\sqrt{27}=9\) ; \(\sqrt{0{,}2}\times\sqrt{500}=10\) ; \(\sqrt6\times\sqrt{13}=\sqrt{78}\) n'est pas entier.</p>
+</article>
+<article class="reponse" id="reponse-54"><h3><a href="#exercice-54">Exercice 54</a></h3><p><strong>a)</strong> Juste : \(3\sqrt5=\sqrt{45}\). <strong>b)</strong> Faux :
+\(\dfrac{\sqrt{18}}2=\dfrac{3\sqrt2}2=\sqrt{4{,}5}\). <strong>c)</strong> Juste : \(2\sqrt{14}=\sqrt{56}\).</p>
+</article>
+<article class="reponse" id="reponse-55"><h3><a href="#exercice-55">Exercice 55</a></h3><p><strong>1.</strong> \(\sqrt{50}=5\sqrt2\), \(\sqrt{72}=6\sqrt2\) ; l'expression vaut \(0\). <strong>2.</strong> \(10\sqrt3\), \(6\sqrt3\), \(8\sqrt3\) ; \(B=-4\sqrt3\).</p>
+</article>
+<article class="reponse" id="reponse-56"><h3><a href="#exercice-56">Exercice 56</a></h3><p><strong>1.</strong> \(\dfrac{40\times\sqrt8}{\sqrt8\times\sqrt8}=\dfrac{40\times\sqrt8}{8}=5\sqrt8\). <strong>2.</strong> \(7\sqrt6\) ; \(5\sqrt7\) ; \(30\sqrt{10}\).</p>
+</article>
+<article class="reponse" id="reponse-57"><h3><a href="#exercice-57">Exercice 57</a></h3><p>\(AB=BC=3\sqrt2\) ; aire : \(18\).</p>
+</article>
+<article class="reponse" id="reponse-58"><h3><a href="#exercice-58">Exercice 58</a></h3><p><strong>1.</strong> (3). <strong>2.</strong> (2).</p>
+</article>
+<article class="reponse" id="reponse-59"><h3><a href="#exercice-59">Exercice 59</a></h3><p>Non : \((2x-3)(x-1)=2x^2-5x+3\).</p>
+</article>
+<article class="reponse" id="reponse-60"><h3><a href="#exercice-60">Exercice 60</a></h3><p>\(A=-16x+72\) ; \(B=x^2-x-6\) ; \(C=-12x^2+31x-7\) ; \(D=15x^2-11x+2\).</p>
+</article>
+<article class="reponse" id="reponse-61"><h3><a href="#exercice-61">Exercice 61</a></h3><p><strong>1.</strong> \((5x+2)x-2x=5x^2\). <strong>2.</strong> \(4\) et \(-4\).</p>
+</article>
+<article class="reponse" id="reponse-62"><h3><a href="#exercice-62">Exercice 62</a></h3><p>Développer le membre de gauche et réduire.</p>
+</article>
+<article class="reponse" id="reponse-63"><h3><a href="#exercice-63">Exercice 63</a></h3><p>\(A=2\sqrt5\) ; \(B=4\sqrt2+\sqrt5\).</p>
+</article>
+<article class="reponse" id="reponse-64"><h3><a href="#exercice-64">Exercice 64</a></h3><p><strong>a)</strong> \(x^2+8x+16\) ; <strong>b)</strong> \(4x^2-16x+16\) ; <strong>c)</strong> \(x^2-20x+100\) ; <strong>d)</strong> \(4x^2-40x+100\) ; <strong>e)</strong> \(100x^2+40x+4\) ; <strong>f)</strong> \(100x^2-4\).</p>
+</article>
+<article class="reponse" id="reponse-65"><h3><a href="#exercice-65">Exercice 65</a></h3><p><strong>1.</strong> \(x^2-2x+1\) ; avec \(x=100\) : \(99^2=9\,801\). <strong>2.</strong> \(9x^2+6x+1\) ; avec \(x=100\) : \(301^2=90\,601\).</p>
+</article>
+<article class="reponse" id="reponse-66"><h3><a href="#exercice-66">Exercice 66</a></h3><p>Le développement est juste : \(9x^2-12x+4+x^2+12x+36=10x^2+40\).</p>
+</article>
+<article class="reponse" id="reponse-67"><h3><a href="#exercice-67">Exercice 67</a></h3><p><strong>1.</strong> \(21\) ; \(23\) ; \(75\) ; \(199\). <strong>2.</strong> \((n+1)^2-n^2=2n+1=n+(n+1)\). <strong>3.</strong> Jérémy a raison : \(2n+1\) est impair et \(2018\) est pair.</p>
+</article>
+<article class="reponse" id="reponse-68"><h3><a href="#exercice-68">Exercice 68</a></h3><p><strong>1. a)</strong> \(17\). <strong>b)</strong> \(A=\dfrac{6\sqrt2+2}{17}\). <strong>2.</strong> \(B=-3\sqrt5-6\) ; \(C=\dfrac{4-\sqrt2}{7}\) ; \(D=\dfrac{2\sqrt2-\sqrt3}{5}\).</p>
+</article>
+<article class="reponse" id="reponse-69"><h3><a href="#exercice-69">Exercice 69</a></h3><p>\(AC=\dfrac{30}{11}+\dfrac{5}{11}\sqrt3\) ; \(DE=\dfrac{\sqrt{77-16\sqrt3}}{2}\approx3{,}51\).</p>
+</article>
+<article class="reponse" id="reponse-70"><h3><a href="#exercice-70">Exercice 70</a></h3><p><strong>1.</strong> (2). <strong>2.</strong> (3).</p>
+</article>
+<article class="reponse" id="reponse-71"><h3><a href="#exercice-71">Exercice 71</a></h3><p>Bastien : \(A=(x+2)(x-5)\).</p>
+</article>
+<article class="reponse" id="reponse-72"><h3><a href="#exercice-72">Exercice 72</a></h3><p>\(A=7(4x-3)\) ; \(B=2x(-2x+9)\) ; \(C=(x-1)(x+2)\) ; \(D=(x+3)(4-x)\).</p>
+</article>
+<article class="reponse" id="reponse-73"><h3><a href="#exercice-73">Exercice 73</a></h3><p><strong>a)</strong> \((y-5)^2\) ; <strong>b)</strong> \((y+5)^2\) ; <strong>c)</strong> \((y-7)(y+7)\) ; <strong>d)</strong> \((2x-6)(2x+6)=4(x-3)(x+3)\) ; <strong>e)</strong> \((6x-1)^2\) ; <strong>f)</strong> \(5(2-x)(2+x)\).</p>
+</article>
+<article class="reponse" id="reponse-74"><h3><a href="#exercice-74">Exercice 74</a></h3><p><strong>2. b)</strong> \(S(x)=(4x-1)(8x-3)\).</p>
+</article>
+<article class="reponse" id="reponse-75"><h3><a href="#exercice-75">Exercice 75</a></h3><p>La factorisation est juste (identité \(a^2-b^2\)).</p>
+</article>
+<article class="reponse" id="reponse-76"><h3><a href="#exercice-76">Exercice 76</a></h3><p><strong>1.</strong> \(\mathscr{A}=x^2+2x\). <strong>3.</strong> \((x+1)^2=49\), donc \(x=6\) :
+le rectangle mesure \(8\) cm sur \(6\) cm.</p>
+</article>
+<article class="reponse" id="reponse-77"><h3><a href="#exercice-77">Exercice 77</a></h3><p><strong>1.</strong> \(\left(2+u^2\right)(1-4u)\) ; <strong>2.</strong> \((1-2x)(4x+3)\) ; <strong>3.</strong> \((2t+1)\left(-2t^2+2t+1\right)\).</p>
+</article>
+<article class="reponse" id="reponse-78"><h3><a href="#exercice-78">Exercice 78</a></h3><p><strong>1.</strong> \((x-3)(3x-2)\) ; <strong>2.</strong> \(3(4x-5)(x+1)\) ; <strong>3.</strong> \((x+8)(-2x+13)\).</p>
+</article>
+<article class="reponse" id="reponse-79"><h3><a href="#exercice-79">Exercice 79</a></h3><p><strong>1.</strong> (2). <strong>2.</strong> Vrai.</p>
+</article>
+<article class="reponse" id="reponse-80"><h3><a href="#exercice-80">Exercice 80</a></h3><p>Judith.</p>
+</article>
+<article class="reponse" id="reponse-81"><h3><a href="#exercice-81">Exercice 81</a></h3><p><strong>a)</strong> \(\frac{10x}{21}\) ; <strong>b)</strong> \(\frac{26x+7}{21}\) ; <strong>c)</strong> \(\frac{2x^2+x+12}{3x}\) ; <strong>d)</strong> \(\frac{x-1}{x^2}\) ; <strong>e)</strong> \(\frac{2x+13}{3x}\) ; <strong>f)</strong> \(\frac{9x^2-2x-1}{3x}\).</p>
+</article>
+<article class="reponse" id="reponse-82"><h3><a href="#exercice-82">Exercice 82</a></h3><p><strong>3.</strong> \(p\left(10^4\right)=2\times10^4+2\times10^{-4}\). <strong>4.</strong> \(100\) sur \(0{,}01\).</p>
+</article>
+</section>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="../index.html">Retour à la seconde</a></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

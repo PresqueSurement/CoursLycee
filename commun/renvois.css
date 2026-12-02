@@ -1,0 +1,33 @@
+:is(.renvoi, .cours-a-lire) .renvoi-liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .4rem;
+}
+
+:is(.renvoi, .cours-a-lire) .renvoi-liens > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  min-height: 2.75rem;
+  padding: .3rem .65rem;
+  border: 1px solid color-mix(in srgb, var(--accent-cours) 55%, var(--page));
+  border-radius: .5rem;
+  background: var(--page);
+  color: var(--accent-cours);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:is(.renvoi, .cours-a-lire) .renvoi-liens > a:hover,
+:is(.renvoi, .cours-a-lire) .renvoi-liens > a:focus-visible {
+  border-color: var(--accent-cours);
+  background: color-mix(in srgb, var(--accent-cours) 12%, var(--page));
+}
+
+.icone-nouvel-onglet {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}

@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 5 — Variations d'une fonction · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="variations.css">
+  <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "pv": "\\,;\\,", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
+  <script src="../../commun/theme.js"></script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/renvois.css">
+</head>
+<body class="fiche">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau"><strong>Seconde</strong> · Chapitre 5 · Fiche d’exercices</p>
+        <h1>Variations d'une fonction</h1>
+      </div>
+      <img src="figures/exercices-01.svg" alt="" width="110" height="53">
+    </div>
+    <div class="actions">
+      <a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html" target="_blank" rel="noopener">↗ Voir le cours</a>
+      <a href="../index.html">Seconde</a>
+      <button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button>
+    </div>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire du chapitre">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 5h11M7 10h11M7 15h11M2 5h2M2 10h2M2 15h2" stroke-width="1.5"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class="au-fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span> Au fil du cours</a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span> Autonomie</a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span> Pour aller plus loin&emsp;</a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero">4</span> Réponses de l&#x27;Autonomie</a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="partie au-fil" id="au-fil-du-cours"><h2><span class="sommaire-numero">1</span> Au fil du cours</h2>
+<article class="activité" id="activité-1"><h3><span class="numero">Activité 1</span> Variations de températures</h3>
+<p>On a reproduit ci-dessous le relevé des températures dans les villes de Lyon et de Toulouse au cours de la journée du 29 avril 2017.</p>
+<figure><img src="figures/exercices-02.svg" alt="Relevés de température de Lyon et Toulouse" width="368" height="193"></figure>
+<p>On note \(f\) et \(g\) les fonctions qui, à chaque instant \(t\) (en heure), associent respectivement la température dans la ville de Lyon et dans celle de Toulouse, et \(\Cf\) et \(\Cg\) leurs courbes représentatives.</p>
+<ol>
+<li>
+<ol class="lettres">
+<li>
+<p>Sur quel intervalle \(I\) les fonctions \(f\) et \(g\) sont-elles définies ?</p>
+</li>
+<li>
+<p>Proposer une plage horaire sur laquelle la température à Lyon augmente constamment. De même, proposer un intervalle sur lequel \(f\) est décroissante.</p>
+</li>
+<li>
+<p>Recopier et compléter le tableau ci-dessous, qui décrit le comportement de la fonction \(f\) sur l&#x27;intervalle \(\Intff{0}{24}\).</p>
+<figure><img src="figures/exercices-03.svg" alt="t : 0, 5, …, 24. Première flèche décroissante de 3 à 1. Le reste est à compléter." width="158" height="50"></figure>
+<p><em>Ce tableau complet est le <strong>tableau de variations</strong> de \(f\).</em></p>
+</li>
+<li>
+<p>De la même façon, construire le tableau de variations de la fonction \(g\).</p>
+</li>
+</ol>
+</li>
+<li>
+<ol class="lettres">
+<li>
+<p>Quelle est la température maximale à Toulouse sur la plage horaire \(\Intff{0}{24}\) ? À quelle heure cette température est-elle atteinte ?</p>
+<p><em>Ce nombre est le <strong>maximum</strong> de \(g\) sur l&#x27;intervalle \(\Intff{0}{24}\).</em></p>
+</li>
+<li>
+<p>Quel est le minimum de la fonction \(f\) sur l&#x27;intervalle \(\Intff{0}{24}\) ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#sens" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#tableau" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#extremums" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>On a représenté ci-dessous une fonction \(g\).</p>
+<figure><img src="figures/exercices-04.svg" alt="Courbe de g" width="133" height="101"></figure>
+<ol>
+<li>
+<p>Dresser son tableau de variations.</p>
+</li>
+<li>
+<p>Préciser ses extremums.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 et 2</summary><div class="indice-contenu"><p>Lis la courbe de gauche à droite. Que fait son ordonnée quand l’abscisse augmente ?</p><details><summary>Indice 2 · question 1</summary><div class="indice-contenu"><p>Observe la croix d’abscisse 1. Le sens de variation change-t-il à cet endroit ? Place en haut du tableau les bornes du domaine et les abscisses où le sens change.</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Compare les ordonnées aux extrémités des flèches. Pour chaque extremum, relève aussi l’abscisse du point correspondant.</p></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<p>On donne ci-dessous le tableau de variations d&#x27;une fonction \(f\).</p>
+<figure><img src="figures/exercices-05.svg" alt="x : −5, −1, 3, 4. f décroît de 2 à 0, croît de 0 à 4, puis décroît de 4 à −3." width="195" height="72"></figure>
+<ol>
+<li>
+<p>Préciser son ensemble de définition.</p>
+</li>
+<li>
+<p>Préciser ses extremums. En quelles valeurs sont-ils atteints ?</p>
+</li>
+<li>
+<p>Construire une courbe représentative possible pour \(f\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> Vrai ou faux ?</h3>
+<p>On a représenté ci-dessous la fonction \(f\) définie sur \(\Intff{-4}{4}\).</p>
+<figure><img src="figures/exercices-06.svg" alt="Courbe de f" width="147" height="100"></figure>
+<p>Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse.</p>
+<ol>
+<li>
+<p>L&#x27;image de \(-1\) par la fonction \(f\) est \(2\).</p>
+</li>
+<li>
+<p>\(4\) est un antécédent de \(2{,}5\) par la fonction \(f\).</p>
+</li>
+<li>
+<p>\(f\) est croissante sur \(\Intff{-2}{1}\).</p>
+</li>
+<li>
+<p>\(f\) est décroissante sur \(\Intff{-1}{2}\).</p>
+</li>
+<li>
+<p>Pour tout \(x\in\Intff{-4}{4}\), on a \(f(x)\geqslant-2\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Dresser le tableau de variations de la fonction \(f\) de l&#x27;exercice&nbsp;<a href="#exercice-3">3</a>.</p>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>On a représenté une fonction \(f\). Dresser son tableau de variations.</p>
+<figure><img src="figures/exercices-07.svg" alt="Courbe de f" width="155" height="90"></figure>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>On a représenté une fonction \(f\). Dresser son tableau de variations.</p>
+<figure><img src="figures/exercices-08.svg" alt="Courbe de f" width="158" height="121"></figure>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>\(ABCD\) est un parallélogramme. Alors :<br> <strong>a)</strong> \(\vecteur{AB}=\vecteur{DC}\)&emsp; <strong>b)</strong> \(\vecteur{AB}+\vecteur{AD}=\vecteur{AC}\)&emsp; <strong>c)</strong> \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\)</p>
+</li>
+<li>
+<p>\(\vecteur{AB}+\vecteur{BA}\) est égal à :<br> <strong>a)</strong> \(\vec0\)&emsp; <strong>b)</strong> \(2\vecteur{AB}\)&emsp; <strong>c)</strong> \(\vecteur{AA}\)</p>
+</li>
+<li>
+<p>\((3-x)^2\) est égal à :<br> <strong>a)</strong> \(9-x^2\)&emsp; <strong>b)</strong> \(9-6x+x^2\)&emsp; <strong>c)</strong> \((x-3)^2\)</p>
+</li>
+<li>
+<p>\(\sqrt{(-4)^2}\) est égal à :<br> <strong>a)</strong> \(-4\)&emsp; <strong>b)</strong> \(4\)&emsp; <strong>c)</strong> \(16\)</p>
+</li>
+<li>
+<p>Si \(f(x)=2x^2-3\), alors \(f(-1)\) est égal à :<br> <strong>a)</strong> \(-5\)&emsp; <strong>b)</strong> \(-1\)&emsp; <strong>c)</strong> \(1\)</p>
+</li>
+<li>
+<p>Le nombre \(-\dfrac63\) appartient à :<br> <strong>a)</strong> \(\N\)&emsp; <strong>b)</strong> \(\Z\)&emsp; <strong>c)</strong> \(\Q\)</p>
+</li>
+<li>
+<p>\(f\) est croissante sur \(\Intff{-2}{4}\). Alors :<br> <strong>a)</strong> \(f(0)\leqslant f(3)\)&emsp; <strong>b)</strong> \(f(-2)\) est le minimum de \(f\) sur \(\Intff{-2}{4}\)&emsp; <strong>c)</strong> \(f(4)\leqslant f(1)\)</p>
+</li>
+<li>
+<p>\(f\) est décroissante sur \(\Intff{0}{2}\) et croissante sur \(\Intff{2}{5}\), avec \(f(0)=3\), \(f(2)=-1\) et \(f(5)=4\). Sur \(\Intff{0}{5}\) :<br> <strong>a)</strong> le minimum de \(f\) est \(-1\)&emsp; <strong>b)</strong> le maximum de \(f\) est \(3\)&emsp; <strong>c)</strong> le maximum de \(f\) est atteint en \(5\)</p>
+</li>
+<li>
+<p>Si \(\vecteur{AB}=-2\vecteur{CD}\), alors :<br> <strong>a)</strong> les droites \((AB)\) et \((CD)\) sont parallèles (ou confondues)&emsp; <strong>b)</strong> \(AB=2CD\)&emsp; <strong>c)</strong> \(\vecteur{AB}\) et \(\vecteur{CD}\) ont le même sens</p>
+</li>
+<li>
+<p>\(x\in\Intof{-\infty}{3}\) signifie que :<br> <strong>a)</strong> \(x&lt;3\)&emsp; <strong>b)</strong> \(x\leqslant3\)&emsp; <strong>c)</strong> \(x\geqslant3\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>On a représenté une fonction \(f\). Dresser son tableau de variations.</p>
+<figure><img src="figures/exercices-09.svg" alt="Courbe de f sur le quadrillage fin" width="142" height="91"></figure>
+<p><em>Le quadrillage fin a un pas de \(0{,}5\).</em></p>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>On considère une fonction \(f\) dont on donne ci-dessous le tableau de variations.</p>
+<figure><img src="figures/exercices-10.svg" alt="x : −2, 0, 1, 4. f décroît de 0 à −3, croît de −3 à 2, puis décroît de 2 à −1." width="196" height="71"></figure>
+<ol>
+<li>
+<p>Quel est l&#x27;ensemble de définition de \(f\) ?</p>
+</li>
+<li>
+<p>Quelle est l&#x27;image de \(0\) par \(f\) ?</p>
+</li>
+<li>
+<p>Préciser les intervalles sur lesquels \(f\) est croissante, puis ceux sur lesquels \(f\) est décroissante.</p>
+</li>
+<li>
+<p>Tracer une représentation graphique possible pour la fonction \(f\).</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 à 4</summary><div class="indice-contenu"><p>La ligne du haut indique les abscisses. Pour l’image de 0, lis la valeur située en bas à l’extrémité des flèches qui se rejoignent sous 0.</p><details><summary>Indice 2 · question 3</summary><div class="indice-contenu"><p>Lis une flèche à la fois. Ses deux abscisses donnent les bornes de l’intervalle sur lequel tu décris le sens de variation.</p><details><summary>Indice 3 · question 4</summary><div class="indice-contenu"><p>Place les quatre points en associant chaque abscisse du tableau à son image. Relie-les dans l’ordre des abscisses en respectant le sens de chaque flèche.</p></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>Tracer une représentation graphique possible pour la fonction \(f\) à partir de son tableau de variations et des renseignements suivants : \(f\) est définie sur \(\R\) et vérifie \(f(-4)=-3\), \(f(1)=2\) et \(f(4)=3\) ; de plus, pour tout \(x&gt;2\), \(f(x)&gt;0\).</p>
+<figure><img src="figures/exercices-11.svg" alt="x : −∞, −2, 0, 2, +∞. f croît jusqu’à 4, décroît jusqu’à 1, croît jusqu’à 4, puis décroît. Aucune valeur n’est indiquée aux infinis." width="236" height="71"></figure>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère les trois abscisses où la courbe doit changer de sens. Place les points correspondants à partir du tableau.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Ajoute les points d’abscisses \(-4\), \(1\) et \(4\). Vérifie que leurs ordonnées sont compatibles avec la flèche de chaque intervalle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>À droite de \(2\), la courbe doit rester strictement au-dessus de l’axe des abscisses tout en descendant.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Après le point d’abscisse \(4\), tu peux continuer à descendre vers un niveau positif, par exemple en t’approchant de la droite \(y=1\). Prolonge aussi la branche de gauche pour que la courbe soit définie sur tout \(\R\).</p></div></details></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>Sur une calculatrice, on a tracé la courbe de la fonction \(f\) définie sur \(\R\) par \(f(x)=(x-3)^2+1\).</p>
+<figure><img src="figures/exercices-12.svg" alt="Écran de calculatrice" width="125" height="101"></figure>
+<ol>
+<li>
+<p>En utilisant les informations données à l&#x27;écran, conjecturer le minimum de \(f\) et la valeur de \(x\) en laquelle il semble atteint.</p>
+</li>
+<li>
+<p>Justifier que \(f(x)\geqslant f(3)\) pour tout réel \(x\). Que peut-on en conclure ?</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 et 2</summary><div class="indice-contenu"><p>Repère le point le plus bas à l’écran. Distingue son ordonnée de l’abscisse où elle est atteinte.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Calcule \(f(3)\), puis simplifie \(f(x)-f(3)\) pour faire apparaître un carré.</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Quel est le signe de ce carré pour tout réel \(x\) ? Cherche ensuite pour quelle valeur de \(x\) la différence s’annule.</p></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> À la calculatrice</h3>
+<p>Dans chaque cas, conjecturer, en utilisant la calculatrice graphique, les extremums de la fonction \(f\) sur l&#x27;intervalle \(I\) indiqué, en précisant les valeurs en lesquelles ils semblent atteints.</p>
+<ol>
+<li>
+<p>\(f(x)=x^3-3x^2+6\) sur \(I=\Intff{-0{,}5}{2{,}5}\).</p>
+</li>
+<li>
+<p>\(f(x)=\dfrac{-2}{x^2+1}\) sur \(I=\Intff{-3}{3}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>\(2^{10}\times2^{-3}\) est égal à :<br> <strong>a)</strong> \(2^7\)&emsp; <strong>b)</strong> \(2^{-30}\)&emsp; <strong>c)</strong> \(128\)</p>
+</li>
+<li>
+<p>\(\dfrac3{\sqrt3}\) est égal à :<br> <strong>a)</strong> \(\sqrt3\)&emsp; <strong>b)</strong> \(1\)&emsp; <strong>c)</strong> \(\dfrac{3\sqrt3}3\)</p>
+</li>
+<li>
+<p>\((x+1)^2-(x+1)(x-2)\) est égal à :<br> <strong>a)</strong> \(-(x+1)\)&emsp; <strong>b)</strong> \(3(x+1)\)&emsp; <strong>c)</strong> \((x+1)\Big((x+1)-(x-2)\Big)\)</p>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires. Alors :<br> <strong>a)</strong> les points \(A\), \(B\), \(C\) sont alignés&emsp; <strong>b)</strong> \(ABC\) est un triangle&emsp; <strong>c)</strong> \(B\) est le milieu de \([AC]\)</p>
+</li>
+<li>
+<p>\(ABC\) est rectangle en \(A\), avec \(AB=4\) et \(BC=8\). Alors \(\cos\widehat{B}\) est égal à :<br> <strong>a)</strong> \(0{,}5\)&emsp; <strong>b)</strong> \(2\)&emsp; <strong>c)</strong> \(\dfrac48\)</p>
+</li>
+<li>
+<p>Les solutions de \(f(x)\geqslant0\) sont les abscisses des points de la courbe de \(f\) :<br> <strong>a)</strong> situés sur ou au-dessus de l&#x27;axe des abscisses&emsp; <strong>b)</strong> d&#x27;ordonnée positive ou nulle&emsp; <strong>c)</strong> situés au-dessous de l&#x27;axe des abscisses</p>
+</li>
+<li>
+<p>\(|x-3|&lt;1\) signifie que :<br> <strong>a)</strong> \(x\in\Intoo{2}{4}\)&emsp; <strong>b)</strong> la distance entre \(x\) et \(3\) est strictement inférieure à \(1\)&emsp; <strong>c)</strong> \(x\in\Intoo{-4}{-2}\)</p>
+</li>
+<li>
+<p>\(f\) est décroissante sur \(\R\). Alors :<br> <strong>a)</strong> \(f(-3)\geqslant f(2)\)&emsp; <strong>b)</strong> \(f(-3)\leqslant f(2)\)&emsp; <strong>c)</strong> on ne peut pas comparer \(f(-3)\) et \(f(2)\)</p>
+</li>
+<li>
+<p>Pour tout \(x\) de \(\Intff{0}{4}\), \(f(x)\leqslant5\), et \(f(1)=5\). Alors :<br> <strong>a)</strong> \(5\) est le maximum de \(f\) sur \(\Intff{0}{4}\)&emsp; <strong>b)</strong> ce maximum est atteint en \(1\)&emsp; <strong>c)</strong> \(f\) est croissante sur \(\Intff{0}{4}\)</p>
+</li>
+<li>
+<p>\(\big(\sqrt5-1\big)\big(\sqrt5+1\big)\) est égal à :<br> <strong>a)</strong> \(4\)&emsp; <strong>b)</strong> \(6\)&emsp; <strong>c)</strong> \(5-1\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Un triangle dans un carré</h3>
+<p>\(ABCD\) est un carré de côté \(10\). Un point \(M\) est mobile sur le segment \([AB]\). Le point \(N\) appartient au segment \([AD]\) et vérifie \(AM=ND\). On pose \(x=AM=ND\).</p>
+<figure><img src="figures/exercices-13.svg" alt="Carré ABCD et triangle AMN" width="88" height="92"></figure>
+<ol>
+<li>
+<p>Expliquer pourquoi \(0\leqslant x\leqslant10\).</p>
+</li>
+<li>
+<p>Justifier que l&#x27;aire \(f(x)\) du triangle \(AMN\) est \(f(x)=5x-\dfrac{x^2}{2}\).</p>
+</li>
+<li>
+<p>À l&#x27;aide de la calculatrice, conjecturer la position du point \(M\) sur le segment \([AB]\) de sorte que l&#x27;aire du triangle \(AMN\) soit maximale.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 à 3</summary><div class="indice-contenu"><p>Compare la longueur \(AM\) aux longueurs obtenues lorsque \(M\) est à chacune des extrémités du segment \([AB]\).</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Le triangle est rectangle en \(A\). Exprime \(AN\) en utilisant \(AD=AN+ND\).</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Utilise \(AM\) et \(AN\) comme base et hauteur, puis développe le produit \(\dfrac{AM\times AN}{2}\).</p><details><summary>Indice 4 · question 3</summary><div class="indice-contenu"><p>Trace la courbe de l’aire sur l’intervalle de la question 1. Lis l’abscisse du sommet pour retrouver la longueur \(AM\) qui semble convenir.</p></div></details></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> Pression artérielle</h3>
+<p>La tonométrie artérielle est un examen permettant d&#x27;obtenir une mesure continue de la pression artérielle. On note \(f\) la fonction qui, pour un patient donné, associe à chaque instant \(t\) en milliseconde (ms) la pression artérielle radiale au repos \(f(t)\), exprimée en millimètre de mercure (mmHg). Cette fonction est représentée ci-dessous sur l&#x27;intervalle \(\Intff{0}{650}\).</p>
+<figure><img src="figures/exercices-14.svg" alt="Courbe de pression artérielle" width="233" height="198"></figure>
+<p><em>Le quadrillage fin a pour pas \(20\)&nbsp;ms en abscisse et \(2\)&nbsp;mmHg en ordonnée.</em></p>
+<ol>
+<li>
+<p>Dresser le tableau de variations de \(f\).</p>
+</li>
+<li>
+<p>Résoudre l&#x27;inéquation \(f(t)\geqslant130\). Interpréter dans le contexte de l&#x27;exercice.</p>
+</li>
+<li>
+<ol class="lettres">
+<li>
+<p>Déterminer la valeur systolique mesurée, c&#x27;est-à-dire la valeur maximale de la pression artérielle chez ce patient.</p>
+</li>
+<li>
+<p>Déterminer la valeur diastolique mesurée, c&#x27;est-à-dire la valeur minimale de la pression artérielle chez ce patient.</p>
+</li>
+<li>
+<p>Un patient est en hypertension artérielle lorsque la pression systolique est supérieure ou égale à \(140\)&nbsp;mmHg ou que la pression diastolique est supérieure ou égale à \(90\)&nbsp;mmHg. Ce patient est-il en hypertension ? Justifier.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Extremums et tableaux</h3>
+<p>Pour chaque tableau de variations, déterminer les éventuels extremums des fonctions associées. Préciser alors les valeurs pour lesquelles ils sont atteints.</p>
+<ol>
+<li>
+<figure><img src="figures/exercices-15.svg" alt="x : −∞, 0, +∞. f décroît jusqu’à 0, puis croît." width="150" height="64"></figure>
+</li>
+<li>
+<figure><img src="figures/exercices-16.svg" alt="x : −∞, −7, 0, 11. g croît jusqu’à 10, décroît jusqu’à −2, puis croît jusqu’à 3." width="191" height="64"></figure>
+</li>
+<li>
+<figure><img src="figures/exercices-17.svg" alt="x : 0, 3, 7, 12. k décroît de 8 à −3, croît jusqu’à 8, puis décroît jusqu’à 0." width="191" height="65"></figure>
+</li>
+<li>
+<figure><img src="figures/exercices-18.svg" alt="x : −∞, −5, 10, +∞. h croît jusqu’à 9, décroît jusqu’à 0, puis croît." width="191" height="65"></figure>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> Exploiter un tableau</h3>
+<p>La fonction \(f\) admet pour tableau de variations :</p>
+<figure><img src="figures/exercices-19.svg" alt="x : −2, 3, 8, 11, 15. f décroît de −1 à −5, croît jusqu’à 7 avec f(8) = 0, puis décroît jusqu’à 1." width="229" height="65"></figure>
+<ol>
+<li>
+<p>Déterminer l&#x27;ensemble de définition de la fonction \(f\).</p>
+</li>
+<li>
+<p>Décrire en une phrase les variations de la fonction \(f\).</p>
+</li>
+<li>
+<ol class="lettres">
+<li>
+<p>Déterminer l&#x27;image de \(3\) par \(f\).</p>
+</li>
+<li>
+<p>Combien d&#x27;antécédents \(2\) admet-il par \(f\) ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Comparer, si possible :</p>
+<ol class="lettres tasks" style="--colonnes:2">
+<li>
+<p>\(f(-1)\) et \(f(0)\) ;</p>
+</li>
+<li>
+<p>\(f(-2)\) et \(f(11)\) ;</p>
+</li>
+<li>
+<p>\(f(1)\) et \(f(5)\) ;</p>
+</li>
+<li>
+<p>\(f(1)\) et \(f(12)\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Dans chaque cas, donner un encadrement de \(f(x)\) aussi précis que possible.</p>
+<ol class="lettres">
+<li>
+<p>Si \(x\in\Intff{8}{15}\), alors <span>\(\ldots\leqslant f(x)\leqslant\ldots\)</span></p>
+</li>
+<li>
+<p>Si \(x\in\Intff{-2}{15}\), alors <span>\(\ldots\leqslant f(x)\leqslant\ldots\)</span></p>
+</li>
+</ol>
+</li>
+<li>
+<p>Préciser, selon les valeurs de \(x\), le signe de \(f(x)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> À propos de volumes</h3>
+<p>Chaque solide ci-dessous représente un récipient à base carrée de côté \(3\). On les remplit d&#x27;eau ; on note \(x\) la hauteur d&#x27;eau.</p>
+<figure><img src="figures/exercices-20.svg" alt="Cinq solides contenant de l’eau" width="171" height="140"></figure>
+<p>Les dimensions sont : solide 1, cube de côté \(3\) ; solide 2, pyramide de hauteur \(3\) ; solide 3, pyramide de hauteur \(3\) posée sur son sommet ; solide 4, pavé de hauteur \(1{,}5\) surmonté d&#x27;un cube de côté \(1{,}5\) ; solide 5, cube de côté \(1{,}5\) surmonté d&#x27;un pavé de hauteur \(1{,}5\).</p>
+<p>Pour chacun des solides, on s&#x27;intéresse à la fonction qui, à la hauteur \(x\) d&#x27;eau, associe le volume d&#x27;eau dans le solide. On a représenté graphiquement ces cinq fonctions.</p>
+<figure><img src="figures/exercices-21.svg" alt="Cinq courbes hauteur-volume" width="186" height="158"></figure>
+<p>Associer chaque courbe à un solide, en argumentant.</p>
+</article>
+</section>
+<section class="partie autonomie" id="autonomie"><h2><span class="sommaire-numero">2</span> Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#sens" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#tableau" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#extremums" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> Qui a raison ?</h3>
+<p>\(f\) est la fonction définie sur l&#x27;intervalle \(\Intff{-2}{3}\) par la courbe ci-dessous.</p>
+<figure><img src="figures/exercices-22.svg" alt="Courbe de f" width="100" height="72"></figure>
+<p>Nicolas affirme : «&nbsp;\(f\) est croissante sur l&#x27;intervalle \(\Intff{-1}{1}\). &nbsp;» Carine affirme : «&nbsp;\(f\) est décroissante sur l&#x27;intervalle \(\Intff{-2}{-1}\). &nbsp;» Pour chaque affirmation, dire si elle est vraie ou fausse.</p>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> En une phrase</h3>
+<p>Décrire par une phrase le sens de variation de la fonction \(f\) dont voici le tableau de variations.</p>
+<figure><img src="figures/exercices-23.svg" alt="x : −4, −1, 0, 5. f décroît de 0 à −3, croît jusqu’à 2, puis décroît jusqu’à −1." width="191" height="64"></figure>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Un tableau à dresser</h3>
+<p>\(f\) est une fonction définie sur l&#x27;intervalle \(\Intff{0}{4}\) telle que :</p>
+<ul>
+<li>
+<p>\(f\) est croissante sur l&#x27;intervalle \(\Intff{0}{2}\) ;</p>
+</li>
+<li>
+<p>\(f\) est décroissante sur l&#x27;intervalle \(\Intff{2}{4}\) ;</p>
+</li>
+<li>
+<p>\(f(0)=f(4)=5\) et \(f(2)=10\).</p>
+</li>
+</ul>
+<p>Dresser le tableau de variations de la fonction \(f\) sur l&#x27;intervalle \(\Intff{0}{4}\).</p>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Un autre tableau</h3>
+<p>\(f\) est une fonction définie sur l&#x27;intervalle \(\Intff{-1}{5}\) telle que :</p>
+<ul>
+<li>
+<p>\(f\) est croissante sur les intervalles \(\Intff{-1}{0}\) et \(\Intff{2}{5}\) ;</p>
+</li>
+<li>
+<p>\(f\) est décroissante sur l&#x27;intervalle \(\Intff{0}{2}\) ;</p>
+</li>
+<li>
+<p>\(f(-1)=f(5)=-3\) ;</p>
+</li>
+<li>
+<p>l&#x27;image de \(0\) par \(f\) est \(1\) ;</p>
+</li>
+<li>
+<p>\(2\) est un antécédent de \(-5\) par \(f\).</p>
+</li>
+</ul>
+<p>Dresser le tableau de variations de la fonction \(f\) sur l&#x27;intervalle \(\Intff{-1}{5}\).</p>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Conjecturer à la calculatrice</h3>
+<p>\(f\) est la fonction définie sur l&#x27;intervalle \(\Intff{-3}{3}\) par \(f(x)=x^2+x-2\).</p>
+<ol>
+<li>
+<p>Afficher à l&#x27;écran de la calculatrice la courbe représentative de la fonction \(f\) (fenêtre : \(-3\leqslant x\leqslant3\) et \(-3\leqslant y\leqslant11\)).</p>
+</li>
+<li>
+<p>Conjecturer le sens de variation de la fonction \(f\) sur l&#x27;intervalle \(\Intff{-3}{3}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Choisir sa fenêtre</h3>
+<p>\(f\) est la fonction définie sur \(\R\) par \(f(x)=5-2(x-1)^2\).</p>
+<ol>
+<li>
+<p>Avec la calculatrice, afficher la courbe représentative de la fonction \(f\) en précisant la fenêtre choisie.</p>
+</li>
+<li>
+<p>Conjecturer le tableau de variations de \(f\) sur \(\R\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Une seule est exacte</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(h\) définie sur l&#x27;intervalle \(\Intff{-3}{6}\).</p>
+<figure><img src="figures/exercices-24.svg" alt="x : −3, 0, 1, 6. h croît de 0 à 5, décroît jusqu’à −3, puis croît jusqu’à 1." width="191" height="65"></figure>
+<p>L&#x27;une de ces affirmations est exacte. Laquelle ?</p>
+<ul>
+<li>
+<p>Camille : «&nbsp;\(h\) est croissante sur l&#x27;intervalle \(\Intff{-3}{1}\). &nbsp;»</p>
+</li>
+<li>
+<p>Yasmine : «&nbsp;\(h\) est croissante sur l&#x27;intervalle \(\Intff{2}{4}\). &nbsp;»</p>
+</li>
+<li>
+<p>Adrien : «&nbsp;\(h(0)&lt;h(0{,}5)\). &nbsp;»</p>
+</li>
+</ul>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Comparer de tête</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(f\) définie sur l&#x27;intervalle \(\Intff{-10}{8}\).</p>
+<figure><img src="figures/exercices-25.svg" alt="x : −10, 2, 8. f décroît de 6 à 0, puis croît jusqu’à 1." width="150" height="65"></figure>
+<p>Comparer mentalement :</p>
+<ol class="lettres tasks" style="--colonnes:2">
+<li>
+<p>\(f(3)\) et \(f(4)\) ;</p>
+</li>
+<li>
+<p>\(f(0)\) et \(f(1)\) ;</p>
+</li>
+<li>
+<p>\(f(-7{,}8)\) et \(0\) ;</p>
+</li>
+<li>
+<p>\(f(3)\) et \(1\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Deux courbes possibles</h3>
+<p>Dans un repère, tracer deux courbes susceptibles de représenter la fonction \(f\) dont voici le tableau de variations.</p>
+<figure><img src="figures/exercices-26.svg" alt="x : 0, 2, 5, 6. f décroît de 2 à 0, croît jusqu’à 4, puis décroît jusqu’à −1." width="191" height="65"></figure>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Comparer si possible</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(f\).</p>
+<figure><img src="figures/exercices-27.svg" alt="x : −4, −1, 0, 1. f croît de −2 à 1, décroît jusqu’à −5, puis croît jusqu’à 3." width="191" height="65"></figure>
+<ol>
+<li>
+<p>Quel est l&#x27;ensemble de définition de \(f\) ?</p>
+</li>
+<li>
+<p>Comparer si possible :</p>
+<ol class="lettres tasks" style="--colonnes:2">
+<li>
+<p>\(f(-2)\) et \(f(-3)\) ;</p>
+</li>
+<li>
+<p>\(f(-1)\) et \(f(0)\) ;</p>
+</li>
+<li>
+<p>\(f(0)\) et \(f(-3)\) ;</p>
+</li>
+<li>
+<p>\(f(-0{,}5)\)&nbsp;et&nbsp;\(f(0{,}5)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Vrai, faux, ou on ne sait pas</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(f\).</p>
+<figure><img src="figures/exercices-28.svg" alt="x : −5, −2, 0, 1. f croît de −1 à 4, décroît jusqu’à 0, puis croît jusqu’à 3." width="191" height="64"></figure>
+<p>Pour chaque affirmation, dire si elle est vraie ou fausse, ou si le tableau ne permet pas de conclure.</p>
+<ol class="lettres tasks" style="--colonnes:2">
+<li>
+<p>\(f(-1)=0\)</p>
+</li>
+<li>
+<p>\(f(-4)&gt;f(-2)\)</p>
+</li>
+<li>
+<p>\(f(1)&gt;f(2)\)</p>
+</li>
+<li>
+<p>\(f(1)=-2\)</p>
+</li>
+<li>
+<p>\(f(-2)&gt;1\)</p>
+</li>
+<li>
+<p>\(f(-4)&lt;f(0)\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Antécédents</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(f\).</p>
+<figure><img src="figures/exercices-29.svg" alt="t : −6, −2, 4, 6. f décroît de 10 à −1, croît jusqu’à 0, puis décroît jusqu’à −4." width="191" height="65"></figure>
+<ol>
+<li>
+<p>Écrire un encadrement de l&#x27;image de \(0\) par deux nombres entiers consécutifs.</p>
+</li>
+<li>
+<p>Quel est le nombre d&#x27;antécédents de \(-1\) par \(f\) ?</p>
+</li>
+<li>
+<p>Quel est le nombre d&#x27;antécédents de \(0\) par \(f\) ?</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 à 3</summary><div class="indice-contenu"><p>Sur quelle flèche se trouve l’abscisse \(0\) ? Lis les deux images aux extrémités de cette flèche.</p><details><summary>Indice 2 · question 1</summary><div class="indice-contenu"><p>Compare \(0\) aux deux abscisses qui l’encadrent. La flèche est strictement croissante et \(0\) est à l’intérieur de l’intervalle.</p><details><summary>Indice 3 · questions 2 et 3</summary><div class="indice-contenu"><p>Imagine la courbe tracée sans lever le crayon, comme le suppose le corrigé. Pour chaque valeur cherchée, parcours les flèches et compare la hauteur visée aux deux images qui les bordent.</p><details><summary>Indice 4 · questions 2 et 3</summary><div class="indice-contenu"><p>Quand la hauteur est strictement entre les deux images, compte une intersection sur cette branche. Lorsqu’elle est atteinte à une extrémité commune de deux flèches, compte le point une seule fois.</p></div></details></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Lire les extremums</h3>
+<p>Voici la courbe représentative d&#x27;une fonction \(f\) définie sur l&#x27;intervalle \(\Intff{-3}{4}\).</p>
+<figure><img src="figures/exercices-30.svg" alt="Courbe de f" width="131" height="100"></figure>
+<p>Lire graphiquement le maximum et le minimum de la fonction \(f\) sur chacun des intervalles indiqués et préciser la valeur de \(x\) pour laquelle chacun est atteint.</p>
+<ol class="lettres tasks" style="--colonnes:3">
+<li>
+<p>\(\Intff{-3}{4}\)</p>
+</li>
+<li>
+<p>\(\Intff{-3}{0}\)</p>
+</li>
+<li>
+<p>\(\Intff{1}{4}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Selon l&#x27;intervalle</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(g\) définie sur l&#x27;intervalle \(\Intff{-10}{3}\).</p>
+<figure><img src="figures/exercices-31.svg" alt="x : −10, −7, 0, 3. g croît de 0 à 5, décroît jusqu’à −4, puis croît jusqu’à 6." width="191" height="64"></figure>
+<p>Déterminer le maximum et le minimum de \(g\) sur l&#x27;intervalle :</p>
+<ol class="lettres tasks" style="--colonnes:3">
+<li>
+<p>\(\Intff{-10}{3}\) ;</p>
+</li>
+<li>
+<p>\(\Intff{-10}{0}\) ;</p>
+</li>
+<li>
+<p>\(\Intff{-7}{3}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Encadrer</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(h\) définie sur l&#x27;intervalle \(\Intff{3}{13}\).</p>
+<figure><img src="figures/exercices-32.svg" alt="x : 3, 4,5, 10,4, 13. h décroît de 0 à −5, croît jusqu’à 16, puis décroît jusqu’à 1." width="191" height="65"></figure>
+<p>Recopier et compléter le plus précisément possible.</p>
+<ol>
+<li>
+<p>Pour tout \(x\) de \(\Intff{3}{4{,}5}\), \(\ldots\leqslant h(x)\leqslant\ldots\)</p>
+</li>
+<li>
+<p>Pour tout \(x\) de \(\Intff{3}{10{,}4}\), \(\ldots\leqslant h(x)\leqslant\ldots\)</p>
+</li>
+<li>
+<p>Pour tout \(x\) de \(\Intff{3}{13}\), \(\ldots\leqslant h(x)\leqslant\ldots\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Encadrements</h3>
+<p>Voici le tableau de variations d&#x27;une fonction \(f\) définie sur l&#x27;intervalle \(\Intff{-2}{4}\).</p>
+<figure><img src="figures/exercices-33.svg" alt="x : −2, −1, 1, 4. f décroît de 3 à 1, croît jusqu’à 6, puis décroît jusqu’à 4." width="191" height="65"></figure>
+<ol>
+<li>
+<p>Quel est le maximum de la fonction \(f\) sur l&#x27;intervalle \(\Intff{-2}{4}\) ?</p>
+</li>
+<li>
+<p>Quel est le minimum de la fonction \(f\) sur l&#x27;intervalle \(\Intff{-2}{4}\) ?</p>
+</li>
+<li>
+<p>Recopier et compléter le plus précisément possible.</p>
+<ul>
+<li>
+<p>Pour tout réel \(x\) de \(\Intff{-2}{1}\) : <span>\(\ldots\leqslant f(x)\leqslant\ldots\)</span></p>
+</li>
+<li>
+<p>Pour tout réel \(x\) de \(\Intff{-1}{4}\) : <span>\(\ldots\leqslant f(x)\leqslant\ldots\)</span></p>
+</li>
+</ul>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Sans tableau donné</h3>
+<p>\(f\) est une fonction définie sur l&#x27;intervalle \(\Intff{-2}{3}\) telle que :</p>
+<ul>
+<li>
+<p>\(f\) est croissante sur l&#x27;intervalle \(\Intff{0}{3}\) et décroissante sur l&#x27;intervalle \(\Intff{-2}{0}\) ;</p>
+</li>
+<li>
+<p>\(f\) admet pour minimum \(-1\) en \(x=0\) ;</p>
+</li>
+<li>
+<p>\(f(-2)=3\) et \(f(3)=6\).</p>
+</li>
+</ul>
+<ol>
+<li>
+<p>Quel est le maximum de \(f\) sur l&#x27;intervalle \(\Intff{-2}{3}\) ?</p>
+</li>
+<li>
+<p>Encadrer le plus précisément possible \(f(x)\) pour tout réel \(x\) de l&#x27;intervalle \(\Intff{-2}{3}\).</p>
+</li>
+<li>
+<p>Que dire de \(f(x)\) lorsque \(x\) appartient à \(\Intff{-2}{0}\) ?</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html#calcul" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Un maximum à démontrer</h3>
+<p>\(f\) est la fonction définie sur \(\R\) par \(f(x)=5-x^2\).</p>
+<ol>
+<li>
+<ol class="lettres">
+<li>
+<p>Calculer \(f(0)\).</p>
+</li>
+<li>
+<p>Démontrer que \(5\) est le maximum de la fonction \(f\) sur \(\R\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Donner l&#x27;expression d&#x27;une fonction \(g\) admettant \(100\) comme maximum sur \(\R\).</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 et 2</summary><div class="indice-contenu"><p>Remplace \(x\) par \(0\) dans l’expression de \(f\). Cette image servira à vérifier que la borne proposée est atteinte.</p><details><summary>Indice 2 · question 1b</summary><div class="indice-contenu"><p>Quel est le signe de \(x^2\) pour tout réel \(x\) ? Déduis-en une comparaison entre \(5-x^2\) et \(5\), puis utilise la question 1a.</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Dans le modèle \(5-x^2\), repère le rôle de \(5\) et celui du terme \(-x^2\). Quel terme dois-tu modifier pour changer la valeur maximale tout en conservant le même raisonnement ?</p></div></details></div></details></div></details></div></article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> À votre tour</h3>
+<p>\(f\) est la fonction définie sur \(\R\) par \(f(x)=x^2+6x\).</p>
+<ol>
+<li>
+<p>Vérifier que, pour tout réel \(x\) :</p>
+<div class="formule">\[f(x)=(x+3)^2-9.\]</div>
+</li>
+<li>
+<p>En déduire que \(f\) admet un minimum sur \(\R\). Préciser sa valeur et en quel réel il est atteint.</p>
+</li>
+<li>
+<p>Vérifier que, pour tous réels \(a\) et \(b\) :</p>
+<div class="formule">\[f(b)-f(a)=(b-a)(a+b+6).\]</div>
+</li>
+<li>
+<p>En déduire le sens de variation de \(f\) sur \(\Intfo{-3}{+\infty}\), puis sur \(\Intof{-\infty}{-3}\), et dresser le tableau de variations de \(f\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Maximum sur un intervalle</h3>
+<p>\(h\) est la fonction définie sur l&#x27;intervalle \(\Intff{0}{4}\) par \(h(x)=-x^2+4x+2\).</p>
+<ol>
+<li>
+<p>Vérifier que, pour tout réel \(x\) de l&#x27;intervalle \(\Intff{0}{4}\), \(h(x)=-(x-2)^2+6\).</p>
+</li>
+<li>
+<p>Déterminer alors le signe de \(h(x)-h(2)\) sur l&#x27;intervalle \(\Intff{0}{4}\).</p>
+</li>
+<li>
+<p>En déduire le maximum ou le minimum de la fonction \(h\) et préciser en quelle valeur il est atteint.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Avec un quotient</h3>
+<p>\(f\) est la fonction définie sur l&#x27;intervalle \(\Intof{0}{10}\) par \(f(x)=x+\dfrac9x\).</p>
+<ol>
+<li>
+<p>Démontrer que, pour tout réel \(x\) de l&#x27;intervalle \(\Intof{0}{10}\) :</p>
+<div class="formule">\[f(x)-f(3)=\dfrac{(x-3)^2}{x}.\]</div>
+</li>
+<li>
+<p>En déduire que \(f\) admet un minimum sur \(\Intof{0}{10}\). Préciser sa valeur et en quel réel il est atteint.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie plus-loin" id="pour-aller-plus-loin"><h2><span class="sommaire-numero">3</span> Pour aller plus loin&emsp;<span class="fusees" aria-label="1 fusée">🚀</span></h2>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Mission impossible ?&emsp;<span class="fusees" aria-label="1 fusée">🚀</span></h3>
+<p>Dans chaque cas, tracer la courbe d&#x27;une fonction qui respecte toutes les conditions, ou démontrer qu&#x27;une telle fonction n&#x27;existe pas.</p>
+<ol>
+<li>
+<p>\(f\) est définie et décroissante sur \(\Intff{0}{4}\), \(f(1)=2\) et \(f(3)=3\).</p>
+</li>
+<li>
+<p>\(f\) est définie sur \(\Intff{-2}{2}\), son maximum est \(4\), atteint en \(0\), son minimum est \(1\), \(f(-2)=2\) et \(f(2)=3\).</p>
+</li>
+<li>
+<p>\(f\) est définie sur \(\Intff{0}{6}\), croissante sur \(\Intff{0}{3}\), \(f(0)=2\), \(f(6)=0\), et le minimum de \(f\) sur \(\Intff{0}{6}\) est \(1\).</p>
+</li>
+<li>
+<p>\(f\) est définie sur \(\Intff{0}{4}\), croissante sur \(\Intff{0}{2}\) et sur \(\Intff{2}{4}\), \(f(1)=3\) et \(f(3)=2\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Combien de solutions ?&emsp;<span class="fusees" aria-label="1 fusée">🚀</span></h3>
+<p>Une fonction \(f\), dont la courbe se trace «&nbsp;sans lever le crayon &nbsp;», a pour tableau de variations :</p>
+<figure><img src="figures/exercices-34.svg" alt="x : −3, 0, 3, 5. f croît de 2 à 6, décroît jusqu’à −1, puis croît jusqu’à 4." width="191" height="65"></figure>
+<p>Selon les valeurs du réel \(k\), déterminer le nombre de solutions de l&#x27;équation \(f(x)=k\).</p>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Le plus grand enclos&emsp;<span class="fusees" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Un éleveur dispose de \(60\)&nbsp;m de grillage pour fermer un enclos rectangulaire adossé à un long mur : le mur forme l&#x27;un des côtés de l&#x27;enclos, le grillage forme les trois autres.</p>
+<p>Quelles dimensions doit-il donner à l&#x27;enclos pour que son aire soit la plus grande possible ? Démontrer que la réponse proposée est la bonne.</p>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Somme et produit&emsp;<span class="fusees" aria-label="2 fusées">🚀🚀</span></h3>
+<p>\(f\) et \(g\) sont deux fonctions définies et croissantes sur un intervalle \(I\).</p>
+<ol>
+<li>
+<p>Démontrer que la fonction \(f+g\), définie sur \(I\) par \((f+g)(x)=f(x)+g(x)\), est croissante sur \(I\).</p>
+</li>
+<li>
+<p>La fonction \(f\times g\), définie sur \(I\) par \((f\times g)(x)=f(x)\times g(x)\), est-elle toujours croissante sur \(I\) ?</p>
+</li>
+<li>
+<p>On suppose de plus que, pour tout \(x\) de \(I\), \(f(x)\geqslant0\) et \(g(x)\geqslant0\). Démontrer que \(f\times g\) est croissante sur \(I\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Balayage&emsp;<span class="fusees" aria-label="2 fusées">🚀🚀</span></h3>
+<p>On considère la fonction \(f\) définie sur \(\Intff{0}{2}\) par \(f(x)=x^3-3x+1\), et le programme Python ci-dessous.</p>
+<pre><code>def f(x):
+    return x**3 - 3*x + 1
+
+def balayage(a, b, n):
+    pas = (b - a) / n
+    m = f(a)
+    x = a
+    for k in range(n):
+        x = x + pas
+        if f(x) &lt; m:
+            m = f(x)
+    return m</code></pre>
+<ol>
+<li>
+<p>Que renvoie l&#x27;appel <code>balayage(0, 2, 10)</code> ? Expliquer.</p>
+</li>
+<li>
+<p>Programmer cette fonction et l&#x27;exécuter avec \(n=10\), \(n=100\), puis \(n=1\,000\). Quelle conjecture peut-on faire ?</p>
+</li>
+<li>
+<p>Démontrer cette conjecture. <em>On pourra développer \((x-1)^2(x+2)\).</em></p>
+</li>
+<li>
+<p>Modifier le programme pour qu&#x27;il renvoie aussi la valeur de \(x\) en laquelle la plus petite valeur calculée est atteinte.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Une courbe en cloche&emsp;<span class="fusees" aria-label="3 fusées">🚀🚀🚀</span></h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par :</p>
+<div class="formule">\[f(x)=\dfrac{1}{1+x^2}.\]</div>
+<ol>
+<li>
+<p>Démontrer que \(f\) admet un maximum sur \(\R\) ; préciser sa valeur et en quel réel il est atteint.</p>
+</li>
+<li>
+<p>Étudier les variations de \(f\) sur \(\Intfo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>En déduire, sans nouveau calcul, ses variations sur \(\Intof{-\infty}{0}\), et dresser le tableau de variations de \(f\) sur \(\R\).</p>
+</li>
+<li>
+<p>Tracer l&#x27;allure de la courbe de \(f\), puis la vérifier à la calculatrice.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie reponses" id="reponses"><h2><span class="sommaire-numero">4</span> Réponses de l&#x27;Autonomie</h2>
+<p class="reponse"><a href="#exercice-19">Exercice 19.</a> Nicolas a tort (\(f\) est décroissante sur \(\Intff{-1}{1}\)) ; Carine a raison.</p>
+<p class="reponse"><a href="#exercice-20">Exercice 20.</a> \(f\) est décroissante sur \(\Intff{-4}{-1}\), croissante sur \(\Intff{-1}{0}\),
+puis décroissante sur \(\Intff{0}{5}\).</p>
+<p class="reponse"><a href="#exercice-21">Exercice 21.</a> \(x\) : \(0\), \(2\), \(4\) ; \(f(x)\) : \(5\nearrow10\searrow5\).</p>
+<p class="reponse"><a href="#exercice-22">Exercice 22.</a> \(x\) : \(-1\), \(0\), \(2\), \(5\) ; \(f(x)\) : \(-3\nearrow1\searrow-5\nearrow-3\).</p>
+<p class="reponse"><a href="#exercice-23">Exercice 23.</a> \(f\) semble décroissante sur \(\Intff{-3}{-0{,}5}\) et croissante sur
+\(\Intff{-0{,}5}{3}\).</p>
+<p class="reponse"><a href="#exercice-24">Exercice 24.</a> Par exemple \(-3\leqslant x\leqslant5\) et \(-10\leqslant y\leqslant6\).
+\(f\) semble croissante sur \(\Intof{-\infty}{1}\) et décroissante sur \(\Intfo{1}{+\infty}\),
+avec \(f(1)=5\).</p>
+<p class="reponse"><a href="#exercice-25">Exercice 25.</a> Yasmine.</p>
+<p class="reponse"><a href="#exercice-26">Exercice 26.</a> <strong>a)</strong> \(f(3)&lt;f(4)\).&ensp; <strong>b)</strong> \(f(0)&gt;f(1)\).&ensp;
+<strong>c)</strong> \(f(-7{,}8)&gt;0\).&ensp; <strong>d)</strong> \(f(3)&lt;1\).</p>
+<p class="reponse"><a href="#exercice-27">Exercice 27.</a> Plusieurs réponses : les courbes doivent passer par \((0\pv2)\), \((2\pv0)\),
+\((5\pv4)\) et \((6\pv-1)\), en descendant, montant, puis descendant.</p>
+<p class="reponse"><a href="#exercice-28">Exercice 28.</a> <strong>1.</strong> \(\Intff{-4}{1}\).&ensp; <strong>2. a)</strong> \(f(-3)&lt;f(-2)\).&ensp;
+<strong>b)</strong> \(f(-1)&gt;f(0)\).&ensp; <strong>c)</strong> \(f(0)&lt;f(-3)\).&ensp; <strong>d)</strong> On ne peut pas
+comparer.</p>
+<p class="reponse"><a href="#exercice-29">Exercice 29.</a> <strong>a)</strong> Faux (\(f(-1)&gt;0\)).&ensp; <strong>b)</strong> Faux.&ensp;
+<strong>c)</strong> \(2\) n&#x27;appartient pas à l&#x27;ensemble de définition : \(f(2)\) n&#x27;existe pas.&ensp;
+<strong>d)</strong> Faux (\(f(1)=3\)).&ensp; <strong>e)</strong> Vrai.&ensp; <strong>f)</strong> On ne peut pas conclure.</p>
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> <strong>1.</strong> \(-1&lt;f(0)&lt;0\).&ensp; <strong>2.</strong> Deux antécédents.&ensp;
+<strong>3.</strong> Deux antécédents.</p>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> <strong>a)</strong> Maximum \(3\) en \(2\), minimum \(-2\) en \(-1\).&ensp;
+<strong>b)</strong> Maximum \(1\) en \(-3\), minimum \(-2\) en \(-1\).&ensp;
+<strong>c)</strong> Maximum \(3\) en \(2\), minimum \(1\) en \(1\) et en \(4\).</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> <strong>a)</strong> Maximum \(6\), minimum \(-4\).&ensp; <strong>b)</strong> Maximum \(5\),
+minimum \(-4\).&ensp; <strong>c)</strong> Maximum \(6\), minimum \(-4\).</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> <strong>1.</strong> \(-5\leqslant h(x)\leqslant0\).&ensp;
+<strong>2.</strong> \(-5\leqslant h(x)\leqslant16\).&ensp; <strong>3.</strong> \(-5\leqslant h(x)\leqslant16\).</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> <strong>1.</strong> \(6\) (en \(1\)).&ensp; <strong>2.</strong> \(1\) (en \(-1\)).&ensp;
+<strong>3.</strong> \(1\leqslant f(x)\leqslant6\) dans les deux cas.</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>1.</strong> \(6\).&ensp; <strong>2.</strong> \(-1\leqslant f(x)\leqslant6\).&ensp;
+<strong>3.</strong> \(-1\leqslant f(x)\leqslant3\).</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> <strong>1. a)</strong> \(f(0)=5\).&ensp; <strong>b)</strong> \(5-f(x)=x^2\geqslant0\).&ensp;
+<strong>2.</strong> Par exemple \(g(x)=100-x^2\).</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> <strong>2.</strong> Minimum \(-9\), atteint en \(-3\).&ensp; <strong>4.</strong> \(f\) est
+décroissante sur \(\Intof{-\infty}{-3}\) et croissante sur \(\Intfo{-3}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> <strong>2.</strong> \(h(x)-h(2)=-(x-2)^2\leqslant0\).&ensp; <strong>3.</strong> Maximum \(6\),
+atteint en \(2\).</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> <strong>2.</strong> Minimum \(6\), atteint en \(3\).</p>
+</section>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

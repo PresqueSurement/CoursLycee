@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 2 - Combinatoire et dénombrement · Cours</title>
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="denombrement.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {tex: {tags: 'none', macros: {
+      Card: '\\text{Card}', Parties: ['\\mathscr{P}(#1)', 1],
+      Intfo: ['\\left[#1\\,;\\,#2\\right[', 2], np: ['#1', 1], mbox: ['\\text{#1}', 1]
+    }}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Terminale spécialité mathématiques · Chapitre 2 · <strong>Cours</strong></p>
+        <h1>Combinatoire et dénombrement</h1>
+      </div>
+      <img src="figures/bandeau.svg" width="170" alt="">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20exercice.html">Voir les exercices</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class=""><a href="#principes"><span class="sommaire-numero">1</span><span>Principe additif, principe multiplicatif</span></a></li>
+<li class=""><a href="#uplets-distincts-permutations"><span class="sommaire-numero">2</span><span>\(k\)-uplets d'éléments distincts et permutations</span></a></li>
+<li class=""><a href="#combinaisons"><span class="sommaire-numero">3</span><span>Combinaisons</span></a></li>
+<li class=""><a href="#triangle-de-pascal"><span class="sommaire-numero">4</span><span>Le triangle de Pascal</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<div class="encadre histoire" id="note-historique"><h3>Note historique : un triangle bien plus vieux que Pascal</h3><div class="note-historique"><figure><img src="figures/triangle-yang-hui.png" width="145" alt="Reproduction du triangle de Yang Hui"><figcaption>Le triangle dans un ouvrage de Zhu Shijie (1303)</figcaption></figure><div><p>Compter des choix est une préoccupation très ancienne. En Inde, dès les derniers siècles avant notre ère, Pingala dénombre les rythmes possibles d'un vers. Au <span class="petites-capitales">x</span><sup>e</sup> siècle, Al-Karaji (953–1029) décrit le tableau des coefficients que nous appelons aujourd'hui « triangle de Pascal », repris ensuite par Omar Khayyam. En Chine, ce même triangle porte le nom de Yang Hui (1261) et figure dans un ouvrage de Zhu Shijie de 1303.</p>
+<p>En Europe, il apparaît chez Tartaglia au <span class="petites-capitales">xvi</span><sup>e</sup> siècle. <strong>Blaise Pascal</strong> en fait une étude systématique dans son <em>Traité du triangle arithmétique</em> (1654, publié en 1665), où il démontre ses propriétés par récurrence et l'applique aux jeux de hasard. Les notations sont bien plus récentes : \(n!\) est due à Christian Kramp (1808) et \(\binom{n}{k}\) à Andreas von Ettingshausen (1826).</p>
+<p>Source : Wikipédia, article « Triangle de Pascal ».</p></div></div></div>
+<div class="encadre vert objectifs" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs"><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Utiliser le principe additif et le principe multiplicatif.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Dénombrer les \(k\)-uplets d'un ensemble et les parties d'un ensemble.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Dénombrer les \(k\)-uplets d'éléments distincts et les permutations ; manipuler les factorielles.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Dénombrer les combinaisons et calculer \(\binom{n}{k}\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Choisir le bon modèle : l'ordre compte-t-il ? les répétitions sont-elles possibles ?</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Connaître et utiliser la relation de Pascal et le triangle de Pascal.</p></li></ul></div>
+<section class="partie " aria-labelledby="principes"><h2 id="principes"><span>1</span>Principe additif, principe multiplicatif</h2>
+<h3>Cardinal d'un ensemble fini</h3>
+<div class="encadre definition" id="definition-1"><h3>Définition 1 <span>(cardinal)</span></h3>
+<p>Un ensemble \(E\) est <strong>fini</strong> lorsqu'il possède un nombre fini \(n\) d'éléments. Ce nombre \(n\) s'appelle le <strong>cardinal</strong> de \(E\) et se note \(\Card(E)\). Par convention, l'ensemble vide \(\varnothing\) est fini et \(\Card(\varnothing)=0\).</p>
+</div>
+<div class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Dire que \(\Card(E)=n\) revient à dire qu'on peut numéroter les éléments de \(E\) sans répétition : \(E=\{e_1\,;\,e_2\,;\,\ldots\,;\,e_n\}\) avec des \(e_i\) deux à deux distincts.</p>
+</li>
+<li>
+<p>Si l'on peut associer à chaque élément de \(E\) un <em>unique</em> élément de \(F\), de sorte que chaque élément de \(F\) soit associé à un <em>unique</em> élément de \(E\) (on parle de <strong>correspondance un à un</strong>, ou de <em>bijection</em>), alors \(E\) et \(F\) ont le même cardinal. C'est l'idée de base de tout dénombrement : pour compter les éléments d'un ensemble, on le met en correspondance avec un ensemble plus simple à compter.</p>
+</li>
+</ul>
+</div>
+<div class="encadre attention" id="attention-3"><h3>Attention : pas de répétition dans un ensemble et pas d'ordre</h3>
+<ul>
+<li>
+<p>Dans l'écriture d'un ensemble, l'ordre n'a pas d'importance. Ainsi \(\{7,\mbox{vert},\pi\}=\{\pi,7,\mbox{vert}\}\). On peut considérer qu'un ensemble est une liste non ordonnée d'éléments.</p>
+</li>
+<li>
+<p>Dans un ensemble, il n'y a, par convention, pas de répétition. Ainsi, en posant \(E=\{a,b,c,b\}\) et \(F=\{a,b,c\}\), on a \(E=F\) et \(\Card(E)=3\). Ainsi, on peut considérer qu'un ensemble est une liste non ordonnée d'éléments sans répétition.</p>
+</li>
+</ul>
+</div>
+<h3>Le principe additif</h3>
+<div class="encadre theoreme" id="theoreme-2"><h3>Théorème 2 <span>(principe additif)</span></h3>
+<p> Soient \(A\) et \(B\) deux ensembles finis <strong>disjoints</strong>, c'est-à-dire tels que \(A\cap B=\varnothing\). Alors</p>
+<div class="formule">\[\Card(A\cup B)=\Card(A)+\Card(B).\]</div>
+<p>Plus généralement, si \(A_1,\,A_2,\,\ldots,\,A_p\) sont des ensembles finis deux à deux disjoints, alors</p>
+<div class="formule">\[\Card(A_1\cup A_2\cup\cdots\cup A_p)=\Card(A_1)+\Card(A_2)+\cdots+\Card(A_p).\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-5"><h3>Preuve</h3>
+<p>Notons \(a=\Card(A)\), \(b=\Card(B)\) et numérotons les éléments : \(A=\{x_1\,;\,\ldots\,;\,x_a\}\) et \(B=\{y_1\,;\,\ldots\,;\,y_b\}\). Alors \(A\cup B=\{x_1\,;\,\ldots\,;\,x_a\,;\,y_1\,;\,\ldots\,;\,y_b\}\). Les \(x_i\) sont deux à deux distincts, les \(y_j\) aussi, et aucun \(x_i\) n'est égal à un \(y_j\) puisque \(A\cap B=\varnothing\). Cette liste contient donc \(a+b\) éléments deux à deux distincts : \(\Card(A\cup B)=a+b\).</p>
+<p>Pour \(p\) ensembles, on raisonne par récurrence sur \(p\geqslant 2\). Le cas \(p=2\) vient d'être traité. Soit \(p\geqslant 2\) ; supposons la formule vraie pour \(p\) ensembles deux à deux disjoints et considérons \(A_1,\,\ldots,\,A_{p+1}\) deux à deux disjoints. L'ensemble \(U=A_1\cup\cdots\cup A_p\) est disjoint de \(A_{p+1}\) (un élément commun appartiendrait à un \(A_i\) et à \(A_{p+1}\), avec \(i\leqslant p\)). D'après le cas \(p=2\) puis l'hypothèse de récurrence :</p>
+<div class="formule">\[\Card(U\cup A_{p+1})=\Card(U)+\Card(A_{p+1})=\Card(A_1)+\cdots+\Card(A_p)+\Card(A_{p+1}).\]</div>
+<p>La formule est donc vraie pour tout \(p\geqslant 2\).</p>
+</div>
+<div class="encadre proposition" id="proposition-3"><h3>Proposition 3 <span>(passage au complémentaire)</span></h3>
+<p>Soit \(E\) un ensemble fini et \(A\) une partie de \(E\). On note \(\overline{A}\) le complémentaire de \(A\) dans \(E\) (les éléments de \(E\) qui ne sont pas dans \(A\)). Alors</p>
+<div class="formule">\[\Card\big(\overline{A}\big)=\Card(E)-\Card(A).\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-7"><h3>Preuve</h3>
+<p>\(A\) et \(\overline{A}\) sont disjoints et \(A\cup\overline{A}=E\). D'après le principe additif (théorème <a href="#theoreme-2">2</a>), \(\Card(E)=\Card(A)+\Card\big(\overline{A}\big)\), d'où le résultat.</p>
+</div>
+<div class="encadre attention" id="attention-8"><h3>Attention : les ensembles doivent être disjoints</h3>
+<p>Si \(A\) et \(B\) ont des éléments communs, la somme \(\Card(A)+\Card(B)\) compte <em>deux fois</em> les éléments de \(A\cap B\) : elle est alors strictement plus grande que \(\Card(A\cup B)\). Par exemple, parmi les entiers de \(1\) à \(10\), il y a \(5\) nombres pairs et \(3\) multiples de \(3\), mais seulement \(7\) nombres pairs ou multiples de \(3\), car \(6\) est compté deux fois.</p>
+</div>
+<div class="encadre exemple" id="exemple-9"><h3>Exemple : un choix « ou »</h3>
+<p>Dans une cafétéria, on choisit <em>soit</em> une pizza parmi \(5\), <em>soit</em> un plat de pâtes parmi \(4\). Les deux ensembles de plats sont disjoints, donc il y a \(5+4=9\) choix possibles.</p>
+</div>
+<h3>Produit cartésien et principe multiplicatif</h3>
+<div class="encadre definition" id="definition-4"><h3>Définition 4 <span>(produit cartésien, \(k\)-uplet)</span></h3>
+<p>Soient \(E\) et \(F\) deux ensembles. Le <strong>produit cartésien</strong> \(E\times F\) est l'ensemble des <strong>couples</strong> \((x\,;\,y)\) où \(x\in E\) et \(y\in F\).</p>
+<p>Plus généralement, pour \(k\geqslant 1\), \(E_1\times E_2\times\cdots\times E_k\) est l'ensemble des listes <strong>ordonnées</strong> \((x_1\,;\,x_2\,;\,\ldots\,;\,x_k)\) avec \(x_i\in E_i\) pour tout \(i\).</p>
+<p>Lorsque \(E_1=E_2=\cdots=E_k=E\), on note cet ensemble \(E^k\) ; ses éléments s'appellent les <strong>\(k\)-uplets</strong> (ou \(k\)-listes) d'éléments de \(E\).</p>
+</div>
+<div class="encadre remarque" id="remarque-11"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Dans un \(k\)-uplet, <strong>l'ordre compte</strong> : \((1\,;\,2)\neq(2\,;\,1)\).</p>
+</li>
+<li>
+<p>Les <strong>répétitions sont permises</strong> : \((3\,;\,3\,;\,1)\) est un \(3\)-uplet de \(\{1\,;\,2\,;\,3\}\).</p>
+</li>
+<li>
+<p>Un \(2\)-uplet est un couple, un \(3\)-uplet est un triplet.</p>
+</li>
+</ul>
+</div>
+<div class="encadre theoreme" id="theoreme-5"><h3>Théorème 5 <span>(principe multiplicatif)</span></h3>
+<p> Soient \(E\) et \(F\) deux ensembles finis. Alors</p>
+<div class="formule">\[\Card(E\times F)=\Card(E)\times\Card(F).\]</div>
+<p>Plus généralement, si \(E_1,\,\ldots,\,E_k\) sont des ensembles finis :</p>
+<div class="formule">\[\Card(E_1\times E_2\times\cdots\times E_k)=\Card(E_1)\times\Card(E_2)\times\cdots\times\Card(E_k).\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-13"><h3>Preuve</h3>
+<p>Notons \(n=\Card(E)\), \(p=\Card(F)\) et \(E=\{e_1\,;\,\ldots\,;\,e_n\}\). Pour chaque \(i\), on note \(A_i\) l'ensemble des couples de \(E\times F\) dont la première composante est \(e_i\) : \(A_i=\{(e_i\,;\,y)\,,\ y\in F\}\).</p>
+<ul>
+<li>
+<p>À chaque \(y\in F\) correspond un unique couple \((e_i\,;\,y)\) de \(A_i\) et réciproquement, donc \(\Card(A_i)=p\).</p>
+</li>
+<li>
+<p>Les ensembles \(A_1,\,\ldots,\,A_n\) sont deux à deux disjoints (deux couples dont les premières composantes diffèrent sont différents) et leur réunion est \(E\times F\).</p>
+</li>
+</ul>
+<p>D'après le principe additif (théorème <a href="#theoreme-2">2</a>), \(\Card(E\times F)=\underbrace{p+p+\cdots+p}_{n\text{ termes}}=n\times p\).</p>
+<p>Le cas de \(k\) ensembles se démontre par récurrence sur \(k\) : le cas \(k=1\) est évident. Si la formule est vraie pour \(k\) ensembles, on remarque que la correspondance \((x_1\,;\,\ldots\,;\,x_k\,;\,x_{k+1})\longleftrightarrow\big((x_1\,;\,\ldots\,;\,x_k)\,;\,x_{k+1}\big)\) est un à un entre \(E_1\times\cdots\times E_{k+1}\) et \((E_1\times\cdots\times E_k)\times E_{k+1}\). D'après le cas de deux ensembles puis l'hypothèse de récurrence, ce cardinal vaut \(\Card(E_1)\times\cdots\times\Card(E_k)\times\Card(E_{k+1})\).</p>
+</div>
+<div class="encadre exemple" id="exemple-14"><h3>Exemple : dénombrer avec un arbre</h3>
+<p>Un menu se compose d'une entrée, choisie parmi \(2\) (salade S ou potage P), <em>et</em> d'un plat, choisi parmi \(3\) (viande V, poisson F ou omelette O). Un menu est un couple (entrée ; plat), élément de \(\{S\,;\,P\}\times\{V\,;\,F\,;\,O\}\) : il y a \(2\times 3=6\) menus possibles. L'arbre ci-dessous les fait tous apparaître.</p>
+<figure id="figure-1"><img src="figures/arbre-de-choix.svg" width="350" alt="Les branches S et P mènent chacune aux plats V, F et O. Les six couples sont indiqués."><figcaption><strong>Figure 1</strong> : Arbre de choix : \(2\) branches, puis \(3\) branches au bout de chacune.</figcaption></figure>
+</div>
+<h3>Nombre de \(k\)-uplets</h3>
+<div class="encadre proposition" id="proposition-6"><h3>Proposition 6 <span>(nombre de \(k\)-uplets)</span></h3>
+<p> Soit \(E\) un ensemble fini de cardinal \(n\) et \(k\geqslant 1\) un entier. Le nombre de \(k\)-uplets d'éléments de \(E\) est</p>
+<div class="formule">\[\Card\big(E^k\big)=n^k.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-16"><h3>Preuve</h3>
+<p>C'est le principe multiplicatif (théorème <a href="#theoreme-5">5</a>) appliqué à \(E_1=E_2=\cdots=E_k=E\) : \(\Card\big(E^k\big)=\underbrace{n\times n\times\cdots\times n}_{k\text{ facteurs}}=n^k\).</p>
+</div>
+<div class="encadre remarque" id="remarque-17"><h3>Remarque</h3>
+<p>Les \(k\)-uplets modélisent les <strong>tirages successifs avec remise</strong> de \(k\) objets parmi \(n\) : l'ordre des tirages compte et un même objet peut sortir plusieurs fois.</p>
+</div>
+<div class="encadre exemple" id="exemple-18"><h3>Exemple : codes et mots</h3>
+<ol>
+<li>
+<p>Un code de carte bancaire est un \(4\)-uplet de chiffres, c'est-à-dire un élément de \(\{0\,;\,1\,;\,\ldots\,;\,9\}^4\) : il y a \(10^4=10\,000\) codes.</p>
+</li>
+<li>
+<p>Le nombre de « mots » de \(5\) lettres (ayant un sens ou non) écrits avec les \(26\) lettres de l'alphabet est \(26^5=11\,881\,376\).</p>
+</li>
+<li>
+<p>Une urne contient \(6\) boules numérotées. On tire successivement \(3\) boules en remettant à chaque fois la boule tirée : il y a \(6^3=216\) tirages possibles.</p>
+</li>
+</ol>
+</div>
+<div class="encadre methode" id="methode-19"><h3>Méthode : compter par le complémentaire</h3>
+<p>Lorsqu'une condition contient « au moins un », il est souvent plus simple de compter les cas <em>contraires</em> et de les retirer du total.</p>
+</div>
+<div class="encadre exemple" id="exemple-20"><h3>Exemple : au moins un zéro</h3>
+<p>Combien de codes à \(4\) chiffres contiennent au moins une fois le chiffre \(0\) ?</p>
+</div>
+<div class="encadre redaction" id="redaction-21"><h3>Rédaction</h3>
+<p>Soit \(E=\{0\,;\,\ldots\,;\,9\}^4\) l'ensemble des codes et \(A\) l'ensemble des codes contenant au moins un \(0\). Le complémentaire \(\overline{A}\) est l'ensemble des codes sans \(0\), c'est-à-dire \(\{1\,;\,\ldots\,;\,9\}^4\), donc \(\Card\big(\overline{A}\big)=9^4=6\,561\). Par conséquent</p>
+<div class="formule">\[\Card(A)=\Card(E)-\Card\big(\overline{A}\big)=10\,000-6\,561=3\,439.\]</div>
+</div>
+<h3>Nombre de parties d'un ensemble</h3>
+<div class="encadre definition" id="definition-7"><h3>Définition 7 <span>(parties d'un ensemble)</span></h3>
+<p>Une <strong>partie</strong> (ou sous-ensemble) de \(E\) est un ensemble \(A\) dont tous les éléments appartiennent à \(E\) ; on note \(A\subset E\) et on lit « \(A\) est compris dans \(E\) ». L'ensemble de toutes les parties de \(E\) se note \(\Parties{E}\).</p>
+<p>L'ensemble vide et \(E\) lui-même sont des parties de \(E\).</p>
+</div>
+<div class="encadre exemple" id="exemple-23"><h3>Exemple : les parties de \(\{a\,;\,b\,;\,c\}\)</h3>
+<p>L'ensemble \(E=\{a\,;\,b\,;\,c\}\) possède \(8\) parties :</p>
+<div class="formule">\[\varnothing,\quad \{a\},\quad \{b\},\quad \{c\},\quad \{a\,;\,b\},\quad \{a\,;\,c\},\quad \{b\,;\,c\},\quad \{a\,;\,b\,;\,c\}.\]</div>
+</div>
+<div class="encadre proposition" id="proposition-8"><h3>Proposition 8 <span>(nombre de parties)</span></h3>
+<p> Soit \(E\) un ensemble fini de cardinal \(n\). Alors \(E\) possède \(2^n\) parties :</p>
+<div class="formule">\[\Card\big(\Parties{E}\big)=2^n.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-25"><h3>Preuve</h3>
+<p>Si \(n=0\), \(E=\varnothing\) n'a qu'une partie, \(\varnothing\), et \(2^0=1\). Supposons \(n\geqslant 1\) et notons \(E=\{e_1\,;\,\ldots\,;\,e_n\}\). À toute partie \(A\) de \(E\), on associe le \(n\)-uplet \((\varepsilon_1\,;\,\ldots\,;\,\varepsilon_n)\) de \(\{0\,;\,1\}^n\) défini par</p>
+<div class="formule">\[\varepsilon_i=1 \text{ si } e_i\in A \qquad\text{et}\qquad \varepsilon_i=0 \text{ si } e_i\notin A.\]</div>
+<ul>
+<li>
+<p>Deux parties différentes donnent deux \(n\)-uplets différents (un élément qui est dans l'une et pas dans l'autre donne une composante différente).</p>
+</li>
+<li>
+<p>Tout \(n\)-uplet de \(\{0\,;\,1\}^n\) est obtenu : c'est celui de la partie formée des \(e_i\) pour lesquels \(\varepsilon_i=1\).</p>
+</li>
+</ul>
+<p>C'est donc une correspondance un à un entre \(\Parties{E}\) et \(\{0\,;\,1\}^n\). D'après la proposition <a href="#proposition-6">6</a>, \(\Card\big(\Parties{E}\big)=\Card\big(\{0\,;\,1\}^n\big)=2^n\).</p>
+</div>
+<div class="encadre remarque" id="remarque-26"><h3>Remarque</h3>
+<p>Concrètement, pour former une partie de \(E\), on passe en revue les \(n\) éléments et on répond à chaque fois « oui » ou « non » à la question : « cet élément est-il dans la partie ? ». Cela fait, grâce à le principe multiplicatif (théorème <a href="#theoreme-5">5</a>), \(2\times 2\times\cdots\times 2=2^n\) possibilités. Avec \(E=\{a\,;\,b\,;\,c\}\), la partie \(\{a\,;\,c\}\) correspond au triplet \((1\,;\,0\,;\,1)\).</p>
+</div>
+</section>
+<section class="partie " aria-labelledby="uplets-distincts-permutations"><h2 id="uplets-distincts-permutations"><span>2</span>\(k\)-uplets d'éléments distincts et permutations</h2>
+<h3>\(k\)-uplets d'éléments distincts</h3>
+<div class="encadre definition" id="definition-9"><h3>Définition 9 <span>(\(k\)-uplet d'éléments distincts)</span></h3>
+<p>Soit \(E\) un ensemble fini et \(k\geqslant 1\) un entier. Un <strong>\(k\)-uplet d'éléments distincts</strong> de \(E\) (on dit aussi <em>arrangement</em>) est un \(k\)-uplet \((x_1\,;\,\ldots\,;\,x_k)\) d'éléments de \(E\) deux à deux distincts.</p>
+</div>
+<div class="encadre remarque" id="remarque-28"><h3>Remarque</h3>
+<p>L'ordre compte toujours, mais les répétitions sont désormais interdites. Les \(k\)-uplets d'éléments distincts modélisent les <strong>tirages successifs sans remise</strong> de \(k\) objets parmi \(n\).</p>
+</div>
+<div class="encadre proposition" id="proposition-10"><h3>Proposition 10 <span>(nombre de \(k\)-uplets d'éléments distincts)</span></h3>
+<p> Soit \(E\) un ensemble fini de cardinal \(n\geqslant 1\) et \(k\) un entier tel que \(1\leqslant k\leqslant n\). Le nombre de \(k\)-uplets d'éléments distincts de \(E\) est</p>
+<div class="formule">\[n\times(n-1)\times(n-2)\times\cdots\times(n-k+1) \qquad(\text{produit de } k \text{ facteurs}).\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-30"><h3>Preuve</h3>
+<p>Il y a \(n\) choix pour le premier élément, \(n-1\) choix pour le second (car il doit être différent du premier) et ainsi de suite. Pour le \(k\)-ième, il reste \(n-k+1\) choix possibles. En appliquant le principe multiplicatif (théorème <a href="#theoreme-5">5</a>), on obtient le résultat cherché.</p>
+<p>Si l'on veut une preuve plus rigoureuse du résultat on peut procéder comme suit. On note \(D_k\) l'ensemble des \(k\)-uplets d'éléments distincts de \(E\) et \(P(k)\) la propriété « \(\Card(D_k)=n(n-1)\cdots(n-k+1)\) ». Raisonnons maintenant par récurrence sur \(k\), pour \(1\leqslant k\leqslant n\). <strong>Initialisation</strong> Un \(1\)-uplet est la donnée d'un seul élément de \(E\) : \(\Card(D_1)=n\), et le produit ne comporte qu'un facteur, \(n\). Donc \(P(1)\) est vraie. <strong>Hérédité</strong> Soit \(k\) tel que \(1\leqslant k\leqslant n-1\) ; supposons \(P(k)\) vraie. Pour chaque \(k\)-uplet \(u=(x_1\,;\,\ldots\,;\,x_k)\) de \(D_k\), notons \(B_u\) l'ensemble des \((k+1)\)-uplets de \(D_{k+1}\) qui commencent par \(x_1,\,\ldots,\,x_k\). Un tel \((k+1)\)-uplet s'écrit \((x_1\,;\,\ldots\,;\,x_k\,;\,y)\) où \(y\) est l'un des \(n-k\) éléments de \(E\) différents de \(x_1,\,\ldots,\,x_k\) : donc \(\Card(B_u)=n-k\). Les ensembles \(B_u\) sont deux à deux disjoints et leur réunion est \(D_{k+1}\) (tout \((k+1)\)-uplet d'éléments distincts commence par un \(k\)-uplet d'éléments distincts). Il y a autant d'ensembles \(B_u\) que de \(k\)-uplets \(u\), c'est-à-dire \(\Card(D_k)\), et ils ont tous \(n-k\) éléments. D'après le principe additif (théorème <a href="#theoreme-2">2</a>), \(\Card(D_{k+1})\) est donc la somme de \(\Card(D_k)\) termes tous égaux à \(n-k\). Avec l'hypothèse de récurrence :</p>
+<div class="formule">\[\Card(D_{k+1})=\Card(D_k)\times(n-k)=n(n-1)\cdots(n-k+1)\times\big(n-(k+1)+1\big).\]</div>
+<p>Donc \(P(k+1)\) est vraie. <strong>Conclusion</strong> Par récurrence, \(P(k)\) est vraie pour tout entier \(k\) tel que \(1\leqslant k\leqslant n\).</p>
+</div>
+<div class="encadre exemple" id="exemple-31"><h3>Exemple : un podium</h3>
+<p>\(8\) coureurs disputent une finale. Un podium est un triplet (premier ; deuxième ; troisième) de coureurs distincts : il y a \(8\times 7\times 6=336\) podiums possibles.</p>
+</div>
+<h3>Factorielle d'un entier</h3>
+<div class="encadre definition" id="definition-11"><h3>Définition 11 <span>(factorielle)</span></h3>
+<p>Pour tout entier \(n\geqslant 1\), on appelle <strong>factorielle</strong> \(n\) le nombre</p>
+<div class="formule">\[n!=1\times 2\times 3\times\cdots\times n.\]</div>
+<p>Par convention, \(0!=1\).</p>
+</div>
+<div class="encadre exemple" id="exemple-33"><h3>Exemple : premières valeurs</h3>
+<p>\(1!=1\), \(\quad 2!=2\), \(\quad 3!=6\), \(\quad 4!=24\), \(\quad 5!=120\), \(\quad 6!=720\), \(\quad 10!=3\,628\,800\). La factorielle croît extrêmement vite : \(20!\) dépasse deux milliards de milliards et il faut 158 chiffres pour écrire \(100!\).</p>
+</div>
+<div class="encadre proposition" id="proposition-12"><h3>Proposition 12 <span>(avec les factorielles)</span></h3>
+<p></p>
+<ol>
+<li>
+<p>Pour tout entier naturel \(n\), \((n+1)!=(n+1)\times n!\).</p>
+</li>
+<li>
+<p>Pour tous entiers \(n\) et \(k\) tels que \(0\leqslant k\leqslant n\) :</p>
+<div class="formule">\[n\times(n-1)\times\cdots\times(n-k+1)=\frac{n!}{(n-k)!}.\]</div>
+</li>
+</ol>
+</div>
+<div class="encadre preuvep" id="preuvep-35"><h3>Preuve</h3>
+<ol>
+<li>
+<p>Pour \(n\geqslant 1\) : \((n+1)!=\underbrace{1\times 2\times\cdots\times n}_{n!}\times(n+1)=(n+1)\times n!\). Pour \(n=0\) : \(1!=1=1\times 0!\). C'est d'ailleurs ce qui justifie la convention \(0!=1\).</p>
+</li>
+<li>
+<p>Si \(k=0\), le produit de gauche ne comporte aucun facteur et vaut \(1\) par convention, et \(\dfrac{n!}{n!}=1\). Si \(1\leqslant k\leqslant n\), on écrit</p>
+<div class="formule">\[n!=\big[n\times(n-1)\times\cdots\times(n-k+1)\big]\times\big[(n-k)\times\cdots\times 2\times 1\big]
+            =\big[n\times(n-1)\times\cdots\times(n-k+1)\big]\times(n-k)!,\]</div>
+<p>ce qui reste vrai si \(k=n\) puisque \(0!=1\). On divise par \((n-k)!\neq 0\) pour obtenir le résultat.</p>
+</li>
+</ol>
+</div>
+<div class="encadre remarque" id="remarque-36"><h3>Remarque</h3>
+<p>Ainsi, le nombre de \(k\)-uplets d'éléments distincts d'un ensemble à \(n\) éléments s'écrit \(\dfrac{n!}{(n-k)!}\). Pour le calculer à la main, on simplifie avant de multiplier : \(\dfrac{8!}{5!}=\dfrac{1\times 2\times\cdots\times 5\times 6\times 7\times 8}{1\times 2\times\cdots\times 5}=6\times 7\times 8=336\).</p>
+</div>
+<h3>Permutations d'un ensemble</h3>
+<div class="encadre definition" id="definition-13"><h3>Définition 13 <span>(permutation)</span></h3>
+<p>Soit \(E\) un ensemble fini de cardinal \(n\geqslant 1\). Une <strong>permutation</strong> de \(E\) est un \(n\)-uplet d'éléments distincts de \(E\) : c'est une façon de ranger <em>tous</em> les éléments de \(E\) dans un certain ordre.</p>
+</div>
+<div class="encadre proposition" id="proposition-14"><h3>Proposition 14 <span>(nombre de permutations)</span></h3>
+<p> Soit \(E\) un ensemble fini de cardinal \(n\geqslant 1\). Le nombre de permutations de \(E\) est \(n!\).</p>
+</div>
+<div class="encadre preuvep" id="preuvep-39"><h3>Preuve</h3>
+<p>Une permutation est un \(n\)-uplet d'éléments distincts. D'après la proposition <a href="#proposition-10">10</a>, avec \(k=n\), il y en a \(n\times(n-1)\times\cdots\times(n-n+1)=n\times(n-1)\times\cdots\times 1=n!\).</p>
+</div>
+<div class="encadre exemple" id="exemple-40"><h3>Exemple : anagrammes et files d'attente</h3>
+<ol>
+<li>
+<p>Les permutations de \(\{a\,;\,b\,;\,c\}\) sont les \(3!=6\) triplets \((a\,;\,b\,;\,c)\), \((a\,;\,c\,;\,b)\), \((b\,;\,a\,;\,c)\), \((b\,;\,c\,;\,a)\), \((c\,;\,a\,;\,b)\), \((c\,;\,b\,;\,a)\).</p>
+</li>
+<li>
+<p>Le mot MATHS a cinq lettres différentes : il possède \(5!=120\) anagrammes (ayant un sens ou non).</p>
+</li>
+<li>
+<p>On peut placer \(10\) personnes dans une file d'attente de \(10!=3\,628\,800\) façons.</p>
+</li>
+</ol>
+</div>
+</section>
+<section class="partie " aria-labelledby="combinaisons"><h2 id="combinaisons"><span>3</span>Combinaisons</h2>
+<h3>Définition et nombre de combinaisons</h3>
+<div class="encadre definition" id="definition-15"><h3>Définition 15 <span>(combinaison)</span></h3>
+<p>Soit \(E\) un ensemble fini de cardinal \(n\) et \(k\) un entier tel que \(0\leqslant k\leqslant n\). Une <strong>combinaison</strong> de \(k\) éléments de \(E\) est une <em>partie</em> de \(E\) ayant \(k\) éléments. Le nombre de combinaisons de \(k\) éléments de \(E\) se note \(\binom{n}{k}\) et se lit « \(k\) parmi \(n\) ».</p>
+</div>
+<div class="encadre remarque" id="remarque-42"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Dans une combinaison, <strong>l'ordre ne compte pas</strong> : \(\{a\,;\,b\}=\{b\,;\,a\}\). Il n'y a <strong>pas de répétition</strong> : un ensemble ne contient pas deux fois le même élément.</p>
+</li>
+<li>
+<p>Les combinaisons modélisent les <strong>tirages simultanés</strong> de \(k\) objets parmi \(n\) (on prend une poignée de \(k\) objets d'un seul coup).</p>
+</li>
+<li>
+<p>Par exemple, les combinaisons de \(2\) éléments de \(\{a\,;\,b\,;\,c\}\) sont \(\{a\,;\,b\}\), \(\{a\,;\,c\}\) et \(\{b\,;\,c\}\), donc \(\binom{3}{2}=3\).</p>
+</li>
+</ul>
+</div>
+<div class="encadre proposition" id="proposition-16"><h3>Proposition 16 <span>(nombre de combinaisons)</span></h3>
+<p> Pour tous entiers \(n\) et \(k\) tels que \(0\leqslant k\leqslant n\) :</p>
+<div class="formule">\[\binom{n}{k}=\frac{n!}{k!\,(n-k)!}=\frac{n\times(n-1)\times\cdots\times(n-k+1)}{k!}.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-44"><h3>Preuve</h3>
+<p>Si \(k=0\), la seule partie de \(E\) à \(0\) élément est \(\varnothing\), donc \(\binom{n}{0}=1\), et \(\dfrac{n!}{0!\,n!}=1\) : la formule est vraie.</p>
+<p>Supposons \(1\leqslant k\leqslant n\) et dénombrons de deux façons l'ensemble \(D_k\) des \(k\)-uplets d'éléments distincts de \(E\). D'une part, d'après les propositions <a href="#proposition-10">10</a> et <a href="#proposition-12">12</a>, \(\Card(D_k)=\dfrac{n!}{(n-k)!}\). D'autre part, à chaque \(k\)-uplet d'éléments distincts on associe l'ensemble de ses composantes, qui est une partie de \(E\) à \(k\) éléments. Pour une partie \(A\) à \(k\) éléments fixée, les \(k\)-uplets qui lui sont associés sont exactement les façons de ranger les \(k\) éléments de \(A\) dans un ordre, c'est-à-dire les permutations de \(A\) : il y en a \(k!\) (proposition <a href="#proposition-14">14</a>). Les \(\binom{n}{k}\) paquets ainsi formés sont deux à deux disjoints et leur réunion est \(D_k\). D'après le principe additif (théorème <a href="#theoreme-2">2</a>) :</p>
+<div class="formule">\[\Card(D_k)=\binom{n}{k}\times k! \qquad\text{donc}\qquad \binom{n}{k}=\frac{1}{k!}\times\frac{n!}{(n-k)!}=\frac{n!}{k!\,(n-k)!}.\]</div>
+<p>La seconde écriture vient de la proposition <a href="#proposition-12">12</a>.</p>
+</div>
+<div class="encadre exemple" id="exemple-45"><h3>Exemple : des situations classiques</h3>
+<ol>
+<li>
+<p>On élit \(2\) délégués (sans distinction de rôle) dans une classe de \(30\) élèves : \(\dbinom{30}{2}=\dfrac{30\times 29}{2}=435\) choix.</p>
+</li>
+<li>
+<p>\(10\) personnes se serrent toutes la main une fois : une poignée de main correspond à une paire de personnes, donc il y en a \(\dbinom{10}{2}=\dfrac{10\times 9}{2}=45\).</p>
+</li>
+<li>
+<p>Une main de \(5\) cartes tirées simultanément d'un jeu de \(32\) : \(\dbinom{32}{5}=\dfrac{32\times 31\times 30\times 29\times 28}{5\times 4\times 3\times 2\times 1}=201\,376\) mains.</p>
+</li>
+</ol>
+</div>
+<div class="encadre exemple" id="exemple-46"><h3>Exemple : un comité</h3>
+<p>Un club compte \(12\) filles et \(10\) garçons. Combien de comités de \(5\) personnes comportant exactement \(3\) filles et \(2\) garçons peut-on former ?</p>
+</div>
+<div class="encadre redaction" id="redaction-47"><h3>Rédaction</h3>
+<p><strong>Choix des filles</strong> On choisit \(3\) filles parmi \(12\), sans ordre : \(\dbinom{12}{3}=\dfrac{12\times 11\times 10}{6}=220\) choix. <strong>Choix des garçons</strong> On choisit \(2\) garçons parmi \(10\) : \(\dbinom{10}{2}=45\) choix. <strong>Conclusion</strong> Un comité est la donnée d'un groupe de filles <em>et</em> d'un groupe de garçons ; d'après le principe multiplicatif (théorème <a href="#theoreme-5">5</a>), il y a \(220\times 45=9\,900\) comités possibles.</p>
+</div>
+<h3>Propriétés des combinaisons</h3>
+<div class="encadre proposition" id="proposition-17"><h3>Proposition 17 <span>(valeurs particulières)</span></h3>
+<p>Pour tout entier naturel \(n\) :</p>
+<div class="formule">\[\binom{n}{0}=\binom{n}{n}=1 \qquad\text{et, si } n\geqslant 1,\qquad \binom{n}{1}=\binom{n}{n-1}=n.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-49"><h3>Preuve</h3>
+<p>D'après la formule de la proposition <a href="#proposition-16">16</a> : \(\dbinom{n}{0}=\dfrac{n!}{0!\,n!}=1\) et \(\dbinom{n}{n}=\dfrac{n!}{n!\,0!}=1\) ; pour \(n\geqslant 1\), \(\dbinom{n}{1}=\dfrac{n!}{1!\,(n-1)!}=\dfrac{n\times(n-1)!}{(n-1)!}=n\) et de même \(\dbinom{n}{n-1}=\dfrac{n!}{(n-1)!\,1!}=n\).</p>
+<p>On peut aussi le voir en comptant : il y a une seule partie à \(0\) élément (\(\varnothing\)), une seule à \(n\) éléments (\(E\)), et \(n\) parties à un élément (les singletons \(\{e_1\},\,\ldots,\,\{e_n\}\)).</p>
+</div>
+<div class="encadre proposition" id="proposition-18"><h3>Proposition 18 <span>(symétrie)</span></h3>
+<p>Pour tous entiers \(n\) et \(k\) tels que \(0\leqslant k\leqslant n\) :</p>
+<div class="formule">\[\binom{n}{n-k}=\binom{n}{k}.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-51"><h3>Preuve</h3>
+<p><em>Par le calcul.</em> Comme \(0\leqslant n-k\leqslant n\), on peut appliquer la formule de la proposition <a href="#proposition-16">16</a> avec \(n-k\) à la place de \(k\) :</p>
+<div class="formule">\[\binom{n}{n-k}=\frac{n!}{(n-k)!\,\big(n-(n-k)\big)!}=\frac{n!}{(n-k)!\,k!}=\binom{n}{k}.\]</div>
+<p><em>Par un dénombrement.</em> Associons à chaque partie \(A\) de \(E\) à \(k\) éléments son complémentaire \(\overline{A}\), qui a \(n-k\) éléments. Deux parties différentes ont des complémentaires différents, et toute partie \(B\) à \(n-k\) éléments est obtenue (c'est le complémentaire de \(\overline{B}\), qui a \(k\) éléments). C'est une correspondance un à un, donc il y a autant de parties à \(k\) éléments que de parties à \(n-k\) éléments.</p>
+</div>
+<div class="encadre remarque" id="remarque-52"><h3>Remarque</h3>
+<p>Choisir les \(k\) éléments que l'on <em>prend</em>, c'est exactement choisir les \(n-k\) éléments que l'on <em>laisse</em>. La symétrie simplifie les calculs : \(\dbinom{30}{28}=\dbinom{30}{2}=435\).</p>
+</div>
+<div class="encadre theoreme" id="theoreme-19"><h3>Théorème 19 <span>(somme des combinaisons)</span></h3>
+<p>Pour tout entier naturel \(n\) :</p>
+<div class="formule">\[\sum_{k=0}^{n}\binom{n}{k}=\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n}=2^n.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-54"><h3>Preuve</h3>
+<p>Soit \(E\) un ensemble de cardinal \(n\). Pour \(0\leqslant k\leqslant n\), notons \(\mathcal{P}_k\) l'ensemble des parties de \(E\) ayant exactement \(k\) éléments ; par définition, \(\Card(\mathcal{P}_k)=\binom{n}{k}\). Toute partie de \(E\) a un nombre d'éléments compris entre \(0\) et \(n\), et un seul : les ensembles \(\mathcal{P}_0,\,\mathcal{P}_1,\,\ldots,\,\mathcal{P}_n\) sont donc deux à deux disjoints et leur réunion est \(\Parties{E}\). D'après le principe additif (théorème <a href="#theoreme-2">2</a>), puis la proposition <a href="#proposition-8">8</a> :</p>
+<div class="formule">\[\sum_{k=0}^{n}\binom{n}{k}=\sum_{k=0}^{n}\Card(\mathcal{P}_k)=\Card\big(\Parties{E}\big)=2^n.\]</div>
+</div>
+<div class="encadre exemple" id="exemple-55"><h3>Exemple : vérification pour \(n=4\)</h3>
+<p>\(\dbinom{4}{0}+\dbinom{4}{1}+\dbinom{4}{2}+\dbinom{4}{3}+\dbinom{4}{4}=1+4+6+4+1=16=2^4\).</p>
+</div>
+<h3>Choisir le bon modèle</h3>
+<div class="encadre methode" id="methode-56"><h3>Méthode : reconnaître la situation</h3>
+<p>Avant tout calcul, on se pose deux questions : <strong>l'ordre compte-t-il ?</strong> et <strong>les répétitions sont-elles possibles ?</strong></p>
+<p></p>
+<div class="tableau tableau-trace" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col"><strong> Situation</strong></th><th scope="col"><strong> Objet mathématique</strong></th><th scope="col"><strong> Tirage</strong></th><th scope="col"><strong> Nombre</strong></th></tr></thead><tbody><tr><td>Ordre, répétitions</td><td>\(k\)-uplet de \(E\)</td><td>successif avec remise</td><td>\(n^k\)</td></tr><tr><td>Ordre, pas de répétition</td><td>\(k\)-uplet d'éléments distincts</td><td>successif sans remise</td><td>\(\dfrac{n!}{(n-k)!}\)</td></tr><tr><td>Ordre, tous les éléments</td><td>permutation de \(E\)</td><td>tous les objets, l'un après l'autre</td><td>\(n!\)</td></tr><tr><td>Pas d'ordre, pas de répétition</td><td>combinaison (partie à \(k\) éléments)</td><td>simultané</td><td>\(\dbinom{n}{k}\)</td></tr></tbody></table></div>
+</div>
+<div class="encadre attention" id="attention-57"><h3>Attention : l'ordre change tout</h3>
+<p>Avec les \(30\) élèves d'une classe, élire <em>un délégué et un suppléant</em> (rôles distincts, donc l'ordre compte) donne \(30\times 29=870\) possibilités ; élire <em>deux délégués</em> (rôles identiques) n'en donne que \(\binom{30}{2}=435\), c'est-à-dire deux fois moins : chaque paire \(\{x\,;\,y\}\) correspond aux deux couples \((x\,;\,y)\) et \((y\,;\,x)\).</p>
+</div>
+</section>
+<section class="partie " aria-labelledby="triangle-de-pascal"><h2 id="triangle-de-pascal"><span>4</span>Le triangle de Pascal</h2>
+<div class="encadre theoreme" id="theoreme-20"><h3>Théorème 20 <span>(relation de Pascal)</span></h3>
+<p>Pour tous entiers \(n\) et \(k\) tels que \(0\leqslant k\leqslant n-1\) :</p>
+<div class="formule">\[\binom{n}{k}+\binom{n}{k+1}=\binom{n+1}{k+1}.\]</div>
+</div>
+<div class="encadre preuvep" id="preuvep-59"><h3>Preuve</h3>
+<p><em>Par le calcul.</em> On part de la formule de la proposition <a href="#proposition-16">16</a> et on réduit au même dénominateur \((k+1)!\,(n-k)!\), en utilisant \((k+1)!=(k+1)\times k!\) et \((n-k)!=(n-k)\times(n-k-1)!\) (proposition <a href="#proposition-12">12</a>) :</p>
+<div class="formule">\[\begin{aligned}
+\binom{n}{k}+\binom{n}{k+1}
+&amp;=\frac{n!}{k!\,(n-k)!}+\frac{n!}{(k+1)!\,(n-k-1)!}
+ =\frac{n!\times(k+1)}{(k+1)!\,(n-k)!}+\frac{n!\times(n-k)}{(k+1)!\,(n-k)!}\\
+&amp;=\frac{n!\,\big[(k+1)+(n-k)\big]}{(k+1)!\,(n-k)!}
+ =\frac{n!\times(n+1)}{(k+1)!\,(n-k)!}\\
+&amp;=\frac{(n+1)!}{(k+1)!\,\big((n+1)-(k+1)\big)!}
+ =\binom{n+1}{k+1}.
+\end{aligned}\]</div>
+<p><em>Par un dénombrement.</em> Soit \(F\) un ensemble à \(n+1\) éléments et \(a\) un élément fixé de \(F\). Les parties de \(F\) à \(k+1\) éléments se répartissent en deux ensembles disjoints :</p>
+<ul>
+<li>
+<p>celles qui <strong>contiennent</strong> \(a\) : on les obtient en ajoutant \(a\) à une partie à \(k\) éléments de \(F\setminus\{a\}\), qui a \(n\) éléments ; il y en a \(\binom{n}{k}\) ;</p>
+</li>
+<li>
+<p>celles qui <strong>ne contiennent pas</strong> \(a\) : ce sont les parties à \(k+1\) éléments de \(F\setminus\{a\}\) ; il y en a \(\binom{n}{k+1}\).</p>
+</li>
+</ul>
+<p>D'après le principe additif (théorème <a href="#theoreme-2">2</a>), \(\binom{n+1}{k+1}=\binom{n}{k}+\binom{n}{k+1}\).</p>
+</div>
+<h3>Construction du triangle</h3>
+<p>La relation de Pascal permet de calculer les nombres \(\binom{n}{k}\) de proche en proche, sans factorielle : on les range dans un tableau dont la ligne \(n\) contient \(\binom{n}{0},\,\binom{n}{1},\,\ldots,\,\binom{n}{n}\). Chaque ligne commence et finit par \(1\), et chaque autre nombre est la <strong>somme du nombre situé au-dessus et de celui situé au-dessus à gauche</strong>.</p>
+<figure id="figure-2"><div class="tableau tableau-trace" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col">n / k</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead><tbody><tr><th scope="row">0</th><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">1</th><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">2</th><td>1</td><td>2</td><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">3</th><td>1</td><td>3</td><td>3</td><td>1</td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">4</th><td>1</td><td>4</td><td class="pascal-terme">6</td><td class="pascal-terme">4</td><td>1</td><td></td><td></td><td></td></tr><tr><th scope="row">5</th><td>1</td><td>5</td><td>10</td><td class="pascal-somme">10</td><td>5</td><td>1</td><td></td><td></td></tr><tr><th scope="row">6</th><td>1</td><td>6</td><td>15</td><td>20</td><td>15</td><td>6</td><td>1</td><td></td></tr><tr><th scope="row">7</th><td>1</td><td>7</td><td>21</td><td>35</td><td>35</td><td>21</td><td>7</td><td>1</td></tr></tbody></table></div><figcaption><strong>Figure 2</strong> : Le triangle de Pascal. En couleur : \(\binom{4}{2}+\binom{4}{3}=\binom{5}{3}\), soit \(6+4=10\).</figcaption></figure>
+<div class="encadre remarque" id="remarque-60"><h3>Remarque</h3>
+<ul>
+<li>
+<p>On retrouve sur chaque ligne la <strong>symétrie</strong> \(\binom{n}{k}=\binom{n}{n-k}\) : chaque ligne se lit de la même façon de gauche à droite et de droite à gauche.</p>
+</li>
+<li>
+<p>La <strong>somme des nombres de la ligne \(n\)</strong> vaut \(2^n\) : \(1+5+10+10+5+1=32=2^5\).</p>
+</li>
+<li>
+<p>Présenté de façon centrée, le tableau prend la forme d'un triangle isocèle : chaque nombre est alors la somme des deux nombres situés juste au-dessus de lui (figure ci-dessous).</p>
+</li>
+</ul>
+</div>
+<figure id="figure-3"><img src="figures/triangle-de-pascal.svg" width="340" alt="Lignes 0 à 6 du triangle de Pascal. Deux 10 voisins de la ligne 5 pointent vers le 20 de la ligne 6."><figcaption><strong>Figure 3</strong> : Le triangle de Pascal sous sa forme isocèle : \(10+10=20\), c'est-à-dire \(\binom{5}{2}+\binom{5}{3}=\binom{6}{3}\).</figcaption></figure>
+<div class="encadre exemple" id="exemple-61"><h3>Exemple : la ligne suivante</h3>
+<p>À partir de la ligne \(n=7\) (\(1\), \(7\), \(21\), \(35\), \(35\), \(21\), \(7\), \(1\)), on obtient la ligne \(n=8\) en ajoutant les nombres voisins deux à deux :</p>
+<div class="formule">\[1,\quad 1+7=8,\quad 7+21=28,\quad 21+35=56,\quad 35+35=70,\quad 56,\quad 28,\quad 8,\quad 1.\]</div>
+<p>On vérifie : \(1+8+28+56+70+56+28+8+1=256=2^8\), et par exemple \(\binom{8}{3}=\dfrac{8\times 7\times 6}{6}=56\).</p>
+</div>
+</section>
+<section class="partie " aria-labelledby="memo"><h2 id="memo"><span>5</span>Mémo</h2>
+<div class="grille-memo"><div class="encadre vert"><h3>À retenir</h3><ul class="memo-retenir">
+<li>
+<p>Si \(A\cap B=\varnothing\) :<br> \(\Card(A\cup B)=\Card(A)+\Card(B)\).</p>
+</li>
+<li>
+<p>\(\Card(E\times F)=\Card(E)\times\Card(F)\).</p>
+</li>
+<li>
+<p>Avec \(\Card(E)=n\) :</p>
+<ul>
+<li>
+<p>\(k\)-uplets : \(n^k\) ;  parties : \(2^n\) ;</p>
+</li>
+<li>
+<p>\(k\)-uplets distincts : \(\dfrac{n!}{(n-k)!}\) ;</p>
+</li>
+<li>
+<p>permutations : \(n!\) ;</p>
+</li>
+<li>
+<p>combinaisons : \(\dbinom{n}{k}=\dfrac{n!}{k!\,(n-k)!}\).</p>
+</li>
+</ul>
+</li>
+<li>
+<p>\(\dbinom{n}{n-k}=\dbinom{n}{k}\)  et  \(\displaystyle\sum_{k=0}^{n}\binom{n}{k}=2^n\).</p>
+</li>
+<li>
+<p>Pascal : \(\dbinom{n}{k}+\dbinom{n}{k+1}=\dbinom{n+1}{k+1}\).</p>
+</li>
+</ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li>
+<p><strong>Additionner des cardinaux d'ensembles non disjoints</strong> : les éléments communs sont comptés deux fois.</p>
+</li>
+<li>
+<p><strong>Confondre ordre et non-ordre</strong> : l'ordre compte \(\to\) \(k\)-uplets ; l'ordre ne compte pas \(\to\) combinaisons \(\binom{n}{k}\).</p>
+</li>
+<li>
+<p><strong>Confondre avec ou sans répétition</strong> : avec remise \(\to\) \(n^k\) ; sans remise \(\to\) \(n(n-1)\cdots(n-k+1)\).</p>
+</li>
+<li>
+<p><strong>Oublier qu'un ensemble</strong> n'a ni ordre ni répétition : \(\{a,b,b\}=\{b,a\}\).</p>
+</li>
+</ul></div></div>
+</section>
+    </div>
+  </div>
+  <footer><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span></footer>
+  <a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body>
+</html>

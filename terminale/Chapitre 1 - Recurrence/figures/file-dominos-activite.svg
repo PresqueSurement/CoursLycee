@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 89">
+<defs><marker id="fleche" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6 2 3Z"/></marker></defs>
+<path d="M6 62h348" stroke="#111" stroke-width="1.5"/>
+<g transform="translate(328.92 62) rotate(0)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(295.57 62) rotate(0)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(262.22 62) rotate(0)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(166.52 62) rotate(0)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(133.17 62) rotate(14)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(99.82 62) rotate(32)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(66.47 62) rotate(50)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g transform="translate(33.12 62) rotate(68)" stroke="#111" stroke-width="1.3"><rect x="-8.12" y="-39.15" width="8.12" height="39.15" rx="1" fill="#fff"/><path d="M-8.12 -19.575H0"/></g>
+<g text-anchor="middle" fill="#111" font-family="serif" font-size="15">
+<text x="29.06" y="80">0</text>
+<text x="62.41" y="80">1</text>
+<text x="95.76" y="80">2</text>
+<text x="129.11" y="80">3</text>
+<text x="162.46" y="80">4</text>
+<text x="258.16" y="80">k</text>
+<text x="291.51" y="80">k + 1</text>
+<text x="207" y="51">⋯</text><text x="350" y="51">⋯</text></g>
+<path d="M258 20c8-13 25-13 33 0" fill="none" stroke="#111" stroke-width="1.2" marker-end="url(#fleche)"/>
+</svg>

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 13 — Fonctions de référence (partie 2) · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 13 · Cours</p><h1>Fonctions de référence (partie 2)</h1></div>
+    <img src="figures/cours-bandeau.svg" alt="Illustration du bandeau de chapitre" width="110" height="60" style="--largeur-figure:110" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre 13 - Fonctions de référence (partie 2) - exercice.html">Voir la fiche d’exercices</a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du cours">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class=""><a href="#sec-inverse"><span class="sommaire-numero" aria-hidden="true">1</span><span>La fonction inverse</span></a></li>
+<li class=""><a href="#sec-cube"><span class="sommaire-numero" aria-hidden="true">2</span><span>La fonction cube</span></a></li>
+<li class=""><a href="#sec-signe"><span class="sommaire-numero" aria-hidden="true">3</span><span>Signe des fonctions inverse et cube</span></a></li>
+<li class=""><a href="#sec-variations"><span class="sommaire-numero" aria-hidden="true">4</span><span>Variations de la fonction inverse</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">5</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique<span> : doubler le cube</span></h3>
+<figure class="graphique"><img src="figures/cours-01.svg" alt="Deux cubes du problème de Délos" width="90" height="57" style="--largeur-figure:90" loading="lazy"></figure>
+<p>
+   Doubler le volume d'un cube : \(x^3=2\).</p>
+<p>Selon la légende, vers 430 avant J.-C., l'oracle de Délos demande aux Athéniens, frappés par la peste, de
+<strong>doubler le volume</strong> de l'autel cubique d'Apollon. Si l'arête de l'autel mesure \(1\), il faut trouver un
+nombre \(x\) tel que \(x^3=2\). Vers 350 avant J.-C., le Grec <strong>Ménechme</strong> trouve ce nombre comme abscisse du point
+d'intersection d'une <strong>parabole</strong> et d'une <strong>hyperbole</strong>, deux courbes que l'on retrouve dans ce chapitre et
+dans le précédent ; le nom « hyperbole » sera donné plus tard par <strong>Apollonius de Perge</strong>. Il a fallu
+attendre 1837 pour que le Français <strong>Pierre-Laurent Wantzel</strong> démontre qu'on ne peut pas construire ce nombre à la
+règle et au compas.</p>
+<p> Source : Wikipédia, articles « Duplication du cube » et « Ménechme ».</p>
+</section>
+<section aria-labelledby="objectifs"><h2 id="objectifs">Objectifs du chapitre</h2><ul class="liste-objectifs" style="--lignes-objectifs:3"><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Connaître les courbes de \(\dfrac1x\) et de \(x^3\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre \(\dfrac1x=k\), \(\dfrac1x&lt;k\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre \(x^3=k\), \(x^3&lt;k\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Signe de \(x^3\) et de \(\dfrac1x\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Variations de la fonction inverse.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Comparer, encadrer des inverses et des cubes.</p></li></ul></section>
+<section class="partie " aria-labelledby="sec-inverse"><h2 id="sec-inverse"><span>1</span> <b>La fonction inverse</b></h2>
+<p>On ne peut pas diviser par \(0\) : le nombre \(0\) n'a pas d'inverse. Tout autre réel \(x\) a un inverse, \(\dfrac1x\), et
+\(x\times\dfrac1x=1\). On note \(\R^*\) l'ensemble des réels non nuls :
+\(\R^*=\Intoo{-\infty}{0}\cup\Intoo{0}{+\infty}\).</p>
+<section class="encadre definition" id="def-inverse"><h3>Définition 1 <span>(fonction inverse)</span></h3>
+<p>La <strong>fonction inverse</strong> est la fonction définie sur \(\R^*=\Intoo{-\infty}{0}\cup\Intoo{0}{+\infty}\) par
+<div class="formule">\[x\longmapsto \frac1x.\]</div>
+Sa courbe représentative dans un repère orthonormé s'appelle une <strong>hyperbole</strong> ; on la note \(\Hy\).</p>
+</section>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">\(x\)</th><th scope="col">\(-4\)</th><th scope="col">\(-2\)</th><th scope="col">\(-1\)</th><th scope="col">\(-\frac12\)</th><th scope="col">\(\frac12\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(4\)</th></tr></thead><tbody><tr><th scope="row">\(\dfrac1x\)</th><td>\(-\frac14\)</td><td>\(-\frac12\)</td><td>\(-1\)</td><td>\(-2\)</td><td>\(2\)</td><td>\(1\)</td><td>\(\frac12\)</td><td>\(\frac14\)</td></tr></tbody></table></div>
+</div>
+<p>La fonction inverse n'est pas définie en \(0\) : l'hyperbole est formée de <strong>deux branches</strong> séparées, qui ne
+coupent jamais l'axe des ordonnées. Plus \(x\) est proche de \(0\), plus \(\dfrac1x\) est grand (en valeur absolue) ; plus
+\(x\) est grand (en valeur absolue), plus \(\dfrac1x\) est proche de \(0\).</p>
+<p>Comme \(\dfrac1{-a}=-\dfrac1a\), les points de \(\Hy\) d'abscisses \(a\) et \(-a\) sont <strong>symétriques par rapport à
+l'origine</strong> \(O\) (figure <a href="#fig-hyperbole">1</a>).</p>
+<figure class="graphique"><img src="figures/cours-02.svg" alt="Hyperbole de la fonction inverse" width="182" height="181" style="--largeur-figure:182" loading="lazy"><figcaption id="fig-hyperbole">Figure 1 : L'hyperbole \(\Hy\) :  \(y=\dfrac1x\).</figcaption></figure>
+<section class="encadre proposition" id="prop-eqinverse"><h3>Proposition 2 <span>(équation \(\dfrac1x=k\))</span></h3>
+<p>Soit \(k\) un réel.</p>
+<ul>
+<li>
+<p>Si \(k\neq0\), l'équation \(\dfrac1x=k\) a une <strong>seule</strong> solution : \(\dfrac1k\).</p>
+</li>
+<li>
+<p>Si \(k=0\), l'équation \(\dfrac1x=0\) n'a <strong>aucune</strong> solution.</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+<p>Pour \(x\neq0\), on multiplie les deux membres par \(x\), qui n'est pas nul (chapitre 8, proposition 3) :
+<div class="formule">\[\frac1x=k\iff 1=kx.\]</div>
+Si \(k=0\), cela donne \(1=0\) : c'est impossible, il n'y a pas de solution. Si \(k\neq0\), on divise par \(k\) :
+\(x=\dfrac1k\), qui est bien un réel non nul.</p>
+</section>
+<p>Graphiquement, la droite horizontale d'équation \(y=k\) coupe l'hyperbole en <strong>un seul</strong> point si \(k\neq0\) ; la
+droite d'équation \(y=0\), c'est-à-dire l'axe des abscisses, ne la coupe jamais (figure <a href="#fig-eqinverse">2</a>).</p>
+<p>Par exemple, \(\dfrac1x=-4\iff x=-\dfrac14\),  et  \(\dfrac2x=5\iff\dfrac1x=\dfrac52\iff x=\dfrac25\).</p>
+<figure class="graphique"><img src="figures/cours-03.svg" alt="Lecture de l’unique solution de 1/x = k" width="138" height="136" style="--largeur-figure:138" loading="lazy"><figcaption id="fig-eqinverse">Figure 2 : L'unique solution de \(\dfrac1x=k\) (\(k\neq0\)).</figcaption></figure>
+<section class="encadre methode" id="methode-1"><h3>Méthode<span> : résoudre graphiquement \(\dfrac1x&lt;k\) ou \(\dfrac1x&gt;k\)</span></h3>
+<p>On trace l'hyperbole \(\Hy\) et la droite d'équation \(y=k\).</p>
+<ul>
+<li>
+<p>Les solutions de \(\dfrac1x&lt;k\) sont les abscisses des points de \(\Hy\) situés <strong>strictement en dessous</strong>
+        de la droite ; celles de \(\dfrac1x&gt;k\), des points situés <strong>strictement au-dessus</strong>.</p>
+</li>
+<li>
+<p>La borne \(\dfrac1k\) (\(k\neq0\)) est donnée par la proposition <a href="#prop-eqinverse">2</a>. Il faut regarder les
+        <strong>deux branches</strong>, et le nombre \(0\) n'est <strong>jamais</strong> solution : en \(0\), le crochet est toujours ouvert.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-ineqinverse"><h3>Exemple 1<span> : inéquations avec un inverse</span></h3>
+<p>Résoudre dans \(\R^*\) :  <strong>a.</strong> \(\dfrac1x&gt;1\)  <strong>b.</strong> \(\dfrac1x\geqslant-2\).</p>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<p><strong>a.</strong> La droite d'équation \(y=1\) coupe \(\Hy\) au point d'abscisse \(\dfrac11=1\). Les points de \(\Hy\)
+strictement au-dessus de la droite sont sur la branche de droite, d'abscisse comprise entre \(0\) et \(1\) (les points
+de la branche de gauche sont tous sous l'axe des abscisses) :  \(S=\Intoo{0}{1}\)  (en rouge).</p>
+<p><strong>b.</strong> La droite d'équation \(y=-2\) coupe \(\Hy\) au point d'abscisse \(-\dfrac12\). Sur la branche de gauche, les
+points au-dessus de la droite ou sur elle ont une abscisse inférieure ou égale à \(-\dfrac12\) ; la branche de droite
+est entièrement au-dessus de la droite :
+ \(S=\Intof{-\infty}{-\frac12}\cup\Intoo{0}{+\infty}\)  (en orange).</p>
+<figure class="graphique"><img src="figures/cours-04.svg" alt="Lecture des inéquations avec un inverse" width="140" height="177" style="--largeur-figure:140" loading="lazy"><figcaption id="fig-ineqinverse">Figure 3 : a. en rouge, b. en orange.</figcaption></figure>
+</section>
+<section class="encadre attention" id="attention-1"><h3>Attention<span> : \(\dfrac1x&gt;1\) ne veut pas dire \(x&lt;1\)</span></h3>
+<p>\(-3&lt;1\), et pourtant \(\dfrac1{-3}=-\dfrac13\) n'est pas supérieur à \(1\). Avant de conclure, on regarde toujours les
+<strong>deux branches</strong> de l'hyperbole (ou le signe de \(x\)).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-cube"><h2 id="sec-cube"><span>2</span> <b>La fonction cube</b></h2>
+<p>Le cube d'un réel \(x\) est \(x^3=x\times x\times x\). Par exemple, \(2^3=8\), \((-2)^3=-8\), \(0{,}5^3=0{,}125\).</p>
+<section class="encadre definition" id="def-cube"><h3>Définition 3 <span>(fonction cube)</span></h3>
+<p>La <strong>fonction cube</strong> est la fonction définie sur \(\R\) par
+<div class="formule">\[x\longmapsto x^3.\]</div>
+On note \(\Cu\) sa courbe représentative.</p>
+</section>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">\(x\)</th><th scope="col">\(-2\)</th><th scope="col">\(-1{,}5\)</th><th scope="col">\(-1\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(1{,}5\)</th><th scope="col">\(2\)</th></tr></thead><tbody><tr><th scope="row">\(x^3\)</th><td>\(-8\)</td><td>\(-3{,}375\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(3{,}375\)</td><td>\(8\)</td></tr></tbody></table></div>
+</div>
+<p>Entre \(-1\) et \(1\), la courbe est très <strong>aplatie</strong> près de l'axe des abscisses : par exemple
+\(0{,}5^3=0{,}125\). Au-delà, elle monte (ou descend) très vite. Elle n'a pas de pointe : en \(O\), elle traverse l'axe des
+abscisses en restant « à plat ».</p>
+<p>Comme \((-a)^3=-a^3\), les points de \(\Cu\) d'abscisses \(a\) et \(-a\) sont <strong>symétriques par rapport à l'origine</strong>
+\(O\), comme pour l'hyperbole (figure <a href="#fig-cube">4</a>).</p>
+<figure class="graphique"><img src="figures/cours-05.svg" alt="Courbe de la fonction cube" width="173" height="134" style="--largeur-figure:173" loading="lazy"><figcaption id="fig-cube">Figure 4 : La courbe \(\Cu\) de la fonction cube :  \(y=x^3\).</figcaption></figure>
+<section class="encadre proposition" id="prop-cube"><h3>Proposition 4 <span>(comparer des cubes)</span></h3>
+<p>Pour tous réels \(a\) et \(b\) :</p>
+<ul>
+<li>
+<p>\(a&lt;b\iff a^3&lt;b^3\) : deux réels et leurs cubes sont rangés <strong>dans le même ordre</strong> ;</p>
+</li>
+<li>
+<p>\(a=b\iff a^3=b^3\) : deux réels qui ont le même cube sont égaux.</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+<p><strong>Si \(a&lt;b\), alors \(a^3&lt;b^3\).</strong> En développant, on vérifie que
+\((b-a)\left(b^2+ab+a^2\right)=b^3+ab^2+a^2b-ab^2-a^2b-a^3=b^3-a^3\). Le facteur \(b-a\) est strictement positif. On
+raisonne par disjonction de cas.</p>
+<ul>
+<li>
+<p>Si \(a&lt;0\leqslant b\) : \(a^3=a^2\times a\) est strictement négatif et \(b^3=b^2\times b\) est positif ou nul, donc
+        \(a^3&lt;b^3\).</p>
+</li>
+<li>
+<p>Si \(0\leqslant a&lt;b\) ou si \(a&lt;b\leqslant0\) : \(a\) et \(b\) sont de même signe, donc \(ab\geqslant0\) ; de plus,
+        \(a\) et \(b\) ne sont pas nuls tous les deux, donc \(a^2+b^2&gt;0\). Ainsi \(b^2+ab+a^2&gt;0\), et \(b^3-a^3&gt;0\) par la règle
+        des signes : \(a^3&lt;b^3\).</p>
+</li>
+</ul>
+<p><strong>Réciproque et égalité.</strong> Si \(a\geqslant b\), alors \(a^3\geqslant b^3\) (égalité si \(a=b\), et sinon \(b&lt;a\) donne
+\(b^3&lt;a^3\) par ce qui précède). Par contraposée, si \(a^3&lt;b^3\), alors \(a&lt;b\). Enfin, si \(a\neq b\), l'un est strictement
+plus petit que l'autre, donc leurs cubes sont différents : par contraposée, \(a^3=b^3\) entraîne \(a=b\).</p>
+</section>
+<p><strong>Conséquence graphique.</strong> Quel que soit le réel \(k\), la droite horizontale d'équation \(y=k\) coupe la courbe
+\(\Cu\) en <strong>un seul</strong> point : l'équation \(x^3=k\) a toujours <strong>une seule</strong> solution
+(figure <a href="#fig-eqcube">5</a>). Quand \(k\) est le cube d'un nombre connu (\(8=2^3\), \(-27=(-3)^3\), \(0{,}001=0{,}1^3\)…), la
+proposition <a href="#prop-cube">4</a> donne cette solution exactement ; sinon, on en lit une valeur approchée sur la courbe ou
+à la calculatrice. Par exemple, la solution de \(x^3=5\) vaut environ \(1{,}71\).</p>
+<figure class="graphique"><img src="figures/cours-06.svg" alt="Lecture de la solution de x³ = 5" width="159" height="156" style="--largeur-figure:159" loading="lazy"><figcaption id="fig-eqcube">Figure 5 : \(x^3=5\) a une seule solution.</figcaption></figure>
+<section class="encadre exemple" id="ex-cube"><h3>Exemple 2<span> : équation et inéquations avec un cube</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(x^3=-8\)  <strong>b.</strong> \(x^3&gt;27\)  <strong>c.</strong> \(2x^3+1\leqslant17\).</p>
+</section>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3>
+<p><strong>a.</strong> \(-8=(-2)^3\), donc \(x^3=-8\iff x^3=(-2)^3\iff x=-2\) (proposition <a href="#prop-cube">4</a>) :  \(S=\{-2\}\).</p>
+<p><strong>b.</strong> \(27=3^3\), donc \(x^3&gt;27\iff x^3&gt;3^3\iff x&gt;3\) (proposition <a href="#prop-cube">4</a>) :  \(S=\Intoo{3}{+\infty}\).</p>
+<p><strong>c.</strong> \(2x^3+1\leqslant17\iff 2x^3\leqslant16\iff x^3\leqslant8\iff x^3\leqslant2^3\iff x\leqslant2\) : \
+\(S=\Intof{-\infty}{2}\).</p>
+</section>
+<section class="encadre attention" id="attention-2"><h3>Attention<span> : ne pas confondre cube et carré</span></h3>
+<p>\(x^3=8\) a une <strong>seule</strong> solution, \(2\) : en effet \((-2)^3=-8\) et non \(8\). Et \(x^3&lt;8\) donne \(x&lt;2\), sans borne de
+l'autre côté, contrairement à \(x^2&lt;4\) (chapitre 11). Un cube peut être négatif : \(x^3=-8\) a une solution, alors que
+\(x^2=-4\) n'en a pas.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-signe"><h2 id="sec-signe"><span>3</span> <b>Signe des fonctions inverse et cube</b></h2>
+<p>Pour se constituer une « galerie » d'images mentales, voici les courbes des cinq fonctions de référence
+vues cette année, en <span class="total-croise">vert</span> là où la fonction est positive et en <span class="total-croise">rouge</span>
+là où elle est négative.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-07.svg" alt="Signes des cinq fonctions de référence par couleurs" width="384" height="103" style="--largeur-figure:384" loading="lazy"><figcaption id="fig-galerie">Figure 6 : Les fonctions de référence : en vert, positives ; en rouge, négatives.</figcaption></figure>
+</div>
+<p>Les trois premières sont positives (chapitre 11, proposition 8). Les deux dernières <strong>changent de signe</strong> en \(0\).</p>
+<section class="encadre proposition" id="prop-signe"><h3>Proposition 5 <span>(signe du cube et de l'inverse)</span></h3>
+<p>Pour tout réel \(x\), \(x^3\) a le <strong>même signe</strong> que \(x\) ; pour tout réel \(x\) non nul, \(\dfrac1x\) a le <strong>même
+signe</strong> que \(x\) :</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-08.svg" alt="Tableau de signes du cube" width="201" height="48" style="--largeur-figure:201" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/cours-09.svg" alt="Tableau de signes de l’inverse" width="200" height="58" style="--largeur-figure:200" loading="lazy"></figure>
+</div>
+</section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+<ul>
+<li>
+<p>\(x^3=x^2\times x\). Si \(x\neq0\), \(x^2&gt;0\), donc \(x^3\) a le signe de \(x\) (règle des signes) ; et \(0^3=0\).</p>
+</li>
+<li>
+<p>Pour \(x\neq0\), \(x\times\dfrac1x=1&gt;0\) : le produit de \(x\) et de \(\dfrac1x\) est positif, donc ces deux nombres
+        ont le même signe (règle des signes). De plus, \(\dfrac1x\) n'est jamais nul (proposition <a href="#prop-eqinverse">2</a>).</p>
+</li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<p>La double barre dans le tableau de signes de \(\dfrac1x\) rappelle que la fonction inverse n'est <strong>pas définie</strong>
+en \(0\) (chapitre 8, partie 5). Graphiquement, la courbe de la fonction cube et l'hyperbole sont <strong>sous</strong> l'axe
+des abscisses pour \(x&lt;0\) et <strong>au-dessus</strong> pour \(x&gt;0\) (figure <a href="#fig-galerie">6</a>).</p>
+</section>
+<section class="encadre methode" id="methode-2"><h3>Méthode<span> : étudier le signe d'un produit ou d'un quotient</span></h3>
+<p>On écrit l'expression comme un produit (ou un quotient) de facteurs dont on connaît le signe : facteurs affines
+(chapitre 7, proposition 9), \(x^2\), \(|x|\), \(\sqrt{x}\) (chapitre 11), \(x^3\), \(\dfrac1x\) (proposition <a href="#prop-signe">5</a>).
+Puis on dresse le tableau de signes et on applique la règle des signes sur chaque intervalle (chapitre 8, partie 5).
+Il est souvent plus simple de partir de la <strong>forme factorisée</strong>.</p>
+</section>
+<section class="encadre exemple" id="ex-signe"><h3>Exemple 3<span> : étudier un signe</span></h3>
+<p>Étudier le signe de :  <strong>a.</strong> \(f(x)=x^3(2x+5)\) sur \(\R\) ;  <strong>b.</strong> \(g(x)=\dfrac{2-x}{x}\) sur \(\R^*\).</p>
+</section>
+<section class="encadre redaction" id="redaction-3"><h3>Rédaction</h3>
+<p><strong>a.</strong> \(x^3\) a le signe de \(x\) ; \(2x+5\) s'annule en \(-\dfrac52\), négatif avant, positif après.<br>
+</p>
+<figure class="graphique"><img src="figures/cours-10.svg" alt="Tableau de signes de f" width="192" height="73" style="--largeur-figure:192" loading="lazy"></figure>
+<p><br>
+\(f(x)&gt;0\) sur \(\Intoo{-\infty}{-\frac52}\cup\Intoo{0}{+\infty}\),  \(f(x)&lt;0\) sur \(\Intoo{-\frac52}{0}\).</p>
+<p><strong>b.</strong> \(g(x)=\dfrac1x\times(2-x)\) ; \(2-x\) s'annule en \(2\), positif avant, négatif après (coefficient
+directeur \(-1&lt;0\)).<br>
+</p>
+<figure class="graphique"><img src="figures/cours-11.svg" alt="Tableau de signes de g" width="193" height="77" style="--largeur-figure:193" loading="lazy"></figure>
+<p><br>
+\(g(x)&gt;0\) sur \(\Intoo{0}{2}\),  \(g(x)&lt;0\) sur \(\Intoo{-\infty}{0}\cup\Intoo{2}{+\infty}\).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-variations"><h2 id="sec-variations"><span>4</span> <b>Variations de la fonction inverse</b></h2>
+<section class="encadre theoreme" id="th-inverse"><h3>Théorème 6 <span>(variations de la fonction inverse)</span></h3>
+<p>La fonction inverse est <strong>strictement décroissante</strong> sur \(\Intoo{-\infty}{0}\) et <strong>strictement
+décroissante</strong> sur \(\Intoo{0}{+\infty}\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-12.svg" alt="Tableau de variations de la fonction inverse" width="205" height="75" style="--largeur-figure:205" loading="lazy"></figure>
+</div>
+</section>
+<section class="encadre preuvet" id="preuvet-1"><h3>Preuve</h3>
+<p>Soient \(a\) et \(b\) deux réels non nuls <strong>de même signe</strong> (tous les deux dans \(\Intoo{-\infty}{0}\), ou tous les
+deux dans \(\Intoo{0}{+\infty}\)) tels que \(a&lt;b\). On compare \(\dfrac1a\) et \(\dfrac1b\) en étudiant le signe de leur
+différence :
+<div class="formule">\[\frac1b-\frac1a=\frac{a}{ab}-\frac{b}{ab}=\frac{a-b}{ab}.\]</div>
+Comme \(a&lt;b\), le numérateur \(a-b\) est strictement négatif. Comme \(a\) et \(b\) sont de même signe, le dénominateur \(ab\)
+est strictement positif. Par la règle des signes, \(\dfrac1b-\dfrac1a&lt;0\), c'est-à-dire \(\dfrac1a&gt;\dfrac1b\) : sur
+chacun des deux intervalles, la fonction inverse renverse l'ordre, elle est strictement décroissante (chapitre 5,
+définition 1).</p>
+</section>
+<p><strong>Conséquence.</strong> Deux réels non nuls <strong>de même signe</strong> sont rangés dans l'<strong>ordre contraire</strong> de leurs
+inverses :</p>
+<ul>
+<li>
+<p>si \(0&lt;a&lt;b\), alors \(\dfrac1a&gt;\dfrac1b\) ;</p>
+</li>
+<li>
+<p>si \(a&lt;b&lt;0\), alors \(\dfrac1a&gt;\dfrac1b\).</p>
+</li>
+</ul>
+<p>Par exemple, \(2&lt;4\) et \(\dfrac12&gt;\dfrac14\) ;  \(-4&lt;-2\) et \(-\dfrac14&gt;-\dfrac12\) (figure <a href="#fig-ordreinverse">7</a>).</p>
+<figure class="graphique"><img src="figures/cours-13.svg" alt="Ordre des inverses sur les deux branches de l’hyperbole" width="165" height="139" style="--largeur-figure:165" loading="lazy"><figcaption id="fig-ordreinverse">Figure 7 : Sur chaque intervalle, l'ordre est renversé.</figcaption></figure>
+<section class="encadre attention" id="attention-3"><h3>Attention<span> : pas « décroissante sur \(\R^*\) »</span></h3>
+<p>On ne dit pas que la fonction inverse est décroissante sur \(\R^*\) : \(-1&lt;1\) et pourtant
+\(\dfrac1{-1}=-1&lt;\dfrac11=1\). L'ordre n'est renversé que pour deux nombres <strong>de même signe</strong>. (\(\R^*\) n'est pas un
+intervalle : il y a un « trou » en \(0\).)</p>
+</section>
+<section class="encadre methode" id="methode-3"><h3>Méthode<span> : comparer des inverses, encadrer un inverse</span></h3>
+<ul>
+<li>
+<p>Pour comparer \(\dfrac1a\) et \(\dfrac1b\) sans calculatrice, on vérifie que \(a\) et \(b\) sont <strong>de même
+        signe</strong>, puis on renverse l'ordre.</p>
+</li>
+<li>
+<p>Pour encadrer \(\dfrac1x\) quand \(x\) est dans un intervalle qui ne contient pas \(0\), on inverse les bornes et on
+        renverse l'ordre.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-comparer"><h3>Exemple 4<span> : comparer et encadrer</span></h3>
+<p><strong>1.</strong> Comparer \(\dfrac1\pi\) et \(\dfrac1{3{,}14}\), puis \(-\dfrac17\) et \(-\dfrac16\).</p>
+<p><strong>2.</strong> Encadrer \(\dfrac1x\) lorsque :  <strong>a.</strong> \(2\leqslant x\leqslant5\)  <strong>b.</strong>
+\(-4\leqslant x\leqslant-1\).</p>
+</section>
+<section class="encadre redaction" id="redaction-4"><h3>Rédaction</h3>
+<p><strong>1.</strong> \(0&lt;3{,}14&lt;\pi\) et la fonction inverse est strictement décroissante sur \(\Intoo{0}{+\infty}\) : elle
+renverse l'ordre, donc \(\dfrac1{3{,}14}&gt;\dfrac1\pi\).</p>
+<p>\(-\dfrac17=\dfrac1{-7}\) et \(-\dfrac16=\dfrac1{-6}\). Or \(-7&lt;-6&lt;0\), et la fonction inverse renverse l'ordre sur
+\(\Intoo{-\infty}{0}\), donc \(\dfrac1{-7}&gt;\dfrac1{-6}\), c'est-à-dire \(-\dfrac17&gt;-\dfrac16\).</p>
+<p><strong>2. a.</strong> \(0&lt;2\leqslant x\leqslant5\) : l'ordre est renversé, donc \(\dfrac15\leqslant\dfrac1x\leqslant\dfrac12\).</p>
+<p><strong>b.</strong> \(-4\leqslant x\leqslant-1&lt;0\) : de même, \(\dfrac1{-1}\leqslant\dfrac1x\leqslant\dfrac1{-4}\), c'est-à-dire
+\(-1\leqslant\dfrac1x\leqslant-\dfrac14\).</p>
+</section>
+<section class="encadre attention" id="attention-4"><h3>Attention<span> : encadrer un inverse</span></h3>
+<p>Si \(-1\leqslant x\leqslant2\), on ne peut <strong>pas</strong> encadrer \(\dfrac1x\) : l'intervalle contient \(0\), où \(\dfrac1x\)
+n'existe pas, et près de \(0\), \(\dfrac1x\) devient aussi grand (ou aussi négatif) qu'on veut.</p>
+</section>
+<p>Le théorème <a href="#th-inverse">6</a> permet aussi de résoudre <strong>par le calcul</strong> les inéquations de la partie 1.</p>
+<section class="encadre exemple" id="ex-ineqcalcul"><h3>Exemple 5<span> : résoudre \(\dfrac1x&lt;4\) par le calcul</span></h3>
+<p>Résoudre dans \(\R^*\) l'inéquation \(\dfrac1x&lt;4\).</p>
+</section>
+<section class="encadre redaction" id="redaction-5"><h3>Rédaction</h3>
+<p><strong>Si \(x&lt;0\).</strong> \(\dfrac1x&lt;0&lt;4\) (proposition <a href="#prop-signe">5</a>) : tous les réels de \(\Intoo{-\infty}{0}\) sont solutions.</p>
+<p><strong>Si \(x&gt;0\).</strong> \(4=\dfrac1{1/4}\), avec \(\dfrac14&gt;0\). La fonction inverse renverse l'ordre sur \(\Intoo{0}{+\infty}\) :
+si \(x&gt;\dfrac14\), alors \(\dfrac1x&lt;4\) ; si \(0&lt;x\leqslant\dfrac14\), alors \(\dfrac1x\geqslant4\). Les solutions positives
+sont donc les réels de \(\Intoo{\frac14}{+\infty}\).</p>
+<p><strong>Conclusion.</strong> \(S=\Intoo{-\infty}{0}\cup\Intoo{\frac14}{+\infty}\), ce qu'on vérifie sur l'hyperbole avec la droite
+d'équation \(y=4\).</p>
+</section>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<p><strong>Et la fonction cube ?</strong> La proposition <a href="#prop-cube">4</a> dit que la fonction cube <strong>conserve l'ordre</strong> sur
+\(\R\) : si \(a&lt;b\), alors \(a^3&lt;b^3\). Avec le vocabulaire du chapitre 5, la fonction cube est donc <strong>strictement
+croissante</strong> sur \(\R\) (figure <a href="#fig-cube">4</a>).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-14.svg" alt="Tableau de variations de la fonction cube" width="246" height="67" style="--largeur-figure:246" loading="lazy"></figure>
+</div>
+<p>Par exemple, \(3&lt;\pi&lt;4\) donne \(27&lt;\pi^3&lt;64\),  et \(-2{,}1&lt;-2\) donne \((-2{,}1)^3&lt;(-2)^3=-8\).</p>
+</section>
+<section class="encadre methode" id="methode-4"><h3>Méthode<span> : étudier des variations en enchaînant les inégalités</span></h3>
+<p>Comme au chapitre 11 : on part de deux réels \(a&lt;b\) de l'intervalle, on reconstruit \(f(a)\) et \(f(b)\) étape par étape,
+et on note à chaque étape si l'ordre est conservé ou renversé. Nouveauté : <strong>appliquer la fonction inverse</strong> à
+deux nombres de même signe <strong>renverse</strong> l'ordre (théorème <a href="#th-inverse">6</a>) ; <strong>appliquer la fonction
+cube</strong> le <strong>conserve</strong> toujours (proposition <a href="#prop-cube">4</a>).</p>
+</section>
+<section class="encadre exemple" id="ex-variations"><h3>Exemple 6<span> : variations de \(f:x\longmapsto 2+\dfrac3{x-1}\)</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\Intoo{1}{+\infty}\) par
+<div class="formule">\[f(x)=2+\frac3{x-1}.\]</div>
+Étudier les variations de \(f\) sur \(\Intoo{1}{+\infty}\).</p>
+</section>
+<section class="encadre redaction" id="redaction-6"><h3>Rédaction</h3>
+<p>Soient \(a\) et \(b\) deux réels tels que \(1&lt;a&lt;b\).</p>
+<ul>
+<li>
+<p>On retranche \(1\) (ordre conservé) : \(0&lt;a-1&lt;b-1\).</p>
+</li>
+<li>
+<p>\(a-1\) et \(b-1\) sont strictement positifs ; la fonction inverse renverse l'ordre sur \(\Intoo{0}{+\infty}\)
+        (théorème <a href="#th-inverse">6</a>) :<br> <span>\(\dfrac1{a-1}&gt;\dfrac1{b-1}\).</span></p>
+</li>
+<li>
+<p>On multiplie par \(3&gt;0\) (ordre conservé) :<br> <span>\(\dfrac3{a-1}&gt;\dfrac3{b-1}\).</span></p>
+</li>
+<li>
+<p>On ajoute \(2\) :<br> <span>\(2+\dfrac3{a-1}&gt;2+\dfrac3{b-1}\),</span> c'est-à-dire \(f(a)&gt;f(b)\).</p>
+</li>
+</ul>
+<p>Donc \(f\) est strictement décroissante sur \(\Intoo{1}{+\infty}\).</p>
+<figure class="graphique"><img src="figures/cours-15.svg" alt="Courbe de f sur ]1 ; +∞[" width="164" height="149" style="--largeur-figure:164" loading="lazy"><figcaption id="fig-variations">Figure 8 : La courbe de \(f\) sur \(\Intoo{1}{+\infty}\).</figcaption></figure>
+</section>
+</section>
+<section class="partie " aria-labelledby="memo"><h2 id="memo"><span>5</span> <b>Mémo</b></h2>
+<div class="grille-memo">
+<section class="encadre"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>
+<p>\(\dfrac1x\) : définie sur \(\R^*\) ; courbe = hyperbole, deux branches.</p>
+</li>
+<li>
+<p>\(\dfrac1x=k\) : une solution \(\dfrac1k\) si \(k\neq0\), aucune si \(k=0\).</p>
+</li>
+<li>
+<p>\(a&lt;b\iff a^3&lt;b^3\) ;  \(x^3=k\) : toujours une seule solution.</p>
+</li>
+<li>
+<p>\(x^3\) et \(\dfrac1x\) ont le signe de \(x\).</p>
+</li>
+<li>
+<p>\(\dfrac1x\) : strictement décroissante sur \(\Intoo{-\infty}{0}\) et sur \(\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>Même signe : ordre renversé par l'inverse ; le cube conserve toujours l'ordre.</p>
+</li>
+</ul>
+</section>
+<section class="encadre"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li>
+<p><strong>Calculer</strong> \(\dfrac10\), ou mettre \(0\) dans un ensemble de solutions.</p>
+</li>
+<li>
+<p><strong>Écrire</strong> \(\dfrac1x&gt;1\iff x&lt;1\) : il faut regarder les deux branches.</p>
+</li>
+<li>
+<p><strong>Dire</strong> que l'inverse est décroissante sur \(\R^*\).</p>
+</li>
+<li>
+<p><strong>Donner deux solutions</strong> à \(x^3=8\) : \((-2)^3=-8\).</p>
+</li>
+<li>
+<p><strong>Inverser</strong> un encadrement qui contient \(0\).</p>
+</li>
+<li>
+<p><strong>Oublier</strong> la double barre en \(0\) dans un tableau.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

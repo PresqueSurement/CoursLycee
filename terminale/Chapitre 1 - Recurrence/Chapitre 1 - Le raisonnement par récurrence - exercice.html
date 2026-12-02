@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 1 - Le raisonnement par récurrence · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="recurrence.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {tex: {macros: {N: '\\mathbb{N}', R: '\\mathbb{R}', e: '\\mathrm{e}'}}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Terminale spécialité mathématiques · Chapitre 1 · <strong>Fiche d’exercices</strong></p>
+        <h1>Le raisonnement par récurrence</h1>
+      </div>
+      <img src="figures/dominos-bandeau.svg" width="170" alt="">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">2</span><span>Pour aller plus loin</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="partie fil" aria-labelledby="au-fil-du-cours"><h2 id="au-fil-du-cours"><span>1</span>Au fil du cours</h2>
+
+<article class="activite" id="activite-1" aria-labelledby="titre-activite-1">
+<h3 id="titre-activite-1"><span class="numero">Activité 1</span> Des carrés en escalier</h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=0\) et, pour tout entier naturel \(n\),</p>
+<div class="formule">\[u_{n+1}=u_n+2n+1.\]</div>
+<ol>
+<li>
+<p><strong>Calculer.</strong> Calculer \(u_1\), \(u_2\), \(u_3\), \(u_4\), \(u_5\) et \(u_6\).</p>
+</li>
+<li>
+<p><strong>Conjecturer.</strong> Que remarque-t-on ? Proposer une expression de \(u_n\) en   fonction de \(n\). Combien de termes faudrait-il calculer pour être <em>certain</em> que   cette expression est juste pour tout entier naturel \(n\) ?</p>
+</li>
+<li>
+<p><strong>Démontrer avec un dessin.</strong> Soit \(k\) un entier naturel non nul.   On assemble un carré de côté \(k\), deux bandes de longueur \(k\) et de largeur \(1\)   et un petit carré de côté \(1\) (<a href="#activite-1-figure-1">figure 1</a>).</p>
+<figure id="activite-1-figure-1"><img src="figures/carres-en-escalier.svg" width="210" alt="Un grand carré de côté k, deux bandes de longueur k et de largeur 1, et un petit carré de côté 1."><figcaption><strong>Figure 1</strong> : Un carré de côté \(k\), deux bandes et un petit carré.</figcaption></figure>
+<ol type="a">
+<li>
+<p>Quelle figure obtient-on en rapprochant les quatre pièces ?</p>
+</li>
+<li>
+<p>Soit \(k\) un entier naturel. On suppose que \(u_k=k^2\).     Démontrer qu'alors \(u_{k+1}=(k+1)^2\).</p>
+</li></ol>
+</li>
+<li>
+<p><strong>Vers un principe.</strong> On imagine une file infinie de dominos   numérotés \(0\), \(1\), \(2\), … (<a href="#activite-1-figure-2">figure 2</a>).</p>
+<figure id="activite-1-figure-2"><img src="figures/file-dominos-activite.svg" width="395" alt="Une file de dominos numérotés 0, 1, 2, 3, 4, puis k et k + 1. Une flèche relie les dominos k et k + 1."><figcaption><strong>Figure 2</strong> : Une file infinie de dominos.</figcaption></figure>
+<ol type="a">
+<li>
+<p>On sait que \(u_0=0^2\). En appliquant la question 3.b avec \(k=0\), que peut-on     affirmer ? Puis avec \(k=1\) ? Avec \(k=2\) ?</p>
+</li>
+<li>
+<p>Pourrait-on, de cette façon, atteindre \(u_{100}\) ? \(u_{1\,000\,000}\) ?     Peut-on alors affirmer que \(u_n=n^2\) pour tout entier naturel \(n\) ?</p>
+</li>
+<li>
+<p>On a en fait démontré deux choses :</p>
+<ul>
+<li>
+<p>\(u_0=0^2\) : c'est le domino \(0\) de la figure 2 qui tombe ;</p>
+</li>
+<li>
+<p>pour tout entier naturel \(k\), si \(u_k=k^2\), alors \(u_{k+1}=(k+1)^2\) :       si le domino \(k\) tombe, il fait tomber le domino \(k+1\).</p>
+</li></ul>
+<p>Expliquer pourquoi ces deux résultats suffisent pour affirmer que \(u_n=n^2\)     pour <em>tout</em> entier naturel \(n\).</p>
+</li>
+<li>
+<p>En s'inspirant de la question précédente, compléter la règle générale :     « Si une propriété est vraie pour \(n=0\), et si, dès qu'elle est vraie pour un     entier naturel \(k\), elle est aussi vraie pour …, alors elle est vraie     pour … »</p>
+</li></ol>
+</li></ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><p><strong>Parties 1 à 3</strong> : Le principe de récurrence et sa rédaction (th. 1, méthode et exemples)</p><div class="renvoi-liens"><a href="Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20cours.html#pourquoi" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a><a href="Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20cours.html#theoreme-1" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a><a href="Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20cours.html#methode-redaction" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> À l'oral</h3>
+<p>Pour chacune des propriétés \(P(n)\) ci-dessous, dire si \(P(0)\) et \(P(1)\) sont vraies. Justifier.</p>
+<ol>
+<li>
+<p>Pour \(n\in\N\), \(P(n)\) : « \(-3n+5\geqslant 0\) ».</p>
+</li>
+<li>
+<p>Pour \(n\in\N\), \(P(n)\) : « \(3^n\leqslant 2\) ».</p>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> </h3>
+<p>Soit \((u_n)\) la suite définie pour tout entier naturel \(n\) par</p>
+<div class="formule">\[u_0=2\quad\text{et}\quad u_{n+1}=2u_n-1.\]</div>
+<p>Pour tout entier naturel \(n\), on pose \(P(n)\) : « \(u_n=1+2^n\) ». Vérifier que \(P(0)\) est vraie.</p>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> Vrai ou faux ?</h3>
+<p>Pour chaque affirmation, dire si elle est vraie ou fausse. Justifier.</p>
+<ol>
+<li>
+<p>Pour démontrer qu'une propriété \(P(n)\) est vraie pour tout \(n\in\N\), il suffit de vérifier que \(P(0)\), \(P(1)\) et \(P(2)\) sont vraies.</p>
+</li>
+<li>
+<p>Si \(P(0)\) est vraie et si \(P(n)\) est héréditaire, alors \(P(n)\) est vraie pour tout \(n\in\N\).</p>
+</li>
+<li>
+<p>Si une propriété est héréditaire, alors elle est vraie pour tout \(n\in\N\).<br>   <em>Indication : on pourra penser à \(P(n)\) : « \(3^n\) est pair ».</em></p>
+</li>
+<li>
+<p>Si \(P(5)\) est vraie et si \(P(n)\) est héréditaire, alors \(P(n)\) est vraie pour tout entier \(n\geqslant5\).</p>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> QCM</h3>
+<p>Pour chaque propriété \(P(n)\), choisir la bonne écriture de \(P(p+1)\).</p>
+<ol>
+<li>
+<p>\(P(n)\) : « \(u_n=2^n+1\) ».</p>
+<ol type="a">
+<li>
+<p>\(u_p+1=2^p+1+1\)</p>
+</li>
+<li>
+<p>\(u_{p+1}=2^{p+1}+1\)</p>
+</li>
+<li>
+<p>\(u_{p+1}=2^p+2\)</p>
+</li></ol>
+</li>
+<li>
+<p>\(P(n)\) : « \(3^n\geqslant 2n+1\) ».</p>
+<ol type="a">
+<li>
+<p>\(3^{p+1}\geqslant 2p+1\)</p>
+</li>
+<li>
+<p>\(3^{p+1}\geqslant 2p+3\)</p>
+</li>
+<li>
+<p>\(3^p+1\geqslant 2p+2\)</p>
+</li></ol>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> </h3>
+<p>Soit \((u_n)\) une suite telle que, pour tout entier naturel \(n\), \(u_{n+1}=3u_n-8\). Pour tout entier naturel \(n\), on appelle \(P(n)\) la propriété « \(u_n=4\) ». L'objectif de l'exercice est de montrer que \(P(n)\) est héréditaire.</p>
+<ol>
+<li>
+<p>Soit \(p\) un entier naturel tel que \(P(p)\) est vraie. Écrire l'égalité qu'on obtient.</p>
+</li>
+<li>
+<p>Justifier qu'on doit alors montrer que \(u_{p+1}=4\). Le faire, puis conclure.</p>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> </h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=1\) et, pour tout entier naturel \(n\), \(u_{n+1}=2u_n-n+1\). Pour tout entier naturel \(n\), on note \(P(n)\) : « \(u_n\geqslant n\) ».</p>
+<ol>
+<li>
+<p>Montrer que \(P(0)\) est vraie.</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Soit \(p\) un entier naturel tel que \(P(p)\) est vraie. Écrire l'inégalité qu'on obtient.</p>
+</li>
+<li>
+<p>Écrire la propriété \(P(p+1)\).</p>
+</li>
+<li>
+<p>Montrer qu'on peut en déduire que \(P(p+1)\) est vraie.</p>
+<div class="indices"><details><summary>Indice 1 · Question 2.c</summary><div class="indice-contenu"><p>Pars de la relation qui exprime \(u_{p+1}\) en fonction de \(u_p\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>D’après 2.a, \(u_p\geqslant p\). Comme \(2&gt;0\), quel minorant obtiens-tu pour \(2u_p\) ?</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Dans \(2u_p-p+1\), remplace \(2u_p\) par ce minorant, puis réduis l’expression obtenue.</p></div></details></div></details></div></details></div>
+</li></ol>
+</li>
+<li>
+<p>Que peut-on en conclure ?</p>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> </h3>
+<p>Soit \((t_n)\) la suite définie par \(t_1=11\) et, pour tout entier naturel non nul \(n\), \(t_{n+1}=4t_n+3\). Montrer que, pour tout entier naturel non nul \(n\), \(t_n=3\times4^n-1\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Quel est le premier rang de définition de la suite ? Compare les deux membres à ce rang.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour l’hérédité, pars de \(t_{k+1}=4t_k+3\) et remplace \(t_k\) par l’expression supposée au rang \(k\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Développe sans calculer \(4^k\). Que deviennent les termes constants ? Écris \(4\cdot 4^k\) comme une seule puissance.</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> </h3>
+<p>Soit \((v_n)\) la suite définie par \(v_1=2\) et, pour tout entier naturel \(n\) non nul, \(v_{n+1}=\dfrac35v_n+2\). Montrer par récurrence que, pour tout entier naturel non nul \(n\), \(v_n\leqslant5\).</p>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> </h3>
+<p>Soit \((u_n)\) la suite définie pour tout entier naturel \(n\) par</p>
+<div class="formule">\[u_0=8\quad\text{et}\quad u_{n+1}=\frac14u_n+3.\]</div>
+<ol>
+<li>
+<p>Calculer \(u_1\).</p>
+</li>
+<li>
+<p>Montrer par récurrence que, pour tout entier naturel \(n\), \(u_{n+1}\leqslant u_n\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>La propriété à démontrer au rang \(k\) compare \(u_{k+1}\) et \(u_k\). Au rang \(0\), utilise ton calcul de la question 1.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour l’hérédité, quelles expressions la relation de suite donne-t-elle pour \(u_{k+2}\) et \(u_{k+1}\) ?</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Multiplie l’inégalité supposée \(u_{k+1}\leqslant u_k\) par \(\frac14\), puis ajoute \(3\) aux deux membres. Identifie les deux termes obtenus.</p></div></details></div></details></div></details></div>
+</li>
+<li>
+<p>En déduire le sens de variation de \((u_n)\).</p>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> </h3>
+<p>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=2x^3-2x^2+x-2\). Soit \((u_n)\) la suite définie par \(u_0=1\) et la relation \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\).</p>
+<ol>
+<li>
+<p>Déterminer \(f'(x)\) puis étudier les variations de \(f\).</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Justifier que \(u_1=-1\).</p>
+</li>
+<li>
+<p>Montrer par récurrence que, pour tout entier naturel \(n\), \(u_{n+1}\leqslant u_n\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 2.b</summary><div class="indice-contenu"><p>Au rang \(0\), compare les deux termes obtenus à partir de l’énoncé et de 2.a. Au rang \(k\), suppose \(u_{k+1}\leqslant u_k\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Quel sens de variation de \(f\) as-tu établi en question 1 ? Applique \(f\) aux deux membres de l’inégalité supposée.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Reconnais \(f(u_{k+1})\) et \(f(u_k)\) grâce à la relation de suite, puis compare les rangs avec ceux de la propriété attendue au rang \(k+1\).</p></div></details></div></details></div></details></div>
+</li>
+<li>
+<p>Conclure quant au sens de variation de la suite \((u_n)\).</p>
+</li></ol>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> </h3>
+<p>Soit \((v_n)\) la suite définie par \(v_0=-5\) et, pour tout entier naturel \(n\), \(v_{n+1}=3v_n+8\). Démontrer par récurrence que, pour tout entier naturel \(n\), \(v_n\leqslant-4\).</p>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> </h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=1\) et, pour tout entier naturel \(n\), \(u_{n+1}=3u_n+10n-5\). Démontrer que, pour tout entier naturel \(n\), \(u_n=3^n-5n\).</p>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> Divisibilité</h3>
+<p>On rappelle que si \(m\) et \(n\) sont des entiers naturels, alors \(m\) divise \(n\) si, et seulement si, il existe un entier naturel \(k\) tel que \(n=km\). Démontrer que, pour tout entier naturel \(n\) :</p>
+<ol>
+<li>
+<p>\(6\) divise \(7^n-1\) ;</p>
+</li>
+<li>
+<p>\(9\) divise \(4^n+15n-1\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Interprète l’hypothèse au rang \(k\) en écrivant \(4^k+15k-1=9m\) pour un entier naturel \(m\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Au rang \(k+1\), fais apparaître quatre fois l’expression du rang \(k\) pour traiter les puissances de \(4\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Dans \(\bigl(4^{k+1}+15(k+1)-1\bigr)-4(4^k+15k-1)\), les puissances disparaissent. Mets \(9\) en facteur dans ce qui reste et vérifie aussi que l’expression du rang \(k+1\) est positive.</p></div></details></div></details></div></details></div>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Fibonacci <span class="fusees difficile">★ difficile</span></h3>
+<p>On considère la suite de Fibonacci \((u_n)\) définie par \(u_0=0\), \(u_1=1\) et, pour tout \(n\in\N\), \(u_{n+2}=u_{n+1}+u_n\). Pour tout \(n\in\N\), on pose \(P(n)\) :</p>
+<div class="formule">\[\text{« } u_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{\!n}-\left(\frac{1-\sqrt5}2\right)^{\!n}\,\right] \text{ »}.\]</div>
+<p>Le but est de démontrer cette propriété.</p>
+<ol>
+<li>
+<p>Montrer que \(P(0)\) et \(P(1)\) sont vraies.</p>
+</li>
+<li>
+<p>Expliquer pourquoi une récurrence classique ne suffit pas pour montrer le résultat.</p>
+</li>
+<li>
+<p>On pose désormais, pour tout entier naturel \(n\), \(P(n)\) :</p>
+<div class="formule">\begin{align*}
+    &amp;\text{« } u_n=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{\!n}\!-\!\left(\frac{1-\sqrt5}2\right)^{\!n}\,\right] \text{ et}\\
+    &amp;u_{n+1}=\frac1{\sqrt5}\left[\left(\frac{1+\sqrt5}2\right)^{\!n+1}\!-\!\left(\frac{1-\sqrt5}2\right)^{\!n+1}\right]\,\text{»}.
+  \end{align*}</div>
+<p>Montrer que cette propriété est héréditaire et conclure sur la formule de la suite \((u_n)\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 3</summary><div class="indice-contenu"><p>Au rang \(k+1\), il faut deux formules. Laquelle est déjà dans l’hypothèse au rang \(k\) ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour l’autre formule, pars de \(u_{k+2}=u_{k+1}+u_k\). Note \(\alpha=\frac{1+\sqrt5}{2}\) et \(\beta=\frac{1-\sqrt5}{2}\), puis regroupe les termes de même base.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie que \(\alpha\) et \(\beta\) sont les racines de \(x^2-x-1=0\).</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Mets \(\alpha^k\) en facteur dans \(\alpha^{k+1}+\alpha^k\), et fais de même avec \(\beta\). Utilise \(x+1=x^2\) pour chacune des deux bases.</p></div></details></div></details></div></details></div></details></div>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> Vers le bac</h3>
+<p>Soit \(a\) un nombre réel fixé non nul. Le but de cet exercice est d'étudier la suite \((u_n)\) définie par \(u_0=a\) et, pour tout \(n\) de \(\N\), \(u_{n+1}=\e^{2u_n}-\e^{u_n}\). On remarquera que cette égalité peut aussi s'écrire :</p>
+<div class="formule">\[u_{n+1}=\e^{u_n}\left(\e^{u_n}-1\right).\]</div>
+<ol>
+<li>
+<p>Dans cette question, on suppose que \(a\leqslant0\).   Démontrer par récurrence que, pour tout entier naturel \(n\), \(u_n\leqslant0\).</p>
+</li>
+<li>
+<p>Soit \(g\) la fonction définie pour tout réel \(x\) par \(g(x)=\e^{2x}-\e^x-x\).</p>
+<ol type="a">
+<li>
+<p>Calculer \(g'(x)\) et prouver que, pour tout réel \(x\), \(g'(x)=\left(\e^x-1\right)\left(2\e^x+1\right)\).</p>
+</li>
+<li>
+<p>Déterminer les variations de la fonction \(g\) et donner la valeur de son minimum.</p>
+</li>
+<li>
+<p>En remarquant que \(u_{n+1}-u_n=g(u_n)\), montrer que la suite \((u_n)\) est croissante.</p>
+</li></ol>
+</li>
+<li>
+<p>Dans cette question, on suppose que \(a&gt;0\).   La suite \((u_n)\) étant croissante d'après la question précédente, on peut affirmer que, pour tout entier naturel \(n\), \(u_n\geqslant a\).</p>
+<ol type="a">
+<li>
+<p>Démontrer que, pour tout entier naturel \(n\), on a : \(u_{n+1}-u_n\geqslant g(a)\).</p>
+</li>
+<li>
+<p>Démontrer par récurrence que, pour tout entier naturel \(n\), on a : \(u_n\geqslant a+n\times g(a)\).</p>
+<div class="indices"><details><summary>Indice 1 · Question 3.b</summary><div class="indice-contenu"><p>Au rang \(0\), compare la valeur initiale à la borne proposée. Pour l’hérédité, rappelle la minoration de l’accroissement obtenue en 3.a.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris \(u_{k+1}=u_k+(u_{k+1}-u_k)\). Quels minorants as-tu pour chacun des deux termes de cette somme ?</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Additionne les deux minorants, puis regroupe les termes qui contiennent \(g(a)\).</p></div></details></div></details></div></details></div>
+</li></ol>
+</li></ol>
+</article>
+</section>
+<section class="partie plus-loin" aria-labelledby="pour-aller-plus-loin"><h2 id="pour-aller-plus-loin"><span>2</span>Pour aller plus loin <span class="fusees" role="img" aria-label="1 fusée">🚀</span></h2>
+
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Nombres de Fibonacci <span class="fusees" role="img" aria-label="1 fusée">🚀</span></h3>
+<p>On définit la suite \((u_n)\) des nombres de <strong>Fibonacci</strong> par les formules :</p>
+<div class="formule">\[u_0=0,\quad u_1=1\quad\text{et}\quad\forall n\in\N,\ u_{n+2}=u_{n+1}+u_n.\]</div>
+<ol>
+<li>
+<p>Dresser un tableau des valeurs de \(u_n\) pour \(n\) allant de \(0\) à \(10\).</p>
+</li>
+<li>
+<p>Montrer que : \(\forall n\in\N\), \(u_{n+5}=5\times u_{n+1}+3\times u_n\).</p>
+</li>
+<li>
+<p>En déduire qu'il y a une infinité de nombres de Fibonacci qui sont multiples de \(5\).</p>
+</li>
+<li>
+<p>Démontrer par récurrence les deux relations suivantes.</p>
+<div class="formule">\begin{align*}
+    &amp;\forall n\in\N,\quad \sum_{i=0}^{n}u_i^2=u_n\times u_{n+1}\\
+    &amp;\forall n\in\N,\quad u_{n+1}^2=u_n\times u_{n+2}+(-1)^n
+  \end{align*}</div>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span>  <span class="fusees" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Soit la fonction \(f\) définie sur \(\R\setminus\left\{-\frac12\right\}\) par la formule :</p>
+<div class="formule">\[f(x)=\frac1{1+2x}.\]</div>
+<p>On considère la suite \((u_n)\) définie par \(u_0=1\) et, pour tout \(n\in\N\), \(u_{n+1}=f(u_n)\).</p>
+<ol>
+<li>
+<p>Démontrer la relation</p>
+<div class="formule">\[
+    \forall n\in\N,\ u_{n+1}-\frac12=\frac1{1+2u_n}\times\left(\frac12-u_n\right).
+  \]</div>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Montrer par récurrence qu'on a</p>
+<div class="formule">\[
+      \forall n\in\N,\quad \frac13\leqslant u_n\leqslant1.
+    \]</div>
+</li>
+<li>
+<p>Déduire de la relation de la question 1 et de l’encadrement de la question 2.a l’inégalité suivante :</p>
+<div class="formule">\[
+      \forall n\in\N,\quad \left|u_{n+1}-\frac12\right|\leqslant\frac35\left|u_n-\frac12\right|.
+    \]</div>
+</li>
+<li>
+<p>Déduire de l’inégalité de la question 2.b, par récurrence, qu’on a</p>
+<div class="formule">\[\forall n\in\N,\quad \left|u_n-\frac12\right|\leqslant\left(\frac35\right)^{\!n}.\]</div>
+</li></ol>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> Une égalité fonctionnelle <span class="fusees" role="img" aria-label="1 fusée">🚀</span></h3>
+<p>Soit \(f\) une fonction définie sur \(\R\) satisfaisant</p>
+<div class="formule">\[\forall x\in\R,\quad f(2x)=f(x).\]</div>
+<p>Montrer que</p>
+<div class="formule">\[\forall x\in\R,\ \forall n\in\N,\quad f\left(\frac{x}{2^n}\right)=f(x).\]</div>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> Inégalités de Bernoulli <span class="fusees" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Soit \(a\in\R^+\).</p>
+<ol>
+<li>
+<p><em>Inégalité de Bernoulli.</em> Montrer par récurrence</p>
+<div class="formule">\[\forall n\in\N,\quad (1+a)^n\geqslant1+na.\]</div>
+</li>
+<li>
+<p><em>Inégalité de Bernoulli « améliorée ».</em> Prouver l'inégalité</p>
+<div class="formule">\[\forall n\in\N^*,\quad (1+a)^n\geqslant1+na+\frac{n(n-1)}2a^2.\]</div>
+</li>
+<li>
+<p><strong>Une application.</strong> On considère la suite \((u_n)\) définie sur \(\N^*\) par</p>
+<div class="formule">\[u_n=\frac{3n}{3^n}.\]</div>
+<p>Justifier, pour tout entier naturel \(n\) non nul, la double inégalité suivante :</p>
+<div class="formule">\[0&lt;u_n\leqslant\frac{3n}{2n^2+1}.\]</div>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Nombres de Fermat <span class="fusees" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Un nombre de Pierre de Fermat, noté \(F_n\), est défini par</p>
+<div class="formule">\[\forall n\in\N,\quad F_n=2^{2^n}+1.\]</div>
+<ol>
+<li>
+<p>Justifier que</p>
+<div class="formule">\[\forall n\in\N,\quad F_{n+1}=(F_n-1)^2+1.\]</div>
+</li>
+<li>
+<p>Montrer que</p>
+<div class="formule">\[\forall n\in\N^*,\quad F_n-2=F_0\times F_1\times\dots\times F_{n-1}=\prod_{k=0}^{n-1}F_k.\]</div>
+</li></ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Une récurrence double <span class="fusees" role="img" aria-label="1 fusée">🚀</span></h3>
+<p>Montrer que, pour tout entier naturel \(n\), il existe deux entiers naturels \(p_n\) et \(q_n\) tels que :</p>
+<div class="formule">\[\left(2+\sqrt3\right)^n=p_n+q_n\sqrt3.\]</div>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Une somme alternée <span class="fusees" role="img" aria-label="2 fusées">🚀🚀</span></h3>
+<p>Démontrer par récurrence sur \(n\) la formule suivante :</p>
+<div class="formule">\[\forall n\in\N,\quad \sum_{k=0}^{n}(n-k)^2(-1)^k=\frac12n(n+1).\]</div>
+<p><em>Indication :</em> on pourra poser</p>
+<div class="formule">\[S(n)=\sum_{k=0}^{n}(n-k)^2(-1)^k\]</div>
+<p>et écrire \(S(n)\) en extension pour trouver une relation simple entre \(S(n+1)\) et \(S(n)\).</p>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Tchebychev <span class="fusees" role="img" aria-label="3 fusées">🚀🚀🚀</span></h3>
+<p>Pour tout entier naturel \(n\), on considère les polynômes \(T_n\) définis sur \(\R\) par</p>
+<div class="formule">\begin{gather*}
+  T_0(x)=1,\quad T_1(x)=x\quad\text{et}\\
+  \forall n\geqslant1,\quad T_{n+1}(x)=2xT_n(x)-T_{n-1}(x).
+\end{gather*}</div>
+<ol>
+<li>
+<p>Pour tout réel \(x\), calculer \(T_2(x)\) puis \(T_3(x)\).</p>
+</li>
+<li>
+<p>Montrer que : \(\forall n\in\N\), \(T_n(-x)=(-1)^nT_n(x)\).   Quelle est la parité de la fonction \(T_n\) ?</p>
+</li>
+<li>
+<p>Pour tout réel \(u\in\left]1\,;+\infty\right[\), nous posons</p>
+<div class="formule">\[x=\frac12\left(u+\frac1u\right).\]</div>
+<ol type="a">
+<li>
+<p>Justifier que dans ce cas, \(x&gt;1\).</p>
+</li>
+<li>
+<p>Montrer que :</p>
+<div class="formule">\[\forall n\in\N,\quad T_n(x)=\frac12\left(u^n+\frac1{u^n}\right).\]</div>
+</li>
+<li>
+<p>En déduire que : \(\forall x\in\left]1\,;+\infty\right[\), \(T_n(x)&gt;1\).</p>
+</li></ol>
+</li></ol>
+</article>
+</section>
+    </div>
+  </div>
+  <footer><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span></footer>
+  <a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body>
+</html>

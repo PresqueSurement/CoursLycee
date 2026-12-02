@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <link rel="icon" href="data:,">
+  <title>Chapitre 9 — Géométrie plane et repérage · Cours</title>
+  
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <style>
+    .bandeau .titre {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .bandeau .titre img {max-width:22%;height:auto;border-radius:.25rem}
+    .actions .icone-nouvel-onglet {margin-inline-start:.35rem}
+    .paragraphe {display:block;height:.5rem}
+    .petites-capitales {font-variant:small-caps}
+    .formule, pre {max-width:100%;overflow-x:auto}
+    .contenu-chapitre {min-width:0;overflow-x:clip}
+    mjx-container[jax="SVG"]:not([display]) {display:inline-block;max-width:100%}
+    mjx-container[jax="SVG"]:not([display]) > svg {max-width:100%;height:auto}
+    mjx-assistive-mml {contain:strict}
+    pre {padding:.65rem;background:var(--fond);border:1px solid var(--ligne);border-radius:.35rem}
+    figure {margin:.7rem auto;text-align:center}
+    figure img {max-width:100%;height:auto;background:white;border-radius:.25rem}
+    figcaption {font-size:.9rem}
+    ol ol {list-style-type:lower-alpha}
+    .proportion {display:inline-table;vertical-align:middle;border-collapse:collapse;margin:.15rem .65rem .5rem 0}
+    .proportion caption {text-align:left;font-weight:bold}
+    .proportion td,.proportion th {border:1px solid var(--ligne);min-width:2rem;padding:.1rem .42rem;text-align:center}
+    .sommaire a.autonomie .sommaire-numero,.sommaire a.plus-loin .sommaire-numero,.sommaire a.reponses .sommaire-numero {background:var(--accent);border-color:var(--accent);color:var(--numero-sur-accent)}
+    .sommaire a:is(.autonomie,.plus-loin,.reponses) {color:var(--accent);border-color:var(--accent)}
+    @media(max-width:35rem) {.indices .indice-contenu {padding-inline:.4rem}.tasks {display:block}}
+  </style>
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {tex: {macros: {"vecteur": ["\\overrightarrow{#1}", 1], "pv": "\\:;\\,", "norme": ["\\left\\lVert #1\\right\\rVert", 1], "coord": ["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "dt": ["\\det\\left(#1,#2\\right)", 2], "vi": "\\vec{\\imath}", "vj": "\\vec{\\jmath}", "oij": "(O\\,;\\vec{\\imath},\\vec{\\jmath}\\,)", "R": "\\mathbb R", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, svg: {fontCache: 'global'}};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 9 · <strong>Cours</strong></p><h1>Géométrie plane et repérage</h1></div>
+    <img src="figures-cours/figure-00.svg" width="154" alt="Segment AB et son milieu M">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="../index.html">Seconde</a>
+    <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html">Voir les exercices</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span>Sommaire</span></summary>
+    <ol><li><a href="#sec:repere" class=""><span class="sommaire-numero">1</span><span>Repère et coordonnées d&#x27;un point</span></a></li>
+<li><a href="#sec:vecteurs" class=""><span class="sommaire-numero">2</span><span>Coordonnées d&#x27;un vecteur</span></a></li>
+<li><a href="#sec:milieu" class=""><span class="sommaire-numero">3</span><span>Coordonnées du milieu d&#x27;un segment</span></a></li>
+<li><a href="#sec:distance" class=""><span class="sommaire-numero">4</span><span>Distance entre deux points, norme d&#x27;un vecteur</span></a></li>
+<li><a href="#sec:determinant" class=""><span class="sommaire-numero">5</span><span>Déterminant et colinéarité</span></a></li>
+<li><a href="#memo" class=""><span class="sommaire-numero">6</span><span>Mémo</span></a></li></ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire"><h3>Note historique · la géométrie devient calcul</h3>
+
+  
+  <figure><img src="figures-cours/figure-01.svg" width="150" alt="Projection de M sur les deux axes"><figcaption>Un point, deux nombres.</figcaption></figure><br>
+  
+
+
+Chez les Grecs (<strong>Euclide</strong>, vers \(300\) av. J.-C.), tout se démontre par des figures, à la règle et au compas :
+même le produit de deux nombres est vu comme l&#x27;aire d&#x27;un rectangle. L&#x27;algèbre reste donc peu développée.
+Vers 1637, <strong>Pierre de Fermat</strong> et <strong>René Descartes</strong>, chacun de son côté, ont l&#x27;idée de repérer chaque
+point par <strong>deux nombres</strong>, ses <strong>coordonnées</strong> : un problème de géométrie se ramène alors à des
+<strong>calculs</strong>. Au <span class="petites-capitales">xix</span><sup>e</sup> siècle, les <strong>vecteurs</strong>, venus de la physique (forces, vitesses),
+reçoivent eux aussi des coordonnées. Aujourd&#x27;hui, un GPS repère tout point de la Terre par deux nombres :
+sa latitude et sa longitude.
+
+<span class="paragraphe"></span> Source : Wikipédia, articles «&nbsp;Coordonnées cartésiennes &nbsp;» et «&nbsp;La Géométrie &nbsp;».
+
+</section>
+
+<span class="paragraphe"></span>
+<section class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+<ul class="liste-objectifs" role="list"><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Lire et placer des points.</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Lire et tracer un vecteur.</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Coordonnées de \(\vec{u}+\vec{v}\), de \(k\vec{u}\).</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Coordonnées de \(\vecteur{AB}\).</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Coordonnées du milieu.</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Distance \(AB\), norme d&#x27;un vecteur.</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Déterminant, colinéarité.</span></li><li><span class="coche-objectif" aria-hidden="true">✓</span><span>Alignement, parallélisme.</span></li></ul>
+
+</section>
+
+<span class="paragraphe"></span>
+<section class="partie "><h2 id="sec:repere"><span>1</span> Repère et coordonnées d&#x27;un point</h2>
+
+<span class="paragraphe"></span><section class="encadre definition" id="def:repere"><h3>Définition 1 <span>(repère du plan)</span></h3>
+
+Un <strong>repère</strong> du plan est défini par trois points non alignés \(O\), \(I\) et \(J\) ; on le note \((O\pv I\pv J)\).
+<ul><li>Le point \(O\) est l&#x27;<strong>origine</strong> du repère, la droite \((OI)\) est l&#x27;<strong>axe des abscisses</strong> et la
+        droite \((OJ)\) l&#x27;<strong>axe des ordonnées</strong>.</li><li>Le repère est <strong>orthogonal</strong> si les axes sont perpendiculaires.</li><li>Il est <strong>orthonormé</strong> si, de plus, \(OI=OJ\) : cette longueur est l&#x27;<strong>unité</strong>. Autrement dit,
+        le triangle \(OIJ\) est rectangle isocèle en \(O\).</li></ul>
+</section>
+
+<span class="paragraphe"></span><section class="encadre definition" id="def:coordpoint"><h3>Définition 2 <span>(coordonnées d&#x27;un point)</span></h3>
+
+Dans un repère, chaque point \(M\) est repéré par un <strong>unique</strong> couple de réels \((x_M\pv y_M)\), appelé
+<strong>coordonnées</strong> du point \(M\). On écrit \(M(x_M\pv y_M)\) :
+<ul><li>\(x_M\) est l&#x27;<strong>abscisse</strong> de \(M\) : on la lit sur l&#x27;axe des abscisses, en suivant la parallèle à l&#x27;axe des ordonnées qui passe par \(M\) ;</li><li>\(y_M\) est l&#x27;<strong>ordonnée</strong> de \(M\) : on la lit sur l&#x27;axe des ordonnées, en suivant la parallèle à l&#x27;axe des abscisses.</li></ul>
+</section>
+
+<span class="paragraphe"></span>
+<figure><img src="figures-cours/figure-02.svg" width="225" alt="Repère orthonormé et projections de M"><figcaption><strong>Figure 1</strong> : Repère orthonormé \((O\pv I\pv J)\) : \(M(4\pv 2)\).</figcaption></figure>
+
+
+<figure><img src="figures-cours/figure-03.svg" width="216" alt="Repère orthogonal et projections de N"><figcaption><strong>Figure 2</strong> : Repère orthogonal mais pas orthonormé (\(OJ\neq OI\)) : \(N(3\pv 6)\).</figcaption></figure>
+
+
+<span class="paragraphe"></span><section class="encadre remarque"><h3>Remarque</h3>
+<ul><li>L&#x27;ordre compte : l&#x27;abscisse d&#x27;abord, l&#x27;ordonnée ensuite. Les points \((4\pv 2)\) et \((2\pv 4)\) sont différents.</li><li>Les points de l&#x27;axe des abscisses ont une ordonnée nulle, ceux de l&#x27;axe des ordonnées une abscisse nulle.
+        On a \(O(0\pv 0)\), \(I(1\pv 0)\) et \(J(0\pv 1)\).</li><li>Les calculs de longueurs (partie&nbsp;<a href="#sec:distance">4</a>) ne sont valables que dans un repère <strong>orthonormé</strong> :
+        dans un repère orthogonal, les unités des deux axes peuvent être différentes.</li></ul>
+</section>
+
+<span class="paragraphe"></span>
+</section><section class="partie "><h2 id="sec:vecteurs"><span>2</span> Coordonnées d&#x27;un vecteur</h2>
+
+<span class="paragraphe"></span><section class="encadre definition" id="def:base"><h3>Définition 3 <span>(base orthonormée)</span></h3>
+
+Soit \((O\pv I\pv J)\) un repère orthonormé. On pose \(\vi=\vecteur{OI}\) et \(\vj=\vecteur{OJ}\). Le couple de vecteurs
+\((\vi\pv\vj)\) est une <strong>base orthonormée</strong>, et le repère se note aussi \(\oij\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre proposition" id="prop:decomposition"><h3>Proposition 4 <span>(décomposition dans la base \((\vi\pv\vj)\))</span></h3>
+
+Pour tout vecteur \(\vec{u}\), il existe un <strong>unique</strong> couple de réels \((x\pv y)\) tel que
+<div class="formule">\[ \vec{u}=x\,\vi+y\,\vj. \]</div>
+En particulier, pour tout point \(M(x\pv y)\), on a \(\vecteur{OM}=x\,\vi+y\,\vj\).
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+Soit \(M\) le point tel que \(\vecteur{OM}=\vec{u}\), et \((x\pv y)\) ses coordonnées. Soient \(H(x\pv 0)\) et \(K(0\pv y)\).
+Le point \(H\) est sur l&#x27;axe des abscisses, à la distance \(|x|\) de \(O\), du côté de \(I\) si \(x&gt;0\) : donc \(\vecteur{OH}=x\,\vi\)
+(chapitre&nbsp;4, définition&nbsp;21). De même, \(\vecteur{OK}=y\,\vj\). Comme \(OHMK\) est un rectangle (donc un parallélogramme),
+la règle du parallélogramme (chapitre&nbsp;4, proposition&nbsp;18) donne
+<div class="formule">\[ \vec{u}=\vecteur{OM}=\vecteur{OH}+\vecteur{OK}=x\,\vi+y\,\vj. \]</div>
+L&#x27;unicité vient de celle des coordonnées du point \(M\). (Si \(x=0\) ou \(y=0\), le rectangle est aplati, et le résultat reste vrai.)
+</section>
+
+<span class="paragraphe"></span><section class="encadre definition" id="def:coordvecteur"><h3>Définition 5 <span>(coordonnées d&#x27;un vecteur)</span></h3>
+
+Si \(\vec{u}=x\,\vi+y\,\vj\), on dit que \(\vec{u}\) a pour <strong>coordonnées</strong> \(\coordp{x}{y}\) dans la base \((\vi\pv\vj)\).
+On écrit \(\vec{u}\coordp{x}{y}\) (en colonne, pour ne pas confondre avec un point).
+</section>
+
+<span class="paragraphe"></span>
+Concrètement, \(x\) est le <strong>déplacement horizontal</strong> (vers la droite si \(x&gt;0\), vers la gauche si \(x&lt;0\)) et \(y\) le
+<strong>déplacement vertical</strong> (vers le haut si \(y&gt;0\)) qui mènent de l&#x27;origine à l&#x27;extrémité de n&#x27;importe quel représentant.
+
+<span class="paragraphe"></span><span class="paragraphe"></span>
+Sur la figure ci-contre, \(\vec{u}=3\vi+2\vj\), donc \(\vec{u}\coordp{3}{2}\). Le vecteur \(\vecteur{OM}\) est un représentant de
+\(\vec{u}\) : le point \(M\) a les mêmes coordonnées que le vecteur, \(M(3\pv 2)\).
+On dit que \(\vecteur{OM}\) est le <strong>vecteur position</strong> du point \(M\) ; un vecteur \(\vecteur{AB}\) est aussi appelé
+<strong>vecteur déplacement</strong> de \(A\) à \(B\).
+
+
+<figure><img src="figures-cours/figure-04.svg" width="249" alt="Deux représentants du même vecteur"><figcaption><strong>Figure 3</strong> : Deux représentants de \(\vec{u}\coordp{3}{2}\).</figcaption></figure>
+
+
+<span class="paragraphe"></span><section class="encadre methode"><h3>Méthode · lire ou tracer un vecteur sur un quadrillage</h3>
+<ul><li><strong>Lire</strong> : on compte, de l&#x27;origine à l&#x27;extrémité de la flèche, le déplacement horizontal \(x\) puis le
+        déplacement vertical \(y\), avec leurs signes. Alors \(\vec{u}\coordp{x}{y}\).</li><li><strong>Tracer</strong> \(\vec{u}\coordp{x}{y}\) à partir d&#x27;un point \(A\) : on se déplace de \(x\) horizontalement, puis de \(y\)
+        verticalement ; on obtient l&#x27;extrémité \(B\), et \(\vecteur{AB}=\vec{u}\).</li></ul>
+</section>
+
+<span class="paragraphe"></span><section class="encadre proposition" id="prop:operations"><h3>Proposition 6 <span>(calculs avec les coordonnées)</span></h3>
+
+Soient \(\vec{u}\coordp{x}{y}\) et \(\vec{v}\coordp{x&#x27;}{y&#x27;}\) deux vecteurs, et \(k\) un réel.
+<ul><li>\(\vec{u}=\vec{v}\) si et seulement si \(x=x&#x27;\) et \(y=y&#x27;\) ;</li><li>le vecteur \(\vec{u}+\vec{v}\) a pour coordonnées \(\coord{x+x&#x27;}{y+y&#x27;}\) ;</li><li>le vecteur \(k\vec{u}\) a pour coordonnées \(\coord{kx}{ky}\).</li></ul>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+Le premier point vient de l&#x27;unicité dans la proposition&nbsp;<a href="#prop:decomposition">4</a>. Pour les deux autres, on calcule
+comme avec les nombres (chapitre&nbsp;4, proposition&nbsp;22) :
+<div class="formule">\[ \vec{u}+\vec{v}=x\vi+y\vj+x&#x27;\vi+y&#x27;\vj=(x+x&#x27;)\vi+(y+y&#x27;)\vj
+   \qquad\text{et}\qquad k\vec{u}=k\left(x\vi+y\vj\right)=(kx)\vi+(ky)\vj. \]</div>
+</section>
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 1 · calculer avec des coordonnées</h3>
+On donne \(\vec{u}\coordp{3}{-2}\) et \(\vec{v}\coordp{5}{2}\). Calculer les coordonnées de \(\vec{u}+\vec{v}\) et de \(3\vec{u}-2\vec{v}\).
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+\(\vec{u}+\vec{v}\coord{3+5}{-2+2}\), soit \(\vec{u}+\vec{v}\coord{8}{0}\).&emsp;
+\(3\vec{u}-2\vec{v}\coord{3\times3-2\times5}{3\times(-2)-2\times2}\), soit \(3\vec{u}-2\vec{v}\coord{-1}{-10}\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre proposition" id="prop:coordAB"><h3>Proposition 7 <span>(coordonnées du vecteur \(\vecteur{AB}\))</span></h3>
+
+Soient \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\) deux points. Le vecteur \(\vecteur{AB}\) a pour coordonnées
+<div class="formule">\[ \vecteur{AB}\coord{x_B-x_A}{y_B-y_A}. \]</div>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+D&#x27;après la relation de Chasles (chapitre&nbsp;4, proposition&nbsp;17), \(\vecteur{AB}=\vecteur{AO}+\vecteur{OB}=\vecteur{OB}-\vecteur{OA}\).
+Or \(\vecteur{OA}\coord{x_A}{y_A}\) et \(\vecteur{OB}\coord{x_B}{y_B}\) (proposition&nbsp;<a href="#prop:decomposition">4</a>), donc d&#x27;après la
+proposition&nbsp;<a href="#prop:operations">6</a>, \(\vecteur{AB}\coord{x_B-x_A}{y_B-y_A}\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 2 · coordonnées d&#x27;un vecteur défini par deux points</h3>
+
+On donne \(A(3\pv 1)\), \(B(8\pv 3)\), \(C(4\pv 3)\) et \(D(1\pv 2)\). Calculer les coordonnées de \(\vecteur{AB}\) et de
+\(\vecteur{CD}\), puis vérifier sur la figure.
+
+
+<figure><img src="figures-cours/figure-05.svg" width="229" alt="Déplacements de A à B et de C à D"></figure>
+
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+\(\vecteur{AB}\coord{8-3}{3-1}\), soit \(\vecteur{AB}\coord{5}{2}\) : de \(A\) à \(B\), on avance de \(5\) et on monte de \(2\).&emsp;
+\(\vecteur{CD}\coord{1-4}{2-3}\), soit \(\vecteur{CD}\coord{-3}{-1}\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre remarque attention"><h3>Attention · l&#x27;ordre de la soustraction !</h3>
+On calcule toujours «&nbsp;extrémité moins origine &nbsp;»: \(x_B-x_A\), et non \(x_A-x_B\) (qui donnerait les coordonnées de \(\vecteur{BA}=-\vecteur{AB}\)).
+</section>
+
+<span class="paragraphe"></span><section class="encadre methode"><h3>Méthode · trouver le quatrième sommet d&#x27;un parallélogramme</h3>
+\(ABCD\) est un parallélogramme si et seulement si \(\vecteur{AB}=\vecteur{DC}\) (chapitre&nbsp;4). On écrit les coordonnées des deux
+vecteurs, puis on traduit leur égalité par deux équations (proposition&nbsp;<a href="#prop:operations">6</a>).
+</section>
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 3 · quatrième sommet</h3>
+
+On donne \(A(1\pv 1)\), \(B(5\pv 2)\) et \(C(6\pv 5)\). Déterminer les coordonnées du point \(D\) tel que \(ABCD\) soit un parallélogramme.
+
+
+<figure><img src="figures-cours/figure-06.svg" width="158" alt="Parallélogramme ABCD"></figure>
+
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+On note \(D(x\pv y)\). On a \(\vecteur{AB}\coord{5-1}{2-1}\), soit \(\vecteur{AB}\coord{4}{1}\), et \(\vecteur{DC}\coord{6-x}{5-y}\).<br>
+\(ABCD\) est un parallélogramme si et seulement si \(\vecteur{AB}=\vecteur{DC}\), c&#x27;est-à-dire \(4=6-x\) et \(1=5-y\), soit \(x=2\) et \(y=4\).
+Donc \(D(2\pv 4)\).
+</section>
+
+<span class="paragraphe"></span>
+</section><section class="partie "><h2 id="sec:milieu"><span>3</span> Coordonnées du milieu d&#x27;un segment</h2>
+
+<span class="paragraphe"></span>Dans les parties&nbsp;<a href="#sec:milieu">3</a> et&nbsp;<a href="#sec:distance">4</a>, le plan est muni d&#x27;un repère orthonormé \(\oij\).
+
+<span class="paragraphe"></span><section class="encadre proposition" id="prop:milieu"><h3>Proposition 8 <span>(coordonnées du milieu)</span></h3>
+
+Soient \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\) deux points. Le milieu \(K\) du segment \([AB]\) a pour coordonnées
+<div class="formule">\[ K\left(\frac{x_A+x_B}{2}\pv\frac{y_A+y_B}{2}\right). \]</div>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+Admis ici : la démonstration fait l&#x27;objet de l&#x27;<a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html#exercice-52">exercice&nbsp;52</a> de la fiche (partie «&nbsp;Pour aller plus loin &nbsp;»).
+</section>
+
+<span class="paragraphe"></span>
+Le milieu est un point «&nbsp;moyen &nbsp;»: son abscisse est la <strong>moyenne</strong> des abscisses des extrémités, son ordonnée
+la moyenne de leurs ordonnées.
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 4 · calculer les coordonnées d&#x27;un milieu</h3>
+On donne \(A(2\pv 1)\) et \(B(-1\pv -3)\). Calculer les coordonnées du milieu \(K\) de \([AB]\).
+</section>
+
+
+<figure><img src="figures-cours/figure-07.svg" width="167" alt="Segment AB et milieu K"><figcaption><strong>Figure 4</strong> : \(K(0{,}5\pv -1)\) est le milieu de \([AB]\).</figcaption></figure>
+
+<section class="encadre redaction"><h3>Rédaction</h3>
+\(x_K=\dfrac{x_A+x_B}{2}=\dfrac{2+(-1)}{2}=0{,}5\) et \(y_K=\dfrac{y_A+y_B}{2}=\dfrac{1+(-3)}{2}=-1\), donc \(K(0{,}5\pv -1)\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre methode"><h3>Méthode · trouver une extrémité connaissant le milieu</h3>
+Si \(D\) est le milieu de \([BE]\) et si l&#x27;on cherche \(E\), on écrit l&#x27;égalité des coordonnées \(x_D=\dfrac{x_B+x_E}{2}\),
+\(y_D=\dfrac{y_B+y_E}{2}\), et on résout ces deux équations. C&#x27;est le cas du <strong>symétrique</strong> \(E\) de \(B\) par rapport à \(D\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 5 · symétrique d&#x27;un point</h3>
+On donne \(B(-3\pv 2)\) et \(D(1{,}5\pv 3{,}5)\). Calculer les coordonnées du point \(E\), symétrique de \(B\) par rapport à \(D\).
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+\(E\) est le symétrique de \(B\) par rapport à \(D\), donc \(D\) est le milieu de \([BE]\) (proposition&nbsp;<a href="#prop:milieu">8</a>) :
+<div class="formule">\[ \frac{-3+x_E}{2}=1{,}5 \iff -3+x_E=3 \iff x_E=6
+   \quad\text{et}\quad
+   \frac{2+y_E}{2}=3{,}5 \iff 2+y_E=7 \iff y_E=5. \]</div>
+Donc \(E(6\pv 5)\).
+</section>
+
+<span class="paragraphe"></span>
+</section><section class="partie "><h2 id="sec:distance"><span>4</span> Distance entre deux points, norme d&#x27;un vecteur</h2>
+
+<span class="paragraphe"></span>
+<section class="encadre proposition" id="prop:distance"><h3>Proposition 9 <span>(distance)</span></h3>
+
+Dans un repère <strong>orthonormé</strong>, soient \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\). Alors
+<div class="formule">\[ AB=\sqrt{\left(x_B-x_A\right)^2+\left(y_B-y_A\right)^2}. \]</div>
+</section>
+
+
+<figure><img src="figures-cours/figure-08.svg" width="184" alt="Triangle rectangle ACB et écarts de coordonnées"></figure>
+
+<section class="encadre preuvep"><h3>Preuve</h3>
+Soit \(C(x_B\pv y_A)\). Les points \(A\) et \(C\) ont la même ordonnée : ils sont sur une parallèle à l&#x27;axe des abscisses, et
+\(AC=|x_B-x_A|\). De même, \(B\) et \(C\) ont la même abscisse, et \(BC=|y_B-y_A|\).
+<ul><li>Si \(A\), \(B\), \(C\) forment un triangle, il est rectangle en \(C\) (le repère est orthonormé : ses axes sont perpendiculaires
+        et ont la même unité). D&#x27;après le théorème de Pythagore,
+        \(AB^2=AC^2+BC^2=\left(x_B-x_A\right)^2+\left(y_B-y_A\right)^2\), car le carré d&#x27;un nombre est égal au carré de sa valeur absolue.</li><li>Sinon, \(C=A\) ou \(C=B\) : par exemple, si \(C=B\), alors \(y_B-y_A=0\) et \(AB=AC=|x_B-x_A|=\sqrt{\left(x_B-x_A\right)^2}\) :
+        la formule reste vraie.</li></ul>
+Comme \(AB\geqslant0\), on en déduit \(AB=\sqrt{\left(x_B-x_A\right)^2+\left(y_B-y_A\right)^2}\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre proposition" id="prop:norme"><h3>Proposition 10 <span>(norme d&#x27;un vecteur)</span></h3>
+
+Dans une base <strong>orthonormée</strong>, la norme du vecteur \(\vec{u}\coordp{x}{y}\) est \(\norme{\vec{u}}=\sqrt{x^2+y^2}\).
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+Soit \(\vecteur{AB}\) un représentant de \(\vec{u}\) : \(x=x_B-x_A\) et \(y=y_B-y_A\) (proposition&nbsp;<a href="#prop:coordAB">7</a>). Donc
+\(\norme{\vec{u}}=AB=\sqrt{x^2+y^2}\) d&#x27;après la proposition&nbsp;<a href="#prop:distance">9</a>.
+</section>
+
+<span class="paragraphe"></span><section class="encadre remarque attention"><h3>Attention · repère orthonormé obligatoire !</h3>
+Ces deux formules utilisent le théorème de Pythagore : elles sont <strong>fausses</strong> si le repère n&#x27;est pas orthonormé.
+Et \(\sqrt{a^2+b^2}\) ne se simplifie pas en \(a+b\) : \(\sqrt{3^2+4^2}=\sqrt{25}=5\), alors que \(3+4=7\).
+</section>
+
+<span class="paragraphe"></span><section class="encadre methode"><h3>Méthode · déterminer la nature d&#x27;un triangle</h3>
+<ul><li>On calcule les <strong>carrés</strong> des trois longueurs (pas de racine carrée à manipuler), puis les longueurs si besoin.</li><li>Deux longueurs égales : le triangle est <strong>isocèle</strong>.</li><li>Le carré du plus grand côté égal à la somme des carrés des deux autres : le triangle est <strong>rectangle</strong>
+        (réciproque du théorème de Pythagore). Sinon, il n&#x27;est pas rectangle.</li></ul>
+</section>
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 6 · nature d&#x27;un triangle</h3>
+
+Dans un repère orthonormé, on donne \(A(0\pv 8)\), \(B(-3\pv 2)\) et \(C(3\pv -1)\).
+<ol><li>Calculer les longueurs \(AB\), \(AC\) et \(BC\).</li><li>Déterminer la nature du triangle \(ABC\).</li></ol>
+
+
+<figure><img src="figures-cours/figure-09.svg" width="131" alt="Triangle ABC dans un repère"></figure>
+
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<strong>1.</strong>  \(AB^2=(-3-0)^2+(2-8)^2=9+36=45\), donc \(AB=\sqrt{45}=3\sqrt5\).<br>
+\(AC^2=(3-0)^2+(-1-8)^2=9+81=90\), donc \(AC=\sqrt{90}=3\sqrt{10}\).<br>
+\(BC^2=\big(3-(-3)\big)^2+(-1-2)^2=36+9=45\), donc \(BC=\sqrt{45}=3\sqrt5\).
+
+<span class="paragraphe"></span><strong>2.</strong>  \(AB=BC\) : le triangle \(ABC\) est isocèle en \(B\). De plus, \(AB^2+BC^2=45+45=90=AC^2\) : d&#x27;après la réciproque du
+théorème de Pythagore, il est rectangle en \(B\). Le triangle \(ABC\) est <strong>rectangle isocèle</strong> en \(B\).
+</section>
+
+<span class="paragraphe"></span>
+</section><section class="partie "><h2 id="sec:determinant"><span>5</span> Déterminant et colinéarité</h2>
+
+<span class="paragraphe"></span>Le plan est muni d&#x27;une base orthonormée \((\vi\pv\vj)\). Rappel (chapitre&nbsp;4, définition&nbsp;24) : deux vecteurs non nuls \(\vec{u}\) et
+\(\vec{v}\) sont colinéaires s&#x27;il existe un réel \(k\) tel que \(\vec{v}=k\vec{u}\).
+
+<span class="paragraphe"></span><section class="encadre definition" id="def:determinant"><h3>Définition 11 <span>(déterminant de deux vecteurs)</span></h3>
+
+Le <strong>déterminant</strong> des vecteurs \(\vec{u}\coord{x}{y}\) et \(\vec{v}\coord{x&#x27;}{y&#x27;}\) est le nombre
+<div class="formule">\[ \dt{\vec{u}}{\vec{v}}=\begin{vmatrix} x &amp; x&#x27;\\ y &amp; y&#x27;\end{vmatrix}=xy&#x27;-yx&#x27;. \]</div>
+</section>
+
+<span class="paragraphe"></span><section class="encadre remarque"><h3>Remarque</h3>
+<ul><li>On écrit les deux colonnes de coordonnées côte à côte, puis on fait le «&nbsp;produit en croix &nbsp;» :
+        produit de la diagonale descendante moins produit de la diagonale montante.</li><li>L&#x27;ordre compte : \(\dt{\vec{v}}{\vec{u}}=x&#x27;y-y&#x27;x=-\dt{\vec{u}}{\vec{v}}\). Mais l&#x27;un est nul si et seulement si l&#x27;autre l&#x27;est.</li></ul>
+</section>
+
+<span class="paragraphe"></span><section class="encadre theoreme" id="th:colinearite"><h3>Théorème 12 <span>(caractérisations de la colinéarité)</span></h3>
+
+Soient \(\vec{u}\coord{x}{y}\) et \(\vec{v}\coord{x&#x27;}{y&#x27;}\) deux vecteurs <strong>non nuls</strong>. Les affirmations suivantes sont équivalentes :
+<ol><li>les vecteurs \(\vec{u}\) et \(\vec{v}\) sont colinéaires ;</li><li>leurs coordonnées sont <strong>proportionnelles</strong> : il existe un réel \(k\) tel que \(x&#x27;=kx\) et \(y&#x27;=ky\) ;</li><li>leur déterminant est nul : \(\dt{\vec{u}}{\vec{v}}=0\).</li></ol>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+<strong>1 \(\iff\) 2.</strong> Dire que \(\vec{v}=k\vec{u}\), c&#x27;est dire que \(\vec{v}\) et \(k\vec{u}\) ont les mêmes coordonnées
+(proposition&nbsp;<a href="#prop:operations">6</a>), c&#x27;est-à-dire \(x&#x27;=kx\) et \(y&#x27;=ky\).
+
+<span class="paragraphe"></span><strong>2 \(\Rightarrow\) 3.</strong> Si \(x&#x27;=kx\) et \(y&#x27;=ky\), alors \(\dt{\vec{u}}{\vec{v}}=x\times ky-y\times kx=kxy-kxy=0\).
+
+<span class="paragraphe"></span><strong>3 \(\Rightarrow\) 2.</strong> On suppose \(xy&#x27;-yx&#x27;=0\), c&#x27;est-à-dire \(xy&#x27;=yx&#x27;\). Comme \(\vec{u}\) n&#x27;est pas nul, \(x\neq0\) ou \(y\neq0\).
+<ul><li>Si \(x\neq0\), on pose \(k=\dfrac{x&#x27;}{x}\). Alors \(x&#x27;=kx\), et en divisant l&#x27;égalité \(xy&#x27;=yx&#x27;\) par \(x\) :
+        \(y&#x27;=\dfrac{yx&#x27;}{x}=y\times\dfrac{x&#x27;}{x}=ky\).</li><li>Si \(x=0\), alors \(y\neq0\) ; on pose \(k=\dfrac{y&#x27;}{y}\). Alors \(y&#x27;=ky\), et l&#x27;égalité \(xy&#x27;=yx&#x27;\) devient \(0=yx&#x27;\),
+        donc \(x&#x27;=0=k\times0=kx\).</li></ul>
+Dans les deux cas, il existe un réel \(k\) tel que \(x&#x27;=kx\) et \(y&#x27;=ky\) : les coordonnées sont proportionnelles.
+</section>
+
+<span class="paragraphe"></span><section class="encadre remarque"><h3>Remarque</h3>
+<ul><li>Si \(x\) et \(y\) ne sont pas nuls, l&#x27;affirmation 2 dit que le tableau
+        \(\begin{array}{|c|c|}\hline x &amp; x&#x27;\\\hline y &amp; y&#x27;\\\hline\end{array}\) est un tableau de proportionnalité,
+        et l&#x27;affirmation 3 que ses produits en croix sont égaux : c&#x27;est le critère vu au collège.</li><li>Le vecteur nul est colinéaire à tout vecteur, et \(\dt{\vec{0}}{\vec{v}}=0\times y&#x27;-0\times x&#x27;=0\) :
+        l&#x27;équivalence entre 1 et 3 reste donc vraie pour tous les vecteurs.</li></ul>
+</section>
+
+<span class="paragraphe"></span><section class="encadre theoreme" id="cor:alignement"><h3>Corollaire 13 <span>(alignement et parallélisme)</span></h3>
+
+<ul><li>Soient \(A\), \(B\), \(C\), \(D\) quatre points avec \(A\neq B\) et \(C\neq D\). Les droites \((AB)\) et \((CD)\) sont <strong>parallèles</strong>
+        si et seulement si \(\dt{\vecteur{AB}}{\vecteur{CD}}=0\).</li><li>Soient \(A\), \(B\), \(C\) trois points distincts. Les points \(A\), \(B\), \(C\) sont <strong>alignés</strong>
+        si et seulement si \(\dt{\vecteur{AB}}{\vecteur{AC}}=0\).</li></ul>
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+D&#x27;après le chapitre&nbsp;4 (proposition&nbsp;26), \((AB)\) et \((CD)\) sont parallèles si et seulement si \(\vecteur{AB}\) et \(\vecteur{CD}\) sont
+colinéaires, et \(A\), \(B\), \(C\) sont alignés si et seulement si \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires.
+On conclut avec le théorème&nbsp;<a href="#th:colinearite">12</a>.
+</section>
+
+<span class="paragraphe"></span><section class="encadre methode"><h3>Méthode · étudier un parallélisme ou un alignement</h3>
+<ul><li>On calcule les coordonnées des deux vecteurs (\(\vecteur{AB}\) et \(\vecteur{CD}\) pour un parallélisme,
+        \(\vecteur{AB}\) et \(\vecteur{AC}\) pour un alignement).</li><li>On calcule leur déterminant et on conclut avec le corollaire&nbsp;<a href="#cor:alignement">13</a>.</li></ul>
+</section>
+
+<span class="paragraphe"></span><section class="encadre exemple"><h3>Exemple 7 · parallèles ? alignés ?</h3>
+
+Dans un repère orthonormé, on donne \(A(-2\pv -3)\), \(B(6\pv 1)\), \(C(-4\pv 1)\), \(D(2\pv 4)\) et \(E(1{,}4\pv -1{,}25)\).
+<ol><li>Les droites \((AB)\) et \((CD)\) sont-elles parallèles ?</li><li>Les points \(A\), \(B\) et \(E\) sont-ils alignés ?</li></ol>
+
+
+<figure><img src="figures-cours/figure-10.svg" width="255" alt="Deux droites parallèles et position du point E"></figure>
+
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<strong>1.</strong>  \(\vecteur{AB}\coord{6-(-2)}{1-(-3)}\), soit \(\vecteur{AB}\coord{8}{4}\), et \(\vecteur{CD}\coord{2-(-4)}{4-1}\), soit \(\vecteur{CD}\coord{6}{3}\).<br>
+\(\dt{\vecteur{AB}}{\vecteur{CD}}=8\times3-4\times6=24-24=0\) : les vecteurs sont colinéaires, donc les droites \((AB)\) et \((CD)\) sont parallèles.
+
+<span class="paragraphe"></span><strong>2.</strong>  \(\vecteur{AE}\coord{1{,}4-(-2)}{-1{,}25-(-3)}\), soit \(\vecteur{AE}\coord{3{,}4}{1{,}75}\).<br>
+\(\dt{\vecteur{AB}}{\vecteur{AE}}=8\times1{,}75-4\times3{,}4=14-13{,}6=0{,}4\neq0\) : les vecteurs ne sont pas colinéaires, donc les points
+\(A\), \(B\) et \(E\) ne sont <strong>pas</strong> alignés.
+</section>
+
+<span class="paragraphe"></span><section class="encadre remarque attention"><h3>Attention · une figure ne prouve rien !</h3>
+Sur la figure, \(E\) semble être sur la droite \((AB)\) : il en est en réalité à peine au-dessus. Seul le calcul permet de conclure.
+</section>
+
+<span class="paragraphe"></span><section class="encadre methode"><h3>Méthode · tester un alignement en Python</h3>
+
+<pre><code>def alignes(xA, yA, xB, yB, xC, yC):
+    # coordonnées de AB et de AC
+    x, y = xB - xA, yB - yA
+    xp, yp = xC - xA, yC - yA
+    return x*yp - y*xp == 0
+
+print(alignes(-2, -3, 6, 1, 2, -1))</code></pre>
+
+
+La fonction calcule \(\dt{\vecteur{AB}}{\vecteur{AC}}\) et renvoie <code>True</code> s&#x27;il est nul, <code>False</code> sinon.
+Ici, elle affiche <code>True</code> : le point \((2\pv -1)\) est sur la droite \((AB)\) de l&#x27;exemple.<br>
+Avec des nombres décimaux, les arrondis de Python peuvent fausser le test d&#x27;égalité à \(0\) : on préfère des coordonnées entières.
+
+</section>
+
+<span class="paragraphe"></span><section class="encadre proposition" id="prop:combinaison"><h3>Proposition 14 <span>(combinaison de deux vecteurs non colinéaires)</span></h3>
+
+Soient \(\vec{u}\) et \(\vec{v}\) deux vecteurs <strong>non colinéaires</strong>. Pour tout vecteur \(\vec{w}\), il existe un
+unique couple de réels \((\alpha\pv\beta)\) tel que \(\vec{w}=\alpha\vec{u}+\beta\vec{v}\).
+</section>
+<section class="encadre preuvep"><h3>Preuve</h3>
+On note \(\vec{u}\coordp{a}{b}\), \(\vec{v}\coordp{c}{d}\) et \(\vec{w}\coordp{x}{y}\). Comme \(\vec{u}\) et \(\vec{v}\) ne sont pas colinéaires,
+aucun des deux n&#x27;est nul et \(D=\dt{\vec{u}}{\vec{v}}=ad-bc\neq0\) (théorème&nbsp;<a href="#th:colinearite">12</a>).
+
+<span class="paragraphe"></span><strong>Existence.</strong> On pose \(\alpha=\dfrac{xd-yc}{D}\) et \(\beta=\dfrac{ay-bx}{D}\). L&#x27;abscisse de \(\alpha\vec{u}+\beta\vec{v}\) est
+<div class="formule">\[ \alpha a+\beta c=\frac{a(xd-yc)+c(ay-bx)}{D}=\frac{adx-acy+acy-bcx}{D}=\frac{x(ad-bc)}{D}=x, \]</div>
+et de même son ordonnée est
+<div class="formule">\[ \alpha b+\beta d=\frac{b(xd-yc)+d(ay-bx)}{D}=\frac{bdx-bcy+ady-bdx}{D}=\frac{y(ad-bc)}{D}=y. \]</div>
+Donc \(\alpha\vec{u}+\beta\vec{v}=\vec{w}\) (proposition&nbsp;<a href="#prop:operations">6</a>).
+
+<span class="paragraphe"></span><strong>Unicité.</strong> Si \(\alpha\vec{u}+\beta\vec{v}=\alpha&#x27;\vec{u}+\beta&#x27;\vec{v}\), alors \((\alpha-\alpha&#x27;)\vec{u}=(\beta&#x27;-\beta)\vec{v}\).
+Si l&#x27;on avait \(\alpha\neq\alpha&#x27;\), on aurait \(\vec{u}=\dfrac{\beta&#x27;-\beta}{\alpha-\alpha&#x27;}\,\vec{v}\) : \(\vec{u}\) et \(\vec{v}\) seraient
+colinéaires, ce qui est faux. Donc \(\alpha=\alpha&#x27;\), puis \((\beta&#x27;-\beta)\vec{v}=\vec{0}\) avec \(\vec{v}\neq\vec{0}\), donc \(\beta=\beta&#x27;\).
+</section>
+
+<span class="paragraphe"></span>
+La base \((\vi\pv\vj)\) en est un cas particulier : \(\vi\) et \(\vj\) ne sont pas colinéaires, et \(\alpha\), \(\beta\) sont alors
+les coordonnées de \(\vec{w}\).
+
+<span class="paragraphe"></span><span class="paragraphe"></span>
+Sur la figure ci-contre, \(\vec{u}\coordp{2}{1}\), \(\vec{v}\coordp{-1}{2}\) et \(\vec{w}\coordp{3}{4}\). On trouve \(D=2\times2-1\times(-1)=5\), puis
+<div class="formule">\[ \alpha=\frac{3\times2-4\times(-1)}{5}=2 \quad\text{et}\quad \beta=\frac{2\times4-1\times3}{5}=1. \]</div>
+Donc \(\vec{w}=2\vec{u}+\vec{v}\) :
+on dispose «&nbsp;bout à bout &nbsp;» deux fois \(\vec{u}\), puis \(\vec{v}\). En pratique, on cherche \(\alpha\) et \(\beta\) en
+résolvant les deux équations \(\alpha a+\beta c=x\) et \(\alpha b+\beta d=y\) plutôt qu&#x27;en appliquant ces formules. Pour aller plus loin : exercices&nbsp;<a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html#exercice-58">58</a> et&nbsp;<a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html#exercice-59">59</a> de la fiche.
+
+
+<figure><img src="figures-cours/figure-11.svg" width="173" alt="Construction du vecteur w à partir de u et v"></figure>
+
+
+<span class="paragraphe"></span>
+</section><section class="partie "><h2 id="memo"><span>6</span> Mémo</h2><div class="grille-memo"><section class="encadre"><h3>À retenir</h3>
+<ul class="memo-retenir"><li>\(M(x\pv y)\) : abscisse, puis ordonnée.</li><li>\(\vec{u}\coordp{x}{y}\) signifie \(\vec{u}=x\vi+y\vj\).</li><li>\(\vecteur{AB}\coord{x_B-x_A}{y_B-y_A}\).</li><li>\(\vec{u}+\vec{v}\coord{x+x&#x27;}{y+y&#x27;}\) et \(k\vec{u}\coord{kx}{ky}\).</li><li>Milieu de \([AB]\) : \(\left(\dfrac{x_A+x_B}{2}\pv\dfrac{y_A+y_B}{2}\right)\).</li><li>Distance (repère orthonormé) :<br> \(AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\).</li><li>Base orthonormée : \(\norme{\vec{u}}=\sqrt{x^2+y^2}\).</li><li>\(\dt{\vec{u}}{\vec{v}}=xy&#x27;-yx&#x27;\).</li><li>\(\dt{\vec{u}}{\vec{v}}=0\) \(\iff\) \(\vec{u}\) et \(\vec{v}\) colinéaires.</li><li>Parallélisme, alignement : déterminant nul.</li></ul></section><section class="encadre"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs"><li><strong>Inverser l&#x27;ordre</strong> : \(\vecteur{AB}\), c&#x27;est «&nbsp;\(B\) moins \(A\) &nbsp;».</li><li><strong>Confondre</strong> point \((x\pv y)\) et vecteur \(\coordp{x}{y}\).</li><li><strong>Oublier les parenthèses</strong> : \(1-(-3)=4\), et non \(-2\).</li><li><strong>Simplifier</strong> \(\sqrt{a^2+b^2}\) en \(a+b\).</li><li><strong>Calculer une distance</strong> dans un repère non orthonormé.</li><li><strong>Conclure sur une figure</strong> au lieu de calculer le déterminant.</li></ul></section></div>
+
+<span class="paragraphe"></span></section>
+</div>
+</div>
+<footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

@@ -1,0 +1,33 @@
+.note-historique {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.note-historique figure { margin: 0; }
+.petites-capitales { font-variant: small-caps; }
+.objectifs { --lignes-objectifs: 3; }
+.actions .icone-nouvel-onglet { margin-inline-start: .45rem; }
+[data-page="exercices"] .niveau strong { background: #dceaff; color: #132f55; }
+.exercice h3 .numero, .activite h3 .numero { margin-inline-end: .25rem; }
+.activite h3 { color: var(--orange); }
+.fusees { color: var(--orange); }
+.tableau .pascal-terme { background: color-mix(in srgb, var(--ambre) 20%, var(--page)); }
+.tableau .pascal-somme {
+  background: color-mix(in srgb, var(--ambre) 40%, var(--page));
+  font-weight: 700;
+}
+.code-python { counter-reset: ligne-code; }
+.code-python .ligne-code { counter-increment: ligne-code; }
+.code-python .ligne-code::before {
+  content: counter(ligne-code);
+  display: inline-block;
+  width: 1.5em;
+  color: var(--bleu);
+}
+.formule { overflow-y: hidden; }
+
+@media (max-width: 38rem) {
+  .note-historique { grid-template-columns: minmax(0, 1fr); }
+}

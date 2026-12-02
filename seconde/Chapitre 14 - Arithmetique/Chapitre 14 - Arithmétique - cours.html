@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 14 — Arithmétique · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="arithmetique.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "R": "\\mathbb{R}", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 14 · <strong>Cours</strong></p><h1>Arithmétique</h1></div>
+    <img class="illustration-bandeau" src="figures/bandeau-cours.svg" width="175" alt="Douze jetons en trois rangées de quatre, puis quatre paires et un jeton isolé">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html">Voir les exercices</a>
+    <a href="../index.html">Seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg> <span>Sommaire</span></summary>
+    <ol>
+<li class=""><a href="#sec-multiples"><span class="sommaire-numero">1</span><span>Multiples et diviseurs dans \(\Z\)</span></a></li>
+<li class=""><a href="#sec-fractions"><span class="sommaire-numero">2</span><span>Fractions irréductibles</span></a></li>
+<li class=""><a href="#sec-parite"><span class="sommaire-numero">3</span><span>Nombres pairs, nombres impairs</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">4</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire"><h3>Note historique<span>: le pair et l’impair</span></h3><figure class="graphique illustration" style="--largeur-figure:87.10"><img src="figures/cailloux.svg" width="135" alt="Six cailloux en trois paires, puis sept cailloux dont un isolé"><figcaption>Des cailloux rangés deux par deux : il en reste un, ou non.</figcaption></figure>
+<p>Les <strong>pythagoriciens</strong> (<span class="petites-capitales">vi</span><sup>e</sup>–<span class="petites-capitales">v</span><sup>e</sup> siècles avant J.-C.) représentaient les nombres entiers par des <strong>cailloux</strong> (en latin <em>calculi</em>, qui a donné « calcul ») : un nombre est pair quand on peut ranger ses cailloux deux par deux. Vers 300 avant J.-C., <strong>Euclide</strong> consacre trois livres de ses <em>Éléments</em> (livres VII à IX) aux nombres entiers. On y lit qu'un nombre pair est « celui qui se partage en deux parties égales » et qu'un nombre impair est celui qui « diffère d'une unité d'un nombre pair » : c'est exactement l'écriture \(2k+1\) de ce chapitre. Euclide y démontre aussi que la somme de deux nombres pairs est paire, et bien d'autres résultats de ce genre.</p>
+<p class="source">Source : Wikipédia, articles « Éléments d'Euclide » et « Parité (arithmétique) ».</p></section>
+<section class="encadre vert objectifs" id="objectifs"><h3>Objectifs du chapitre<span></span></h3><ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>
+<p>Multiple, diviseur : écrire \(a=kb\).</p>
+</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>
+<p>Lister les diviseurs d'un entier.</p>
+</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>
+<p>Somme de deux multiples de \(a\).</p>
+</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>
+<p>Rendre une fraction irréductible.</p>
+</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>
+<p>Pair, impair : \(2k\) et \(2k+1\).</p>
+</div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div>
+<p>Carré d'un nombre impair.</p>
+</div></li>
+</ul></section><section class="partie " id="sec-multiples"><h2><span>1</span> <b>Multiples et diviseurs dans \(\Z\)</b></h2><p>Rappel (chapitre 1, définition 2) : \(\N=\{0\pv1\pv2\pv3\pv\dots\}\) est l'ensemble des <strong>entiers naturels</strong>, et \(\Z=\{\dots\pv-2\pv-1\pv0\pv1\pv2\pv\dots\}\) l'ensemble des <strong>entiers relatifs</strong>. Dans tout ce chapitre, les lettres \(a\), \(b\), \(k\), \(n\), \(p\), \(q\) désignent des entiers relatifs.</p>
+<section class="encadre definition" id="definition-1"><h3>Définition 1 <span>(multiple, diviseur)</span></h3><p>Soient \(a\) et \(b\) deux entiers relatifs. On dit que \(a\) est un <strong>multiple</strong> de \(b\) s'il existe un entier relatif \(k\) tel que</p>
+<div class="formule">\[a=k\times b.\]</div>
+<p>On dit aussi que \(b\) est un <strong>diviseur</strong> de \(a\), que \(b\) <strong>divise</strong> \(a\), ou que \(a\) est <strong>divisible</strong> par \(b\).</p></section>
+<p><strong>Exemples.</strong></p>
+<ul>
+<li>
+<p>\(12=4\times3\) : \(12\) est un multiple de \(3\) (et de \(4\)) ; \(3\) et \(4\) sont des diviseurs de \(12\).</p>
+</li>
+<li>
+<p>\(-35=(-5)\times7\) : \(-35\) est un multiple de \(7\), et \(-5\) divise \(-35\).</p>
+</li>
+<li>
+<p>Les multiples de \(7\) sont les nombres \(7k\) avec \(k\in\Z\) : \(\dots\pv-14\pv-7\pv0\pv7\pv14\pv21\pv\dots\)</p>
+</li>
+<li>
+<p>\(0=0\times b\) : \(0\) est un multiple de tout entier \(b\).</p>
+</li>
+<li>
+<p>\(b=1\times b\) : tout entier \(b\) est divisible par \(1\) et par lui-même.</p>
+</li>
+</ul>
+<p>Un diviseur positif de \(12\), c'est un côté d'un rectangle formé de \(12\) jetons (figure <a href="#figure-1">1</a> ; voir <a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html#activite-1">activité 1</a>) : \(12=1\times12=2\times6=3\times4\). Les diviseurs positifs de \(12\) sont donc \(1\), \(2\), \(3\), \(4\), \(6\) et \(12\).</p>
+<figure class="graphique illustration" id="figure-1" style="--largeur-figure:140.65"><img src="figures/rectangles.svg" width="218" alt="Douze jetons en rectangles de une ligne sur douze, deux sur six et trois sur quatre"><figcaption>Figure 1 : \(12\) jetons rangés en rectangles.</figcaption></figure>
+<section class="encadre remarque" id="diviseurs-opposes"><h3>Remarque<span></span></h3><p>Si \(a=k\times b\), alors \(a=(-k)\times(-b)\) : quand \(b\) divise \(a\), \(-b\) divise aussi \(a\). Les diviseurs de \(12\) dans \(\Z\) sont donc \(\pm1\), \(\pm2\), \(\pm3\), \(\pm4\), \(\pm6\) et \(\pm12\). Le plus souvent, on se contente de chercher les diviseurs <strong>positifs</strong>.</p></section>
+<section class="encadre methode" id="lister-diviseurs"><h3>Méthode<span>: lister les diviseurs positifs d'un entier \(n&gt;0\)</span></h3><p>On teste les entiers \(d=1\), \(2\), \(3\)… dans l'ordre. Chaque fois que \(d\) divise \(n\), on écrit \(n=d\times q\) : on obtient <strong>deux</strong> diviseurs d'un coup, \(d\) et \(q\). On s'arrête dès que \(d\) dépasse \(q\) : les diviseurs suivants ont déjà été trouvés. Les critères de divisibilité du collège font gagner du temps : un entier est divisible par \(2\) si son chiffre des unités est pair, par \(5\) s'il se termine par \(0\) ou \(5\), par \(3\) (ou par \(9\)) si la somme de ses chiffres est divisible par \(3\) (ou par \(9\)).</p></section>
+<section class="encadre exemple" id="exemple-1"><h3>Exemple 1 <span>(diviseurs de \(48\) et de \(72\))</span></h3><p>Déterminer les diviseurs positifs de \(48\), puis les diviseurs positifs communs à \(48\) et à \(72\).</p></section>
+<section class="encadre redaction"><h3>Rédaction<span></span></h3><p>On écrit \(48\) comme produit de deux entiers positifs, en faisant croître le premier facteur :</p>
+<div class="formule">\[48=1\times48=2\times24=3\times16=4\times12=6\times8\]</div>
+<p>(\(5\) et \(7\) ne divisent pas \(48\), et après \(7\), le premier facteur dépasserait le second). Les diviseurs positifs de \(48\) sont : \(1\), \(2\), \(3\), \(4\), \(6\), \(8\), \(12\), \(16\), \(24\), \(48\).</p>
+<p>De même, \(72=1\times72=2\times36=3\times24=4\times18=6\times12=8\times9\), donc les diviseurs positifs de \(72\) sont \(1\), \(2\), \(3\), \(4\), \(6\), \(8\), \(9\), \(12\), \(18\), \(24\), \(36\), \(72\). Les diviseurs positifs communs à \(48\) et à \(72\) sont : \(1\), \(2\), \(3\), \(4\), \(6\), \(8\), \(12\), \(24\). Le plus grand d'entre eux est \(24\).</p></section>
+<section class="encadre proposition" id="proposition-2"><h3>Proposition 2 <span>(somme de deux multiples)</span></h3><p>Soit \(a\) un entier relatif. La somme de deux multiples de \(a\) est un multiple de \(a\).</p></section>
+<section class="encadre preuvep"><h3>Preuve<span></span></h3><p>Soient \(m\) et \(n\) deux multiples de \(a\). Par définition, il existe deux entiers relatifs \(k\) et \(k'\) tels que \(m=k\times a\) et \(n=k'\times a\). Alors, en factorisant par \(a\) :</p>
+<div class="formule">\[m+n=k\times a+k'\times a=(k+k')\times a.\]</div>
+<p>Comme \(k+k'\) est un entier relatif, \(m+n\) est un multiple de \(a\).</p></section>
+<section class="encadre remarque" id="difference-multiples"><h3>Remarque<span></span></h3><p>La même démonstration, avec \(k-k'\), montre que la <strong>différence</strong> de deux multiples de \(a\) est aussi un multiple de \(a\) (voir <a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html#exercice-8">exercice 8</a>). Par exemple, \(91\) et \(56\) sont des multiples de \(7\), donc \(91+56=147\) et \(91-56=35\) aussi.</p></section>
+<section class="encadre methode" id="montrer-multiple"><h3>Méthode<span>: montrer qu'une expression est un multiple de \(a\)</span></h3><p>On l'écrit sous la forme \(a\times(\dots)\) en <strong>factorisant</strong> par \(a\), puis on justifie que le facteur entre parenthèses est un <strong>entier</strong>.</p></section>
+<section class="encadre exemple" id="exemple-2"><h3>Exemple 2 <span>(une expression littérale)</span></h3><p>Montrer que, pour tout entier relatif \(n\), le nombre \(6n+15\) est un multiple de \(3\).</p></section>
+<section class="encadre redaction"><h3>Rédaction<span></span></h3><p>Soit \(n\) un entier relatif. On factorise par \(3\) :</p>
+<div class="formule">\[6n+15=3\times2n+3\times5=3\times(2n+5).\]</div>
+<p>Comme \(n\) est un entier, \(2n+5\) est un entier. Donc \(6n+15\) est un multiple de \(3\).</p>
+<p><em>Autre rédaction :</em> \(6n=3\times(2n)\) et \(15=3\times5\) sont deux multiples de \(3\), donc leur somme \(6n+15\) est un multiple de \(3\) d'après la proposition <a href="#proposition-2">2</a>.</p></section>
+<section class="encadre attention" id="contre-exemple"><h3>Attention<span>: pour montrer qu'une affirmation est fausse, un contre-exemple suffit</span></h3><p>« Si un entier est divisible par \(4\) et par \(6\), alors il est divisible par \(24\) » : cette affirmation est fausse. En effet, \(12=4\times3=6\times2\) est divisible par \(4\) et par \(6\), mais \(12\) n'est pas divisible par \(24\). Ce contre-exemple suffit. En revanche, pour montrer qu'une affirmation est <strong>vraie</strong> pour tous les entiers, des exemples ne suffisent pas : il faut une démonstration, comme dans l'exemple <a href="#exemple-2">2</a>.</p></section>
+<section class="encadre remarque" id="division-euclidienne"><h3>Remarque<span></span></h3><p><strong>Rappel du collège : la division euclidienne.</strong> Diviser \(27\) par \(4\) « avec reste », c'est écrire \(27=4\times6+3\) avec un reste \(3\) compris entre \(0\) et \(4\) (exclu) : \(6\) est le <strong>quotient</strong> et \(3\) le <strong>reste</strong>. Plus généralement, pour deux entiers naturels \(a\) et \(b\) avec \(b\neq0\), on écrit \(a=b\times q+r\) avec \(q\) et \(r\) entiers naturels et \(0\leqslant r&lt;b\). Le nombre \(a\) est un multiple de \(b\) exactement quand le reste est nul. Le nombre \(b\times q\) est alors le plus grand multiple de \(b\) inférieur ou égal à \(a\) : ici, \(24\) est le plus grand multiple de \(4\) inférieur ou égal à \(27\).</p></section>
+<section class="encadre methode" id="algorithmes-python"><h3>Méthode<span>: deux algorithmes en Python</span></h3><pre><code>def est_multiple(a, b):
+    return a % b == 0
+
+def plus_grand_multiple(a, b):
+    m = 0
+    while m + a &lt;= b:
+        m = m + a
+    return m
+
+print(est_multiple(147, 7))
+print(plus_grand_multiple(4, 27))</code></pre>
+<p><code>a % b</code> est le reste de la division euclidienne de <code>a</code> par <code>b</code> (et <code>a // b</code> le quotient). La fonction <code>est_multiple(a, b)</code> renvoie <code>True</code> si <code>a</code> est un multiple de <code>b</code>, <code>False</code> sinon (\(b\neq0\)).</p>
+<p><code>plus_grand_multiple(a, b)</code> part de \(0\) et ajoute <code>a</code> tant qu'on ne dépasse pas <code>b</code> (entiers naturels, \(a\neq0\)) : elle renvoie le plus grand multiple de <code>a</code> inférieur ou égal à <code>b</code>. Le programme affiche <code>True</code> puis <code>24</code>.</p></section></section>
+<section class="partie " id="sec-fractions"><h2><span>2</span> <b>Fractions irréductibles</b></h2><p>On sait depuis le collège qu'on ne change pas une fraction en multipliant ou en divisant son numérateur et son dénominateur par un même nombre non nul : \(\dfrac{a\times k}{b\times k}=\dfrac ab\). Simplifier une fraction, c'est diviser son numérateur et son dénominateur par un <strong>diviseur commun</strong>.</p>
+<section class="encadre definition" id="definition-3"><h3>Définition 3 <span>(fraction irréductible)</span></h3><p>Soient \(a\) et \(b\) deux entiers, avec \(b\neq0\). La fraction \(\dfrac ab\) est <strong>irréductible</strong> si le seul diviseur positif commun à \(a\) et à \(b\) est \(1\) : on ne peut plus la simplifier.</p></section>
+<p><strong>Exemples.</strong> \(\dfrac23\) est irréductible : les diviseurs positifs de \(2\) sont \(1\) et \(2\), et \(2\) ne divise pas \(3\). En revanche, \(\dfrac{15}{21}\) n'est pas irréductible : \(3\) divise \(15\) et \(21\), et \(\dfrac{15}{21}=\dfrac{3\times5}{3\times7}=\dfrac57\).</p>
+<section class="encadre methode" id="simplifier-fraction"><h3>Méthode<span>: écrire une fraction sous forme irréductible</span></h3><ul>
+<li>
+<p>On simplifie par un diviseur commun au numérateur et au dénominateur (critères de divisibilité), puis on recommence tant que c'est possible.</p>
+</li>
+<li>
+<p>Pour aller plus vite, on simplifie directement par le <strong>plus grand diviseur positif commun</strong>, trouvé en listant les diviseurs (exemple <a href="#exemple-1">1</a>).</p>
+</li>
+<li>
+<p>On termine en vérifiant que le seul diviseur positif commun restant est \(1\).</p>
+</li>
+</ul></section>
+<section class="encadre exemple" id="exemple-3"><h3>Exemple 3 <span>(simplifier \(\tfrac{84}{126}\))</span></h3><p>Écrire \(\dfrac{84}{126}\) sous forme irréductible.</p></section>
+<section class="encadre redaction"><h3>Rédaction<span></span></h3><p>\(84\) et \(126\) sont pairs : \(\dfrac{84}{126}=\dfrac{42}{63}\). La somme des chiffres de \(42\) est \(6\), celle de \(63\) est \(9\) : ils sont divisibles par \(3\), et \(\dfrac{42}{63}=\dfrac{14}{21}\). Enfin, \(14=7\times2\) et \(21=7\times3\) : \(\dfrac{14}{21}=\dfrac23\). Les diviseurs positifs de \(2\) sont \(1\) et \(2\), et \(2\) ne divise pas \(3\) : la fraction \(\dfrac23\) est irréductible. Donc</p>
+<div class="formule">\[\frac{84}{126}=\frac23.\]</div>
+<p><em>En une seule étape :</em> \(42\) est le plus grand diviseur positif commun à \(84\) et à \(126\), et \(\dfrac{84}{126}=\dfrac{2\times42}{3\times42}=\dfrac23\).</p></section>
+<section class="encadre methode" id="denominateur-commun"><h3>Méthode<span>: réduire au plus petit dénominateur commun</span></h3><p>Pour réduire des fractions au même dénominateur, on choisit le <strong>plus petit multiple commun positif</strong> des dénominateurs : on écrit les multiples du plus grand dénominateur jusqu'à en trouver un qui est aussi multiple des autres. Les calculs restent plus simples ; à la fin, on vérifie que le résultat est irréductible.</p></section>
+<section class="encadre exemple" id="exemple-4"><h3>Exemple 4 <span>(calculer \(\tfrac5{12}+\tfrac7{18}\))</span></h3><p>Calculer \(\dfrac5{12}+\dfrac7{18}\) et donner le résultat sous forme irréductible.</p></section>
+<section class="encadre redaction"><h3>Rédaction<span></span></h3><p>Les multiples positifs de \(18\) sont \(18\), \(36\), \(54\)… ; \(18\) n'est pas un multiple de \(12\), mais \(36=12\times3\) l'est. Le plus petit multiple commun positif de \(12\) et \(18\) est \(36\) :</p>
+<div class="formule">\[\frac5{12}+\frac7{18}=\frac{5\times3}{12\times3}+\frac{7\times2}{18\times2}=\frac{15}{36}+\frac{14}{36}
+   =\frac{29}{36}.\]</div>
+<p>Les diviseurs positifs de \(29\) sont \(1\) et \(29\), et \(29\) ne divise pas \(36\) : \(\dfrac{29}{36}\) est irréductible.</p></section>
+<section class="encadre attention" id="simplifier-somme"><h3>Attention<span>: on ne simplifie pas une somme</span></h3><p>\(\dfrac{3+5}{3+7}\neq\dfrac57\) : on ne peut simplifier que par un <strong>facteur</strong> commun au numérateur et au dénominateur. Ici, \(\dfrac{3+5}{3+7}=\dfrac8{10}=\dfrac45\).</p></section></section>
+<section class="partie " id="sec-parite"><h2><span>3</span> <b>Nombres pairs, nombres impairs</b></h2><section class="encadre definition" id="definition-4"><h3>Définition 4 <span>(nombre pair, nombre impair)</span></h3><p>Soit \(n\) un entier relatif.</p>
+<ul>
+<li>
+<p>\(n\) est <strong>pair</strong> s'il est un multiple de \(2\) : il existe un entier relatif \(k\) tel que \(n=2k\).</p>
+</li>
+<li>
+<p>\(n\) est <strong>impair</strong> s'il n'est pas pair. Il existe alors un entier relatif \(k\) tel que \(n=2k+1\).</p>
+</li>
+</ul></section>
+<p>Dans la division euclidienne par \(2\), le reste vaut \(0\) ou \(1\) : tout entier est soit pair (\(n=2k\)), soit impair (\(n=2k+1\)), jamais les deux. Avec des jetons rangés deux par deux, il n'en reste aucun, ou il en reste un seul (figure <a href="#figure-2">2</a>).</p>
+<p><strong>Exemples.</strong> \(38=2\times19\) est pair. \(47=2\times23+1\) est impair. \(-5=2\times(-3)+1\) est impair. \(0=2\times0\) est pair.</p>
+<figure class="graphique illustration" id="figure-2" style="--largeur-figure:106.45"><img src="figures/parite.svg" width="165" alt="Huit jetons en quatre paires, puis neuf jetons dont un isolé"><figcaption>Figure 2 : Un nombre pair, un nombre impair.</figcaption></figure>
+<section class="encadre attention" id="parametre-entier"><h3>Attention<span>: l'entier \(k\) doit être un entier</span></h3><p>\(5=2\times2{,}5\) ne prouve pas que \(5\) est pair : \(2{,}5\) n'est pas un entier. Dans \(n=2k\) ou \(n=2k+1\), on vérifie toujours que \(k\) est un <strong>entier</strong>.</p></section>
+<section class="encadre proposition" id="proposition-5"><h3>Proposition 5 <span>(parité d'une somme)</span></h3><ul>
+<li>
+<p>La somme de deux nombres pairs est paire.</p>
+</li>
+<li>
+<p>La somme de deux nombres impairs est paire.</p>
+</li>
+<li>
+<p>La somme d'un nombre pair et d'un nombre impair est impaire.</p>
+</li>
+</ul></section>
+<section class="encadre preuvep"><h3>Preuve<span></span></h3><p>Soient \(k\) et \(q\) deux entiers relatifs.</p>
+<ul>
+<li>
+<p>Deux pairs : \(2k+2q=2(k+q)\), et \(k+q\) est un entier : la somme est paire (c'est aussi la proposition <a href="#proposition-2">2</a> avec \(a=2\)).</p>
+</li>
+<li>
+<p>Deux impairs : \((2k+1)+(2q+1)=2k+2q+2=2(k+q+1)\), et \(k+q+1\) est un entier : la somme est paire.</p>
+</li>
+<li>
+<p>Un pair et un impair : \(2k+(2q+1)=2(k+q)+1\), et \(k+q\) est un entier : la somme est impaire.</p>
+</li>
+</ul></section>
+<p>Avec les jetons : quand on réunit deux nombres impairs, les deux jetons isolés forment une nouvelle paire (figure <a href="#figure-3">3</a>).</p>
+<figure class="graphique illustration" id="figure-3" style="--largeur-figure:87.10"><img src="figures/somme-impairs.svg" width="135" alt="Deux paires et un jeton orange, plus trois paires et un jeton orange"><figcaption>Figure 3 : \(5+7=12\) : les deux jetons orange s'associent.</figcaption></figure>
+<section class="encadre methode" id="determiner-parite"><h3>Méthode<span>: déterminer la parité d'une expression</span></h3><p>On l'écrit sous la forme \(2\times(\dots)\) (elle est paire) ou \(2\times(\dots)+1\) (elle est impaire), en justifiant que le nombre entre parenthèses est un <strong>entier</strong>. Quand cela ne marche pas directement, on peut raisonner par <strong>disjonction de cas</strong> : \(n\) pair, puis \(n\) impair.</p></section>
+<section class="encadre exemple" id="exemple-5"><h3>Exemple 5 <span>(parité d'expressions)</span></h3><p>Soit \(n\) un entier relatif. Déterminer la parité de :   <strong>a.</strong> \(4n+6\)   <strong>b.</strong> \(4n+3\)   <strong>c.</strong> \(n(n+1)\).</p></section>
+<section class="encadre redaction"><h3>Rédaction<span></span></h3><p><strong>a.</strong> \(4n+6=2(2n+3)\) et \(2n+3\) est un entier : \(4n+6\) est pair.</p>
+<p><strong>b.</strong> \(4n+3=4n+2+1=2(2n+1)+1\) et \(2n+1\) est un entier : \(4n+3\) est impair.</p>
+<p><strong>c.</strong> On raisonne par disjonction de cas.</p>
+<ul>
+<li>
+<p>Si \(n\) est pair, il existe un entier \(k\) tel que \(n=2k\), et \(n(n+1)=2k(2k+1)=2\times\big(k(2k+1)\big)\) : c'est un nombre pair, car \(k(2k+1)\) est un entier.</p>
+</li>
+<li>
+<p>Si \(n\) est impair, il existe un entier \(k\) tel que \(n=2k+1\). Alors \(n+1=2k+2=2(k+1)\) et \(n(n+1)=(2k+1)\times2(k+1)=2\times\big((2k+1)(k+1)\big)\) : c'est un nombre pair.</p>
+</li>
+</ul>
+<p>Dans les deux cas, \(n(n+1)\) est pair : le produit de deux entiers consécutifs est toujours pair. La parité d'un produit est étudiée à l'<a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html#exercice-17">exercice 17</a>.</p></section>
+<section class="encadre proposition" id="proposition-6"><h3>Proposition 6 <span>(carré d'un nombre impair)</span></h3><p>Le carré d'un nombre impair est impair.</p></section>
+<section class="encadre preuvep"><h3>Preuve<span></span></h3><p>Soit \(n\) un nombre impair : il existe un entier relatif \(k\) tel que \(n=2k+1\). Alors, avec l'identité remarquable \((a+b)^2=a^2+2ab+b^2\) :</p>
+<div class="formule">\[n^2=(2k+1)^2=4k^2+4k+1=2\left(2k^2+2k\right)+1.\]</div>
+<p>Comme \(2k^2+2k\) est un entier, \(n^2\) est impair.</p></section>
+<section class="encadre remarque" id="parite-carre"><h3>Remarque<span></span></h3><p>Cette proposition a déjà été démontrée au chapitre 1 (proposition 9). De même, le carré d'un nombre pair est pair : si \(n=2k\), alors \(n^2=4k^2=2\times\left(2k^2\right)\). Un entier et son carré ont donc toujours la même parité. C'est ce qui a permis, au chapitre 1, de montrer que si \(n^2\) est pair, alors \(n\) est pair (corollaire 10), puis que \(\sqrt2\) est irrationnel (théorème 11).</p></section></section>
+<section class="partie " id="memo"><h2><span>4</span> <b>Mémo</b></h2><div class="grille-memo"><section class="encadre vert"><h3>À retenir</h3><ul class="memo-retenir">
+<li>
+<p>\(a\) multiple de \(b\) : \(a=k\times b\), \(k\) <strong>entier</strong>.</p>
+</li>
+<li>
+<p>\(b\) divise \(a\) : \(a\) est un multiple de \(b\).</p>
+</li>
+<li>
+<p>Diviseurs : par paires, \(n=d\times q\).</p>
+</li>
+<li>
+<p>Multiple de \(a\) \(+\) multiple de \(a\) : multiple de \(a\).</p>
+</li>
+<li>
+<p>Irréductible : \(1\) seul diviseur positif commun.</p>
+</li>
+<li>
+<p>Pair : \(2k\) ; impair : \(2k+1\) (\(k\) entier).</p>
+</li>
+<li>
+<p>Impair \(+\) impair : pair.</p>
+</li>
+<li>
+<p>Carré d'un impair : impair.</p>
+</li>
+</ul></section><section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li>
+<p><strong>Oublier</strong> de dire que \(k\) est un entier.</p>
+</li>
+<li>
+<p><strong>Confondre</strong> « \(3\) divise \(12\) » et « \(12\) divise \(3\) ».</p>
+</li>
+<li>
+<p><strong>Croire</strong> qu'un exemple démontre une propriété générale.</p>
+</li>
+<li>
+<p><strong>Simplifier</strong> une somme : \(\dfrac{3+5}{3+7}\neq\dfrac57\).</p>
+</li>
+<li>
+<p><strong>Oublier</strong> de vérifier que la fraction finale est irréductible.</p>
+</li>
+<li>
+<p><strong>Écrire</strong> \(n=2k+1\) et \(m=2k+1\) pour deux impairs différents.</p>
+</li>
+</ul></section></div></section>
+
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

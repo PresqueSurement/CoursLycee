@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 2 - Combinatoire et dénombrement · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="denombrement.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {tex: {tags: 'none', macros: {
+      Card: '\\text{Card}', Parties: ['\\mathscr{P}(#1)', 1],
+      Intfo: ['\\left[#1\\,;\\,#2\\right[', 2], np: ['#1', 1], mbox: ['\\text{#1}', 1]
+    }}, svg: {fontCache: 'global'}};
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Terminale spécialité mathématiques · Chapitre 2 · <strong>Fiche d’exercices</strong></p>
+        <h1>Combinatoire et dénombrement</h1>
+      </div>
+      <img src="figures/bandeau.svg" width="170" alt="">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">2</span><span>Pour aller plus loin</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="partie fil" aria-labelledby="au-fil-du-cours"><h2 id="au-fil-du-cours"><span>1</span>Au fil du cours</h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Gare au tricheur !</h3>
+<ol>
+<li>
+<p>Gwladys et Thibault jouent une partie d'un jeu composé de deux manches. Dans chacune d'elles, soit Gwladys gagne (G), soit elle perd (P), soit il y a match nul (N). On note alors \(E\) l'ensemble des possibilités pour Gwladys à la fin de chaque manche : \(E=\{G,P,N\}\).</p>
+<p>On liste dans l'ordre les résultats des deux manches pour Gwladys. Par exemple, la liste \((G,P)\) signifie que Gwladys a gagné la première manche et a perdu la deuxième. On appelle cela un 2-uplet, ou couple, de \(E\).</p>
+<p>À l'aide éventuellement d'un arbre de choix, lister tous les couples de \(E\), c'est-à-dire toutes les listes de résultats possibles pour Gwladys. Combien y en a-t-il ?</p>
+</li>
+<li>
+<p>Gwladys et Thibault décident de jouer trois parties. Le gagnant d'une partie est celui qui a remporté le plus de manches. En cas d'égalité à la fin d'une partie, on tire au sort pour désigner le gagnant. À la fin d'une partie, soit Gwladys la remporte (R), soit elle est vaincue (V). Soit alors \(F=\{R,V\}\) l'ensemble des résultats de Gwladys pour une partie. La liste \((R,R,V)\) signifie par exemple que Gwladys a remporté les deux premières parties et a perdu la dernière.</p>
+<ol type="a">
+<li>
+<p>Sans détailler toutes les listes possibles, expliquer pourquoi il y a 8 résultats différents possibles pour Gwladys à la fin des trois parties.</p>
+</li>
+<li>
+<p>Vérifier ce dénombrement en listant tous les résultats possibles. <em>On pourra s'aider si besoin d'un tableau ou d'un arbre de choix.</em></p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><p><strong>Partie 1</strong> : Principe additif, principe multiplicatif (déf. 1 à prop. 8)</p><div class="renvoi-liens"><a href="Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html#definition-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> À l'oral</h3>
+<p>Soit \(E\) et \(F\) deux ensembles disjoints, composés respectivement de 4 et 5 éléments. Calculer le nombre d'éléments de \(E\cup F\), \(E\times F\), \(E^2\) et \(F^3\).</p>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> Vrai ou faux</h3>
+<p>Au cours d'un match de football opposant deux équipes de 11 joueurs, chaque équipe élit un capitaine. Un binôme de capitaines est formé de deux capitaines, chacun issu d'une équipe différente. Dire si l'affirmation suivante est vraie ou fausse, puis justifier : « Il y a 22 binômes de capitaines possibles. »</p>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> Vrai ou faux</h3>
+<p>Soit \(E=\{a,b,c\}\) un ensemble. Indiquer si les affirmations sont vraies ou fausses, puis justifier.</p>
+<ol>
+<li>
+<p>\((a,c)\) est un 2-uplet de \(E\).</p>
+</li>
+<li>
+<p>\((b,c,a)\) est un 3-uplet de \(E\).</p>
+</li>
+<li>
+<p>\((c,b,c,a)\) est un 4-uplet d'éléments distincts de \(E\).</p>
+</li>
+<li>
+<p>\((a,c,d)\) est un 3-uplet de \(E\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Soit \(E=\{0\,;1\}\).</p>
+<ol>
+<li>
+<p>La liste ordonnée \((0,0,1)\) est un \(k\)-uplet de \(E\). Que vaut \(k\) ?</p>
+</li>
+<li>
+<p>Donner tous les 3-uplets (ou triplets) de \(E\). Combien y en a-t-il ?</p>
+</li>
+<li>
+<p>Vérifier la cohérence du résultat précédent avec la formule du cours permettant de dénombrer les \(k\)-uplets d'un ensemble à \(n\) éléments.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>Soit \(E=\{p,i,3,1,4\}\). Déterminer le nombre de 4-uplets de \(E\).</p>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>Soit \(E=\{e_1,e_2,e_3,e_4,e_5,e_6\}\) un ensemble à 6 éléments.</p>
+<ol>
+<li>
+<p>Expliquer pourquoi le nombre de 3-uplets d'éléments distincts de \(E\) est égal à \(6\times5\times4\).</p>
+</li>
+<li>
+<p>Combien y a-t-il de 4-uplets d'éléments distincts de \(E\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+<ol>
+<li>
+<p>Soit \(E=\{a,b,c,d,e\}\) et \(F=\{1,2,3\}\) deux ensembles. Déterminer le nombre d'éléments de \(E\cup F\) puis de \(E\times F\).</p>
+</li>
+<li>
+<p>Pour aller de Paris à Marseille, Paul souhaite passer par Lyon. Entre Paris et Lyon, il a le choix entre deux parcours qui utilisent l'autoroute et trois parcours qui n'utilisent pas l'autoroute. Entre Lyon et Marseille, il a deux parcours possibles (uniquement avec des portions d'autoroute). Combien de parcours différents allant de Paris à Marseille Paul peut-il alors emprunter ?</p><div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Découpe le trajet en deux tronçons qui se rejoignent à Lyon.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Sur le premier tronçon, les parcours avec autoroute et les parcours sans autoroute forment deux groupes disjoints. Utilise le principe additif.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour chaque parcours de Paris à Lyon, combien de parcours de Lyon à Marseille peux-tu lui associer ? Applique le principe multiplicatif.</p></div></details></div></details></div></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>Soit \(E=\{a,b,1,2\}\).</p>
+<ol>
+<li>
+<p>Combien y a-t-il de 5-uplets de \(E\) ?</p>
+</li>
+<li>
+<p>Combien y a-t-il de 5-uplets de \(E\) commençant par \(b\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> Code PIN</h3>
+<p>Un code PIN de smartphone est un code confidentiel composé de 4 chiffres.</p>
+<ol>
+<li>
+<p>Combien y a-t-il de codes PIN différents ?</p>
+</li>
+<li>
+<p>Combien y a-t-il de codes PIN commençant par le chiffre 3 ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> Vrai ou faux</h3>
+<p>Dans une bibliothèque, il y a 5 livres de Victor Hugo, 7 livres d'Honoré de Balzac et 6 livres d'Émile Zola. Indiquer si les affirmations sont vraies ou fausses, puis justifier.</p>
+<ol>
+<li>
+<p>Pauline choisit un livre. Elle a 35 possibilités pour choisir un livre de Hugo ou un livre de Balzac.</p>
+</li>
+<li>
+<p>Pauline choisit un livre de Hugo, puis de Balzac, puis de Zola. Elle a 210 choix possibles.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>Pour consulter son compte en banque sur internet, Amine doit créer un code de 6 chiffres.</p>
+<ol>
+<li>
+<p>Combien de possibilités a-t-il ?</p>
+</li>
+<li>
+<p>Après une mise à jour, la banque en ligne lui demande de changer de code : celui-ci ne peut pas contenir deux fois le même chiffre. Combien de possibilités a alors Amine pour créer son nouveau code ?</p><div class="indices"><details><summary>Indice 1 · Question 2</summary><div class="indice-contenu"><p>Représente le code par six cases, comme à la question 1.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Un chiffre déjà placé devient indisponible pour les cases suivantes. Le chiffre zéro peut aussi occuper la première case.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Après les dix choix de la première case, il en reste neuf pour la deuxième, puis huit pour la troisième. Poursuis le produit jusqu’à la sixième case.</p></div></details></div></details></div></details></div>
+</li>
+</ol>
+</article>
+<article class="activite" id="activite-2"><h3><span class="numero">Activité 2</span> Dénombrer des classements</h3>
+<p>Le premier tour de la Coupe du monde féminine est organisé en six groupes de quatre équipes. Chaque équipe affronte les trois autres une seule fois. À la fin de tous les matchs, les deux premières équipes de chaque groupe sont qualifiées pour le deuxième tour. Le classement est important, car la 1<sup>re</sup> équipe d'un groupe affronte la 2<sup>e</sup> équipe d'un autre groupe.</p>
+<p>La France (F) est dans le même groupe que le Nigéria (Ni), la Norvège (No) et la Corée du Sud (C). Soit \(E=\{F,\mathrm{Ni},\mathrm{No},C\}\) l'ensemble de ces quatre équipes.</p>
+<ol>
+<li>
+<p>On décide que le couple \((F,C)\) signifie que la France finit première du groupe et que la Corée du Sud termine deuxième du groupe.</p>
+<ol type="a">
+<li>
+<p>À l'aide d'un tableau à double entrée ou d'un arbre de choix, lister les couples possibles d'équipes qualifiées pour le deuxième tour. Combien y en a-t-il ?</p>
+</li>
+<li>
+<p>Expliquer par quel calcul on peut retrouver ce résultat.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Un classement des quatre équipes est une permutation de \(E\), c'est-à-dire une liste composée de tous les éléments de \(E\), sans répétition possible. Par exemple, la liste \((F,\mathrm{No},\mathrm{Ni},C)\) signifie que la France finit 1<sup>re</sup>, la Norvège 2<sup>e</sup>, le Nigéria 3<sup>e</sup> et la Corée du Sud 4<sup>e</sup>.</p>
+<ol type="a">
+<li>
+<p>En s'inspirant de la question précédente, déterminer le nombre de classements possibles du groupe contenant ces quatre équipes, sans les lister. On note ce nombre \(4\,!\), qui se lit « factorielle 4 ».</p>
+</li>
+<li>
+<p>Sur le même principe, donner la valeur de \(5\,!\) et \(6\,!\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><p><strong>Partie 2</strong> : \(k\)-uplets d'éléments distincts et permutations (déf. 9 à prop. 14)</p><div class="renvoi-liens"><a href="Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html#definition-9" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a></div></aside>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+<p>Soit \(E=\{0,1,2\}\).</p>
+<ol>
+<li>
+<p>Quelle valeur doit-on donner à \(k\) pour qu'une permutation de \(E\) soit un \(k\)-uplet d'éléments distincts de \(E\) ?</p>
+</li>
+<li>
+<p>Lister toutes les permutations de \(E\). Combien y en a-t-il ?</p>
+</li>
+<li>
+<p>Quelle formule du cours permet d'obtenir le résultat précédent ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> À l'oral</h3>
+<p>Soit \(E=\{e,f,g,h\}\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Expliquer pourquoi \((e,g,f,e)\) n'est pas une permutation de \(E\).</p>
+</li>
+<li>
+<p>Expliquer pourquoi \((e,g,f)\) n'est pas une permutation de \(E\).</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Expliquer pourquoi le nombre de permutations de \(E\) est \(4\times3\times2\times1\).</p>
+</li>
+<li>
+<p>Comment note-t-on ce nombre ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+<ol>
+<li>
+<p>Soit \(E\) un ensemble à 9 éléments. Combien y a-t-il de 4-uplets d'éléments distincts de \(E\) ?</p>
+</li>
+<li>
+<p>Sven doit créer un code de sécurité composé de 6 chiffres sur son smartphone. Il décide de ne jamais utiliser deux fois le même chiffre et de ne jamais utiliser le chiffre 0.</p>
+<ol type="a">
+<li>
+<p>Combien de codes peut-il alors créer ?</p>
+</li>
+<li>
+<p>Jérémy a vu son ami taper 5 comme dernier chiffre. Combien de codes différents sont alors possibles s'il veut utiliser son code ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> Tournoi de danse</h3>
+<p>Lors d'un tournoi de danse opposant 10 couples, les 5 premiers couples remportent un prix différent selon le rang.</p>
+<ol>
+<li>
+<p>Déterminer le nombre de façons d'attribuer les 5 prix différents.</p>
+</li>
+<li>
+<p>Fauve et son partenaire Maxime ont terminé 1<sup>ers</sup> de ce classement.</p>
+<ol type="a">
+<li>
+<p>En déduire le nombre de façons d'attribuer les prix.</p>
+</li>
+<li>
+<p>On sait de plus que Denitsa et son partenaire Christophe ont fini 4<sup>es</sup>. Dénombrer alors les distributions de prix possibles.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+<ol>
+<li>
+<p>Soit \(E\) un ensemble à 9 éléments. Combien y a-t-il de permutations de \(E\) ?</p>
+</li>
+<li>
+<p>La première phase de la coupe du monde de handball féminin est organisée en poules de 6 équipes.</p>
+<ol type="a">
+<li>
+<p>Combien y a-t-il de classements possibles dans le groupe de la France ?</p>
+</li>
+<li>
+<p>Combien y a-t-il de classements possibles dans ce groupe si la France termine première et l'Australie dernière ?</p><div class="indices"><details><summary>Indice 1 · Question 2.b</summary><div class="indice-contenu"><p>Place d’abord la France et l’Australie aux deux rangs imposés.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Quelles équipes et quelles places restent libres ? Chaque façon de mettre ces équipes dans l’ordre donne une permutation.</p></div></details></div></details></div>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> Anagrammes</h3>
+<p>Le mot « TAHMS » est un anagramme du mot « MATHS », car les deux mots sont composés des mêmes lettres. Combien d'anagrammes peut-on créer avec le mot « MATHS » ?</p>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> Tirs au but</h3>
+<p>Après les prolongations d'un match de football, chaque équipe désigne 5 tireurs de penaltys parmi les 11 joueurs. Sachant qu'il y a un ordre de passage, combien de choix différents a une équipe pour désigner ses 5 tireurs ordonnés ?</p>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<ol>
+<li>
+<p>Avec toutes les lettres du mot BOITE :</p>
+<ol type="a">
+<li>
+<p>combien de mots différents peut-on former ?</p>
+</li>
+<li>
+<p>combien de mots terminant par E peut-on former ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Reprendre les deux questions précédentes si on forme des mots de trois lettres.</p>
+</li>
+</ol>
+</article>
+<article class="activite" id="activite-3"><h3><span class="numero">Activité 3</span> Équipe de choc</h3>
+<p>Dans les films de la série des Avengers, l'équipe de super héros est composée de six personnes : Captain America (C), Hulk (H), Iron Man (I), Œil-de-Faucon (O), Thor (T) et la Veuve Noire (V). On note \(A=\{C,H,I,O,T,V\}\) l'ensemble des Avengers.</p>
+<p>Un nouveau film sur les Avengers est en discussion. Dans ce dernier scénario, les super héros doivent se scinder en deux équipes : quatre doivent combattre le méchant de l'histoire tandis que les deux autres doivent sauver des citoyens. Dans une équipe, qu'on appelle aussi combinaison, l'ordre des éléments n'importe pas. Par exemple, le 4-uplet \((C,H,I,O)\) donne la même équipe que le 4-uplet \((H,O,C,I)\). Cette combinaison se note par exemple \(\{C,H,I,O\}\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Combien de 4-uplets d'éléments distincts de l'ensemble \(A\) peut-on réaliser ?</p>
+</li>
+<li>
+<p>En utilisant les permutations, déterminer le nombre de 4-uplets qui donnent la même équipe que le 4-uplet \((C,H,I,O)\).</p>
+</li>
+<li>
+<p>En déduire alors le nombre de combinaisons différentes, composées de 4 membres, qu'on peut réaliser. On note ce nombre \(\dbinom64\) et se lit « 4 parmi 6 ».</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Sans calcul, justifier que \(\dbinom64=\dbinom62\).</p>
+</li>
+<li>
+<p>En adoptant la même démarche qu'à la question 1, montrer qu'il y a 20 combinaisons possibles de 3 Avengers.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><p><strong>Partie 3</strong> : Combinaisons (déf. 15 à th. 19)</p><div class="renvoi-liens"><a href="Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html#definition-15" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a></div></aside>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> QCM</h3>
+<p>Choisir la ou les bonnes réponses. Soit \(E\) un ensemble à 5 éléments.</p>
+<ol>
+<li>
+<p>Le nombre de parties de \(E\) à un élément est égal à :</p>
+<ol class="choix" type="a"><li><p>\(1\)</p></li><li><p>\(\dbinom51\)</p></li><li><p>\(5\)</p></li><li><p>\(4\)</p></li></ol>
+</li>
+<li>
+<p>Le nombre de 5-combinaisons de \(E\) est égal à :</p>
+<ol class="choix" type="a"><li><p>\(1\)</p></li><li><p>\(\dbinom50\)</p></li><li><p>\(5\)</p></li><li><p>\(\dbinom55\)</p></li></ol>
+</li>
+<li>
+<p>Le nombre \(\dbinom52\) est égal à :</p>
+<ol class="choix" type="a"><li><p>\(\dfrac{5\,!}{2\,!}\)</p></li><li><p>\(\dfrac{5\,!}{3\,!\times2\,!}\)</p></li><li><p>\(\dfrac{5\times4}{2}\)</p></li><li><p>au nombre de couples de \(E\).</p></li></ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+<p>Soit \(E=\{p,q,r,s\}\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Lister les combinaisons de 3 éléments de \(E\).</p>
+</li>
+<li>
+<p>Combien y en a-t-il ?</p>
+</li>
+<li>
+<p>Le nombre de combinaisons de 3 éléments de \(E\) est égal à \(\dbinom43\). Rappeler une formule permettant de calculer ce coefficient et vérifier le résultat obtenu à la question précédente.</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Sans les lister, déterminer le nombre de combinaisons de 2 éléments de \(E\).</p>
+</li>
+<li>
+<p>Vérifier le résultat précédent en listant toutes les combinaisons de 2 éléments de \(E\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> À l'oral</h3>
+<p>Dans chacun des cas suivants, dire si \(A\) est une combinaison de l'ensemble des élèves d'une classe ou non, en justifiant.</p>
+<ol>
+<li>
+<p>\(A\) est l'ensemble composé des deux délégués.</p>
+</li>
+<li>
+<p>\(A\) est le classement des élèves lors d'un devoir, de la meilleure note à la moins bonne.</p>
+</li>
+<li>
+<p>\(A\) est l'ensemble des élèves qui ont une note au-dessus de la moyenne de classe à un devoir.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><p><strong>Partie 4</strong> : Le triangle de Pascal (th. 20)</p><div class="renvoi-liens"><a href="Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html#theoreme-20" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="2"/><path d="M7 13l6-6m-5 0h5v5"/></svg></a></div></aside>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Triangle de Pascal</h3>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Écrire les 8 premières lignes du triangle de Pascal.</p><div class="indices"><details><summary>Indice 1 · Question 1.a</summary><div class="indice-contenu"><p>Commence à la ligne \(n=0\), qui contient un seul \(1\). Place un \(1\) aux deux bords de chaque ligne suivante.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour calculer la case de rang \(k\) à l’intérieur de la ligne \(n\), additionne les cases de rangs \(k-1\) et \(k\) de la ligne \(n-1\).</p></div></details></div></details></div>
+</li>
+<li>
+<p>En déduire la valeur de \(\dbinom74\).</p><div class="indices"><details><summary>Indice 3 · Question 1.b</summary><div class="indice-contenu"><p>À la ligne \(n=7\), repère la colonne \(k=4\) en comptant les positions à partir de \(k=0\).</p></div></details></div>
+</li>
+</ol>
+</li>
+<li>
+<p>On rappelle que \(\dbinom74=\dfrac{7\,!}{(7-4)\,!\,4\,!}\).</p>
+<ol type="a">
+<li>
+<p>Calculer \(7\,!\), \((7-4)\,!\) et \(4\,!\).</p>
+</li>
+<li>
+<p>Retrouver alors le résultat de la question 1.b.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+<ol>
+<li>
+<p>Pour tout entier naturel \(n\), on note \(P(n)\) la propriété : « \(2^n\leqslant n\,!\) ».</p>
+<ol type="a">
+<li>
+<p>La propriété \(P(n)\) est-elle vraie pour \(n=0\) ? \(n=1\) ? \(n=2\) ? \(n=3\) ? \(n=4\) ? \(n=5\) ?</p>
+</li>
+<li>
+<p>Conjecturer la valeur de l'entier \(n_0\) à partir duquel \(P(n)\) est vraie.</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Soit \(p\) un entier naturel. Justifier que \((p+1)\,!=(p+1)\,p\,!\).</p>
+</li>
+<li>
+<p>Démontrer alors que \(P(n)\) est vraie pour tout entier \(n\) tel que \(n\geqslant n_0\), où \(n_0\) est l'entier conjecturé à la question 1.b.</p><div class="indices"><details><summary>Indice 1 · Question 2.b</summary><div class="indice-contenu"><p>Pour l’initialisation, reprends la vérification faite en 1.a au rang \(n_0\) conjecturé.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour l’hérédité, suppose \(2^p\leqslant p!\) au rang \(p\geqslant n_0\) et multiplie l’inégalité par \(2\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Compare \(2p!\) à \((p+1)p!\) en utilisant \(p+1\geqslant 2\), puis applique l’identité de 2.a.</p></div></details></div></details></div></details></div>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+<ol>
+<li>
+<p>Calculer \(\dfrac{5\,!}{3\,!\times2\,!}\).</p>
+</li>
+<li>
+<p>Donner un coefficient binomial qui est égal à ce nombre.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Spécialités</h3>
+<ol>
+<li>
+<p>En Première générale, un élève doit choisir trois spécialités parmi les douze proposées. Combien de triplettes possibles y a-t-il ?</p>
+</li>
+<li>
+<p>En Terminale, les élèves doivent garder deux des trois spécialités choisies en Première. Combien de possibilités s'offrent alors à Corentin qui arrive en Terminale pour choisir ses spécialités ?</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Un parcours est constitué d'une triplette de spécialités choisies en Première et d'une doublette de ces spécialités conservées en Terminale. Justifier qu'il y a alors 660 parcours différents.</p><div class="indices"><details><summary>Indice 1 · Question 3.a</summary><div class="indice-contenu"><p>Pour chacune des triplettes comptées à la question 1, combien de doublettes peut-on lui associer d’après la question 2 ?</p></div></details></div>
+</li>
+<li>
+<p>Coline a choisi les maths en Première et Terminale. Combien de parcours correspondent à ce choix ?</p><div class="indices"><details><summary>Indice 2 · Question 3.b</summary><div class="indice-contenu"><p>Fixe les maths dans la triplette de Première. Il reste à choisir deux spécialités parmi les onze autres. Leur ordre est indifférent.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour chaque triplette ainsi formée, les maths sont déjà fixées dans la doublette. Combien de choix reste-t-il pour l’autre spécialité de Terminale ?</p></div></details></div></details></div>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Loto</h3>
+<p>Pour participer à un tirage de loto, Johan doit cocher 5 numéros parmi les 50 proposés puis 2 étoiles parmi 12.</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Combien de possibilités a Johan pour cocher les 5 numéros ?</p>
+</li>
+<li>
+<p>Combien de possibilités a-t-il pour choisir les 2 étoiles ?</p>
+</li>
+<li>
+<p>En déduire le nombre de grilles différentes possibles.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Si Johan ne joue qu'une grille, vérifier que la probabilité de cocher les bons numéros et les bonnes étoiles est environ égale à \(7\times10^{-9}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+<ol>
+<li>
+<p>À l'aide du triangle de Pascal, calculer les combinaisons suivantes : \(\dbinom84\) et \(\dbinom85\).</p>
+</li>
+<li>
+<p>Quel coefficient du triangle peut-on alors calculer à l'aide de la relation de Pascal et en utilisant les deux coefficients de la question 1 ? Effectuer ce calcul.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+<p>Calculer, à l'aide du triangle de Pascal, les combinaisons suivantes : \(\dbinom73\), \(\dbinom74\), \(\dbinom75\).</p>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Pompiers</h3>
+<p>Lors d'un incendie, Christophe, chef des pompiers, doit créer une équipe de 4, 5 ou 6 soldats du feu pour entrer dans le bâtiment en flammes. Il dispose pour cela de 8 personnes.</p>
+<ol>
+<li>
+<p>Déterminer les coefficients \(\dbinom84\), \(\dbinom85\) et \(\dbinom86\). On pourra utiliser le triangle de Pascal.</p>
+</li>
+<li>
+<p>En déduire le nombre d'équipes différentes que Christophe peut créer.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Maths et SVT</h3>
+<p>On considère un gène qui contient deux allèles, éventuellement identiques. Il y a au total 6 allèles différents, notés \(A_1\), \(A_2\), …, \(A_6\).</p>
+<ol>
+<li>
+<p>Combien de couples d'allèles sont possibles ?</p>
+</li>
+<li>
+<p>Déterminer le nombre de gènes qui contiennent les deux mêmes allèles.</p>
+</li>
+<li>
+<p>Déterminer le nombre de gènes qui contiennent des allèles différents, peu importe l'ordre de ces allèles.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Vrai ou faux</h3>
+<p>Un enseignant doit choisir 5 élèves de sa classe qui en contient 32 pour installer la salle de classe en îlots au début du cours prochain. Indiquer si l'affirmation est vraie ou fausse, puis justifier.</p>
+<p>Le nombre de possibilités qu'il a pour choisir les élèves est égal à \(32\times31\times30\times29\times28\).</p>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Anniversaires</h3>
+<p>On considère qu'il y a 365 jours dans une année.</p>
+<ol>
+<li>
+<p>Déterminer la probabilité qu'il y ait au moins deux personnes dans un groupe de 23 personnes qui aient la même date d'anniversaire. On arrondira le résultat à \(0{,}01\).</p><div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Cherche d’abord la probabilité de l’événement contraire, « toutes les dates d’anniversaire sont distinctes ».</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Dans le modèle où les dates sont indépendantes et les 365 jours équiprobables, compare le nombre total de listes de 23 dates au nombre de listes sans répétition. Pour le second comptage, retire un jour disponible à chaque nouvelle personne.</p></div></details></div></details></div>
+</li>
+<li>
+<p>Soit \(k\) un entier naturel supérieur ou égal à 2. Soit \(p_k\) la probabilité que, dans un groupe composé de \(k\) personnes, au moins 2 personnes aient la même date d'anniversaire. Justifier que</p>
+<div class="formule">\[p_k=1-\frac{365\times364\times\cdots\times(366-k)}{365^k}.\]</div><div class="indices"><details><summary>Indice 3 · Question 2</summary><div class="indice-contenu"><p>Remplace les 23 personnes par \(k\) personnes dans chacun des deux dénombrements. Dans le produit sans répétition, combien de jours ont déjà été utilisés quand arrive la \(k\)-ième personne ?</p></div></details></div>
+</li>
+<li>
+<p>Recopier et compléter la fonction <code>pk</code> dont on donne le script ci-dessous en Python afin qu'il retourne la probabilité \(p_k\) pour une valeur de \(k\) donnée.</p>
+<pre class="code-python"><code><span class="ligne-code">def pk(k):</span>
+<span class="ligne-code">    N=1</span>
+<span class="ligne-code">    for i in range(...,...):</span>
+<span class="ligne-code">        N=...</span>
+<span class="ligne-code">    return(1-N/365**k)</span></code></pre><div class="indices"><details><summary>Indice 4 · Question 3</summary><div class="indice-contenu"><p>Si la première personne correspond à \(i=0\), son facteur est \(365-i\). Quel est l’indice de la dernière personne ? Dans Python, la borne de fin de <code>range</code> est exclue.</p><details><summary>Indice 5</summary><div class="indice-contenu"><p>L’accumulateur part de \(1\). À chaque passage, multiplie sa valeur précédente par le facteur associé à la personne d’indice \(i\).</p></div></details></div></details></div>
+</li>
+<li>
+<p>On donne ci-dessous le script de la fonction <code>anniversaire</code>, qui fait appel à la fonction <code>pk</code>.</p>
+<pre class="code-python"><code><span class="ligne-code">def anniversaire(p):</span>
+<span class="ligne-code">    k=2</span>
+<span class="ligne-code">    while pk(k)&lt;p:</span>
+<span class="ligne-code">        k=k+1</span>
+<span class="ligne-code">    return(k)</span></code></pre>
+<ol type="a">
+<li>
+<p>Que retourne l'appel <code>anniversaire(0.005)</code> ?</p>
+</li>
+<li>
+<p>Quel est le rôle de cette fonction ?</p>
+</li>
+<li>
+<p>Programmer ces deux fonctions. Interpréter le résultat retourné par l'appel <code>anniversaire(0.9)</code>.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie plus-loin" aria-labelledby="pour-aller-plus-loin"><h2 id="pour-aller-plus-loin"><span>2</span>Pour aller plus loin  🚀</h2>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span>  🚀🚀</h3>
+<p>Pour tout entier naturel \(n\), montrer que</p>
+<div class="formule">\[\sum_{k=0}^{n}\dbinom{n}{k}^{2}=\dbinom{2n}{n}.\]</div>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span>  🚀</h3>
+<p>Montrer que, pour tout entier naturel \(n\) :</p>
+<div class="formule">\[\sum_{k=0}^{n}\dbinom{n}{k}=2^n.\]</div>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span>  🚀🚀</h3>
+<p>Montrer que, pour tout entier naturel \(n\) non nul :</p>
+<div class="formule">\[\sum_{k=0}^{n}k\dbinom{n}{k}=n\cdot2^{n-1}.\]</div>
+<p><em>On pourra compter de deux façons différentes les couples \((x,A)\) où \(A\) est une partie de \(\{1,2,\ldots,n\}\) et \(x\in A\).</em></p>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span>  🚀</h3>
+<p>Soit \(n\) un entier naturel non nul. On note \(f_n\) le nombre de façons de décomposer \(n\) en somme de 1 et de 2, en tenant compte de l'ordre des termes (par exemple, \(1+2\) et \(2+1\) sont deux décompositions différentes de 3).</p>
+<ol>
+<li>
+<p>Montrer que \(f_1=1\), \(f_2=2\) et \(f_3=3\).</p>
+</li>
+<li>
+<p>Calculer \(f_4\).</p>
+</li>
+<li>
+<p>Montrer que pour tout entier \(n&gt;2\), \(f_n=f_{n-1}+f_{n-2}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span>  🚀</h3>
+<p>De combien de façons différentes peut-on placer deux tours sur un échiquier sans qu'elles ne s'attaquent mutuellement ? On supposera les tours indiscernables.</p>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span>  🚀🚀</h3>
+<p>De combien de manières peut-on placer \(n\geqslant3\) personnes autour d'une table ronde, deux configurations étant considérées comme identiques dès que chaque personne possède exactement les deux mêmes voisins (éventuellement interchangés) ?</p>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span>  🚀🚀</h3>
+<p>Soit \(0\leqslant k\leqslant n\). Montrer que :</p>
+<div class="formule">\[\dbinom{k}{k}+\dbinom{k+1}{k}+\cdots+\dbinom{n}{k}=\dbinom{n+1}{k+1}.\]</div>
+<p><em>Indication : on pourra remplacer \(\dbinom{k}{k}\) par \(\dbinom{k+1}{k+1}\).</em></p>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span>  🚀</h3>
+<p>Combien de sous-ensembles non vides l'ensemble \(\{1,2,\ldots,10\}\) possède-t-il ?</p>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span>  🚀🚀</h3>
+<p>Combien existe-t-il de triplets \((x,y,z)\) d'entiers naturels <strong>non nuls</strong> tels que</p>
+<div class="formule">\[x+y+z=60\ ?\]</div>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span>  🚀🚀🚀</h3>
+<p>Déterminer le nombre de termes après réduction de \((a+b+c+d)^5\).</p>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span>  🚀🚀</h3>
+<p>Calculer</p>
+<div class="formule">\[\dbinom{100}{0}-\dbinom{100}{1}+\dbinom{100}{2}-\cdots-\dbinom{100}{99}+\dbinom{100}{100}.\]</div>
+<p><em>On pourra utiliser la relation de Pascal ou le binôme de Newton.</em></p>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span>  🚀🚀</h3>
+<p>On souhaite distribuer 7 cookies à 3 enfants. Combien y a-t-il de façons différentes de procéder ? (On s'autorise des partages tels qu'un (ou plusieurs) enfant(s) soi(en)t privé(s) de gâteau.)</p>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Principe des tiroirs  🚀</h3>
+<p> Soit \(n\) un entier naturel non nul. On range \(n+1\) objets dans \(n\) tiroirs. En raisonnant par l'absurde, montrer qu'au moins un tiroir contient au moins deux objets.</p>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span>  🚀</h3>
+<p>Étant donnés 5 nombres distincts issus de l'ensemble des entiers de 1 à 8, montrer que l'on peut toujours en trouver deux dont la somme vaut 9. <em>On pourra utiliser l'exercice <a href="#exercice-46">46</a>.</em></p>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span>  🚀</h3>
+<p>Prouver que si 3 nombres réels sont dans l'intervalle \(\Intfo{0}{1}\), alors il en existe deux, notés \(a\) et \(b\), tels que \(\left|b-a\right|&lt;\dfrac12\).</p>
+</article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span>  🚀🚀</h3>
+<p>On a jeté de la peinture noire sur le sol blanc d'une pièce carrée de 2 mètres sur 2, n'importe comment. Montrer qu'il existe deux points de la même couleur dont la distance est exactement un mètre.</p>
+</article>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span>  🚀🚀</h3>
+<p>On considère un carré de côté 2. Étant donnés 5 points à l'intérieur du carré, montrer que l'on peut toujours en trouver 2 éloignés d'une distance au plus égale à \(\sqrt2\).</p>
+</article>
+</section>
+    </div>
+  </div>
+  <footer><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span></footer>
+  <a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body>
+</html>

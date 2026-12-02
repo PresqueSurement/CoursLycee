@@ -1,0 +1,127 @@
+/* Adaptations du socle commun pour le chapitre 7. */
+.numero-section,
+.sommaire .sommaire-numero {
+  border-color: var(--accent, var(--bleu));
+  background: var(--accent, var(--bleu));
+  color: var(--page);
+}
+.numero-section { flex: none; }
+.partie h2 { color: var(--accent, var(--bleu)); border-color: currentColor; }
+.histoire figure { float: left; width: min(38%, 12rem); margin: 0 1rem .5rem 0; }
+.histoire { display: flow-root; }
+.histoire figcaption { margin-top: .25rem; }
+.math-display { overflow-x: auto; position: relative; }
+.titre .bandeau-figure { flex: none; }
+.exercice .bandeau { background: #173861; }
+.exercice .niveau { color: #d7e9ff; }
+.exercice .niveau strong { background: #dceaff; color: #132f55; }
+.exercice .actions a, .exercice .actions button { border-color: #9bb9de; }
+.exercice .actions .lien-cours { background: #f2e0f7; color: var(--couleur-cours); }
+.autonomie { --accent: var(--sarcelle); }
+.plus-loin { --accent: var(--ambre); }
+.reponses { --accent: var(--liens); }
+.fusees { font-size: .75em; white-space: nowrap; }
+h2 .fusees { padding: 0; background: none; border: 0; }
+article.exercice, article.activite { padding: .8rem 0; border-bottom: 1px solid var(--ligne); }
+article h3 { color: var(--bleu); font-size: 1.12rem; margin: 0 0 .55rem; }
+article h3 .numero, .activite h3 > span:first-child {
+  display: inline-block;
+  padding: .18rem .48rem;
+  margin-right: .25rem;
+  border-radius: .26rem;
+  background: var(--bleu);
+  color: var(--page);
+  font-size: .85em;
+}
+.activite h3 { color: var(--ambre); }
+.activite h3 > span:first-child { background: var(--ambre); }
+.questions-alphabetiques { list-style-type: lower-alpha; }
+ol > li > p:first-child, ul > li > p:first-child { margin-top: 0; }
+ol > li > p:last-child, ul > li > p:last-child { margin-bottom: 0; }
+.renvoi {
+  margin: 1rem 0;
+  border: 1px solid color-mix(in srgb, var(--accent-cours) 35%, var(--page));
+  border-inline-start: .25rem solid var(--accent-cours);
+  border-radius: .42rem;
+  padding: .55rem .82rem;
+  background: color-mix(in srgb, var(--accent-cours) 8%, var(--page));
+  color: var(--accent-cours);
+}
+.renvoi a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  margin-top: .35rem;
+  padding: .35rem .65rem;
+  border: 1px solid color-mix(in srgb, var(--accent-cours) 50%, var(--page));
+  border-radius: .5rem;
+  background: var(--page);
+  color: var(--accent-cours);
+  font-weight: 700;
+}
+.renvoi-icone {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  flex: none;
+  border-radius: .25rem;
+  background: var(--accent-cours);
+  color: var(--page);
+}
+.indices { margin: .8rem 0 .25rem; font-size: .98rem; }
+.indices details {
+  border: 1px solid var(--ligne);
+  border-radius: .48rem;
+  background: color-mix(in srgb, var(--bleu) 6%, var(--page));
+}
+.indices summary {
+  display: list-item;
+  min-height: 2.75rem;
+  padding: .65rem .7rem;
+  color: var(--bleu);
+  font-weight: 700;
+}
+.indice-contenu { padding: 0 .55rem .5rem; }
+.indice-contenu > p { margin: .15rem .15rem .4rem; }
+.indice-contenu details { background: var(--page); }
+.table-defilante { overflow-x: auto; margin: .8rem 0; }
+table { margin-inline: auto; border-collapse: collapse; }
+td, th { border: 1px solid var(--ligne); padding: .2rem .5rem; text-align: center; }
+caption, th { font-weight: 700; }
+caption { margin-bottom: .15rem; }
+pre {
+  overflow-x: auto;
+  padding: .65rem .8rem;
+  background: color-mix(in srgb, var(--bleu) 6%, var(--page));
+  border: 1px solid var(--ligne);
+  border-radius: .4rem;
+  font-size: .9rem;
+}
+.reponse a { color: var(--bleu); font-weight: 700; }
+@media (max-width: 30rem) {
+  .histoire figure { float: none; width: auto; margin: .5rem auto; }
+  td, th { padding-inline: .28rem; }
+}
+mjx-container[jax="SVG"]:not([display]) {
+  display: inline-block;
+  max-width: 100%;
+}
+mjx-container[jax="SVG"]:not([display]) > svg {
+  max-width: 100%;
+  height: auto;
+}
+.formules-groupees {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem 1.4rem;
+  margin-block: 1rem;
+}
+mjx-container[jax="SVG"] { position: relative; }
+mjx-container[jax="SVG"] > mjx-assistive-mml {
+  max-width: 100%;
+  overflow: hidden;
+}

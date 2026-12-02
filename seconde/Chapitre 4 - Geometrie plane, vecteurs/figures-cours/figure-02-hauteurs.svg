@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="204" viewBox="0 0 220 204">
+<g font-family="Georgia, serif" font-style="italic" font-size="14">
+<g fill="none" stroke="#176044" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M32.00 135.00L95.53 60.88"/><path d="M182.00 135.00L62.00 75.00"/><path d="M77.00 45.00L77.00 135.00"/></g><g fill="none" stroke="#182234" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M32.00 135.00L182.00 135.00"/><path d="M182.00 135.00L77.00 45.00"/><path d="M77.00 45.00L32.00 135.00"/></g><g fill="none" stroke="#176044" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M90.59 56.65L86.36 61.59L91.30 65.82"/><path d="M64.91 69.19L70.72 72.09L67.81 77.91"/><path d="M83.50 135.00L83.50 128.50L77.00 128.50"/></g>
+<text x="20" y="151" fill="#182234">A</text><text x="185" y="151" fill="#182234">B</text><text x="77" y="33" fill="#182234">C</text><circle cx="77" cy="82.5" r="2.45" fill="#176044"/><text x="85" y="80" fill="#176044">H</text>
+</g>
+</svg>

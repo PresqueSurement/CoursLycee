@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 11 — Fonctions de référence (partie 1) · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 11 · Fiche d’exercices</p><h1>Fonctions de référence (partie 1)</h1></div>
+    <img src="figures/exercices-bandeau.svg" alt="Illustration du bandeau de chapitre" width="88" height="42" style="--largeur-figure:88" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html" target="_blank" rel="noopener">Voir le cours <span class="renvoi-icone" aria-hidden="true">↗</span></a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire des exercices">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero" aria-hidden="true">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero" aria-hidden="true">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero" aria-hidden="true">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero" aria-hidden="true">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie fil" aria-labelledby="au-fil-du-cours"><h2 id="au-fil-du-cours"><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Trois machines</h3>
+<p>Trois machines transforment les nombres qu'on leur donne.</p>
+<ul>
+<li>
+<p>La machine <strong>C</strong> élève le nombre au carré.</p>
+</li>
+<li>
+<p>La machine <strong>D</strong> renvoie la distance entre le nombre et \(0\) sur une droite graduée.</p>
+</li>
+<li>
+<p>La machine <strong>R</strong> renvoie le nombre positif dont le carré est le nombre donné ;
+  elle affiche « ERREUR » quand c'est impossible.</p>
+</li>
+</ul>
+<ol>
+<li>
+<p>Compléter le tableau.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Nombre donné</th><th scope="col">\(-3\)</th><th scope="col">\(-2\)</th><th scope="col">\(-1\)</th><th scope="col">\(-0{,}5\)</th><th scope="col">\(0\)</th><th scope="col">\(0{,}5\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr></thead><tbody><tr><th scope="row">Machine C</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Machine D</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Nombre donné</th><th scope="col">\(-4\)</th><th scope="col">\(0\)</th><th scope="col">\(0{,}25\)</th><th scope="col">\(1\)</th><th scope="col">\(2{,}25\)</th><th scope="col">\(4\)</th><th scope="col">\(6{,}25\)</th><th scope="col">\(9\)</th></tr></thead><tbody><tr><th scope="row">Machine R</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</li>
+<li>
+<p>Dans chaque repère, placer les points de coordonnées (nombre donné ; résultat) de
+  la machine indiquée, puis les relier à main levée.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-01.svg" alt="Repère C pour la machine carré" width="154" height="138" style="--largeur-figure:154" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/exercices-02.svg" alt="Repère D pour la distance à zéro" width="151" height="125" style="--largeur-figure:151" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/exercices-03.svg" alt="Repère R pour la machine racine carrée" width="168" height="125" style="--largeur-figure:168" loading="lazy"></figure>
+</div>
+</li>
+<li>
+<p>Que remarque-t-on pour les résultats des machines C et D quand on donne deux
+  nombres opposés ? Comment cela se voit-il sur les dessins ?</p>
+</li>
+<li>
+<p>Une des machines peut-elle afficher un résultat négatif ?</p>
+</li>
+<li>
+<p><strong>Défi.</strong> Alice, Bachir et Chloé choisissent chacun un nombre secret. La
+  machine C donne \(9\) avec le nombre d'Alice, la machine D donne \(9\) avec celui de
+  Bachir, la machine R donne \(9\) avec celui de Chloé. Peut-on retrouver chaque nombre
+  secret avec certitude ?</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions carré, valeur absolue, racine carrée (déf. 1 à prop. 7)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-carre" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-valabs" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-racine" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>Résoudre dans \(\R\) les équations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(x^2=3\)</p>
+</li>
+<li>
+<p>\(x^2+25=14\)</p>
+</li>
+<li>
+<p>\(\dfrac{1}{3}\big(x^2+3\big)=1\)</p>
+</li>
+<li>
+<p>\(3x^2=12\)</p>
+</li>
+<li>
+<p>\(2|x|+3=1\)</p>
+</li>
+<li>
+<p>\(3|x|-1=2\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> Vrai ou faux ?</h3>
+<p>Pour chaque affirmation, préciser si elle est vraie ou fausse.</p>
+<ol>
+<li>
+<p>Le point \(A(-4\pv-16)\) appartient à la parabole représentant la fonction carré.</p>
+</li>
+<li>
+<p>L'équation \(x^2=k\) admet toujours deux solutions dans \(\R\).</p>
+</li>
+<li>
+<p>Le point \(B\big(\sqrt2-1\pv\sqrt2-1\big)\) appartient à la courbe de la fonction
+  valeur absolue.</p>
+</li>
+<li>
+<p>L'inéquation \(|x|\leqslant1\) a pour ensemble de solutions l'intervalle \(\Intff{0}{1}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Résoudre dans \(\R\) les équations suivantes. On s'aidera d'un schéma représentant la courbe
+de la fonction carré.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(x^2=5\)</p>
+</li>
+<li>
+<p>\(x^2=\dfrac49\)</p>
+</li>
+<li>
+<p>\(x^2-\dfrac14=0\)</p>
+</li>
+<li>
+<p>\(x^2+3=2\)</p>
+</li>
+<li>
+<p>\(5x^2=125\)</p>
+</li>
+<li>
+<p>\(3x^2=\dfrac13\)</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Ramène chaque équation à la forme \(x^2=k\). Sur le schéma, cela revient à tracer une horizontale d’ordonnée \(k\).</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Observe la position de cette horizontale par rapport au sommet. Si \(k&gt;0\), les intersections sont symétriques par rapport à l’axe des ordonnées.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour b), sépare les deux racines de \(4/9\). Pour d), isole \(x^2\) et vérifie d’abord si le second membre peut être l’ordonnée d’un point de la parabole.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Résoudre dans \(\R\) :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(\sqrt x=16\)</p>
+</li>
+<li>
+<p>\(4\sqrt x+3=0\)</p>
+</li>
+<li>
+<p>\(2\sqrt x&lt;18\)</p>
+</li>
+<li>
+<p>\(|x|=8\)</p>
+</li>
+<li>
+<p>\(4|x|+3\leqslant7\)</p>
+</li>
+<li>
+<p>\(2|x|&gt;18\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Pour la série \(2\) ; \(4\) ; \(6\) ; \(8\) ; \(10\) :<br>
+  <strong>a)</strong> la moyenne est \(6\) <strong>b)</strong> la médiane est \(6\) <strong>c)</strong> l'étendue est \(8\)</p>
+</li>
+<li>
+<p>On ajoute \(3\) à toutes les valeurs d'une série. Alors :<br>
+  <strong>a)</strong> la moyenne augmente de \(3\) <strong>b)</strong> la médiane augmente de \(3\) <strong>c)</strong> la moyenne est multipliée par \(3\)</p>
+</li>
+<li>
+<p>Le milieu de \([AB]\), avec \(A(2\pv-3)\) et \(B(-4\pv5)\), a pour coordonnées :<br>
+  <strong>a)</strong> \((-1\pv1)\) <strong>b)</strong> \((3\pv-4)\) <strong>c)</strong> \((-2\pv2)\)</p>
+</li>
+<li>
+<p>Dans une base orthonormée, la norme du vecteur \(\vec u\coordp{3}{4}\) est :<br>
+  <strong>a)</strong> \(5\) <strong>b)</strong> \(7\) <strong>c)</strong> \(25\)</p>
+</li>
+<li>
+<p>L'inéquation \(-5x+10\geqslant0\) équivaut à :<br>
+  <strong>a)</strong> \(x\leqslant2\) <strong>b)</strong> \(x\geqslant2\) <strong>c)</strong> \(x\geqslant-2\)</p>
+</li>
+<li>
+<p>Les solutions de l'équation \((x-4)(3x+1)=0\) sont :<br>
+  <strong>a)</strong> \(4\) et \(-\dfrac13\) <strong>b)</strong> \(-4\) et \(\dfrac13\) <strong>c)</strong> \(4\) et \(-3\)</p>
+</li>
+<li>
+<p>\(f\) est une fonction affine avec \(f(-1)=5\) et \(f(1)=1\) :<br>
+  <strong>a)</strong> son coefficient directeur est \(-2\) <strong>b)</strong> \(f(0)=3\) <strong>c)</strong> \(f\) est croissante sur \(\R\)</p>
+</li>
+<li>
+<p>Un capital augmente de \(3\,\%\) par an pendant \(2\) ans. Le coefficient multiplicateur global est :<br>
+  <strong>a)</strong> \(1{,}06\) <strong>b)</strong> \(1{,}0609\) <strong>c)</strong> \(1{,}03^2\)</p>
+</li>
+<li>
+<p>Pour \(\vec u\coordp{2}{-1}\) et \(\vec v\coordp{4}{2}\) :<br>
+  <strong>a)</strong> \(\vec u\) et \(\vec v\) sont colinéaires <strong>b)</strong> \(\det(\vec u,\vec v)=8\) <strong>c)</strong> \(\det(\vec u,\vec v)=0\)</p>
+</li>
+<li>
+<p>\(\big(2-\sqrt3\big)\big(2+\sqrt3\big)\) est égal à :<br>
+  <strong>a)</strong> \(1\) <strong>b)</strong> \(4-3\) <strong>c)</strong> \(7\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> Vrai ou faux ?</h3>
+<p>Préciser si chacune des propositions suivantes est vraie ou fausse. Illustrer par un
+contre-exemple les propositions fausses.</p>
+<ol>
+<li>
+<p>Si \(x^2\geqslant4\), alors \(x\geqslant2\).</p>
+</li>
+<li>
+<p>Si \(-2&lt;x&lt;3\), alors \(4&lt;x^2&lt;9\).</p>
+</li>
+<li>
+<p>Si \(4&lt;x^2&lt;9\), alors \(-2&lt;x&lt;3\).</p>
+</li>
+<li>
+<p>Si \(x\in\Intff{0}{1}\), alors \(x^2\in\Intff{0}{1}\).</p>
+</li>
+<li>
+<p>Si \(x^2\in\Intff{0}{1}\), alors \(x\in\Intff{0}{1}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+<p>Résoudre dans \(\R\) les équations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\((x-4)^2=7\)</p>
+</li>
+<li>
+<p>\((x+2)^2=81\)</p>
+</li>
+<li>
+<p>\((x+13)^2=0\)</p>
+</li>
+<li>
+<p>\((0{,}5x+6)^2=4\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>Résoudre dans \(\R\) les équations et inéquations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(2|x|+3=5\)</p>
+</li>
+<li>
+<p>\(|x-1|+2=1\)</p>
+</li>
+<li>
+<p>\(|x|&gt;5\)</p>
+</li>
+<li>
+<p>\(4|x|+1\leqslant3\)</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Isole la valeur absolue. Lis ensuite \(|x-a|\) comme la distance entre \(x\) et \(a\) sur une droite graduée.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Dans b), regarde si le nombre obtenu après avoir retranché 2 peut être une distance. Dans a), cherche les points à la distance trouvée de 0.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Dans c) et d), marque les deux points qui sont exactement à la distance seuil. Décide si la condition sélectionne la zone intérieure ou extérieure, puis vérifie si chaque borne est incluse.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>Résoudre dans \(\R\) les inéquations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\sqrt x\leqslant8\)</p>
+</li>
+<li>
+<p>\(\sqrt x\geqslant9\)</p>
+</li>
+<li>
+<p>\(\sqrt x&lt;3\)</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Commence par noter la condition d’existence de \(\sqrt{x}\).</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Les nombres de part et d’autre de l’inégalité sont positifs ou nuls sur ce domaine. En les élevant au carré, tu conserves le sens de la comparaison.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour c), reporte sur la droite graduée le seuil \(3^2\) et la borne 0 du domaine. Teste chacune des bornes dans l’inégalité d’origine avant d’écrire l’intervalle.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Signe des fonctions de référence (prop. 8)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-signe" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>Déterminer le signe de la fonction \(f\) définie sur \(\R\) par \(f(x)=x^2+5\).</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Variations des fonctions carré et valeur absolue (th. 9 et prop. 10)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-variations" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>On considère la fonction \(g\) définie sur l'intervalle \(I=\Intff{0}{4}\) par
+<div class="formule">\[g(x)=x^3-3x+8.\]</div></p>
+<ol>
+<li>
+<p>À l'aide de la calculatrice, conjecturer la valeur du minimum de la fonction \(g\).</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Justifier que, pour tout \(x\in I\), on a : \(g(x)-6=(x-1)^2(x+2)\).</p>
+</li>
+<li>
+<p>Démontrer alors la conjecture émise à la question 1.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+<p>Démontrer que la fonction \(f\) définie sur \(\R\) par
+<div class="formule">\[f(x)=-x^2+2x-3\]</div>
+admet un maximum à préciser. Préciser la valeur de \(x\) en laquelle ce maximum est atteint.</p>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Une série est regroupée en classes : \(4\) valeurs dans \(\Intfo{0}{10}\) et \(6\) valeurs dans \(\Intfo{10}{20}\). Une estimation de la moyenne est :<br>
+  <strong>a)</strong> \(11\) <strong>b)</strong> \(10\) <strong>c)</strong> \(\dfrac{4\times5+6\times15}{10}\)</p>
+</li>
+<li>
+<p>Dans un lycée de \(200\) élèves, \(80\) font du sport, dont \(30\) filles. La fréquence des filles parmi les sportifs est :<br>
+  <strong>a)</strong> \(\dfrac{30}{80}\) <strong>b)</strong> \(\dfrac{30}{200}\) <strong>c)</strong> \(37{,}5\,\%\)</p>
+</li>
+<li>
+<p>Dans un repère orthonormé, \(A(1\pv1)\) et \(B(4\pv5)\) :<br>
+  <strong>a)</strong> \(AB=5\) <strong>b)</strong> \(\vecteur{AB}\coordp{3}{4}\) <strong>c)</strong> le milieu de \([AB]\) est \((2{,}5\pv3)\)</p>
+</li>
+<li>
+<p>Pour \(\vecteur{AB}\coordp{2}{3}\) et \(\vecteur{CD}\coordp{-4}{-6}\) :<br>
+  <strong>a)</strong> \((AB)\) et \((CD)\) sont parallèles (ou confondues) <strong>b)</strong> \(\det\big(\vecteur{AB},\vecteur{CD}\big)=0\) <strong>c)</strong> \(\det\big(\vecteur{AB},\vecteur{CD}\big)=-24\)</p>
+</li>
+<li>
+<p>Le quotient \(\dfrac{x+2}{x-1}\) est positif ou nul pour :<br>
+  <strong>a)</strong> \(x\in\Intof{-\infty}{-2}\cup\Intoo{1}{+\infty}\) <strong>b)</strong> \(x\in\Intfo{-2}{1}\) <strong>c)</strong> \(x\in\Intof{-\infty}{-2}\cup\Intfo{1}{+\infty}\)</p>
+</li>
+<li>
+<p>Si \(x\geqslant2\), alors :<br>
+  <strong>a)</strong> \(3x-1\geqslant5\) <strong>b)</strong> \(3x-1\leqslant5\) <strong>c)</strong> \(3x-1\geqslant6\)</p>
+</li>
+<li>
+<p>La fonction \(f\) définie par \(f(x)=\big(1-\sqrt2\big)x+3\) :<br>
+  <strong>a)</strong> est décroissante sur \(\R\) <strong>b)</strong> est croissante sur \(\R\) <strong>c)</strong> vérifie \(f(0)=3\)</p>
+</li>
+<li>
+<p>Un prix passe de \(120\)€ à \(90\)€. Alors :<br>
+  <strong>a)</strong> il a baissé de \(25\,\%\) <strong>b)</strong> il a baissé de \(30\,\%\) <strong>c)</strong> il a été multiplié par \(0{,}75\)</p>
+</li>
+<li>
+<p>La fonction \(f\) est définie sur \(\R\) par \(f(x)=3-(x+1)^2\) :<br>
+  <strong>a)</strong> \(f\) a pour maximum \(3\) <strong>b)</strong> ce maximum est atteint en \(-1\) <strong>c)</strong> \(f\) a pour minimum \(3\)</p>
+</li>
+<li>
+<p>Si \(-3\leqslant x\leqslant-1\), alors :<br>
+  <strong>a)</strong> \(1\leqslant x^2\leqslant9\) <strong>b)</strong> \(9\leqslant x^2\leqslant1\) <strong>c)</strong> \(-9\leqslant x^2\leqslant-1\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Deux méthodes</h3>
+<p>On souhaite étudier le sens de variation de la fonction \(f\) définie sur \(\R\) par
+\(f(x)=x^2+6x+4\) en utilisant deux méthodes différentes.</p>
+<p>Soient \(a\) et \(b\) deux réels tels que \(a&lt;b\leqslant-3\).</p>
+<ol>
+<li>
+<p><strong>Méthode A : étude du signe de la différence \(f(a)-f(b)\)</strong></p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Justifier que : \(f(a)-f(b)=(a-b)(a+b+6)\).</p>
+</li>
+<li>
+<p>Quel est le signe de \(a-b\) ? celui de \(a+b+6\) ? En déduire le signe de
+    \(f(a)-f(b)\).</p>
+</li>
+<li>
+<p>Conclure.</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Méthode B : enchaînement d'inégalités</strong></p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Justifier que, pour tout réel \(x\) : \(f(x)=(x+3)^2-5\).</p>
+</li>
+<li>
+<p>En partant de \(a&lt;b\leqslant-3\) et en utilisant le sens de variation de la
+    fonction carré, comparer \(f(a)\) et \(f(b)\), puis conclure.</p>
+</li>
+</ol>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Les deux méthodes doivent comparer \(f(a)\) et \(f(b)\) pour \(a&lt;b\leqslant-3\).</p>
+<details>
+<summary>Indice 2 · méthode a</summary>
+<div class="indice-contenu"><p>Dans la différence \(f(a)-f(b)\), regroupe les termes du second degré, puis utilise \(a^2-b^2=(a-b)(a+b)\).</p>
+<details>
+<summary>Indice 3 · méthode a</summary>
+<div class="indice-contenu"><p>Compare \(a+b\) à \(-6\) à partir de \(a&lt;b\leqslant-3\). Compare séparément \(a-b\) à 0, puis utilise le signe du produit.</p>
+<details>
+<summary>Indice 4 · méthode b</summary>
+<div class="indice-contenu"><p>Écris \(f(x)=(x+3)^2-5\). Après avoir ajouté 3 à \(a\) et \(b\), repère la branche de la fonction carré à utiliser avant de comparer les images.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> Un carré déplacé</h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=(2x-2)^2+7\).</p>
+<ol>
+<li>
+<p>Pour quelle valeur de \(x\) a-t-on \(2x-2=0\) ?</p>
+</li>
+<li>
+<p>Étudier le sens de variation de \(f\) sur \(\Intof{-\infty}{1}\), puis sur
+  \(\Intfo{1}{+\infty}\).</p>
+</li>
+<li>
+<p>Dresser le tableau de variations de \(f\). La fonction \(f\) admet-elle un minimum ?
+  un maximum ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Une valeur absolue</h3>
+<p>On considère la fonction \(g\) définie sur \(\R\) par \(g(x)=|3x-12|\).</p>
+<ol>
+<li>
+<p>Résoudre l'équation \(3x-12=0\).</p>
+</li>
+<li>
+<p>Étudier le sens de variation de \(g\) sur \(\Intof{-\infty}{4}\), puis sur
+  \(\Intfo{4}{+\infty}\).</p>
+</li>
+<li>
+<p>Dresser le tableau de variations de \(g\) et donner son minimum.</p>
+</li>
+<li>
+<p>Sans calcul, comparer \(g(1)\) et \(g(2)\), puis \(g(\pi)\) et \(g(3{,}9)\).</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1 · question 1</summary>
+<div class="indice-contenu"><p>Le signe de \(3x-12\) change au point où cette expression s’annule.</p>
+<details>
+<summary>Indice 2 · question 2</summary>
+<div class="indice-contenu"><p>Compare \(3x-12\) à 0 de chaque côté de 4. Utilise \(|u|=u\) quand \(u\geqslant0\) et \(|u|=-u\) quand \(u\leqslant0\).</p>
+<details>
+<summary>Indice 3 · question 3</summary>
+<div class="indice-contenu"><p>Lis les variations obtenues à partir des coefficients directeurs des deux expressions affines. Calcule l’image du point où elles se rejoignent.</p>
+<details>
+<summary>Indice 4 · question 4</summary>
+<div class="indice-contenu"><p>Place 1, 2, \(\pi\) et \(3{,}9\) par rapport à 4. Pour chaque paire, utilise le sens de variation sur l’intervalle qui contient les deux nombres.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> À toi de jouer</h3>
+<p>Étudier le sens de variation de chacune des fonctions suivantes, définies sur \(\R\), puis
+dresser leur tableau de variations.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:1">
+<li>
+<p>\(h(x)=-3(x+1)^2+4\)</p>
+</li>
+<li>
+<p>\(k(x)=5-|2x+6|\)</p>
+</li>
+<li>
+<p>\(m(x)=(4-x)^2-1\)</p>
+</li>
+<li>
+<p>\(n(x)=2|x-1|+3\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\) (prop. 11)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-position" target="_blank" rel="noopener">Partie 6<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> \(x\), \(x^2\) ou \(\sqrt x\) ?</h3>
+<p>L'objectif de l'exercice est de comparer les réels \(x\), \(x^2\) et \(\sqrt x\), pour
+\(x\geqslant0\).</p>
+<ol>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>À la calculatrice, tracer les courbes représentatives des fonctions carré et
+    racine carrée et la droite d'équation \(y=x\).</p>
+</li>
+<li>
+<p>Observer leurs positions relatives. En déduire une conjecture sur la comparaison
+    des réels \(x\), \(x^2\) et \(\sqrt x\) pour \(x\geqslant0\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Démontrer la conjecture émise.</p>
+<p><em>Pour comparer \(x\) et \(\sqrt x\), on pourra appliquer la proposition 11 du cours au
+  nombre \(\sqrt x\).</em></p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1 · question 1</summary>
+<div class="indice-contenu"><p>Sur le même graphique, compare les ordonnées des trois courbes à abscisse fixée.</p>
+<details>
+<summary>Indice 2 · question 1</summary>
+<div class="indice-contenu"><p>Repère les abscisses communes aux trois courbes. Formule une conjecture séparément entre ces abscisses et à droite de la plus grande.</p>
+<details>
+<summary>Indice 3 · question 2</summary>
+<div class="indice-contenu"><p>Pour comparer \(x^2\) à \(x\), factorise \(x^2-x\) et étudie le signe des facteurs pour \(x\geqslant0\).</p>
+<details>
+<summary>Indice 4 · question 2</summary>
+<div class="indice-contenu"><p>Pour comparer \(x\) à \(\sqrt x\), compare leurs carrés. Les deux nombres sont positifs ou nuls. Réutilise la comparaison obtenue pour \(x^2\) et \(x\).</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+</section>
+<section class="partie autonomie" aria-labelledby="autonomie"><h2 id="autonomie"><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions carré, valeur absolue, racine carrée (déf. 1 à prop. 7)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-carre" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-valabs" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-racine" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> Questions flash</h3>
+<p>Vrai ou faux ? Justifier.</p>
+<ol>
+<li>
+<p>L'image de \(4\) par la fonction carré est \(2\).</p>
+</li>
+<li>
+<p>\(-5\) est un antécédent de \(25\) par la fonction carré.</p>
+</li>
+<li>
+<p>Le carré de \(-2{,}5\) est \(-6{,}25\).</p>
+</li>
+<li>
+<p>L'image de \(4\) par la fonction racine carrée est \(2\).</p>
+</li>
+<li>
+<p>\(5\) est l'antécédent de \(25\) par la fonction racine carrée.</p>
+</li>
+<li>
+<p>Pour tout réel \(k\), l'équation \(\sqrt x=k\) admet une solution.</p>
+</li>
+<li>
+<p>L'image de \(\dfrac12\) par la fonction racine carrée est \(\dfrac{\sqrt2}{2}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Antécédents par la fonction carré</h3>
+<p>Déterminer les antécédents de chaque nombre par la fonction carré.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(4\)</p>
+</li>
+<li>
+<p>\(36\)</p>
+</li>
+<li>
+<p>\(1\)</p>
+</li>
+<li>
+<p>\(81\)</p>
+</li>
+<li>
+<p>\(\dfrac94\)</p>
+</li>
+<li>
+<p>\(\dfrac1{16}\)</p>
+</li>
+<li>
+<p>\(\dfrac{100}{49}\)</p>
+</li>
+<li>
+<p>\(\dfrac{36}{25}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Avec la racine carrée</h3>
+<ol>
+<li>
+<p>Calculer l'image de chaque nombre par la fonction racine carrée. Donner la réponse
+  sous forme fractionnaire.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(\dfrac{16}9\)</p>
+</li>
+<li>
+<p>\(\dfrac14\)</p>
+</li>
+<li>
+<p>\(\dfrac{81}{36}\)</p>
+</li>
+<li>
+<p>\(\dfrac{100}{121}\)</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Déterminer mentalement l'antécédent de chaque nombre par la fonction racine
+  carrée.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:5">
+<li>
+<p>\(5\)</p>
+</li>
+<li>
+<p>\(8\)</p>
+</li>
+<li>
+<p>\(11\)</p>
+</li>
+<li>
+<p>\(1{,}5\)</p>
+</li>
+<li>
+<p>\(10^{-7}\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Inéquations</h3>
+<p>Résoudre dans \(\R\) les inéquations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(x^2\leqslant81\)</p>
+</li>
+<li>
+<p>\(3x^2+75&lt;0\)</p>
+</li>
+<li>
+<p>\(2x^2-18\geqslant0\)</p>
+</li>
+<li>
+<p>\(9x^2&gt;1\)</p>
+</li>
+<li>
+<p>\(|x|\leqslant5\)</p>
+</li>
+<li>
+<p>\(2|x|+1&gt;4\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Avec la parabole</h3>
+<ol>
+<li>
+<p>Dans un repère orthogonal, tracer la parabole représentant la fonction carré.</p>
+</li>
+<li>
+<p>Dans chaque cas, résoudre graphiquement l'inéquation, puis contrôler par le calcul.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(x^2&lt;3\)</p>
+</li>
+<li>
+<p>\(x^2&gt;5\)</p>
+</li>
+<li>
+<p>\(x^2\leqslant2\)</p>
+</li>
+<li>
+<p>\(x^2\geqslant6{,}5\)</p>
+</li>
+<li>
+<p>\(x^2&gt;0\)</p>
+</li>
+<li>
+<p>\(x^2\leqslant-1\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Vrai ou faux ?</h3>
+<p>Pour chaque affirmation, préciser si elle est vraie ou fausse. Justifier.</p>
+<ol>
+<li>
+<p>Quel que soit le nombre réel \(k\), l'équation \(|x|=k\) admet toujours au moins une
+  solution.</p>
+</li>
+<li>
+<p>Si \(|x|\leqslant3\), alors \(x\in\Intff{0}{3}\).</p>
+</li>
+<li>
+<p>L'ensemble des solutions de l'inéquation \(|x|&gt;4\) est l'intervalle
+  \(\Intoo{4}{+\infty}\).</p>
+</li>
+<li>
+<p>Si deux nombres réels ont la même valeur absolue, alors ils sont égaux.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Équations et inéquations avec racine</h3>
+<ol>
+<li>
+<p>Résoudre les équations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\sqrt x=3{,}5\)</p>
+</li>
+<li>
+<p>\(\sqrt x=2\)</p>
+</li>
+<li>
+<p>\(\sqrt x=0{,}5\)</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Résoudre les inéquations suivantes, puis contrôler avec la courbe de la fonction
+  racine carrée.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\sqrt x\geqslant2\)</p>
+</li>
+<li>
+<p>\(\sqrt x&lt;4\)</p>
+</li>
+<li>
+<p>\(\sqrt x&gt;1{,}5\)</p>
+</li>
+<li>
+<p>\(\sqrt x\leqslant-4\)</p>
+</li>
+<li>
+<p>\(\sqrt x\geqslant\dfrac14\)</p>
+</li>
+<li>
+<p>\(\sqrt x&gt;-1\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Encadrer</h3>
+<p>Déterminer les nombres réels \(x\) tels que :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(2&lt;\sqrt x&lt;3\)</p>
+</li>
+<li>
+<p>\(1{,}5\leqslant\sqrt x\leqslant8{,}5\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Le pendule</h3>
+<p>Un pendule est constitué d'une masse suspendue au bout d'un fil. Sa période est le temps
+qui s'écoule entre deux passages dans le même sens à la verticale. On montre que la
+période \(p\), en s, est donnée en fonction de la longueur \(\ell\) du fil, en m, par
+<div class="formule">\[p(\ell)=2\sqrt\ell.\]</div></p>
+<ol>
+<li>
+<p>Le célèbre pendule de Foucault avait une longueur de \(67\) m. Quelle était sa
+  période ? Arrondir au dixième.</p>
+</li>
+<li>
+<p>On cherche la longueur d'un pendule dont la période est \(3\) s.</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Justifier que le problème revient à résoudre l'équation \(\sqrt\ell=1{,}5\).</p>
+</li>
+<li>
+<p>Résoudre cette équation et conclure.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> La guitare</h3>
+<p>La fréquence \(f\) du son émis par la corde d'une guitare, en hertz (Hz), est donnée en
+fonction de la tension \(t\) de la corde, en newton, par la formule \(f(t)=10\sqrt t\).</p>
+<ol>
+<li>
+<p>Calculer la fréquence pour \(t=100\), puis pour \(t=400\).</p>
+</li>
+<li>
+<p>Quelle tension permet d'obtenir la note La\(_2\), de fréquence \(220\) Hz ?</p>
+</li>
+<li>
+<p>Pour quelles tensions obtient-on un son dont la fréquence est supérieure à celle
+  du Sol\(_2\), qui est de \(198\) Hz ?</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Signe des fonctions de référence (prop. 8)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-signe" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Signe sans calcul</h3>
+<p>Déterminer, sans tableau, le signe de chaque expression (pour tout réel \(x\) où elle est
+définie).</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(x^2+7\)</p>
+</li>
+<li>
+<p>\(-2x^2-1\)</p>
+</li>
+<li>
+<p>\(|x|+0{,}5\)</p>
+</li>
+<li>
+<p>\(-\sqrt x\)</p>
+</li>
+<li>
+<p>\((x-1)^2+4\)</p>
+</li>
+<li>
+<p>\(-5|x|\)</p>
+</li>
+<li>
+<p>\(3+\sqrt x\)</p>
+</li>
+<li>
+<p>\(-(x+2)^2\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Tableaux de signes</h3>
+<p>Dresser le tableau de signes de chaque fonction sur l'ensemble indiqué.</p>
+<ol>
+<li>
+<p>\(f(x)=x^2(2x+5)\) sur \(\R\).</p>
+</li>
+<li>
+<p>\(g(x)=(10x-1)(7-2x)^2\) sur \(\R\).</p>
+</li>
+<li>
+<p>\(h(x)=\sqrt x\,(5-x)\) sur \(\Intfo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>\(k(x)=\dfrac{\sqrt x}{2x-1}\) sur \(\Intfo{0}{\frac12}\cup\Intoo{\frac12}{+\infty}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Position de deux courbes</h3>
+<p>\(f\) et \(g\) sont les fonctions définies sur \(\R\) par
+<div class="formule">\[f(x)=x^2\quad\text{et}\quad g(x)=-4x-4.\]</div></p>
+<ol>
+<li>
+<p>À l'aide de la calculatrice, conjecturer la position relative des courbes \(\Cf\)
+  et \(\Cg\).</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Développer \((x+2)^2\) et vérifier que, pour tout réel \(x\), \(f(x)-g(x)=(x+2)^2\).</p>
+</li>
+<li>
+<p>En déduire le signe de cette différence. Confronter cette réponse à la
+    conjecture de la question 1.</p>
+</li>
+</ol>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Sur un même graphique, deux points qui ont la même abscisse se comparent par leurs ordonnées.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Étudie \(f(x)-g(x)\). Développe séparément \((x+2)^2\) et compare les deux expressions.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Repère la racine de l’expression restante. À la racine, les courbes se coupent. Sur chaque intervalle, traduis le signe trouvé par « au-dessus » ou « au-dessous ».</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Variations des fonctions carré et valeur absolue (th. 9 et prop. 10)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-variations" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Sofia a-t-elle raison ?</h3>
+<p>Sofia affirme : « Plus \(x\) augmente, plus \(x^2\) augmente, donc la fonction carré est
+croissante sur \(\R\). » A-t-elle raison ?</p>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Comparer sans calculatrice</h3>
+<p>En utilisant le sens de variation d'une fonction de référence, comparer les nombres.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(2{,}3^2\) et \(2{,}03^2\)</p>
+</li>
+<li>
+<p>\((-1{,}88)^2\) et \((-1{,}99)^2\)</p>
+</li>
+<li>
+<p>\(3{,}1^2\) et \(2{,}9^2\)</p>
+</li>
+<li>
+<p>\((-1{,}7)^2\) et \((-1{,}4)^2\)</p>
+</li>
+<li>
+<p>\((\pi-4)^2\) et \((\pi-5)^2\)</p>
+</li>
+<li>
+<p>\(|-\pi|\) et \(|-3|\)</p>
+</li>
+<li>
+<p>\((-6{,}72)^2\) et \((-3{,}21)^2\)</p>
+</li>
+<li>
+<p>\((-5)^2\) et \(-5^2\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Compléter</h3>
+<p>\(a\) et \(b\) désignent deux nombres réels. Compléter par l'information la plus précise
+possible.</p>
+<ol>
+<li>
+<p>Si \(a\geqslant3\), alors \(a^2\ldots\)</p>
+</li>
+<li>
+<p>Si \(b\leqslant-\sqrt5\), alors \(b^2\ldots\)</p>
+</li>
+<li>
+<p>Si \(2\leqslant a\leqslant7\), alors \(\ldots\leqslant a^2\leqslant\ldots\)</p>
+</li>
+<li>
+<p>Si \(-3\leqslant b\leqslant0\), alors \(\ldots\leqslant b^2\leqslant\ldots\)</p>
+</li>
+<li>
+<p>Si \(-5\leqslant b\leqslant-1\), alors \(\ldots\leqslant |b|\leqslant\ldots\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Avec un tableau</h3>
+<p>Voici le tableau de variations de la fonction carré sur l'intervalle \(\Intff{-4}{5}\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-04.svg" alt="Variations du carré sur [−4 ; 5]" width="127" height="56" style="--largeur-figure:127" loading="lazy"></figure>
+</div>
+<p>Proposer un encadrement du carré des nombres réels \(x\), \(y\), \(z\) et \(t\) tels que :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(-4&lt;x&lt;-1\)</p>
+</li>
+<li>
+<p>\(2\leqslant y\leqslant5\)</p>
+</li>
+<li>
+<p>\(-1&lt;z&lt;2\)</p>
+</li>
+<li>
+<p>\(-4&lt;t\leqslant5\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Un contre-exemple</h3>
+<p>\(f\) est la fonction définie sur \(\R\) par \(f(x)=x^2-0{,}25x+1\). La fonction \(f\) est-elle
+croissante sur l'intervalle \(\Intff{0}{10}\) ? Justifier.</p>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Une copie à compléter</h3>
+<p>On souhaite étudier les variations de la fonction \(f\) définie sur \(\R\) par
+\(f(x)=-2(x-3)^2-4\).</p>
+<ol>
+<li>
+<p>À l'aide de la calculatrice, conjecturer le tableau de variations de \(f\).</p>
+</li>
+<li>
+<p>Pour démontrer sa conjecture, un élève a écrit le début de raisonnement ci-dessous.
+  Le recopier en complétant les pointillés.</p>
+<div class="copie-eleve">
+<p>Soient \(a\) et \(b\) deux réels de \(\Intof{-\infty}{3}\) tels que \(a&lt;b\).</p>
+<p>En soustrayant \(3\) à chaque membre : \(a-\ldots&lt;b-3\leqslant\ldots\)</p>
+<p>Or, puisque la fonction carré est … sur \(\Intof{-\infty}{0}\) :
+  \((a-\ldots)^2\ldots(b-3)^2\).</p>
+<p>En multipliant par \(-2\), on obtient : \(-2(a-\ldots)^2\ldots-2(b-3)^2\),</p>
+<p>puis en soustrayant \(4\) : \(-2(a-\ldots)^2-4\ldots-2(b-3)^2-4\),</p>
+<p>c'est-à-dire \(f(a)\ldots f(b)\). Donc la fonction \(f\) est … sur
+  \(\Intof{-\infty}{3}\).</p>
+</div>
+</li>
+<li>
+<p>De manière analogue, étudier le sens de variation de \(f\) sur
+  \(\Intfo{3}{+\infty}\), puis donner l'extremum de \(f\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Aire de baignade</h3>
+<p>Sur une plage, un surveillant dispose d'une ligne de nage de \(200\) mètres de longueur
+ainsi que de quatre bouées \(A\), \(B\), \(C\) et \(D\). Il souhaite la déployer à partir de la
+plage pour obtenir une zone de baignade rectangulaire \(ABCD\) la plus grande possible : la
+ligne de nage forme les côtés \([AB]\), \([BC]\) et \([CD]\), le côté \([AD]\) est sur la plage.
+On pose \(x=AB=CD\) (en m) et on note \(A(x)\) l'aire de la zone de baignade.</p>
+<ol>
+<li>
+<p>Dans quel intervalle \(I\) la variable \(x\) varie-t-elle ?</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Exprimer \(BC\) en fonction de \(x\).</p>
+</li>
+<li>
+<p>En déduire que \(A(x)=-2x^2+200x\).</p>
+</li>
+<li>
+<p>À l'aide de la calculatrice, conjecturer une réponse au problème posé.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Après avoir justifié que, pour tout \(x\in I\), \(A(x)=5\,000-2(x-50)^2\), démontrer
+  la conjecture précédente.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\) (prop. 11)</div><div class="renvoi-liens"><a href="Chapitre 11 - Fonctions de référence (partie 1) - cours.html#sec-position" target="_blank" rel="noopener">Partie 6<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Ranger sans calculer</h3>
+<ol>
+<li>
+<p>Sans calculatrice, comparer :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(0{,}3\) et \(0{,}3^2\)</p>
+</li>
+<li>
+<p>\(1{,}02\) et \(1{,}02^2\)</p>
+</li>
+<li>
+<p>\(\pi\) et \(\pi^2\)</p>
+</li>
+<li>
+<p>\(\dfrac37\) et \(\Big(\dfrac37\Big)^2\)</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Ranger dans l'ordre croissant \(\dfrac{9}{10}\), \(\Big(\dfrac{9}{10}\Big)^2\) et \(1\).</p>
+</li>
+<li>
+<p>Pour quels nombres \(x\geqslant0\) a-t-on \(x^2=x\) ? \(x^2&gt;x\) ?</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie plus-loin" aria-labelledby="pour-aller-plus-loin"><h2 id="pour-aller-plus-loin"><span>3</span> <b>Pour aller plus loin <span class="fusees" aria-label="1 fusée(s)">🚀</span></b></h2>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Racine croissante <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<ol>
+<li>
+<p>Justifier que, pour tous nombres \(u\) et \(v\) distincts de l'intervalle
+  \(\Intfo{0}{+\infty}\) :
+  <div class="formule">\[\sqrt u-\sqrt v=\frac{u-v}{\sqrt u+\sqrt v}.\]</div></p>
+</li>
+<li>
+<p>En déduire que la fonction racine carrée est strictement croissante sur
+  \(\Intfo{0}{+\infty}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Une racine qui décroît <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>On considère la fonction \(f\) définie par \(f(x)=\sqrt{-5x+10}-3\).</p>
+<ol>
+<li>
+<p>Déterminer l'ensemble de définition de \(f\).</p>
+</li>
+<li>
+<p>En utilisant le résultat de l'exercice <a href="#exercice-40">40</a>, étudier le sens de
+  variation de \(f\), puis dresser son tableau de variations.</p>
+</li>
+<li>
+<p>Résoudre l'équation \(f(x)=0\), puis l'inéquation \(f(x)&gt;0\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Le carré et la racine en miroir <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-05.svg" alt="Parabole et courbe racine carrée par rapport à y = x" width="146" height="158" style="--largeur-figure:146" loading="lazy"></figure>
+</div>
+<p>On a tracé, dans un repère orthonormé, la parabole \(\mathscr{P}\) d'équation \(y=x^2\) pour
+\(x\geqslant0\), la courbe \(\mathscr{C}\) d'équation \(y=\sqrt x\) et la droite d'équation
+\(y=x\).</p>
+<ol>
+<li>
+<p>Soient \(a\) et \(b\) deux nombres positifs. Démontrer que \(b=a^2\) si et seulement si
+  \(a=\sqrt b\).</p>
+</li>
+<li>
+<p>En déduire que le point \(M(a\pv b)\), avec \(a\geqslant0\), est sur \(\mathscr{P}\) si
+  et seulement si le point \(M'(b\pv a)\) est sur \(\mathscr{C}\).</p>
+</li>
+<li>
+<p>Placer quelques points \(M\) et \(M'\) sur la figure. Par quelle transformation
+  passe-t-on de \(M\) à \(M'\) ? Que peut-on en dire des deux courbes ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Une parabole et des droites <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>Dans un repère, on considère la parabole d'équation \(y=x^2\) et, pour un nombre réel \(k\),
+la droite \(d_k\) d'équation \(y=kx\).</p>
+<ol>
+<li>
+<p>Combien de points communs ont la parabole et la droite \(d_2\) ? et la droite
+  \(d_0\) ?</p>
+</li>
+<li>
+<p>Selon les valeurs de \(k\), déterminer le nombre de points communs à la parabole et à
+  la droite \(d_k\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Deux carrés <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>On coupe une ficelle de \(40\) cm en deux morceaux. Avec chaque morceau, on forme un carré.
+Où faut-il couper la ficelle pour que la somme des aires des deux carrés soit la plus
+petite possible ?</p>
+<p><em>On pourra noter \(x\) le côté du premier carré et vérifier que la somme des aires est
+\(2(x-5)^2+50\).</em></p>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Somme de deux distances <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=|x-2|+|x+1|\).</p>
+<ol>
+<li>
+<p>Sur une droite graduée, on place les points \(A\) et \(B\) d'abscisses \(2\) et \(-1\),
+  et le point \(M\) d'abscisse \(x\). Interpréter \(f(x)\) à l'aide de distances.</p>
+</li>
+<li>
+<p>Que vaut \(f(x)\) lorsque \(x\in\Intff{-1}{2}\) ?</p>
+</li>
+<li>
+<p>Résoudre l'équation \(f(x)=5\).</p>
+</li>
+<li>
+<p>Étudier les variations de \(f\) sur \(\R\) et dresser son tableau de variations.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie reponses" aria-labelledby="reponses"><h2 id="reponses"><span>4</span> <b>Réponses de l'Autonomie</b></h2>
+<p class="reponse"><a href="#exercice-19">Exercice 19.</a> <strong>1.</strong> Faux (\(16\)). <strong>2.</strong> Vrai. <strong>3.</strong> Faux
+(\(6{,}25\)). <strong>4.</strong> Vrai. <strong>5.</strong> Faux : \(25\) est l'antécédent de
+\(5\). <strong>6.</strong> Faux : aucune solution si \(k&lt;0\). <strong>7.</strong> Vrai :
+\(\sqrt{\frac12}=\frac1{\sqrt2}=\frac{\sqrt2}2\).</p>
+<p class="reponse"><a href="#exercice-20">Exercice 20.</a> \(\pm2\) ; \(\pm6\) ; \(\pm1\) ; \(\pm9\) ; \(\pm\frac32\) ; \(\pm\frac14\) ;
+\(\pm\frac{10}7\) ; \(\pm\frac65\).</p>
+<p class="reponse"><a href="#exercice-21">Exercice 21.</a> <strong>1.</strong> \(\frac43\) ; \(\frac12\) ; \(\frac96=\frac32\) ;
+\(\frac{10}{11}\). <strong>2.</strong> \(25\) ; \(64\) ; \(121\) ; \(2{,}25\) ; \(10^{-14}\).</p>
+<p class="reponse"><a href="#exercice-22">Exercice 22.</a> <strong>a)</strong> \(\Intff{-9}{9}\). <strong>b)</strong> \(\varnothing\). <strong>c)</strong> \(\Intof{-\infty}{-3}\cup\Intfo{3}{+\infty}\). <strong>d)</strong>
+\(\Intoo{-\infty}{-\frac13}\cup\Intoo{\frac13}{+\infty}\). <strong>e)</strong>
+\(\Intff{-5}{5}\). <strong>f)</strong> \(\Intoo{-\infty}{-\frac32}\cup\Intoo{\frac32}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-23">Exercice 23.</a> <strong>a)</strong> \(\Intoo{-\sqrt3}{\sqrt3}\). <strong>b)</strong>
+\(\Intoo{-\infty}{-\sqrt5}\cup\Intoo{\sqrt5}{+\infty}\). <strong>c)</strong>
+\(\Intff{-\sqrt2}{\sqrt2}\). <strong>d)</strong>
+\(\Intof{-\infty}{-\sqrt{6{,}5}}\cup\Intfo{\sqrt{6{,}5}}{+\infty}\). <strong>e)</strong>
+\(\Intoo{-\infty}{0}\cup\Intoo{0}{+\infty}\). <strong>f)</strong> \(\varnothing\).</p>
+<p class="reponse"><a href="#exercice-24">Exercice 24.</a> Toutes fausses. <strong>1.</strong> \(|x|=-1\) n'a pas de solution. <strong>2.</strong> \(x=-2\). <strong>3.</strong> \(x=-5\) est solution. <strong>4.</strong> \(2\) et
+\(-2\).</p>
+<p class="reponse"><a href="#exercice-25">Exercice 25.</a> <strong>1.</strong> \(12{,}25\) ; \(4\) ; \(0{,}25\). <strong>2.</strong>
+\(\Intfo{4}{+\infty}\) ; \(\Intfo{0}{16}\) ; \(\Intoo{2{,}25}{+\infty}\) ; \(\varnothing\) ;
+\(\Intfo{\frac1{16}}{+\infty}\) ; \(\Intfo{0}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-26">Exercice 26.</a> <strong>a)</strong> \(x\in\Intoo{4}{9}\). <strong>b)</strong>
+\(x\in\Intff{2{,}25}{72{,}25}\).</p>
+<p class="reponse"><a href="#exercice-27">Exercice 27.</a> <strong>1.</strong> \(2\sqrt{67}\approx16{,}4\) s. <strong>2.</strong>
+\(\ell=2{,}25\) m.</p>
+<p class="reponse"><a href="#exercice-28">Exercice 28.</a> <strong>1.</strong> \(100\) Hz et \(200\) Hz. <strong>2.</strong> \(\sqrt t=22\),
+donc \(t=484\) N. <strong>3.</strong> \(\sqrt t&gt;19{,}8\), donc \(t&gt;392{,}04\) N.</p>
+<p class="reponse"><a href="#exercice-29">Exercice 29.</a> Strictement positifs : \(x^2+7\), \(|x|+0{,}5\), \((x-1)^2+4\), \(3+\sqrt x\).
+Strictement négatif : \(-2x^2-1\). Négatifs, nuls seulement en \(0\) : \(-\sqrt x\), \(-5|x|\) ;
+négatif, nul seulement en \(-2\) : \(-(x+2)^2\).</p>
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> <strong>1.</strong> \(f(x)&lt;0\) sur \(\Intoo{-\infty}{-\frac52}\), \(f(x)&gt;0\) sur
+\(\Intoo{-\frac52}{0}\) et sur \(\Intoo{0}{+\infty}\) (nul en \(-\frac52\) et \(0\)). <strong>2.</strong> \(g(x)&lt;0\) sur
+\(\Intoo{-\infty}{\frac1{10}}\), \(g(x)&gt;0\) sur \(\Intoo{\frac1{10}}{\frac72}\) et sur
+\(\Intoo{\frac72}{+\infty}\) (nul en \(\frac1{10}\) et \(\frac72\)). <strong>3.</strong>
+\(h(x)&gt;0\) sur \(\Intoo{0}{5}\), \(h(x)&lt;0\) sur \(\Intoo{5}{+\infty}\) (nul en \(0\)
+et \(5\)). <strong>4.</strong> \(k(0)=0\), \(k(x)&lt;0\) sur \(\Intoo{0}{\frac12}\), \(k(x)&gt;0\)
+sur \(\Intoo{\frac12}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> \(f(x)-g(x)=(x+2)^2\geqslant0\) : \(\Cf\) est au-dessus de \(\Cg\) ; les
+courbes ont un seul point commun, \((-2\pv4)\).</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> Non : \(-3&lt;-1\) mais \((-3)^2&gt;(-1)^2\). La fonction carré est décroissante
+sur \(\Intof{-\infty}{0}\).</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> <strong>a)</strong> \(2{,}3^2&gt;2{,}03^2\). <strong>b)</strong>
+\((-1{,}88)^2&lt;(-1{,}99)^2\). <strong>c)</strong> \(3{,}1^2&gt;2{,}9^2\). <strong>d)</strong>
+\((-1{,}7)^2&gt;(-1{,}4)^2\). <strong>e)</strong> \((\pi-4)^2&lt;(\pi-5)^2\). <strong>f)</strong>
+\(|-\pi|&gt;|-3|\). <strong>g)</strong> \((-6{,}72)^2&gt;(-3{,}21)^2\). <strong>h)</strong>
+\((-5)^2=25&gt;-5^2=-25\).</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> <strong>1.</strong> \(a^2\geqslant9\). <strong>2.</strong> \(b^2\geqslant5\). <strong>3.</strong> \(4\leqslant a^2\leqslant49\). <strong>4.</strong> \(0\leqslant b^2\leqslant9\).
+ <strong>5.</strong> \(1\leqslant|b|\leqslant5\).</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>a)</strong> \(1&lt;x^2&lt;16\). <strong>b)</strong> \(4\leqslant y^2\leqslant25\).
+ <strong>c)</strong> \(0\leqslant z^2&lt;4\). <strong>d)</strong> \(0\leqslant t^2\leqslant25\).</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> Non : \(0&lt;0{,}1\) mais \(f(0)=1&gt;f(0{,}1)=0{,}985\).</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> \(f\) est croissante sur \(\Intof{-\infty}{3}\), décroissante sur
+\(\Intfo{3}{+\infty}\) ; maximum \(-4\), atteint en \(x=3\).</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> <strong>1.</strong> \(I=\Intoo{0}{100}\). <strong>2. a)</strong>
+\(BC=200-2x\). <strong>3.</strong> \(A(x)\leqslant5\,000\) et \(A(50)=5\,000\) : aire maximale
+de \(5\,000\) m\(^2\) pour \(AB=50\) m et \(BC=100\) m.</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> <strong>1.</strong> \(0{,}3&gt;0{,}3^2\) ; \(1{,}02&lt;1{,}02^2\) ; \(\pi&lt;\pi^2\) ;
+\(\frac37&gt;\big(\frac37\big)^2\). <strong>2.</strong> \(\big(\frac9{10}\big)^2&lt;\frac9{10}&lt;1\). <strong>3.</strong> \(x^2=x\) pour \(x=0\) ou \(x=1\) ; \(x^2&gt;x\) pour \(x&gt;1\).</p>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

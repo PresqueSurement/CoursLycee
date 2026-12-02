@@ -1,0 +1,149 @@
+.titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.titre .balance {
+  flex: none;
+  width: clamp(4rem, 15vw, 8rem);
+  height: auto;
+  border-radius: .35rem;
+}
+
+[data-page="exercices"] .niveau strong {
+  color: inherit;
+}
+
+[data-page="cours"] h2 .rocket,
+[data-page="exercices"] h2 .rocket {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+.figure {
+  max-width: min(var(--figure-width), 100%);
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.histoire .figure {
+  margin-bottom: .3rem;
+}
+
+.legende {
+  margin-top: 0;
+  font-size: .85rem;
+  text-align: center;
+}
+
+.math-display {
+  overflow-x: auto;
+}
+
+.math-display mjx-container[display] {
+  margin: .65em 0;
+}
+
+[data-page="cours"] mjx-container[jax="SVG"]:not([display]) {
+  display: inline-block;
+  max-width: 100%;
+}
+
+[data-page="cours"] mjx-container[jax="SVG"]:not([display]) > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.etape {
+  float: inline-start;
+  margin: 0 .45rem 0 0;
+}
+
+.exercice li > p:first-child,
+.activite li > p:first-child {
+  margin-top: 0;
+}
+
+.exercice li > p:last-child,
+.activite li > p:last-child {
+  margin-bottom: 0;
+}
+
+.renvoi a {
+  text-decoration: none;
+  margin-inline-end: .4rem;
+}
+
+.notes {
+  border-collapse: collapse;
+  margin: 1rem auto;
+}
+
+.notes :is(th, td) {
+  border: 1px solid var(--ligne);
+  padding: .2rem clamp(.25rem, 1.4vw, .65rem);
+  text-align: center;
+}
+
+pre {
+  max-width: 42rem;
+  margin: .8rem auto;
+  padding: .65rem;
+  border: 1px solid var(--ligne);
+  border-radius: .35rem;
+  background: var(--encart);
+  overflow-x: auto;
+  font-size: .92em;
+}
+
+.reponse-a-completer {
+  display: inline-block;
+  min-width: 3em;
+  border-bottom: 1px dotted currentColor;
+}
+
+
+mjx-container[jax="SVG"] {
+  position: relative;
+}
+
+@media (min-width: 38.01rem) {
+  .liste-objectifs {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(4, auto);
+  }
+}
+
+[data-page="exercices"] :is(.tasks, ol[type="a"]) > li::marker {
+  content: counter(list-item, lower-alpha) ") ";
+}
+
+/* Keep MathJax's screen-reader text available within the formula box. */
+mjx-container > mjx-assistive-mml {
+  max-width: 1px;
+  max-height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 29rem) {
+  [data-page="exercices"] .tasks > li {
+    min-width: 0;
+  }
+}
+
+.math-display mjx-container[display] {
+  min-width: max-content;
+}
+
+.actions .lien-cours {
+  gap: .4rem;
+}

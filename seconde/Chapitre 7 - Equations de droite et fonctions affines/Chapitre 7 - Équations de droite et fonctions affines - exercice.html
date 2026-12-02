@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Chapitre 7 — Équations de droite et fonctions affines · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="chapitre-7.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {"R": "\\mathbb{R}", "Q": "\\mathbb{Q}", "Dte": "\\mathscr{D}", "Cf": "\\mathscr{C}_f", "pv": "\\,;\\,", "degres": "{}^\\circ", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/renvois.css">
+</head>
+<body class="exercice">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Seconde · Chapitre 7 · <strong>Fiche d’exercices</strong></p>
+        <h1>Équations de droite et fonctions affines</h1>
+      </div>
+      <img class="bandeau-figure" src="figures/exercice-00.svg" width="150" alt="Schéma de la pente m et de l’ordonnée à l’origine p">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html" class="lien-cours" target="_blank" rel="noopener">Voir le cours ↗</a>
+      <a href="../index.html">Index de seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Sommaire</span>
+        </summary>
+        <ol>
+<li class="au-fil"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin&ensp;</span></a></li>
+<li class="reponses"><a href="#reponses-autonomie"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+
+<section class="partie au-fil" id="au-fil-du-cours">
+<h2><span class="numero-section">1</span>Au fil du cours</h2>
+<article class="activite" id="activite-1"><h3><span>Activité 1</span> Trois taxis</h3>
+<p>Dans une ville, trois compagnies proposent des courses de taxi de \(12\)&nbsp;km au plus.</p>
+<ul>
+<li><p><strong>Taxi Bleu</strong> : \(4\)€ de prise en charge, puis \(1{,}50\)€ par kilomètre.</p></li>
+<li><p><strong>Taxi Vert</strong> : \(2{,}50\)€ par kilomètre, sans prise en charge.</p></li>
+<li><p><strong>Navette</strong> : \(20\)€ la course, quelle que soit la distance.</p></li>
+</ul>
+<ol>
+<li><p>Recopier et compléter le tableau des prix (en euros).</p>
+<div class="table-defilante"><table><tr><th scope="row">Distance (km)</th><th scope="col">\(0\)</th><th scope="col">\(2\)</th><th scope="col">\(4\)</th><th scope="col">\(6\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th></tr>
+<tr><th scope="row">Taxi Bleu</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Taxi Vert</th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Navette</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div></li>
+<li><p>Pour chaque compagnie, de combien le prix augmente-t-il quand la course
+  s'allonge d'un kilomètre ?</p></li>
+<li><p>On note \(x\) la distance parcourue, en km, et \(B(x)\), \(V(x)\), \(N(x)\) les prix
+  correspondants. Exprimer \(B(x)\), \(V(x)\) et \(N(x)\) en fonction de \(x\).</p></li>
+<li><p>Placer les points du tableau dans un repère comme celui ci-dessous. Que
+  remarque-t-on ?</p>
+<figure><img src="figures/exercice-01.svg" width="352" alt="Repère vide, distance en kilomètres en abscisse et prix en euros en ordonnée"></figure></li>
+<li><p>Selon la distance à parcourir, quelle compagnie est la moins chère ?</p></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:affines" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:taux" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:variation" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1">
+<h3><span class="numero">Exercice 1</span> </h3>
+<p>Déterminer le sens de variation puis tracer la courbe représentative de chacune des
+fonctions suivantes, définies sur \(\R\).</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(x)=3x-2\)</p></li>
+<li><p>\(g(x)=-\dfrac{2}{3}x+1\)</p></li>
+<li><p>\(h(x)=\dfrac{3}{4}x-3\)</p></li>
+<li><p>\(i(x)=-0{,}5x+4\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-2">
+<h3><span class="numero">Exercice 2</span> </h3>
+<p>Déterminer le sens de variation sur \(\R\) de chaque fonction affine, puis la représenter
+graphiquement.</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f:x\longmapsto -2x-1\)</p></li>
+<li><p>\(g:x\longmapsto -8x\)</p></li>
+<li><p>\(h:x\longmapsto x-3\)</p></li>
+<li><p>\(i:x\longmapsto 2\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-3">
+<h3><span class="numero">Exercice 3</span> </h3>
+<p>Même consigne qu'à l'exercice précédent.</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f:x\longmapsto 1{,}5x-0{,}5\)</p></li>
+<li><p>\(g:x\longmapsto -x+0{,}5\)</p></li>
+<li><p>\(h:x\longmapsto 2-\dfrac{1}{3}x\)</p></li>
+<li><p>\(i:x\longmapsto \dfrac{7}{5}x\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-4">
+<h3><span class="numero">Exercice 4</span> </h3>
+<p>Voici le tableau de valeurs d'une fonction affine \(f:x\longmapsto mx+p\).</p>
+<div class="table-defilante"><table><tr><th scope="row">\(x\)</th><th scope="col">\(1\)</th><th scope="col">\(3\)</th></tr>
+<tr><th scope="row">\(f(x)\)</th><td>\(3\)</td><td>\(-1\)</td></tr></table></div>
+<ol>
+<li><p>Calculer le taux d'accroissement de \(f\) entre \(1\) et \(3\). En déduire la valeur
+  du coefficient \(m\).</p></li>
+<li><p>En utilisant le fait que \(f(1)=3\), justifier que \(m+p=3\). En déduire la valeur
+  du coefficient \(p\).</p></li>
+<li><p>Déterminer l'image de \(-2\) par la fonction \(f\).</p></li>
+<li><p>Déterminer l'antécédent de \(10\) par \(f\).</p></li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Repère les deux couples du tableau. Pour calculer le taux, compare la variation des images à la variation des abscisses, dans le même ordre.</p><details><summary>Indice 2 · Question 2</summary><div class="indice-contenu"><p>Écris \(f(1)=m\times 1+p\). Remplace \(m\) par le taux trouvé puis isole \(p\) dans l’égalité avec \(3\).</p><details><summary>Indice 3 · Question 3</summary><div class="indice-contenu"><p>Écris la formule complète de \(f\) avec tes deux coefficients. Remplace \(x\) par \((-2)\) et fais le produit avant l’addition.</p><details><summary>Indice 4 · Question 4</summary><div class="indice-contenu"><p>Cette fois, \(10\) est l’image. Pars de \(mx+p=10\), soustrais \(p\) des deux côtés puis divise par \(m\).</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-5">
+<h3><span class="numero">Exercice 5</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>Un prix passe de \(50\)€ à \(60\)€. Son taux d'évolution est :<br>
+<strong>a)</strong> \(+20\,\%\)&ensp;<strong>b)</strong> \(+10\,\%\)&ensp;<strong>c)</strong> celui d'un coefficient multiplicateur \(1{,}2\)</p></li>
+<li><p>Une baisse de \(25\,\%\) correspond au coefficient multiplicateur :<br>
+<strong>a)</strong> \(0{,}75\)&ensp;<strong>b)</strong> \(1{,}25\)&ensp;<strong>c)</strong> \(0{,}25\)</p></li>
+<li><p>Après une hausse de \(25\,\%\), pour revenir au prix de départ, il faut :<br>
+<strong>a)</strong> une baisse de \(25\,\%\)&ensp;<strong>b)</strong> une baisse de \(20\,\%\)&ensp;<strong>c)</strong> multiplier par \(0{,}8\)</p></li>
+<li><p>\(60\,\%\) des élèves d'un lycée sont demi-pensionnaires, et \(30\,\%\) d'entre eux prennent le bus. Les demi-pensionnaires qui prennent le bus représentent :<br>
+<strong>a)</strong> \(18\,\%\) des élèves&ensp;<strong>b)</strong> \(90\,\%\) des élèves&ensp;<strong>c)</strong> la proportion \(0{,}6\times0{,}3\) des élèves</p></li>
+<li><p>\(f\) est décroissante sur \(\Intff{-1}{3}\). Alors :<br>
+<strong>a)</strong> \(f(-1)\) est le maximum de \(f\) sur \(\Intff{-1}{3}\)&ensp;<strong>b)</strong> \(f(0)\leqslant f(2)\)&ensp;<strong>c)</strong> \(f(3)\) est le minimum de \(f\) sur \(\Intff{-1}{3}\)</p></li>
+<li><p>\(\vecteur{AB}+\vecteur{CA}\) est égal à :<br>
+<strong>a)</strong> \(\vecteur{CB}\)&ensp;<strong>b)</strong> \(\vecteur{BC}\)&ensp;<strong>c)</strong> \(\vecteur{CA}+\vecteur{AB}\)</p></li>
+<li><p>\(\sqrt{18}+\sqrt8\) est égal à :<br>
+<strong>a)</strong> \(\sqrt{26}\)&ensp;<strong>b)</strong> \(5\sqrt2\)&ensp;<strong>c)</strong> \(3\sqrt2+2\sqrt2\)</p></li>
+<li><p>\(f\) est définie sur \(\R\) par \(f(x)=-x^2+4\) :<br>
+<strong>a)</strong> \(2\) est un antécédent de \(0\)&ensp;<strong>b)</strong> \(-2\) est un antécédent de \(0\)&ensp;<strong>c)</strong> \(4\) est l'image de \(0\)</p></li>
+<li><p>La fonction \(f\) définie par \(f(x)=3x-2\) est :<br>
+<strong>a)</strong> affine&ensp;<strong>b)</strong> linéaire&ensp;<strong>c)</strong> croissante sur \(\R\)</p></li>
+<li><p>Le nombre \(\dfrac{22}7\) :<br>
+<strong>a)</strong> est égal à \(\pi\)&ensp;<strong>b)</strong> est rationnel&ensp;<strong>c)</strong> est une valeur approchée de \(\pi\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-6">
+<h3><span class="numero">Exercice 6</span> </h3>
+<p>Dans le repère ci-dessous, on a représenté par la droite \(d\) la fonction affine
+\(f:x\longmapsto mx+p\).</p>
+<figure><img src="figures/exercice-02.svg" width="214" alt="Droite d et points A et B"></figure>
+<ol>
+<li><p>Justifier que \(m=\dfrac{y_B-y_A}{x_B-x_A}\). En déduire la valeur de \(m\).</p></li>
+<li><p>Que vaut \(f(-1)\) ? En déduire que \(-m+p=1\), puis la valeur de \(p\).</p></li>
+<li><p>En déduire l'expression de \(f(x)\).</p></li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Lis les coordonnées de \(A\) et de \(B\) en projetant chaque point sur les axes. Pourquoi leurs ordonnées sont-elles les images de leurs abscisses ?</p><details><summary>Indice 2 · Question 1</summary><div class="indice-contenu"><p>Pour le quotient, pars de \(A\) vers \(B\) dans les deux différences. Puisque la droite descend dans ce sens, vérifie que ton numérateur est négatif.</p><details><summary>Indice 3 · Questions 2 et 3</summary><div class="indice-contenu"><p>Lis l’ordonnée de \(A\) pour obtenir \(f(-1)\). Dans \(f(-1)=(-1)m+p\), remplace \(m\) par sa valeur, puis isole \(p\) avant d’écrire \(f(x)\).</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-7">
+<h3><span class="numero">Exercice 7</span> </h3>
+<p>Déterminer l'expression de chacune des quatre fonctions affines représentées par les
+droites \(d_1\), \(d_2\), \(d_3\) et \(d_4\).</p>
+<figure><img src="figures/exercice-03.svg" width="216" alt="Quatre droites d₁ à d₄ dans un même repère"></figure>
+
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:signe" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:signeaffine" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-8">
+<h3><span class="numero">Exercice 8</span> </h3>
+<p>Dresser le tableau de signes sur \(\R\) de chacune des fonctions affines suivantes.</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(x)=2x+4\)</p></li>
+<li><p>\(g(x)=-4x+12\)</p></li>
+<li><p>\(h(x)=-x+8\)</p></li>
+<li><p>\(i(x)=-5+3x\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-9">
+<h3><span class="numero">Exercice 9</span> </h3>
+<p>On considère les fonctions \(f\), \(g\), \(h\), \(i\) et \(j\) définies sur \(\R\) par :</p>
+<div class="math-display">\[f(x)=-2\ ;\quad g(x)=-2x+2\ ;\quad h(x)=2x-2\ ;\]</div>
+<div class="math-display">\[i(x)=-2x-2\quad\text{et}\quad j(x)=2x+2.\]</div>
+<p>Associer chaque fonction à sa droite représentative, puis dresser son tableau de
+variations et son tableau de signes.</p>
+<figure><img src="figures/exercice-04.svg" width="154" alt="Cinq droites d₁ à d₅ dans un même repère"></figure>
+<div class="indices"><details><summary>Indice 1 · Association</summary><div class="indice-contenu"><p>Commence par la droite horizontale. Ensuite, sépare les droites montantes et descendantes, en lisant de gauche à droite.</p><details><summary>Indice 2 · Association</summary><div class="indice-contenu"><p>Deux droites qui montent peuvent avoir le même coefficient directeur. Pour les départager, compare la hauteur à laquelle elles coupent l’axe des ordonnées avec le terme \(p\) de chaque expression.</p><details><summary>Indice 3 · Variations</summary><div class="indice-contenu"><p>Pour chaque association, mets en correspondance le signe de \(m\) et le sens de lecture de la droite. Pense à traiter le cas horizontal.</p><details><summary>Indice 4 · Signes</summary><div class="indice-contenu"><p>Si la droite coupe l’axe des abscisses, place l’abscisse de ce point puis lis de quel côté la droite est au-dessus de l’axe. Pour la droite horizontale, regarde sa position sur tout le graphique.</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-10">
+<h3><span class="numero">Exercice 10</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li><p>\(f\) est croissante sur \(\Intfo{0}{+\infty}\) et \(f(2)=0\). Pour tout \(x\geqslant2\) :<br>
+<strong>a)</strong> \(f(x)\geqslant0\)&ensp;<strong>b)</strong> \(f(x)\leqslant0\)&ensp;<strong>c)</strong> on ne peut rien dire du signe de \(f(x)\)</p></li>
+<li><p>Une population augmente de \(2\,\%\) par an pendant \(3\) ans. Le coefficient multiplicateur global est :<br>
+<strong>a)</strong> \(1{,}06\)&ensp;<strong>b)</strong> \(1{,}02^3\)&ensp;<strong>c)</strong> \(1{,}061\,208\)</p></li>
+<li><p>\(ABCD\) est un parallélogramme de centre \(O\). Alors :<br>
+<strong>a)</strong> \(\vecteur{AO}=\vecteur{OC}\)&ensp;<strong>b)</strong> \(\vecteur{AC}=2\vecteur{AO}\)&ensp;<strong>c)</strong> \(\vecteur{OA}=\vecteur{OC}\)</p></li>
+<li><p>\((2x-3)^2-4\) est égal à :<br>
+<strong>a)</strong> \((2x-5)(2x-1)\)&ensp;<strong>b)</strong> \((2x-3-2)(2x-3+2)\)&ensp;<strong>c)</strong> \(4x^2-12x+5\)</p></li>
+<li><p>\(\dfrac1{\sqrt2}\) est égal à :<br>
+<strong>a)</strong> \(\dfrac{\sqrt2}2\)&ensp;<strong>b)</strong> \(\dfrac12\sqrt2\)&ensp;<strong>c)</strong> \(0{,}707\)</p></li>
+<li><p>Le nombre \(\sqrt2\) appartient à :<br>
+<strong>a)</strong> \(\Q\)&ensp;<strong>b)</strong> \(\R\)&ensp;<strong>c)</strong> \(\Intff{1{,}41}{1{,}42}\)</p></li>
+<li><p>\(\Intof{-\infty}{2}\cup\Intfo{0}{+\infty}\) est égal à :<br>
+<strong>a)</strong> \(\R\)&ensp;<strong>b)</strong> \(\Intff{0}{2}\)&ensp;<strong>c)</strong> \(\Intoo{-\infty}{+\infty}\)</p></li>
+<li><p>La droite qui passe par \(A(0\pv1)\) et \(B(2\pv7)\) :<br>
+<strong>a)</strong> a pour coefficient directeur \(3\)&ensp;<strong>b)</strong> a pour ordonnée à l'origine \(1\)&ensp;<strong>c)</strong> a pour équation \(y=3x+1\)</p></li>
+<li><p>L'expression \(-2x+6\) est :<br>
+<strong>a)</strong> positive ou nulle pour \(x\leqslant3\)&ensp;<strong>b)</strong> négative ou nulle pour \(x\geqslant3\)&ensp;<strong>c)</strong> nulle pour \(x=-3\)</p></li>
+<li><p>Si \(f(x)=(x-1)^2\), alors :<br>
+<strong>a)</strong> \(f(3)=4\)&ensp;<strong>b)</strong> \(f(-1)=4\)&ensp;<strong>c)</strong> \(f(0)=-1\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-11">
+<h3><span class="numero">Exercice 11</span> </h3>
+<p>Les fonctions affines \(f\), \(g\), \(h\) et \(k\) sont représentées ci-dessous.</p>
+<figure><img src="figures/exercice-05.svg" width="203" alt="Courbes représentatives de f, g, h et k"></figure>
+<ol>
+<li><p>Préciser le sens de variation de \(f\), \(g\), \(h\) puis \(k\) sur \(\R\).</p></li>
+<li><p>Construire le tableau de signes de chacune des quatre fonctions affines.</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-12">
+<h3><span class="numero">Exercice 12</span> </h3>
+<p>On donne le tableau de variations de la fonction affine définie par \(f(x)=mx+p\).</p>
+<figure><img src="figures/exercice-06.svg" width="181" alt="Tableau de variations décroissant : f(2) = 0"></figure>
+<ol>
+<li><p>Quel est le signe de \(m\) ?</p></li>
+<li><p>Déterminer le signe de \(p\).</p></li>
+<li><p>Expliquer pourquoi le tableau permet d'écrire \(2m+p=0\).</p></li>
+<li><p>Déterminer \(m\) et \(p\) sachant que la droite représentant \(f\) passe par le point
+  de coordonnées \((0\pv6)\).</p></li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>Lis la flèche de gauche à droite. Quel signe du coefficient \(m\) correspond à ce sens de variation ?</p><details><summary>Indice 2 · Question 2</summary><div class="indice-contenu"><p>Compare \(0\) et \(2\). La flèche te permet de comparer leurs images, et le tableau donne \(f(2)\). À quelle image correspond \(p\) ?</p><details><summary>Indice 3 · Question 3</summary><div class="indice-contenu"><p>Dans \(f(x)=mx+p\), remplace \(x\) par l’abscisse à laquelle le tableau indique une image nulle.</p><details><summary>Indice 4 · Question 4</summary><div class="indice-contenu"><p>Le point \((0\,;\,6)\) donne directement \(f(0)\). Reporte cette valeur de \(p\) dans l’égalité de la question 3 et isole \(m\).</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-13">
+<h3><span class="numero">Exercice 13</span> Python</h3>
+<p>Benjamin souhaite créer un programme Python qui lui donne le signe d'une fonction
+affine de la forme \(f(x)=mx+p\), où \(m\) et \(p\) sont des réels avec \(m\neq0\).
+Compléter son programme.</p>
+<pre><code>def signe(m, p):
+    x0 = ...
+    print(&quot;La fonction est :&quot;)
+    if ... :
+        print(&quot;positive avant&quot;, x0)
+        print(&quot;puis négative après&quot;, x0)
+    else:
+        print(...)
+        print(...)</code></pre>
+<div class="indices"><details><summary>Indice 1 · Valeur de x₀</summary><div class="indice-contenu"><p>La variable <code>x0</code> doit contenir l’abscisse à laquelle le signe change. Résous \(mx+p=0\) puis traduis ton calcul en Python, avec l’opérateur <code>/</code>.</p><details><summary>Indice 2 · Condition du if</summary><div class="indice-contenu"><p>La première branche affiche « positive avant » puis « négative après ». Imagine une droite qui présente ces signes. Est-elle montante ou descendante, et quelle comparaison avec zéro faut-il écrire pour <code>m</code> ?</p><details><summary>Indice 3 · Branche else</summary><div class="indice-contenu"><p>Comme \(m\ne0\), il ne reste qu’un cas. Dans cette branche, utilise <code>x0</code> comme dans les deux affichages déjà donnés et inverse les signes annoncés avant et après.</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-14">
+<h3><span class="numero">Exercice 14</span> </h3>
+<p>On considère la fonction affine dont la droite représentative passe par le point de
+coordonnées \((4\pv6)\) et coupe l'axe des abscisses au point d'abscisse \(-4\).</p>
+<ol>
+<li><p>Dresser son tableau de signes.</p></li>
+<li><p>Déterminer son expression algébrique.</p></li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · Question 1</summary><div class="indice-contenu"><p>L’axe des abscisses est formé des points d’ordonnée nulle. Écris les coordonnées du point d’intersection, puis compare sa position à celle du point \((4\,;\,6)\).</p><details><summary>Indice 2 · Question 1</summary><div class="indice-contenu"><p>À droite de l’intersection, tu connais un point d’ordonnée positive. Utilise le fait que la droite ne coupe l’axe qu’une fois pour compléter les deux côtés du tableau.</p><details><summary>Indice 3 · Question 2</summary><div class="indice-contenu"><p>Calcule \(m\) en divisant l’écart d’ordonnées entre les deux points par leur écart d’abscisses, dans le même ordre. Utilise ensuite l’image nulle en \(-4\) pour isoler \(p\).</p></div></details></div></details></div></details></div>
+</article>
+</section>
+<section class="partie autonomie" id="autonomie">
+<h2><span class="numero-section">2</span>Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:affines" target="_blank" rel="noopener" aria-label="Partie 1 du cours (nouvel onglet)">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:taux" target="_blank" rel="noopener" aria-label="Partie 2 du cours (nouvel onglet)">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:variation" target="_blank" rel="noopener" aria-label="Partie 3 du cours (nouvel onglet)">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-15">
+<h3><span class="numero">Exercice 15</span> Croissantes ?</h3>
+<p>Parmi les fonctions affines définies ci-dessous, lesquelles sont croissantes sur \(\R\) ?</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(x)=3x+5\)</p></li>
+<li><p>\(g(x)=-3x+1\)</p></li>
+<li><p>\(h(x)=x-3{,}6\)</p></li>
+<li><p>\(j(x)=5-6x\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-16">
+<h3><span class="numero">Exercice 16</span> Sens de variation</h3>
+<p>Donner le sens de variation de chacune des fonctions suivantes, définies sur \(\R\).</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(x)=3-4(x-2)\)</p></li>
+<li><p>\(g(x)=\dfrac{x-2}{4}\)</p></li>
+<li><p>\(h(x)=(3-\pi)x-\sqrt{2}\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-17">
+<h3><span class="numero">Exercice 17</span> Variations et droite</h3>
+<p>Dans chaque cas, dresser le tableau de variations de la fonction \(f\) définie sur \(\R\),
+puis tracer sa droite représentative dans un repère.</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f:x\longmapsto 3x-1\)</p></li>
+<li><p>\(f:x\longmapsto -x+2\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-18">
+<h3><span class="numero">Exercice 18</span> Tracer une droite</h3>
+<p>\(f:x\longmapsto mx+p\) est une fonction affine. Dans chaque cas, tracer sa droite
+représentative dans un repère.</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(m=2\) et \(f(-1)=1\)</p></li>
+<li><p>\(m=-0{,}5\) et \(f(3)=0\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-19">
+<h3><span class="numero">Exercice 19</span> Différences d'images</h3>
+<p>\(f\) est une fonction affine dont la droite représentative a pour coefficient directeur
+\(-4\). Déterminer :</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(1)-f(0)\)</p></li>
+<li><p>\(f(4)-f(-2)\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-20">
+<h3><span class="numero">Exercice 20</span> Sans calculer les images</h3>
+<p>\(f\) est la fonction affine \(x\longmapsto 5x-4\). Déterminer :</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(10)-f(9)\)</p></li>
+<li><p>\(f(28)-f(8)\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-21">
+<h3><span class="numero">Exercice 21</span> Deux valeurs</h3>
+<p>Dans chaque cas, déterminer le sens de variation de la fonction affine \(f\) qui vérifie :</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(2)=5\) et \(f(4)=6\)</p></li>
+<li><p>\(f(9)=3\) et \(f(3)=9\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-22">
+<h3><span class="numero">Exercice 22</span> Cueillette au Québec</h3>
+<p>Au Québec, lors de la cueillette des pommes, un étudiant reçoit un salaire de \(50\)&nbsp;dollars
+par jour, auquel s'ajoutent \(0{,}02\)&nbsp;dollar par kilogramme de pommes cueillies.</p>
+<ol>
+<li><p>Si mardi il cueille \(240\)&nbsp;kg de pommes de plus que lundi, combien gagne-t-il de
+  plus ?</p></li>
+<li><p>Si mercredi il cueille \(50\)&nbsp;kg de pommes de moins que lundi, combien gagne-t-il
+  de moins ?</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-23">
+<h3><span class="numero">Exercice 23</span> Tarifs effacés</h3>
+<p>Les tarifs d'une bibliothèque ont été effacés : «&nbsp;…&nbsp;euros pour l'inscription,
+…&nbsp;euro par livre emprunté &nbsp;». Parmi ces deux tableaux, lequel permet de retrouver
+les tarifs effacés ? Quels sont ces tarifs ?</p>
+<div class="table-defilante"><table><caption>Tableau 1</caption>
+<tr><th scope="row">Livres empruntés</th><th scope="col">\(2\)</th><th scope="col">\(4\)</th><th scope="col">\(6\)</th><th scope="col">\(8\)</th></tr>
+<tr><th scope="row">Coût (€)</th><td>\(20\)</td><td>\(21\)</td><td>\(23\)</td><td>\(24\)</td></tr></table></div>
+<div class="table-defilante"><table><caption>Tableau 2</caption>
+<tr><th scope="row">Livres empruntés</th><th scope="col">\(2\)</th><th scope="col">\(4\)</th><th scope="col">\(6\)</th><th scope="col">\(8\)</th></tr>
+<tr><th scope="row">Coût (€)</th><td>\(42\)</td><td>\(44\)</td><td>\(46\)</td><td>\(48\)</td></tr></table></div>
+<div class="indices"><details><summary>Indice 1 · Choix du tableau</summary><div class="indice-contenu"><p>Dans les deux tableaux, on ajoute toujours deux livres d’une colonne à l’autre. Observe si la hausse du coût est, elle aussi, toujours la même.</p><details><summary>Indice 2 · Prix par livre</summary><div class="indice-contenu"><p>Dans le tableau que tu retiens, divise la différence de coût entre deux colonnes successives par le nombre de livres ajoutés.</p><details><summary>Indice 3 · Coût fixe</summary><div class="indice-contenu"><p>Pars du prix total pour deux livres. Soustrais ce que coûtent ces deux emprunts. Quelle partie du tarif reste à payer même pour zéro livre ?</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-24">
+<h3><span class="numero">Exercice 24</span> Tableaux de valeurs</h3>
+<p>Dans chaque cas, on donne un tableau de valeurs d'une fonction affine \(f\). Déterminer
+son sens de variation, puis l'expression de \(f(x)\) pour tout réel \(x\).</p>
+<ol class="questions-alphabetiques" type="a">
+<li><div class="table-defilante"><table><tr><th scope="row">\(x\)</th><th scope="col">\(2\)</th><th scope="col">\(5\)</th></tr>
+<tr><th scope="row">\(f(x)\)</th><td>\(1\)</td><td>\(10\)</td></tr></table></div></li>
+<li><div class="table-defilante"><table><tr><th scope="row">\(x\)</th><th scope="col">\(-3\)</th><th scope="col">\(1\)</th></tr>
+<tr><th scope="row">\(f(x)\)</th><td>\(12\)</td><td>\(-3\)</td></tr></table></div></li>
+<li><div class="table-defilante"><table><tr><th scope="row">\(x\)</th><th scope="col">\(4\)</th><th scope="col">\(-2\)</th></tr>
+<tr><th scope="row">\(f(x)\)</th><td>\(17\)</td><td>\(2\)</td></tr></table></div></li>
+<li><div class="table-defilante"><table><tr><th scope="row">\(x\)</th><th scope="col">\(3\)</th><th scope="col">\(-6\)</th></tr>
+<tr><th scope="row">\(f(x)\)</th><td>\(-1\)</td><td>\(-7\)</td></tr></table></div></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-25">
+<h3><span class="numero">Exercice 25</span> Fonction linéaire</h3>
+<p>Déterminer le sens de variation de la fonction linéaire \(g\) dont la droite représentative
+passe par le point \(A(-3\pv2)\).</p>
+
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div class="renvoi-liens"><a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:signe" target="_blank" rel="noopener" aria-label="Partie 4 du cours (nouvel onglet)">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a>
+<a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html#sec:signeaffine" target="_blank" rel="noopener" aria-label="Partie 5 du cours (nouvel onglet)">Partie 5<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7M15 5h4v4M19 5l-8 8"/></svg></a></div></aside>
+<article class="exercice" id="exercice-26">
+<h3><span class="numero">Exercice 26</span> Lire un tableau de signes</h3>
+<p>Voici le tableau de signes d'une fonction \(f\) définie sur \(\R\).</p>
+<figure><img src="figures/exercice-07.svg" width="358" alt="Tableau de signes de f : négatif, positif, négatif, avec les zéros −4 et 1"></figure>
+<p>Pour chaque affirmation, dire si elle est vraie ou fausse. Justifier.</p>
+<ol>
+<li><p>\(f(-8{,}5)&lt;0\).</p></li>
+<li><p>\(f(2)&gt;0\).</p></li>
+<li><p>\(f(0)&lt;f(5)\).</p></li>
+<li><p>L'ensemble des solutions de l'inéquation \(f(x)&lt;0\) est
+  \(\Intoo{-\infty}{-4}\cup\Intoo{1}{+\infty}\).</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-27">
+<h3><span class="numero">Exercice 27</span> Trouver l'erreur</h3>
+<p>Quentin a construit le tableau de signes de la fonction affine \(f\) définie par
+\(f(x)=-2x+4\).</p>
+<figure><img src="figures/exercice-08.svg" width="286" alt="Tableau proposé par Quentin : positif puis négatif, zéro indiqué en −2"></figure>
+<p>Indiquer son erreur.</p>
+
+</article>
+<article class="exercice" id="exercice-28">
+<h3><span class="numero">Exercice 28</span> Tableaux de signes</h3>
+<p>Dresser le tableau de signes de la fonction \(f\) définie sur \(\R\) par :</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f(x)=2x-5\)</p></li>
+<li><p>\(f(x)=3-6x\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-29">
+<h3><span class="numero">Exercice 29</span> Variations et signes</h3>
+<p>Dresser le tableau de variations et le tableau de signes de chaque fonction affine.</p>
+<ol class="questions-alphabetiques" type="a">
+<li><p>\(f:x\longmapsto 2x-8\)</p></li>
+<li><p>\(g:x\longmapsto -5x-15\)</p></li>
+<li><p>\(h:x\longmapsto 4(2-3x)\)</p></li>
+<li><p>\(j:x\longmapsto 5x+3(1-9x)\)</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-30">
+<h3><span class="numero">Exercice 30</span> Deux images</h3>
+<p>\(f\) est la fonction affine telle que \(f(-1)=6\) et \(f(-2)=-6\).</p>
+<ol>
+<li><p>Déterminer l'expression de \(f(x)\).</p></li>
+<li><p>Indiquer le sens de variation de la fonction \(f\).</p></li>
+<li><p>Dresser le tableau de signes de la fonction \(f\).</p></li>
+</ol>
+
+</article>
+</section>
+<section class="partie plus-loin" id="pour-aller-plus-loin">
+<h2><span class="numero-section">3</span>Pour aller plus loin&ensp;<span class="fusees" aria-hidden="true">🚀</span></h2>
+<article class="exercice" id="exercice-31">
+<h3><span class="numero">Exercice 31</span> Même nombre&ensp;<span class="fusees" aria-hidden="true">🚀</span></h3>
+<p>La température \(T_F\) en degrés Fahrenheit s'obtient à partir de la température \(T_C\) en
+degrés Celsius par la formule \(T_F=1{,}8\,T_C+32\).</p>
+<ol>
+<li><p>Existe-t-il une température qui s'écrit avec le même nombre en degrés Celsius et
+  en degrés Fahrenheit ?</p></li>
+<li><p>Les physiciens utilisent aussi le kelvin : \(T_K=T_C+273{,}15\). Même question pour
+  les degrés Celsius et les kelvins. Interpréter graphiquement.</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-32">
+<h3><span class="numero">Exercice 32</span> Le bon abonnement&ensp;<span class="fusees" aria-hidden="true">🚀</span></h3>
+<p>Une salle de sport propose deux formules :</p>
+<ul>
+<li><p>formule A : \(30\)€ par mois, sans frais d'inscription ;</p></li>
+<li><p>formule B : \(120\)€ d'inscription, puis \(22\)€ par mois.</p></li>
+</ul>
+<p>À partir de combien de mois la formule B est-elle la plus avantageuse ? Justifier à
+l'aide d'un tableau de signes.</p>
+
+</article>
+<article class="exercice" id="exercice-33">
+<h3><span class="numero">Exercice 33</span> Par morceaux&ensp;<span class="fusees" aria-hidden="true">🚀</span></h3>
+<p>\(f\) est la fonction définie sur l'intervalle \(\Intff{-2}{5}\) par :</p>
+<div class="math-display">\[\begin{cases}f(x)=2x+1 &amp; \text{si } x\in\Intff{-2}{1}\\
+f(x)=-x+4 &amp; \text{si } x\in\Intff{1}{5}\end{cases}\]</div>
+<ol>
+<li><p>Tracer la courbe représentative de \(f\) dans un repère.</p></li>
+<li><p>Justifier les variations de \(f\), puis donner son maximum et son minimum sur
+  \(\Intff{-2}{5}\).</p></li>
+<li><p>Dresser le tableau de signes de \(f\).</p></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-34">
+<h3><span class="numero">Exercice 34</span> Python&ensp;<span class="fusees" aria-hidden="true">🚀</span></h3>
+<p>Écrire une fonction Python <code>droite(xA, yA, xB, yB)</code> qui renvoie le
+coefficient directeur \(m\) et l'ordonnée à l'origine \(p\) de la droite \((AB)\), lorsque
+\(A\) et \(B\) n'ont pas la même abscisse. La tester avec \(A(-1\pv1)\) et \(B(3\pv-2)\).</p>
+
+</article>
+<article class="exercice" id="exercice-35">
+<h3><span class="numero">Exercice 35</span> Affine d'affine&ensp;{<span class="fusees" aria-hidden="true">🚀🚀</span>}</h3>
+<p>\(f:x\longmapsto mx+p\) et \(g:x\longmapsto m&#x27;x+p&#x27;\) sont deux fonctions affines. On
+considère la fonction \(h\) définie sur \(\R\) par :</p>
+<div class="math-display">\[h(x)=f\big(g(x)\big).\]</div>
+<ol>
+<li><p>Montrer que \(h\) est une fonction affine et donner son coefficient directeur.</p></li>
+<li><p>On suppose \(f\) et \(g\) décroissantes sur \(\R\). Quel est le sens de variation de
+  \(h\) ?</p></li>
+<li><p>Trouver toutes les fonctions affines \(f\) telles que, pour tout réel \(x\),</p>
+<div class="math-display">\[f\big(f(x)\big)=4x+3.\]</div></li>
+</ol>
+
+</article>
+<article class="exercice" id="exercice-36">
+<h3><span class="numero">Exercice 36</span> Taux constant&ensp;{<span class="fusees" aria-hidden="true">🚀🚀</span>}</h3>
+<ol>
+<li><p>\(f\) est une fonction définie sur \(\R\) telle que, pour tous réels distincts \(a\) et
+  \(b\), le taux d'accroissement de \(f\) entre \(a\) et \(b\) est égal à \(3\). Montrer que \(f\) est
+  une fonction affine.</p></li>
+<li><p>Que peut-on dire d'une fonction \(g\) définie sur \(\R\) dont le taux
+  d'accroissement entre deux réels distincts \(a\) et \(b\) est toujours égal à \(a+b\) ?</p></li>
+</ol>
+
+</article>
+</section>
+<section class="partie reponses" id="reponses-autonomie">
+<h2><span class="numero-section">4</span>Réponses de l'Autonomie</h2>
+<p class="reponse"><a href="#exercice-15">Exercice 15.</a> \(f\) et \(h\) (coefficients directeurs \(3\) et \(1\), positifs).</p>
+<p class="reponse"><a href="#exercice-16">Exercice 16.</a> <strong>a)</strong> \(f(x)=-4x+11\) : décroissante.&ensp;<strong>b)</strong>
+\(g(x)=\frac{1}{4}x-\frac{1}{2}\) : croissante.&ensp;<strong>c)</strong> \(3-\pi&lt;0\) :
+décroissante.</p>
+<p class="reponse"><a href="#exercice-17">Exercice 17.</a> <strong>a)</strong> Croissante ; droite passant par \((0\pv-1)\) et \((1\pv2)\).&ensp;<strong>b)</strong> Décroissante ; droite passant par \((0\pv2)\) et \((2\pv0)\).</p>
+<p class="reponse"><a href="#exercice-18">Exercice 18.</a> <strong>a)</strong> \(f(x)=2x+3\) : droite passant par \((-1\pv1)\) et \((0\pv3)\).&ensp;<strong>b)</strong> \(f(x)=-0{,}5x+1{,}5\) : droite passant par \((3\pv0)\) et \((0\pv1{,}5)\).</p>
+<p class="reponse"><a href="#exercice-19">Exercice 19.</a> <strong>a)</strong> \(-4\).&ensp;<strong>b)</strong> \(-4\times6=-24\).</p>
+<p class="reponse"><a href="#exercice-20">Exercice 20.</a> <strong>a)</strong> \(5\).&ensp;<strong>b)</strong> \(5\times20=100\).</p>
+<p class="reponse"><a href="#exercice-21">Exercice 21.</a> <strong>a)</strong> Taux d'accroissement \(0{,}5&gt;0\) : croissante.&ensp;<strong>b)</strong> Taux d'accroissement \(-1&lt;0\) : décroissante.</p>
+<p class="reponse"><a href="#exercice-22">Exercice 22.</a> <strong>1.</strong> \(240\times0{,}02=4{,}80\)&nbsp;dollars de plus.&ensp;<strong>2.</strong>
+\(50\times0{,}02=1\)&nbsp;dollar de moins.</p>
+<p class="reponse"><a href="#exercice-23">Exercice 23.</a> Le tableau 2 (le coût augmente toujours de \(2\)€ pour \(2\) livres) :
+coût \(=n+40\) pour \(n\) livres, soit \(40\)€ d'inscription et \(1\)€ par livre. Le tableau 1 ne
+correspond pas à une fonction affine.</p>
+<p class="reponse"><a href="#exercice-24">Exercice 24.</a> <strong>a)</strong> Croissante, \(f(x)=3x-5\).&ensp;<strong>b)</strong> Décroissante,
+\(f(x)=-\frac{15}{4}x+\frac{3}{4}\).&ensp;<strong>c)</strong> Croissante, \(f(x)=2{,}5x+7\).&ensp;<strong>d)</strong> Croissante, \(f(x)=\frac{2}{3}x-3\).</p>
+<p class="reponse"><a href="#exercice-25">Exercice 25.</a> \(g(x)=-\frac{2}{3}x\) : décroissante.</p>
+<p class="reponse"><a href="#exercice-26">Exercice 26.</a> <strong>1.</strong> Vrai.&ensp;<strong>2.</strong> Faux.&ensp;<strong>3.</strong> Faux
+(\(f(0)&gt;0\) et \(f(5)&lt;0\)).&ensp;<strong>4.</strong> Vrai.</p>
+<p class="reponse"><a href="#exercice-27">Exercice 27.</a> \(f\) s'annule en \(2\) et non en \(-2\) (les signes \(+\) puis \(-\) sont justes).</p>
+<p class="reponse"><a href="#exercice-28">Exercice 28.</a> <strong>a)</strong> \(-\) avant \(\frac{5}{2}\), \(+\) après.&ensp;<strong>b)</strong> \(+\)
+avant \(\frac{1}{2}\), \(-\) après.</p>
+<p class="reponse"><a href="#exercice-29">Exercice 29.</a> <strong>a)</strong> Croissante ; \(-\) puis \(+\), zéro en \(4\).&ensp;<strong>b)</strong>
+Décroissante ; \(+\) puis \(-\), zéro en \(-3\).&ensp;<strong>c)</strong> \(h(x)=-12x+8\) :
+décroissante ; \(+\) puis \(-\), zéro en \(\frac{2}{3}\).&ensp;<strong>d)</strong> \(j(x)=-22x+3\) :
+décroissante ; \(+\) puis \(-\), zéro en \(\frac{3}{22}\).</p>
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> <strong>1.</strong> \(f(x)=12x+18\).&ensp;<strong>2.</strong> Croissante.&ensp;<strong>3.</strong> \(-\) avant \(-1{,}5\), \(+\) après.</p>
+</section>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

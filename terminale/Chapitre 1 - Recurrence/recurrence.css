@@ -1,0 +1,37 @@
+.note-historique,
+.introduction-dominos {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+}
+
+.note-historique { grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); }
+.introduction-dominos { grid-template-columns: minmax(0, 1fr) minmax(0, 34%); }
+.note-historique figure,
+.introduction-dominos figure { margin: 0; }
+
+.tableau-trace :is(td, th) { text-align: start; }
+
+[data-page="exercices"] .niveau strong {
+  background: #dceaff;
+  color: #132f55;
+}
+
+.actions .icone-nouvel-onglet { margin-inline-start: .45rem; }
+.exercice .fusees { color: var(--orange); }
+.exercice h3 .numero { margin-inline-end: .25rem; }
+
+@media (max-width: 38rem) {
+  .note-historique,
+  .introduction-dominos { grid-template-columns: minmax(0, 1fr); }
+}
+
+.objectifs { --lignes-objectifs: 2; }
+
+.schema-dominos { overflow-x: auto; }
+.schema-dominos img { display: block; min-width: 33rem; margin-inline: auto; }
+
+.activite h3 { color: var(--orange); }
+.activite h3 .numero { margin-inline-end: .25rem; }
+
+[data-page="exercices"] .formule { overflow-y: hidden; }

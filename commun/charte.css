@@ -1,0 +1,27 @@
+/* Couleur du bandeau du cours et des liens qui y conduisent. */
+:root {
+  --couleur-cours: #4b2556;
+  --accent-cours: var(--couleur-cours);
+}
+:root[data-theme="sombre"] {
+  --accent-cours: #e8b9f5;
+}
+
+@media screen {
+  :root[data-page="cours"] {
+    --fond: #eae0ee;
+    --page: #faf4fc;
+  }
+  :root[data-page="cours"][data-theme="sombre"] {
+    --fond: #151217;
+    --page: #201b23;
+  }
+  :root[data-page="exercices"] {
+    --fond: #dde8f3;
+    --page: #f2f7fc;
+  }
+  :root[data-page="exercices"][data-theme="sombre"] {
+    --fond: #10151b;
+    --page: #181f28;
+  }
+}

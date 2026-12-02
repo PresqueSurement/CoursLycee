@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 5 — Variations d'une fonction · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="variations.css">
+  <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "pv": "\\,;\\,", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
+  <script src="../../commun/theme.js"></script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body class="cours">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau"><strong>Seconde</strong> · Chapitre 5 · Cours</p>
+        <h1>Variations d'une fonction</h1>
+      </div>
+      <img src="figures/cours-01.svg" alt="" width="110" height="53">
+    </div>
+    <div class="actions">
+      <a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20exercice.html">Voir la fiche d’exercices</a>
+      <a href="../index.html">Seconde</a>
+      <button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button>
+    </div>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire du chapitre">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 5h11M7 10h11M7 15h11M2 5h2M2 10h2M2 15h2" stroke-width="1.5"/></svg><span>Sommaire</span></summary>
+        <ol>
+<li class=""><a href="#sens"><span class="sommaire-numero">1</span> Sens de variation d&#x27;une fonction</a></li>
+<li class=""><a href="#tableau"><span class="sommaire-numero">2</span> Tableau de variations</a></li>
+<li class=""><a href="#extremums"><span class="sommaire-numero">3</span> Extremums d&#x27;une fonction</a></li>
+<li class=""><a href="#calcul"><span class="sommaire-numero">4</span> Étudier une fonction par le calcul</a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">5</span> Mémo</a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique : <span>chercher le plus grand, le plus petit</span></h3>
+<figure><img src="figures/cours-02.svg" alt="Tonneau et jauge" width="88" height="68">
+<figcaption>Le marchand de vin enfonce une jauge par la bonde : une seule mesure donne le prix, quelle que soit la forme du tonneau.</figcaption></figure>
+<p><strong>Optimiser</strong>, c&#x27;est chercher la plus grande ou la plus petite valeur possible. Selon la légende racontée par Virgile, la reine <strong>Didon</strong>, fondatrice de Carthage, obtint autant de terre qu&#x27;en pourrait entourer une peau de bœuf : elle la découpa en fines lanières et entoura la plus grande surface possible. En 1613, pour ses noces, <strong>Kepler</strong> achète du vin : intrigué par la façon dont on mesure les tonneaux, il cherche la forme de tonneau de plus grand volume (1615) et remarque que, près du maximum, le volume ne <strong>varie presque plus</strong>. Vers 1636, <strong>Fermat</strong> transforme cette remarque en méthode pour trouver les maximums et les minimums.</p>
+<p class="source">Source : Wikipédia, articles «&nbsp;Problème de Didon &nbsp;» et «&nbsp;Johannes Kepler &nbsp;».</p>
+</section>
+<section class="encadre vert objectifs" id="tcolorbox-1"><h3>Objectifs du chapitre</h3>
+<ul class="objectifs-liste">
+<li>
+<p>Croissante, décroissante, monotone.</p>
+</li>
+<li>
+<p>Lire les variations sur une courbe.</p>
+</li>
+<li>
+<p>Dresser un tableau de variations.</p>
+</li>
+<li>
+<p>Tracer une courbe possible.</p>
+</li>
+
+<li>
+<p>Comparer deux images.</p>
+</li>
+<li>
+<p>Maximum, minimum : lire, justifier.</p>
+</li>
+<li>
+<p>Encadrer \(f(x)\).</p>
+</li>
+<li>
+<p>Étudier une fonction par le calcul.</p>
+</li>
+</ul>
+</section>
+<p>Dans tout le chapitre, \(f\) est une fonction définie sur un intervalle \(I\) de \(\R\), et \(\Cf\) est sa courbe représentative dans un repère.</p>
+<section class="partie " id="sens"><h2><span class="sommaire-numero">1</span> Sens de variation d&#x27;une fonction</h2>
+<p>Dans l&#x27;activité&nbsp;1, la température monte le matin puis baisse le soir : on décrit ainsi comment une grandeur <strong>varie</strong>. Les définitions qui suivent rendent précis les mots «&nbsp;monter &nbsp;» et «&nbsp;descendre &nbsp;».</p>
+<section class="encadre definition" id="definition-1"><h3>Définition 1 <span>(fonction croissante, décroissante)</span></h3>
+<p>Soit \(f\) une fonction définie sur un intervalle \(I\). Pour tous réels \(a\) et \(b\) de \(I\) tels que \(a&lt;b\) :</p>
+<ul>
+<li>
+<p>\(f\) est <strong>croissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)\leqslant f(b)\), et <strong>strictement croissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)&lt;f(b)\) ;</p>
+</li>
+<li>
+<p>\(f\) est <strong>décroissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)\geqslant f(b)\), et <strong>strictement décroissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)&gt;f(b)\).</p>
+</li>
+</ul>
+</section>
+<p>En mots : une fonction croissante <strong>conserve l&#x27;ordre</strong> (quand \(x\) augmente, \(f(x)\) augmente : la courbe <strong>monte</strong>, lue de gauche à droite) ; une fonction décroissante <strong>renverse l&#x27;ordre</strong> (quand \(x\) augmente, \(f(x)\) diminue : la courbe <strong>descend</strong>).</p>
+<figure id="figure-1"><img src="figures/cours-03.svg" alt="Courbes croissante et décroissante et comparaison de deux images" width="385" height="140"><figcaption>Figure 1 : À gauche, \(a&lt;b\) et \(f(a)&lt;f(b)\) : l&#x27;ordre est conservé. À droite, \(a&lt;b\) et \(f(a)&gt;f(b)\) : l&#x27;ordre est renversé.</figcaption></figure>
+<section class="encadre definition" id="definition-2"><h3>Définition 2 <span>(fonction monotone, constante)</span></h3>
+<ul>
+<li>
+<p>\(f\) est <strong>monotone</strong> sur \(I\) si elle est croissante sur \(I\) ou décroissante sur \(I\) ; <strong>strictement monotone</strong> si elle est strictement croissante sur \(I\) ou strictement décroissante sur \(I\).</p>
+</li>
+<li>
+<p>\(f\) est <strong>constante</strong> sur \(I\) si, pour tous réels \(a\) et \(b\) de \(I\), \(f(a)=f(b)\) : sur \(I\), la courbe est un segment <strong>horizontal</strong>.</p>
+</li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<p><strong>Étudier les variations</strong> d&#x27;une fonction, c&#x27;est donner les intervalles sur lesquels elle est croissante et ceux sur lesquels elle est décroissante. Graphiquement, on lit la courbe <strong>de gauche à droite</strong>, comme un randonneur qui monte et descend.</p>
+</section>
+<section class="encadre exemple" id="exemple-1"><h3>Exemple 1 : <span>lire des variations sur une courbe</span></h3>
+<p>On a tracé ci-contre la courbe \(\Cf\) d&#x27;une fonction \(f\) définie sur \(\Intff{-3}{5}\). Cette fonction nous servira de «&nbsp;fil rouge &nbsp;» dans tout le chapitre.</p>
+<p>Décrire les variations de \(f\).</p>
+<figure id="figure-2"><img src="figures/cours-04.svg" alt="Courbe du fil rouge" width="205" height="122"><figcaption>Figure 2 : La courbe du fil rouge.</figcaption></figure>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>RÉDACTION</h3>
+<p>En lisant la courbe de gauche à droite :</p>
+<ul>
+<li>
+<p>\(f\) est strictement croissante sur \(\Intff{-3}{-1}\) (la courbe monte) ;</p>
+</li>
+<li>
+<p>\(f\) est strictement décroissante sur \(\Intff{-1}{3}\) (la courbe descend) ;</p>
+</li>
+<li>
+<p>\(f\) est strictement croissante sur \(\Intff{3}{5}\) (la courbe remonte).</p>
+</li>
+</ul>
+<p>On donne des intervalles de valeurs de \(x\) (lues sur l&#x27;axe des abscisses), <strong>pas</strong> des valeurs de \(f(x)\).</p>
+</section>
+<section class="encadre attention" id="attention-1"><h3>Attention : <span>deux exemples ne suffisent pas !</span></h3>
+<ul>
+<li>
+<p>La définition&nbsp;<a href="#definition-1">1</a> parle de <strong>tous</strong> les réels \(a&lt;b\) de \(I\). Vérifier sur deux nombres ne prouve rien : pour le fil rouge, \(-3&lt;5\) et \(f(-3)=1&lt;f(5)=2\), et pourtant \(f\) n&#x27;est pas croissante sur \(\Intff{-3}{5}\).</p>
+</li>
+<li>
+<p>\(f\) est croissante sur \(\Intff{-3}{-1}\) et sur \(\Intff{3}{5}\), mais pas sur leur réunion : \(-1&lt;3\) et pourtant \(f(-1)=3&gt;f(3)=-1\). On donne les intervalles <strong>un par un</strong>.</p>
+</li>
+</ul>
+</section>
+</section>
+<section class="partie " id="tableau"><h2><span class="sommaire-numero">2</span> Tableau de variations</h2>
+<section class="encadre definition" id="definition-3"><h3>Définition 3 <span>(tableau de variations)</span></h3>
+<p>Le <strong>tableau de variations</strong> de \(f\) résume ses variations. Il a deux lignes :</p>
+<ul>
+<li>
+<p>la première ligne donne les bornes de l&#x27;ensemble de définition et, dans l&#x27;ordre croissant, les valeurs de \(x\) où \(f\) change de sens de variation ;</p>
+</li>
+<li>
+<p>la seconde ligne donne le sens de variation par des <strong>flèches</strong> (qui montent : \(f\) strictement croissante ; qui descendent : \(f\) strictement décroissante ; horizontales : \(f\) constante), et, au bout des flèches, les <strong>images</strong> des réels de la première ligne.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-2"><h3>Exemple 2 : <span>le tableau de variations du fil rouge</span></h3>
+<p>Dresser le tableau de variations de la fonction \(f\) du fil rouge (figure&nbsp;<a href="#figure-2">2</a>).</p>
+</section>
+<section class="encadre redaction" id="redaction-2"><h3>RÉDACTION</h3>
+<p>\(f\) change de sens de variation en \(-1\) et en \(3\). On lit \(f(-3)=1\), \(f(-1)=3\), \(f(3)=-1\) et \(f(5)=2\).</p>
+<p>On peut ajouter une valeur intermédiaire : la courbe passe par le point \((1\pv 1)\), donc \(f(1)=1\). On la place sur la flèche, à la bonne hauteur.</p>
+<figure><img src="figures/cours-05.svg" alt="De x = −3 à −1, f croît de 1 à 3. De −1 à 3, f décroît de 3 à −1 avec f(1) = 1. De 3 à 5, f croît de −1 à 2." width="214" height="76"></figure>
+</section>
+<section class="encadre methode" id="methode-1"><h3>Méthode : <span>passer de la courbe au tableau, et inversement</span></h3>
+<ul>
+<li>
+<p><strong>De la courbe au tableau</strong> : on repère les bornes et les «&nbsp;sommets &nbsp;» et «&nbsp;creux &nbsp;» de la courbe ; leurs abscisses vont sur la première ligne, leurs ordonnées au bout des flèches.</p>
+</li>
+<li>
+<p><strong>Du tableau à une courbe</strong> : on place les points donnés par le tableau (abscisse en haut, ordonnée en bas), puis on les relie en respectant le sens des flèches.</p>
+</li>
+</ul>
+</section>
+<figure id="figure-3"><img src="figures/cours-06.svg" alt="Deux courbes pour le même tableau" width="213" height="123"><figcaption>Figure 3 : Deux courbes possibles pour le même tableau de variations : celle du fil rouge, et la ligne brisée
+\(\mathscr{C}&#x27;\). Le tableau ne dit pas tout de la forme de la courbe.</figcaption></figure>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Si \(f\) est définie sur \(\R\), la première ligne va de \(-\infty\) à \(+\infty\) ; on ne met pas d&#x27;image au bout des flèches de ce côté (on ne peut pas calculer \(f(+\infty)\) : \(+\infty\) n&#x27;est pas un nombre).</p>
+</li>
+<li>
+<p>Une flèche horizontale indique que \(f\) est constante sur l&#x27;intervalle correspondant.</p>
+</li>
+</ul>
+</section>
+<section class="encadre methode" id="methode-2"><h3>Méthode : <span>comparer deux images avec le tableau de variations</span></h3>
+<p>Si \(a\) et \(b\) sont dans un <strong>même intervalle</strong> où \(f\) est strictement monotone, on peut comparer \(f(a)\) et \(f(b)\) sans les connaître :</p>
+<ul>
+<li>
+<p>si \(f\) est strictement croissante sur cet intervalle, \(f(a)\) et \(f(b)\) sont rangés <strong>dans le même ordre</strong> que \(a\) et \(b\) ;</p>
+</li>
+<li>
+<p>si \(f\) est strictement décroissante sur cet intervalle, ils sont rangés <strong>dans l&#x27;ordre contraire</strong>.</p>
+</li>
+</ul>
+<p>Sinon, le tableau seul ne permet pas toujours de conclure.</p>
+</section>
+<section class="encadre exemple" id="exemple-3"><h3>Exemple 3 : <span>comparer des images</span></h3>
+<p>Avec le tableau de variations du fil rouge, comparer \(f(0)\) et \(f(2)\), puis \(f(-2)\) et \(f(4)\).</p>
+</section>
+<section class="encadre redaction" id="redaction-3"><h3>RÉDACTION</h3>
+<ul>
+<li>
+<p>\(0\) et \(2\) appartiennent à \(\Intff{-1}{3}\), où \(f\) est strictement décroissante. Or \(0&lt;2\), donc \(f(0)&gt;f(2)\).</p>
+</li>
+<li>
+<p>\(-2\) et \(4\) ne sont pas dans un même intervalle de monotonie. D&#x27;après le tableau, \(f(-2)\) est entre \(1\) et \(3\), et \(f(4)\) entre \(-1\) et \(2\) : ces encadrements se chevauchent, le tableau seul ne permet pas de comparer \(f(-2)\) et \(f(4)\).</p>
+</li>
+</ul>
+</section>
+</section>
+<section class="partie " id="extremums"><h2><span class="sommaire-numero">3</span> Extremums d&#x27;une fonction</h2>
+<section class="encadre definition" id="definition-4"><h3>Définition 4 <span>(maximum, minimum)</span></h3>
+<p>Soit \(f\) une fonction définie sur un intervalle \(I\), et \(a\) un réel de \(I\).</p>
+<ul>
+<li>
+<p>\(f(a)\) est le <strong>maximum</strong> de \(f\) sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\leqslant f(a)\) : c&#x27;est la <strong>plus grande image</strong>. On dit que ce maximum est <strong>atteint en</strong> \(a\).</p>
+</li>
+<li>
+<p>\(f(a)\) est le <strong>minimum</strong> de \(f\) sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\geqslant f(a)\) : c&#x27;est la <strong>plus petite image</strong>. On dit que ce minimum est <strong>atteint en</strong> \(a\).</p>
+</li>
+<li>
+<p>Un <strong>extremum</strong> est un maximum ou un minimum.</p>
+</li>
+</ul>
+</section>
+<figure id="figure-4"><img src="figures/cours-07.svg" alt="Maximum et minimum du fil rouge" width="237" height="126"><figcaption>Figure 4 : Le fil rouge : le maximum \(3\) est atteint en \(-1\), le minimum \(-1\) est atteint en \(3\). Toute la
+courbe est comprise entre les droites d&#x27;équations \(y=-1\) et \(y=3\), et elle touche chacune d&#x27;elles.</figcaption></figure>
+<section class="encadre methode" id="methode-3"><h3>Méthode : <span>lire les extremums</span></h3>
+<ul>
+<li>
+<p><strong>Sur une courbe</strong> : le maximum est l&#x27;ordonnée du point le plus <strong>haut</strong>, le minimum celle du point le plus <strong>bas</strong> ; ils sont atteints en leurs abscisses.</p>
+</li>
+<li>
+<p><strong>Dans un tableau de variations</strong> : le maximum est la plus grande valeur de la seconde ligne, le minimum la plus petite ; ils sont atteints en les valeurs de \(x\) situées au-dessus.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-4"><h3>Exemple 4 : <span>extremums et encadrement</span></h3>
+<p>Pour la fonction \(f\) du fil rouge :</p>
+<ol>
+<li>
+<p>Donner le maximum et le minimum de \(f\) sur \(\Intff{-3}{5}\).</p>
+</li>
+<li>
+<p>Donner le maximum et le minimum de \(f\) sur \(\Intff{-3}{1}\).</p>
+</li>
+<li>
+<p>En déduire un encadrement de \(f(x)\) pour tout réel \(x\) de \(\Intff{-3}{5}\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-4"><h3>RÉDACTION</h3>
+<p><strong>1.</strong> Sur \(\Intff{-3}{5}\), le maximum de \(f\) est \(3\), atteint en \(-1\) ; le minimum est \(-1\), atteint en \(3\).</p>
+<p><strong>2.</strong> Sur \(\Intff{-3}{1}\), \(f\) croît de \(1\) à \(3\) puis décroît de \(3\) à \(f(1)=1\) : le maximum est \(3\), atteint en \(-1\), et le minimum est \(1\), atteint en \(-3\) et en \(1\).</p>
+<p><strong>3.</strong> Pour tout réel \(x\) de \(\Intff{-3}{5}\), &nbsp;\(-1\leqslant f(x)\leqslant 3\).</p>
+</section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Un extremum peut être atteint en une borne de l&#x27;intervalle (question 2) et en plusieurs réels.</p>
+</li>
+<li>
+<p>Un extremum n&#x27;existe pas toujours : sur \(\R\), la fonction \(x\longmapsto 2x+1\) n&#x27;a ni maximum ni minimum, car ses images deviennent aussi grandes (ou aussi petites) que l&#x27;on veut.</p>
+</li>
+</ul>
+</section>
+<section class="encadre methode" id="methode-4"><h3>Méthode : <span>justifier qu&#x27;un nombre est un minimum (ou un maximum)</span></h3>
+<p>Pour montrer que \(m\) est le minimum de \(f\) sur \(I\), on montre deux choses :</p>
+<ol>
+<li>
+<p>pour tout réel \(x\) de \(I\), \(f(x)\geqslant m\) ;</p>
+</li>
+<li>
+<p>\(m\) est <strong>atteint</strong> : il existe un réel \(a\) de \(I\) tel que \(f(a)=m\).</p>
+</li>
+</ol>
+<p>Pour un maximum \(M\), on montre de même \(f(x)\leqslant M\) pour tout \(x\) de \(I\), et \(M\) atteint.</p>
+</section>
+<section class="encadre exemple" id="exemple-5"><h3>Exemple 5 : <span>un maximum démontré</span></h3>
+<p>Soit \(g\) la fonction définie sur \(\R\) par \(g(x)=4-(x+1)^2\). Montrer que \(g\) admet un maximum sur \(\R\), que l&#x27;on précisera.</p>
+</section>
+<section class="encadre redaction" id="redaction-5"><h3>RÉDACTION</h3>
+<ul>
+<li>
+<p>Pour tout réel \(x\), \((x+1)^2\geqslant 0\) (un carré est positif), donc \(-(x+1)^2\leqslant 0\) et \(g(x)=4-(x+1)^2\leqslant 4\).</p>
+</li>
+<li>
+<p>\(g(-1)=4-0^2=4\) : la valeur \(4\) est atteinte.</p>
+</li>
+</ul>
+<p>Donc \(4\) est le maximum de \(g\) sur \(\R\), atteint en \(-1\).</p>
+</section>
+<section class="encadre attention" id="attention-2"><h3>Attention : <span>une inégalité ne suffit pas !</span></h3>
+<p>\(g(x)\leqslant 10\) pour tout réel \(x\) est vrai aussi, mais \(10\) n&#x27;est <strong>pas</strong> le maximum de \(g\) : aucun réel n&#x27;a pour image \(10\). Il faut toujours vérifier que la valeur est <strong>atteinte</strong>.</p>
+</section>
+<section class="encadre methode" id="methode-5"><h3>Méthode : <span>approcher un extremum avec Python (balayage)</span></h3>
+<pre><code>def f(x):
+    return -x**3 + 3*x
+
+a, b, pas = 0, 2, 0.01
+xmax, ymax = a, f(a)
+x = a
+while x &lt;= b:
+    if f(x) &gt; ymax:
+        xmax, ymax = x, f(x)
+    x = x + pas
+print(round(xmax, 2), round(ymax, 2))</code></pre>
+<p>On calcule \(f(x)\) pour \(x=0\), \(0{,}01\), \(0{,}02\), …, jusqu&#x27;à \(2\), et on garde en mémoire la plus grande image rencontrée (<code>ymax</code>) et l&#x27;abscisse correspondante (<code>xmax</code>).</p>
+<p>Le programme affiche <code>1.0 2.0</code> : le maximum de \(f\) sur \(\Intff{0}{2}\) semble valoir \(2\), atteint en \(1\).</p>
+<p>C&#x27;est une <strong>conjecture</strong> : on n&#x27;a regardé qu&#x27;un nombre fini de valeurs. La calculatrice (menu «&nbsp;table &nbsp;» ou «&nbsp;maximum &nbsp;» du graphique) permet le même genre de conjecture.</p>
+</section>
+</section>
+<section class="partie " id="calcul"><h2><span class="sommaire-numero">4</span> Étudier une fonction par le calcul</h2>
+<p>Une courbe tracée à la calculatrice permet de <strong>conjecturer</strong> des variations et des extremums. Pour les <strong>démontrer</strong>, on calcule.</p>
+<section class="encadre methode" id="methode-6"><h3>Méthode : <span>comparer \(f(a)\) et \(f(b)\) par le calcul</span></h3>
+<p>Pour comparer deux nombres, on étudie le <strong>signe de leur différence</strong> :</p>
+<ul>
+<li>
+<p>si \(f(b)-f(a)&gt;0\), alors \(f(a)&lt;f(b)\) ;</p>
+</li>
+<li>
+<p>si \(f(b)-f(a)&lt;0\), alors \(f(a)&gt;f(b)\).</p>
+</li>
+</ul>
+<p>Pour trouver ce signe, on <strong>factorise</strong> souvent \(f(b)-f(a)\), puis on applique la règle des signes.</p>
+</section>
+<section class="encadre exemple" id="exemple-6"><h3>Exemple 6 : <span>étude de la fonction \(f:x\longmapsto x^2-2x\)</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\R\) par</p>
+<div class="formule">\[f(x)=x^2-2x.\]</div>
+<ol>
+<li>
+<p>Montrer que, pour tout réel \(x\), \(f(x)=(x-1)^2-1\).</p>
+</li>
+<li>
+<p>En déduire que \(f\) admet un minimum sur \(\R\), que l&#x27;on précisera.</p>
+</li>
+<li>
+<p>Soit \(a\) et \(b\) deux réels. Montrer que \(f(b)-f(a)=(b-a)(a+b-2)\).</p>
+</li>
+<li>
+<p>En déduire les variations de \(f\) sur \(\Intof{-\infty}{1}\) et sur \(\Intfo{1}{+\infty}\), puis dresser son tableau de variations.</p>
+</li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-6"><h3>RÉDACTION</h3>
+<p><strong>1.</strong> Pour tout réel \(x\), \((x-1)^2-1=x^2-2x+1-1\) \({}=x^2-2x=f(x)\) (identité remarquable \((a-b)^2\)).</p>
+<p><strong>2.</strong> Pour tout réel \(x\), \((x-1)^2\geqslant 0\), donc \(f(x)=(x-1)^2-1\geqslant -1\). De plus \(f(1)=(1-1)^2-1=-1\) : la valeur \(-1\) est atteinte. Donc \(-1\) est le minimum de \(f\) sur \(\R\), atteint en \(1\).</p>
+<p><strong>3.</strong></p>
+<div class="formule">\[\begin{gathered}
+ f(b)-f(a)\\
+          {}=b^2-2b-\big(a^2-2a\big)\\
+          {}=b^2-a^2-2b+2a\\
+          {}=(b-a)(b+a)-2(b-a)\\
+          {}=(b-a)(a+b-2).
+\end{gathered}\]</div>
+<p><strong>4.</strong> Soit \(a\) et \(b\) deux réels tels que \(a&lt;b\). Alors \(b-a&gt;0\).</p>
+<ul>
+<li>
+<p>Sur \(\Intfo{1}{+\infty}\) : si \(1\leqslant a&lt;b\), alors \(a+b&gt;1+1=2\), donc \(a+b-2&gt;0\). Le produit \((b-a)(a+b-2)\) est positif : \(f(b)-f(a)&gt;0\), donc \(f(a)&lt;f(b)\). La fonction \(f\) est strictement croissante sur \(\Intfo{1}{+\infty}\).</p>
+</li>
+<li>
+<p>Sur \(\Intof{-\infty}{1}\) : si \(a&lt;b\leqslant 1\), alors \(a+b&lt;1+1=2\), donc \(a+b-2&lt;0\). Le produit est négatif : \(f(b)-f(a)&lt;0\), donc \(f(a)&gt;f(b)\). La fonction \(f\) est strictement décroissante sur \(\Intof{-\infty}{1}\).</p>
+</li>
+</ul>
+<p>On en déduit le tableau de variations (avec \(f(0)=0\) et \(f(2)=0\) en valeurs intermédiaires) :</p>
+<figure><img src="figures/cours-08.svg" alt="f décroît jusqu’à −1 en x = 1, puis croît. f(0) = f(2) = 0." width="198" height="73"></figure>
+<figure id="figure-5"><img src="figures/cours-09.svg" alt="Courbe de la fonction x ↦ x² − 2x" width="122" height="128"><figcaption>Figure 5 : La courbe de \(f:x\longmapsto x^2-2x\).</figcaption></figure>
+</section>
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+<p>L&#x27;écriture \((x-1)^2-1\) de la question 1 rend le minimum évident. On l&#x27;appelle la <strong>forme canonique</strong> de \(x^2-2x\) ; tu l&#x27;étudieras en détail en Première.</p>
+</section>
+</section>
+<section class="partie " id="memo"><h2><span class="sommaire-numero">5</span> Mémo</h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>
+<p>Croissante : \(a&lt;b\Rightarrow f(a)\leqslant f(b)\), l&#x27;ordre est conservé, la courbe monte.</p>
+</li>
+<li>
+<p>Décroissante : \(a&lt;b\Rightarrow f(a)\geqslant f(b)\), l&#x27;ordre est renversé, la courbe descend.</p>
+</li>
+<li>
+<p>Tableau : en haut, les \(x\) où \(f\) change de sens ; en bas, les flèches et les images.</p>
+</li>
+<li>
+<p>Maximum : plus grande image, \(f(x)\leqslant M\) pour tout \(x\) de \(I\), et \(M\) atteint.</p>
+</li>
+<li>
+<p>Minimum : plus petite image, \(f(x)\geqslant m\) pour tout \(x\) de \(I\), et \(m\) atteint.</p>
+</li>
+<li>
+<p>Comparer \(f(a)\) et \(f(b)\) : signe de \(f(b)-f(a)\).</p>
+</li>
+</ul>
+</section><section class="encadre"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li>
+<p><strong>Donner des intervalles de \(f(x)\)</strong> pour les variations : on lit les intervalles sur l&#x27;axe des abscisses.</p>
+</li>
+<li>
+<p><strong>Réunir deux intervalles</strong> où \(f\) est croissante : on les donne un par un.</p>
+</li>
+<li>
+<p><strong>Conclure avec deux valeurs</strong> qu&#x27;une fonction est croissante.</p>
+</li>
+<li>
+<p><strong>Comparer des images</strong> de part et d&#x27;autre d&#x27;un changement de sens.</p>
+</li>
+<li>
+<p><strong>Oublier de vérifier</strong> qu&#x27;un maximum ou un minimum est atteint.</p>
+</li>
+<li>
+<p><strong>Confondre</strong> le maximum (\(3\)) et l&#x27;endroit où il est atteint (\(-1\)).</p>
+</li>
+</ul>
+</section></div>
+</section>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

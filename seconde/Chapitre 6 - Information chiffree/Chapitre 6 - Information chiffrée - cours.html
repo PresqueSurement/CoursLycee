@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Information chiffrée · Cours de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="information-chiffree.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+    window.MathJax = {
+      tex: {macros: {
+        Vd: 'V_{d}', Va: 'V_{a}', CM: '\\mathit{CM}', R: '\\mathbb{R}',
+        vecteur: ['\\overrightarrow{#1}', 1],
+        Intff: ['\\left[#1\\:;\\,#2\\right]', 2],
+        Intfo: ['\\left[#1\\:;\\,#2\\right[', 2],
+        Intoo: ['\\left]#1\\:;\\,#2\\right[', 2]
+      }},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body class="cours">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Seconde · Chapitre 6 · <strong>Cours</strong></p>
+        <h1>Information chiffrée</h1>
+      </div>
+      <img src="figures-cours/figure-00.svg" alt="Deux barres comparées : multiplication par 1,3, soit une hausse de 30 %." width="151" height="83">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20exercice.html">Voir les exercices</a>
+      <a href="../index.html">Seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Sommaire</span>
+        </summary>
+        <ol>
+<li class=""><a href="#proportions"><span class="sommaire-numero">1</span><span>Proportions</span></a></li>
+<li class=""><a href="#propprop"><span class="sommaire-numero">2</span><span>Proportion de proportion</span></a></li>
+<li class=""><a href="#evolution"><span class="sommaire-numero">3</span><span>Évolution d'une grandeur</span></a></li>
+<li class=""><a href="#successives"><span class="sommaire-numero">4</span><span>Évolutions successives</span></a></li>
+<li class=""><a href="#reciproque"><span class="sommaire-numero">5</span><span>Évolution réciproque</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-d-ou-vient-le-symbole"><h3>Note historique : d'où vient le symbole % ?</h3>
+<figure><img src="figures-cours/figure-01.svg" alt="Per cento (vers 1425), per suivi de 0 sur 0 (vers 1650), puis le symbole %." width="136" height="108"><figcaption>De l'abréviation des marchands italiens au symbole actuel.</figcaption></figure>
+<p>Compter « pour cent  » est très ancien. À Rome, l'empereur <strong>Auguste</strong> crée la
+<em>centesima rerum venalium</em>, un impôt d'un centième sur les ventes aux enchères. Au Moyen Âge, les
+<strong>marchands italiens</strong> calculent intérêts, profits et pertes <em>per cento</em>, « pour cent  » : dans
+un manuscrit anonyme de 1425, l'expression est abrégée. Les copistes la transforment peu à peu en
+« per \(\frac{0}{0}\)  » au <span>XVII</span><sup>e</sup> siècle, puis le « per  » disparaît : il
+reste le symbole %.</p>
+<p>Aujourd'hui, les pourcentages sont partout (sondages, soldes, impôts, taux d'intérêt). Savoir ce qu'un
+pourcentage mesure, et <strong>par rapport à quoi</strong>, est indispensable pour lire l'information de façon critique.</p>
+<p> Source : Wikipédia, article « Pourcentage  ».</p>
+</section>
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Calculer une proportion.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Calculer une partie, ou le tout.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Pourcentage de pourcentage.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Proportion ou évolution ?</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Taux d'évolution, coefficient multiplicateur.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Évolutions successives.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Évolution réciproque.</p></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><p>Retrouver une valeur de départ.</p></li>
+</ul></section>
+<section class="partie " id="proportions"><h2><span class="numero-section">1</span> Proportions</h2>
+<section class="encadre definition" id="def:proportion"><h3>Définition 1 <span>(proportion)</span></h3>
+<p>On considère un ensemble \(E\) (appelé <strong>population</strong>) et une partie \(A\) de \(E\) (une <strong>sous-population</strong>).
+On note \(n_E\) et \(n_A\) les nombres d'éléments (les <strong>effectifs</strong>) de \(E\) et de \(A\).</p>
+<p>La <strong>proportion</strong> (ou <strong>fréquence</strong>) de \(A\) dans \(E\) est le nombre</p>
+<div class="formule">\[p=\frac{n_A}{n_E}.\]</div>
+</section>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<ul>
+<li><p>Comme \(A\) est une partie de \(E\), on a \(0\leqslant n_A\leqslant n_E\), donc \(0\leqslant p\leqslant 1\).</p></li>
+<li><p>Une proportion s'écrit sous forme <strong>décimale</strong>, <strong>fractionnaire</strong> ou en <strong>pourcentage</strong> :
+        \(t\,\%\) signifie \(\dfrac{t}{100}\). Par exemple \(0{,}4=\dfrac{2}{5}=\dfrac{40}{100}=40\,\%\).</p></li>
+<li><p>Pour les calculs, il est souvent plus pratique d'écrire un pourcentage sous forme décimale :
+        \(75\,\%=0{,}75\), \(5\,\%=0{,}05\), \(120\,\%=1{,}2\).</p></li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:proportion"><h3>Exemple 1 : calculer une proportion</h3>
+<p>Dans une classe de \(30\) élèves, il y a \(12\) filles. Quelle est la proportion de filles dans la classe ?</p>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<p>La population est la classe (\(n_E=30\)), la sous-population est celle des filles (\(n_A=12\)).</p>
+<div class="formule">\[p=\frac{12}{30}=\frac{2}{5}=0{,}4.\]</div>
+<p>La proportion de filles dans la classe est \(0{,}4\), soit \(40\,\%\).</p>
+</section>
+<p>En multipliant ou en divisant l'égalité de la définition <a href="#def:proportion">1</a>, on peut aussi calculer une partie
+connaissant le tout, ou le tout connaissant une partie.</p>
+<section class="encadre methode" id="methode-calculer-une-partie-ou-le-tout"><h3>Méthode : calculer une partie, ou le tout</h3>
+<ul>
+<li><p>On connaît \(n_E\) et \(p\) : \(\quad n_A=p\times n_E\).</p></li>
+<li><p>On connaît \(n_A\) et \(p\) : \(\quad n_E=\dfrac{n_A}{p}\).</p></li>
+<li><p>On connaît \(n_A\) et \(n_E\) : \(\quad p=\dfrac{n_A}{n_E}\).</p></li>
+</ul>
+<figure><img src="figures-cours/figure-02.svg" alt="De E : n_E à A : n_A, multiplier par p. Dans l’autre sens, diviser par p." width="184" height="99"><figcaption>Figure 1 : On passe du tout à la partie en multipliant par \(p\).</figcaption></figure>
+</section>
+<section class="encadre exemple" id="ex:partietout"><h3>Exemple 2 : une partie, puis le tout</h3>
+<ol>
+<li><p>Dans une classe de \(24\) élèves, \(75\,\%\) sont des filles. Combien y a-t-il de filles ?</p></li>
+<li><p>Dans une autre classe, il y a \(21\) filles, qui représentent \(60\,\%\) des élèves. Combien y a-t-il d'élèves ?</p></li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3>
+<ol>
+<li><p>On connaît le tout et la proportion : \(n_A=0{,}75\times 24=18\). Il y a \(18\) filles dans cette classe.</p></li>
+<li><p>On connaît la partie et la proportion : \(n_E=\dfrac{21}{0{,}6}=35\). Il y a \(35\) élèves dans cette classe.</p></li>
+</ol>
+<p>On peut contrôler : \(0{,}6\times 35=21\).</p>
+</section>
+</section>
+<section class="partie " id="propprop"><h2><span class="numero-section">2</span> Proportion de proportion</h2>
+<p>Dans l'activité 1, on a pris \(15\,\%\) de \(60\,\%\) d'un stock : les ensembles de référence sont
+<strong>emboîtés</strong> les uns dans les autres.</p>
+<section class="encadre proposition" id="prop:propprop"><h3>Proposition 2 <span>(pourcentage de pourcentage)</span></h3>
+<p>On considère un ensemble \(E\), une partie \(A\) de \(E\), et une partie \(B\) de \(A\) (non vide).<br>
+Si \(p\) est la proportion de \(A\) dans \(E\), et \(p'\) la proportion de \(B\) dans \(A\), alors la proportion de \(B\) dans \(E\)
+est</p>
+<div class="formule">\[p\times p'.\]</div>
+</section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+<p>Par définition, \(p=\dfrac{n_A}{n_E}\) et \(p'=\dfrac{n_B}{n_A}\). La proportion de \(B\) dans \(E\) est donc</p>
+<div class="formule">\[\frac{n_B}{n_E}=\frac{n_A}{n_E}\times\frac{n_B}{n_A}=p\times p'.\]</div>
+</section>
+<figure><img src="figures-cours/figure-03.svg" alt="B est inclus dans A, lui-même inclus dans E. De E à A : × p ; de A à B : × p′ ; de E à B : × p p′." width="364" height="103"><figcaption>Figure 2 : Une proportion de proportion : les coefficients se multiplient.</figcaption></figure>
+<section class="encadre exemple" id="ex:propprop"><h3>Exemple 3 : un pourcentage de pourcentage</h3>
+<p>Dans une classe, \(60\,\%\) des élèves sont des filles, et \(80\,\%\) d'entre elles étudient l'espagnol.</p>
+<ol>
+<li><p>Quelle est la proportion de filles étudiant l'espagnol dans la classe ?</p></li>
+<li><p>La classe compte \(25\) élèves. Combien de filles étudient l'espagnol ?</p></li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-3"><h3>Rédaction</h3>
+<ol>
+<li><p>\(E\) est la classe, \(A\) l'ensemble des filles (\(p=0{,}6\)), \(B\) l'ensemble des filles qui étudient l'espagnol
+        (\(p'=0{,}8\), car « \(80\,\%\) d'entre elles  » se rapporte aux filles). D'après la
+        proposition <a href="#prop:propprop">2</a>, la proportion cherchée est \(0{,}6\times0{,}8=0{,}48\), soit \(48\,\%\).</p></li>
+<li><p>\(0{,}48\times 25=12\) : \(12\) filles de la classe étudient l'espagnol.</p></li>
+</ol>
+</section>
+<section class="encadre attention" id="attention-bien-reperer-l-ensemble-de-reference"><h3>Attention : bien repérer l'ensemble de référence !</h3>
+<ul>
+<li><p>« \(80\,\%\) <strong>d'entre elles</strong>  » : la référence est l'ensemble des filles, pas la classe.</p></li>
+<li><p>On n'additionne pas des pourcentages qui n'ont pas la même référence : \(60\,\%\) des élèves et \(80\,\%\) des
+        filles ne donnent pas \(140\,\%\) de quelque chose !</p></li>
+</ul>
+</section>
+</section>
+<section class="partie " id="evolution"><h2><span class="numero-section">3</span> Évolution d'une grandeur</h2>
+<p>Une grandeur (un prix, une population, un nombre d'abonnés…) passe d'une <strong>valeur de départ</strong> \(\Vd\) à une
+<strong>valeur d'arrivée</strong> \(\Va\). Dans tout le chapitre, ces valeurs sont <strong>strictement positives</strong>.</p>
+<figure><img src="figures-cours/figure-04.svg" alt="Flèche de la valeur de départ V_d à la valeur d’arrivée V_a." width="148" height="53"></figure>
+<section class="encadre definition" id="def:evolution"><h3>Définition 3 <span>(variation absolue, coefficient multiplicateur, taux d'évolution)</span></h3>
+<p>Lorsqu'une grandeur passe de la valeur \(\Vd\) à la valeur \(\Va\) :</p>
+<ul>
+<li><p>la <strong>variation absolue</strong> (ou variation additive) est la différence \(\Va-\Vd\) ;</p></li>
+<li><p>le <strong>coefficient multiplicateur</strong> (ou variation multiplicative) est le quotient
+        \(\CM=\dfrac{\Va}{\Vd}\) ;</p></li>
+<li><p>le <strong>taux d'évolution</strong> (ou variation relative) est le nombre \(t=\dfrac{\Va-\Vd}{\Vd}\).</p></li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul>
+<li><p>La variation absolue s'exprime dans l'unité de la grandeur (euros, habitants…) ; le coefficient
+        multiplicateur et le taux d'évolution sont des nombres sans unité. Le taux s'écrit souvent en pourcentage.</p></li>
+<li><p>Le signe de \(t\) indique le sens de l'évolution : \(t&gt;0\) pour une hausse, \(t&lt;0\) pour une baisse.</p></li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:evolution"><h3>Exemple 4 : les trois façons de mesurer une évolution</h3>
+<p>Un prix passe de \(8\) € à \(9\) €. Calculer la variation absolue, le coefficient multiplicateur et le taux d'évolution.</p>
+</section>
+<section class="encadre redaction" id="redaction-4"><h3>Rédaction</h3>
+<ul>
+<li><p>Variation absolue : \(9-8=1\). Le prix a augmenté de \(1\) €.</p></li>
+<li><p>Coefficient multiplicateur : \(\CM=\dfrac{9}{8}=1{,}125\). Le prix a été multiplié par \(1{,}125\).</p></li>
+<li><p>Taux d'évolution : \(t=\dfrac{9-8}{8}=0{,}125\). Le prix a augmenté de \(12{,}5\,\%\).</p></li>
+</ul>
+</section>
+<section class="encadre proposition" id="prop:cmtaux"><h3>Proposition 4 <span>(taux d'évolution et coefficient multiplicateur)</span></h3>
+<p>Avec les notations de la définition <a href="#def:evolution">3</a> :</p>
+<div class="formule">\[\CM=1+t\qquad\text{et}\qquad \Va=\Vd\times(1+t).\]</div>
+<p>En particulier :</p>
+<ul>
+<li><p><strong>augmenter</strong> de \(t\,\%\) revient à <strong>multiplier</strong> par \(1+\dfrac{t}{100}\) ;</p></li>
+<li><p><strong>diminuer</strong> de \(t\,\%\) revient à <strong>multiplier</strong> par \(1-\dfrac{t}{100}\).</p></li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+<p>\(t=\dfrac{\Va-\Vd}{\Vd}=\dfrac{\Va}{\Vd}-\dfrac{\Vd}{\Vd}=\CM-1\), donc \(\CM=1+t\). Puis, comme
+\(\CM=\dfrac{\Va}{\Vd}\), on a \(\Va=\Vd\times\CM=\Vd\times(1+t)\).<br>
+Augmenter de \(t\,\%\), c'est avoir un taux d'évolution égal à \(\dfrac{t}{100}\) : le coefficient multiplicateur
+est \(1+\dfrac{t}{100}\). Diminuer de \(t\,\%\), c'est avoir un taux égal à \(-\dfrac{t}{100}\) : le coefficient est
+\(1-\dfrac{t}{100}\).</p>
+</section>
+<section class="encadre exemple" id="ex:formulations"><h3>Exemple 5 : des formulations additives aux formulations multiplicatives</h3>
+<div class="table-defilante" role="region" aria-label="Tableau" tabindex="0"><table><thead><tr><th scope="col"><strong>Évolution</strong></th><th scope="col">hausse de \(5\,\%\)</th><th scope="col">baisse de \(5\,\%\)</th><th scope="col">hausse de \(30\,\%\)</th><th scope="col">baisse de \(12\,\%\)</th></tr></thead><tbody><tr><th scope="row"><strong>On multiplie par</strong></th><td>\(1{,}05\)</td><td>\(0{,}95\)</td><td>\(1{,}3\)</td><td>\(0{,}88\)</td></tr></tbody></table></div>
+</section>
+<section class="encadre methode" id="methode-calculer-une-valeur-d-arrivee-de-depart-ou-un-taux"><h3>Méthode : calculer une valeur d'arrivée, de départ, ou un taux</h3>
+<p>On fait un schéma, et on y place <strong>seulement le coefficient multiplicateur</strong> sur la flèche :</p>
+<div class="schemas-methode"><div><figure><img src="figures-cours/figure-05.svg" alt="De V_d à une valeur inconnue en multipliant par CM." width="153" height="60"></figure><p>\(\Va=\Vd\times\CM\)</p></div><div><figure><img src="figures-cours/figure-06.svg" alt="D’une valeur inconnue à V_a en multipliant par CM." width="153" height="60"></figure><p>\(\Vd=\dfrac{\Va}{\CM}\)</p></div><div><figure><img src="figures-cours/figure-07.svg" alt="De V_d à V_a avec un coefficient multiplicateur inconnu." width="153" height="60"></figure><p>\(\CM=\dfrac{\Va}{\Vd}\), puis \(t=\CM-1\)</p></div></div>
+</section>
+<section class="encadre exemple" id="ex:avantbaisse"><h3>Exemple 6 : retrouver un prix avant une baisse</h3>
+<p>Après une baisse de \(20\,\%\), un article coûte \(41{,}60\) €. Quel était son prix avant la baisse ?</p>
+</section>
+<section class="encadre redaction" id="redaction-5"><h3>Rédaction</h3>
+<p>Baisser de \(20\,\%\) revient à multiplier par \(1-\dfrac{20}{100}=0{,}8\) (proposition <a href="#prop:cmtaux">4</a>).</p>
+<figure><img src="figures-cours/figure-08.svg" alt="D’une valeur inconnue à 41,60 en multipliant par 0,8." width="156" height="63"></figure>
+<p>Donc \(\Vd\times0{,}8=41{,}6\), d'où \(\Vd=\dfrac{41{,}6}{0{,}8}=52\). L'article coûtait \(52\) € avant la baisse.</p>
+</section>
+<section class="encadre attention" id="attention-on-ne-remonte-pas-avec-le-meme-pourcentage"><h3>Attention : on ne remonte pas avec le même pourcentage !</h3>
+<p>Pour retrouver le prix de départ, on <strong>divise</strong> par \(0{,}8\) ; on n'augmente pas \(41{,}60\) € de \(20\,\%\) :
+\(41{,}6\times1{,}2=49{,}92\), et non \(52\). Le \(20\,\%\) se calcule sur la valeur de <strong>départ</strong>, pas sur celle d'arrivée.</p>
+</section>
+<section class="encadre attention" id="attention-proportion-ou-evolution"><h3>Attention : proportion ou évolution !</h3>
+<p>Un même symbole %, deux sens différents :</p>
+<ul>
+<li><p>« \(40\,\%\) des élèves sont des filles  » : c'est une <strong>proportion</strong>, elle compare une partie
+        à un tout (partie <a href="#proportions">1</a>) ; elle est comprise entre \(0\,\%\) et \(100\,\%\) ;</p></li>
+<li><p>« le prix a augmenté de \(40\,\%\)  » : c'est une <strong>évolution</strong>, elle compare deux valeurs d'une
+        même grandeur, et la référence est la valeur de départ ; un taux peut dépasser \(100\,\%\)
+        (un prix qui triple a augmenté de \(200\,\%\)).</p></li>
+</ul>
+</section>
+</section>
+<section class="partie " id="successives"><h2><span class="numero-section">4</span> Évolutions successives</h2>
+<section class="encadre proposition" id="prop:successives"><h3>Proposition 5 <span>(évolutions successives)</span></h3>
+<p>Une grandeur passe de \(\Vd\) à \(V_1\) avec un coefficient multiplicateur \(\CM_1\), puis de \(V_1\) à \(\Va\) avec un
+coefficient multiplicateur \(\CM_2\). Alors le <strong>coefficient multiplicateur global</strong>, de \(\Vd\) à \(\Va\), est le
+<strong>produit</strong></p>
+<div class="formule">\[\CM_g=\CM_1\times\CM_2,\]</div>
+<p>et le <strong>taux d'évolution global</strong> est \(t_g=\CM_g-1\).</p>
+<figure><img src="figures-cours/figure-09.svg" alt="De V_d à V_1 : × CM_1 ; de V_1 à V_a : × CM_2 ; de V_d à V_a : × CM_1 × CM_2." width="247" height="103"></figure>
+<p>Il en va de même pour trois évolutions successives ou plus : on multiplie tous les coefficients.</p>
+</section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+<p>D'après la proposition <a href="#prop:cmtaux">4</a>, \(V_1=\Vd\times\CM_1\) et \(\Va=V_1\times\CM_2\). Donc
+\(\Va=\Vd\times\CM_1\times\CM_2\), et \(\CM_g=\dfrac{\Va}{\Vd}=\CM_1\times\CM_2\). Enfin \(t_g=\CM_g-1\) d'après la
+proposition <a href="#prop:cmtaux">4</a>.</p>
+</section>
+<section class="encadre exemple" id="ex:successives"><h3>Exemple 7 : deux hausses successives</h3>
+<p>Le nombre d'abonnés d'un journal augmente de \(10\,\%\), puis de \(20\,\%\). Quelle est l'évolution globale ?</p>
+</section>
+<section class="encadre redaction" id="redaction-6"><h3>Rédaction</h3>
+<p>Augmenter de \(10\,\%\) (resp. \(20\,\%\)) revient à multiplier par \(1{,}1\) (resp. \(1{,}2\)). D'après la
+proposition <a href="#prop:successives">5</a>, \(\CM_g=1{,}1\times1{,}2=1{,}32\), donc \(t_g=1{,}32-1=0{,}32\).<br>
+Le nombre d'abonnés a augmenté de \(32\,\%\) au total.</p>
+</section>
+<section class="encadre attention" id="attention-les-taux-ne-s-additionnent-pas"><h3>Attention : les taux ne s'additionnent pas !</h3>
+<ul>
+<li><p>Une hausse de \(10\,\%\) suivie d'une hausse de \(20\,\%\) n'est pas une hausse de \(30\,\%\), mais de \(32\,\%\) :
+        la seconde hausse s'applique à une valeur qui a déjà augmenté.</p></li>
+<li><p>Une hausse de \(50\,\%\) suivie d'une baisse de \(50\,\%\) ne ramène pas à la valeur de départ :
+        \(1{,}5\times0{,}5=0{,}75\), c'est une baisse de \(25\,\%\).</p></li>
+</ul>
+</section>
+</section>
+<section class="partie " id="reciproque"><h2><span class="numero-section">5</span> Évolution réciproque</h2>
+<p>Dans l'activité 2, un prix a baissé de \(50\,\%\) : quelle hausse permet de retrouver le prix initial ?</p>
+<section class="encadre definition" id="def:reciproque"><h3>Définition 6 <span>(taux réciproque)</span></h3>
+<p>Une grandeur passe de \(\Vd\) à \(\Va\) avec un taux d'évolution \(t\). Le <strong>taux réciproque</strong> est le taux
+d'évolution \(t'\) qui permet de revenir de \(\Va\) à \(\Vd\).</p>
+</section>
+<section class="encadre proposition" id="prop:reciproque"><h3>Proposition 7 <span>(coefficient multiplicateur réciproque)</span></h3>
+<p>Si \(\CM\) est le coefficient multiplicateur de \(\Vd\) à \(\Va\), alors le coefficient multiplicateur réciproque, de \(\Va\)
+à \(\Vd\), est son <strong>inverse</strong> :</p>
+<div class="formule">\[\CM'=\frac{1}{\CM}\qquad\text{et}\qquad t'=\frac{1}{\CM}-1,\]</div>
+<p>où \(t'\) est le taux réciproque.</p>
+<figure><img src="figures-cours/figure-10.svg" alt="De V_d à V_a : × CM. De V_a à V_d : × 1/CM." width="172" height="112"></figure>
+</section>
+<section class="encadre preuvep" id="preuvep-4"><h3>Preuve</h3>
+<p>Le coefficient multiplicateur de \(\Va\) à \(\Vd\) est
+\(\CM'=\dfrac{\Vd}{\Va}=1\div\dfrac{\Va}{\Vd}=\dfrac{1}{\CM}\), et d'après la
+proposition <a href="#prop:cmtaux">4</a>, \(t'=\CM'-1=\dfrac{1}{\CM}-1\).</p>
+</section>
+<section class="encadre exemple" id="ex:reciproque"><h3>Exemple 8 : retrouver un prix</h3>
+<ol>
+<li><p>Un prix baisse de \(50\,\%\). Quelle évolution permet de retrouver le prix initial ?</p></li>
+<li><p>Un prix augmente de \(10\,\%\). Quelle évolution permet de retrouver le prix initial ?</p></li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-7"><h3>Rédaction</h3>
+<ol>
+<li><p>Baisser de \(50\,\%\) revient à multiplier par \(0{,}5\). Le coefficient réciproque est
+        \(\dfrac{1}{0{,}5}=2\), donc \(t'=2-1=1\) : il faut une hausse de \(100\,\%\) (le prix doit doubler).</p></li>
+<li><p>Augmenter de \(10\,\%\) revient à multiplier par \(1{,}1\). Le coefficient réciproque est
+        \(\dfrac{1}{1{,}1}\approx0{,}9091\), donc \(t'\approx0{,}9091-1=-0{,}0909\) : il faut une baisse d'environ \(9{,}09\,\%\).</p></li>
+</ol>
+</section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<p>Une évolution suivie de son évolution réciproque a pour coefficient global \(\CM\times\dfrac{1}{\CM}=1\) :
+le taux global est \(0\), on est revenu au point de départ (proposition <a href="#prop:successives">5</a>).</p>
+</section>
+</section>
+<section class="partie " id="memo"><h2><span class="numero-section">6</span> Mémo</h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3><ul class="memo-retenir">
+<li><p>Proportion de \(A\) dans \(E\) : \(p=\dfrac{n_A}{n_E}\), donc \(n_A=p\times n_E\) et \(n_E=\dfrac{n_A}{p}\).</p></li>
+<li><p>Proportion de proportion : \(p\times p'\).</p></li>
+<li><p>\(\CM=\dfrac{\Va}{\Vd}\), \(\ t=\dfrac{\Va-\Vd}{\Vd}\), \(\ \CM=1+t\).</p></li>
+<li><p>\(+t\,\%\) : \(\times\Big(1+\dfrac{t}{100}\Big)\) ; \(\ -t\,\%\) : \(\times\Big(1-\dfrac{t}{100}\Big)\).</p></li>
+<li><p>Évolutions successives : on <strong>multiplie</strong> les \(\CM\).</p></li>
+<li><p>Évolution réciproque : on prend l'<strong>inverse</strong> du \(\CM\).</p></li>
+</ul></section><section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li><p><strong>Additionner des taux</strong> successifs : \(+10\,\%\) puis \(+20\,\%\) font \(+32\,\%\), pas \(+30\,\%\).</p></li>
+<li><p><strong>Remonter avec le même taux</strong> : après \(-20\,\%\), on divise par \(0{,}8\), on n'ajoute pas \(20\,\%\).</p></li>
+<li><p><strong>Se tromper de référence</strong> : « \(80\,\%\) d'entre elles  » se calcule sur les filles.</p></li>
+<li><p><strong>Confondre</strong> un pourcentage de proportion et un pourcentage d'évolution.</p></li>
+<li><p><strong>Oublier le 1</strong> : \(+5\,\%\) c'est \(\times1{,}05\), pas \(\times0{,}05\).</p></li>
+</ul></section></div>
+</section>
+      <footer><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

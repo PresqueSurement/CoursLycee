@@ -1,0 +1,1916 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 12 — Probabilités · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 12 · Fiche d’exercices</p><h1>Probabilités</h1></div>
+    <img src="figures/exercices-bandeau.svg" alt="Illustration du bandeau de chapitre" width="90" height="46" style="--largeur-figure:90" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre 12 - Probabilités - cours.html" target="_blank" rel="noopener">Voir le cours <span class="renvoi-icone" aria-hidden="true">↗</span></a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire des exercices">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero" aria-hidden="true">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero" aria-hidden="true">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero" aria-hidden="true">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero" aria-hidden="true">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie fil" aria-labelledby="au-fil-du-cours"><h2 id="au-fil-du-cours"><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> La course des chevaux</h3>
+<p>Onze chevaux, numérotés de \(2\) à \(12\), font la course sur une piste de \(8\) cases. À chaque
+tour, on lance deux dés équilibrés à six faces et on fait la somme des deux résultats : le
+cheval qui porte ce numéro avance d'une case (on coche la case). Le premier cheval qui coche
+sa dernière case a gagné.</p>
+<ol>
+<li>
+<p>Avant de jouer, chacun parie sur un cheval. Pourquoi n'y a-t-il pas de cheval
+  numéro \(1\) ?</p>
+</li>
+<li>
+<p>Jouer une course à deux, puis une seconde course, sur les pistes ci-dessous.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-01.svg" alt="Grilles à remplir des courses 1 et 2" width="320" height="140" style="--largeur-figure:320" loading="lazy"></figure>
+</div>
+</li>
+<li>
+<p>Mettre en commun les numéros des chevaux gagnants de toute la classe. Quels chevaux
+  gagnent souvent ? Lesquels ne gagnent presque jamais ?</p>
+</li>
+<li>
+<p>Le dé rouge et le dé bleu sont lancés ensemble. Compléter le tableau des sommes.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><span class="entete-double"><span> bleu</span><span> rouge</span></span></th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th></tr></thead><tbody><tr><th scope="row">\(1\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(2\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(3\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(4\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(5\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(6\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<p>Combien y a-t-il de cases dans le tableau ? Combien de cases donnent la somme \(7\) ? la
+  somme \(2\) ? la somme \(12\) ?</p>
+</li>
+<li>
+<p>Expliquer pourquoi le cheval \(7\) est le favori. Les chevaux \(2\) et \(12\) ont-ils les
+  mêmes chances de gagner ?</p>
+</li>
+<li>
+<p><strong>Défi.</strong> Comment changer la longueur des pistes pour que la course soit plus
+  équitable ?</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Vocabulaire des événements (déf. 1 à 4)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-vocabulaire" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>Un sac contient trois billes de même taille mais de couleurs différentes : une rouge, une
+jaune et une verte. On tire une bille, on note sa couleur puis on la remet dans le sac. On
+répète alors l'expérience une seconde fois.</p>
+<ol>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Décrire, à l'aide d'un arbre, l'univers de cette expérience aléatoire.</p>
+</li>
+<li>
+<p>Combien d'issues le composent ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On considère l'événement « le tirage comporte au moins une bille jaune ».
+  Combien d'issues composent cet événement ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<p>Dans un sac, on tire un jeton parmi trois numérotés de \(1\) à \(3\), puis on note son numéro
+avant de le replacer dans le sac. On répète l'expérience une seconde fois et on s'intéresse
+au produit des résultats obtenus.</p>
+<p>Décrire, à l'aide d'un tableau, l'univers associé à cette expérience aléatoire.</p>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Un tiroir contient deux types de chaussettes en grande quantité, des blanches et des noires.</p>
+<ol>
+<li>
+<p>On prend au hasard une première chaussette, on note sa couleur, puis on en prend une
+  seconde et on note sa couleur également.</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Décrire l'univers associé à cette expérience aléatoire.</p>
+</li>
+<li>
+<p>Combien d'issues permettent d'avoir une paire de même couleur ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Combien de chaussettes faut-il continuer à prendre pour être certain d'avoir une paire
+  de même couleur ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Des joueurs s'affrontent dans un jeu d'adresse où ils lancent deux fois une fléchette sur une
+cible pour marquer \(0\), \(5\), \(10\) ou \(20\) points à chaque lancer. Pour calculer leur score,
+ils additionnent les points obtenus à chaque lancer.</p>
+<p>Décrire l'univers de cette expérience aléatoire.</p>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<ol>
+<li>
+<p>Rappeler la définition d'un univers et d'un événement.</p>
+</li>
+<li>
+<p>On dispose de quatre cartes numérotées de \(0\) à \(3\). On tire deux cartes
+  successivement et sans remise pour constituer un nombre à deux chiffres (qui peut
+  éventuellement commencer par un zéro).</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Décrire l'univers de cette expérience aléatoire.</p>
+</li>
+<li>
+<p>Décrire l'événement \(A\) : « le nombre peut s'écrire avec un seul chiffre ».</p>
+</li>
+<li>
+<p>Décrire par une phrase l'événement \(B=\{20\pv21\pv23\pv30\pv31\pv32\}\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<ol>
+<li>
+<p>On considère deux événements \(A\) et \(B\) d'une expérience aléatoire. Rappeler la
+  définition de l'événement \(A\cap B\) et de l'événement \(A\cup B\).</p>
+</li>
+<li>
+<p>Une classe est composée de \(35\) élèves, \(19\) filles et \(16\) garçons. On note \(A\)
+  l'ensemble des élèves ayant choisi l'activité sport et \(B\) l'ensemble des élèves ayant
+  choisi l'activité musique.</p>
+<p>Seuls \(2\) garçons n'ont choisi aucune activité ; \(10\) filles n'ont choisi que le sport,
+  \(7\) garçons que la musique, et \(6\) filles et \(4\) garçons ont choisi les deux activités.</p>
+<p>Donner le cardinal des ensembles \(A\), \(B\), \(A\cup B\) et \(A\cap B\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> Arbre ou tableau</h3>
+<p>Dans chaque cas, déterminer, à l'aide d'un arbre ou d'un tableau, l'univers \(\Omega\) de
+l'expérience aléatoire, puis donner le nombre d'issues qui le composent.</p>
+<ol>
+<li>
+<p>On lance deux dés numérotés de \(1\) à \(6\) et on s'intéresse à la différence entre le
+  plus grand et le plus petit résultat.</p>
+</li>
+<li>
+<p>On effectue trois lancers consécutifs d'une pièce. À chaque lancer on note \(P\) pour
+  pile et \(F\) pour face. On s'intéresse à la suite de trois lettres ainsi formée.</p>
+</li>
+<li>
+<p>Dans un sac on place trois jetons portant les lettres A, B et C. On tire deux jetons,
+  successivement et avec remise. On note la lettre obtenue à chaque tirage. On s'intéresse à
+  la suite de deux lettres ainsi formée.</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Écris ce qui est réellement observé dans chaque expérience. Un résultat brut, comme un couple de valeurs de dés, peut servir à calculer l’issue sans être lui-même l’issue.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour les dés, construis un tableau avec un dé par axe, puis inscris dans les cases la différence positive ou nulle. Dans l’univers, une valeur répétée ne compte qu’une fois.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour la pièce, dessine trois étages de branches P et F. Lis chaque chemin dans l’ordre. Pour les jetons, transpose l’idée sur deux étages : à chaque tirage, les trois lettres restent possibles grâce à la remise.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>On lance un dé tétraédrique (faces numérotées de \(1\) à \(4\)) et un dé cubique (faces
+numérotées de \(1\) à \(6\)) puis on fait la somme des résultats obtenus.</p>
+<ol>
+<li>
+<p>Recopier et compléter le tableau suivant.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th></tr></thead><tbody><tr><th scope="row">\(1\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(2\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(3\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">\(4\)</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Décrire l'univers de cette expérience aléatoire.</p>
+</li>
+<li>
+<p>Combien d'issues possède-t-il ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On considère l'événement \(A\) : « le résultat est supérieur à \(5\) ». Combien
+  d'issues composent cet événement ? Les citer.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>Dans une classe de Seconde, quelques élèves portent des lunettes et d'autres des lentilles de
+contact. On considère les événements \(F\) : « l'élève est une fille », \(L\) : « l'élève
+porte des lunettes » et \(C\) : « l'élève porte des lentilles de contact ».</p>
+<p>Décrire par une phrase les événements suivants.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\non F\)</p>
+</li>
+<li>
+<p>\(F\cap C\)</p>
+</li>
+<li>
+<p>\(F\cup L\)</p>
+</li>
+<li>
+<p>\(\non F\cap\non L\)</p>
+</li>
+<li>
+<p>\(F\cup\non C\)</p>
+</li>
+<li>
+<p>\(\non F\cup\non L\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> Utilisation d'un diagramme</h3>
+<p>On considère le diagramme ci-dessous où \(\Omega\) est l'univers d'une expérience aléatoire.
+\(A\) et \(B\) sont deux événements et chaque nombre indique le nombre d'issues de la zone du
+diagramme correspondante.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-02.svg" alt="Diagramme de A et B, régions 24, 15, 30, extérieur 20" width="128" height="74" style="--largeur-figure:128" loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Combien d'issues l'univers \(\Omega\) possède-t-il ?</p>
+</li>
+<li>
+<p>Combien d'issues possèdent les événements suivants ?</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(A\)</p>
+</li>
+<li>
+<p>\(B\)</p>
+</li>
+<li>
+<p>\(\non A\)</p>
+</li>
+<li>
+<p>\(\non B\)</p>
+</li>
+<li>
+<p>\(A\cap B\)</p>
+</li>
+<li>
+<p>\(A\cup B\)</p>
+</li>
+<li>
+<p>\(\non{A\cap B}\)</p>
+</li>
+<li>
+<p>\(\non{A\cup B}\)</p>
+</li>
+</ol>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Repère les quatre zones séparées par les frontières des deux ensembles. Le nombre dans chaque zone compte ses issues.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour une intersection, retiens les issues communes aux deux ensembles. Pour une réunion, prends aussi les zones qui appartiennent à un seul ensemble.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour compter une réunion à partir des effectifs totaux de A et de B, enlève une fois l’effectif commun. Pour un complément, repère toutes les zones de l’univers qui restent.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>On tire une carte dans un jeu de \(52\) cartes. On considère les événements \(T\) : « la carte
+tirée est un trèfle » et \(A\) : « la carte tirée est un as ».</p>
+<p>Décrire chacun des événements suivants à l'aide d'une phrase, puis donner le nombre d'issues
+de chacun d'entre eux.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\non T\)</p>
+</li>
+<li>
+<p>\(T\cap\non A\)</p>
+</li>
+<li>
+<p>\(T\cup A\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Le nombre \(\dfrac13\) est :<br>
+  <strong>a)</strong> décimal <strong>b)</strong> rationnel <strong>c)</strong> réel</p>
+</li>
+<li>
+<p>\(\Intfo{-2}{5}\cap\Intfo{3}{+\infty}\) est égal à :<br>
+  <strong>a)</strong> \(\Intfo{3}{5}\) <strong>b)</strong> \(\Intfo{-2}{+\infty}\) <strong>c)</strong> \(\varnothing\)</p>
+</li>
+<li>
+<p>\(|x-2|\leqslant3\) signifie que :<br>
+  <strong>a)</strong> \(x\in\Intff{-1}{5}\) <strong>b)</strong> \(x\in\Intff{-5}{5}\) <strong>c)</strong> la distance entre \(x\) et \(2\) est inférieure ou égale à \(3\)</p>
+</li>
+<li>
+<p>Si \(f(3)=7\), alors :<br>
+  <strong>a)</strong> \(7\) est l'image de \(3\) <strong>b)</strong> \(3\) est un antécédent de \(7\) <strong>c)</strong> \(7\) est un antécédent de \(3\)</p>
+</li>
+<li>
+<p>\(2^5\times2^3\) est égal à :<br>
+  <strong>a)</strong> \(2^{15}\) <strong>b)</strong> \(2^8\) <strong>c)</strong> \(4^8\)</p>
+</li>
+<li>
+<p>\((x-3)^2\) est égal à :<br>
+  <strong>a)</strong> \(x^2-9\) <strong>b)</strong> \(x^2-6x+9\) <strong>c)</strong> \((3-x)^2\)</p>
+</li>
+<li>
+<p>\(\sqrt{50}\) est égal à :<br>
+  <strong>a)</strong> \(5\sqrt2\) <strong>b)</strong> \(25\) <strong>c)</strong> \(\sqrt{25}+\sqrt{25}\)</p>
+</li>
+<li>
+<p>\(ABCD\) est un parallélogramme si et seulement si :<br>
+  <strong>a)</strong> \(\vecteur{AB}=\vecteur{DC}\) <strong>b)</strong> \(\vecteur{AB}=\vecteur{CD}\) <strong>c)</strong> \([AC]\) et \([BD]\) ont le même milieu</p>
+</li>
+<li>
+<p>\(f\) est décroissante sur \(\Intff{0}{5}\). Alors :<br>
+  <strong>a)</strong> \(f(1)\geqslant f(3)\) <strong>b)</strong> \(f(1)\leqslant f(3)\) <strong>c)</strong> \(f(0)\) est le maximum de \(f\) sur \(\Intff{0}{5}\)</p>
+</li>
+<li>
+<p>Un prix augmente de \(20\,\%\), puis baisse de \(20\,\%\). Au total :<br>
+  <strong>a)</strong> il revient au prix de départ <strong>b)</strong> il baisse de \(4\,\%\) <strong>c)</strong> il est multiplié par \(0{,}96\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fluctuation d'échantillonnage (déf. 5 et th. 6)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-fluctuation" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="activite" id="activite-2"><h3><span class="numero">Activité 2</span> Le dé virtuel</h3>
+<p>On simule avec Python des lancers d'un dé équilibré à six faces et on s'intéresse à
+l'apparition du \(6\).</p>
+<pre><code>from random import randint
+import matplotlib.pyplot as plt
+
+def frequence_six(n):
+    &quot;&quot;&quot;Lance n fois un dé, renvoie
+    la fréquence des 6.&quot;&quot;&quot;
+    nb_six = 0
+    for k in range(n):
+        if randint(1, 6) == 6:
+            nb_six = nb_six + 1
+    return nb_six / n
+
+def nuage(n):
+    &quot;&quot;&quot;Fréquences de 50 échantillons
+    de taille n.&quot;&quot;&quot;
+    frequences = []
+    for j in range(50):
+        frequences.append(frequence_six(n))
+    plt.plot(range(1, 51), frequences, &#x27;+&#x27;)
+    plt.axhline(1/6, color=&#x27;red&#x27;)
+    plt.ylim(0, 0.4)
+    plt.show()</code></pre>
+<ol>
+<li>
+<p>Avant de programmer : on lance \(60\) fois un dé équilibré. Combien de \(6\)
+  s'attend-on à obtenir ? Est-on sûr d'en obtenir exactement ce nombre ?</p>
+</li>
+<li>
+<p>Taper la fonction <code>frequence_six</code>. Exécuter cinq fois
+  <code>frequence_six(60)</code> et noter les résultats. Que constate-t-on ?</p>
+</li>
+<li>
+<p>Taper la fonction <code>nuage</code>. Exécuter <code>nuage(100)</code>, puis
+  <code>nuage(1000)</code>, puis <code>nuage(10000)</code>. Que représente la droite rouge ? Décrire
+  chacun des trois nuages.</p>
+</li>
+<li>
+<p>Compléter la phrase : « Plus la taille \(n\) de l'échantillon est grande, plus
+  … »</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+<p>On dispose d'un dé cubique équilibré et on s'intéresse à la sortie de la face \(1\). On a
+constitué \(50\) échantillons de taille \(1\,000\) et \(50\) échantillons de taille \(100\), et on a
+représenté ci-dessous les fréquences observées de sortie de la face \(1\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-03.svg" alt="Graphiques 1 et 2 des fréquences observées" width="224" height="114" style="--largeur-figure:224" loading="lazy"></figure>
+</div>
+<p>Associer à chaque graphique la taille des échantillons constitués, en argumentant.</p>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Lis les graphiques avec la même valeur de référence. Sur un dé cubique équilibré, la probabilité de sortie du 1 est \(1/6\).</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Compare l’amplitude des fluctuations autour de cette valeur, en t’aidant de l’échelle verticale de chaque graphique.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Relie le graphique où le nuage est le plus resserré à la taille d’échantillon qui réduit le plus les fluctuations. Justifie à partir de l’écart des points à la fréquence de référence.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Loi de probabilité (déf. 7 à prop. 10)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-loi" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> La cible</h3>
+<p>Une cible est composée de quatre carrés de côtés respectifs \(1\), \(2\), \(3\) et \(4\) dm : le
+carré rouge mesure \(1\) dm de côté, le bleu \(2\) dm, l'orange \(3\) dm et le vert \(4\) dm.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-04.svg" alt="Cible composée de carrés de quatre couleurs" width="71" height="52" style="--largeur-figure:71" loading="lazy"></figure>
+</div>
+<p>Un joueur lance un projectile qui touche toujours la cible et la probabilité de toucher un
+carré est proportionnelle à son aire. Toucher le carré bleu rapporte \(10\) points, le carré
+vert \(4\) points ; sinon on perd \(5\) points. Le joueur lance un seul projectile et on
+s'intéresse au gain ou à la perte du joueur.</p>
+<ol>
+<li>
+<p>Déterminer la loi de probabilité de cette expérience.</p>
+</li>
+<li>
+<p>Calculer la probabilité d'un gain supérieur à \(2\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+<p>On lance un dé truqué dont les faces sont numérotées de \(1\) à \(6\). La probabilité d'obtenir
+\(1\) est égale à \(0{,}2\) et celle d'obtenir \(6\) est égale à \(0{,}4\). Les autres faces ont toutes
+la même probabilité d'apparition. On considère les événements :</p>
+<p>\(A\) : « le numéro de la face obtenue est pair » ;</p>
+<p>\(B\) : « le numéro de la face obtenue est un nombre premier ».</p>
+<ol>
+<li>
+<p>Donner la loi de probabilité de l'expérience.</p>
+</li>
+<li>
+<p>Calculer \(\Pb(A)\), \(\Pb(B)\) et \(\Pb(A\cap B)\).</p>
+</li>
+<li>
+<p>Calculer \(\Pb(A\cup B)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Trouver \(p\)</h3>
+<p>Dans chaque cas, déterminer la valeur de \(p\) pour établir la loi de probabilité, et calculer
+la ou les probabilités demandées.</p>
+<ol>
+<li>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(p\)</td><td>\(0{,}1\)</td><td>\(0{,}25\)</td><td>\(0{,}15\)</td><td>\(0{,}3\)</td></tr></tbody></table></div>
+<p>Calculer la probabilité d'obtenir au moins \(2\).</p>
+</li>
+<li>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(0{,}15\)</td><td>\(0{,}15\)</td><td>\(0{,}2\)</td><td>\(p\)</td><td>\(0{,}25\)</td></tr></tbody></table></div>
+<p>Calculer la probabilité d'obtenir au moins \(3\), puis celle d'obtenir au plus \(2\).</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Pour chaque ligne de probabilités, la somme de toutes les cases doit valoir 1.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Additionne les probabilités connues, puis utilise ce qui manque pour atteindre 1. Vérifie que le nombre obtenu est entre 0 et 1.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour une condition comme « au moins 2 », marque toutes les colonnes admissibles, seuil compris, puis additionne uniquement leurs probabilités.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> Vrai ou faux ?</h3>
+<p>Indiquer si les affirmations suivantes sont vraies ou fausses. Justifier.</p>
+<p>On considère deux événements \(A\) et \(B\) tels que \(\Pb(A)=0{,}5\) et \(\Pb(B)=0{,}8\).</p>
+<ol>
+<li>
+<p>\(\Pb\big(\non A\big)=\Pb(A)\).</p>
+</li>
+<li>
+<p>\(A\cap B=\varnothing\).</p>
+</li>
+<li>
+<p>\(\Pb(A\cup B)\geqslant0{,}8\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+<p>Une étude est menée auprès de \(500\) élèves pour connaître leur genre de film préféré. On
+regroupe les résultats dans le tableau suivant.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Action</th><th scope="col">Comédie</th><th scope="col">Science-fiction</th></tr></thead><tbody><tr><th scope="row">Primaire</th><td>\(20\)</td><td>\(30\)</td><td>\(25\)</td></tr><tr><th scope="row">Collège</th><td>\(55\)</td><td>\(35\)</td><td>\(35\)</td></tr><tr><th scope="row">Lycée</th><td>\(125\)</td><td>\(95\)</td><td>\(80\)</td></tr></tbody></table></div>
+<p>On choisit un élève au hasard parmi les \(500\).</p>
+<ol>
+<li>
+<p>Déterminer la probabilité qu'il préfère les films d'action.</p>
+</li>
+<li>
+<p>Déterminer la probabilité de choisir un lycéen.</p>
+</li>
+<li>
+<p>Déterminer la probabilité que ce soit un collégien préférant les comédies.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<p>On lance deux fois successivement un dé tétraédrique équilibré dont les faces sont numérotées
+de \(1\) à \(4\), et on fait le produit des deux résultats obtenus.</p>
+<ol>
+<li>
+<p>Modéliser la situation à l'aide d'un arbre à deux niveaux de branches.</p>
+</li>
+<li>
+<p>Quelle est la probabilité que le produit obtenu soit :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>égal à \(1\) ?</p>
+</li>
+<li>
+<p>un nombre premier ?</p>
+</li>
+<li>
+<p>un nombre impair ?</p>
+</li>
+<li>
+<p>un multiple de \(3\) et un nombre impair ?</p>
+</li>
+<li class="large">
+<p>un multiple de \(3\) ou un nombre impair ?</p>
+</li>
+</ol>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1 · question 1</summary>
+<div class="indice-contenu"><p>Un chemin correspond à deux résultats ordonnés. Au second étage, fais repartir les quatre faces de chaque premier résultat.</p>
+<details>
+<summary>Indice 2 · question 2</summary>
+<div class="indice-contenu"><p>Associe un produit à chaque feuille. Deux chemins donnant le même produit correspondent à deux couples ordonnés distincts. Pour les probabilités, compte les chemins équiprobables.</p>
+<details>
+<summary>Indice 3 · question 2</summary>
+<div class="indice-contenu"><p>Pour un produit impair, les deux faces doivent être impaires. Pour un multiple de 3, regarde quels chemins contiennent la face 3.</p>
+<details>
+<summary>Indice 4 · question 2</summary>
+<div class="indice-contenu"><p>Pour « ou », rassemble les deux groupes de feuilles sans compter deux fois une feuille commune. Divise le nombre de feuilles retenues par le nombre total de feuilles.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> La galette</h3>
+<p>Lors d'un goûter, des amis sont regroupés autour de trois galettes : deux à la frangipane et
+une briochée. Chaque galette possède une seule fève et chacune est découpée en dix parts
+égales.</p>
+<ol>
+<li>
+<p>Recopier et compléter le tableau suivant avec le nombre de parts correspondantes dans
+  chaque cas.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Frangipane</th><th scope="col">Brioche</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Avec fève</th><td></td><td></td><td></td></tr><tr><th scope="row">Sans fève</th><td></td><td></td><td></td></tr><tr><th scope="row">Total</th><td></td><td></td><td></td></tr></tbody></table></div>
+</li>
+<li>
+<p>La première personne choisit une part au hasard. On considère les événements \(F\) :
+  « la part est à la frangipane » et \(S\) : « la part est sans fève ».</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la probabilité que la part choisie soit à la frangipane et sans fève.</p>
+</li>
+<li>
+<p>Décrire par une phrase l'événement \(\non F\cup S\) et calculer sa probabilité.</p>
+</li>
+<li>
+<p>A-t-on l'égalité \(\Pb\big(\non{F\cup S}\big)=\Pb\big(\non F\cup\non S\big)\) ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>La première personne a choisi une part briochée et n'a pas eu de fève. Une deuxième
+  personne choisit une part. Calculer la probabilité que cette part possède une fève.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Le jeton et le dé</h3>
+<p>Un jeu consiste à tirer un premier jeton dans une urne qui en contient dix numérotés de \(1\)
+à \(10\). On lance ensuite un dé équilibré. La partie est gagnée si la valeur du dé est
+strictement supérieure à celle du jeton.</p>
+<ol>
+<li>
+<p>On donne ci-dessous une fonction Python simulant le tirage du jeton.</p>
+<pre><code>from random import randint
+
+def jeton():
+    return randint(1, 10)
+
+def de():
+    ...
+
+def jeu():
+    if ...:
+        return 1
+    else:
+        return ...</code></pre>
+<p>Compléter la fonction <code>de</code> renvoyant la valeur du dé et la fonction <code>jeu</code> qui
+  renvoie \(1\) si la partie est gagnée et \(0\) si elle est perdue.</p>
+</li>
+<li>
+<p>La fonction <code>victoire</code> ci-dessous donne la fréquence de victoires pour \(n\)
+  parties.</p>
+<pre><code>def victoire(n):
+    S = 0
+    for i in range(n):
+        S = S + jeu()
+    return S / n</code></pre>
+<p>Trois appels de <code>victoire(1000)</code> ont donné \(0{,}242\), \(0{,}234\) et \(0{,}245\). Interpréter
+  ces résultats.</p>
+</li>
+<li>
+<p>À l'aide d'un tableau à double entrée, calculer la valeur exacte de la probabilité de
+  gagner.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Dans une classe de \(30\) élèves, \(40\,\%\) sont des filles, et \(25\,\%\) des filles font
+  du latin. Les filles qui font du latin sont :<br>
+  <strong>a)</strong> \(3\) <strong>b)</strong> \(10\) <strong>c)</strong> \(10\,\%\) de la classe</p>
+</li>
+<li>
+<p>La droite qui passe par \(A(1\pv2)\) et \(B(3\pv8)\) a pour coefficient directeur :<br>
+  <strong>a)</strong> \(3\) <strong>b)</strong> \(\dfrac13\) <strong>c)</strong> \(\dfrac62\)</p>
+</li>
+<li>
+<p>La fonction affine \(f\) définie par \(f(x)=-2x+5\) :<br>
+  <strong>a)</strong> est décroissante sur \(\R\) <strong>b)</strong> vérifie \(f(0)=5\) <strong>c)</strong> a une courbe qui passe par le point \((2\pv-1)\)</p>
+</li>
+<li>
+<p>\(x^2-16\) est égal à :<br>
+  <strong>a)</strong> \((x-4)^2\) <strong>b)</strong> \((x-4)(x+4)\) <strong>c)</strong> \((x-16)(x+16)\)</p>
+</li>
+<li>
+<p>Les solutions de l'équation \((2x-1)(x+3)=0\) sont :<br>
+  <strong>a)</strong> \(\dfrac12\) et \(-3\) <strong>b)</strong> \(-\dfrac12\) et \(3\) <strong>c)</strong> \(2\) et \(-3\)</p>
+</li>
+<li>
+<p>Pour \(x\neq0\), \(\dfrac1x+\dfrac13\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac2{x+3}\) <strong>b)</strong> \(\dfrac{x+3}{3x}\) <strong>c)</strong> \(\dfrac{4}{3x}\)</p>
+</li>
+<li>
+<p>Les vecteurs \(\vec u(2\pv-3)\) et \(\vec v(-4\pv6)\) :<br>
+  <strong>a)</strong> sont colinéaires <strong>b)</strong> ont un déterminant nul <strong>c)</strong> ont un déterminant égal à \(24\)</p>
+</li>
+<li>
+<p>Le milieu de \([AB]\), avec \(A(-1\pv4)\) et \(B(3\pv0)\), a pour coordonnées :<br>
+  <strong>a)</strong> \((1\pv2)\) <strong>b)</strong> \((2\pv2)\) <strong>c)</strong> \((2\pv4)\)</p>
+</li>
+<li>
+<p>Pour la série \(2\) ; \(4\) ; \(4\) ; \(5\) ; \(10\) :<br>
+  <strong>a)</strong> la moyenne est \(5\) <strong>b)</strong> la médiane est \(4\) <strong>c)</strong> la médiane est \(5\)</p>
+</li>
+<li>
+<p>L'ensemble des solutions de \(x^2&lt;4\) est :<br>
+  <strong>a)</strong> \(\Intoo{-\infty}{2}\) <strong>b)</strong> \(\Intoo{-2}{2}\) <strong>c)</strong> \(\Intoo{-4}{4}\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Probabilités conditionnelles (déf. 11 à prop. 13)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-conditionnelles" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+<p>On donne le tableau croisé d'effectifs suivant, dans lequel \(A\), \(B\), \(C\) et \(D\) représentent
+des événements.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">\(A\)</th><th scope="col">\(B\)</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">\(C\)</th><td>\(90\)</td><td>\(60\)</td><td>\(150\)</td></tr><tr><th scope="row">\(D\)</th><td>\(30\)</td><td>\(20\)</td><td>\(50\)</td></tr><tr><th scope="row">Total</th><td>\(120\)</td><td>\(80\)</td><td>\(200\)</td></tr></tbody></table></div>
+<p>On choisit au hasard un des \(200\) individus.</p>
+<ol>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer \(\Pb(A)\) et \(\Pb(A\cap D)\).</p>
+</li>
+<li>
+<p>En déduire \(\Pc{A}{D}\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Calculer \(\Pc{D}{B}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+<p>Le tableau suivant donne la répartition des salariés d'une entreprise.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Hommes</th><th scope="col">Femmes</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Cadres</th><td>\(18\)</td><td>\(12\)</td><td>\(30\)</td></tr><tr><th scope="row">Techniciens</th><td>\(37\)</td><td>\(33\)</td><td>\(70\)</td></tr><tr><th scope="row">Total</th><td>\(55\)</td><td>\(45\)</td><td>\(100\)</td></tr></tbody></table></div>
+<p>On choisit une personne au hasard. Quelle est la probabilité que ce soit :</p>
+<ol>
+<li>
+<p>une femme ?</p>
+</li>
+<li>
+<p>une femme cadre ?</p>
+</li>
+<li>
+<p>un cadre sachant que c'est une femme ?</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Les trois questions portent sur la même case ou les mêmes marges, mais le mot « sachant » réduit la population de référence.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour les deux premières probabilités, garde les 100 salariés au dénominateur. Repère le total de la colonne Femmes, puis la case à son intersection avec la ligne Cadres.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour la dernière probabilité, ne conserve que la colonne Femmes. Le numérateur compte les femmes cadres et le dénominateur compte toutes les femmes.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Vrai ou faux ?</h3>
+<p>On donne dans le diagramme ci-dessous la répartition des \(20\) adhérents d'un club sportif.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-05.svg" alt="Répartition du club entre T et V" width="86" height="58" style="--largeur-figure:86" loading="lazy"></figure>
+</div>
+<p>On choisit un adhérent au hasard. On note \(T\) l'événement « l'adhérent pratique le
+tennis » et \(V\) « l'adhérent pratique le VTT ».</p>
+<p>Dire si chacune des égalités suivantes est vraie ou fausse. Justifier la réponse.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(\Pb(T)=\dfrac7{20}\)</p>
+</li>
+<li>
+<p>\(\Pb(T\cap V)=\dfrac14\)</p>
+</li>
+<li>
+<p>\(\Pc{T}{V}=\dfrac5{13}\)</p>
+</li>
+<li>
+<p>\(\Pc{V}{T}=\dfrac58\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> QCM</h3>
+<p>Dans une boîte de chocolats, on propose des chocolats noirs (\(N\)) ou au lait. Chacun est
+fourré à la ganache (\(G\)) ou au praliné.</p>
+<ul>
+<li>
+<p>\(30\,\%\) des chocolats sont noirs, les autres sont au lait.</p>
+</li>
+<li>
+<p>Parmi les chocolats noirs, \(40\,\%\) sont fourrés au praliné.</p>
+</li>
+<li>
+<p>\(70\,\%\) des chocolats fourrés à la ganache sont des chocolats au lait.</p>
+</li>
+<li>
+<p>\(18\,\%\) des chocolats sont au chocolat noir et fourrés à la ganache.</p>
+</li>
+</ul>
+<p>On choisit au hasard un chocolat de la boîte. Pour chaque question, choisir la bonne réponse.</p>
+<ol>
+<li>
+<p>\(\Pb\big(\non N\big)\) est égale à :<br>
+  <strong>a)</strong> \(0{,}28\) <strong>b)</strong> \(0{,}3\) <strong>c)</strong> \(0{,}7\)</p>
+</li>
+<li>
+<p>\(\Pc{N}{G}\) est égale à :<br>
+  <strong>a)</strong> \(0{,}18\) <strong>b)</strong> \(0{,}3\) <strong>c)</strong> \(0{,}6\)</p>
+</li>
+<li>
+<p>La probabilité égale à \(0{,}18\) est :<br>
+  <strong>a)</strong> \(\Pb(G)\) <strong>b)</strong> \(\Pc{N}{\non G}\) <strong>c)</strong> \(\Pb(G\cap N)\)</p>
+</li>
+<li>
+<p>La probabilité égale à \(0{,}7\) est :<br>
+  <strong>a)</strong> \(\Pc{N}{G}\) <strong>b)</strong> \(\Pc{\non N}{G}\) <strong>c)</strong> \(\Pc{G}{\non N}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+<p>Le tableau ci-dessous donne la répartition des habitants d'une ville suivant leur type de
+logement et leur situation familiale.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Appartement</th><th scope="col">Maison</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">En couple</th><td>\(2\,665\)</td><td>\(3\,231\)</td><td>\(5\,896\)</td></tr><tr><th scope="row">Célibataire</th><td>\(4\,883\)</td><td>\(1\,221\)</td><td>\(6\,104\)</td></tr><tr><th scope="row">Total</th><td>\(7\,548\)</td><td>\(4\,452\)</td><td>\(12\,000\)</td></tr></tbody></table></div>
+<p>On interroge un habitant de la ville au hasard. On arrondira les résultats au centième.</p>
+<ol>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la probabilité que l'habitant soit célibataire.</p>
+</li>
+<li>
+<p>Calculer la probabilité que l'habitant vive en appartement sachant qu'il est
+    célibataire.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Calculer la probabilité que l'habitant vive en maison sachant qu'il est en couple.</p>
+</li>
+<li>
+<p>Calculer la probabilité que l'habitant soit en couple sachant qu'il vit en maison.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Arbres pondérés ; distinguer \(\mathbb{P}_A(B)\) et \(\mathbb{P}_B(A)\) (déf. 14 à déf. 16)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-arbres" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 12 - Probabilités - cours.html#sec-inversion" target="_blank" rel="noopener">Partie 6<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> QCM</h3>
+<p>On donne l'arbre pondéré suivant.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-06.svg" alt="Arbre pondéré à compléter de l’exercice 28" width="124" height="95" style="--largeur-figure:124" loading="lazy"></figure>
+</div>
+<p>Choisir la ou les bonnes réponses.</p>
+<ol>
+<li>
+<p>\(\Pb(B)\) est égale à :<br>
+  <strong>a)</strong> \(0{,}4\) <strong>b)</strong> \(0{,}5\) <strong>c)</strong> \(0{,}6\) <strong>d)</strong> \(1-\Pb(A)\)</p>
+</li>
+<li>
+<p>\(\Pc{A}{C}\) est égale à :<br>
+  <strong>a)</strong> \(0{,}12\) <strong>b)</strong> \(0{,}3\) <strong>c)</strong> \(0{,}75\) <strong>d)</strong> \(1-\Pc{A}{\non C}\)</p>
+</li>
+<li>
+<p>\(\Pc{B}{\non C}\) est égale à :<br>
+  <strong>a)</strong> \(0{,}3\) <strong>b)</strong> \(0{,}5\) <strong>c)</strong> \(0{,}8\) <strong>d)</strong> \(1-\Pc{B}{C}\)</p>
+</li>
+<li>
+<p>\(\Pb(C\cap A)\) est égale à :<br>
+  <strong>a)</strong> \(0{,}12\) <strong>b)</strong> \(0{,}7\) <strong>c)</strong> \(\Pb(A)\times\Pb(C)\) <strong>d)</strong> \(\Pb(A)\times\Pc{A}{C}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+<p>On donne l'arbre pondéré suivant.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-07.svg" alt="Arbre pondéré de l’exercice 29" width="124" height="93" style="--largeur-figure:124" loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter l'arbre pondéré.</p>
+</li>
+<li>
+<p>Donner les probabilités \(\Pb(A)\) et \(\Pc{A}{C}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+<p>On choisit au hasard une personne dans une population. On note les événements \(H\) : « la
+personne est un homme » et \(B\) : « la personne est bénévole dans une association ».
+Associer chaque phrase à la probabilité qu'elle permet de déterminer.</p>
+<ol>
+<li>
+<p>\(40\,\%\) des bénévoles sont des hommes.</p>
+</li>
+<li>
+<p>\(60\,\%\) des personnes sont des femmes.</p>
+</li>
+<li>
+<p>\(\frac14\) des personnes sont bénévoles dans une association.</p>
+</li>
+<li>
+<p>Parmi les femmes, \(25\,\%\) sont bénévoles.</p>
+</li>
+<li>
+<p>\(15\,\%\) des personnes sont des femmes bénévoles dans une association.</p>
+</li>
+<li>
+<p>\(75\,\%\) des hommes ne sont pas bénévoles.</p>
+</li>
+</ol>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\Pb\big(\non H\big)\)</p>
+</li>
+<li>
+<p>\(\Pc{\non H}{B}\)</p>
+</li>
+<li>
+<p>\(\Pc{B}{H}\)</p>
+</li>
+<li>
+<p>\(\Pb\big(\non H\cap B\big)\)</p>
+</li>
+<li>
+<p>\(\Pc{H}{\non B}\)</p>
+</li>
+<li>
+<p>\(\Pb(B)\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+<p>On considère l'arbre pondéré ci-dessous où \(A\) et \(B\) sont des événements de probabilités
+non nulles. On sait que \(\Pb(B)=0{,}68\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-08.svg" alt="Arbre pondéré à compléter de l’exercice 31" width="122" height="95" style="--largeur-figure:122" loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Donner la valeur de \(\Pc{A}{B}\).</p>
+</li>
+<li>
+<p>Calculer \(\Pc{B}{A}\). Arrondir au centième.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span></h3>
+<p>Soient \(A\), \(B\), \(C\) et \(D\) quatre événements de probabilités non nulles. On considère
+l'arbre pondéré ci-dessous.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-09.svg" alt="Arbre pondéré à compléter de l’exercice 32" width="126" height="126" style="--largeur-figure:126" loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Calculer \(\Pb(B)\), \(\Pc{A}{\non D}\) et \(\Pc{C}{D}\).</p>
+</li>
+<li>
+<p>Calculer \(\Pb(A\cap D)\) et \(\Pb(C\cap D)\).</p>
+</li>
+<li>
+<p>Déterminer \(\Pc{B}{D}\) sachant que \(\Pb(B\cap D)=0{,}1\).</p>
+</li>
+<li>
+<p>On suppose que \(\Pb(D)=0{,}4\). Calculer \(\Pc{D}{A}\), \(\Pc{D}{B}\) et \(\Pc{D}{C}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Vélo ou bus ?</h3>
+<p>Pour aller au lycée, Titouan prend son vélo une fois sur trois, sinon il prend le bus.
+Lorsqu'il fait le trajet à vélo, il ne pleut qu'une fois sur dix, mais lorsqu'il prend le
+bus, il pleut une fois sur cinq. On s'intéresse à une journée au hasard où Titouan se rend au
+lycée. On considère les événements \(V\) : « Titouan prend son vélo pour aller au lycée »
+et \(F\) : « il pleut ».</p>
+<ol>
+<li>
+<p>Donner les probabilités \(\Pc{V}{F}\) et \(\Pc{\non V}{\non F}\).</p>
+</li>
+<li>
+<p>Construire l'arbre pondéré traduisant la situation.</p>
+</li>
+<li>
+<p>Sachant que \(\Pb(F)=\dfrac16\), calculer :</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>\(\Pc{F}{V}\) ;</p>
+</li>
+<li>
+<p>\(\Pc{\non F}{V}\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Construire l'arbre pondéré « inversé » du précédent, c'est-à-dire lorsque les
+  événements \(F\) et \(\non F\) sont placés au premier niveau.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Faux positifs</h3>
+<p>Une maladie touche \(2\,\%\) d'une population. Un test de dépistage est positif pour \(95\,\%\)
+des personnes malades, et négatif pour \(90\,\%\) des personnes qui ne sont pas malades.
+On considère un groupe fictif de \(10\,000\) personnes de cette population.</p>
+<ol>
+<li>
+<p>Recopier et compléter le tableau d'effectifs.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Malade</th><th scope="col">Non malade</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Test positif</th><td></td><td></td><td></td></tr><tr><th scope="row">Test négatif</th><td></td><td></td><td></td></tr><tr><th scope="row">Total</th><td></td><td></td><td>\(10\,000\)</td></tr></tbody></table></div>
+</li>
+<li>
+<p>On choisit une personne au hasard dans le groupe. On note \(M\) l'événement « la
+  personne est malade » et \(T\) l'événement « le test est positif ».</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>Donner la sensibilité \(\Pc{M}{T}\) et la spécificité \(\Pc{\non M}{\non T}\) du test.</p>
+</li>
+<li>
+<p>Combien y a-t-il de faux positifs dans le groupe ? de faux négatifs ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Calculer \(\Pc{T}{M}\). Arrondir au centième.</p>
+</li>
+<li>
+<p>Lucas a un test positif. Il affirme : « Le test est fiable à \(95\,\%\), donc j'ai
+  \(95\,\%\) de risque d'être malade. » Que penser de cette affirmation ?</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1 · question 1</summary>
+<div class="indice-contenu"><p>Sur 10 000 personnes, calcule d’abord l’effectif des malades avec la fréquence de 2 %, puis celui des non-malades par différence.</p>
+<details>
+<summary>Indice 2 · question 1</summary>
+<div class="indice-contenu"><p>Applique les 95 % aux malades et les 90 % aux non-malades. Place ces effectifs dans deux cases différentes, puis complète par soustraction et addition.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour la proportion de malades parmi les personnes positives, repère le groupe de référence : il se lit dans la ligne Test positif.</p>
+<details>
+<summary>Indice 4</summary>
+<div class="indice-contenu"><p>Compare l’effectif des vrais positifs au total des tests positifs. Le quotient obtenu répond à une autre question que les 95 % annoncés, qui se calculent dans la colonne Malade.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+</section>
+<section class="partie autonomie" aria-labelledby="autonomie"><h2 id="autonomie"><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Vocabulaire des événements (déf. 1 à 4)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-vocabulaire" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Questions flash</h3>
+<ol>
+<li>
+<p>Un sac opaque contient cinq jetons indiscernables au toucher, marqués des lettres a,
+  b, c, d et e. On tire au hasard un jeton et on note la lettre obtenue. Citer les issues qui
+  réalisent les événements \(I\) : « la lettre choisie est une voyelle » et \(J\) : « la
+  lettre choisie est avant c dans l'ordre alphabétique ».</p>
+</li>
+<li>
+<p>\(\Omega=\{1\pv2\pv3\pv4\pv5\pv6\}\) est l'univers d'une expérience aléatoire. On
+  considère les événements \(A=\{1\pv3\pv5\}\) et \(B=\{2\pv6\}\). Alan affirme :
+  « \(A\cap B=\varnothing\) et \(\non A\cap\non B=\varnothing\). » Que peut-on en penser ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Lister des issues</h3>
+<p>L'univers d'une expérience aléatoire est \(\Omega=\{1\pv2\pv3\pv\dots\pv10\}\). On considère
+les événements \(A\) : « l'issue obtenue est un nombre pair », \(B\) : « l'issue obtenue
+est supérieure ou égale à \(8\) » et \(C\) : « l'issue obtenue est strictement inférieure à
+\(3\) ».</p>
+<ol>
+<li>
+<p>Lister les issues réalisant chaque événement.</p>
+</li>
+<li>
+<p>Lister les issues réalisant chacun des événements suivants.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\non A\)</p>
+</li>
+<li>
+<p>\(\non B\)</p>
+</li>
+<li>
+<p>\(A\cap B\)</p>
+</li>
+<li>
+<p>\(A\cap C\)</p>
+</li>
+<li>
+<p>\(A\cup B\)</p>
+</li>
+<li>
+<p>\(A\cup C\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Avec des indices</h3>
+<p>\(\Omega=\{x_1\pv x_2\pv x_3\pv x_4\pv x_5\}\) est l'univers d'une expérience aléatoire. \(A\) et
+\(B\) sont deux événements tels que \(A=\{x_2\pv x_5\}\) et \(B=\{x_3\pv x_4\pv x_5\}\). Lister les
+issues qui réalisent chacun des événements suivants.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\non A\)</p>
+</li>
+<li>
+<p>\(A\cap B\)</p>
+</li>
+<li>
+<p>\(A\cup B\)</p>
+</li>
+<li>
+<p>\(A\cup\non B\)</p>
+</li>
+<li>
+<p>\(\non{A\cap B}\)</p>
+</li>
+<li>
+<p>\(\non{A\cup B}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Le garage</h3>
+<p>Le diagramme ci-dessous présente le nombre de voitures d'un garage selon le type de moteur :
+\(A\) est l'ensemble des voitures pouvant fonctionner à l'électricité, \(B\) l'ensemble des
+voitures pouvant fonctionner à l'essence.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-10.svg" alt="Diagramme de la répartition des véhicules" width="139" height="76" style="--largeur-figure:139" loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter ce tableau croisé par les effectifs qui conviennent.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">\(A\)</th><th scope="col">\(\non A\)</th></tr></thead><tbody><tr><th scope="row">\(B\)</th><td></td><td></td></tr><tr><th scope="row">\(\non B\)</th><td></td><td></td></tr></tbody></table></div>
+</li>
+<li>
+<p>On choisit au hasard la fiche d'une voiture de ce garage. On considère les
+  événements \(H\) : « la voiture est hybride (électricité et essence) » et \(I\) : « la
+  voiture peut fonctionner à l'électricité ». Déterminer le nombre d'issues réalisant
+  chacun des événements suivants.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(H\)</p>
+</li>
+<li>
+<p>\(I\)</p>
+</li>
+<li>
+<p>\(A\cup B\)</p>
+</li>
+<li>
+<p>\(\non H\)</p>
+</li>
+<li>
+<p>\(\non I\)</p>
+</li>
+<li>
+<p>\(A\cap\non B\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Produit de deux dés</h3>
+<p>On lance deux dés tétraédriques équilibrés (faces numérotées de \(1\) à \(4\)) et on s'intéresse
+au produit des résultats obtenus.</p>
+<ol>
+<li>
+<p>Construire le tableau des produits.</p>
+</li>
+<li>
+<p>En déduire l'univers \(\Omega\) de cette expérience aléatoire.</p>
+</li>
+<li>
+<p>Toutes les issues ont-elles les mêmes chances d'apparaître ? Justifier.</p>
+</li>
+<li>
+<p>Décrire les événements suivants à l'aide des issues qui les composent :
+  \(A\) : « obtenir un résultat pair » ; \(B\) : « obtenir un multiple de \(3\) » ;
+  \(C\) : « obtenir un résultat supérieur à \(10\) ».</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Le digicode</h3>
+<p>Le digicode d'une porte d'entrée est composé de quatre chiffres allant de \(0\) à \(9\). On saisit
+au hasard un code à quatre chiffres sur ce digicode.</p>
+<ol>
+<li>
+<p>Combien d'issues possède cette expérience ?</p>
+</li>
+<li>
+<p>On considère les événements \(A\) : « le code saisi commence par \(5\) » et \(B\) :
+  « le code saisi ne contient pas de \(0\) ». Donner deux issues réalisant chacun des
+  événements suivants.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(A\)</p>
+</li>
+<li>
+<p>\(B\)</p>
+</li>
+<li>
+<p>\(\non A\)</p>
+</li>
+<li>
+<p>\(\non B\)</p>
+</li>
+<li>
+<p>\(A\cap B\)</p>
+</li>
+<li>
+<p>\(A\cup B\)</p>
+</li>
+<li>
+<p>\(\non A\cap B\)</p>
+</li>
+<li>
+<p>\(A\cap\non B\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Le dé à huit faces</h3>
+<p>On lance un dé à huit faces numérotées de \(1\) à \(8\) et on s'intéresse au résultat obtenu. On
+considère les événements \(A\) : « obtenir un résultat pair » et \(B\) : « obtenir un
+résultat inférieur ou égal à \(5\) ».</p>
+<ol>
+<li>
+<p>Décrire l'univers de cette expérience aléatoire.</p>
+</li>
+<li>
+<p>Décrire l'événement \(A\) à l'aide des issues de cette expérience.</p>
+</li>
+<li>
+<p>Décrire l'événement \(A\cup B\) à l'aide d'une phrase, puis à l'aide des issues.</p>
+</li>
+<li>
+<p>Même question pour l'événement \(A\cap B\).</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fluctuation, loi de probabilité (déf. 5 à prop. 10)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-fluctuation" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 12 - Probabilités - cours.html#sec-loi" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Vrai ou n'importe quoi ?</h3>
+<p>Commenter chacune des phrases ci-dessous.</p>
+<ol>
+<li>
+<p>« La probabilité que je sois en retard demain est de \(\dfrac32\). »</p>
+</li>
+<li>
+<p>« J'ai perdu à ce tirage du Loto, demain je rejoue car j'aurai plus de chances de
+  gagner. »</p>
+</li>
+<li>
+<p>« J'ai lancé dix fois un dé équilibré et je n'ai obtenu que des \(6\). Au onzième
+  lancer, j'ai de grandes chances d'obtenir \(6\). »</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> De tête</h3>
+<ol>
+<li>
+<p>Cette loi de probabilité modélise une expérience aléatoire. Déterminer mentalement la
+  valeur de \(p\).</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(\frac17\)</td><td>\(\frac27\)</td><td>\(p\)</td><td>\(\frac17\)</td></tr></tbody></table></div>
+</li>
+<li>
+<p>On choisit au hasard une lettre du mot FACILE. Déterminer mentalement la probabilité
+  de l'événement \(V\) : « la lettre choisie est une voyelle ».</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Le bon modèle</h3>
+<ol>
+<li>
+<p>Les faces d'un dé en forme de pavé sont numérotées de \(1\) à \(6\) (les faces \(1\) et \(6\)
+  sont les petites). Après avoir lancé \(10\,000\) fois ce dé, on a obtenu ces fréquences.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Numéro</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th></tr></thead><tbody><tr><th scope="row">Fréquence</th><td>\(0{,}099\)</td><td>\(0{,}207\)</td><td>\(0{,}198\)</td><td>\(0{,}201\)</td><td>\(0{,}194\)</td><td>\(0{,}101\)</td></tr></tbody></table></div>
+<p>Parmi les modèles suivants, lequel semble convenir ?</p>
+<p>Modèle 1 : équiprobabilité sur \(\{1\pv2\pv3\}\).</p>
+<p>Modèle 2 : équiprobabilité sur \(\{1\pv2\pv3\pv4\pv5\pv6\}\).</p>
+<p>Modèle 3 :</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(\frac1{10}\)</td><td>\(\frac15\)</td><td>\(\frac15\)</td><td>\(\frac15\)</td><td>\(\frac15\)</td><td>\(\frac1{10}\)</td></tr></tbody></table></div>
+</li>
+<li>
+<p>Une roue est partagée en quatre secteurs A, B, C et D. On fait tourner la roue
+  \(2\,000\) fois et on note la lettre obtenue.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Lettre</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">Fréquence</th><td>\(0{,}56\)</td><td>\(0{,}112\)</td><td>\(0{,}245\)</td><td>\(0{,}083\)</td></tr></tbody></table></div>
+<ol type="a" class="sous-questions">
+<li>
+<p>Lequel de ces modèles semble convenir ?</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">Modèle 1</th><td>\(\frac14\)</td><td>\(\frac14\)</td><td>\(\frac14\)</td><td>\(\frac14\)</td></tr><tr><th scope="row">Modèle 2</th><td>\(\frac{23}{50}\)</td><td>\(\frac1{10}\)</td><td>\(\frac{17}{50}\)</td><td>\(\frac1{10}\)</td></tr><tr><th scope="row">Modèle 3</th><td>\(\frac{11}{20}\)</td><td>\(\frac7{60}\)</td><td>\(\frac14\)</td><td>\(\frac1{12}\)</td></tr></tbody></table></div>
+</li>
+<li>
+<p>Quelle hypothèse peut-on émettre sur la mesure de l'angle de chaque secteur ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> L'urne</h3>
+<p>Une urne opaque contient trois boules indiscernables au toucher : une bleue, une rouge et une
+bicolore (moitié bleue, moitié rouge). On tire au hasard une boule de cette urne. Déterminer
+la probabilité des événements \(A\) : « la boule choisie est entièrement bleue » ; \(B\) :
+« la boule choisie contient du bleu » ; \(C\) : « la boule choisie ne contient pas de
+rouge ».</p>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Les bonbons</h3>
+<p>Un sac de bonbons contient \(17\) bonbons goût fraise, \(15\) goût orange, \(12\) goût citron et
+\(14\) goût pomme. Lydia plonge sa main dans le sac et choisit au hasard un bonbon. Déterminer
+la probabilité de chaque événement.</p>
+<ol>
+<li>
+<p>\(A\) : « c'est un bonbon goût orange » ;</p>
+</li>
+<li>
+<p>\(B\) : « ce n'est pas un bonbon goût pomme » ;</p>
+</li>
+<li>
+<p>\(C\) : « c'est un bonbon goût orange ou citron » ;</p>
+</li>
+<li>
+<p>\(D\) : « ce n'est ni un bonbon goût fraise ni un bonbon goût citron ».</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Deux dés</h3>
+<p>Un dé rouge et un dé vert, équilibrés, sont numérotés de \(1\) à \(6\). On lance le dé rouge
+puis le dé vert et on note les numéros obtenus : une issue est un couple, par exemple
+\((5\pv2)\).</p>
+<ol>
+<li>
+<p>Utiliser un tableau croisé pour lister les issues.</p>
+</li>
+<li>
+<p>On considère les événements \(M\) : « les numéros obtenus sont identiques » et
+  \(S\) : « la somme des numéros obtenus est égale à \(8\) ». Déterminer la probabilité de
+  chacun des événements suivants.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(M\)</p>
+</li>
+<li>
+<p>\(\non S\)</p>
+</li>
+<li>
+<p>\(M\cap S\)</p>
+</li>
+<li>
+<p>\(M\cup S\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Trouver \(p\)</h3>
+<p>La loi de probabilité d'une expérience aléatoire est donnée dans le tableau suivant.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(0{,}1\)</td><td>\(0{,}1\)</td><td>\(0{,}1\)</td><td>\(p\)</td><td>\(0{,}25\)</td></tr></tbody></table></div>
+<ol>
+<li>
+<p>Déterminer la valeur de \(p\).</p>
+</li>
+<li>
+<p>Calculer la probabilité d'obtenir au moins \(3\).</p>
+</li>
+<li>
+<p>Calculer la probabilité d'obtenir au plus \(2\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Un dé truqué</h3>
+<p>On lance un dé cubique truqué dont la face \(6\) a trois fois plus de chances d'être tirée que
+chacune des autres.</p>
+<ol>
+<li>
+<p>Établir la loi de probabilité associée au lancer de ce dé.</p>
+</li>
+<li>
+<p>Calculer la probabilité d'obtenir un nombre impair.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Le coup franc</h3>
+<ol>
+<li>
+<p>Lors d'un coup franc, Dylan marque un but avec une probabilité de \(0{,}65\). Quelle est
+  la probabilité qu'il ne marque pas son but ?</p>
+</li>
+<li>
+<p>Dylan tire deux coups francs successifs. Quel est l'événement contraire de
+  l'événement « Dylan marque au moins un but » ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Langues vivantes</h3>
+<p>Ce tableau donne la répartition des langues vivantes 2 choisies par les élèves d'un lycée.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Seconde</th><th scope="col">Première</th><th scope="col">Terminale</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Espagnol</th><td>\(84\)</td><td>\(80\)</td><td>\(87\)</td><td></td></tr><tr><th scope="row">Allemand</th><td>\(36\)</td><td>\(35\)</td><td>\(43\)</td><td></td></tr><tr><th scope="row">Total</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<ol>
+<li>
+<p>Recopier et compléter ce tableau.</p>
+</li>
+<li>
+<p>On choisit au hasard la fiche d'un élève de ce lycée. Déterminer la probabilité de
+  chaque événement.</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>\(A\) : « l'élève choisi est en Terminale » ;</p>
+</li>
+<li>
+<p>\(B\) : « l'élève choisi est en Seconde et fait allemand en LV2 » ;</p>
+</li>
+<li>
+<p>\(C\) : « l'élève choisi ne fait pas espagnol en LV2 ».</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Probabilités conditionnelles (déf. 11 à prop. 13)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-conditionnelles" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Calculs directs</h3>
+<ol>
+<li>
+<p>On considère deux événements \(A\) et \(B\) tels que \(\Pb(A)=0{,}6\) et
+  \(\Pb(A\cap B)=0{,}18\). Calculer \(\Pc{A}{B}\).</p>
+</li>
+<li>
+<p>On considère deux événements \(A\) et \(B\) tels que \(\Pb\big(\non A\big)=0{,}3\) et
+  \(\Pb(A\cap B)=0{,}15\). Calculer la probabilité conditionnelle de \(B\) sachant \(A\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Deux dés tétraédriques</h3>
+<p>On lance une fois deux dés tétraédriques équilibrés, numérotés de \(1\) à \(4\). On s'intéresse à
+la somme des résultats obtenus. On note \(A\) et \(B\) les événements « le premier dé donne
+\(2\) » et « le résultat est pair ».</p>
+<ol>
+<li>
+<p>Calculer \(\Pb(A)\) et \(\Pb(B)\).</p>
+</li>
+<li>
+<p>Calculer \(\Pb(A\cap B)\).</p>
+</li>
+<li>
+<p>En déduire \(\Pc{B}{A}\) et \(\Pc{A}{B}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Lire un tableau</h3>
+<p>On donne le tableau d'effectifs suivant, où \(A\), \(B\), \(C\), \(D\) et \(E\) sont des événements.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">\(A\)</th><th scope="col">\(B\)</th><th scope="col">\(C\)</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">\(D\)</th><td>\(240\)</td><td>\(510\)</td><td>\(450\)</td><td>\(1\,200\)</td></tr><tr><th scope="row">\(E\)</th><td>\(260\)</td><td>\(90\)</td><td>\(450\)</td><td>\(800\)</td></tr><tr><th scope="row">Total</th><td>\(500\)</td><td>\(600\)</td><td>\(900\)</td><td>\(2\,000\)</td></tr></tbody></table></div>
+<p>On choisit un élément au hasard parmi les \(2\,000\). Calculer les probabilités suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\Pb(A)\)</p>
+</li>
+<li>
+<p>\(\Pb(B\cap E)\)</p>
+</li>
+<li>
+<p>\(\Pc{B}{E}\)</p>
+</li>
+<li>
+<p>\(\Pc{E}{B}\)</p>
+</li>
+<li>
+<p>\(\Pc{A}{D}\)</p>
+</li>
+<li>
+<p>\(\Pc{D}{C}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Activité physique</h3>
+<p>Un journaliste a relevé le temps moyen d'activité physique hebdomadaire réalisé par des
+collégiens et des lycéens.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Collégiens</th><th scope="col">Lycéens</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Moins de 6 h</th><td>\(56\)</td><td>\(91\)</td><td>\(147\)</td></tr><tr><th scope="row">6 h ou plus</th><td>\(84\)</td><td>\(119\)</td><td>\(203\)</td></tr><tr><th scope="row">Total</th><td>\(140\)</td><td>\(210\)</td><td>\(350\)</td></tr></tbody></table></div>
+<p>On choisit au hasard un élève de cette étude. On note \(C\) l'événement « l'élève est un
+collégien » et \(S\) l'événement « l'élève pratique en moyenne 6 heures ou plus
+d'activité physique par semaine ».</p>
+<ol>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer \(\Pb(C)\) et \(\Pb(S\cap C)\).</p>
+</li>
+<li>
+<p>En déduire \(\Pc{C}{S}\). Interpréter ce résultat.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Calculer \(\Pc{\non C}{S}\). Arrondir au centième.</p>
+</li>
+<li>
+<p>Le journaliste affirme : « D'après cette étude, la pratique de plus de 6 h de sport
+  hebdomadaire est plus répandue chez les collégiens que chez les lycéens. » A-t-il
+  raison ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Randonnée</h3>
+<p>À l'entrée d'un parc naturel, on demande aux randonneurs s'ils utilisent des bâtons de
+randonnée et s'ils ont un niveau débutant, confirmé ou expert.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Avec bâtons</th><th scope="col">Sans bâtons</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Débutant</th><td>\(15\)</td><td>\(75\)</td><td>\(90\)</td></tr><tr><th scope="row">Confirmé</th><td>\(43\)</td><td>\(42\)</td><td>\(85\)</td></tr><tr><th scope="row">Expert</th><td>\(22\)</td><td>\(3\)</td><td>\(25\)</td></tr><tr><th scope="row">Total</th><td>\(80\)</td><td>\(120\)</td><td>\(200\)</td></tr></tbody></table></div>
+<p>On choisit au hasard un randonneur ayant répondu. On note \(B\) : « le randonneur utilise des
+bâtons », \(D\) : « le randonneur est débutant » et \(C\) : « le randonneur est
+confirmé ».</p>
+<ol>
+<li>
+<p>Calculer la probabilité que le randonneur n'utilise pas de bâtons.</p>
+</li>
+<li>
+<p>Calculer la probabilité que le randonneur soit débutant et n'utilise pas de bâtons.</p>
+</li>
+<li>
+<p>Sachant que le randonneur est débutant, quelle est la probabilité qu'il utilise des
+  bâtons ?</p>
+</li>
+<li>
+<p>Calculer \(\Pc{B}{C}\) et interpréter ce résultat.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Spécialités</h3>
+<p>Dans une classe de Première de \(35\) élèves, \(30\) suivent la spécialité mathématiques et \(21\)
+la spécialité anglais monde contemporain (AMC). On choisit au hasard un élève de cette classe.
+On note \(M\) et \(A\) les événements « l'élève suit la spécialité mathématiques » et
+« l'élève suit la spécialité AMC ».</p>
+<ol>
+<li>
+<p>Construire un diagramme représentant la situation, sachant que \(\frac47\) des élèves
+  suivent les deux spécialités.</p>
+</li>
+<li>
+<p>Calculer la probabilité que l'élève suive la spécialité mathématiques mais pas la
+  spécialité AMC.</p>
+</li>
+<li>
+<p>Calculer la probabilité que l'élève suive la spécialité AMC sachant qu'il suit la
+  spécialité mathématiques.</p>
+</li>
+<li>
+<p>Calculer \(\Pc{\non M}{\non A}\).</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Arbres pondérés ; distinguer \(\mathbb{P}_A(B)\) et \(\mathbb{P}_B(A)\) (déf. 14 à déf. 16)</div><div class="renvoi-liens"><a href="Chapitre 12 - Probabilités - cours.html#sec-arbres" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 12 - Probabilités - cours.html#sec-inversion" target="_blank" rel="noopener">Partie 6<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Compléter un arbre</h3>
+<ol>
+<li>
+<p>Recopier et compléter l'arbre pondéré suivant.</p>
+<figure class="graphique"><img src="figures/exercices-11.svg" alt="Arbre pondéré à compléter de l’exercice 58" width="129" height="91" style="--largeur-figure:129" loading="lazy"></figure>
+</li>
+<li>
+<p>Donner les probabilités \(\Pb(A)\) et \(\Pc{\non A}{\non B}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Construire des arbres</h3>
+<p>Dans chaque cas, construire l'arbre pondéré correspondant à la situation.</p>
+<ol>
+<li>
+<p>\(\Pb(A)=0{,}3\) ; \(\Pc{A}{B}=0{,}1\) et \(\Pc{\non A}{B}=0{,}6\).</p>
+</li>
+<li>
+<p>\(\Pb(B)=0{,}1\) ; \(\Pc{B}{A}=0{,}45\) et \(\Pc{\non B}{A}=0{,}2\).</p>
+</li>
+<li>
+<p>\(\Pb\big(\non A\big)=0{,}8\) ; \(\Pc{A}{B}=0{,}75\) et \(\Pc{\non A}{\non B}=0{,}9\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Intersections</h3>
+<p>Dans chaque cas, \(A\) et \(B\) sont des événements de probabilités non nulles. Déterminer la
+probabilité de leur intersection.</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>\(\Pb(A)=0{,}2\) et \(\Pc{A}{B}=0{,}16\).</p>
+</li>
+<li>
+<p>\(\Pb(B)=0{,}5\) et \(\Pc{B}{A}=0{,}4\).</p>
+</li>
+<li>
+<p>\(\Pb(A)=0{,}3\) et \(\Pc{A}{B}=0{,}7\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Vélo du week-end</h3>
+<p>Chez moi, il pleut un week-end sur quatre. S'il pleut, je sors faire du vélo une fois sur
+dix ; s'il ne pleut pas, je sors faire du vélo 4 fois sur 5. On choisit un week-end au hasard
+et on note \(F\) et \(V\) les événements respectifs « le week-end choisi, il pleut » et
+« le week-end choisi, je sors faire du vélo ».</p>
+<ol>
+<li>
+<p>Donner les probabilités \(\Pc{F}{V}\) et \(\Pc{\non F}{V}\).</p>
+</li>
+<li>
+<p>Construire l'arbre pondéré représentant la situation.</p>
+</li>
+<li>
+<p>Calculer la probabilité \(\Pb(F\cap V)\).</p>
+</li>
+<li>
+<p>Calculer la probabilité que le week-end choisi ne soit pas pluvieux et que je ne
+  sorte pas faire du vélo.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Vrai ou faux ?</h3>
+<p>Indiquer pour chaque affirmation si elle est vraie ou fausse. Justifier. Les événements
+considérés sont de probabilités non nulles.</p>
+<ol>
+<li>
+<p>Pour tout événement \(A\), on a : \(\Pc{A}{A}=1\).</p>
+</li>
+<li>
+<p>Si \(\Pb(A)=0{,}5\) et \(\Pb(A\cap B)=0{,}2\), alors \(\Pc{A}{B}=0{,}4\).</p>
+</li>
+<li>
+<p>Si \(\Pb(B)=0{,}5\) et \(\Pc{B}{A}=0{,}4\), alors \(\Pb(A\cap B)=0{,}2\).</p>
+</li>
+<li>
+<p>Si \(\Pb(A\cap B)=0{,}3\) et \(\Pb\big(\non B\big)=0{,}4\), alors \(\Pc{A}{B}=0{,}5\).</p>
+</li>
+<li>
+<p>Si \(\Pc{B}{A}=0\), alors \(\Pc{A}{B}=0\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Vrai ou faux ? (bis)</h3>
+<p>On considère deux événements \(C\) et \(D\) tels que \(\Pb(C)=0{,}3\) ; \(\Pc{C}{D}=0{,}25\) et
+\(\Pc{\non C}{D}=0{,}3\). Préciser si les affirmations suivantes sont vraies ou fausses. Justifier.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(\Pb\big(\non C\big)=0{,}7\)</p>
+</li>
+<li>
+<p>\(\Pb(C\cap D)=0{,}05\)</p>
+</li>
+<li>
+<p>\(\Pc{C}{\non D}=0{,}75\)</p>
+</li>
+<li>
+<p>\(\Pb\big(\non C\cap D\big)=0{,}21\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Traduire en arbre</h3>
+<p>Dans chaque cas, construire l'arbre correspondant à la situation.</p>
+<ol>
+<li>
+<p>Sur les réseaux sociaux, on estime que \(40\,\%\) des utilisateurs seulement vérifient
+  une information avant de la partager. Parmi eux, \(10\,\%\) partagent tout de même une fake
+  news, mais cette valeur monte à \(45\,\%\) pour ceux qui ne vérifient pas l'information. On
+  choisit au hasard un utilisateur des réseaux sociaux confronté à une fake news.</p>
+</li>
+<li>
+<p>\(55\,\%\) des élèves d'un groupe de Seconde souhaitent suivre la spécialité
+  mathématiques ; parmi eux, \(60\,\%\) souhaitent également suivre la spécialité physique
+  chimie. Parmi les élèves ne souhaitant pas prendre la spécialité mathématiques, \(95\,\%\) ne
+  souhaitent pas non plus suivre la spécialité physique chimie. On choisit au hasard un élève
+  du groupe.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Les cornichons</h3>
+<p>Chaque semaine, Loéva achète des cornichons. Six fois sur dix, elle choisit des extra-fins,
+sinon elle prend des normaux. Lorsqu'elle achète des extra-fins, elle finit le bocal avant la
+fin de la semaine dans \(85\,\%\) des cas, contre \(55\,\%\) sinon. On s'intéresse à une semaine
+choisie au hasard et on note \(E\) l'événement « Loéva achète des cornichons extra-fins »
+et \(F\) l'événement « Loéva finit le bocal avant la fin de la semaine ».</p>
+<ol>
+<li>
+<p>Construire un arbre pondéré traduisant la situation.</p>
+</li>
+<li>
+<p>Calculer la probabilité \(\Pb(E\cap F)\).</p>
+</li>
+<li>
+<p>On admet que \(\Pb(F)=0{,}73\). Calculer \(\Pc{F}{E}\). Arrondir au centième.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie plus-loin" aria-labelledby="pour-aller-plus-loin"><h2 id="pour-aller-plus-loin"><span>3</span> <b>Pour aller plus loin <span class="fusees" aria-label="1 fusée(s)">🚀</span></b></h2>
+<article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Dés en rond <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>On dispose de trois dés équilibrés dont les faces portent les nombres suivants.</p>
+<p>Dé A : \(2\), \(2\), \(4\), \(4\), \(9\), \(9\). Dé B : \(1\), \(1\), \(6\), \(6\), \(8\), \(8\).</p>
+<p>Dé C : \(3\), \(3\), \(5\), \(5\), \(7\), \(7\).</p>
+<p>Deux joueurs choisissent chacun un dé, différent de celui de l'autre, et le lancent : le plus
+grand nombre gagne.</p>
+<ol>
+<li>
+<p>Calculer la probabilité que le dé A batte le dé B.</p>
+</li>
+<li>
+<p>Calculer la probabilité que le dé B batte le dé C, puis que le dé C batte le dé A.</p>
+</li>
+<li>
+<p>Vaut-il mieux choisir son dé en premier ou en second ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Réunion <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>On se place dans une situation d'équiprobabilité sur un univers \(\Omega\). \(A\) et \(B\) sont deux
+événements.</p>
+<ol>
+<li>
+<p>Expliquer pourquoi \(\Card(A\cup B)=\Card(A)+\Card(B)-\Card(A\cap B)\).</p>
+</li>
+<li>
+<p>En déduire que \(\Pb(A\cup B)=\Pb(A)+\Pb(B)-\Pb(A\cap B)\).</p>
+<p>On admet que cette égalité reste vraie sans équiprobabilité.</p>
+</li>
+<li>
+<p>On lance un dé équilibré à \(12\) faces numérotées de \(1\) à \(12\). Calculer de deux
+  façons la probabilité d'obtenir un multiple de \(2\) ou un multiple de \(3\).</p>
+</li>
+<li>
+<p>Peut-on trouver deux événements \(A\) et \(B\) tels que \(\Pb(A)=0{,}7\), \(\Pb(B)=0{,}5\) et
+  \(A\cap B=\varnothing\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Les partis <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>En 1654, le chevalier de Méré pose à Blaise Pascal le problème suivant. Deux joueurs de même
+force misent chacun \(32\) pistoles ; le premier qui gagne \(3\) manches remporte les \(64\)
+pistoles. Le jeu est interrompu alors que le joueur A a gagné \(2\) manches et le joueur B une
+seule. Comment partager équitablement les \(64\) pistoles ?</p>
+<ol>
+<li>
+<p>Proposer un partage équitable, en le justifiant.</p>
+</li>
+<li>
+<p>Même question si le jeu est interrompu alors que A a gagné une manche et B aucune.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Duc de Toscane <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>Vers 1620, le grand-duc de Toscane, joueur passionné, remarque qu'en lançant trois dés, la
+somme \(10\) sort plus souvent que la somme \(9\). Pourtant, il compte six façons d'écrire chacune :</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Somme \(9\)</th><th scope="col">Somme \(10\)</th></tr></thead><tbody><tr><th scope="row">\(1+2+6\)</th><td>\(1+3+6\)</td></tr><tr><th scope="row">\(1+3+5\)</th><td>\(1+4+5\)</td></tr><tr><th scope="row">\(1+4+4\)</th><td>\(2+2+6\)</td></tr><tr><th scope="row">\(2+2+5\)</th><td>\(2+3+5\)</td></tr><tr><th scope="row">\(2+3+4\)</th><td>\(2+4+4\)</td></tr><tr><th scope="row">\(3+3+3\)</th><td>\(3+3+4\)</td></tr></tbody></table></div>
+<p>Il demande à Galilée de lui expliquer ce paradoxe. Calculer la probabilité d'obtenir une somme
+égale à \(9\), puis à \(10\), et résoudre le paradoxe.</p>
+</article>
+<article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Les trois portes <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>Dans un jeu télévisé, un candidat se trouve face à trois portes fermées. Derrière l'une d'elles
+se trouve une voiture, derrière les deux autres une chèvre. Le candidat choisit une porte au
+hasard. Le présentateur, qui sait où est la voiture, ouvre alors une des deux autres portes,
+derrière laquelle se trouve une chèvre. Il propose au candidat de changer de porte.</p>
+<p>Le candidat a-t-il intérêt à changer de porte ?</p>
+</article>
+<article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Les anniversaires <span class="fusees" aria-label="3 fusée(s)">🚀🚀🚀</span></h3>
+<p>Dans une classe de \(30\) élèves, on se demande s'il est probable que deux élèves aient le même
+jour d'anniversaire. On suppose que les années ont \(365\) jours et que tous les jours de
+naissance sont équiprobables.</p>
+<ol>
+<li>
+<p>Écrire une fonction Python <code>anniv(n)</code> qui simule les jours d'anniversaire de
+  \(n\) élèves et renvoie <code>True</code> si deux d'entre eux ont le même anniversaire, et
+  <code>False</code> sinon. Estimer la probabilité cherchée avec \(10\,000\) simulations.</p>
+</li>
+<li>
+<p>Calculer la valeur exacte de cette probabilité, arrondie au centième, en passant par
+  l'événement contraire.</p>
+</li>
+<li>
+<p>À partir de combien d'élèves cette probabilité dépasse-t-elle \(\frac12\) ?</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie reponses" aria-labelledby="reponses"><h2 id="reponses"><span>4</span> <b>Réponses de l'Autonomie</b></h2>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>1.</strong> \(I=\{\text{a}\pv\text{e}\}\), \(J=\{\text{a}\pv\text{b}\}\). <strong>2.</strong> Vrai pour \(A\cap B\) ; faux pour la seconde : \(\non A\cap\non B=\{4\}\).</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> <strong>1.</strong> \(A=\{2\pv4\pv6\pv8\pv10\}\), \(B=\{8\pv9\pv10\}\), \(C=\{1\pv2\}\). <strong>2.</strong> \(\non A=\{1\pv3\pv5\pv7\pv9\}\) ; \(\non B=\{1\pv\dots\pv7\}\) ;
+\(A\cap B=\{8\pv10\}\) ; \(A\cap C=\{2\}\) ; \(A\cup B=\{2\pv4\pv6\pv8\pv9\pv10\}\) ;
+\(A\cup C=\{1\pv2\pv4\pv6\pv8\pv10\}\).</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> \(\{x_1\pv x_3\pv x_4\}\) ; \(\{x_5\}\) ; \(\{x_2\pv x_3\pv x_4\pv x_5\}\) ;
+\(\{x_1\pv x_2\pv x_5\}\) ; \(\{x_1\pv x_2\pv x_3\pv x_4\}\) ; \(\{x_1\}\).</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> <strong>1.</strong> \(A\cap B\) : \(4\) ; \(\non A\cap B\) : \(11\) ; \(A\cap\non B\) : \(16\) ;
+\(\non A\cap\non B\) : \(9\). <strong>2.</strong> \(H\) : \(4\) ; \(I\) : \(20\) ; \(A\cup B\) : \(31\) ; \(\non H\) : \(36\) ; \(\non I\) : \(20\) ;
+\(A\cap\non B\) : \(16\).</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> <strong>2.</strong> \(\Omega=\{1\pv2\pv3\pv4\pv6\pv8\pv9\pv12\pv16\}\). <strong>3.</strong> Non : \(4\) apparaît dans \(3\) cases, \(1\) dans une seule. <strong>4.</strong> \(A=\{2\pv4\pv6\pv8\pv12\pv16\}\), \(B=\{3\pv6\pv9\pv12\}\), \(C=\{12\pv16\}\).</p>
+<p class="reponse"><a href="#exercice-40">Exercice 40.</a> <strong>1.</strong> \(10\,000\). <strong>2.</strong> Par exemple : \(A\) : 5000, 5123 ;
+\(B\) : 1111, 2345 ; \(\non A\) : 0000, 1234 ; \(\non B\) : 0000, 1203 ; \(A\cap B\) : 5111, 5678 ;
+\(A\cup B\) : 5000, 1111 ; \(\non A\cap B\) : 1234, 9999 ; \(A\cap\non B\) : 5000, 5090.</p>
+<p class="reponse"><a href="#exercice-41">Exercice 41.</a> <strong>1.</strong> \(\{1\pv2\pv\dots\pv8\}\). <strong>2.</strong> \(\{2\pv4\pv6\pv8\}\). <strong>3.</strong> « pair ou inférieur ou égal à 5 » : \(\{1\pv2\pv3\pv4\pv5\pv6\pv8\}\). <strong>4.</strong> « pair et inférieur ou égal à 5 » : \(\{2\pv4\}\).</p>
+<p class="reponse"><a href="#exercice-42">Exercice 42.</a> <strong>1.</strong> Impossible : une probabilité est comprise entre \(0\) et \(1\). <strong>2.</strong> Faux : chaque tirage a les mêmes chances. <strong>3.</strong> Faux : le dé n'a pas
+de mémoire, la probabilité reste \(\frac16\).</p>
+<p class="reponse"><a href="#exercice-43">Exercice 43.</a> <strong>1.</strong> \(p=\frac37\). <strong>2.</strong> \(\frac36=\frac12\).</p>
+<p class="reponse"><a href="#exercice-44">Exercice 44.</a> <strong>1.</strong> Modèle 3. <strong>2. a)</strong> Modèle 3. <strong>b)</strong> A : \(198\degres\), B : \(42\degres\), C : \(90\degres\), D : \(30\degres\).</p>
+<p class="reponse"><a href="#exercice-45">Exercice 45.</a> \(\Pb(A)=\frac13\) ; \(\Pb(B)=\frac23\) ; \(\Pb(C)=\frac13\).</p>
+<p class="reponse"><a href="#exercice-46">Exercice 46.</a> \(58\) bonbons. \(\Pb(A)=\frac{15}{58}\) ; \(\Pb(B)=\frac{44}{58}=\frac{22}{29}\) ;
+\(\Pb(C)=\frac{27}{58}\) ; \(\Pb(D)=\frac{29}{58}=\frac12\).</p>
+<p class="reponse"><a href="#exercice-47">Exercice 47.</a> \(36\) issues. \(\Pb(M)=\frac16\) ; \(\Pb\big(\non S\big)=\frac{31}{36}\) ;
+\(\Pb(M\cap S)=\frac1{36}\) ; \(\Pb(M\cup S)=\frac{10}{36}=\frac5{18}\).</p>
+<p class="reponse"><a href="#exercice-48">Exercice 48.</a> <strong>1.</strong> \(p=0{,}45\). <strong>2.</strong> \(0{,}8\). <strong>3.</strong> \(0{,}2\).</p>
+<p class="reponse"><a href="#exercice-49">Exercice 49.</a> <strong>1.</strong> Faces \(1\) à \(5\) : \(\frac18\) ; face \(6\) : \(\frac38\). <strong>2.</strong> \(\frac38\).</p>
+<p class="reponse"><a href="#exercice-50">Exercice 50.</a> <strong>1.</strong> \(0{,}35\). <strong>2.</strong> « Dylan ne marque aucun but ».</p>
+<p class="reponse"><a href="#exercice-51">Exercice 51.</a> <strong>1.</strong> Totaux : espagnol \(251\), allemand \(114\) ; Seconde \(120\), Première
+\(115\), Terminale \(130\) ; total \(365\). <strong>2.</strong> \(\Pb(A)=\frac{130}{365}=\frac{26}{73}\) ;
+\(\Pb(B)=\frac{36}{365}\) ; \(\Pb(C)=\frac{114}{365}\).</p>
+<p class="reponse"><a href="#exercice-52">Exercice 52.</a> <strong>1.</strong> \(0{,}3\). <strong>2.</strong> \(\frac{0{,}15}{0{,}7}=\frac3{14}\approx0{,}21\).</p>
+<p class="reponse"><a href="#exercice-53">Exercice 53.</a> <strong>1.</strong> \(\Pb(A)=\frac14\), \(\Pb(B)=\frac12\). <strong>2.</strong> \(\frac18\). <strong>3.</strong> \(\Pc{B}{A}=\frac14\), \(\Pc{A}{B}=\frac12\).</p>
+<p class="reponse"><a href="#exercice-54">Exercice 54.</a> \(0{,}25\) ; \(0{,}045\) ; \(0{,}15\) ; \(0{,}1125\) ; \(0{,}48\) ; \(0{,}375\).</p>
+<p class="reponse"><a href="#exercice-55">Exercice 55.</a> <strong>1. a)</strong> \(0{,}4\) et \(0{,}24\). <strong>b)</strong> \(0{,}6\) : \(60\,\%\) des
+collégiens font 6 h ou plus. <strong>2.</strong> \(\frac{119}{210}\approx0{,}57\). <strong>3.</strong> Oui (\(0{,}6&gt;0{,}57\)), mais de peu.</p>
+<p class="reponse"><a href="#exercice-56">Exercice 56.</a> <strong>1.</strong> \(0{,}6\). <strong>2.</strong> \(0{,}375\). <strong>3.</strong> \(\frac{15}{90}=\frac16\). <strong>4.</strong> \(\frac{43}{80}\approx0{,}54\) : environ
+\(54\,\%\) des randonneurs avec bâtons sont confirmés.</p>
+<p class="reponse"><a href="#exercice-57">Exercice 57.</a> <strong>1.</strong> Les deux : \(20\) ; maths seulement : \(10\) ; AMC seulement : \(1\) ;
+aucune : \(4\). <strong>2.</strong> \(\frac{10}{35}=\frac27\). <strong>3.</strong> \(\frac{20}{30}=\frac23\). <strong>4.</strong> \(\frac45\).</p>
+<p class="reponse"><a href="#exercice-58">Exercice 58.</a> <strong>1.</strong> \(\Pb(A)=0{,}1\) ; \(\Pc{A}{\non B}=0{,}85\) ; \(\Pc{\non A}{B}=0{,}6\). <strong>2.</strong> \(0{,}1\) et \(0{,}4\).</p>
+<p class="reponse"><a href="#exercice-59">Exercice 59.</a> <strong>1.</strong> \(A\) : \(0{,}3\) (\(B\) : \(0{,}1\), \(\non B\) : \(0{,}9\)) ; \(\non A\) : \(0{,}7\)
+(\(B\) : \(0{,}6\), \(\non B\) : \(0{,}4\)). <strong>2.</strong> \(B\) : \(0{,}1\) (\(A\) : \(0{,}45\), \(\non A\) :
+\(0{,}55\)) ; \(\non B\) : \(0{,}9\) (\(A\) : \(0{,}2\), \(\non A\) : \(0{,}8\)). <strong>3.</strong> \(A\) : \(0{,}2\)
+(\(B\) : \(0{,}75\), \(\non B\) : \(0{,}25\)) ; \(\non A\) : \(0{,}8\) (\(B\) : \(0{,}1\), \(\non B\) : \(0{,}9\)).</p>
+<p class="reponse"><a href="#exercice-60">Exercice 60.</a> <strong>a)</strong> \(0{,}032\). <strong>b)</strong> \(0{,}2\). <strong>c)</strong> \(0{,}21\).</p>
+<p class="reponse"><a href="#exercice-61">Exercice 61.</a> <strong>1.</strong> \(\Pc{F}{V}=0{,}1\), \(\Pc{\non F}{V}=0{,}8\). <strong>3.</strong> \(0{,}25\times0{,}1=0{,}025\). <strong>4.</strong> \(0{,}75\times0{,}2=0{,}15\).</p>
+<p class="reponse"><a href="#exercice-62">Exercice 62.</a> <strong>1.</strong> Vrai. <strong>2.</strong> Vrai. <strong>3.</strong> Vrai. <strong>4.</strong> Faux : c'est \(\Pc{B}{A}=\frac{0{,}3}{0{,}6}=0{,}5\) ; \(\Pb(A)\) est inconnue. <strong>5.</strong> Vrai : \(\Pb(A\cap B)=0\).</p>
+<p class="reponse"><a href="#exercice-63">Exercice 63.</a> <strong>a)</strong> Vrai. <strong>b)</strong> Faux : \(0{,}075\). <strong>c)</strong> Vrai. <strong>d)</strong> Vrai.</p>
+<p class="reponse"><a href="#exercice-64">Exercice 64.</a> <strong>1.</strong> Vérifie : \(0{,}4\) (partage : \(0{,}1\)) ; ne vérifie pas : \(0{,}6\)
+(partage : \(0{,}45\)). <strong>2.</strong> Maths : \(0{,}55\) (physique : \(0{,}6\)) ; pas maths :
+\(0{,}45\) (physique : \(0{,}05\), pas physique : \(0{,}95\)).</p>
+<p class="reponse"><a href="#exercice-65">Exercice 65.</a> <strong>2.</strong> \(0{,}6\times0{,}85=0{,}51\). <strong>3.</strong> \(\frac{0{,}51}{0{,}73}\approx0{,}70\).</p>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

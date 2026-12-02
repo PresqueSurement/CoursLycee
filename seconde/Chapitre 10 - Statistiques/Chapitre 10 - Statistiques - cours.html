@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 10 — Statistiques · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="statistiques.css">
+  <script src="../../commun/theme.js"></script>
+  <script src="statistiques-mathjax.js"></script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 10 · Cours</p><h1>Statistiques</h1></div>
+    <img src="figures/cours-bandeau.svg" width="109" height="42" style="--largeur-figure:109" alt="Boîte à moustaches au-dessus d’un nuage de points" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre 10 - Statistiques - exercice.html">Voir la fiche d’exercices</a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du cours">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class=""><a href="#moyenne"><span class="sommaire-numero" aria-hidden="true">1</span><span>Vocabulaire et moyenne</span></a></li>
+<li class=""><a href="#ecarttype"><span class="sommaire-numero" aria-hidden="true">2</span><span>Écart type</span></a></li>
+<li class=""><a href="#mediane"><span class="sommaire-numero" aria-hidden="true">3</span><span>Médiane, quartiles et boîte à moustaches</span></a></li>
+<li class=""><a href="#classes"><span class="sommaire-numero" aria-hidden="true">4</span><span>Séries regroupées par classes</span></a></li>
+<li class=""><a href="#medianeclasses"><span class="sommaire-numero" aria-hidden="true">5</span><span>Médiane d'une série regroupée par classes</span></a></li>
+<li class=""><a href="#croisement"><span class="sommaire-numero" aria-hidden="true">6</span><span>Croisement de deux variables qualitatives</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">7</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-8"><h3>Note historique<span> : de l'homme moyen à la boîte à moustaches</span></h3>
+<figure class="graphique"><img src="figures/cours-01.svg" width="108" height="52" style="--largeur-figure:108" alt="Boîte à moustaches historique sur un axe de 0 à 20" loading="lazy"></figure>
+<p>
+   Une série résumée par cinq nombres.</p>
+<p>En 1835, l'astronome belge <strong>Adolphe Quetelet</strong> a une idée neuve : appliquer aux hommes les calculs de moyennes
+que les astronomes font sur leurs mesures. En étudiant, par exemple, le tour de poitrine de milliers de soldats
+écossais, il décrit un « homme moyen » et observe que les mesures se regroupent autour de la moyenne.
+Mais une moyenne ne dit pas tout : à la fin du <span class="petites-capitales">xix</span><sup>e</sup> siècle, l'Anglais <strong>Karl Pearson</strong> baptise
+l'<strong>écart type</strong>, qui mesure la dispersion des valeurs. En 1977, l'Américain <strong>John Tukey</strong> popularise la
+<strong>boîte à moustaches</strong>, qui résume une série par cinq nombres et permet de comparer d'un coup d'oeil plusieurs séries.</p>
+<p> Source : Wikipédia, articles « Adolphe Quetelet », « Écart type » et « Boîte à moustaches ».</p>
+</section>
+<section aria-labelledby="objectifs"><h2 id="objectifs">Objectifs du chapitre</h2><ul class="liste-objectifs"><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Calculer et interpréter une moyenne.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Calculer et interpréter un écart type.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Médiane, quartiles, boîte à moustaches.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Comparer deux séries.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Histogramme, moyenne par classes.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Classe médiane, estimer la médiane.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Lire un tableau croisé.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Fréquences marginales, conditionnelles.</p></li></ul></section>
+<section class="partie " aria-labelledby="moyenne"><h2 id="moyenne"><span>1</span> Vocabulaire et moyenne</h2>
+<section class="encadre definition" id="def-vocabulaire"><h3>Définition 1 <span>(vocabulaire)</span></h3>
+<ul>
+<li>
+<p>On étudie une <strong>population</strong> : chacun de ses membres est un <strong>individu</strong>.</p>
+</li>
+<li>
+<p>Le <strong>caractère</strong> étudié est <strong>quantitatif</strong> s'il se mesure par un nombre (note, taille, temps…),
+        <strong>qualitatif</strong> sinon (sport pratiqué, couleur, niveau de classe…).</p>
+</li>
+<li>
+<p>La liste des valeurs relevées est une <strong>série statistique</strong>. L'<strong>effectif</strong> d'une valeur est le nombre
+        d'individus qui ont cette valeur ; l'<strong>effectif total</strong> \(N\) est le nombre d'individus.</p>
+</li>
+<li>
+<p>La <strong>fréquence</strong> d'une valeur est le quotient \(\dfrac{\text{effectif de la valeur}}{N}\) : c'est un nombre entre
+        \(0\) et \(1\), souvent écrit en pourcentage.</p>
+</li>
+</ul>
+</section>
+<section class="encadre definition" id="def-moyenne"><h3>Définition 2 <span>(moyenne)</span></h3>
+<p>La <strong>moyenne</strong> d'une série, notée \(\xb\), est le quotient de la somme de toutes les valeurs par l'effectif total.</p>
+<ul>
+<li>
+<p>Pour une série de \(N\) valeurs \(x_1\), \(x_2\), …, \(x_N\) :  \(\xb=\dfrac{x_1+x_2+\dots+x_N}{N}\).</p>
+</li>
+<li>
+<p>Si la série est donnée par un tableau d'effectifs (la valeur \(x_1\) a l'effectif \(n_1\), etc.) :
+        <div class="formule">\[\xb=\dfrac{n_1x_1+n_2x_2+\dots+n_px_p}{n_1+n_2+\dots+n_p}.\]</div></p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-notes"><h3>Exemple 1<span> : calculer une moyenne</span></h3>
+<p>Voici les notes sur \(20\) d'un contrôle, dans une classe de \(25\) élèves. Calculer la note moyenne.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><strong>Note</strong></th><th scope="col">\(5\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th><th scope="col">\(12\)</th><th scope="col">\(14\)</th><th scope="col">\(15\)</th><th scope="col">\(18\)</th></tr></thead><tbody><tr><th scope="row"><strong>Effectif</strong></th><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(6\)</td><td>\(4\)</td><td>\(3\)</td><td>\(2\)</td></tr></tbody></table></div>
+</div>
+</section>
+<section class="encadre redaction" id="redaction-2753"><h3>Rédaction</h3>
+<p>\(N=2+3+5+6+4+3+2=25\) et
+<div class="formule">\[\xb=\dfrac{2\times5+3\times8+5\times10+6\times12+4\times14+3\times15+2\times18}{25}=\dfrac{293}{25}=11{,}72.\]</div>
+La note moyenne de la classe est \(11{,}72\).</p>
+</section>
+<section class="encadre proposition" id="prop-linearite"><h3>Proposition 3 <span>(linéarité de la moyenne)</span></h3>
+<p>Soit une série de moyenne \(\xb\), et \(a\) et \(b\) deux réels.
+Si on multiplie toutes les valeurs par \(a\), puis qu'on leur ajoute \(b\), la moyenne de la nouvelle série est
+<div class="formule">\[\yb=a\,\xb+b.\]</div>
+En particulier, ajouter \(b\) à toutes les valeurs ajoute \(b\) à la moyenne ; multiplier toutes les valeurs par \(a\)
+multiplie la moyenne par \(a\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-3278"><h3>Preuve</h3>
+<p>Soient \(x_1\), …, \(x_N\) les valeurs de la série. La nouvelle série est formée des valeurs \(ax_1+b\), …, \(ax_N+b\)
+(il y a \(N\) fois le nombre \(b\)). Sa moyenne est
+<div class="formule">\[\begin{align*}
+\yb&amp;=\dfrac{(ax_1+b)+(ax_2+b)+\dots+(ax_N+b)}{N}=\dfrac{a\,(x_1+x_2+\dots+x_N)+N\,b}{N}\\
+   &amp;=a\times\dfrac{x_1+x_2+\dots+x_N}{N}+\dfrac{N\,b}{N}=a\,\xb+b.
+\end{align*}\]</div></p>
+</section>
+<section class="encadre exemple" id="exemple-2"><h3>Exemple 2<span> : utiliser la linéarité</span></h3>
+<p>Dans l'exemple <a href="#ex-notes">1</a>, le professeur ajoute un point à chaque copie. Quelle est la nouvelle moyenne ?
+Et si, à la place, il ramène les notes sur \(10\) (il les divise toutes par \(2\)) ?</p>
+</section>
+<section class="encadre redaction" id="redaction-3738"><h3>Rédaction</h3>
+<p>D'après la proposition <a href="#prop-linearite">3</a>, avec \(a=1\) et \(b=1\) : la nouvelle moyenne est \(11{,}72+1=12{,}72\).
+Avec \(a=0{,}5\) et \(b=0\) : la moyenne sur \(10\) est \(0{,}5\times11{,}72=5{,}86\). Inutile de refaire tout le calcul.</p>
+</section>
+<section class="encadre proposition" id="prop-ajout"><h3>Proposition 4 <span>(ajout ou suppression d'une valeur)</span></h3>
+<p>Soit une série de \(N\) valeurs, de moyenne \(\xb\), et \(a\) un réel.</p>
+<ul>
+<li>
+<p>Si on <strong>ajoute</strong> la valeur \(a\), la nouvelle moyenne est \(\dfrac{N\xb+a}{N+1}\). Elle <strong>augmente</strong> si \(a&gt;\xb\),
+        <strong>diminue</strong> si \(a&lt;\xb\), et ne change pas si \(a=\xb\).</p>
+</li>
+<li>
+<p>Si \(N\geqslant2\) et si on <strong>supprime</strong> une valeur \(a\) de la série, la nouvelle moyenne est \(\dfrac{N\xb-a}{N-1}\).
+        Elle <strong>augmente</strong> si \(a&lt;\xb\), <strong>diminue</strong> si \(a&gt;\xb\), et ne change pas si \(a=\xb\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-4557"><h3>Preuve</h3>
+<p>D'après la définition <a href="#def-moyenne">2</a>, la somme des \(N\) valeurs est \(N\xb\).</p>
+<ul>
+<li>
+<p>Après l'ajout, la somme vaut \(N\xb+a\) pour \(N+1\) valeurs, d'où la nouvelle moyenne \(\xb'=\dfrac{N\xb+a}{N+1}\). Pour la
+        comparer à \(\xb\), on étudie le signe de la différence :
+        <div class="formule">\[\xb'-\xb=\dfrac{N\xb+a}{N+1}-\dfrac{(N+1)\,\xb}{N+1}=\dfrac{N\xb+a-N\xb-\xb}{N+1}=\dfrac{a-\xb}{N+1}.\]</div>
+        Comme \(N+1&gt;0\), cette différence a le signe de \(a-\xb\) : elle est positive si \(a&gt;\xb\), négative si \(a&lt;\xb\), nulle si \(a=\xb\).</p>
+</li>
+<li>
+<p>Après la suppression, la somme vaut \(N\xb-a\) pour \(N-1\) valeurs. De même,
+        \(\xb''-\xb=\dfrac{N\xb-a-(N-1)\,\xb}{N-1}=\dfrac{\xb-a}{N-1}\), qui a le signe de \(\xb-a\) car \(N-1&gt;0\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="exemple-3"><h3>Exemple 3<span> : un nouvel élève</span></h3>
+<p>Une classe de \(24\) élèves a \(11\) de moyenne à un devoir. Un nouvel élève fait le devoir et obtient \(15\).
+Quelle est la nouvelle moyenne de la classe ?</p>
+</section>
+<section class="encadre redaction" id="redaction-5359"><h3>Rédaction</h3>
+<p>La somme des \(24\) notes est \(24\times11=264\). La nouvelle moyenne est \(\dfrac{264+15}{25}=\dfrac{279}{25}=11{,}16\).
+Elle augmente, car \(15&gt;11\) (proposition <a href="#prop-ajout">4</a>), mais peu : la nouvelle note est « diluée » parmi \(25\).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="ecarttype"><h2 id="ecarttype"><span>2</span> Écart type</h2>
+<p>Deux séries peuvent avoir la même moyenne et pourtant être très différentes : les valeurs peuvent être regroupées
+autour de la moyenne, ou au contraire très dispersées (figure <a href="#fig-dispersion">1</a>). Pour mesurer cette
+<strong>dispersion</strong>, on regarde l'écart entre chaque valeur et la moyenne.</p>
+<section class="encadre definition" id="def-ecarttype"><h3>Définition 5 <span>(écart type)</span></h3>
+<p>Soit une série de \(N\) valeurs \(x_1\), …, \(x_N\), de moyenne \(\xb\). Son <strong>écart type</strong>, noté \(\sigma\) (lettre grecque
+« sigma »), est le nombre
+<div class="formule">\[\sigma=\sqrt{\dfrac{(x_1-\xb)^2+(x_2-\xb)^2+\dots+(x_N-\xb)^2}{N}}.\]</div>
+C'est la racine carrée de la moyenne des carrés des écarts à la moyenne. Pour un tableau d'effectifs, chaque carré
+\((x_i-\xb)^2\) est compté \(n_i\) fois :
+ \(\sigma=\sqrt{\dfrac{n_1(x_1-\xb)^2+\dots+n_p(x_p-\xb)^2}{N}}\).</p>
+</section>
+<section class="encadre exemple" id="ex-ecarttype"><h3>Exemple 4<span> : calculer un écart type à la main</span></h3>
+<p>Calculer la moyenne et l'écart type des séries \(A\) : \(4\pv 7\pv 9\pv 12\pv 13\)  et  \(B\) : \(8\pv 8\pv 9\pv 10\pv 10\).</p>
+</section>
+<section class="encadre redaction" id="redaction-6506"><h3>Rédaction</h3>
+<p>\(\xb_A=\dfrac{4+7+9+12+13}{5}=\dfrac{45}{5}=9\)  et  \(\xb_B=\dfrac{8+8+9+10+10}{5}=\dfrac{45}{5}=9\) : même moyenne.</p>
+<div class="formule">\[\begin{align*}
+\sigma_A&amp;=\sqrt{\dfrac{(4-9)^2+(7-9)^2+(9-9)^2+(12-9)^2+(13-9)^2}{5}}=\sqrt{\dfrac{25+4+0+9+16}{5}}=\sqrt{10{,}8}\approx3{,}29\\
+\sigma_B&amp;=\sqrt{\dfrac{(8-9)^2+(8-9)^2+(9-9)^2+(10-9)^2+(10-9)^2}{5}}=\sqrt{\dfrac{1+1+0+1+1}{5}}=\sqrt{0{,}8}\approx0{,}89
+\end{align*}\]</div>
+<p>L'écart type de \(B\) est bien plus petit : les valeurs de \(B\) sont plus regroupées autour de la moyenne \(9\).</p>
+</section>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-02.svg" width="278" height="94" style="--largeur-figure:278" alt="Séries A et B sur un même axe, moyenne et écarts types" loading="lazy"><figcaption id="fig-dispersion">Figure 1 : Les séries \(A\) et \(B\) ont la même moyenne, mais pas la même dispersion.</figcaption></figure>
+</div>
+<section class="encadre remarque" id="remarque-6767"><h3>Remarque</h3>
+<ul>
+<li>
+<p>L'écart type s'exprime dans la même unité que les valeurs. Plus il est grand, plus les valeurs sont
+        <strong>dispersées</strong> autour de la moyenne ; il est nul quand toutes les valeurs sont égales.</p>
+</li>
+<li>
+<p>Le couple (moyenne ; écart type) résume une série en utilisant <strong>toutes</strong> ses valeurs ; mais il est
+        sensible aux valeurs extrêmes (voir la partie <a href="#mediane">3</a>).</p>
+</li>
+<li>
+<p>En pratique, on calcule l'écart type avec le mode statistique de la calculatrice (\(\sigma x\) ou \(\sigma_n\)),
+        avec un tableur ou avec Python.</p>
+</li>
+</ul>
+</section>
+<section class="encadre methode" id="methode-7384"><h3>Méthode<span> : moyenne et écart type en Python</span></h3>
+<pre><code>from math import sqrt
+
+def moyenne(L):
+    s = 0
+    for x in L:
+        s = s + x
+    return s / len(L)
+
+def ecart_type(L):
+    m = moyenne(L)
+    s = 0
+    for x in L:
+        s = s + (x - m)**2
+    return sqrt(s / len(L))</code></pre>
+<p>La série est donnée par une liste <code>L</code>, par exemple <code>L = [4, 7, 9, 12, 13]</code> ; <code>len(L)</code> est
+l'effectif total \(N\).</p>
+<p><code>moyenne(L)</code> additionne les valeurs une à une dans <code>s</code>, puis divise par \(N\).</p>
+<p><code>ecart_type(L)</code> additionne de même les carrés des écarts à la moyenne, divise par \(N\), puis prend la racine
+carrée (définition <a href="#def-ecarttype">5</a>).</p>
+<p>Ici, <code>moyenne(L)</code> renvoie <code>9.0</code> et <code>ecart_type(L)</code> environ <code>3.29</code>.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="mediane"><h2 id="mediane"><span>3</span> Médiane, quartiles et boîte à moustaches</h2>
+<section class="encadre definition" id="def-ecc"><h3>Définition 6 <span>(effectifs et fréquences cumulés croissants)</span></h3>
+<p>Dans une série rangée par ordre croissant, l'<strong>effectif cumulé croissant</strong> (ECC) d'une valeur est le nombre
+d'individus dont la valeur est <strong>inférieure ou égale</strong> à celle-ci. La <strong>fréquence cumulée croissante</strong> (FCC)
+est le quotient \(\dfrac{\text{ECC}}{N}\).</p>
+</section>
+<section class="encadre definition" id="def-mediane"><h3>Définition 7 <span>(médiane)</span></h3>
+<p>Soit une série de \(N\) valeurs rangées par ordre croissant. Sa <strong>médiane</strong>, notée \(Me\), est :</p>
+<ul>
+<li>
+<p>si \(N\) est <strong>impair</strong>, la valeur de rang \(\dfrac{N+1}{2}\) (celle du milieu) ;</p>
+</li>
+<li>
+<p>si \(N\) est <strong>pair</strong>, la moyenne des valeurs de rangs \(\dfrac{N}{2}\) et \(\dfrac{N}{2}+1\).</p>
+</li>
+</ul>
+<p>Ainsi, au moins la moitié des valeurs sont inférieures ou égales à \(Me\), et au moins la moitié sont supérieures ou égales.</p>
+</section>
+<section class="encadre definition" id="def-quartiles"><h3>Définition 8 <span>(quartiles, écart interquartile)</span></h3>
+<ul>
+<li>
+<p>Le <strong>premier quartile</strong> \(Q_1\) est la plus petite valeur de la série telle qu'au moins \(25\,\%\) des valeurs
+        lui soient inférieures ou égales.</p>
+</li>
+<li>
+<p>Le <strong>troisième quartile</strong> \(Q_3\) est la plus petite valeur de la série telle qu'au moins \(75\,\%\) des valeurs
+        lui soient inférieures ou égales.</p>
+</li>
+<li>
+<p>L'<strong>écart interquartile</strong> est la différence \(Q_3-Q_1\) ; l'<strong>étendue</strong> est la différence entre la plus
+        grande et la plus petite valeur.</p>
+</li>
+</ul>
+</section>
+<section class="encadre methode" id="methode-9627"><h3>Méthode<span> : déterminer la médiane et les quartiles</span></h3>
+<p>On range les valeurs par ordre croissant et on calcule l'effectif total \(N\).</p>
+<ul>
+<li>
+<p><strong>Médiane</strong> : rang \(\dfrac{N+1}{2}\) si \(N\) est impair ; moyenne des rangs \(\dfrac{N}{2}\) et \(\dfrac{N}{2}+1\) si \(N\) est pair.</p>
+</li>
+<li>
+<p><strong>Quartiles</strong> : on calcule \(\dfrac{N}{4}\) et \(\dfrac{3N}{4}\). Le rang de \(Q_1\) est le premier entier
+        <strong>supérieur ou égal</strong> à \(\dfrac{N}{4}\), celui de \(Q_3\) le premier entier supérieur ou égal à \(\dfrac{3N}{4}\).</p>
+</li>
+<li>
+<p>Avec un tableau d'effectifs, la ligne des ECC permet de trouver la valeur qui occupe un rang donné.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-quartiles"><h3>Exemple 5<span> : médiane et quartiles d'un tableau d'effectifs</span></h3>
+<p>Déterminer la médiane, les quartiles et l'écart interquartile des notes de l'exemple <a href="#ex-notes">1</a>.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><strong>Note</strong></th><th scope="col">\(5\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th><th scope="col">\(12\)</th><th scope="col">\(14\)</th><th scope="col">\(15\)</th><th scope="col">\(18\)</th></tr></thead><tbody><tr><th scope="row"><strong>Effectif</strong></th><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(6\)</td><td>\(4\)</td><td>\(3\)</td><td>\(2\)</td></tr>
+<tr><th scope="row"><strong>ECC</strong></th><td>\(2\)</td><td>\(5\)</td><td>\(10\)</td><td>\(16\)</td><td>\(20\)</td><td>\(23\)</td><td>\(25\)</td></tr></tbody></table></div>
+</div>
+</section>
+<section class="encadre redaction" id="redaction-10833"><h3>Rédaction</h3>
+<p>\(N=25\) est impair : la médiane est la \(13\)<sup>e</sup> valeur. Les notes de rang \(11\) à \(16\) valent \(12\) (ECC : \(10\), puis \(16\)),
+donc \(Me=12\).</p>
+<p>\(\dfrac{N}{4}=6{,}25\) : \(Q_1\) est la \(7\)<sup>e</sup> valeur, donc \(Q_1=10\) (rangs \(6\) à \(10\)).
+\(\dfrac{3N}{4}=18{,}75\) : \(Q_3\) est la \(19\)<sup>e</sup> valeur, donc \(Q_3=14\) (rangs \(17\) à \(20\)).
+L'écart interquartile vaut \(Q_3-Q_1=14-10=4\) : la moitié « centrale » des notes tient dans un intervalle de longueur \(4\).</p>
+</section>
+<p><strong>Boîte à moustaches.</strong> On résume une série par cinq nombres : le minimum, \(Q_1\), \(Me\), \(Q_3\) et le maximum.
+Sur un axe gradué, on trace une <strong>boîte</strong> de \(Q_1\) à \(Q_3\), coupée par un trait à la médiane, et deux
+<strong>moustaches</strong> qui vont jusqu'au minimum et au maximum (figure <a href="#fig-boite">2</a>).</p>
+<p>La boîte contient environ la moitié des valeurs, chaque moustache environ un quart.</p>
+<figure class="graphique"><img src="figures/cours-03.svg" width="236" height="74" style="--largeur-figure:236" alt="Boîte à moustaches, avec les cinq indicateurs de l’exemple 5" loading="lazy"><figcaption id="fig-boite">Figure 2 : Boîte à moustaches des notes de l'exemple <a href="#ex-quartiles">5</a>.</figcaption></figure>
+<section class="encadre remarque" id="remarque-11856"><h3>Remarque</h3>
+<p><strong>La médiane est peu sensible aux valeurs extrêmes, contrairement à la moyenne.</strong>
+Pour la série \(7\pv 9\pv 12\pv 14\pv 15\), on a \(Me=12\) et \(\xb=11{,}4\). Si on ajoute la valeur \(100\), la série
+\(7\pv 9\pv 12\pv 14\pv 15\pv 100\) a pour médiane \(\dfrac{12+14}{2}=13\), mais sa moyenne passe à \(\dfrac{157}{6}\approx26{,}2\).
+Ajouter ou supprimer une valeur décale la médiane d'au plus un rang, quelle que soit cette valeur.</p>
+</section>
+<section class="encadre methode" id="methode-12229"><h3>Méthode<span> : comparer deux séries</span></h3>
+<p>On compare d'abord les indicateurs de <strong>position</strong> (moyenne ou médiane), puis ceux de <strong>dispersion</strong>,
+en utilisant un couple d'indicateurs : <strong>(moyenne ; écart type)</strong> ou <strong>(médiane ; écart interquartile)</strong>.
+On conclut par une phrase dans le contexte de l'exercice.</p>
+</section>
+<section class="encadre exemple" id="exemple-6"><h3>Exemple 6<span> : comparer deux classes</span></h3>
+<p>Les boîtes à moustaches ci-contre résument les notes d'un même devoir dans deux classes \(A\) et \(B\).
+Comparer les deux classes.</p>
+<figure class="graphique"><img src="figures/cours-04.svg" width="233" height="67" style="--largeur-figure:233" alt="Boîtes à moustaches des classes A et B" loading="lazy"></figure>
+</section>
+<section class="encadre redaction" id="redaction-12864"><h3>Rédaction</h3>
+<p><strong>Position</strong> : la médiane de \(A\) (\(12\)) est plus grande que celle de \(B\) (\(11\)) : au moins la moitié des élèves
+de \(A\) ont \(12\) ou plus.</p>
+<p><strong>Dispersion</strong> : l'écart interquartile de \(A\) (\(14-10=4\)) est le double de celui de \(B\) (\(12-10=2\)), et l'étendue
+de \(A\) (\(13\)) dépasse celle de \(B\) (\(7\)).</p>
+<p><strong>Conclusion</strong> : la classe \(A\) a de meilleurs résultats, mais la classe \(B\) est plus homogène.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="classes"><h2 id="classes"><span>4</span> Séries regroupées par classes</h2>
+<p>Quand le caractère peut prendre beaucoup de valeurs (une taille, un temps, un salaire…), on regroupe les valeurs
+dans des intervalles.</p>
+<section class="encadre definition" id="def-classes"><h3>Définition 9 <span>(classes)</span></h3>
+<p>On peut regrouper les valeurs d'une série dans des intervalles appelés <strong>classes</strong>, en général de la forme
+\(\Intfo{a}{b}\). Pour une classe \(\Intfo{a}{b}\) :</p>
+<ul>
+<li>
+<p>son <strong>amplitude</strong> est \(b-a\) ;</p>
+</li>
+<li>
+<p>son <strong>centre</strong> est \(\dfrac{a+b}{2}\).</p>
+</li>
+</ul>
+<p>Dans ce chapitre, les classes ont toutes la <strong>même amplitude</strong>.</p>
+</section>
+<section class="encadre definition" id="def-histogramme"><h3>Définition 10 <span>(histogramme)</span></h3>
+<p>Pour une série regroupée en classes de même amplitude, l'<strong>histogramme</strong> est formé de rectangles accolés,
+un par classe : la base de chaque rectangle est la classe (sur l'axe des abscisses), sa hauteur est l'effectif (ou la
+fréquence) de la classe.</p>
+</section>
+<section class="encadre exemple" id="ex-trajet"><h3>Exemple 7<span> : temps de trajet</span></h3>
+<p>On a demandé à \(40\) élèves leur temps de trajet (en minutes) entre leur domicile et le lycée.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><strong>Temps</strong></th><th scope="col">\(\Intfo{0}{10}\)</th><th scope="col">\(\Intfo{10}{20}\)</th><th scope="col">\(\Intfo{20}{30}\)</th><th scope="col">\(\Intfo{30}{40}\)</th></tr></thead><tbody><tr><th scope="row"><strong>Centre</strong></th><td>\(5\)</td><td>\(15\)</td><td>\(25\)</td><td>\(35\)</td></tr>
+<tr><th scope="row"><strong>Effectif</strong></th><td>\(6\)</td><td>\(10\)</td><td>\(16\)</td><td>\(8\)</td></tr></tbody></table></div>
+</div>
+<p>Toutes les classes ont une amplitude de \(10\) minutes. La classe \(\Intfo{20}{30}\) a pour centre
+\(\dfrac{20+30}{2}=25\) : c'est la plus haute barre de l'histogramme.</p>
+<figure class="graphique"><img src="figures/cours-05.svg" width="202" height="139" style="--largeur-figure:202" alt="Histogramme des temps de trajet en minutes" loading="lazy"><figcaption id="fig-histo">Figure 3 : Histogramme des temps de trajet.</figcaption></figure>
+</section>
+<p>Dans un tableau regroupé, on ne connaît plus les valeurs exactes. Pour calculer la moyenne, on utilise la proposition
+suivante.</p>
+<section class="encadre proposition" id="prop-ponderee"><h3>Proposition 11 <span>(moyenne d'une série regroupée : moyenne pondérée)</span></h3>
+<p>On répartit les \(N\) valeurs d'une série en \(p\) groupes (par exemple des classes), d'effectifs \(n_1\), …, \(n_p\) et
+de moyennes respectives \(m_1\), …, \(m_p\). Alors la moyenne de la série est
+<div class="formule">\[\xb=\dfrac{n_1m_1+n_2m_2+\dots+n_pm_p}{N}.\]</div>
+Cas particulier : si la répartition est <strong>uniforme</strong> dans chaque classe, la moyenne de chaque classe est égale à
+son <strong>centre</strong>, et on calcule \(\xb\) en remplaçant \(m_1\), …, \(m_p\) par les centres des classes.</p>
+</section>
+<section class="encadre preuvep" id="preuvep-15692"><h3>Preuve</h3>
+<p>Dans le groupe numéro \(1\), il y a \(n_1\) valeurs de moyenne \(m_1\) : leur somme est donc \(n_1m_1\) (définition <a href="#def-moyenne">2</a>).
+De même pour les autres groupes. La somme de toutes les valeurs de la série est donc \(n_1m_1+n_2m_2+\dots+n_pm_p\), et on la
+divise par l'effectif total \(N\) pour obtenir \(\xb\).</p>
+</section>
+<section class="encadre exemple" id="exemple-8"><h3>Exemple 8<span> : moyenne d'une série regroupée</span></h3>
+<ol>
+<li>
+<p>Calculer le temps de trajet moyen des élèves de l'exemple <a href="#ex-trajet">7</a>, en supposant la répartition
+        uniforme dans chaque classe.</p>
+</li>
+<li>
+<p>Au même devoir, la 2<sup>de</sup> 1 (\(30\) élèves) a \(11\) de moyenne, la 2<sup>de</sup> 2 (\(20\) élèves) a \(13{,}5\).
+        Quelle est la moyenne de l'ensemble des \(50\) élèves ?</p>
+</li>
+</ol>
+</section>
+<section class="encadre redaction" id="redaction-16452"><h3>Rédaction</h3>
+<ol>
+<li>
+<p>La répartition étant uniforme, on utilise les centres des classes (proposition <a href="#prop-ponderee">11</a>) :
+        <div class="formule">\[\xb=\dfrac{6\times5+10\times15+16\times25+8\times35}{40}=\dfrac{860}{40}=21{,}5.\]</div>
+        Le temps de trajet moyen est d'environ \(21{,}5\) minutes.</p>
+</li>
+<li>
+<p>D'après la proposition <a href="#prop-ponderee">11</a> : \(\xb=\dfrac{30\times11+20\times13{,}5}{50}=\dfrac{330+270}{50}=\dfrac{600}{50}=12\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre attention" id="attention-16777"><h3>Attention<span> : une moyenne de moyennes se pondère</span></h3>
+<p>Dans la question 2, la moyenne des \(50\) élèves n'est pas \(\dfrac{11+13{,}5}{2}=12{,}25\) : la 2<sup>de</sup> 1 compte plus
+d'élèves, elle « pèse » plus dans la moyenne.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="medianeclasses"><h2 id="medianeclasses"><span>5</span> Médiane d'une série regroupée par classes</h2>
+<section class="encadre definition" id="def-classemediane"><h3>Définition 12 <span>(classe médiane)</span></h3>
+<p>La <strong>classe médiane</strong> est la classe qui contient la médiane de la série. Pour la trouver, on calcule
+\(N/2\) et on cherche, grâce aux effectifs cumulés croissants, la première classe dont l'ECC atteint ou
+dépasse \(N/2\) (c'est aussi la première classe dont la FCC atteint \(50\,\%\)).</p>
+</section>
+<section class="encadre definition" id="def-polygone"><h3>Définition 13 <span>(polygone des fréquences cumulées croissantes)</span></h3>
+<p>Pour une série regroupée en classes, le <strong>polygone des fréquences cumulées croissantes</strong> relie par des segments
+les points qui ont :</p>
+<ul>
+<li>
+<p>pour abscisse la <strong>borne supérieure</strong> de chaque classe, et pour ordonnée la FCC de cette classe ;</p>
+</li>
+<li>
+<p>en premier, le point d'abscisse la borne inférieure de la première classe, et d'ordonnée \(0\).</p>
+</li>
+</ul>
+<p>On définit de même le polygone des effectifs cumulés croissants.</p>
+</section>
+<p>Tracer des segments revient à supposer que, dans chaque classe, les valeurs sont réparties <strong>uniformément</strong> :
+la FCC augmente alors régulièrement d'une borne à l'autre.</p>
+<section class="encadre exemple" id="ex-medianeclasses"><h3>Exemple 9<span> : classe médiane et estimation de la médiane</span></h3>
+<p>Pour les temps de trajet de l'exemple <a href="#ex-trajet">7</a>, déterminer la classe médiane, tracer le polygone des
+fréquences cumulées croissantes, puis estimer la médiane.</p>
+</section>
+<section class="encadre redaction" id="redaction-18434"><h3>Rédaction</h3>
+<p>On complète le tableau par les ECC et les FCC.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><strong>Temps</strong></th><th scope="col">\(\Intfo{0}{10}\)</th><th scope="col">\(\Intfo{10}{20}\)</th><th scope="col">\(\Intfo{20}{30}\)</th><th scope="col">\(\Intfo{30}{40}\)</th></tr></thead><tbody><tr><th scope="row"><strong>Effectif</strong></th><td>\(6\)</td><td>\(10\)</td><td>\(16\)</td><td>\(8\)</td></tr>
+<tr><th scope="row"><strong>ECC</strong></th><td>\(6\)</td><td>\(16\)</td><td>\(32\)</td><td>\(40\)</td></tr>
+<tr><th scope="row"><strong>FCC</strong></th><td>\(15\,\%\)</td><td>\(40\,\%\)</td><td>\(80\,\%\)</td><td>\(100\,\%\)</td></tr></tbody></table></div>
+</div>
+<p><strong>Classe médiane.</strong> \(\dfrac{N}{2}=20\). L'ECC vaut \(16\) à la fin de la classe \(\Intfo{10}{20}\) et \(32\) à la fin de
+\(\Intfo{20}{30}\) : la \(20\)<sup>e</sup> valeur est dans \(\Intfo{20}{30}\), c'est la classe médiane.</p>
+<p><strong>Polygone.</strong> On place les points \((0\pv 0)\), \((10\pv 15)\), \((20\pv 40)\), \((30\pv 80)\) et \((40\pv 100)\), puis on
+les relie (figure <a href="#fig-polygone">4</a>).</p>
+<figure class="graphique"><img src="figures/cours-06.svg" width="208" height="170" style="--largeur-figure:208" alt="Polygone des fréquences cumulées et lecture à 50 %" loading="lazy"><figcaption id="fig-polygone">Figure 4 : Polygone des FCC ; lecture de la médiane.</figcaption></figure>
+<p><strong>Estimation de la médiane.</strong> La médiane est l'abscisse du point du polygone d'ordonnée \(50\,\%\) : on lit
+\(Me\approx22{,}5\) minutes. Par le calcul : de \(20\) à \(30\) minutes (\(+10\) minutes), la FCC passe de \(40\,\%\) à \(80\,\%\)
+(\(+40\) points). Pour gagner \(10\) points (de \(40\,\%\) à \(50\,\%\)), il faut, par proportionnalité,
+\(10\times\dfrac{10}{40}=2{,}5\) minutes : \(Me\approx20+2{,}5=22{,}5\).
+<strong>Interprétation</strong> : environ la moitié des élèves mettent moins de \(22{,}5\) minutes pour venir au lycée.</p>
+</section>
+<section class="encadre methode" id="methode-19785"><h3>Méthode<span> : estimer la médiane d'une série regroupée</span></h3>
+<ul>
+<li>
+<p>On trouve la classe médiane \(\Intfo{a}{b}\) grâce aux ECC (ou aux FCC).</p>
+</li>
+<li>
+<p>En supposant la répartition uniforme dans cette classe, on estime la médiane :</p>
+<ul>
+<li>
+<p><strong>graphiquement</strong>, en lisant l'abscisse du point du polygone des FCC d'ordonnée \(50\,\%\) ;</p>
+</li>
+<li>
+<p><strong>par le calcul</strong>, par proportionnalité sur la classe médiane, comme ci-dessus.</p>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section class="encadre attention" id="attention-20321"><h3>Attention<span> : le centre de la classe médiane n'est pas la médiane</span></h3>
+<p>Ici, le centre de la classe médiane est \(25\), mais la médiane est estimée à \(22{,}5\). Pour estimer la médiane, on utilise
+le polygone ou la proportionnalité, pas le centre de la classe.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="croisement"><h2 id="croisement"><span>6</span> Croisement de deux variables qualitatives</h2>
+<section class="encadre definition" id="def-tableaucroise"><h3>Définition 14 <span>(tableau croisé d'effectifs)</span></h3>
+<p>Quand on étudie <strong>deux caractères</strong> sur une même population, un <strong>tableau croisé d'effectifs</strong> (ou tableau
+à double entrée) donne le nombre d'individus pour chaque couple de valeurs : les valeurs d'un caractère sont en
+lignes, celles de l'autre en colonnes.</p>
+<p>La ligne et la colonne « Total » sont les <strong>marges</strong> du tableau. L'<strong>effectif marginal</strong> d'une valeur
+d'un caractère est le nombre total d'individus qui ont cette valeur.</p>
+</section>
+<section class="encadre exemple" id="ex-croise"><h3>Exemple 10<span> : lire un tableau croisé</span></h3>
+<p>Dans un lycée, on a demandé à \(250\) élèves s'ils pratiquent un sport en club. Les deux caractères étudiés sont la
+<strong>pratique</strong> d'un sport en club et le <strong>niveau</strong> de classe.</p>
+<p>\(48\) élèves sont à la fois en seconde <strong>et</strong> sportifs. L'effectif marginal des sportifs est \(120\), celui des
+élèves de seconde est \(100\).</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col"><strong>2<sup>de</sup></strong></th><th scope="col"><strong>1<sup>re</sup></strong></th><th scope="col"><strong>T<sup>le</sup></strong></th><th scope="col"><strong>Total</strong></th></tr></thead><tbody><tr><th scope="row"><strong>Sport</strong></th><td>\(48\)</td><td>\(40\)</td><td>\(32\)</td><td><span class="total-croise">\(120\)</span></td></tr>
+<tr><th scope="row"><strong>Pas de sport</strong></th><td>\(52\)</td><td>\(45\)</td><td>\(33\)</td><td><span class="total-croise">\(130\)</span></td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td><span class="total-croise">\(100\)</span></td><td><span class="total-croise">\(85\)</span></td><td><span class="total-croise">\(65\)</span></td><td>\(250\)</td></tr></tbody></table></div>
+<p> En rouge : les effectifs marginaux.</p>
+</section>
+<section class="encadre definition" id="def-frequencemarginale"><h3>Définition 15 <span>(fréquence marginale)</span></h3>
+<p>La <strong>fréquence marginale</strong> d'une valeur \(A\) d'un caractère est le quotient de son effectif marginal par
+l'effectif total :
+<div class="formule">\[f(A)=\dfrac{\text{effectif marginal de }A}{\text{effectif total}}.\]</div></p>
+</section>
+<section class="encadre definition" id="def-frequenceconditionnelle"><h3>Définition 16 <span>(fréquence conditionnelle)</span></h3>
+<p>Soient \(A\) une valeur d'un caractère et \(B\) une valeur de l'autre caractère. La <strong>fréquence conditionnelle</strong>
+de \(A\) parmi \(B\), notée \(f_B(A)\), est la proportion d'individus ayant la valeur \(A\) parmi ceux qui ont la valeur \(B\) :
+<div class="formule">\[f_B(A)=\dfrac{\text{effectif des individus ayant à la fois } A \text{ et } B}{\text{effectif marginal de }B}.\]</div></p>
+</section>
+<section class="encadre exemple" id="exemple-11"><h3>Exemple 11<span> : fréquences marginales et conditionnelles</span></h3>
+<p>Avec le tableau de l'exemple <a href="#ex-croise">10</a> (\(S\) désigne les sportifs, \(T\) les élèves de terminale, « 2de » ceux de seconde), calculer
+la fréquence marginale des sportifs, puis les fréquences conditionnelles \(f_{\text{2de}}(S)\), \(f_T(S)\) et \(f_S(\text{2de})\).</p>
+</section>
+<section class="encadre redaction" id="redaction-23184"><h3>Rédaction</h3>
+<p>Fréquence marginale des sportifs : \(f(S)=\dfrac{120}{250}=0{,}48\), soit \(48\,\%\) des élèves interrogés.</p>
+<p>Parmi les \(100\) élèves de seconde, \(48\) font du sport : \(f_{\text{2de}}(S)=\dfrac{48}{100}=0{,}48\), soit \(48\,\%\).</p>
+<p>Parmi les \(65\) élèves de terminale, \(32\) font du sport : \(f_T(S)=\dfrac{32}{65}\approx0{,}49\), soit environ \(49\,\%\).</p>
+<p>Parmi les \(120\) sportifs, \(48\) sont en seconde : \(f_S(\text{2de})=\dfrac{48}{120}=0{,}4\), soit \(40\,\%\).</p>
+</section>
+<section class="encadre attention" id="attention-23566"><h3>Attention<span> : l'ordre compte</span></h3>
+<p>\(f_{\text{2de}}(S)\) (la part des sportifs parmi les élèves de seconde : \(48\,\%\)) et \(f_S(\text{2de})\) (la part des élèves de seconde
+parmi les sportifs : \(40\,\%\)) sont deux nombres différents. Le dénominateur est toujours l'effectif de la valeur
+qui suit « parmi ».</p>
+</section>
+<section class="encadre methode" id="methode-23865"><h3>Méthode<span> : compléter un tableau croisé</span></h3>
+<p>On utilise les totaux (chaque ligne et chaque colonne s'additionne) et, si besoin, une fréquence conditionnelle :
+d'après la définition <a href="#def-frequenceconditionnelle">16</a>, effectif de « \(A\) et \(B\) » \(=f_B(A)\times\) effectif marginal de \(B\).</p>
+<p><strong>Exemple.</strong> Une médiathèque compte \(160\) adhérents, dont \(90\) femmes ; \(40\,\%\) des femmes et \(30\) hommes empruntent
+des bandes dessinées (\(BD\)). Il y a donc \(0{,}4\times90=36\) femmes qui empruntent des BD, et on complète par soustractions
+et additions :</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col"><strong>BD</strong></th><th scope="col"><strong>Pas de BD</strong></th><th scope="col"><strong>Total</strong></th></tr></thead><tbody><tr><th scope="row"><strong>Femmes</strong></th><td>\(36\)</td><td>\(90-36=54\)</td><td>\(90\)</td></tr>
+<tr><th scope="row"><strong>Hommes</strong></th><td>\(30\)</td><td>\(70-30=40\)</td><td>\(160-90=70\)</td></tr>
+<tr><th scope="row"><strong>Total</strong></th><td>\(36+30=66\)</td><td>\(54+40=94\)</td><td>\(160\)</td></tr></tbody></table></div>
+</div>
+<p>Alors, par exemple, la proportion de femmes parmi les emprunteurs de BD (\(F\) désigne les femmes) est \(f_{\text{BD}}(F)=\dfrac{36}{66}\approx0{,}55\).</p>
+</section>
+<section class="encadre remarque" id="remarque-24877"><h3>Remarque</h3>
+<p>Avec les notations du chapitre 1, si \(E\) est la population, et si on note encore \(A\) et \(B\) les ensembles d'individus
+qui ont les valeurs \(A\) et \(B\) :
+ \(f(A)=\dfrac{\Card(A)}{\Card(E)}\)  et  \(f_B(A)=\dfrac{\Card(A\cap B)}{\Card(B)}\).
+Ces formules reviendront au chapitre 12, en probabilités.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="memo"><h2 id="memo"><span>7</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre"><h3>À retenir</h3><ul class="memo-retenir">
+<li>
+<p>\(\xb=\dfrac{n_1x_1+\dots+n_px_p}{N}\).</p>
+</li>
+<li>
+<p>Valeurs \(\times a\) puis \(+b\) : moyenne \(a\xb+b\).</p>
+</li>
+<li>
+<p>Ajouter \(a&gt;\xb\) fait monter la moyenne.</p>
+</li>
+<li>
+<p>\(\sigma\) : dispersion autour de \(\xb\).</p>
+</li>
+<li>
+<p>\(Me\) : au moins la moitié des valeurs de chaque côté.</p>
+</li>
+<li>
+<p>Rang de \(Q_1\) : premier entier \(\geqslant N/4\) ;<br> rang de \(Q_3\) : premier entier \(\geqslant 3N/4\).</p>
+</li>
+<li>
+<p>Couples (moyenne ; écart type), (médiane ; écart interquartile).</p>
+</li>
+<li>
+<p>Classes : moyenne avec les centres.</p>
+</li>
+<li>
+<p>Médiane estimée : polygone des FCC à \(50\,\%\).</p>
+</li>
+<li>
+<p>\(f_B(A)=\dfrac{\text{effectif de }A\text{ et }B}{\text{effectif de }B}\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs">
+<li>
+<p><strong>Oublier de ranger</strong> les valeurs avant de chercher la médiane.</p>
+</li>
+<li>
+<p><strong>Oublier les effectifs</strong> dans le calcul de la moyenne.</p>
+</li>
+<li>
+<p><strong>Faire la moyenne des moyennes</strong> sans pondérer.</p>
+</li>
+<li>
+<p><strong>Prendre le centre</strong> de la classe médiane pour la médiane.</p>
+</li>
+<li>
+<p><strong>Placer les FCC</strong> au centre des classes au lieu de la borne supérieure.</p>
+</li>
+<li>
+<p><strong>Confondre</strong> \(f_B(A)\) et \(f_A(B)\).</p>
+</li>
+<li>
+<p><strong>Comparer deux séries</strong> avec un seul indicateur.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

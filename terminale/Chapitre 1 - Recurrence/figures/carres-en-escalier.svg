@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170">
+  <defs>
+    <marker id="cote" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 6 3 0 6 2 3Z" fill="#1c4a8c"/>
+    </marker>
+  </defs>
+  <rect x="30" y="46" width="84" height="84" fill="#edf1f6" stroke="#1c4a8c"/>
+  <rect x="30" y="11" width="84" height="28" fill="#f5e9eb" stroke="#961e32"/>
+  <rect x="121" y="46" width="28" height="84" fill="#f5e9eb" stroke="#961e32"/>
+  <rect x="121" y="11" width="28" height="28" fill="#dde9e3" stroke="#196e41"/>
+  <g stroke="#1c4a8c" fill="none" stroke-width=".8" marker-start="url(#cote)" marker-end="url(#cote)">
+    <path d="M20 46v84"/>
+    <path d="M30 140h84"/>
+  </g>
+  <g fill="#1c4a8c" font-family="serif" font-size="15" font-style="italic">
+    <text x="8" y="92">k</text>
+    <text x="68" y="156">k</text>
+  </g>
+  <g fill="#961e32" font-family="serif" font-size="15">
+    <text x="14" y="29">1</text>
+    <text x="132" y="150">1</text>
+  </g>
+</svg>

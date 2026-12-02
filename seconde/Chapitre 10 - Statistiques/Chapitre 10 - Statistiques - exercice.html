@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 10 — Statistiques · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="statistiques.css">
+  <script src="../../commun/theme.js"></script>
+  <script src="statistiques-mathjax.js"></script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 10 · Fiche d’exercices</p><h1>Statistiques</h1></div>
+    <img src="figures/exercices-bandeau.svg" width="90" height="35" style="--largeur-figure:90" alt="Boîte à moustaches au-dessus d’un nuage de points" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre 10 - Statistiques - cours.html" target="_blank" rel="noopener">Voir le cours <span class="renvoi-icone" aria-hidden="true">↗</span></a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire des exercices">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero" aria-hidden="true">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero" aria-hidden="true">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero" aria-hidden="true">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero" aria-hidden="true">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie fil" aria-labelledby="au-fil-du-cours"><h2 id="au-fil-du-cours"><span>1</span> Au fil du cours</h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Petits arrangements avec les notes</h3>
+<p>Neuf amis comparent leurs notes du dernier contrôle :
+<div class="formule">\[7\pv5\pv9\pv13\pv14\pv17\pv12\pv10\pv12.\]</div>
+Ils se demandent s'il est possible de « bricoler » cette série pour faire bouger la
+moyenne ou la médiane... sans trop tricher.</p>
+<ol>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la moyenne de cette série.</p>
+</li>
+<li>
+<p>Modifier deux notes sans changer la moyenne.</p>
+</li>
+<li>
+<p>Modifier une note de telle sorte que la moyenne augmente de \(1\).</p>
+</li>
+<li>
+<p>Supprimer une note de telle sorte que la moyenne augmente, mais le moins possible.</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la médiane de cette série.</p>
+</li>
+<li>
+<p>Peut-on modifier une note de façon à augmenter la médiane de \(1\) ?</p>
+</li>
+<li>
+<p>Peut-on modifier une note de façon à augmenter la médiane de \(2\) ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p><strong>Défi.</strong> Proposer une série de \(8\) notes entières de moyenne \(11\) et de
+  médiane \(10{,}5\).</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Moyenne, écart type (déf. 1 à déf. 5)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#moyenne" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 10 - Statistiques - cours.html#ecarttype" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>On considère les trois séries ci-dessous.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class=""><tbody><tr><td>Série 1 :</td><td>\(5\pv6\pv6\pv7\pv9\pv10\)</td></tr>
+<tr><td>Série 2 :</td><td>\(1\pv1\pv4\pv12\pv12\pv13\)</td></tr>
+<tr><td>Série 3 :</td><td>\(11\pv11\pv13\pv13\pv15\pv16\)</td></tr></tbody></table></div>
+<ol>
+<li>
+<p>Calculer, sans utiliser le module statistique de la calculatrice, la moyenne et
+  l'écart type de la série 1.</p>
+</li>
+<li>
+<p>À l'aide du module statistique de la calculatrice, calculer la moyenne et l'écart
+  type des séries 2 et 3.</p>
+</li>
+<li>
+<p>Comparer la série 1 et la série 2.</p>
+</li>
+<li>
+<p>Comparer la série 1 et la série 3.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<p>On relève les notes suivantes de deux groupes d'une même classe :</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class=""><tbody><tr><td>\(G_1\) :</td><td>\(8\pv11\pv12\pv13\pv16\)</td></tr>
+<tr><td>\(G_2\) :</td><td>\(10\pv11\pv12\pv13\pv14\)</td></tr></tbody></table></div>
+<ol>
+<li>
+<p>Calculer la moyenne des notes obtenues par le groupe 1, puis par le groupe 2.
+  Peut-on ainsi différencier les deux groupes ?</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer l'écart type des notes obtenues dans le groupe 1, puis dans le groupe 2.</p>
+</li>
+<li>
+<p>Comparer alors les résultats des deux groupes.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Dans un questionnaire, on demande aux personnes interrogées une valeur numérique sur leur
+degré de satisfaction : un nombre entier entre \(0\) (pas du tout satisfait) et \(10\)
+(totalement satisfait). On note \(\sigma\) l'écart type de la série des réponses obtenues.
+Pour chaque valeur de \(\sigma\), associer une situation.</p>
+<div class="centre">
+<p><strong>①</strong> \(1\leqslant\sigma\leqslant2\) <strong>②</strong> \(\sigma\geqslant6\) <strong>③</strong> \(\sigma=0\)</p>
+</div>
+<ol>
+<li>
+<p>Les personnes sondées sont unanimement d'accord.</p>
+</li>
+<li>
+<p>Les personnes sondées sont partagées.</p>
+</li>
+<li>
+<p>Les personnes sondées sont globalement d'accord.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> La meilleure série</h3>
+<p>Dans chaque cas, calculer la moyenne et l'écart type de chaque série, puis déterminer la
+« meilleure » série.</p>
+<p>On considère ici que la meilleure série est celle qui a la moyenne la plus grande. Si deux
+séries ont la même moyenne, la meilleure des deux est la moins dispersée autour de la
+moyenne.</p>
+<ol>
+<li>
+<p>\(A\) : \(5\pv7\pv4\pv8\pv4\) \(B\) : \(6\pv7\pv6\pv5\pv5\)</p>
+</li>
+<li>
+<p>\(A\) : \(1\pv10\pv8\pv2\pv5\) \(B\) : \(4\pv5\pv7\pv5\pv5\)</p>
+</li>
+<li>
+<p>\(A\) : \(4\pv5\pv8\pv6\pv7\) \(B\) : \(9\pv5\pv4\pv6\pv6\)</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · questions 1 à 3</summary><div class="indice-contenu"><p>Compare d’abord les moyennes des deux séries. L’écart type sert à départager les séries quand leurs moyennes sont égales.</p><details><summary>Indice 2 · questions 1 à 3</summary><div class="indice-contenu"><p>Chaque série contient cinq valeurs. Compare donc les sommes avant de diviser chacune par 5. Au premier cas, commence par écrire \(5+7+4+8+4\) et \(6+7+6+5+5\).</p><details><summary>Indice 3 · questions 1 à 3</summary><div class="indice-contenu"><p>Si les moyennes coïncident, fais deux colonnes de carrés des écarts à cette même moyenne. Avec cinq valeurs dans chaque série, la plus petite somme de carrés donne le plus petit écart type. Calcule aussi les écarts types demandés en divisant les sommes par 5 avant de prendre la racine carrée.</p></div></details></div></details></div></details></div>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Médiane, quartiles, écart interquartile (déf. 6 à déf. 8)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#mediane" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>Pour chaque série, déterminer les couples (moyenne ; écart type) et (médiane ; écart
+interquartile).</p>
+<ol>
+<li>
+<p>\(0{,}1\pv0{,}2\pv0{,}1\pv0{,}5\pv0{,}1\pv0{,}3\pv0{,}1\pv0{,}5\pv0{,}6\pv0{,}1\)</p>
+</li>
+<li>
+<p>\(10\pv12\pv21\pv12\pv10\pv10\pv12\pv11\pv14\pv12\)</p>
+<p>\(10\pv20\pv21\pv21\pv15\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>On considère la série statistique ci-dessous.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Valeurs</th><th scope="col">\(10\)</th><th scope="col">\(12\)</th><th scope="col">\(14\)</th><th scope="col">\(16\)</th><th scope="col">\(18\)</th><th scope="col">\(19\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(2\)</td><td>\(5\)</td><td>\(11\)</td><td>\(8\)</td><td>\(4\)</td><td>\(6\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Compléter le tableau avec la ligne des effectifs cumulés croissants. En déduire la
+  médiane et les quartiles.</p>
+</li>
+<li>
+<p>Une autre série a pour médiane \(15\) et pour écart interquartile \(10\). Comparer ces
+  deux séries.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Les effectifs cumulés donnent des rangs dans la liste ordonnée. Le dernier cumul donne l’effectif total.</p><details><summary>Indice 2 · question 1</summary><div class="indice-contenu"><p>Le cumul pour 12 vaut \(2+5=7\). Les données de rang 3 à 7 valent donc toutes 12. Pour 14, ajoute l’effectif 11 au cumul 7 et repère les nouveaux rangs couverts.</p><details><summary>Indice 3 · question 1</summary><div class="indice-contenu"><p>Pour les quartiles, repère les rangs \(N/4\) et \(3N/4\) ici entiers. Pour la médiane, \(N\) est pair : identifie les valeurs de rang \(N/2\) et \(N/2+1\) et fais-en la moyenne.</p><details><summary>Indice 4 · question 2</summary><div class="indice-contenu"><p>Compare séparément la position (les médianes) et la dispersion centrale. Pour la première série, la dispersion à comparer à 10 est \(Q_3-Q_1\).</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Pour \(A(2\pv-1)\) et \(B(4\pv3)\), le vecteur \(\vecteur{AB}\) a pour coordonnées :<br>
+  <strong>a)</strong> \(\coordp{2}{4}\) <strong>b)</strong> \(\coordp{6}{2}\) <strong>c)</strong> \(\coordp{-2}{-4}\)</p>
+</li>
+<li>
+<p>Le milieu de \([AB]\), avec \(A(-2\pv5)\) et \(B(4\pv1)\), a pour coordonnées :<br>
+  <strong>a)</strong> \((1\pv3)\) <strong>b)</strong> \((3\pv2)\) <strong>c)</strong> \((2\pv6)\)</p>
+</li>
+<li>
+<p>Les vecteurs \(\vec u\coordp{3}{-1}\) et \(\vec v\coordp{-6}{2}\) :<br>
+  <strong>a)</strong> sont colinéaires <strong>b)</strong> vérifient \(\det(\vec u,\vec v)=0\) <strong>c)</strong> vérifient \(\vec v=-2\vec u\)</p>
+</li>
+<li>
+<p>L'équation \(x^2=2x\) équivaut à :<br>
+  <strong>a)</strong> \(x=2\) <strong>b)</strong> \(x(x-2)=0\) <strong>c)</strong> \(x=0\) ou \(x=2\)</p>
+</li>
+<li>
+<p>Si \(a&lt;b\), alors :<br>
+  <strong>a)</strong> \(a-b&lt;0\) <strong>b)</strong> \(3a&lt;3b\) <strong>c)</strong> \(-a&lt;-b\)</p>
+</li>
+<li>
+<p>\(f\) est une fonction affine avec \(f(0)=4\) et \(f(2)=0\) :<br>
+  <strong>a)</strong> \(f(x)=-2x+4\) <strong>b)</strong> \(f(x)=2x+4\) <strong>c)</strong> \(f\) est positive ou nulle sur \(\Intof{-\infty}{2}\)</p>
+</li>
+<li>
+<p>Dans une classe de \(25\) élèves, \(8\) font de l'allemand. Leur proportion est :<br>
+  <strong>a)</strong> \(32\,\%\) <strong>b)</strong> \(0{,}32\) <strong>c)</strong> \(8\,\%\)</p>
+</li>
+<li>
+<p>Un prix est multiplié par \(1{,}35\). Il a augmenté de :<br>
+  <strong>a)</strong> \(35\,\%\) <strong>b)</strong> \(135\,\%\) <strong>c)</strong> \(0{,}35\,\%\)</p>
+</li>
+<li>
+<p>\(\sqrt{0{,}25}\) est égal à :<br>
+  <strong>a)</strong> \(0{,}5\) <strong>b)</strong> \(0{,}05\) <strong>c)</strong> \(\dfrac12\)</p>
+</li>
+<li>
+<p>Si \(\vecteur{AB}=3\vecteur{AC}\), alors :<br>
+  <strong>a)</strong> les points \(A\), \(B\), \(C\) sont alignés <strong>b)</strong> \(C\) est le milieu de \([AB]\) <strong>c)</strong> \(AB=3AC\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>Le diagramme ci-dessous donne la répartition des notes d'un devoir sur \(10\) de la classe
+de 2<sup>de</sup> A.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-01.svg" width="209" height="122" style="--largeur-figure:209" alt="Diagramme des notes de la seconde A. Effectifs respectifs des notes de 1 à 10 : 0, 1, 1, 3, 7, 6, 4, 3, 2, 1." loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Calculer la moyenne, la médiane, le premier quartile ainsi que le troisième
+  quartile de cette classe.</p>
+</li>
+<li>
+<p>La classe de 2<sup>de</sup> B effectue le même devoir et obtient ces résultats :
+  \(\overline{x}=6\) ; \(Me=6\) ; \(Q_1=3\) et \(Q_3=8\). Laquelle des deux classes semble avoir le
+  niveau le plus homogène ? Justifier.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Lis la note sur l’axe horizontal et son effectif sur l’axe vertical. Prépare un tableau « Note / Effectif / Effectif cumulé ». L’absence de barre au-dessus de 1 correspond à un effectif nul.</p><details><summary>Indice 2 · question 1</summary><div class="indice-contenu"><p>Pour la moyenne, une barre de hauteur 7 au-dessus de 5 contribue pour \(7\times5\) à la somme pondérée. Utilise le dernier cumul comme effectif total, puis repère dans les cumuls les rangs nécessaires à la médiane et aux quartiles.</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Pour comparer l’homogénéité de la moitié centrale des notes, calcule \(Q_3-Q_1\) pour chaque classe. Pour la classe B, le calcul est \(8-3\).</p></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>On compare les résultats de trois classes de Seconde à une évaluation. On résume les
+résultats obtenus à l'aide du tableau ci-dessous.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Min</th><th scope="col">\(Q_1\)</th><th scope="col">\(Me\)</th><th scope="col">\(Q_3\)</th><th scope="col">Max</th></tr></thead><tbody><tr><td>2<sup>de</sup> A</td><td>\(3\)</td><td>\(8\)</td><td>\(11\)</td><td>\(13\)</td><td>\(15\)</td></tr>
+<tr><td>2<sup>de</sup> B</td><td>\(5\)</td><td>\(7\)</td><td>\(10\)</td><td>\(11\)</td><td>\(20\)</td></tr>
+<tr><td>2<sup>de</sup> C</td><td>\(4\)</td><td>\(6\)</td><td>\(9\)</td><td>\(12\)</td><td>\(16\)</td></tr></tbody></table></div>
+</div>
+<p>Indiquer pour quelle(s) classe(s) chacune des affirmations suivantes est vraie.</p>
+<ol>
+<li>
+<p>La moitié des notes ne dépasse pas \(11\).</p>
+</li>
+<li>
+<p>Un élève sur quatre a moins de \(6\).</p>
+</li>
+<li>
+<p>\(75\,\%\) des élèves ont au moins \(8\).</p>
+</li>
+<li>
+<p>Le meilleur élève a une note au moins deux fois supérieure à la moitié des élèves
+  de la classe.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Séries regroupées par classes (déf. 9 à déf. 13)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#classes" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 10 - Statistiques - cours.html#medianeclasses" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>On a regroupé dans le tableau ci-dessous le nombre, noté \(N\), de messages envoyés par des
+élèves de Seconde sur un réseau social en une journée.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">\(N\)</th><th scope="col">Effectifs</th></tr></thead><tbody><tr><td>\([0\pv30[\)</td><td>\(3\)</td></tr>
+<tr><td>\([30\pv60[\)</td><td>\(6\)</td></tr>
+<tr><td>\([60\pv90[\)</td><td>\(9\)</td></tr>
+<tr><td>\([90\pv120[\)</td><td>\(7\)</td></tr>
+<tr><td>\([120\pv150[\)</td><td>\(5\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter le tableau par les colonnes <em>Effectifs cumulés croissants
+  (ECC)</em>, <em>Fréquences (en %)</em> et <em>Fréquences cumulées croissantes (FCC)</em>. Les
+  fréquences seront arrondies au dixième.</p>
+</li>
+<li>
+<p>Déterminer la classe médiane de cette série.</p>
+</li>
+<li>
+<p>Construire le polygone des fréquences cumulées croissantes.</p>
+</li>
+<li>
+<p>Déterminer graphiquement la médiane de cette série statistique. Interpréter le
+  résultat.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Le cumul s’obtient en ajoutant successivement les effectifs. Utilise l’effectif total comme dénominateur pour calculer chaque fréquence et chaque fréquence cumulée.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Le total est \(3+6+9+7+5\). Dans la colonne des ECC, repère la première classe dont le cumul atteint ou dépasse la moitié de ce total.</p><details><summary>Indice 3 · question 3</summary><div class="indice-contenu"><p>Pars de \((0\pv0)\), puis place chaque FCC en ordonnée à la borne supérieure de sa classe. Par exemple, la première FCC se place à l’abscisse 30. Relie les points dans leur ordre.</p><details><summary>Indice 4 · question 4</summary><div class="indice-contenu"><p>Trace l’horizontale d’ordonnée \(50\,\%\) jusqu’au polygone. Descends ensuite verticalement vers l’axe des abscisses et interprète la valeur lue en nombre de messages.</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> Vrai ou faux ?</h3>
+<p>Le tableau ci-dessous donne les résultats, en minutes, des \(80\) participants à une course
+à pied.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Temps (en min)</th><th scope="col">Effectifs</th></tr></thead><tbody><tr><td>\([30\pv35[\)</td><td>\(4\)</td></tr>
+<tr><td>\([35\pv40[\)</td><td>\(25\)</td></tr>
+<tr><td>\([40\pv45[\)</td><td>\(17\)</td></tr>
+<tr><td>\([45\pv50[\)</td><td>\(18\)</td></tr>
+<tr><td>\([50\pv55[\)</td><td>\(11\)</td></tr>
+<tr><td>\([55\pv60[\)</td><td>\(3\)</td></tr>
+<tr><td>\([60\pv65[\)</td><td>\(2\)</td></tr></tbody></table></div>
+</div>
+<p>Pour chaque affirmation suivante, préciser si elle est vraie ou fausse en justifiant.</p>
+<ol>
+<li>
+<p>Le centre de la classe \([35\pv40[\) est \(37{,}5\).</p>
+</li>
+<li>
+<p>L'amplitude de la classe \([35\pv40[\) est \(4\).</p>
+</li>
+<li>
+<p>Une valeur approchée du temps moyen de cette série est \(44\) min.</p>
+</li>
+<li>
+<p>Environ \(36\,\%\) des participants ont mis moins de \(40\) min pour effectuer cette
+  course.</p>
+</li>
+<li>
+<p>La classe médiane est \([45\pv50[\).</p>
+</li>
+<li>
+<p>Pour déterminer une valeur approchée de la médiane, on prend le centre de la classe
+  médiane.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+<p>L'histogramme suivant donne la répartition des employés d'une start-up selon leur âge.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-02.svg" width="218" height="189" style="--largeur-figure:218" alt="Histogramme des âges. Les classes de quatre ans commencent à 20, 24, 28, 32 et 36 ans. Les hauteurs des rectangles sont 12, 28, 18, 45 et 17." loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter le tableau ci-dessous. On arrondira les fréquences au
+  dixième.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Âges</th><th scope="col">Centre<br>des classes</th><th scope="col">Effectifs</th><th scope="col">Fréquences<br>(en %)</th></tr></thead><tbody><tr><td>\([20\pv24[\)</td><td></td><td></td><td></td></tr>
+<tr><td>\([24\pv28[\)</td><td></td><td></td><td></td></tr>
+<tr><td>\([28\pv32[\)</td><td></td><td></td><td></td></tr>
+<tr><td>\([32\pv36[\)</td><td></td><td></td><td></td></tr>
+<tr><td>\([36\pv40[\)</td><td></td><td></td><td></td></tr></tbody></table></div>
+</div>
+<p>On suppose que la répartition est uniforme dans chaque classe.</p>
+</li>
+<li>
+<p>Déterminer l'âge moyen des employés de cette entreprise.</p>
+</li>
+<li>
+<p>Déterminer le pourcentage des employés ayant moins de \(28\) ans.</p>
+</li>
+<li>
+<p>Déterminer la classe médiane de cette série.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Les classes ont toutes une largeur de 4 ans. Lis leurs effectifs à la hauteur des rectangles. Le centre de la première classe se calcule par \((20+24)/2\). Pour chaque fréquence, divise par l’effectif total.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Pour estimer la moyenne, représente chaque employé par le centre de sa classe. Multiplie chaque centre par l’effectif de sa classe, additionne les produits, puis divise par l’effectif total.</p><details><summary>Indice 3 · question 3</summary><div class="indice-contenu"><p>Moins de 28 ans correspond aux classes \([20\pv24[\) et \([24\pv28[\) entières. Rapporte leur effectif cumulé à l’effectif total avant d’exprimer le résultat en pourcentage.</p><details><summary>Indice 4 · question 4</summary><div class="indice-contenu"><p>Cumule les effectifs dans l’ordre des âges. Repère la première classe où le cumul atteint ou dépasse la moitié de l’effectif total.</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> Exercice guidé</h3>
+<p>Un professeur compare les résultats de ses deux classes de Seconde. Les résultats obtenus
+pour le premier trimestre sont résumés ci-dessous.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class=""><tbody><tr><td>2<sup>de</sup> A :</td><td>\(\overline{x}=10{,}6\) ; \(\sigma=6\) ; \(Me=10\) ; \(Q_3-Q_1=11\)</td></tr>
+<tr><td>2<sup>de</sup> B :</td><td>\(\overline{x}=10{,}4\) ; \(\sigma=3\) ; \(Me=9{,}5\) ; \(Q_3-Q_1=8\)</td></tr></tbody></table></div>
+<p>En comparant ces indicateurs, ce professeur explique à la Seconde A qu'il n'est pas
+satisfait. Quels peuvent être ses motifs d'insatisfaction ?</p>
+<p><em>Piste : on commence par comparer les indicateurs de position des deux séries, puis
+ceux de dispersion.</em></p>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Dans un repère orthonormé, \(A(-1\pv2)\) et \(B(2\pv-2)\). Alors \(AB\) est égal à :<br>
+  <strong>a)</strong> \(5\) <strong>b)</strong> \(7\) <strong>c)</strong> \(\sqrt{9+16}\)</p>
+</li>
+<li>
+<p>\(A(0\pv0)\), \(B(3\pv1)\), \(C(4\pv3)\), et \(ABCD\) est un parallélogramme. Alors \(D\) a pour coordonnées :<br>
+  <strong>a)</strong> \((1\pv2)\) <strong>b)</strong> \((7\pv4)\) <strong>c)</strong> \((-1\pv-2)\)</p>
+</li>
+<li>
+<p>Pour \(A(0\pv1)\), \(B(1\pv3)\) et \(C(2\pv5)\) :<br>
+  <strong>a)</strong> \(A\), \(B\), \(C\) sont alignés <strong>b)</strong> \(\det\big(\vecteur{AB},\vecteur{AC}\big)=0\) <strong>c)</strong> \(C\) est sur la droite d'équation \(y=2x+1\)</p>
+</li>
+<li>
+<p>\((2-x)(x+4)\) est strictement positif pour :<br>
+  <strong>a)</strong> \(x\in\Intoo{-4}{2}\) <strong>b)</strong> \(x\in\Intoo{-\infty}{-4}\) <strong>c)</strong> \(x\in\Intoo{2}{+\infty}\)</p>
+</li>
+<li>
+<p>L'inéquation \(-2x+1\leqslant5\) équivaut à :<br>
+  <strong>a)</strong> \(x\geqslant-2\) <strong>b)</strong> \(x\leqslant-2\) <strong>c)</strong> \(x\geqslant2\)</p>
+</li>
+<li>
+<p>La droite de coefficient directeur \(-1\) qui passe par \((2\pv3)\) :<br>
+  <strong>a)</strong> a pour équation \(y=-x+5\) <strong>b)</strong> a pour équation \(y=-x+3\) <strong>c)</strong> passe par le point \((5\pv0)\)</p>
+</li>
+<li>
+<p>\(g\) est croissante sur \(\Intff{0}{10}\), avec \(g(2)=7\). Alors :<br>
+  <strong>a)</strong> \(g(5)\geqslant7\) <strong>b)</strong> \(g(1)\leqslant7\) <strong>c)</strong> \(g(0)\) est le minimum de \(g\) sur \(\Intff{0}{10}\)</p>
+</li>
+<li>
+<p>\(\dfrac{10^{-2}\times10^5}{10^2}\) est égal à :<br>
+  <strong>a)</strong> \(10\) <strong>b)</strong> \(10^{-20}\) <strong>c)</strong> \(10^1\)</p>
+</li>
+<li>
+<p>\(45\,\%\) des \(400\) élèves d'un lycée sont des garçons, et \(20\,\%\) des garçons sont internes. Le nombre de garçons internes est :<br>
+  <strong>a)</strong> \(36\) <strong>b)</strong> \(80\) <strong>c)</strong> \(400\times0{,}45\times0{,}2\)</p>
+</li>
+<li>
+<p>Pour la série \(3\) ; \(5\) ; \(5\) ; \(8\) ; \(9\) :<br>
+  <strong>a)</strong> la médiane est \(5\) <strong>b)</strong> la moyenne est \(6\) <strong>c)</strong> l'étendue est \(6\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Croisement de deux variables qualitatives (déf. 14 à déf. 16)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#croisement" target="_blank" rel="noopener">Partie 6<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+<p>On interroge \(200\) personnes pour savoir si elles préfèrent lire ou regarder un film. Voici
+le tableau des effectifs que l'on obtient :</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Lire</th><th scope="col">Regarder un film</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Femmes</th><td>\(62\)</td><td></td><td></td></tr>
+<tr><th scope="row">Hommes</th><td></td><td></td><td>\(85\)</td></tr>
+<tr><th scope="row">Total</th><td></td><td>\(105\)</td><td></td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter le tableau.</p>
+</li>
+<li>
+<p>Calculer la fréquence marginale des personnes préférant lire.</p>
+</li>
+<li>
+<p>Calculer la fréquence conditionnelle des hommes parmi les personnes préférant
+  regarder un film.</p>
+</li>
+<li>
+<p>Au moins \(55\,\%\) des femmes préfèrent lire. Est-ce vrai ?</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Inscris 200 dans la case « Total / Total ». Tu peux ensuite calculer le total « Femmes » à partir du total « Hommes » et retrouver le total « Lire » à partir du total « Regarder un film ». Complète chaque ligne ou colonne dès qu’il n’y manque qu’une case.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>La fréquence marginale considérée porte sur les 200 personnes interrogées. Pour le numérateur, utilise la case « Total » de la colonne « Lire ».</p><details><summary>Indice 3 · question 3</summary><div class="indice-contenu"><p>« Parmi les personnes préférant regarder un film » indique le groupe de référence. Prends pour dénominateur le total de cette colonne et pour numérateur son intersection avec la ligne « Hommes ».</p><details><summary>Indice 4 · question 4</summary><div class="indice-contenu"><p>Le groupe de référence devient celui des femmes. Compare \(62\) divisé par le total de la ligne « Femmes » avec \(0{,}55\).</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+<p>Le tableau ci-dessous donne la répartition des \(200\) employés d'une entreprise.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Femmes</th><th scope="col">Hommes</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Cadres</th><td></td><td>\(27\)</td><td>\(60\)</td></tr>
+<tr><th scope="row">Techniciens</th><td>\(87\)</td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td>\(200\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Préciser les deux caractères étudiés.</p>
+</li>
+<li>
+<p>Recopier et compléter le tableau.</p>
+</li>
+<li>
+<p>Donner le nombre de femmes cadres dans cette entreprise.</p>
+</li>
+<li>
+<p>Donner le nombre d'hommes dans cette entreprise.</p>
+</li>
+<li>
+<p>Préciser la fréquence marginale des cadres, puis la fréquence marginale des femmes
+  dans cette entreprise.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+<p>Le tableau ci-dessous donne la répartition des \(895\) élèves d'un lycée suivant leur niveau
+de classe et leur régime : externe (E) ou demi-pensionnaire (DP).</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">2<sup>de</sup></th><th scope="col">1<sup>re</sup></th><th scope="col">Terminale</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">E</th><td>\(50\)</td><td></td><td>\(85\)</td><td>\(195\)</td></tr>
+<tr><td>DP</td><td>\(285\)</td><td>\(220\)</td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td>\(280\)</td><td></td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter le tableau.</p>
+<p>Dans la suite de l'exercice, les fréquences seront données sous forme de fraction
+  irréductible.</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la fréquence marginale des élèves externes.</p>
+</li>
+<li>
+<p>En déduire la fréquence marginale des élèves demi-pensionnaires.</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la fréquence conditionnelle des élèves de Seconde parmi les
+    demi-pensionnaires.</p>
+</li>
+<li>
+<p>Le proviseur du lycée affirme que près de \(60\,\%\) des élèves
+    demi-pensionnaires sont en Première ou en Terminale. Cette affirmation est-elle
+    exacte ? Justifier.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> Vrai ou faux ?</h3>
+<p>Le diagramme ci-dessous donne les résultats d'une étude organisée par un organisme de santé
+sur le lien entre une maladie respiratoire et le tabagisme.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-03.svg" width="165" height="151" style="--largeur-figure:165" alt="Fumeurs : 75 malades et 15 non malades. Non-fumeurs : 32 malades et 103 non malades." loading="lazy"></figure>
+</div>
+<p>Pour chaque affirmation suivante, indiquer si elle est vraie ou fausse en justifiant.</p>
+<ol>
+<li>
+<p>Les deux caractères étudiés sont « fumeur » et « non-fumeur ».</p>
+</li>
+<li>
+<p>L'étude porte sur \(225\) personnes.</p>
+</li>
+<li>
+<p>La fréquence marginale des fumeurs est de \(40\,\%\).</p>
+</li>
+<li>
+<p>La fréquence conditionnelle des malades parmi les fumeurs est de plus de \(85\,\%\).</p>
+</li>
+<li>
+<p>Au moins \(70\,\%\) des malades sont non-fumeurs.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<p>Une usine utilise deux machines \(A\) et \(B\) pour fabriquer des pièces. La machine \(A\)
+assure \(40\,\%\) de la production et la machine \(B\) en assure le reste.</p>
+<p>Une étude effectuée sur \(800\) pièces produites par l'usine a donné les résultats suivants :</p>
+<ul>
+<li>
+<p>\(10\,\%\) des pièces issues de la machine \(A\) ont un défaut ;</p>
+</li>
+<li>
+<p>\(5\,\%\) des pièces issues de la machine \(B\) ont un défaut.</p>
+</li>
+</ul>
+<p>On note \(D\) l'ensemble des pièces présentant un défaut et \(\overline{D}\) l'ensemble des
+pièces sans défaut.</p>
+<ol>
+<li>
+<p>Donner la fréquence marginale des pièces fabriquées par la machine \(B\).</p>
+</li>
+<li>
+<p>Donner les fréquences conditionnelles \(f_A(D)\) et \(f_B(D)\).</p>
+</li>
+<li>
+<p>Recopier et compléter le tableau d'effectifs ci-dessous.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">\(D\)</th><th scope="col">\(\overline{D}\)</th><th scope="col">Total</th></tr></thead><tbody><tr><td>\(A\)</td><td></td><td></td><td></td></tr>
+<tr><td>\(B\)</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td>\(800\)</td></tr></tbody></table></div>
+</div>
+</li>
+<li>
+<p>Le directeur de l'usine affirme que, parmi les pièces présentant un défaut, plus de
+  \(60\,\%\) proviennent de la machine \(A\). Le directeur a-t-il raison ? Justifier.</p>
+</li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Toute pièce vient soit de A, soit de B. Complète à \(100\,\%\) la fréquence marginale de A.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Dans \(f_A(D)\), l’indice A précise que l’on se place parmi les pièces de la machine A. Repère dans l’énoncé le pourcentage correspondant, puis fais de même avec B.</p><details><summary>Indice 3 · question 3</summary><div class="indice-contenu"><p>Calcule d’abord les effectifs totaux des lignes A et B à partir des 800 pièces. Applique ensuite le taux de défaut propre à chaque ligne à son effectif, puis complète les cases par différence ou par addition.</p><details><summary>Indice 4 · question 4</summary><div class="indice-contenu"><p>Le dénominateur est maintenant le total de la colonne \(D\). Divise l’effectif de la case \(A\) et \(D\) par ce total, puis compare le quotient à \(0{,}60\).</p></div></details></div></details></div></details></div></details></div>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+<p>Le diagramme ci-dessous donne les résultats des élèves reçus au baccalauréat dans un lycée
+général et technologique selon leur filière et leur mention à l'examen.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-04.svg" width="221" height="153" style="--largeur-figure:221" alt="Effectifs par mention, filière générale puis technologique. Sans mention : 130 et 60. Assez bien : 70 et 36. Bien : 32 et 23. Très bien : 18 et 6." loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Calculer le nombre d'élèves reçus au baccalauréat dans ce lycée.</p>
+</li>
+<li>
+<p>Calculer la fréquence marginale des élèves reçus au baccalauréat en filière
+  générale.</p>
+</li>
+<li>
+<p>Calculer la fréquence marginale des mentions Bien parmi les élèves reçus au
+  baccalauréat.</p>
+</li>
+<li>
+<p>Construire un tableau croisé d'effectifs décrivant la répartition des élèves reçus
+  au baccalauréat selon ces deux caractères.</p>
+</li>
+<li>
+<p>Calculer la fréquence conditionnelle des élèves de la filière technologique parmi
+  les élèves ayant obtenu une mention.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie autonomie" aria-labelledby="autonomie"><h2 id="autonomie"><span>2</span> Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Moyenne, écart type (déf. 1 à déf. 5)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#moyenne" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 10 - Statistiques - cours.html#ecarttype" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Calcul mental</h3>
+<p>Sur la carte d'un restaurant figurent \(10\) desserts répartis selon quatre prix.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Prix (en €)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th><th scope="col">\(8\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(3\)</td><td>\(4\)</td><td>\(2\)</td><td>\(1\)</td></tr></tbody></table></div>
+</div>
+<p>Calculer mentalement le prix moyen d'un dessert.</p>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Moyenne pondérée</h3>
+<p>Le tableau ci-dessous donne la répartition des salaires annuels, exprimés en milliers
+d'euros, dans une entreprise.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Salaire</th><th scope="col">\(15\)</th><th scope="col">\(17\)</th><th scope="col">\(20\)</th><th scope="col">\(24\)</th><th scope="col">\(36\)</th><th scope="col">\(42\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(4\)</td><td>\(6\)</td><td>\(10\)</td><td>\(14\)</td><td>\(5\)</td><td>\(1\)</td></tr></tbody></table></div>
+</div>
+<p>Calculer le salaire annuel moyen dans l'entreprise.</p>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Avec des fréquences</h3>
+<p>Déterminer la moyenne de cette série.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Valeur</th><th scope="col">\(54\)</th><th scope="col">\(59\)</th><th scope="col">\(68\)</th><th scope="col">\(88\)</th></tr></thead><tbody><tr><th scope="row">Fréquence</th><td>\(0{,}17\)</td><td>\(0{,}19\)</td><td>\(0{,}48\)</td><td>\(0{,}16\)</td></tr></tbody></table></div>
+</div>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Avec des pourcentages</h3>
+<p>Dans une ville, \(20\,\%\) des familles ont un enfant, \(40\,\%\) ont deux enfants, \(25\,\%\)
+ont trois enfants, \(10\,\%\) ont quatre enfants et \(5\,\%\) ont cinq enfants.</p>
+<p>Calculer le nombre moyen d'enfants par famille.</p>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Linéarité, calcul mental</h3>
+<p>La série suivante a pour moyenne \(82{,}8\) :
+<div class="formule">\[71\pv80\pv83\pv88\pv92.\]</div>
+Calculer mentalement la moyenne de chaque série.</p>
+<ol>
+<li>
+<p>\(171\pv180\pv183\pv188\pv192\)</p>
+</li>
+<li>
+<p>\(7\,100\pv8\,000\pv8\,300\pv8\,800\pv9\,200\)</p>
+</li>
+<li>
+<p>\(713\pv803\pv833\pv883\pv923\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Mathieu a-t-il raison ?</h3>
+<p>On considère la série suivante :
+<div class="formule">\[10\pv14\pv14\pv11\pv11\pv3\pv11\pv10\pv21\pv10.\]</div></p>
+<ol>
+<li>
+<p>Calculer la moyenne \(\overline{x}\) de cette série.</p>
+</li>
+<li>
+<p>Mathieu affirme : « Si on retranche \(\overline{x}\) à chaque valeur de la série, la
+  moyenne reste inchangée. » Mathieu a-t-il raison ? Justifier.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Des pommes</h3>
+<p>Morgane a neuf pommiers dans son jardin. L'été dernier, elle a relevé la masse (en
+kilogramme) de pommes sur chaque arbre :
+<div class="formule">\[9{,}7\pv11{,}2\pv12{,}4\pv13{,}9\pv15\pv14{,}7\pv16{,}1\pv17{,}1\pv14{,}1.\]</div></p>
+<ol>
+<li>
+<p>Calculer la masse moyenne de pommes sur un arbre.</p>
+</li>
+<li>
+<p>Cette année, la production de chaque arbre a augmenté de \(50\,\%\). Calculer la
+  masse moyenne de pommes sur un arbre cette année.</p>
+</li>
+<li>
+<p>Morgane a lu que la production de chaque arbre augmente encore de \(20\) kg l'année
+  suivante. Quelle masse moyenne de pommes sur un arbre peut-elle prévoir l'an prochain ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Écart type, calcul mental</h3>
+<p>Calculer mentalement la moyenne puis l'écart type de cette série.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Valeur</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th><th scope="col">\(7\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(4\)</td><td>\(3\)</td><td>\(2\)</td><td>\(1\)</td></tr></tbody></table></div>
+</div>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Sans calcul ou presque</h3>
+<p>Dans chaque cas, calculer la moyenne et l'écart type de la série.</p>
+<ol>
+<li>
+<p>La série comporte \(40\) termes égaux à \(15\).</p>
+</li>
+<li>
+<p>La série comporte \(20\) termes égaux à \(10\) et \(20\) termes égaux à \(20\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Handball</h3>
+<p>Nikola note le nombre de buts qu'il marque par match dans son équipe de handball.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Buts</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th><th scope="col">\(7\)</th><th scope="col">\(8\)</th><th scope="col">\(9\)</th><th scope="col">\(10\)</th></tr></thead><tbody><tr><th scope="row">Matchs</th><td>\(1\)</td><td>\(2\)</td><td>\(7\)</td><td>\(10\)</td><td>\(8\)</td><td>\(6\)</td><td>\(4\)</td><td>\(2\)</td></tr></tbody></table></div>
+</div>
+<p>Déterminer, en appliquant les formules du cours, la moyenne et l'écart type de cette série.
+<em>Arrondir au dixième si besoin.</em></p>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Deux étés</h3>
+<p>Corentin relève pendant \(14\) jours la température à \(10\) h du matin dans son jardin.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Temp. (en °C)</th><th scope="col">\(18\)</th><th scope="col">\(19\)</th><th scope="col">\(20\)</th><th scope="col">\(21\)</th><th scope="col">\(23\)</th><th scope="col">\(25\)</th><th scope="col">\(27\)</th></tr></thead><tbody><tr><th scope="row">Jours</th><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(5\)</td><td>\(3\)</td><td>\(2\)</td><td>\(1\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Calculer la température moyenne à \(10\) h du matin sur cette période.</p>
+</li>
+<li>
+<p>Il compare son relevé à celui de l'année précédente sur la même période.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Temp. (en °C)</th><th scope="col">\(10\)</th><th scope="col">\(12\)</th><th scope="col">\(20\)</th><th scope="col">\(22\)</th><th scope="col">\(24\)</th><th scope="col">\(25\)</th><th scope="col">\(30\)</th></tr></thead><tbody><tr><th scope="row">Jours</th><td>\(1\)</td><td>\(1\)</td><td>\(2\)</td><td>\(2\)</td><td>\(3\)</td><td>\(4\)</td><td>\(1\)</td></tr></tbody></table></div>
+</div>
+<ol type="a" class="sous-questions">
+<li>
+<p>Vérifier que la température moyenne des deux séries est la même.</p>
+</li>
+<li>
+<p>Déterminer l'écart type de chaque série et commenter. <em>Arrondir au
+    dixième.</em></p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Python</h3>
+<p>On veut que la fonction ci-dessous renvoie la moyenne de la liste <code>serie</code>.
+(<code>len(serie)</code> donne le nombre de termes de la liste et
+<code>serie[i]</code> son terme de rang <code>i</code>, en
+commençant au rang \(0\).)</p>
+<div class="centre">
+<pre><code>def moyenne(serie):
+    N = ...
+    T = 0
+    for i in range(N):
+        T = T + ...
+    m = ...
+    return m</code></pre>
+</div>
+<ol>
+<li>
+<p>Compléter les pointillés.</p>
+</li>
+<li>
+<p>Que renvoie l'appel suivant ?</p>
+<p><code>moyenne([8, 6, 5, 8, 9, 3, 10, 5,</code></p>
+<p><code>         7, 1, 7, 9, 4, 5, 6])</code></p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Ajouter une constante</h3>
+<p>On considère une série statistique de moyenne \(\overline{x}\) et d'écart type \(\sigma\). Si
+on augmente toutes les valeurs de la série de \(a&gt;0\), que dire de la moyenne et de l'écart
+type de cette nouvelle série statistique ?</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Médiane, quartiles, écart interquartile (déf. 6 à déf. 8)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#mediane" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Calcul mental</h3>
+<p>Voici les notes obtenues par des élèves lors d'un test sur \(100\) :</p>
+<div class="centre">
+<p>\(15\pv36\pv44\pv46\pv54\pv54\pv55\pv56\)<br>
+\(62\pv64\pv73\pv74\pv74\pv83\pv85\pv95\)</p>
+</div>
+<p>Déterminer mentalement la médiane, puis les quartiles.</p>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Avec les effectifs cumulés</h3>
+<p>Dans chaque cas, déterminer la médiane, le premier quartile et le troisième quartile de la
+série.</p>
+<div class="centre">
+<p><strong>a)</strong> </p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Valeur</th><th scope="col">\(2\)</th><th scope="col">\(4\)</th><th scope="col">\(6\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(7\)</td><td>\(10\)</td><td>\(4\)</td><td>\(5\)</td><td>\(4\)</td></tr></tbody></table></div>
+<p><strong>b)</strong> </p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Valeur</th><th scope="col">\(3\)</th><th scope="col">\(5\)</th><th scope="col">\(11\)</th><th scope="col">\(17\)</th><th scope="col">\(19\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(5\)</td><td>\(10\)</td><td>\(9\)</td><td>\(4\)</td><td>\(3\)</td></tr></tbody></table></div>
+</div>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Des magazines</h3>
+<p>Leïla a relevé le nombre de magazines publicitaires reçus par jour dans sa boîte aux
+lettres, sur une période de deux semaines. Elle a obtenu cette série :
+<div class="formule">\[5\pv1\pv3\pv7\pv5\pv5\pv4\pv0\pv1\pv4\pv6\pv3\pv2\pv10.\]</div></p>
+<ol>
+<li>
+<p>Déterminer la médiane et les quartiles.</p>
+</li>
+<li>
+<p>Le dernier jour, Leïla a en fait reçu \(7\) magazines et non \(10\). Cela
+  entraîne-t-il des modifications sur les résultats précédents ? Sur la moyenne ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Des voitures</h3>
+<p>Dans une ville des États-Unis, le nombre de véhicules par foyer est réparti de la façon
+suivante :</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Véhicules</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th></tr></thead><tbody><tr><th scope="row">Foyers</th><td>\(267\)</td><td>\(3\,402\)</td><td>\(19\,203\)</td><td>\(20\,471\)</td><td>\(1\,657\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Déterminer la médiane et les quartiles de cette série.</p>
+</li>
+<li>
+<p>Compléter les phrases suivantes :</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>« Au moins … % des foyers possèdent trois véhicules au plus. »</p>
+</li>
+<li>
+<p>« Au moins \(50\,\%\) des foyers possèdent … véhicules ou moins. »</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Calcul mental</h3>
+<p>Voici des indicateurs d'une série :</p>
+<div class="centre">
+<p>min \(=27\) ; \(Q_1=31\) ; \(Me=34\) ;<br> \(\overline{x}=35\) ; \(Q_3=42\) ; max \(=53\).</p>
+</div>
+<p>Calculer mentalement l'étendue et l'écart interquartile de la série.</p>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Jeu vidéo</h3>
+<p>Voici les scores obtenus par Lou et Alan à des parties d'un jeu vidéo.</p>
+<p><strong>Lou :</strong> \(700\pv1\,810\pv980\pv625\pv1\,090\pv975\)</p>
+<p>\(1\,350\pv1\,400\pv885\pv1\,200\)</p>
+<p><strong>Alan :</strong> \(720\pv1\,540\pv800\pv950\pv1\,100\pv1\,625\)</p>
+<p>\(790\pv1\,335\pv915\pv1\,010\pv1\,480\)</p>
+<p>Pour quel joueur :</p>
+<ol>
+<li>
+<p>l'étendue est-elle la plus grande ?</p>
+</li>
+<li>
+<p>l'écart interquartile est-il le plus grand ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Test d'anglais</h3>
+<p>Voici les résultats de deux groupes de candidats à un test de compétence en anglais.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Note</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th><th scope="col">\(7\)</th><th scope="col">\(8\)</th><th scope="col">\(9\)</th><th scope="col">\(10\)</th></tr></thead><tbody><tr><td>Gr. A</td><td>\(0\)</td><td>\(2\)</td><td>\(2\)</td><td>\(4\)</td><td>\(6\)</td><td>\(12\)</td><td>\(14\)</td><td>\(10\)</td><td>\(3\)</td><td>\(2\)</td><td>\(1\)</td></tr>
+<tr><td>Gr. B</td><td>\(3\)</td><td>\(5\)</td><td>\(5\)</td><td>\(6\)</td><td>\(7\)</td><td>\(8\)</td><td>\(9\)</td><td>\(9\)</td><td>\(7\)</td><td>\(6\)</td><td>\(6\)</td></tr></tbody></table></div>
+</div>
+<p>En utilisant des indicateurs statistiques appropriés, décrire les différences entre ces
+deux séries.</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Séries regroupées par classes (déf. 9 à déf. 13)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#classes" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 10 - Statistiques - cours.html#medianeclasses" target="_blank" rel="noopener">Partie 5<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Un histogramme</h3>
+<p>En utilisant les centres des classes, calculer une valeur approchée de la moyenne de la
+série ci-dessous. <em>Arrondir au dixième.</em></p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-05.svg" width="236" height="119" style="--largeur-figure:236" alt="Histogramme de 98 à 101, en six classes de largeur 0,5. Effectifs respectifs : 9, 17, 31, 26, 13 et 4." loading="lazy"></figure>
+</div>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Triathlon</h3>
+<p>Cinquante-quatre concurrents participent à un « triathlon découverte ». Leurs
+résultats sont donnés dans le tableau ci-dessous.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Temps (min)</th><th scope="col">\([30\pv35[\)</th><th scope="col">\([35\pv40[\)</th><th scope="col">\([40\pv45[\)</th><th scope="col">\([45\pv50[\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(1\)</td><td>\(16\)</td><td>\(8\)</td><td>\(12\)</td></tr></tbody></table></div>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Temps (min)</th><th scope="col">\([50\pv55[\)</th><th scope="col">\([55\pv60[\)</th><th scope="col">\([60\pv65[\)</th></tr></thead><tbody><tr><th scope="row">Effectif</th><td>\(5\)</td><td>\(9\)</td><td>\(3\)</td></tr></tbody></table></div>
+</div>
+<p>On suppose que la répartition est uniforme dans chaque classe.</p>
+<ol>
+<li>
+<p>Déterminer une valeur approchée, arrondie à l'unité, du temps moyen d'un
+  concurrent.</p>
+</li>
+<li>
+<p>Déterminer la classe médiane.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Salaires</h3>
+<p>Le tableau ci-dessous donne la répartition des salaires, en euros, dans une entreprise.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Salaires</th><th scope="col">Effectifs</th><th scope="col">Fréquences<br>(en %)</th><th scope="col">FCC<br>(en %)</th></tr></thead><tbody><tr><td>\([0\pv1\,000[\)</td><td>\(182\)</td><td></td><td></td></tr>
+<tr><td>\([1\,000\pv2\,000[\)</td><td>\(356\)</td><td></td><td></td></tr>
+<tr><td>\([2\,000\pv3\,000[\)</td><td>\(257\)</td><td></td><td></td></tr>
+<tr><td>\([3\,000\pv4\,000[\)</td><td>\(25\)</td><td></td><td></td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Calculer le nombre total d'employés de cette entreprise.</p>
+<p>On suppose que la répartition est uniforme dans chaque classe.</p>
+</li>
+<li>
+<p>Calculer le salaire moyen, arrondi à l'unité, dans cette entreprise.</p>
+</li>
+<li>
+<p>Recopier le tableau et compléter les colonnes <em>Fréquences</em> et
+  <em>Fréquences cumulées croissantes</em> (FCC). Arrondir à l'unité.</p>
+</li>
+<li>
+<p>En déduire la classe médiane de cette série.</p>
+</li>
+<li>
+<p>Tracer le polygone des fréquences cumulées croissantes et en déduire le salaire
+  médian dans cette entreprise. Interpréter ce salaire médian.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Connexion à Internet</h3>
+<p>On a demandé à des familles leur temps de connexion quotidienne à Internet, en heure.
+Voici le polygone des fréquences cumulées croissantes de cette série.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-06.svg" width="227" height="179" style="--largeur-figure:227" alt="Polygone des fréquences cumulées des durées de connexion" loading="lazy"></figure>
+</div>
+<p><em>Les points du polygone ont pour coordonnées \((0\pv0)\), \((1\pv9)\), \((2\pv24)\),
+\((3\pv43)\), \((4\pv68)\), \((5\pv83)\), \((6\pv93)\) et \((7\pv100)\).</em></p>
+<ol>
+<li>
+<p>Quel pourcentage de ces familles se connectent entre \(4\) h et \(5\) h par jour ?</p>
+</li>
+<li>
+<p>Déterminer la classe médiane, puis lire graphiquement une estimation de la
+  médiane.</p>
+</li>
+<li>
+<p>Interpréter le résultat obtenu.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Croisement de deux variables qualitatives (déf. 14 à déf. 16)</div><div class="renvoi-liens"><a href="Chapitre 10 - Statistiques - cours.html#croisement" target="_blank" rel="noopener">Partie 6<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Des jetons</h3>
+<p>Un sac contient \(8\) jetons verts et \(8\) jetons rouges. Parmi les jetons verts, \(5\) portent
+le numéro \(1\) et les autres le numéro \(2\) ; parmi les jetons rouges, le quart porte le
+numéro \(1\) et les autres le numéro \(2\).</p>
+<ol>
+<li>
+<p>Quels sont les deux caractères permettant de catégoriser les jetons ?</p>
+</li>
+<li>
+<p>Recopier et compléter le tableau ci-dessous.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Vert</th><th scope="col">Rouge</th><th scope="col">Total</th></tr></thead><tbody><tr><td>Numéro 1</td><td></td><td></td><td></td></tr>
+<tr><td>Numéro 2</td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td></td></tr></tbody></table></div>
+</div>
+</li>
+<li>
+<p>Donner, sous forme de fraction irréductible :</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>la fréquence marginale des jetons numéro \(1\) ;</p>
+</li>
+<li>
+<p>la fréquence conditionnelle des jetons verts parmi les jetons numéro \(2\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Club de sport</h3>
+<p>Le tableau ci-dessous donne la répartition des \(400\) adhérents d'un club de sport qui
+propose trois activités : tennis, marche et vélo. Tous les adhérents pratiquent une et une
+seule des activités proposées, et \(25\,\%\) des femmes pratiquent le vélo.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Tennis</th><th scope="col">Marche</th><th scope="col">Vélo</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Hommes</th><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Femmes</th><td>\(65\)</td><td></td><td></td><td>\(160\)</td></tr>
+<tr><th scope="row">Total</th><td>\(150\)</td><td>\(120\)</td><td></td><td>\(400\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter le tableau.</p>
+</li>
+<li>
+<p>Calculer la fréquence marginale des adhérents pratiquant la marche.</p>
+</li>
+<li>
+<p>Calculer la fréquence conditionnelle des adhérents pratiquant la marche parmi les
+  hommes.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Un test de dépistage</h3>
+<p>La leucose féline est une maladie virale touchant les chats. On réalise un test de
+dépistage sur une population de \(1\,000\) chats. Le tableau ci-dessous donne les résultats
+du test.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Test positif</th><th scope="col">Test négatif</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Malade</th><td></td><td>\(90\)</td><td></td></tr>
+<tr><th scope="row">Sain</th><td>\(30\)</td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td>\(100\)</td><td></td><td>\(1\,000\)</td></tr></tbody></table></div>
+</div>
+<ol>
+<li>
+<p>Recopier et compléter le tableau.</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la fréquence marginale des chats malades.</p>
+</li>
+<li>
+<p>Calculer la fréquence marginale des tests positifs.</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Calculer la fréquence conditionnelle des chats malades parmi les tests positifs.</p>
+</li>
+<li>
+<p>Calculer la fréquence conditionnelle des tests négatifs parmi les chats malades.
+    Qu'en penser ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Concessionnaire</h3>
+<p>Un concessionnaire automobile fait le bilan de ses ventes de véhicules sur les derniers
+mois. Sur les \(300\) véhicules vendus au total, \(40\,\%\) étaient d'occasion, \(48\,\%\) étaient
+des véhicules à motorisation thermique (essence ou diesel) et \(30\,\%\) étaient des
+véhicules électriques. Parmi les véhicules neufs, \(40\,\%\) étaient des véhicules
+électriques, \(30\,\%\) des véhicules hybrides.</p>
+<ol>
+<li>
+<p>Donner les deux caractères étudiés.</p>
+</li>
+<li>
+<p>Interpréter chacune des données numériques de l'énoncé en termes de fréquence
+  marginale ou de fréquence conditionnelle.</p>
+</li>
+<li>
+<p>Donner la fréquence marginale des véhicules neufs.</p>
+</li>
+<li>
+<p>Recopier et compléter le tableau ci-dessous.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"></th><th scope="col">Neuf</th><th scope="col">Occasion</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Thermique</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Électrique</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Hybride</th><td></td><td></td><td></td></tr>
+<tr><th scope="row">Total</th><td></td><td></td><td></td></tr></tbody></table></div>
+</div>
+</li>
+<li>
+<p>Calculer la fréquence conditionnelle des véhicules à motorisation thermique parmi
+  les véhicules d'occasion. Interpréter cette valeur.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie plus-loin" aria-labelledby="pour-aller-plus-loin"><h2 id="pour-aller-plus-loin"><span>3</span> Pour aller plus loin <span class="fusees" aria-label="1 fusée(s)">🚀</span></h2>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Une histoire de moyenne <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>On cherche à retrouver les valeurs de trois nombres \(x\), \(y\) et \(z\). On dispose des
+informations suivantes :</p>
+<ul>
+<li>
+<p>la moyenne des trois nombres est \(2\) ;</p>
+</li>
+<li>
+<p>la moyenne de \(x\) et \(z\) est \(-1\) ;</p>
+</li>
+<li>
+<p>la moyenne de \(y\) et \(z\) est \(-2\).</p>
+</li>
+</ul>
+<p>Déterminer les valeurs de \(x\), \(y\) et \(z\).</p>
+</article>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Moyennes cachées <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<ol>
+<li>
+<p>Lors du dernier devoir de mathématiques, la moyenne d'une classe de \(32\) élèves
+  est de \(11\). Le professeur annonce que les filles ont eu \(12{,}5\) de moyenne, alors que
+  celle des garçons est plus basse de deux points.</p>
+<p>Combien y a-t-il de garçons dans la classe ?</p>
+</li>
+<li>
+<p>Lors du devoir suivant, le professeur annonce que la moyenne de la classe est de
+  \(12\) et que les garçons ont une moyenne de \(11\). Déterminer la moyenne des filles de la
+  classe.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Une série à deux valeurs <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>Soit \(a\) et \(b\) deux nombres tels que \(a&lt;b\). On considère une série formée de \(n\) valeurs
+égales à \(a\) et de \(n\) valeurs égales à \(b\).</p>
+<ol>
+<li>
+<p>Montrer que la moyenne de cette série est \(\overline{x}=\dfrac{a+b}{2}\).</p>
+</li>
+<li>
+<p>Calculer chaque écart \(a-\overline{x}\) et \(b-\overline{x}\), puis montrer que
+  l'écart type de la série est \(\sigma=\dfrac{b-a}{2}\).</p>
+</li>
+<li>
+<p>Une série de notes sur \(20\) compte autant de \(0\) que de \(20\). Quel est son écart
+  type ? Pourquoi est-ce, intuitivement, le plus grand écart type possible pour des notes
+  sur \(20\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> L'arrêt de bus <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>Trois maisons sont situées le long d'une route rectiligne, munie d'un repère gradué en
+kilomètres, aux abscisses \(1\), \(3\) et \(8\). On veut placer un arrêt de bus d'abscisse \(x\)
+de sorte que la somme \(d(x)\) des distances entre l'arrêt et les trois maisons soit la plus
+petite possible.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-07.svg" width="202" height="47" style="--largeur-figure:202" alt="Trois maisons aux abscisses 1, 3 et 8 sur la route graduée" loading="lazy"></figure>
+</div>
+<ol>
+<li>
+<p>Calculer \(d(0)\), \(d(3)\) et \(d(5)\).</p>
+</li>
+<li>
+<p>Montrer que, pour \(3\leqslant x\leqslant8\), \(d(x)=x+4\), et que, pour
+  \(1\leqslant x\leqslant3\), \(d(x)=10-x\).</p>
+</li>
+<li>
+<p>En déduire où placer l'arrêt. Quel indicateur statistique de la série \(1\pv3\pv8\)
+  retrouve-t-on ?</p>
+</li>
+<li>
+<p>Une quatrième maison est construite à l'abscisse \(10\). Montrer que tous les points
+  d'abscisse comprise entre \(3\) et \(8\) conviennent. Comparer avec la médiane de la série
+  \(1\pv3\pv8\pv10\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Le meilleur résumé <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On considère la série \(2\pv5\pv11\) et, pour tout réel \(x\), le nombre
+<div class="formule">\[f(x)=(x-2)^2+(x-5)^2+(x-11)^2.\]</div></p>
+<ol>
+<li>
+<p>Montrer, en développant les deux membres, que \(f(x)=3(x-6)^2+42\).</p>
+</li>
+<li>
+<p>En déduire la valeur de \(x\) pour laquelle \(f(x)\) est le plus petit possible.
+  Quel indicateur de la série retrouve-t-on ?</p>
+</li>
+<li>
+<p>Calculer l'écart type \(\sigma\) de la série, puis comparer \(\sigma^2\) avec
+  \(\dfrac{42}{3}\).</p>
+</li>
+</ol>
+<p><em>La moyenne est donc la valeur « la plus proche » de toutes les valeurs de la
+série, au sens des carrés des écarts.</em></p>
+</article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> La médiane par le calcul <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On reprend l'exercice <a href="#exercice-10">10</a>. Le polygone des fréquences cumulées croissantes
+passe par les points \(A(60\pv30)\) et \(B(90\pv60)\).</p>
+<ol>
+<li>
+<p>Déterminer une équation de la droite \((AB)\), sous la forme \(y=mx+p\).</p>
+</li>
+<li>
+<p>Calculer l'abscisse du point de \((AB)\) d'ordonnée \(50\). Comparer avec la lecture
+  graphique de l'exercice <a href="#exercice-10">10</a>.</p>
+</li>
+<li>
+<p>Pourquoi cette méthode correspond-elle à l'hypothèse d'une répartition uniforme
+  dans la classe médiane ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Point de vue <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>Dans un lycée, \(55\,\%\) des élèves sont des filles. Parmi les filles, \(40\,\%\) suivent
+l'atelier théâtre ; parmi les garçons, \(20\,\%\) le suivent.</p>
+<ol>
+<li>
+<p>On suppose que le lycée compte \(1\,000\) élèves. Construire le tableau croisé
+  d'effectifs (sexe, atelier théâtre).</p>
+</li>
+<li>
+<p>Un premier journal titre : « \(40\,\%\) des filles font du théâtre ». Un second :
+  « plus de \(70\,\%\) des élèves de l'atelier théâtre sont des filles ». Ces deux titres
+  se contredisent-ils ?</p>
+</li>
+<li>
+<p>Le résultat de la question 2 dépend-il du nombre d'élèves du lycée ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Python : lancers de dé <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On considère les deux fonctions ci-dessous.</p>
+<div class="centre">
+<pre><code>from random import randint
+
+def moyenne_lancers(n):
+    T = 0
+    for k in range(n):
+        T = T + randint(1, 6)
+    return T / n
+
+def ecart_type(L):
+    N = len(L)
+    m = sum(L) / N
+    V = 0
+    for x in L:
+        V = V + (x - m)**2
+    return (V / N)**0.5</code></pre>
+</div>
+<ol>
+<li>
+<p>Que simule <code>randint(1, 6)</code> ? Que renvoie
+  <code>moyenne_lancers(n)</code> ?</p>
+</li>
+<li>
+<p>Programmer cette fonction et l'appeler pour \(n=10\), \(n=100\) puis \(n=10\,000\).
+  Que constate-t-on ? Vers quelle valeur les résultats semblent-ils se rapprocher ?</p>
+</li>
+<li>
+<p>Expliquer chaque ligne de la fonction <code>ecart_type</code>.
+  Que renvoie <code>ecart_type([8, 8, 14, 14])</code> ? Retrouver ce résultat
+  à l'aide de l'exercice « Une série à deux valeurs ».</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie reponses" aria-labelledby="reponses"><h2 id="reponses"><span>4</span> Réponses de l'Autonomie</h2>
+<p class="reponse"><a href="#exercice-21">Exercice 21.</a> \(5{,}2\) €.</p>
+<p class="reponse"><a href="#exercice-22">Exercice 22.</a> \(23\) milliers d'euros, soit \(23\,000\) €.</p>
+<p class="reponse"><a href="#exercice-23">Exercice 23.</a> \(67{,}11\).</p>
+<p class="reponse"><a href="#exercice-24">Exercice 24.</a> \(2{,}4\) enfants.</p>
+<p class="reponse"><a href="#exercice-25">Exercice 25.</a> <strong>a)</strong> \(182{,}8\). <strong>b)</strong> \(8\,280\). <strong>c)</strong> \(831\)
+(chaque valeur est multipliée par \(10\), puis augmentée de \(3\)).</p>
+<p class="reponse"><a href="#exercice-26">Exercice 26.</a> <strong>1.</strong> \(\overline{x}=11{,}5\). <strong>2.</strong> Non : la nouvelle
+moyenne est \(11{,}5-11{,}5=0\).</p>
+<p class="reponse"><a href="#exercice-27">Exercice 27.</a> <strong>1.</strong> \(13{,}8\) kg. <strong>2.</strong> \(13{,}8\times1{,}5=20{,}7\) kg. <strong>3.</strong> \(20{,}7+20=40{,}7\) kg.</p>
+<p class="reponse"><a href="#exercice-28">Exercice 28.</a> \(\overline{x}=5\) et \(\sigma=1\).</p>
+<p class="reponse"><a href="#exercice-29">Exercice 29.</a> <strong>a)</strong> \(\overline{x}=15\) et \(\sigma=0\). <strong>b)</strong>
+\(\overline{x}=15\) et \(\sigma=5\) (tous les écarts à la moyenne valent \(5\)).</p>
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> \(\overline{x}=6{,}65\) buts ; \(\sigma\approx1{,}6\).</p>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> <strong>1.</strong> \(22\) °C. <strong>2. a)</strong> \(22\) °C aussi.
+ <strong>b)</strong> \(\sigma\approx2{,}4\) cette année, \(\sigma\approx5{,}1\) l'année
+précédente : les températures étaient bien plus dispersées l'année précédente.</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> <strong>1.</strong> <code>N = len(serie)</code>,
+<code>T = T + serie[i]</code>, <code>m = T / N</code>. <strong>2.</strong> \(6{,}2\).</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> La moyenne devient \(\overline{x}+a\) ; l'écart type reste égal à \(\sigma\)
+(les écarts à la moyenne ne changent pas).</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> \(Me=59\) ; \(Q_1=46\) ; \(Q_3=74\).</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>a)</strong> \(Me=4\) ; \(Q_1=4\) ; \(Q_3=8\). <strong>b)</strong> \(Me=11\) ;
+\(Q_1=5\) ; \(Q_3=11\).</p>
+<p class="reponse"><a href="#exercice-36">Exercice 36.</a> <strong>1.</strong> \(Me=4\) ; \(Q_1=2\) ; \(Q_3=5\). <strong>2.</strong> La médiane et les
+quartiles ne changent pas ; la moyenne passe de \(4\) à environ \(3{,}79\).</p>
+<p class="reponse"><a href="#exercice-37">Exercice 37.</a> <strong>1.</strong> \(45\,000\) foyers : \(Me=2\) ; \(Q_1=2\) ; \(Q_3=3\). <strong>2. a)</strong> \(75\,\%\). <strong>b)</strong> \(2\).</p>
+<p class="reponse"><a href="#exercice-38">Exercice 38.</a> Étendue : \(26\) ; écart interquartile : \(11\).</p>
+<p class="reponse"><a href="#exercice-39">Exercice 39.</a> <strong>1.</strong> Lou (\(1\,185\) contre \(905\)). <strong>2.</strong> Alan (\(680\)
+contre \(465\)).</p>
+<p class="reponse"><a href="#exercice-40">Exercice 40.</a> Groupe A : \(\overline{x}=5{,}5\), \(\sigma\approx1{,}9\), \(Me=6\), \(Q_1=4\),
+\(Q_3=7\). Groupe B : \(\overline{x}\approx5{,}5\), \(\sigma\approx2{,}8\), \(Me=6\), \(Q_1=3\), \(Q_3=8\).
+Mêmes indicateurs de position, mais le groupe B est plus dispersé.</p>
+<p class="reponse"><a href="#exercice-41">Exercice 41.</a> \(\overline{x}\approx99{,}4\).</p>
+<p class="reponse"><a href="#exercice-42">Exercice 42.</a> <strong>1.</strong> Environ \(46\) min. <strong>2.</strong> \([45\pv50[\).</p>
+<p class="reponse"><a href="#exercice-43">Exercice 43.</a> <strong>1.</strong> \(820\). <strong>2.</strong> Environ \(1\,652\) €. <strong>3.</strong> Fréquences : \(22\), \(43\), \(31\), \(3\) ; FCC : \(22\), \(66\), \(97\), \(100\). <strong>4.</strong> \([1\,000\pv2\,000[\). <strong>5.</strong> Environ \(1\,640\) €: la moitié
+des employés gagne au plus \(1\,640\) €environ.</p>
+<p class="reponse"><a href="#exercice-44">Exercice 44.</a> <strong>1.</strong> \(83-68=15\,\%\). <strong>2.</strong> \([3\pv4[\) ; médiane
+d'environ \(3{,}3\) h. <strong>3.</strong> La moitié des familles se connecte environ \(3{,}3\) h
+par jour ou moins.</p>
+<p class="reponse"><a href="#exercice-45">Exercice 45.</a> <strong>1.</strong> La couleur et le numéro. <strong>2.</strong> Numéro 1 : \(5\),
+\(2\), \(7\) ; numéro 2 : \(3\), \(6\), \(9\) ; total : \(8\), \(8\), \(16\). <strong>3. a)</strong>
+\(\dfrac{7}{16}\). <strong>b)</strong> \(\dfrac{1}{3}\).</p>
+<p class="reponse"><a href="#exercice-46">Exercice 46.</a> <strong>1.</strong> Hommes : \(85\), \(65\), \(90\), \(240\) ; femmes : \(65\), \(55\), \(40\),
+\(160\) ; total vélo : \(130\). <strong>2.</strong> \(0{,}3\). <strong>3.</strong>
+\(\dfrac{65}{240}=\dfrac{13}{48}\approx0{,}27\).</p>
+<p class="reponse"><a href="#exercice-47">Exercice 47.</a> <strong>1.</strong> Malade : \(70\), \(90\), \(160\) ; sain : \(30\), \(810\), \(840\) ;
+total : \(100\), \(900\), \(1\,000\). <strong>2. a)</strong> \(0{,}16\). <strong>b)</strong>
+\(0{,}1\). <strong>3. a)</strong> \(0{,}7\). <strong>b)</strong> \(\dfrac{90}{160}\approx0{,}56\) :
+plus de la moitié des chats malades ne sont pas détectés.</p>
+<p class="reponse"><a href="#exercice-48">Exercice 48.</a> <strong>1.</strong> L'état (neuf ou d'occasion) et la motorisation. <strong>2.</strong> \(40\,\%\), \(48\,\%\), \(30\,\%\) : fréquences marginales ; \(40\,\%\) et \(30\,\%\)
+parmi les neufs : fréquences conditionnelles. <strong>3.</strong> \(0{,}6\). <strong>4.</strong> Thermique : \(54\), \(90\), \(144\) ; électrique : \(72\), \(18\), \(90\) ; hybride : \(54\),
+\(12\), \(66\) ; total : \(180\), \(120\), \(300\). <strong>5.</strong> \(\dfrac{90}{120}=0{,}75\) : les
+trois quarts des véhicules d'occasion vendus sont thermiques.</p>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

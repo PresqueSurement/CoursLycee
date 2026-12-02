@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 11 — Fonctions de référence (partie 1) · Cours</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 11 · Cours</p><h1>Fonctions de référence (partie 1)</h1></div>
+    <img src="figures/cours-bandeau.svg" alt="Illustration du bandeau de chapitre" width="100" height="60" style="--largeur-figure:100" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a href="Chapitre 11 - Fonctions de référence (partie 1) - exercice.html">Voir la fiche d’exercices</a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire du cours">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class=""><a href="#sec-carre"><span class="sommaire-numero" aria-hidden="true">1</span><span>La fonction carré</span></a></li>
+<li class=""><a href="#sec-valabs"><span class="sommaire-numero" aria-hidden="true">2</span><span>La fonction valeur absolue</span></a></li>
+<li class=""><a href="#sec-racine"><span class="sommaire-numero" aria-hidden="true">3</span><span>La fonction racine carrée</span></a></li>
+<li class=""><a href="#sec-signe"><span class="sommaire-numero" aria-hidden="true">4</span><span>Signe des fonctions de référence</span></a></li>
+<li class=""><a href="#sec-variations"><span class="sommaire-numero" aria-hidden="true">5</span><span>Variations des fonctions carré et valeur absolue</span></a></li>
+<li class=""><a href="#sec-position"><span class="sommaire-numero" aria-hidden="true">6</span><span>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\)</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">7</span><span>Mémo</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique<span> : d'où viennent les symboles \(\sqrt{\ }\) et \(|\ |\) ?</span></h3>
+<figure class="graphique"><img src="figures/cours-01.svg" alt="Parabole historique" width="77" height="54" style="--largeur-figure:77" loading="lazy"></figure>
+<p>
+   Une parabole : la courbe de la fonction carré.</p>
+<p>Le mot <strong>parabole</strong> vient du Grec <strong>Apollonius de Perge</strong> (vers 200 avant J.-C.), qui l'obtenait en coupant
+un cône par un plan. Le symbole \(\sqrt{\ }\) apparaît en 1525 dans un livre d'algèbre de l'Allemand
+<strong>Christoph Rudolff</strong> : c'est un « r » déformé, initiale du latin <em>radix</em>, la racine.
+<strong>René Descartes</strong> lui ajoute en 1637 la barre horizontale qui couvre le nombre. Quant aux deux barres de la
+valeur absolue \(|x|\), on les doit à l'Allemand <strong>Karl Weierstrass</strong>, en 1841.</p>
+<p> Source : Wikipédia, articles « Parabole », « Racine carrée » et « Valeur absolue ».</p>
+</section>
+<section aria-labelledby="objectifs"><h2 id="objectifs">Objectifs du chapitre</h2><ul class="liste-objectifs objectifs-sept"><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Connaître les courbes de \(x^2\), \(|x|\), \(\sqrt{x}\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre \(x^2=k\), \(|x|=k\), \(\sqrt{x}=k\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Résoudre \(x^2&lt;k\), \(|x|&lt;k\), \(\sqrt{x}&lt;k\).</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Signe des fonctions de référence.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Variations du carré, de la valeur absolue.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Comparer des carrés, étudier des variations.</p></li><li><span class="coche-objectif" aria-hidden="true">✓</span><p>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\).</p></li></ul></section>
+<section class="partie " aria-labelledby="sec-carre"><h2 id="sec-carre"><span>1</span> <b>La fonction carré</b></h2>
+<section class="encadre definition" id="def-carre"><h3>Définition 1 <span>(fonction carré)</span></h3>
+<p>La <strong>fonction carré</strong> est la fonction définie sur \(\R\) par
+<div class="formule">\[x\longmapsto x^2.\]</div>
+Sa courbe représentative dans un repère orthonormé s'appelle une <strong>parabole</strong> ; on la note \(\Pa\). Son point le
+plus bas, l'origine \(O\), est le <strong>sommet</strong> de la parabole.</p>
+</section>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">\(x\)</th><th scope="col">\(-3\)</th><th scope="col">\(-2\)</th><th scope="col">\(-1\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr></thead><tbody><tr><th scope="row">\(x^2\)</th><td>\(9\)</td><td>\(4\)</td><td>\(1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(4\)</td><td>\(9\)</td></tr></tbody></table></div>
+</div>
+<p>Pour tracer \(\Pa\), on place quelques points à l'aide d'un tableau de valeurs, puis on les relie par une courbe
+<strong>arrondie</strong> (pas de segments, pas de pointe en \(O\)).</p>
+<p>Les nombres \(a\) et \(-a\) ont le même carré : \((-a)^2=a^2\). Les points de \(\Pa\) d'abscisses \(a\) et \(-a\) sont donc à
+la <strong>même hauteur</strong> (figure <a href="#fig-parabole">1</a>).</p>
+<figure class="graphique"><img src="figures/cours-02.svg" alt="Parabole de la fonction carré" width="176" height="136" style="--largeur-figure:176" loading="lazy"><figcaption id="fig-parabole">Figure 1 : La parabole \(\Pa\) :  \(y=x^2\).</figcaption></figure>
+<section class="encadre proposition" id="prop-eqcarre"><h3>Proposition 2 <span>(équation \(x^2=k\))</span></h3>
+<p>Soit \(k\) un réel.</p>
+<ul>
+<li>
+<p>Si \(k&gt;0\), l'équation \(x^2=k\) a <strong>deux</strong> solutions : \(-\sqrt{k}\) et \(\sqrt{k}\).</p>
+</li>
+<li>
+<p>Si \(k=0\), l'équation \(x^2=0\) a <strong>une seule</strong> solution : \(0\).</p>
+</li>
+<li>
+<p>Si \(k&lt;0\), l'équation \(x^2=k\) n'a <strong>aucune</strong> solution.</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+<ul>
+<li>
+<p>Si \(k&gt;0\) : \(x^2=k\iff x^2-\left(\sqrt{k}\right)^2=0\iff\left(x-\sqrt{k}\right)\left(x+\sqrt{k}\right)=0\)
+        (identité \(a^2-b^2\)). D'après la règle du produit nul (chapitre 8, proposition 5), \(x-\sqrt{k}=0\) ou
+        \(x+\sqrt{k}=0\), c'est-à-dire \(x=\sqrt{k}\) ou \(x=-\sqrt{k}\).</p>
+</li>
+<li>
+<p>Si \(k=0\) : \(x^2=x\times x=0\iff x=0\), encore par la règle du produit nul.</p>
+</li>
+<li>
+<p>Si \(k&lt;0\) : un carré est toujours positif ou nul, donc \(x^2\) ne peut pas être égal à \(k\).</p>
+</li>
+</ul>
+</section>
+<p>Graphiquement, les solutions de \(x^2=k\) sont les abscisses des points d'intersection de la parabole \(\Pa\) avec la
+droite horizontale d'équation \(y=k\) (chapitre 2, proposition 6) : deux points si \(k&gt;0\), un seul si \(k=0\), aucun si
+\(k&lt;0\) (figure <a href="#fig-eqcarre">2</a>).</p>
+<figure class="graphique"><img src="figures/cours-03.svg" alt="Lecture des solutions de x² = k" width="149" height="121" style="--largeur-figure:149" loading="lazy"><figcaption id="fig-eqcarre">Figure 2 : Les solutions de \(x^2=k\).</figcaption></figure>
+<section class="encadre exemple" id="ex-eqcarre"><h3>Exemple 1<span> : résoudre une équation avec un carré</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(x^2=7\)  <strong>b.</strong> \(2x^2+8=0\)  <strong>c.</strong> \(3x^2-1=26\).</p>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<p><strong>a.</strong> \(7&gt;0\), donc les solutions sont \(-\sqrt7\) et \(\sqrt7\) :  \(S=\{-\sqrt7\pv\sqrt7\}\).</p>
+<p><strong>b.</strong> \(2x^2+8=0\iff 2x^2=-8\iff x^2=-4\). Or \(-4&lt;0\) : pas de solution,  \(S=\varnothing\).</p>
+<p><strong>c.</strong> \(3x^2-1=26\iff 3x^2=27\iff x^2=9\). Or \(9&gt;0\) et \(\sqrt9=3\) :  \(S=\{-3\pv3\}\).</p>
+</section>
+<section class="encadre attention" id="attention-1"><h3>Attention<span> : ne pas oublier la solution négative</span></h3>
+<p>\(x^2=9\) ne donne pas seulement \(x=3\) : on a aussi \((-3)^2=9\). Pour \(k&gt;0\), il y a <strong>deux</strong> solutions.</p>
+</section>
+<section class="encadre methode" id="methode-1"><h3>Méthode<span> : résoudre graphiquement \(x^2&lt;k\) ou \(x^2&gt;k\)</span></h3>
+<p>On trace la parabole \(\Pa\) et la droite d'équation \(y=k\).</p>
+<ul>
+<li>
+<p>Les solutions de \(x^2&lt;k\) sont les abscisses des points de \(\Pa\) situés <strong>strictement en dessous</strong> de la droite.</p>
+</li>
+<li>
+<p>Les solutions de \(x^2&gt;k\) sont les abscisses des points de \(\Pa\) situés <strong>strictement au-dessus</strong> de la droite.</p>
+</li>
+</ul>
+<p>Les bornes \(-\sqrt{k}\) et \(\sqrt{k}\) (pour \(k&gt;0\)) sont données par la proposition <a href="#prop-eqcarre">2</a>. Pour
+\(\leqslant\) et \(\geqslant\), on garde aussi les points <strong>sur</strong> la droite : les crochets se ferment.</p>
+</section>
+<section class="encadre exemple" id="ex-ineqcarre"><h3>Exemple 2<span> : inéquations avec un carré</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(x^2\leqslant4\)  <strong>b.</strong> \(x^2&gt;4\).</p>
+</section>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3>
+<p>On trace \(\Pa\) et la droite d'équation \(y=4\), qui se coupent aux points d'abscisses \(-2\) et \(2\) (\(\sqrt4=2\)).</p>
+<p><strong>a.</strong> Les points de \(\Pa\) en dessous de la droite, ou sur elle, ont une abscisse comprise entre \(-2\) et \(2\) :
+ \(S=\Intff{-2}{2}\)  (en rouge).</p>
+<p><strong>b.</strong> Les points strictement au-dessus ont une abscisse inférieure à \(-2\) ou supérieure à \(2\) : \
+\(S=\Intoo{-\infty}{-2}\cup\Intoo{2}{+\infty}\)  (en orange).</p>
+</section>
+<figure class="graphique"><img src="figures/cours-04.svg" alt="Lecture des inéquations avec un carré" width="176" height="157" style="--largeur-figure:176" loading="lazy"><figcaption id="fig-ineqcarre">Figure 3 : \(x^2\leqslant4\) en rouge, \(x^2&gt;4\) en orange.</figcaption></figure>
+<section class="encadre attention" id="attention-2"><h3>Attention<span> : \(x^2&lt;4\) ne veut pas dire \(x&lt;2\)</span></h3>
+<p>\(-5&lt;2\), et pourtant \((-5)^2=25\) n'est pas inférieur à \(4\). Les solutions de \(x^2&lt;4\) forment l'intervalle
+\(\Intoo{-2}{2}\) : il y a une borne de <strong>chaque côté</strong> de \(0\).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-valabs"><h2 id="sec-valabs"><span>2</span> <b>La fonction valeur absolue</b></h2>
+<p>Au chapitre 1 (définition 14 et proposition 15), on a vu que \(|x|\) est la distance entre \(x\) et \(0\) sur la droite
+des réels, et que \(|x|=x\) si \(x\geqslant0\), \(|x|=-x\) si \(x\leqslant0\).</p>
+<section class="encadre definition" id="def-valabs"><h3>Définition 3 <span>(fonction valeur absolue)</span></h3>
+<p>La <strong>fonction valeur absolue</strong> est la fonction définie sur \(\R\) par
+<div class="formule">\[x\longmapsto |x|, \qquad\text{avec}\qquad |x|=x \ \text{ si } x\geqslant0 \qquad\text{et}\qquad |x|=-x \ \text{ si } x\leqslant0.\]</div></p>
+</section>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">\(x\)</th><th scope="col">\(-3\)</th><th scope="col">\(-2\)</th><th scope="col">\(-1\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr></thead><tbody><tr><th scope="row">\(|x|\)</th><td>\(3\)</td><td>\(2\)</td><td>\(1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td></tr></tbody></table></div>
+</div>
+<p>Sur \(\Intfo{0}{+\infty}\), \(|x|=x\) : la courbe est la demi-droite d'équation \(y=x\). Sur \(\Intof{-\infty}{0}\), \(|x|=-x\) :
+c'est la demi-droite d'équation \(y=-x\) (chapitre 7, proposition 2). La courbe de la fonction valeur absolue est donc
+formée de <strong>deux demi-droites</strong> qui se rejoignent en \(O\), en formant un « V » (figure <a href="#fig-valabs">4</a>).
+Comme \(|-a|=|a|\), les points d'abscisses \(a\) et \(-a\) sont à la même hauteur.</p>
+<figure class="graphique"><img src="figures/cours-05.svg" alt="Courbe de la fonction valeur absolue" width="209" height="131" style="--largeur-figure:209" loading="lazy"><figcaption id="fig-valabs">Figure 4 : La courbe de la fonction valeur absolue.</figcaption></figure>
+<section class="encadre proposition" id="prop-eqvalabs"><h3>Proposition 4 <span>(équation et inéquations avec une valeur absolue)</span></h3>
+<p>Soit \(k\) un réel strictement positif. Pour tout réel \(x\) :</p>
+<ul>
+<li>
+<p>\(|x|=k\iff x=-k\) ou \(x=k\)  : l'équation a deux solutions ;</p>
+</li>
+<li>
+<p>\(|x|&lt;k\iff x\in\Intoo{-k}{k}\)  et  \(|x|\leqslant k\iff x\in\Intff{-k}{k}\) ;</p>
+</li>
+<li>
+<p>\(|x|&gt;k\iff x\in\Intoo{-\infty}{-k}\cup\Intoo{k}{+\infty}\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+<p>\(|x|\) est la distance entre \(x\) et \(0\). Les seuls réels situés à la distance \(k\) de \(0\) sont \(-k\) et \(k\) ; ceux
+situés à une distance inférieure à \(k\) sont entre \(-k\) et \(k\) (c'est la proposition 17 du chapitre 1, avec
+\(a=0\) et \(r=k\)) ; ceux situés à une distance supérieure à \(k\) sont les autres (figure <a href="#fig-distk">5</a>).</p>
+</section>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-06.svg" alt="Distances à zéro sur une droite graduée" width="284" height="67" style="--largeur-figure:284" loading="lazy"><figcaption id="fig-distk">Figure 5 : Les réels à distance \(k\) de \(0\), à moins de \(k\) (en rouge), à plus de \(k\) (en orange).</figcaption></figure>
+</div>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Si \(k=0\) : \(|x|=0\iff x=0\). Si \(k&lt;0\) : \(|x|=k\) et \(|x|&lt;k\) n'ont aucune solution, car \(|x|\geqslant0\).</p>
+</li>
+<li>
+<p>Graphiquement, on lit ces solutions comme pour le carré : on trace la courbe de la fonction valeur absolue et la
+        droite d'équation \(y=k\) (figure <a href="#fig-valabs">4</a>).</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-valabs"><h3>Exemple 3<span> : équation et inéquations avec une valeur absolue</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(3|x|+1=7\)  <strong>b.</strong> \(|x|-4\leqslant 1\)  <strong>c.</strong> \(2|x|&gt;6\).</p>
+</section>
+<section class="encadre redaction" id="redaction-3"><h3>Rédaction</h3>
+<p><strong>a.</strong> \(3|x|+1=7\iff 3|x|=6\iff|x|=2\). Or \(2&gt;0\) :  \(S=\{-2\pv2\}\).</p>
+<p><strong>b.</strong> \(|x|-4\leqslant1\iff|x|\leqslant5\) :  \(S=\Intff{-5}{5}\).</p>
+<p><strong>c.</strong> \(2|x|&gt;6\iff|x|&gt;3\) :  \(S=\Intoo{-\infty}{-3}\cup\Intoo{3}{+\infty}\).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-racine"><h2 id="sec-racine"><span>3</span> <b>La fonction racine carrée</b></h2>
+<p>Au chapitre 3 (définition 3), on a vu que, pour \(a\geqslant0\), \(\sqrt{a}\) est le seul nombre <strong>positif</strong> dont
+le carré vaut \(a\). Un nombre strictement négatif n'a pas de racine carrée.</p>
+<section class="encadre definition" id="def-racine"><h3>Définition 5 <span>(fonction racine carrée)</span></h3>
+<p>La <strong>fonction racine carrée</strong> est la fonction définie sur \(\Intfo{0}{+\infty}\) par
+<div class="formule">\[x\longmapsto\sqrt{x}.\]</div></p>
+</section>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">\(x\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(4\)</th><th scope="col">\(9\)</th><th scope="col">\(2\)</th></tr></thead><tbody><tr><th scope="row">\(\sqrt{x}\)</th><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(\approx1{,}41\)</td></tr></tbody></table></div>
+</div>
+<p>La fonction racine carrée n'est définie que pour \(x\geqslant0\) : sa courbe ne commence qu'à partir de l'origine et
+se trouve à <strong>droite</strong> de l'axe des ordonnées. Les « racines exactes » \(\sqrt0\), \(\sqrt1\), \(\sqrt4\),
+\(\sqrt9\) donnent des points faciles à placer (figure <a href="#fig-racine">6</a>).</p>
+<figure class="graphique"><img src="figures/cours-07.svg" alt="Courbe de la fonction racine carrée" width="251" height="110" style="--largeur-figure:251" loading="lazy"><figcaption id="fig-racine">Figure 6 : La courbe de la fonction racine carrée.</figcaption></figure>
+<section class="encadre proposition" id="prop-eqracine"><h3>Proposition 6 <span>(équation \(\sqrt{x}=k\))</span></h3>
+<p>Soit \(k\) un réel.</p>
+<ul>
+<li>
+<p>Si \(k\geqslant0\), l'équation \(\sqrt{x}=k\) a une <strong>seule</strong> solution : \(k^2\).</p>
+</li>
+<li>
+<p>Si \(k&lt;0\), l'équation \(\sqrt{x}=k\) n'a <strong>aucune</strong> solution.</p>
+</li>
+</ul>
+</section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+<p>Si \(k&lt;0\) : une racine carrée est positive ou nulle, donc elle ne peut pas valoir \(k\).
+Si \(k\geqslant0\) : d'une part, \(k^2\) est une solution, car \(\sqrt{k^2}=|k|=k\) (chapitre 3, proposition 5). D'autre
+part, si \(\sqrt{x}=k\), alors en élevant au carré, \(x=\left(\sqrt{x}\right)^2=k^2\) : il n'y a pas d'autre solution.</p>
+</section>
+<section class="encadre proposition" id="prop-ineqracine"><h3>Proposition 7 <span>(inéquations \(\sqrt{x}&lt;k\) et \(\sqrt{x}&gt;k\))</span></h3>
+<p>Soit \(k\) un réel strictement positif. Pour tout réel \(x\geqslant0\) :
+<div class="formule">\[\sqrt{x}&lt;k\iff x&lt;k^2 \qquad\text{et}\qquad \sqrt{x}&gt;k\iff x&gt;k^2.\]</div>
+C'est encore vrai en remplaçant \(&lt;\) par \(\leqslant\) et \(&gt;\) par \(\geqslant\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-4"><h3>Preuve</h3>
+<p>Soit \(x\geqslant0\). Avec l'identité \(a^2-b^2=(a-b)(a+b)\) :
+<div class="formule">\[x-k^2=\left(\sqrt{x}\right)^2-k^2=\left(\sqrt{x}-k\right)\left(\sqrt{x}+k\right).\]</div>
+Le facteur \(\sqrt{x}+k\) est strictement positif (somme d'un nombre positif et d'un nombre strictement positif).
+D'après la règle des signes, \(x-k^2\) a donc le <strong>même signe</strong> que \(\sqrt{x}-k\). Ainsi
+\(\sqrt{x}&lt;k\iff\sqrt{x}-k&lt;0\iff x-k^2&lt;0\iff x&lt;k^2\). On raisonne de même pour les trois autres inégalités.</p>
+</section>
+<section class="encadre exemple" id="ex-racine"><h3>Exemple 4<span> : équation et inéquations avec une racine carrée</span></h3>
+<p>Résoudre :  <strong>a.</strong> \(\sqrt{x}=5\)  <strong>b.</strong> \(2\sqrt{x}+1=0\)  <strong>c.</strong> \(\sqrt{x}\leqslant3\)
+ <strong>d.</strong> \(4\sqrt{x}&gt;8\).</p>
+</section>
+<section class="encadre redaction" id="redaction-4"><h3>Rédaction</h3>
+<p><strong>a.</strong> \(5\geqslant0\), donc \(S=\{25\}\).
+ <strong>b.</strong> \(2\sqrt{x}+1=0\iff\sqrt{x}=-\dfrac12\). Or \(-\dfrac12&lt;0\) :  \(S=\varnothing\).</p>
+<p><strong>c.</strong> Pour \(x\geqslant0\),  \(\sqrt{x}\leqslant3\iff x\leqslant9\). Avec la condition \(x\geqslant0\) : \
+\(S=\Intff{0}{9}\).</p>
+<p><strong>d.</strong> \(4\sqrt{x}&gt;8\iff\sqrt{x}&gt;2\iff x&gt;4\) (pour \(x\geqslant0\)) :  \(S=\Intoo{4}{+\infty}\).</p>
+</section>
+<section class="encadre attention" id="attention-3"><h3>Attention<span> : ne pas oublier que \(x\geqslant0\)</span></h3>
+<p>Les solutions de \(\sqrt{x}&lt;3\) ne forment pas \(\Intoo{-\infty}{9}\) : \(\sqrt{-5}\) n'existe pas ! Seuls les réels
+positifs ou nuls ont une racine carrée, donc \(S=\Intfo{0}{9}\).</p>
+</section>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<p>Graphiquement, on retrouve ces résultats avec la courbe de la fonction racine carrée et la droite d'équation \(y=k\)
+(figure <a href="#fig-racine">6</a>) : par exemple, les points de la courbe situés en dessous de la droite d'équation \(y=3\) ont
+une abscisse comprise entre \(0\) et \(9\).</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-signe"><h2 id="sec-signe"><span>4</span> <b>Signe des fonctions de référence</b></h2>
+<section class="encadre proposition" id="prop-signe"><h3>Proposition 8 <span>(signe du carré, de la valeur absolue, de la racine carrée)</span></h3>
+<p>Les fonctions carré, valeur absolue et racine carrée sont <strong>positives</strong> sur leur ensemble de définition, et elles
+ne s'annulent qu'en \(0\) :</p>
+<ul>
+<li>
+<p>pour tout réel \(x\),  \(x^2\geqslant0\)  et  \(|x|\geqslant0\) ;</p>
+</li>
+<li>
+<p>pour tout réel \(x\geqslant0\),  \(\sqrt{x}\geqslant0\).</p>
+</li>
+</ul>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-08.svg" alt="Tableau de signes du carré et de la valeur absolue" width="187" height="73" style="--largeur-figure:187" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/cours-09.svg" alt="Tableau de signes de la racine carrée" width="151" height="58" style="--largeur-figure:151" loading="lazy"></figure>
+</div>
+</section>
+<section class="encadre preuvep" id="preuvep-5"><h3>Preuve</h3>
+<ul>
+<li>
+<p>\(x^2=x\times x\) est le produit de deux nombres de même signe : il est positif ou nul (règle des signes). Il
+        est nul seulement pour \(x=0\) (proposition <a href="#prop-eqcarre">2</a>).</p>
+</li>
+<li>
+<p>\(|x|\) est une distance : elle est positive ou nulle, et nulle seulement si \(x=0\).</p>
+</li>
+<li>
+<p>\(\sqrt{x}\) est positive par définition, et \(\sqrt{x}=0\iff x=0^2=0\) (proposition <a href="#prop-eqracine">6</a>).</p>
+</li>
+</ul>
+</section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<p>Graphiquement, les trois courbes sont <strong>au-dessus</strong> de l'axe des abscisses, et ne le touchent qu'en \(O\). La
+fonction carré s'annule en \(0\) <strong>sans changer de signe</strong> : un \(0\) dans un tableau de signes ne veut pas
+forcément dire que le signe change.</p>
+</section>
+<section class="encadre methode" id="methode-2"><h3>Méthode<span> : étudier un signe à l'aide des fonctions de référence</span></h3>
+<ul>
+<li>
+<p>Si l'expression est une <strong>somme</strong> d'un carré (ou d'une valeur absolue, d'une racine) et d'un nombre
+        strictement positif, elle est strictement positive.</p>
+</li>
+<li>
+<p>Si c'est un <strong>produit</strong>, on dresse son tableau de signes (chapitre 8) : la ligne d'un facteur \(x^2\),
+        \(|x|\) ou \(\sqrt{x}\) ne contient que des \(+\) et un \(0\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-signe"><h3>Exemple 5<span> : étudier un signe</span></h3>
+<p>Étudier le signe de :  <strong>a.</strong> \(f(x)=x^2+3\) sur \(\R\) ;  <strong>b.</strong> \(g(x)=x^2(x-4)\) sur \(\R\) ;  <strong>c.</strong> \(h(x)=\sqrt{x}\,(2x-1)\) sur \(\Intfo{0}{+\infty}\).</p>
+</section>
+<section class="encadre redaction" id="redaction-5"><h3>Rédaction</h3>
+<p><strong>a.</strong> Pour tout réel \(x\), \(x^2\geqslant0\), donc \(f(x)=x^2+3\geqslant3&gt;0\) : \(f\) est strictement positive sur \(\R\).</p>
+<p><strong>b.</strong> \(x^2\geqslant0\) et ne s'annule qu'en \(0\) ; \(x-4\) s'annule en \(4\), négatif avant, positif après
+(chapitre 7, proposition 9).<br>
+</p>
+<figure class="graphique"><img src="figures/cours-10.svg" alt="Tableau de signes de g" width="190" height="71" style="--largeur-figure:190" loading="lazy"></figure>
+<p><strong>c.</strong> \(\sqrt{x}\geqslant0\) et ne s'annule qu'en \(0\) ; \(2x-1\) s'annule en \(\dfrac12\), négatif avant, positif
+après.<br>
+</p>
+<figure class="graphique"><img src="figures/cours-11.svg" alt="Tableau de signes de h" width="172" height="77" style="--largeur-figure:172" loading="lazy"></figure>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-variations"><h2 id="sec-variations"><span>5</span> <b>Variations des fonctions carré et valeur absolue</b></h2>
+<section class="encadre theoreme" id="th-carre"><h3>Théorème 9 <span>(variations de la fonction carré)</span></h3>
+<p>La fonction carré est <strong>strictement décroissante</strong> sur \(\Intof{-\infty}{0}\) et <strong>strictement
+croissante</strong> sur \(\Intfo{0}{+\infty}\). Elle admet un <strong>minimum</strong> égal à \(0\), atteint en \(0\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-12.svg" alt="Tableau de variations de la fonction carré" width="198" height="62" style="--largeur-figure:198" loading="lazy"></figure>
+</div>
+</section>
+<section class="encadre preuvet" id="preuvet-1"><h3>Preuve</h3>
+<p>Soient \(a\) et \(b\) deux réels tels que \(a&lt;b\). On compare \(a^2\) et \(b^2\) en étudiant le signe de leur différence :
+<div class="formule">\[b^2-a^2=(b-a)(b+a).\]</div>
+Comme \(a&lt;b\), le facteur \(b-a\) est strictement positif.</p>
+<ul>
+<li>
+<p>Si \(a\) et \(b\) sont dans \(\Intof{-\infty}{0}\), alors \(a&lt;b\leqslant0\) : \(a\) est strictement négatif et \(b\)
+        négatif ou nul, donc la somme \(b+a\) est strictement négative. Par la règle des signes, \(b^2-a^2&lt;0\),
+        c'est-à-dire \(a^2&gt;b^2\) : la fonction carré est strictement décroissante sur \(\Intof{-\infty}{0}\).</p>
+</li>
+<li>
+<p>Si \(a\) et \(b\) sont dans \(\Intfo{0}{+\infty}\), alors \(0\leqslant a&lt;b\) : de même, \(b+a&gt;0\), donc \(b^2-a^2&gt;0\),
+        c'est-à-dire \(a^2&lt;b^2\) : la fonction carré est strictement croissante sur \(\Intfo{0}{+\infty}\).</p>
+</li>
+</ul>
+<p>Enfin, pour tout réel \(x\), \(x^2\geqslant0=0^2\) (proposition <a href="#prop-signe">8</a>) : \(0\) est le minimum, atteint en \(0\)
+(chapitre 5, définition 4).</p>
+</section>
+<p><strong>Conséquence.</strong> Deux nombres <strong>positifs</strong> sont rangés <strong>dans le même ordre</strong> que leurs carrés ; deux
+nombres <strong>négatifs</strong> sont rangés <strong>dans l'ordre contraire</strong> de leurs carrés :</p>
+<ul>
+<li>
+<p>si \(0\leqslant a&lt;b\), alors \(a^2&lt;b^2\) ;</p>
+</li>
+<li>
+<p>si \(a&lt;b\leqslant0\), alors \(a^2&gt;b^2\).</p>
+</li>
+</ul>
+<p>Par exemple, \(-3&lt;-2\), mais \((-3)^2=9&gt;(-2)^2=4\) (figure <a href="#fig-ordre">7</a>).</p>
+<figure class="graphique"><img src="figures/cours-13.svg" alt="Comparaison des carrés sur les deux branches de la parabole" width="165" height="135" style="--largeur-figure:165" loading="lazy"><figcaption id="fig-ordre">Figure 7 : À gauche de \(0\) l'ordre est renversé, à droite il est conservé.</figcaption></figure>
+<section class="encadre methode" id="methode-3"><h3>Méthode<span> : comparer des carrés, encadrer un carré</span></h3>
+<ul>
+<li>
+<p>Pour comparer \(a^2\) et \(b^2\) sans calculatrice, on regarde si \(a\) et \(b\) sont tous les deux positifs (ordre
+        conservé) ou tous les deux négatifs (ordre renversé).</p>
+</li>
+<li>
+<p>Pour encadrer \(x^2\) quand \(x\) est dans un intervalle, on s'aide du <strong>tableau de variations</strong> :
+        si l'intervalle contient \(0\), le minimum de \(x^2\) est \(0\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex-comparer"><h3>Exemple 6<span> : comparer et encadrer</span></h3>
+<p><strong>1.</strong> Comparer \((-3{,}7)^2\) et \((-3{,}71)^2\), puis \(\left(\dfrac23\right)^2\) et \(\left(\dfrac34\right)^2\).</p>
+<p><strong>2.</strong> Encadrer \(x^2\) lorsque :  <strong>a.</strong> \(2\leqslant x\leqslant5\)  <strong>b.</strong> \(-3\leqslant
+x\leqslant2\).</p>
+</section>
+<section class="encadre redaction" id="redaction-6"><h3>Rédaction</h3>
+<p><strong>1.</strong> \(-3{,}71&lt;-3{,}7\leqslant0\) et la fonction carré est strictement décroissante sur \(\Intof{-\infty}{0}\) : elle
+renverse l'ordre, donc \((-3{,}71)^2&gt;(-3{,}7)^2\).</p>
+<p>\(\dfrac23=\dfrac8{12}\) et \(\dfrac34=\dfrac9{12}\), donc \(0\leqslant\dfrac23&lt;\dfrac34\). La fonction carré est
+strictement croissante sur \(\Intfo{0}{+\infty}\) : elle conserve l'ordre, donc
+\(\left(\dfrac23\right)^2&lt;\left(\dfrac34\right)^2\).</p>
+<p><strong>2. a.</strong> \(0\leqslant2\leqslant x\leqslant5\) : l'ordre est conservé, donc \(4\leqslant x^2\leqslant25\).</p>
+<p><strong>b.</strong> Sur \(\Intff{-3}{2}\), \(x^2\) décroît de \(9\) à \(0\) puis croît de \(0\) à \(4\) (tableau ci-contre). Son minimum
+est \(0\) et son maximum est \(9\) :  \(0\leqslant x^2\leqslant9\).</p>
+<figure class="graphique"><img src="figures/cours-14.svg" alt="Variations du carré entre −3 et 2" width="152" height="65" style="--largeur-figure:152" loading="lazy"></figure>
+</section>
+<section class="encadre attention" id="attention-4"><h3>Attention<span> : encadrer un carré</span></h3>
+<p>Si \(-3\leqslant x\leqslant2\), on n'a <strong>pas</strong> \(9\leqslant x^2\leqslant4\) (c'est absurde), ni
+\(4\leqslant x^2\leqslant9\) : pour \(x=0\), \(x^2=0\). On ne « met pas au carré » un encadrement qui contient \(0\) :
+on utilise le tableau de variations.</p>
+</section>
+<section class="encadre proposition" id="prop-varvalabs"><h3>Proposition 10 <span>(variations de la fonction valeur absolue)</span></h3>
+<p>La fonction valeur absolue est <strong>strictement décroissante</strong> sur \(\Intof{-\infty}{0}\) et <strong>strictement
+croissante</strong> sur \(\Intfo{0}{+\infty}\). Elle admet un <strong>minimum</strong> égal à \(0\), atteint en \(0\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-15.svg" alt="Tableau de variations de la fonction valeur absolue" width="198" height="63" style="--largeur-figure:198" loading="lazy"></figure>
+</div>
+</section>
+<section class="encadre preuvep" id="preuvep-6"><h3>Preuve</h3>
+<p>Sur \(\Intfo{0}{+\infty}\), \(|x|=x\) : c'est la fonction affine \(x\longmapsto x\), de coefficient directeur \(1&gt;0\), donc
+strictement croissante (chapitre 7, théorème 7). Sur \(\Intof{-\infty}{0}\), \(|x|=-x\) : c'est la fonction affine
+\(x\longmapsto -x\), de coefficient directeur \(-1&lt;0\), donc strictement décroissante. Enfin, pour tout réel \(x\),
+\(|x|\geqslant0=|0|\) : \(0\) est le minimum, atteint en \(0\).</p>
+</section>
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+<p>Comme pour le carré, deux nombres positifs sont rangés dans le même ordre que leurs valeurs absolues, et deux nombres
+négatifs dans l'ordre contraire : \(-7&lt;-4\) mais \(|-7|=7&gt;|-4|=4\).</p>
+</section>
+<section class="encadre methode" id="methode-4"><h3>Méthode<span> : étudier des variations en enchaînant les inégalités</span></h3>
+<p>Pour étudier les variations d'une fonction construite à partir d'une fonction de référence, sur un intervalle \(I\) :</p>
+<ol>
+<li>
+<p>on choisit deux réels \(a\) et \(b\) de \(I\) tels que \(a&lt;b\) ;</p>
+</li>
+<li>
+<p>on reconstruit \(f(a)\) et \(f(b)\) <strong>étape par étape</strong>, en suivant le calcul de \(f(x)\) ; à chaque étape, on
+        dit si l'ordre est conservé ou renversé (ajouter un nombre, multiplier par un positif : conservé ; multiplier par
+        un négatif, appliquer le carré sur \(\Intof{-\infty}{0}\) : renversé) ;</p>
+</li>
+<li>
+<p>on conclut : si à la fin \(f(a)&lt;f(b)\), \(f\) est strictement croissante sur \(I\) ; si \(f(a)&gt;f(b)\), elle est
+        strictement décroissante sur \(I\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple" id="ex-variations"><h3>Exemple 7<span> : variations de \(f:x\longmapsto 4-2(x+1)^2\)</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\R\) par
+<div class="formule">\[f(x)=4-2(x+1)^2.\]</div>
+Étudier les variations de \(f\) sur \(\Intof{-\infty}{-1}\) puis sur \(\Intfo{-1}{+\infty}\), et dresser son tableau de
+variations.</p>
+</section>
+<section class="encadre redaction" id="redaction-7"><h3>Rédaction</h3>
+<p><strong>Sur \(\Intof{-\infty}{-1}\).</strong> Soient \(a\) et \(b\) deux réels tels que \(a&lt;b\leqslant-1\).</p>
+<ul>
+<li>
+<p>On ajoute \(1\) (ordre conservé, chapitre 8, proposition 9) : \(a+1&lt;b+1\leqslant0\).</p>
+</li>
+<li>
+<p>La fonction carré est strictement décroissante sur \(\Intof{-\infty}{0}\) (théorème <a href="#th-carre">9</a>) :
+        \((a+1)^2&gt;(b+1)^2\).</p>
+</li>
+<li>
+<p>On multiplie par \(-2&lt;0\) (ordre renversé, chapitre 8, proposition 10) : \(-2(a+1)^2&lt;-2(b+1)^2\).</p>
+</li>
+<li>
+<p>On ajoute \(4\) : \(4-2(a+1)^2&lt;4-2(b+1)^2\), c'est-à-dire \(f(a)&lt;f(b)\).</p>
+</li>
+</ul>
+<p>Donc \(f\) est strictement croissante sur \(\Intof{-\infty}{-1}\).</p>
+<p><strong>Sur \(\Intfo{-1}{+\infty}\).</strong> Soient \(a\) et \(b\) tels que \(-1\leqslant a&lt;b\). Alors \(0\leqslant a+1&lt;b+1\) ; la
+fonction carré est strictement croissante sur \(\Intfo{0}{+\infty}\), donc \((a+1)^2&lt;(b+1)^2\) ; puis
+\(-2(a+1)^2&gt;-2(b+1)^2\) et \(f(a)&gt;f(b)\). Donc \(f\) est strictement décroissante sur \(\Intfo{-1}{+\infty}\).</p>
+<p><strong>Tableau de variations.</strong> \(f(-1)=4-2\times0^2=4\) : c'est le maximum de \(f\), atteint en \(-1\).<br>
+</p>
+<figure class="graphique"><img src="figures/cours-16.svg" alt="Tableau de variations de f et maximum 4 en −1" width="196" height="64" style="--largeur-figure:196" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/cours-17.svg" alt="Parabole de f" width="131" height="129" style="--largeur-figure:131" loading="lazy"><figcaption id="fig-variations">Figure 8 : La courbe de \(f\) (une parabole).</figcaption></figure>
+</section>
+<section class="encadre remarque" id="remarque-5"><h3>Remarque</h3>
+<p>La calculatrice ou Python permettent de <strong>conjecturer</strong> ces variations en traçant la courbe ; l'enchaînement des
+inégalités les <strong>démontre</strong>.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="sec-position"><h2 id="sec-position"><span>6</span> <b>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\)</b></h2>
+<p>Le carré d'un nombre est-il toujours plus grand que ce nombre ? \(3^2=9&gt;3\), mais \(0{,}5^2=0{,}25&lt;0{,}5\) : cela dépend du
+nombre. Pour le voir, on compare la parabole \(\Pa\) et la droite \(\mathscr{D}\) d'équation \(y=x\).</p>
+<section class="encadre proposition" id="prop-position"><h3>Proposition 11 <span>(position relative de \(y=x\) et \(y=x^2\))</span></h3>
+<p>Soit \(\mathscr{D}\) la droite d'équation \(y=x\) et \(\Pa\) la parabole d'équation \(y=x^2\).</p>
+<ul>
+<li>
+<p>Pour tout réel \(x\) de \(\Intff{0}{1}\),  \(x^2\leqslant x\) : sur \(\Intff{0}{1}\), \(\Pa\) est <strong>en dessous</strong>
+        de \(\mathscr{D}\).</p>
+</li>
+<li>
+<p>Pour tout réel \(x\) de \(\Intfo{1}{+\infty}\),  \(x^2\geqslant x\) : sur \(\Intfo{1}{+\infty}\), \(\Pa\) est
+        <strong>au-dessus</strong> de \(\mathscr{D}\).</p>
+</li>
+</ul>
+<p>Les deux courbes se coupent aux points d'abscisses \(0\) et \(1\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-7"><h3>Preuve</h3>
+<p>On étudie le signe de la différence : pour tout réel \(x\),  \(x^2-x=x(x-1)\). Pour \(x\geqslant0\), le facteur \(x\) est
+positif ; le facteur \(x-1\) s'annule en \(1\), négatif avant, positif après (chapitre 7, proposition 9).</p>
+<figure class="graphique"><img src="figures/cours-18.svg" alt="Tableau de signes de x² − x" width="187" height="72" style="--largeur-figure:187" loading="lazy"></figure>
+<p>Sur \(\Intff{0}{1}\), \(x^2-x\leqslant0\), donc \(x^2\leqslant x\).<br>
+Sur \(\Intfo{1}{+\infty}\), \(x^2-x\geqslant0\), donc \(x^2\geqslant x\).<br>
+Enfin \(x^2=x\iff x(x-1)=0\iff x=0\) ou \(x=1\) (produit nul).</p>
+</section>
+<section class="encadre exemple" id="ex-position"><h3>Exemple 8<span> : comparer un nombre et son carré</span></h3>
+<p>Comparer \(0{,}7\) et \(0{,}7^2\), puis \(\dfrac{5}{4}\) et \(\left(\dfrac54\right)^2\), sans calculatrice.</p>
+</section>
+<section class="encadre redaction" id="redaction-8"><h3>Rédaction</h3>
+<p>\(0{,}7\in\Intff{0}{1}\), donc \(0{,}7^2\leqslant0{,}7\) (et \(0{,}7^2\neq0{,}7\) car \(0{,}7\neq0\) et \(0{,}7\neq1\)) :
+ \(0{,}7^2&lt;0{,}7\).</p>
+<p>\(\dfrac54\geqslant1\), donc de même \(\left(\dfrac54\right)^2&gt;\dfrac54\).</p>
+</section>
+<figure class="graphique"><img src="figures/cours-19.svg" alt="Position de y = x² par rapport à y = x" width="175" height="141" style="--largeur-figure:175" loading="lazy"><figcaption id="fig-position">Figure 9 : \(\Pa\) sous \(\mathscr{D}\) sur \(\Intff{0}{1}\), au-dessus ensuite.</figcaption></figure>
+<section class="encadre remarque" id="remarque-6"><h3>Remarque</h3>
+<p>En mots : pour un nombre positif, <strong>multiplier par un nombre compris entre \(0\) et \(1\) rend plus petit</strong>,
+multiplier par un nombre supérieur à \(1\) rend plus grand. Or \(x^2\), c'est \(x\) multiplié par lui-même.</p>
+</section>
+</section>
+<section class="partie " aria-labelledby="memo"><h2 id="memo"><span>7</span> <b>Mémo</b></h2>
+<div class="grille-memo">
+<section class="encadre"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>
+<p>\(x^2=k\) : deux solutions \(\pm\sqrt{k}\) si \(k&gt;0\), aucune si \(k&lt;0\).</p>
+</li>
+<li>
+<p>\(|x|=k\) (\(k&gt;0\)) : \(x=\pm k\) ;  \(|x|&lt;k\iff -k&lt;x&lt;k\).</p>
+</li>
+<li>
+<p>\(\sqrt{x}=k\) (\(k\geqslant0\)) : \(x=k^2\) ;  \(\sqrt{x}&lt;k\iff 0\leqslant x&lt;k^2\).</p>
+</li>
+<li>
+<p>\(x^2\), \(|x|\), \(\sqrt{x}\) sont positifs, nuls seulement en \(0\).</p>
+</li>
+<li>
+<p>\(x^2\) et \(|x|\) : décroissantes sur \(\Intof{-\infty}{0}\), croissantes sur \(\Intfo{0}{+\infty}\), minimum \(0\) en \(0\).</p>
+</li>
+<li>
+<p>Positifs : ordre conservé par le carré ; négatifs : ordre renversé.</p>
+</li>
+<li>
+<p>Sur \(\Intff{0}{1}\), \(x^2\leqslant x\) ; sur \(\Intfo{1}{+\infty}\), \(x^2\geqslant x\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li>
+<p><strong>Oublier la solution</strong> \(-\sqrt{k}\) de \(x^2=k\).</p>
+</li>
+<li>
+<p><strong>Écrire</strong> \(x^2&lt;4\iff x&lt;2\).</p>
+</li>
+<li>
+<p><strong>Oublier</strong> la condition \(x\geqslant0\) avec \(\sqrt{x}\).</p>
+</li>
+<li>
+<p><strong>Croire</strong> qu'un \(0\) dans un tableau de signes fait toujours changer le signe.</p>
+</li>
+<li>
+<p><strong>Mettre au carré</strong> un encadrement qui contient \(0\).</p>
+</li>
+<li>
+<p><strong>Croire</strong> qu'un carré est toujours plus grand que le nombre : \(0{,}5^2&lt;0{,}5\).</p>
+</li>
+<li>
+<p><strong>Oublier</strong> que multiplier par un négatif renverse l'ordre.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

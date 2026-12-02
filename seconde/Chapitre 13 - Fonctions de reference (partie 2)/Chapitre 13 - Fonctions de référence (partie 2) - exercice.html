@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapitre 13 — Fonctions de référence (partie 2) · Fiche d’exercices</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Seconde · Chapitre 13 · Fiche d’exercices</p><h1>Fonctions de référence (partie 2)</h1></div>
+    <img src="figures/exercices-bandeau.svg" alt="Illustration du bandeau de chapitre" width="91" height="49" style="--largeur-figure:91" class="illustration-bandeau">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-cours" href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html" target="_blank" rel="noopener">Voir le cours <span class="renvoi-icone" aria-hidden="true">↗</span></a>
+    <a href="../index.html">Tous les chapitres de seconde</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire des exercices">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><span>Sommaire</span></summary>
+    <ol>
+<li class="fil"><a href="#au-fil-du-cours"><span class="sommaire-numero" aria-hidden="true">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#autonomie"><span class="sommaire-numero" aria-hidden="true">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#pour-aller-plus-loin"><span class="sommaire-numero" aria-hidden="true">3</span><span>Pour aller plus loin</span></a></li>
+<li class="reponses"><a href="#reponses"><span class="sommaire-numero" aria-hidden="true">4</span><span>Réponses de l'Autonomie</span></a></li>
+    </ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="partie fil" aria-labelledby="au-fil-du-cours"><h2 id="au-fil-du-cours"><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Pizzas et morceaux de sucre</h3>
+<p><strong>A. La pizza.</strong> On partage une pizza en parts égales entre \(x\) personnes.</p>
+<ol>
+<li>
+<p>Compléter le tableau (la part de chacun est une fraction de la pizza, à écrire aussi
+  sous forme décimale).</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Nombre de personnes \(x\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th><th scope="col">\(100\)</th></tr></thead><tbody><tr><th scope="row">Part de chacun</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</li>
+<li>
+<p>Quand le nombre de personnes augmente, que devient la part de chacun ?</p>
+</li>
+<li>
+<p>Chacun veut au moins un quart de pizza. Combien de personnes peut-on inviter au
+  plus ?</p>
+</li>
+</ol>
+<p><strong>B. Les morceaux de sucre.</strong> Avec des morceaux de sucre tous identiques (de petits
+cubes), on construit de grands cubes pleins. Ci-contre, un grand cube de \(3\) sucres de côté.</p>
+<figure class="graphique"><img src="figures/exercices-01.svg" alt="Cube formé de 27 petits cubes de sucre" width="59" height="54" style="--largeur-figure:59" loading="lazy"></figure>
+<ol start="4">
+<li>
+<p>Combien faut-il de morceaux pour un grand cube de \(2\) sucres de côté ? de \(3\) sucres
+  de côté ? Compléter le tableau.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Côté (en sucres)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(10\)</th></tr></thead><tbody><tr><th scope="row">Nombre de sucres</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+</li>
+<li>
+<p>Une boîte contient \(100\) morceaux de sucre. Quel est le plus grand cube plein que
+  l'on peut construire ? Combien reste-t-il de morceaux ?</p>
+</li>
+<li>
+<p>Lucas a construit un grand cube plein avec \(1\,000\) morceaux. Quel est son côté ?
+  Léa affirme qu'elle en a construit un avec exactement \(200\) morceaux. Est-ce possible ?</p>
+</li>
+<li>
+<p><strong>Défi.</strong> Trouver tous les nombres égaux à leur inverse, puis tous les nombres
+  égaux à leur cube.</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions inverse et cube (déf. 1 à prop. 4)</div><div class="renvoi-liens"><a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-inverse" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-cube" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>Résoudre dans \(\R\) les équations et inéquations suivantes, en s'aidant de la courbe de la
+fonction inverse.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\dfrac1x=3\)</p>
+</li>
+<li>
+<p>\(\dfrac1x&lt;-2\)</p>
+</li>
+<li>
+<p>\(\dfrac1x\leqslant10\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<p>Résoudre dans \(\R\) les équations et inéquations suivantes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(x^3=8\)</p>
+</li>
+<li>
+<p>\(x^3&gt;64\)</p>
+</li>
+<li>
+<p>\(x^3\leqslant0{,}001\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<ol>
+<li>
+<p>Quelles sont les images par la fonction inverse de \(-2\) ; \(\dfrac23\) et \(-\dfrac34\) ?</p>
+</li>
+<li>
+<p>Quels sont les antécédents par la fonction inverse de \(10^{-6}\) ; \(\dfrac53\) et
+  \(-\dfrac1{\sqrt2}\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Sans calculatrice, résoudre dans \(\R\) :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(x^3=0{,}125\)</p>
+</li>
+<li>
+<p>\(x^3=-27\)</p>
+</li>
+<li>
+<p>\(x^3=1\,000\)</p>
+</li>
+<li>
+<p>\(x^3&lt;125\)</p>
+</li>
+<li>
+<p>\(x^3+1\geqslant0\)</p>
+</li>
+<li>
+<p>\(x^3&gt;-0{,}008\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>On a représenté ci-dessous les courbes \(\mathscr{C}_1\), \(\mathscr{C}_2\) et \(\mathscr{C}_3\)
+des fonctions \(f\), \(g\) et \(h\) définies sur \(\R\) par
+<div class="formule">\[f(x)=(x+1)^3\pv\quad g(x)=x^3+1\quad\text{et}\quad h(x)=-x^2+1.\]</div>
+Sans calculatrice, associer chaque fonction à sa courbe. Justifier.</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/exercices-02.svg" alt="Trois courbes C1, C2 et C3 dans un repère" width="142" height="139" style="--largeur-figure:142" loading="lazy"></figure>
+</div>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Les trois courbes passent par \((0;1)\). Choisis une autre abscisse ou compare leurs formes.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>La courbe de \(h\) est une parabole tournée vers le bas. Pour distinguer les deux autres, calcule puis compare \(f(-0{,}5)\) et \(g(-0{,}5)\). Les deux points sont visibles dans le repère.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Associe les points calculés aux courbes du dessin et cite un point qui permet de justifier chacune des deux dernières associations.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Le nombre \(\dfrac38\) est :<br>
+  <strong>a)</strong> décimal <strong>b)</strong> rationnel <strong>c)</strong> entier</p>
+</li>
+<li>
+<p>On lance un dé équilibré à six faces. La probabilité d'obtenir un multiple de \(3\) est :<br>
+  <strong>a)</strong> \(\dfrac13\) <strong>b)</strong> \(\dfrac26\) <strong>c)</strong> \(\dfrac12\)</p>
+</li>
+<li>
+<p>Les solutions de l'équation \(x^2=9\) sont :<br>
+  <strong>a)</strong> \(3\) seulement <strong>b)</strong> \(-3\) et \(3\) <strong>c)</strong> \(81\) et \(-81\)</p>
+</li>
+<li>
+<p>\((2x+3)^2\) est égal à :<br>
+  <strong>a)</strong> \(4x^2+9\) <strong>b)</strong> \(4x^2+12x+9\) <strong>c)</strong> \(4x^2+6x+9\)</p>
+</li>
+<li>
+<p>La droite d'équation \(y=-3x+2\) :<br>
+  <strong>a)</strong> passe par le point \((1\pv-1)\) <strong>b)</strong> a pour ordonnée à l'origine
+  \(2\) <strong>c)</strong> est parallèle à la droite d'équation \(y=3x\)</p>
+</li>
+<li>
+<p>Après une baisse de \(20\,\%\), pour revenir au prix de départ, il faut une hausse :<br>
+  <strong>a)</strong> de \(20\,\%\) <strong>b)</strong> de \(25\,\%\) <strong>c)</strong> de coefficient
+  multiplicateur \(\dfrac1{0{,}8}\)</p>
+</li>
+<li>
+<p>Dans un repère orthonormé, \(A(1\pv2)\) et \(B(4\pv-2)\) :<br>
+  <strong>a)</strong> \(AB=5\) <strong>b)</strong> \(AB=7\) <strong>c)</strong> \(\vecteur{AB}\coordp{3}{-4}\)</p>
+</li>
+<li>
+<p>L'image de \(-2\) par la fonction cube est :<br>
+  <strong>a)</strong> \(-6\) <strong>b)</strong> \(-8\) <strong>c)</strong> \(8\)</p>
+</li>
+<li>
+<p>L'image de \(\dfrac45\) par la fonction inverse est :<br>
+  <strong>a)</strong> \(\dfrac54\) <strong>b)</strong> \(-\dfrac45\) <strong>c)</strong> \(1{,}25\)</p>
+</li>
+<li>
+<p>L'équation \(\dfrac1x=0\) :<br>
+  <strong>a)</strong> a pour solution \(0\) <strong>b)</strong> n'a pas de solution <strong>c)</strong> a pour solution \(1\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Signe des fonctions inverse et cube (prop. 5)</div><div class="renvoi-liens"><a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-signe" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+<p>Déterminer le signe des fonctions suivantes sur l'intervalle précisé.</p>
+<ol>
+<li>
+<p>\(g(x)=\dfrac1x\times\sqrt x\) sur \(\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>\(h(x)=x^3+\dfrac1x\) sur \(\Intoo{-\infty}{0}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+<p>Construire le tableau de signes des fonctions suivantes sur l'intervalle précisé.</p>
+<ol>
+<li>
+<p>\(f(x)=x^3\big(x^2+2\big)\) sur \(\R\).</p>
+</li>
+<li>
+<p>\(g(x)=\dfrac{\sqrt x}{2x-1}\) sur \(\Intfo{0}{\frac12}\cup\Intoo{\frac12}{+\infty}\).</p>
+</li>
+<li>
+<p>\(h(x)=\dfrac{x^3}{1+\sqrt x}\) sur \(\Intfo{0}{+\infty}\).</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Pour chaque expression, repère l’ensemble indiqué, les zéros et les valeurs interdites avant de tracer les lignes.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour \(f\), la ligne de \(x^2+2\) garde le même signe. Appuie-toi sur le signe de \(x^3\) pour compléter la dernière ligne.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Pour \(g\), la racine peut s’annuler en 0. La valeur \(1/2\) annule le dénominateur et ne fait pas partie du domaine. Sépare les deux rôles dans le tableau.</p>
+<details>
+<summary>Indice 4</summary>
+<div class="indice-contenu"><p>Pour \(h\), \(1+\sqrt{x}\) est strictement positif sur le domaine. Pour la dernière ligne, étudie seulement le signe de \(x^3\) sur ce domaine.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> QCM de révision</h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Les solutions de l'équation \(|x+3|=2\) sont :<br>
+  <strong>a)</strong> \(-1\) et \(-5\) <strong>b)</strong> \(1\) et \(5\) <strong>c)</strong> \(-1\) seulement</p>
+</li>
+<li>
+<p>\(A\) est un événement tel que \(\mathbb{P}(A)=0{,}3\). Alors \(\mathbb{P}\big(\overline A\big)\)
+  est égal à :<br>
+  <strong>a)</strong> \(0{,}7\) <strong>b)</strong> \(-0{,}3\) <strong>c)</strong> \(1-0{,}3\)</p>
+</li>
+<li>
+<p>Pour \(\vec u\coordp{1}{3}\) et \(\vec v\coordp{-2}{1}\), le vecteur \(2\vec u-\vec v\) a
+  pour coordonnées :<br>
+  <strong>a)</strong> \(\coordp{4}{5}\) <strong>b)</strong> \(\coordp{0}{5}\) <strong>c)</strong> \(\coordp{4}{7}\)</p>
+</li>
+<li>
+<p>\(f\) est croissante sur \(\Intff{0}{4}\). Alors :<br>
+  <strong>a)</strong> \(f(1)\leqslant f(3)\) <strong>b)</strong> \(f(4)\) est le maximum de \(f\) sur
+  \(\Intff{0}{4}\) <strong>c)</strong> \(f(0)\geqslant f(2)\)</p>
+</li>
+<li>
+<p>\(x^2-6x+9\) est égal à :<br>
+  <strong>a)</strong> \((x-3)^2\) <strong>b)</strong> \((x+3)^2\) <strong>c)</strong> \((x-3)(x+3)\)</p>
+</li>
+<li>
+<p>On multiplie par \(2\) toutes les valeurs d'une série statistique. Alors la moyenne :<br>
+  <strong>a)</strong> est multipliée par \(2\) <strong>b)</strong> augmente de \(2\) <strong>c)</strong> ne change pas</p>
+</li>
+<li>
+<p>Le nombre \(x^3\) :<br>
+  <strong>a)</strong> est positif pour tout réel \(x\) <strong>b)</strong> a le même signe que \(x\) <strong>c)</strong> est négatif pour \(x\in\Intoo{-\infty}{0}\)</p>
+</li>
+<li>
+<p>Sur \(\Intoo{0}{+\infty}\), l'expression \(-\dfrac5x\) est :<br>
+  <strong>a)</strong> positive <strong>b)</strong> négative <strong>c)</strong> nulle pour \(x=5\)</p>
+</li>
+<li>
+<p>L'équation \(x^3=-1\) a pour solution(s) :<br>
+  <strong>a)</strong> \(1\) et \(-1\) <strong>b)</strong> \(-1\) seulement <strong>c)</strong> aucune</p>
+</li>
+<li>
+<p>L'inéquation \(\sqrt x&lt;3\) a pour ensemble de solutions :<br>
+  <strong>a)</strong> \(\Intfo{0}{9}\) <strong>b)</strong> \(\Intoo{-\infty}{9}\) <strong>c)</strong> \(\Intfo{0}{3}\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Variations de la fonction inverse (th. 6)</div><div class="renvoi-liens"><a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-variations" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>Soit \(x\) un réel vérifiant \(1\leqslant x\leqslant4\).</p>
+<ol>
+<li>
+<p>Déterminer un encadrement de \(\dfrac1x\).</p>
+</li>
+<li>
+<p>En déduire que \(-3\leqslant-\dfrac3x\leqslant-\dfrac34\). En déduire un encadrement
+  de \(1-\dfrac3x\).</p>
+</li>
+<li>
+<p>Soit \(y\) un réel vérifiant \(-3\leqslant y\leqslant-1\). Encadrer au mieux
+  \(\dfrac2y\), \(-\dfrac4y+4\) et \(\dfrac1{y^2}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> Variations d'une fonction rationnelle</h3>
+<p>On souhaite étudier les variations de la fonction \(f\) définie sur \(\R\) par
+<div class="formule">\[f(x)=-\frac2{x^2+1}.\]</div></p>
+<ol>
+<li>
+<p>À l'aide de la calculatrice, conjecturer le tableau de variations de \(f\).</p>
+</li>
+<li>
+<p>La fonction \(f\) s'obtient en enchaînant des fonctions de référence :
+  <div class="formule">\[x\xrightarrow{\ \text{carré}\ }x^2\xrightarrow{\ +1\ }x^2+1\]</div>
+  <div class="formule">\[\xrightarrow{\ \text{inverse}\ }\frac1{x^2+1}\xrightarrow{\ \times(-2)\ }-\frac2{x^2+1}.\]</div>
+  On considère deux réels \(a\) et \(b\) tels que \(b&lt;a\leqslant0\). En appliquant successivement
+  les fonctions du schéma, recopier et compléter les étapes du raisonnement suivant par des
+  inégalités, en justifiant chaque étape.</p>
+<ol type="a" class="sous-questions">
+<li>
+<p>On a \(0\ \dots\ a^2\ \dots\ b^2\) car …</p>
+</li>
+<li>
+<p>D'où \(1\ \dots\ a^2+1\ \dots\ b^2+1\) car …</p>
+</li>
+<li>
+<p>Et donc \(1\ \dots\ \dfrac1{a^2+1}\ \dots\ \dfrac1{b^2+1}\) car …</p>
+</li>
+<li>
+<p>D'où \(-2\ \dots\ f(a)\ \dots\ f(b)\) car …</p>
+</li>
+<li>
+<p>La fonction \(f\) est donc … sur l'intervalle …</p>
+</li>
+</ol>
+</li>
+<li>
+<p>De la même façon, étudier les variations de \(f\) sur l'intervalle
+  \(\Intfo{0}{+\infty}\).</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1 · question 1</summary>
+<div class="indice-contenu"><p>Regarde le graphe de part et d’autre de 0. Repère aussi son éventuelle symétrie.</p>
+<details>
+<summary>Indice 2 · question 2</summary>
+<div class="indice-contenu"><p>Dans \(b&lt;a\leqslant0\), commence par comparer \(b^2\) et \(a^2\) sur la branche négative du carré. L’ajout de 1 conserve l’ordre et rend les deux nombres strictement positifs.</p>
+<details>
+<summary>Indice 3 · question 2</summary>
+<div class="indice-contenu"><p>L’inverse renverse l’ordre sur les nombres positifs. La multiplication par \(-2\) le renverse de nouveau. À la fin, identifie clairement quelle expression est \(f(a)\) et laquelle est \(f(b)\).</p>
+<details>
+<summary>Indice 4 · question 3</summary>
+<div class="indice-contenu"><p>Reprends la chaîne pour deux réels positifs. Seule l’étape du carré change de sens par rapport au cas négatif.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+</section>
+<section class="partie autonomie" aria-labelledby="autonomie"><h2 id="autonomie"><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions inverse et cube (déf. 1 à prop. 4)</div><div class="renvoi-liens"><a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-inverse" target="_blank" rel="noopener">Partie 1<span class="renvoi-icone" aria-hidden="true">↗</span></a> <a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-cube" target="_blank" rel="noopener">Partie 2<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> Questions flash</h3>
+<p>Vrai ou faux ? Justifier.</p>
+<ol>
+<li>
+<p>L'inverse de \(5\) est \(-5\).</p>
+</li>
+<li>
+<p>Tout nombre de l'intervalle \(\Intfo{0}{+\infty}\) a un inverse.</p>
+</li>
+<li>
+<p>Si \(g\) est la fonction inverse, alors \(g(3)=0{,}3\).</p>
+</li>
+<li>
+<p>Le cube de \(-2\) est \(8\).</p>
+</li>
+<li>
+<p>Pour \(x\neq0\), \(x^3\) est le quotient de \(x^2\) par l'inverse de \(x\).</p>
+</li>
+<li>
+<p>Un nombre non nul et son inverse ont toujours le même signe.</p>
+</li>
+<li>
+<p>Un nombre et son cube ont toujours le même signe.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> Images par la fonction inverse</h3>
+<p>Calculer de tête l'image de chaque nombre par la fonction inverse.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(5\)</p>
+</li>
+<li>
+<p>\(10\)</p>
+</li>
+<li>
+<p>\(0{,}5\)</p>
+</li>
+<li>
+<p>\(-100\)</p>
+</li>
+<li>
+<p>\(\dfrac13\)</p>
+</li>
+<li>
+<p>\(-\dfrac14\)</p>
+</li>
+<li>
+<p>\(\dfrac34\)</p>
+</li>
+<li>
+<p>\(-\dfrac58\)</p>
+</li>
+<li>
+<p>\(-10^{6}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Antécédents par la fonction inverse</h3>
+<p>Déterminer l'antécédent de chaque nombre par la fonction inverse. Donner la réponse sous
+forme d'un entier ou d'une fraction.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(-1\)</p>
+</li>
+<li>
+<p>\(\dfrac13\)</p>
+</li>
+<li>
+<p>\(0{,}02\)</p>
+</li>
+<li>
+<p>\(10^{-2}\)</p>
+</li>
+<li>
+<p>\(\dfrac73\)</p>
+</li>
+<li>
+<p>\(-\dfrac29\)</p>
+</li>
+<li>
+<p>\(-1{,}5\)</p>
+</li>
+<li>
+<p>\(2{,}5\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> Avec la fonction cube</h3>
+<ol>
+<li>
+<p>Calculer l'image de chaque nombre par la fonction cube (sous forme fractionnaire
+  si besoin).</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:4">
+<li>
+<p>\(3\)</p>
+</li>
+<li>
+<p>\(-1\)</p>
+</li>
+<li>
+<p>\(-2\)</p>
+</li>
+<li>
+<p>\(-10\)</p>
+</li>
+<li>
+<p>\(\dfrac25\)</p>
+</li>
+<li>
+<p>\(-\dfrac14\)</p>
+</li>
+<li>
+<p>\(\dfrac{10}3\)</p>
+</li>
+<li>
+<p>\(-\dfrac32\)</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Déterminer l'antécédent de chaque nombre par la fonction cube.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(-1\)</p>
+</li>
+<li>
+<p>\(8\)</p>
+</li>
+<li>
+<p>\(-1\,000\)</p>
+</li>
+<li>
+<p>\(27\)</p>
+</li>
+<li>
+<p>\(0{,}001\)</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Avec l'hyperbole</h3>
+<p>Tracer l'hyperbole de la fonction inverse dans un repère orthonormé, puis résoudre
+graphiquement dans \(\R\) :</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:3">
+<li>
+<p>\(\dfrac1x=2\)</p>
+</li>
+<li>
+<p>\(\dfrac1x=-3\)</p>
+</li>
+<li>
+<p>\(\dfrac1x=0\)</p>
+</li>
+<li>
+<p>\(\dfrac1x\geqslant1\)</p>
+</li>
+<li>
+<p>\(\dfrac1x\leqslant-2\)</p>
+</li>
+<li>
+<p>\(\dfrac1x\leqslant3\)</p>
+</li>
+<li>
+<p>\(0{,}5&lt;\dfrac1x&lt;2\)</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Pour résoudre graphiquement \(1/x=k\), trace l’horizontale \(y=k\) et lis l’abscisse des intersections avec l’hyperbole.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour une inégalité, regarde les deux branches et projette sur l’axe des abscisses les portions au-dessus ou au-dessous de la droite seuil.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Dans la dernière question, trace les deux horizontales d’ordonnées \(0{,}5\) et 2. Garde les points de la courbe compris strictement entre elles. Vérifie dans chaque réponse si 0 et les points d’intersection sont à exclure.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> Équations et inéquations avec un cube</h3>
+<p>Résoudre dans \(\R\).</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(x^3=-0{,}001\)</p>
+</li>
+<li>
+<p>\(3x^3-2=22\)</p>
+</li>
+<li>
+<p>\(x^3+27&gt;0\)</p>
+</li>
+<li>
+<p>\(-1&lt;x^3&lt;27\)</p>
+</li>
+<li>
+<p>\(-64\leqslant x^3\leqslant0{,}125\)</p>
+</li>
+<li>
+<p>\(x^3\leqslant1\,000\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> Le carton cubique</h3>
+<p>Une entreprise fabrique des cartons en forme de cube. Pour une arête de longueur \(x\), en dm,
+on note \(V(x)\) le volume intérieur du carton, en dm\(^3\).</p>
+<ol>
+<li>
+<p>Exprimer \(V(x)\) en fonction de \(x\). Calculer \(V(3{,}1)\).</p>
+</li>
+<li>
+<p>Quelle arête faut-il pour un volume de \(125\) dm\(^3\) ?</p>
+</li>
+<li>
+<p>À l'aide de la calculatrice, donner la plus petite longueur d'arête, au dixième de dm,
+  pour obtenir un volume supérieur à \(30\) dm\(^3\).</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Un cube a trois dimensions égales. Exprime son volume en fonction de son arête et précise pourquoi l’arête est positive.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour un volume de 125 dm³, cherche l’entier dont le cube vaut 125. Tu peux vérifier ta proposition en multipliant trois fois la même longueur.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Dans la dernière question, teste deux longueurs successives séparées de 0,1 dm autour du seuil. Cherche un cube inférieur ou égal à 30, puis le premier qui dépasse 30.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> QCM</h3>
+<p>Pour chaque question, donner la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>La solution de l'équation \(\dfrac1x=-2\) est :<br>
+  <strong>a)</strong> \(0{,}5\) <strong>b)</strong> \(-0{,}5\) <strong>c)</strong> \(-\dfrac12\)</p>
+</li>
+<li>
+<p>La solution de l'équation \(x^3=27\) est :<br>
+  <strong>a)</strong> \(-3\) <strong>b)</strong> \(3\) <strong>c)</strong> \(9\)</p>
+</li>
+<li>
+<p>Les seuls nombres égaux à leur inverse sont :<br>
+  <strong>a)</strong> \(0\), \(1\) et \(-1\) <strong>b)</strong> \(1\) et \(2\) <strong>c)</strong> \(-1\) et \(1\)</p>
+</li>
+<li>
+<p>Les réels \(x\) tels que \(x^3&gt;-8\) forment l'intervalle :<br>
+  <strong>a)</strong> \(\Intfo{0}{+\infty}\) <strong>b)</strong> \(\Intoo{-2}{+\infty}\) <strong>c)</strong> \(\Intoo{-\infty}{-2}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Trois hyperboles</h3>
+<p>Les fonctions \(f\), \(g\) et \(h\) sont de la forme \(x\longmapsto\frac kx\), où \(k\) est un nombre
+réel. On a tracé leurs courbes \(\Cf\), \(\Cg\) et \(\Ch\) ; les points marqués d'une croix ont
+des coordonnées entières. Déterminer les expressions de \(f(x)\), \(g(x)\) et \(h(x)\).</p>
+<figure class="graphique"><img src="figures/exercices-03.svg" alt="Trois hyperboles et leurs points repérés" width="191" height="189" style="--largeur-figure:191" loading="lazy"></figure>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Vrai ou faux ?</h3>
+<p>Préciser si chacune des propositions suivantes est vraie ou fausse. Donner un contre-exemple
+pour les propositions fausses.</p>
+<ol>
+<li>
+<p>Si \(x&lt;0\), alors \(\dfrac1x&lt;0\).</p>
+</li>
+<li>
+<p>Si \(\dfrac1x&lt;0\), alors \(x&lt;0\).</p>
+</li>
+<li>
+<p>Si \(x=\dfrac1x\), alors \(x=1\).</p>
+</li>
+<li>
+<p>Si \(x=1\), alors \(x=\dfrac1x\).</p>
+</li>
+<li>
+<p>Si \(x\in\Intoo{0}{1}\), alors \(\dfrac1x\in\Intoo{0}{1}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Un programme de calcul</h3>
+<p>La fonction \(f\) est définie par le programme de calcul suivant :
+« Choisir un réel non nul ; prendre son inverse ; prendre l'opposé du résultat ; ajouter
+\(2\) ».</p>
+<ol>
+<li>
+<p>Quelle est l'image de \(1\) ? de \(4\) ?</p>
+</li>
+<li>
+<p>Parmi les expressions suivantes, laquelle correspond à \(f(x)\) ?
+  <div class="formule">\[\text{\textbf{a)}}\ \frac1x-2\qquad \text{\textbf{b)}}\ \frac1{x-2}\qquad
+  \text{\textbf{c)}}\ 2-\frac1x\]</div></p>
+</li>
+<li>
+<p>Résoudre les équations \(f(x)=1\), \(f(x)=-4\) et \(f(x)=2\).</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Signe des fonctions inverse et cube (prop. 5)</div><div class="renvoi-liens"><a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-signe" target="_blank" rel="noopener">Partie 3<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Signe sans calcul</h3>
+<p>Donner, sans calcul, le signe de chaque expression sur l'intervalle indiqué.</p>
+<ol>
+<li>
+<p>\(-x^3\) sur \(\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>\(-\dfrac4x\) sur \(\Intoo{-\infty}{0}\).</p>
+</li>
+<li>
+<p>\(x^3+x\) sur \(\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>\(x^2\times\dfrac1x\) sur \(\Intoo{-\infty}{0}\).</p>
+</li>
+<li>
+<p>\(-\dfrac2x-x^3\) sur \(\Intoo{0}{+\infty}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Inéquations et tableaux de signes</h3>
+<p>Résoudre dans \(\R\) (dans \(\R^*\) pour la question 4) à l'aide d'un tableau de signes.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(x^2(2x-1)\geqslant0\)</p>
+</li>
+<li>
+<p>\(x^3(x-2)&lt;0\)</p>
+</li>
+<li>
+<p>\(x^2(3-x)&gt;0\)</p>
+</li>
+<li>
+<p>\(\dfrac1x\,(2x+10)\leqslant0\)</p>
+</li>
+<li>
+<p>\(x^3+x^4&lt;0\)</p>
+</li>
+<li>
+<p>\(x^2-3x^3&lt;0\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Égaux à leur cube</h3>
+<p>Neela affirme : « Il y a exactement deux nombres égaux à leur cube. » Thibaut lui
+répond : « Non, il y en a exactement trois. »</p>
+<ol>
+<li>
+<p>Vérifier que, pour tout réel \(x\), \(x^3-x=x(x-1)(x+1)\).</p>
+</li>
+<li>
+<p>Résoudre l'équation \(x^3=x\). Qui a raison ?</p>
+</li>
+<li>
+<p>Résoudre l'inéquation \(x^3&gt;x\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Un nombre et son inverse</h3>
+<p>On cherche les réels \(x\) non nuls tels que \(\dfrac1x&gt;x\).</p>
+<ol>
+<li>
+<p>Justifier que \(\dfrac1x&gt;x\) équivaut à \(\dfrac1x-x&gt;0\).</p>
+</li>
+<li>
+<p>Vérifier que, pour tout réel \(x\) non nul, \(\dfrac1x-x=\dfrac{(1-x)(1+x)}x\).</p>
+</li>
+<li>
+<p>Résoudre l'inéquation \(\dfrac1x&gt;x\) à l'aide d'un tableau de signes.</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1 · question 1</summary>
+<div class="indice-contenu"><p>Soustrais la même expression aux deux membres en conservant la condition \(x\ne0\).</p>
+<details>
+<summary>Indice 2 · question 2</summary>
+<div class="indice-contenu"><p>Écris le terme \(x\) sous la forme \(x^2/x\), puis utilise une différence de carrés au numérateur.</p>
+<details>
+<summary>Indice 3 · question 3</summary>
+<div class="indice-contenu"><p>Place sur une seule ligne les nombres qui annulent \(1-x\), \(1+x\) ou le dénominateur \(x\). Fais une ligne par facteur.</p>
+<details>
+<summary>Indice 4 · question 3</summary>
+<div class="indice-contenu"><p>Combine les signes sur chaque intervalle. Conserve les zones strictement positives et vérifie les trois points de coupure séparément.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Factoriser d'abord</h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=-x^4+3x^3-2x^2\).</p>
+<ol>
+<li>
+<p>Montrer que, pour tout réel \(x\), \(f(x)=x^2(x-1)(-x+2)\).</p>
+</li>
+<li>
+<p>Construire le tableau de signes de \(f\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Signe d'un quotient</h3>
+<p>Construire le tableau de signes de chaque expression sur l'ensemble indiqué.</p>
+<ol>
+<li>
+<p>\(\dfrac{x^3}{x-3}\) sur \(\Intoo{-\infty}{3}\cup\Intoo{3}{+\infty}\).</p>
+</li>
+<li>
+<p>\(\dfrac{x+4}{x^3}\) sur \(\Intoo{-\infty}{0}\cup\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>\(\dfrac{x^2+1}{x}\) sur \(\Intoo{-\infty}{0}\cup\Intoo{0}{+\infty}\).</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Variations de la fonction inverse (th. 6)</div><div class="renvoi-liens"><a href="Chapitre 13 - Fonctions de référence (partie 2) - cours.html#sec-variations" target="_blank" rel="noopener">Partie 4<span class="renvoi-icone" aria-hidden="true">↗</span></a></div></aside>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Comparer sans calculatrice</h3>
+<p>Comparer les nombres, sans calculatrice, en utilisant le sens de variation des fonctions de
+référence.</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(\dfrac17\) et \(\dfrac18\)</p>
+</li>
+<li>
+<p>\(\dfrac1{-4}\) et \(\dfrac1{-5}\)</p>
+</li>
+<li>
+<p>\((-4{,}76)^3\) et \((-4{,}7)^3\)</p>
+</li>
+<li>
+<p>\(\dfrac1{-3}\) et \(-\dfrac15\)</p>
+</li>
+<li>
+<p>\((-0{,}4)^3\) et \(0{,}4^3\)</p>
+</li>
+<li>
+<p>\(1{,}9^3\) et \(2{,}1^3\)</p>
+</li>
+<li>
+<p>\(\dfrac1{4{,}2}\) et \(\dfrac1{5{,}3}\)</p>
+</li>
+<li>
+<p>\(\dfrac1{\sqrt2}\) et \(\dfrac1{1{,}5}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Encadrer un inverse</h3>
+<p>Dans chaque cas, donner l'information la plus précise possible sur \(\dfrac1x\).</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(x&gt;5\)</p>
+</li>
+<li>
+<p>\(x&lt;-4\)</p>
+</li>
+<li>
+<p>\(6&lt;x&lt;7\)</p>
+</li>
+<li>
+<p>\(x\geqslant4\)</p>
+</li>
+<li>
+<p>\(x\leqslant-5\)</p>
+</li>
+<li>
+<p>\(0{,}1\leqslant x\leqslant1{,}6\)</p>
+</li>
+<li>
+<p>\(-5\leqslant x\leqslant-1\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Tableaux de variations</h3>
+<p>Dresser le tableau de variations :</p>
+<ol>
+<li>
+<p>de la fonction inverse sur \(\Intfo{-5}{0}\cup\Intof{0}{5}\) ;</p>
+</li>
+<li>
+<p>de la fonction cube sur \(\Intff{-1}{10}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Des encadrements en chaîne</h3>
+<p>Dans chaque cas, on donne une inégalité vérifiée par \(x\). Déterminer une inégalité vérifiée
+par \(y\).</p>
+<ol>
+<li>
+<p>\(x&lt;-2\) et \(y=\dfrac1x\).</p>
+</li>
+<li>
+<p>\(x\geqslant-5\) et \(y=x^3\).</p>
+</li>
+<li>
+<p>\(2\leqslant x\leqslant4\) et \(y=\dfrac3x+1\).</p>
+</li>
+<li>
+<p>\(x&gt;2\) et \(y=-\dfrac1{x-2}\).</p>
+</li>
+<li>
+<p>\(1\leqslant x\leqslant3\) et \(y=2-4(x-5)^3\).</p>
+</li>
+</ol>
+<div class="indices">
+<details>
+<summary>Indice 1</summary>
+<div class="indice-contenu"><p>Écris une ligne par transformation de \(x\) vers \(y\). Note à chaque ligne si l’ordre est conservé ou renversé.</p>
+<details>
+<summary>Indice 2</summary>
+<div class="indice-contenu"><p>Pour l’inverse, vérifie d’abord que toutes les valeurs considérées appartiennent à une même branche. Si \(x&lt;-2\), utilise aussi le signe de \(1/x\) pour déterminer la borne du côté de 0.</p>
+<details>
+<summary>Indice 3</summary>
+<div class="indice-contenu"><p>Dans d), étudie d’abord \(x-2\). Utilise son signe pour obtenir celui de son inverse, puis compare après multiplication par \(-1\).</p>
+<details>
+<summary>Indice 4</summary>
+<div class="indice-contenu"><p>Dans e), commence par encadrer \(x-5\). Le cube conserve l’ordre même sur les nombres négatifs. Multiplier par \(-4\) le renverse, puis ajouter 2 le conserve.</p>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</details>
+</div>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Comparer \(A\) et \(B\)</h3>
+<ol>
+<li>
+<p>Soient deux réels \(a\) et \(b\) vérifiant \(5\leqslant a\leqslant b\). Dans chaque cas,
+  comparer les nombres \(A\) et \(B\).</p>
+<ol type="a" class="sous-questions tasks" style="--colonnes:2">
+<li>
+<p>\(A=a^2\) et \(B=b^2\)</p>
+</li>
+<li>
+<p>\(A=\dfrac1a\) et \(B=\dfrac1b\)</p>
+</li>
+<li>
+<p>\(A=a^3\) et \(B=b^3\)</p>
+</li>
+<li>
+<p>\(A=\dfrac1{a^2}\) et \(B=\dfrac1{b^2}\)</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Reprendre les questions précédentes en supposant cette fois que
+  \(a\leqslant b\leqslant-2\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Le volume d'une boule</h3>
+<p>Le volume d'une boule de rayon \(r\) est \(V(r)=\dfrac43\pi r^3\).</p>
+<ol>
+<li>
+<p>Quel est le sens de variation de la fonction cube sur \(\Intfo{0}{+\infty}\) ?</p>
+</li>
+<li>
+<p>En déduire le sens de variation de la fonction \(V\) sur \(\Intfo{0}{+\infty}\).</p>
+</li>
+<li>
+<ol type="a" class="sous-questions">
+<li>
+<p>Une boule a un rayon compris entre \(10\) et \(15\) cm. Encadrer le plus précisément
+    possible son volume.</p>
+</li>
+<li>
+<p>Encadrer entre deux entiers consécutifs le rayon d'une boule de volume
+    \(1\,000\) cm\(^3\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> La couleur des étoiles</h3>
+<p>Une étoile de température \(T\) (en kelvins) émet une lumière dont l'intensité est maximale pour
+la longueur d'onde \(\lambda\) (en mètres). La loi de Wien relie ces deux grandeurs :
+<div class="formule">\[\lambda=\frac{2{,}898\times10^{-3}}{T}.\]</div></p>
+<ol>
+<li>
+<p>Étudier le sens de variation de la fonction \(f:T\longmapsto\lambda\) sur
+  \(\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>Deux étoiles \(A\) et \(B\) ont des longueurs d'onde \(\lambda_A\) et \(\lambda_B\) telles
+  que \(\lambda_A&lt;\lambda_B\). Comparer leurs températures.</p>
+</li>
+<li>
+<p>Les étoiles jaunes, comme le Soleil, ont une température comprise entre \(5\,000\) et
+  \(6\,000\) K. Encadrer leur longueur d'onde \(\lambda\).</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie plus-loin" aria-labelledby="pour-aller-plus-loin"><h2 id="pour-aller-plus-loin"><span>3</span> <b>Pour aller plus loin <span class="fusees" aria-label="1 fusée(s)">🚀</span></b></h2>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> \(x\), \(x^2\) et \(x^3\) <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<ol>
+<li>
+<p>Soit \(x\geqslant1\). En multipliant les deux membres de l'inégalité \(x\geqslant1\) par
+  \(x\), montrer que \(x^2\geqslant x\). Montrer de même que \(x^3\geqslant x^2\).</p>
+</li>
+<li>
+<p>Soit \(0\leqslant x\leqslant1\). Montrer que \(x^3\leqslant x^2\leqslant x\).</p>
+</li>
+<li>
+<p>Ranger sans calculatrice, dans l'ordre croissant : \(0{,}9\) ; \(0{,}9^2\) ; \(0{,}9^3\), puis
+  \(1{,}1\) ; \(1{,}1^2\) ; \(1{,}1^3\).</p>
+</li>
+<li>
+<p>Et pour \(x\) négatif ? Comparer \(x\) et \(x^3\) lorsque \(x\leqslant-1\), puis lorsque
+  \(-1\leqslant x\leqslant0\) (on pourra utiliser l'exercice <a href="#exercice-25">25</a>).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Le cube d'une somme <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<ol>
+<li>
+<p>Développer \((a+b)^2\), puis \((a+b)^3=(a+b)^2(a+b)\). Montrer que
+  <div class="formule">\[(a+b)^3=a^3+3a^2b+3ab^2+b^3.\]</div></p>
+</li>
+<li>
+<p>En déduire, sans calculatrice, la valeur de \(1\,001^3\) et celle de \(11^3\).</p>
+</li>
+<li>
+<p>En remplaçant \(b\) par \(-b\), développer \((a-b)^3\). Calculer \(99^3\) sans
+  calculatrice.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Rectangle et hyperbole <span class="fusees" aria-label="1 fusée(s)">🚀</span></h3>
+<p>Dans un repère orthonormé, \(M\) est un point de la courbe de la fonction inverse, d'abscisse
+\(x&gt;0\). On note \(P\) et \(Q\) les points de l'axe des abscisses et de l'axe des ordonnées tels
+que \(OPMQ\) soit un rectangle.</p>
+<figure class="graphique"><img src="figures/exercices-04.svg" alt="Rectangle OPMQ associé à un point de l’hyperbole" width="134" height="106" style="--largeur-figure:134" loading="lazy"></figure>
+<ol>
+<li>
+<p>Montrer que l'aire du rectangle \(OPMQ\) vaut toujours \(1\).</p>
+</li>
+<li>
+<p>Exprimer son périmètre \(p(x)\) en fonction de \(x\).</p>
+</li>
+<li>
+<p>Vérifier que, pour tout \(x&gt;0\), \(x+\dfrac1x-2=\dfrac{(x-1)^2}x\).</p>
+</li>
+<li>
+<p>En déduire que \(x+\dfrac1x\geqslant2\) pour tout \(x&gt;0\). Pour quelle position de \(M\)
+  le périmètre est-il le plus petit ? Que dire alors du rectangle ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Volume maximal <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On dispose d'un carton carré de côté \(12\) cm. Dans les quatre coins, on découpe des carrés
+identiques de côté \(x\) (en cm), puis on replie les bords pour obtenir une boîte sans
+couvercle, en forme de pavé droit. On note \(f(x)\) son volume, en cm\(^3\).</p>
+<figure class="graphique"><img src="figures/exercices-05.svg" alt="Patron de la boîte découpée dans un carton carré de 12 cm" width="138" height="130" style="--largeur-figure:138" loading="lazy"></figure>
+<ol>
+<li>
+<p>Justifier que \(0\leqslant x\leqslant6\).</p>
+</li>
+<li>
+<p>Exprimer les dimensions de la boîte en fonction de \(x\), puis montrer que
+  \(f(x)=x(12-2x)^2\).</p>
+</li>
+<li>
+<p>À l'aide de la calculatrice, conjecturer le volume maximal de la boîte.</p>
+</li>
+<li>
+<p>Démontrer que, pour tout réel \(x\), \(f(x)-128=4(x-8)(x-2)^2\).</p>
+</li>
+<li>
+<p>Comment doit-on découper le carton pour que le volume de la boîte soit maximal ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> L'enclos <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On veut construire, le long d'un mur, un enclos rectangulaire d'aire \(450\) m\(^2\). Le mur
+forme un côté de l'enclos ; les trois autres côtés sont fermés par une clôture. On note \(x\)
+la longueur, en m, de chacun des deux côtés perpendiculaires au mur (\(x&gt;0\)).</p>
+<ol>
+<li>
+<p>Exprimer la longueur du côté parallèle au mur en fonction de \(x\).</p>
+</li>
+<li>
+<p>Montrer que la longueur de la clôture est \(L(x)=2x+\dfrac{450}x\).</p>
+</li>
+<li>
+<p>Vérifier que, pour tout \(x&gt;0\), \(L(x)-60=\dfrac{2(x-15)^2}x\).</p>
+</li>
+<li>
+<p>En déduire les dimensions de l'enclos qui demandent le moins de clôture.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Un cube égal à 2 <span class="fusees" aria-label="2 fusée(s)">🚀🚀</span></h3>
+<p>On cherche une valeur approchée de la solution de l'équation \(x^3=2\).</p>
+<ol>
+<li>
+<p>Expliquer pourquoi cette équation a une seule solution, et pourquoi elle est comprise
+  entre \(1\) et \(2\).</p>
+</li>
+<li>
+<p>On considère la fonction Python suivante.
+</p>
+<pre><code>def balayage(pas):
+    x = 1
+    while (x + pas)**3 &lt; 2:
+        x = x + pas
+    return x</code></pre>
+<p>
+  Que renvoie (environ) <code>balayage(0.1)</code> ? Quel encadrement de la solution en
+  déduit-on ?</p>
+</li>
+<li>
+<p>Programmer cette fonction et l'utiliser pour encadrer la solution à \(10^{-3}\) près.</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie reponses" aria-labelledby="reponses"><h2 id="reponses"><span>4</span> <b>Réponses de l'Autonomie</b></h2>
+<p class="reponse"><a href="#exercice-12">Exercice 12.</a> <strong>1.</strong> Faux : c'est \(\frac15\) (\(-5\) est l'opposé). <strong>2.</strong>
+Faux : \(0\) n'a pas d'inverse. <strong>3.</strong> Faux : \(\frac13\neq0{,}3\). <strong>4.</strong> Faux : \(-8\). <strong>5.</strong> Vrai : \(x^2\div\frac1x=x^2\times x\). <strong>6.</strong> Vrai. <strong>7.</strong> Vrai.</p>
+<p class="reponse"><a href="#exercice-13">Exercice 13.</a> \(0{,}2\) ; \(0{,}1\) ; \(2\) ; \(-0{,}01\) ; \(3\) ; \(-4\) ; \(\frac43\) ; \(-\frac85\) ;
+\(-10^{-6}\).</p>
+<p class="reponse"><a href="#exercice-14">Exercice 14.</a> \(-1\) ; \(3\) ; \(50\) ; \(100\) ; \(\frac37\) ; \(-\frac92\) ; \(-\frac23\) ;
+\(\frac25\).</p>
+<p class="reponse"><a href="#exercice-15">Exercice 15.</a> <strong>1.</strong> \(27\) ; \(-1\) ; \(-8\) ; \(-1\,000\) ; \(\frac8{125}\) ; \(-\frac1{64}\) ;
+\(\frac{1\,000}{27}\) ; \(-\frac{27}8\). <strong>2.</strong> \(-1\) ; \(2\) ; \(-10\) ; \(3\) ; \(0{,}1\).</p>
+<p class="reponse"><a href="#exercice-16">Exercice 16.</a> <strong>a)</strong> \(\frac12\). <strong>b)</strong> \(-\frac13\). <strong>c)</strong>
+Aucune solution. <strong>d)</strong> \(\Intof{0}{1}\). <strong>e)</strong>
+\(\Intfo{-\frac12}{0}\). <strong>f)</strong> \(\Intoo{-\infty}{0}\cup\Intfo{\frac13}{+\infty}\).
+ <strong>g)</strong> \(\Intoo{\frac12}{2}\).</p>
+<p class="reponse"><a href="#exercice-17">Exercice 17.</a> <strong>a)</strong> \(-0{,}1\). <strong>b)</strong> \(2\). <strong>c)</strong>
+\(\Intoo{-3}{+\infty}\). <strong>d)</strong> \(\Intoo{-1}{3}\). <strong>e)</strong>
+\(\Intff{-4}{0{,}5}\). <strong>f)</strong> \(\Intof{-\infty}{10}\).</p>
+<p class="reponse"><a href="#exercice-18">Exercice 18.</a> <strong>1.</strong> \(V(x)=x^3\) ; \(V(3{,}1)=29{,}791\) dm\(^3\). <strong>2.</strong>
+\(5\) dm. <strong>3.</strong> \(3{,}1^3&lt;30&lt;3{,}2^3\) : il faut une arête d'au moins \(3{,}2\) dm.</p>
+<p class="reponse"><a href="#exercice-19">Exercice 19.</a> <strong>1.</strong> b, c. <strong>2.</strong> b. <strong>3.</strong> c. <strong>4.</strong> b.</p>
+<p class="reponse"><a href="#exercice-20">Exercice 20.</a> \(f(x)=\frac2x\) ; \(g(x)=-\frac3x\) ; \(h(x)=\frac4x\).</p>
+<p class="reponse"><a href="#exercice-21">Exercice 21.</a> <strong>1.</strong> Vrai. <strong>2.</strong> Vrai. <strong>3.</strong> Faux :
+\(x=-1\). <strong>4.</strong> Vrai. <strong>5.</strong> Faux : \(x=0{,}5\) donne \(2\).</p>
+<p class="reponse"><a href="#exercice-22">Exercice 22.</a> <strong>1.</strong> \(1\) et \(1{,}75\). <strong>2.</strong> c. <strong>3.</strong>
+\(x=1\) ; \(x=\frac16\) ; aucune solution.</p>
+<p class="reponse"><a href="#exercice-23">Exercice 23.</a> <strong>1.</strong> Négatif. <strong>2.</strong> Positif. <strong>3.</strong>
+Positif. <strong>4.</strong> Négatif. <strong>5.</strong> Négatif.</p>
+<p class="reponse"><a href="#exercice-24">Exercice 24.</a> <strong>1.</strong> \(\{0\}\cup\Intfo{\frac12}{+\infty}\). <strong>2.</strong>
+\(\Intoo{0}{2}\). <strong>3.</strong> \(\Intoo{-\infty}{0}\cup\Intoo{0}{3}\). <strong>4.</strong> \(\Intfo{-5}{0}\). <strong>5.</strong> \(\Intoo{-1}{0}\). <strong>6.</strong>
+\(\Intoo{\frac13}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-25">Exercice 25.</a> <strong>2.</strong> \(-1\), \(0\) et \(1\) : Thibaut a raison. <strong>3.</strong>
+\(\Intoo{-1}{0}\cup\Intoo{1}{+\infty}\).</p>
+<p class="reponse"><a href="#exercice-26">Exercice 26.</a> <strong>3.</strong> \(\Intoo{-\infty}{-1}\cup\Intoo{0}{1}\).</p>
+<p class="reponse"><a href="#exercice-27">Exercice 27.</a> <strong>2.</strong> \(f(x)&lt;0\) sur \(\Intoo{-\infty}{0}\), \(\Intoo{0}{1}\) et
+\(\Intoo{2}{+\infty}\) ; \(f(x)&gt;0\) sur \(\Intoo{1}{2}\) ; \(f\) s'annule en \(0\), \(1\) et \(2\).</p>
+<p class="reponse"><a href="#exercice-28">Exercice 28.</a> <strong>1.</strong> Positif sur \(\Intoo{-\infty}{0}\) et \(\Intoo{3}{+\infty}\),
+négatif sur \(\Intoo{0}{3}\), nul en \(0\). <strong>2.</strong> Positif sur
+\(\Intoo{-\infty}{-4}\) et \(\Intoo{0}{+\infty}\), négatif sur \(\Intoo{-4}{0}\), nul en
+\(-4\). <strong>3.</strong> Même signe que \(x\).</p>
+<p class="reponse"><a href="#exercice-29">Exercice 29.</a> <strong>a)</strong> \(\frac17&gt;\frac18\). <strong>b)</strong>
+\(\frac1{-4}&lt;\frac1{-5}\). <strong>c)</strong> \((-4{,}76)^3&lt;(-4{,}7)^3\). <strong>d)</strong>
+\(\frac1{-3}&lt;-\frac15\). <strong>e)</strong> \((-0{,}4)^3&lt;0{,}4^3\). <strong>f)</strong>
+\(1{,}9^3&lt;2{,}1^3\). <strong>g)</strong> \(\frac1{4{,}2}&gt;\frac1{5{,}3}\). <strong>h)</strong>
+\(\frac1{\sqrt2}&gt;\frac1{1{,}5}\) car \(\sqrt2&lt;1{,}5\) (\(1{,}5^2=2{,}25&gt;2\)).</p>
+<p class="reponse"><a href="#exercice-30">Exercice 30.</a> <strong>a)</strong> \(0&lt;\frac1x&lt;0{,}2\). <strong>b)</strong>
+\(-0{,}25&lt;\frac1x&lt;0\). <strong>c)</strong> \(\frac17&lt;\frac1x&lt;\frac16\). <strong>d)</strong>
+\(0&lt;\frac1x\leqslant0{,}25\). <strong>e)</strong> \(-0{,}2\leqslant\frac1x&lt;0\). <strong>f)</strong> \(0{,}625\leqslant\frac1x\leqslant10\). <strong>g)</strong>
+\(-1\leqslant\frac1x\leqslant-0{,}2\).</p>
+<p class="reponse"><a href="#exercice-31">Exercice 31.</a> <strong>1.</strong> Décroissante sur \(\Intfo{-5}{0}\) (de \(-0{,}2\) vers le bas) et
+sur \(\Intof{0}{5}\) (jusqu'à \(0{,}2\)), avec une double barre en \(0\). <strong>2.</strong>
+Croissante sur \(\Intff{-1}{10}\), de \(-1\) à \(1\,000\).</p>
+<p class="reponse"><a href="#exercice-32">Exercice 32.</a> <strong>1.</strong> \(-\frac12&lt;y&lt;0\). <strong>2.</strong>
+\(y\geqslant-125\). <strong>3.</strong> \(\frac74\leqslant y\leqslant\frac52\). <strong>4.</strong> \(y&lt;0\). <strong>5.</strong> \(34\leqslant y\leqslant258\).</p>
+<p class="reponse"><a href="#exercice-33">Exercice 33.</a> <strong>1.</strong> \(A\leqslant B\) ; \(A\geqslant B\) ; \(A\leqslant B\) ;
+\(A\geqslant B\). <strong>2.</strong> \(A\geqslant B\) ; \(A\geqslant B\) ; \(A\leqslant B\) ;
+\(A\leqslant B\).</p>
+<p class="reponse"><a href="#exercice-34">Exercice 34.</a> <strong>1.</strong> Croissante. <strong>2.</strong> Croissante. <strong>3. a)</strong> \(\frac{4\,000}3\pi\leqslant V\leqslant4\,500\pi\), soit environ
+\(4\,189\leqslant V\leqslant14\,137\) cm\(^3\). <strong>b)</strong> \(V(6)\approx905\) et
+\(V(7)\approx1\,437\), donc \(6&lt;r&lt;7\).</p>
+<p class="reponse"><a href="#exercice-35">Exercice 35.</a> <strong>1.</strong> Décroissante. <strong>2.</strong> \(T_A&gt;T_B\). <strong>3.</strong> \(4{,}83\times10^{-7}\leqslant\lambda\leqslant5{,}796\times10^{-7}\) m.</p>
+</section>
+<footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+<a href="#haut" class="retour-haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

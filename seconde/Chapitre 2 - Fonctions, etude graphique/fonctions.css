@@ -1,0 +1,118 @@
+.exercices .bandeau { background: #142a4c; }
+.exercices .niveau { color: #e4edff; }
+.exercices .niveau strong { color: #142a4c; background: #e4edff; }
+.exercices .actions .vers-cours { color: var(--couleur-cours); background: #f2e0f7; }
+
+.exercices .partie-1 { --accent: var(--bleu); }
+.exercices .partie-2 { --accent: var(--sarcelle); }
+.exercices .partie-3 { --accent: var(--ambre); }
+.exercices .partie-4 { --accent: var(--liens); }
+.exercices .partie h2 { color: var(--accent); border-color: var(--accent); }
+.exercices .partie h2 .pastille,
+.exercices .sommaire .sommaire-numero {
+  color: var(--page);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+h2 .fusees {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.fusees { font-size: .75em; white-space: nowrap; }
+
+.exercice {
+  border-block-end: 1px solid var(--ligne);
+  padding-block: .55rem 1rem;
+}
+.exercice h3 { margin: .55rem 0 .65rem; }
+.exercice .numero {
+  display: inline-block;
+  margin-inline-end: .4rem;
+  padding: .2rem .55rem;
+  border-radius: .25rem;
+  color: var(--page);
+  background: var(--accent);
+  font-size: .9rem;
+}
+.exercice h4 { margin: 1.1rem 0 .45rem; color: var(--ambre); }
+.renvoi {
+  margin-block: 1.15rem .6rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--accent-cours);
+  border-inline-start-width: .25rem;
+  border-radius: .55rem;
+  color: var(--accent-cours);
+  background: color-mix(in srgb, var(--accent-cours) 7%, var(--page));
+}
+.renvoi a {
+  display: inline-block;
+  margin: .3rem .55rem .1rem 0;
+  padding: .35rem .55rem;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: .35rem;
+  min-height: 2.75rem;
+}
+.renvoi strong { display: block; }
+
+.indices { margin: .4rem 0 .65rem; }
+.indices details {
+  margin-block: .25rem;
+  border: 1px solid var(--ligne);
+  border-inline-start: .22rem solid var(--accent-cours);
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--accent-cours) 6%, var(--page));
+}
+.indices summary {
+  padding: .5rem .7rem;
+  min-height: 2.75rem;
+  color: var(--accent-cours);
+  font-weight: 700;
+}
+.indices p { margin: 0; padding: 0 .7rem .65rem; }
+
+.centre { text-align: center; }
+.figure-source {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-radius: .3rem;
+  background: white;
+}
+.figure-tex .figure-source { margin: .2rem; }
+.cours .figure-tex .figure-source { max-width: calc(100% - .4rem); }
+.figure-tex figcaption { margin-top: .5rem; }
+.titre img { width: clamp(4.2rem, 15vw, 9rem); }
+.petites-capitales { font-variant: small-caps; }
+.attention { --accent: var(--ambre); }
+.table-defilante, pre { max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; margin: .75rem auto; }
+th, td { padding: .2rem .55rem; border: 1px solid var(--ligne); text-align: center; }
+th { background: color-mix(in srgb, var(--bleu) 9%, var(--page)); }
+pre {
+  margin: .75rem 0;
+  padding: .6rem .8rem;
+  border: 1px solid var(--ligne);
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--bleu) 7%, var(--page));
+  text-align: start;
+  font-size: .87em;
+}
+@media print {
+  .indices { display: none; }
+  .exercices .bandeau { background: white; }
+  .exercices .niveau { color: black; }
+}
+/* Le MathML d’assistance reste accessible sans élargir la page. */
+mjx-assistive-mml {
+  inline-size: 1px !important;
+  overflow: hidden !important;
+  contain: size layout paint;
+}
+.enonce ol ol:not([type]), .encadre ol ol:not([type]) { list-style-type: lower-alpha; }
+.enonce ol ol > li::marker, .enonce ol[type="a"] > li::marker {
+  content: counter(list-item, lower-alpha) ") ";
+}

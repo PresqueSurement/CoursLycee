@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Calculs algébriques · Cours de seconde</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="calculs-algebriques.css">
+  <script src="../../commun/theme.js"></script>
+  <script>
+window.MathJax = {
+  tex: {
+    packages: {'[+]': ['ams']},
+    macros: {
+      intervalff: ['\\left[#1\\:;\\,#2\\right]', 2],
+      intervalfo: ['\\left[#1\\:;\\,#2\\right[', 2],
+      intervalof: ['\\left]#1\\:;\\,#2\\right]', 2],
+      intervaloo: ['\\left]#1\\:;\\,#2\\right[', 2]
+    }
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body class="cours">
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau"><strong>Seconde</strong> · Chapitre 3 · Cours</p>
+        <h1>Calculs algébriques</h1>
+      </div>
+      <img src="figures/bandeau-cours.svg" alt="Carré de côtés a+b décomposé en a², deux rectangles ab et b².">
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20exercice.html">Fiche d’exercices</a>
+      <a href="../index.html">Seconde</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span>Sommaire</span>
+        </summary>
+        <ol>
+<li class=""><a href="#fractions-et-puissances-entieres-relatives"><span class="sommaire-numero">1</span><span>Fractions et puissances entières relatives</span></a></li>
+<li class=""><a href="#racines-carrees"><span class="sommaire-numero">2</span><span>Racines carrées</span></a></li>
+<li class=""><a href="#expressions-algebriques-et-distributivite"><span class="sommaire-numero">3</span><span>Expressions algébriques et distributivité</span></a></li>
+<li class=""><a href="#identites-remarquables"><span class="sommaire-numero">4</span><span>Identités remarquables</span></a></li>
+<li class=""><a href="#factoriser-une-expression"><span class="sommaire-numero">5</span><span>Factoriser une expression</span></a></li>
+<li class=""><a href="#calculer-avec-des-quotients"><span class="sommaire-numero">6</span><span>Calculer avec des quotients</span></a></li>
+<li class=""><a href="#memo"><span class="sommaire-numero">7</span><span>Mémo</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-d-ou-vient-le-mot-og-algebre-fg"><h3>Note historique : d'où vient le mot « algèbre » ?</h3>
+<div class="note-historique"><div class="figure-historique"><figure><img src="figures/al-khwarizmi.svg" alt="Carré de côté x entouré de quatre rectangles de largeur 2,5. Les quatre coins complètent le grand carré."></figure><p><small>Pour résoudre \(x^2+10x=39\), al-Khwarizmi complète le carré :
+  le grand carré a pour aire \(39+4\times 2{,}5^2=64\), donc pour côté \(8\), et \(x=8-5=3\).</small></p>
+</div><div><p>Vers 820, à Bagdad, le savant persan <strong>al-Khwarizmi</strong> écrit un traité dont le titre contient le mot
+<em>al-jabr</em> (« la remise en place ») : c'est l'opération qui supprime un terme soustrait
+en ajoutant la même quantité aux deux membres d'une équation. Ce mot est devenu « algèbre », et le nom de l'auteur a donné « algorithme ».
+Ses raisonnements sont entièrement écrits en phrases et justifiés par des figures, comme ci-contre.</p>
+<p>Il faut attendre la fin du <span class="petites-capitales">xvi</span><sup>e</sup> siècle pour que François <strong>Viète</strong> désigne
+des nombres par des <strong>lettres</strong>, et 1637 pour que René <strong>Descartes</strong> écrive les puissances comme
+aujourd'hui (\(a^2\), \(a^3\)…) et note les inconnues \(x\), \(y\), \(z\). Le symbole \(\sqrt{}\) apparaît
+en Allemagne, chez Christoph Rudolff, en 1525.</p>
+<p><small>Source : Wikipédia, articles « Al-Khwârizmî », « Histoire de l'algèbre » et
+« Racine carrée ».</small></p>
+</div></div></section>
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs" role="list">
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Calculer avec des fractions et des puissances.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Simplifier une racine carrée : écrire \(a\sqrt{b}\).</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Démontrer que \(\sqrt{ab}=\sqrt{a}\times\sqrt{b}\).</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Écrire un quotient sans radical au dénominateur.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Développer et réduire une expression.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Connaître et utiliser les identités remarquables.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Factoriser une expression.</p></div></li>
+<li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Réduire des quotients au même dénominateur.</p></div></li>
+</ul>
+</section>
+
+<section class="partie " id="fractions-et-puissances-entieres-relatives"><h2><span class="num-partie">1</span>Fractions et puissances entières relatives</h2>
+<p>On commence par rappeler les règles de calcul sur les fractions, vues au collège : elles servent dans tout le chapitre.</p>
+<section class="encadre methode" id="methode-fractions-et-puissances-entieres-relatives-calculer-avec-des-fractions-rappels"><h3>Méthode : calculer avec des fractions (rappels)</h3>
+<p>Soient \(a\), \(b\), \(c\), \(d\) des nombres, avec \(b\neq 0\) et \(d\neq 0\).</p>
+<div class="formule">\[\frac{a}{b}+\frac{c}{b}=\frac{a+c}{b}\qquad
+   \frac{a}{b}\times\frac{c}{d}=\frac{a\times c}{b\times d}\qquad
+   \frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\times\frac{d}{c}\quad(c\neq 0)\qquad
+   \frac{a\times k}{b\times k}=\frac{a}{b}\quad(k\neq 0).\]</div><ul><li><p>Pour additionner ou soustraire, on <strong>réduit d'abord au même dénominateur</strong>.</p>
+</li><li><p>Diviser par une fraction, c'est multiplier par son <strong>inverse</strong>.</p>
+</li><li><p>On respecte les <strong>priorités</strong> : la multiplication et la division passent avant l'addition et la soustraction.</p>
+</li><li><p>On donne le résultat sous forme de fraction <strong>irréductible</strong> (on simplifie au maximum).</p>
+</li></ul></section>
+<section class="encadre exemple" id="exemple-fractions-et-puissances-entieres-relatives-calculer-et-simplifier"><h3>Exemple 1 : calculer et simplifier</h3>
+<p>Calculer \(A=\dfrac23-\dfrac23\times\dfrac45\)  et  \(B=\dfrac{\frac34-4}{\frac34+\frac13}\).</p>
+</section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<p>La multiplication est prioritaire :
+\(A=\dfrac23-\dfrac{2\times4}{3\times5}=\dfrac{2\times5}{3\times5}-\dfrac{8}{15}=\dfrac{10}{15}-\dfrac{8}{15}=\dfrac{2}{15}\).</p>
+<p>On calcule séparément le numérateur et le dénominateur :</p>
+<div class="formule">\[\frac34-4=\frac34-\frac{16}{4}=-\frac{13}{4}\qquad\text{et}\qquad
+   \frac34+\frac13=\frac{9}{12}+\frac{4}{12}=\frac{13}{12}.\]</div><p>Donc</p>
+<div class="formule">\[B=-\frac{13}{4}\div\frac{13}{12}=-\frac{13}{4}\times\frac{12}{13}=-\frac{13\times 4\times 3}{4\times 13}=-3.\]</div></section>
+<section class="encadre definition" id="def-puissance"><h3>Définition 1 <span>(puissances entières)</span></h3>
+<p>Soient \(a\) un nombre réel et \(n\) un entier naturel.</p>
+<ul><li><p>Pour \(n\geqslant 2\), \(a^n=\underbrace{a\times a\times\cdots\times a}_{n\text{ facteurs}}\)  ; \ et \(a^1=a\).</p>
+</li><li><p>Par convention, si \(a\neq 0\), \(a^0=1\).</p>
+</li><li><p>Si \(a\neq 0\), \(a^{-n}=\dfrac{1}{a^n}\) : c'est l'<strong>inverse</strong> de \(a^n\).</p>
+</li></ul><p>Le nombre \(a^n\) se lit « \(a\) puissance \(n\) » ; \(n\) est l'<strong>exposant</strong>.</p>
+</section>
+<section class="encadre exemple" id="exemple-fractions-et-puissances-entieres-relatives-des-puissances"><h3>Exemple 2 : des puissances</h3>
+<ul><li><p>\(5^3=5\times5\times5=125\)  ; \ \((-2)^4=(-2)\times(-2)\times(-2)\times(-2)=16\)  ; \ \(7^0=1\).</p>
+</li><li><p>\(2^{-3}=\dfrac{1}{2^3}=\dfrac18\)  ; \ \(10^{-2}=\dfrac{1}{100}=0{,}01\)  ; \ \(\left(\dfrac23\right)^{-1}=\dfrac{1}{\frac23}=\dfrac32\).</p>
+</li></ul></section>
+<section class="encadre attention" id="attention-fractions-et-puissances-entieres-relatives-la-place-des-parentheses"><h3>Attention : la place des parenthèses !</h3>
+<p>\((-2)^4=16\) : le signe moins est « dans » la puissance. Mais \(-2^4=-(2^4)=-16\) : la puissance est prioritaire sur le signe moins.
+De même, \(2\times 3^2=2\times 9=18\), alors que \((2\times3)^2=6^2=36\).</p>
+</section>
+<section class="encadre proposition" id="prop-puissances"><h3>Proposition 2 <span>(règles de calcul sur les puissances)</span></h3>
+<p>Soient \(a\) et \(b\) deux réels non nuls, \(n\) et \(p\) deux entiers relatifs.</p>
+<div class="formule">\[a^n\times a^p=a^{n+p}\qquad \frac{a^n}{a^p}=a^{n-p}\qquad \left(a^n\right)^p=a^{n\times p}\qquad
+   (a\times b)^n=a^n\times b^n\qquad \left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}.\]</div></section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+<p>Quand \(n\) et \(p\) sont des entiers naturels non nuls, on compte les facteurs.</p>
+<ul><li><p>\(a^n\times a^p\) est un produit de \(n\) facteurs \(a\) suivi de \(p\) facteurs \(a\) : il y a \(n+p\) facteurs \(a\), donc \(a^n\times a^p=a^{n+p}\).</p>
+</li><li><p>\(\left(a^n\right)^p\) est le produit de \(p\) paquets de \(n\) facteurs \(a\) : il y a \(n\times p\) facteurs \(a\).</p>
+</li><li><p>\((a\times b)^n=(a\times b)\times(a\times b)\times\cdots\times(a\times b)\) : en regroupant les \(a\) d'un côté et les \(b\) de l'autre
+        (l'ordre des facteurs ne change pas un produit), on obtient \(a^n\times b^n\).</p>
+</li></ul><p>On admet que ces règles, ainsi que celles des quotients, restent vraies pour des exposants entiers relatifs quelconques.
+Par exemple, \(a^n\times a^{-n}=a^n\times\dfrac{1}{a^n}=1=a^0=a^{n+(-n)}\).</p>
+</section>
+<section class="encadre exemple" id="exemple-fractions-et-puissances-entieres-relatives-utiliser-les-regles"><h3>Exemple 3 : utiliser les règles</h3>
+<ul><li><p>\(3^{-5}\times3^{10}=3^{-5+10}=3^5\)  ; \ \(\dfrac{5^7}{5^3}=5^{7-3}=5^4\)  ; \ \(\left(2^3\right)^4=2^{3\times4}=2^{12}\).</p>
+</li><li><p>\(2{,}5^3\times4^3=(2{,}5\times4)^3=10^3=1\,000\)  ; \ \(\dfrac{7^2}{7^{-3}}=7^{2-(-3)}=7^5\).</p>
+</li></ul></section>
+<section class="encadre methode" id="methode-fractions-et-puissances-entieres-relatives-ecrire-un-nombre-sous-la-forme-d-une-seule-puissance"><h3>Méthode : écrire un nombre sous la forme d'une seule puissance</h3>
+<p>On écrit chaque nombre comme une puissance <strong>du même nombre</strong> (par exemple \(8=2^3\), \(4=2^2\), \(9=3^2\)),
+puis on applique les règles de la proposition <a href="#prop-puissances">2</a>, en faisant attention aux exposants négatifs.</p>
+</section>
+<section class="encadre exemple" id="exemple-fractions-et-puissances-entieres-relatives-une-puissance-de-2"><h3>Exemple 4 : une puissance de 2</h3>
+<p>Écrire \(C=\dfrac{2^3\times 8^{-2}}{4^3}\) sous la forme d'une puissance de \(2\).</p>
+</section>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3>
+<p>\(8=2^3\) et \(4=2^2\), donc
+\(C=\dfrac{2^3\times\left(2^3\right)^{-2}}{\left(2^2\right)^3}=\dfrac{2^3\times2^{-6}}{2^6}=\dfrac{2^{3+(-6)}}{2^6}=\dfrac{2^{-3}}{2^6}=2^{-3-6}=2^{-9}\).</p>
+</section>
+<section class="encadre attention" id="attention-fractions-et-puissances-entieres-relatives-pas-de-regle-pour-les-sommes-ni-pour-des-bases-differentes"><h3>Attention : pas de règle pour les sommes ni pour des bases différentes !</h3>
+<ul><li><p>\(2^3+2^4=8+16=24\), alors que \(2^{3+4}=2^7=128\) : il n'y a <strong>pas</strong> de règle pour \(a^n+a^p\).</p>
+</li><li><p>\(2^3\times 3^4\) ne se simplifie pas en une seule puissance : les bases \(2\) et \(3\) sont différentes.
+        Et \(2^3\times 2^4=2^7\), pas \(4^7\).</p>
+</li></ul></section>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+<p>Pour un entier naturel \(n\), \(10^n\) s'écrit avec un \(1\) suivi de \(n\) zéros et \(10^{-n}=0{,}0\ldots01\), avec \(n\) chiffres après la virgule.
+Par exemple \(10^6=1\,000\,000\) et \(10^{-3}=0{,}001\).
+L'<strong>écriture scientifique</strong> d'un nombre décimal non nul est son écriture sous la forme \(a\times10^n\), où \(1\leqslant a&lt;10\)
+(au signe près) et \(n\) est un entier relatif : \(45\,300=4{,}53\times10^4\) et \(0{,}0072=7{,}2\times10^{-3}\).</p>
+</section>
+
+</section>
+<section class="partie " id="racines-carrees"><h2><span class="num-partie">2</span>Racines carrées</h2>
+<section class="encadre definition" id="def-racine"><h3>Définition 3 <span>(racine carrée)</span></h3>
+<p>Soit \(a\) un réel positif ou nul. La <strong>racine carrée</strong> de \(a\), notée \(\sqrt{a}\), est le <strong>seul</strong> nombre <strong>positif</strong> dont le carré est égal à \(a\) :</p>
+<div class="formule">\[\sqrt{a}\geqslant 0\qquad\text{et}\qquad\left(\sqrt{a}\right)^2=a.\]</div></section>
+<p>Géométriquement, \(\sqrt{a}\) est la longueur du côté d'un carré d'aire \(a\) (figure <a href="#fig-carres">1</a>).
+Par exemple \(\sqrt{9}=3\), \(\sqrt{0{,}25}=0{,}5\), \(\sqrt{0}=0\) et \(\left(\sqrt{5}\right)^2=5\).</p>
+<p>Un nombre négatif n'a pas de racine carrée : un carré est toujours positif ou nul.
+Ainsi \(\sqrt{-4}\) n'existe pas.</p>
+<figure id="fig-carres"><img src="figures/cotes-carres.svg" alt="Carré d’aire 9, de côté √9 = 3, et carré d’aire 2, de côté √2."><figcaption><strong>Figure 1</strong> : Côtés de carrés d'aires \(9\) et \(2\).</figcaption></figure><section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul><li><p>Le nombre \(-3\) a aussi pour carré \(9\), mais ce n'est pas \(\sqrt{9}\) : une racine carrée est <strong>positive</strong>, donc \(\sqrt{9}=3\).</p>
+</li><li><p>Pour montrer qu'un nombre \(y\) est égal à \(\sqrt{a}\), il suffit donc de vérifier que \(y\geqslant 0\) et \(y^2=a\).</p>
+</li></ul></section>
+<section class="encadre proposition" id="prop-produit"><h3>Proposition 4 <span>(produit et quotient de racines carrées)</span></h3>
+<p>Soient \(a\) et \(b\) deux réels positifs ou nuls.</p>
+<div class="formule">\[\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}\qquad\text{et, si } b\neq 0,\qquad \sqrt{\frac{a}{b}}=\frac{\sqrt{a}}{\sqrt{b}}.\]</div></section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+<p>Le nombre \(\sqrt{a}\times\sqrt{b}\) est positif ou nul, car c'est un produit de deux nombres positifs ou nuls.
+Calculons son carré : d'après la règle \((x\times y)^2=x^2\times y^2\)
+(proposition <a href="#prop-puissances">2</a>),</p>
+<div class="formule">\[\left(\sqrt{a}\times\sqrt{b}\right)^2=\left(\sqrt{a}\right)^2\times\left(\sqrt{b}\right)^2=a\times b.\]</div><p>Ainsi \(\sqrt{a}\times\sqrt{b}\) est un nombre positif dont le carré vaut \(a\times b\) : par définition, c'est \(\sqrt{a\times b}\).
+Pour le quotient, on fait de même avec \(\left(\dfrac{\sqrt{a}}{\sqrt{b}}\right)^2=\dfrac{\left(\sqrt{a}\right)^2}{\left(\sqrt{b}\right)^2}=\dfrac{a}{b}\).</p>
+</section>
+<section class="encadre exemple" id="exemple-racines-carrees-utiliser-les-regles"><h3>Exemple 5 : utiliser les règles</h3>
+<p>\(\sqrt{12}=\sqrt{4\times3}=\sqrt{4}\times\sqrt{3}=2\sqrt{3}\)  ; \
+\(\dfrac{\sqrt{6}}{\sqrt{3}}=\sqrt{\dfrac63}=\sqrt{2}\)  ; \
+\(\sqrt{\dfrac94}=\dfrac{\sqrt9}{\sqrt4}=\dfrac32\)  ; \
+\(\sqrt{2}\times\sqrt{8}=\sqrt{16}=4\).</p>
+</section>
+<section class="encadre attention" id="attention-racines-carrees-pas-de-regle-pour-les-sommes"><h3>Attention : pas de règle pour les sommes !</h3>
+<p>\(\sqrt{9+16}=\sqrt{25}=5\), alors que \(\sqrt{9}+\sqrt{16}=3+4=7\). En général, \(\sqrt{a+b}\neq\sqrt{a}+\sqrt{b}\) ;
+de même \(\sqrt{a-b}\neq\sqrt{a}-\sqrt{b}\). On ne peut additionner que des racines <strong>identiques</strong> :
+\(2\sqrt{3}+5\sqrt{3}=7\sqrt{3}\), comme \(2x+5x=7x\).</p>
+</section>
+<section class="encadre proposition" id="prop-valabs"><h3>Proposition 5 <span>(racine carrée d'un carré)</span></h3>
+<p>Pour tout réel \(a\),  \(\sqrt{a^2}=|a|\).</p>
+</section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+<p>Le nombre \(|a|\) est positif ou nul, et son carré vaut \(a^2\) : si \(a\geqslant 0\), \(|a|^2=a^2\) ; si \(a&lt;0\), \(|a|^2=(-a)^2=a^2\).
+Ainsi \(|a|\) est un nombre positif dont le carré vaut \(a^2\) : par définition, c'est \(\sqrt{a^2}\).</p>
+</section>
+<section class="encadre exemple" id="exemple-racines-carrees-des-racines-de-carres"><h3>Exemple 6 : des racines de carrés</h3>
+<p>\(\sqrt{6^2}=6\)  ; \ \(\sqrt{(-5)^2}=|-5|=5\) (et non \(-5\))  ; \ \(\sqrt{(2-\pi)^2}=|2-\pi|=\pi-2\), car \(2-\pi&lt;0\).</p>
+</section>
+<section class="encadre methode" id="methode-racines-carrees-ecrire-une-racine-carree-sous-la-forme-a-sqrt-b"><h3>Méthode : écrire une racine carrée sous la forme \(a\sqrt{b}\)</h3>
+<p>On cherche dans le nombre sous la racine le plus grand facteur qui est un <strong>carré parfait</strong> (\(4\), \(9\), \(16\), \(25\), \(36\), \(49\), \(64\), \(81\), \(100\)…),
+puis on utilise \(\sqrt{a\times b}=\sqrt{a}\times\sqrt{b}\) (proposition <a href="#prop-produit">4</a>).
+L'entier \(b\) obtenu doit être le plus petit possible.</p>
+</section>
+<section class="encadre exemple" id="exemple-racines-carrees-simplifier-puis-reduire"><h3>Exemple 7 : simplifier, puis réduire</h3>
+<p>Écrire \(D=2\sqrt{27}-\sqrt{12}+\sqrt{3}\) sous la forme \(a\sqrt{b}\), avec \(a\) et \(b\) entiers et \(b\) le plus petit possible.</p>
+</section>
+<section class="encadre redaction" id="redaction-3"><h3>Rédaction</h3>
+<p>\(27=9\times3\) et \(12=4\times3\), donc
+\(D=2\sqrt{9}\times\sqrt{3}-\sqrt{4}\times\sqrt{3}+\sqrt{3}=2\times3\sqrt{3}-2\sqrt{3}+\sqrt{3}=6\sqrt{3}-2\sqrt{3}+\sqrt{3}=5\sqrt{3}\).</p>
+</section>
+<section class="encadre methode" id="methode-racines-carrees-ecrire-un-quotient-sans-radical-au-denominateur"><h3>Méthode : écrire un quotient sans radical au dénominateur</h3>
+<p>Si le dénominateur est \(\sqrt{b}\), on multiplie le numérateur et le dénominateur par \(\sqrt{b}\), car \(\sqrt{b}\times\sqrt{b}=b\).</p>
+</section>
+<section class="encadre exemple" id="exemple-racines-carrees-supprimer-le-radical-du-denominateur"><h3>Exemple 8 : supprimer le radical du dénominateur</h3>
+<p>Écrire \(\dfrac{2}{\sqrt{5}}\) sans radical au dénominateur.</p>
+</section>
+<section class="encadre redaction" id="redaction-4"><h3>Rédaction</h3>
+<p>\(\dfrac{2}{\sqrt{5}}=\dfrac{2\times\sqrt{5}}{\sqrt{5}\times\sqrt{5}}=\dfrac{2\sqrt{5}}{5}\).</p>
+</section>
+
+</section>
+<section class="partie " id="expressions-algebriques-et-distributivite"><h2><span class="num-partie">3</span>Expressions algébriques et distributivité</h2>
+<p>On utilise des lettres pour désigner une grandeur qui varie (on parle de <strong>variable</strong>) ou une grandeur inconnue.
+Le calcul littéral permet de transformer une expression pour résoudre un problème : étudier une quantité qui dépend d'une
+variable, chercher la ou les valeurs d'une inconnue, démontrer une propriété…</p>
+<section class="encadre definition" id="def-formes"><h3>Définition 6 <span>(forme développée, forme factorisée)</span></h3>
+<p>Une même expression algébrique peut s'écrire sous plusieurs formes.</p>
+<ul><li><p>Elle est sous <strong>forme développée</strong> lorsqu'elle est écrite comme une <strong>somme</strong> (algébrique) de <strong>termes</strong>.</p>
+</li><li><p>Elle est sous <strong>forme factorisée</strong> lorsqu'elle est écrite comme un <strong>produit</strong> (ou un quotient) de <strong>facteurs</strong>.</p>
+</li></ul></section>
+<section class="encadre exemple" id="exemple-expressions-algebriques-et-distributivite-deux-formes-d-une-meme-expression"><h3>Exemple 9 : deux formes d'une même expression</h3>
+<p>Pour tout réel \(x\), l'expression \(A=(2x)^2-2x(x+1)\) peut s'écrire sous</p>
+<ul><li><p>forme développée \(A=4x^2-2x^2-2x=2x^2-2x\) (deux termes : \(2x^2\) et \(-2x\)) ;</p>
+</li><li><p>forme factorisée \(A=2x(x-1)\) (deux facteurs : \(2x\) et \(x-1\)).</p>
+</li></ul></section>
+<section class="encadre definition" id="def-identite"><h3>Définition 7 <span>(identité)</span></h3>
+<p>Une <strong>identité</strong> est une égalité qui est vraie <strong>quelles que soient</strong> les valeurs données aux lettres qui y figurent.</p>
+</section>
+<p>Par exemple, \((2x)^2-2x(x+1)=2x(x-1)\) est une identité : elle est vraie pour tout réel \(x\).
+En revanche, l'égalité \(3x=6\) n'est pas une identité : elle n'est vraie que pour \(x=2\) (c'est une <em>équation</em>).</p>
+<section class="encadre methode" id="methode-expressions-algebriques-et-distributivite-demontrer-une-egalite-ou-montrer-qu-elle-est-fausse"><h3>Méthode : démontrer une égalité, ou montrer qu'elle est fausse</h3>
+<p>Pour démontrer que \(A=B\) pour tous les réels \(x\), on peut :</p>
+<ul><li><p>transformer l'un des deux membres pour obtenir l'autre : \(A=\ldots=B\) ;</p>
+</li><li><p>transformer les deux membres séparément pour obtenir la même expression \(C\) : \(A=\ldots=C\) et \(B=\ldots=C\) ;</p>
+</li><li><p>montrer que la différence \(A-B\) est nulle.</p>
+</li></ul><p>Pour montrer qu'une égalité <strong>n'est pas</strong> une identité, il suffit de trouver <strong>une</strong> valeur de \(x\) pour laquelle elle est fausse :
+c'est un <strong>contre-exemple</strong>.</p>
+</section>
+<section class="encadre exemple" id="exemple-expressions-algebriques-et-distributivite-une-fausse-identite"><h3>Exemple 10 : une fausse identité</h3>
+<p>L'égalité \(\sqrt{a^2}=a\) est-elle une identité ?</p>
+</section>
+<section class="encadre redaction" id="redaction-5"><h3>Rédaction</h3>
+<p>Pour \(a=-3\) : \(\sqrt{(-3)^2}=\sqrt{9}=3\), alors que \(a=-3\). L'égalité est fausse pour \(a=-3\) : ce contre-exemple suffit pour montrer que ce n'est pas une identité.
+La bonne formule est \(\sqrt{a^2}=|a|\) (proposition <a href="#prop-valabs">5</a>).</p>
+</section>
+<section class="encadre proposition" id="prop-distributivite"><h3>Proposition 8 <span>(distributivité)</span></h3>
+<p>Pour tous réels \(a\), \(b\), \(c\), \(d\) et \(k\) :</p>
+<figure><img src="figures/distributivite.svg" alt="Développer de gauche à droite, factoriser de droite à gauche. k(a+b) = ka+kb. k(a−b) = ka−kb. (a+b)(c+d) = ac+ad+bc+bd."></figure></section>
+<section class="encadre preuvep" id="preuvep-4"><h3>Preuve</h3>
+<p>La première égalité, vue au collège, est admise (pour des nombres positifs, la figure <a href="#fig-distrib">2</a> l'illustre avec des aires).</p>
+<ul><li><p>\(a-b=a+(-b)\), donc \(k(a-b)=ka+k\times(-b)=ka-kb\).</p>
+</li><li><p>On applique la première égalité avec le facteur \((a+b)\) à la place de \(k\), puis encore deux fois :</p>
+<div class="formule">\[(a+b)(c+d)=(a+b)\times c+(a+b)\times d=ac+bc+ad+bd.\]</div></li></ul></section>
+<figure id="fig-distrib"><img src="figures/aires-distributivite.svg" alt="Deux rectangles découpés. Le premier a pour zones ka et kb. Le second a pour zones ac, bc, ad et bd."><figcaption><strong>Figure 2</strong> : L'aire du grand rectangle se calcule de deux façons : \(k(a+b)=ka+kb\) et \((a+b)(c+d)=ac+ad+bc+bd\).</figcaption></figure><section class="encadre methode" id="methode-expressions-algebriques-et-distributivite-developper-et-reduire"><h3>Méthode : développer et réduire</h3>
+<p>On applique la distributivité, puis on <strong>réduit</strong> : on regroupe les termes de même nature (les \(x^2\), les \(x\), les nombres)
+et on les <strong>ordonne</strong>, en général par puissances décroissantes de \(x\).</p>
+</section>
+<section class="encadre exemple" id="exemple-expressions-algebriques-et-distributivite-developper-et-reduire"><h3>Exemple 11 : développer et réduire</h3>
+<p>Pour tout réel \(x\) :  1. \(B=2x(3x-5)-\left(3x^2-1\right)\)  2. \(C=2x^2-(-2x+2)(4-x)\).</p>
+</section>
+<section class="encadre redaction" id="redaction-6"><h3>Rédaction</h3>
+<p><strong>1.</strong>  \(B=6x^2-10x-3x^2+1=3x^2-10x+1\).</p>
+<p><strong>2.</strong>  On développe le produit <strong>entre parenthèses</strong>, puis on enlève ces parenthèses en changeant tous les signes :</p>
+<div class="formule">\[C=2x^2-\Big({-8x}+2x^2+8-2x\Big)=2x^2-\Big(2x^2-10x+8\Big)=2x^2-2x^2+10x-8=10x-8.\]</div></section>
+<section class="encadre attention" id="attention-expressions-algebriques-et-distributivite-le-signe-moins-devant-une-parenthese"><h3>Attention : le signe moins devant une parenthèse !</h3>
+<ul><li><p>Un signe \(-\) devant une parenthèse change <strong>tous</strong> les signes à l'intérieur quand on l'enlève :
+        \(-\left(3x^2-1\right)=-3x^2+1\), et non \(-3x^2-1\).
+        Quand on soustrait un produit, on le développe d'abord <strong>entre parenthèses</strong>.</p>
+</li><li><p>De façon générale, quand on veut <strong>soustraire</strong> une expression, <strong>multiplier</strong> ou <strong>diviser</strong> par une expression,
+        on la met <strong>toujours entre parenthèses</strong> :</p>
+<div class="formule">\[5-(x+2)=3-x\ \text{ mais }\ 5-x+2=7-x\ ;\qquad 3\times(x+1)=3x+3\ \text{ mais }\ 3\times x+1=3x+1.\]</div></li></ul></section>
+
+</section>
+<section class="partie " id="identites-remarquables"><h2><span class="num-partie">4</span>Identités remarquables</h2>
+<section class="encadre proposition" id="prop-identites"><h3>Proposition 9 <span>(identités remarquables)</span></h3>
+<p>Pour tous réels \(a\) et \(b\) :</p>
+<figure><img src="figures/identites-remarquables.svg" alt="Développer de gauche à droite, factoriser de droite à gauche. ① (a+b)² = a²+2ab+b². ② (a−b)² = a²−2ab+b². ③ (a+b)(a−b) = a²−b²."></figure></section>
+<section class="encadre preuvep" id="preuvep-5"><h3>Preuve</h3>
+<p>On développe avec la double distributivité (proposition <a href="#prop-distributivite">8</a>), en utilisant \(ba=ab\).</p>
+<ul><li><p>\((a+b)^2=(a+b)(a+b)=a^2+ab+ba+b^2=a^2+2ab+b^2\).</p>
+</li><li><p>\((a-b)^2=(a-b)(a-b)=a^2-ab-ba+b^2=a^2-2ab+b^2\).</p>
+</li><li><p>\((a+b)(a-b)=a^2-ab+ba-b^2=a^2-b^2\).</p>
+</li></ul></section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<p>Le terme \(2ab\) s'appelle le <strong>double produit</strong>. Une illustration géométrique de l'identité ①
+(celle du bandeau de ce chapitre) est proposée dans la fiche d'exercices.</p>
+</section>
+<section class="encadre attention" id="attention-identites-remarquables-n-oublie-pas-le-double-produit"><h3>Attention : n'oublie pas le double produit !</h3>
+<p>\((x+3)^2\neq x^2+9\) ! Contre-exemple : pour \(x=1\), \((1+3)^2=16\) alors que \(1^2+9=10\).
+La bonne réponse est \((x+3)^2=x^2+6x+9\).</p>
+</section>
+<section class="encadre methode" id="methode-identites-remarquables-developper-avec-une-identite-remarquable"><h3>Méthode : développer avec une identité remarquable</h3>
+<p>On reconnaît la forme de l'identité, on repère ce que valent \(a\) et \(b\) (ce sont parfois des expressions comme \(3x\)),
+et on remplace en mettant des parenthèses : \((3x)^2=9x^2\), et non \(3x^2\).</p>
+</section>
+<section class="encadre exemple" id="exemple-identites-remarquables-developper"><h3>Exemple 12 : développer</h3>
+<p>Pour tout réel \(x\) :  1. \((3x+4)^2\)  2. \((3-2x)^2\)  3. \((5x-1)(5x+1)\).</p>
+</section>
+<section class="encadre redaction" id="redaction-7"><h3>Rédaction</h3>
+<p><strong>1.</strong>  Identité ① avec \(a=3x\) et \(b=4\) : \((3x+4)^2=(3x)^2+2\times3x\times4+4^2=9x^2+24x+16\).</p>
+<p><strong>2.</strong>  Identité ② avec \(a=3\) et \(b=2x\) : \((3-2x)^2=3^2-2\times3\times2x+(2x)^2=9-12x+4x^2=4x^2-12x+9\).</p>
+<p><strong>3.</strong>  Identité ③ avec \(a=5x\) et \(b=1\) : \((5x-1)(5x+1)=(5x)^2-1^2=25x^2-1\).</p>
+</section>
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+<p>Les identités servent aussi en calcul mental : \(101^2=(100+1)^2=10\,000+200+1=10\,201\) et
+\(49\times51=(50-1)(50+1)=2\,500-1=2\,499\).</p>
+</section>
+
+</section>
+<section class="partie " id="factoriser-une-expression"><h2><span class="num-partie">5</span>Factoriser une expression</h2>
+<p>Factoriser, c'est transformer une somme en un produit. Pour factoriser une expression, on utilise essentiellement deux techniques :
+on repère un <strong>facteur commun</strong>, ou on reconnaît une <strong>identité remarquable</strong> (lue de droite à gauche).</p>
+<section class="encadre methode" id="methode-factoriser-une-expression-factoriser-avec-un-facteur-commun"><h3>Méthode : factoriser avec un facteur commun</h3>
+<p>On repère un facteur présent dans <strong>chaque</strong> terme, on le met en évidence, puis on utilise \(ka+kb=k(a+b)\) ;
+enfin on réduit ce qui reste entre les grandes parenthèses. Le facteur commun est parfois caché : \((2x-3)^2=(2x-3)(2x-3)\), ou \(x=x\times1\).</p>
+</section>
+<section class="encadre exemple" id="exemple-factoriser-une-expression-des-facteurs-communs"><h3>Exemple 13 : des facteurs communs</h3>
+<p>Factoriser, pour tout réel \(x\) :  1. \(A=6x^2-15x\)  2. \(B=(3-x)(5x+4)-2(3-x)(2x+1)\)<br>
+  3. \(C=3x(2x-3)-(2x-3)^2\).</p>
+</section>
+<section class="encadre redaction" id="redaction-8"><h3>Rédaction</h3>
+<p><strong>1.</strong>  \(A=3x\times2x-3x\times5=3x(2x-5)\).</p>
+<p><strong>2.</strong>  Le facteur commun est \((3-x)\) :</p>
+<div class="formule">\[B=(3-x)\Big((5x+4)-2(2x+1)\Big)=(3-x)(5x+4-4x-2)=(3-x)(x+2).\]</div><p><strong>3.</strong>  Le facteur commun est \((2x-3)\) :</p>
+<div class="formule">\[C=3x(2x-3)-(2x-3)(2x-3)=(2x-3)\Big(3x-(2x-3)\Big)=(2x-3)(x+3).\]</div></section>
+<section class="encadre methode" id="methode-factoriser-une-expression-factoriser-avec-une-identite-remarquable"><h3>Méthode : factoriser avec une identité remarquable</h3>
+<p>Quand il n'y a pas de facteur commun, on compte les termes.</p>
+<ul><li><p><strong>Deux carrés séparés par un signe moins</strong> : on reconnaît \(a^2-b^2=(a+b)(a-b)\).</p>
+</li><li><p><strong>Trois termes</strong>, dont deux carrés : on cherche \(a^2+2ab+b^2=(a+b)^2\) ou \(a^2-2ab+b^2=(a-b)^2\),
+        et on <strong>vérifie le double produit</strong>.</p>
+</li></ul></section>
+<section class="encadre exemple" id="exemple-factoriser-une-expression-des-identites-remarquables"><h3>Exemple 14 : des identités remarquables</h3>
+<p>Factoriser, pour tout réel \(x\) :  1. \(36x^2-100\)  2. \(49x^2-28x+4\)  3. \((x+1)^2-4\).</p>
+</section>
+<section class="encadre redaction" id="redaction-9"><h3>Rédaction</h3>
+<p><strong>1.</strong>  \(36x^2-100=(6x)^2-10^2=(6x-10)(6x+10)\).</p>
+<p><strong>2.</strong>  \(49x^2=(7x)^2\), \(4=2^2\) et le double produit vaut bien \(2\times7x\times2=28x\) : \(49x^2-28x+4=(7x-2)^2\).</p>
+<p><strong>3.</strong>  \((x+1)^2-4=(x+1)^2-2^2=\Big((x+1)-2\Big)\Big((x+1)+2\Big)=(x-1)(x+3)\).</p>
+</section>
+<section class="encadre remarque" id="remarque-5"><h3>Remarque</h3>
+<p>Il faut parfois combiner les deux techniques : une identité remarquable fait apparaître un facteur commun.
+Pour tout réel \(x\),</p>
+<div class="formule">\[x(3x+6)+x^2-4=x\times3(x+2)+(x+2)(x-2)=(x+2)\Big(3x+(x-2)\Big)=(x+2)(4x-2).\]</div><p>On peut toujours <strong>vérifier</strong> une factorisation en redéveloppant le résultat.</p>
+</section>
+
+</section>
+<section class="partie " id="calculer-avec-des-quotients"><h2><span class="num-partie">6</span>Calculer avec des quotients</h2>
+<p>On calcule avec des quotients qui contiennent des lettres <strong>exactement comme avec des fractions</strong> (partie 1).
+Dans toute cette partie, on suppose que les dénominateurs ne sont pas nuls (on ne divise jamais par \(0\)).</p>
+<section class="encadre methode" id="methode-calculer-avec-des-quotients-reduire-au-meme-denominateur"><h3>Méthode : réduire au même dénominateur</h3>
+<p>Comme pour \(\dfrac12+\dfrac13=\dfrac36+\dfrac26=\dfrac56\) : on multiplie le numérateur et le dénominateur de chaque quotient
+par ce qui lui manque pour avoir le même dénominateur, puis on additionne ou on soustrait les numérateurs, <strong>entre parenthèses</strong>.</p>
+</section>
+<section class="encadre exemple" id="exemple-calculer-avec-des-quotients-un-seul-quotient"><h3>Exemple 15 : un seul quotient</h3>
+<p>Écrire sous la forme d'un seul quotient :  1. \(\dfrac{3}{x}+\dfrac{1}{2}\)  2. \(\dfrac{2}{x+1}-\dfrac{1}{x}\).</p>
+</section>
+<section class="encadre redaction" id="redaction-10"><h3>Rédaction</h3>
+<p><strong>1.</strong>  Le dénominateur commun est \(2x\) :</p>
+<div class="formule">\[\frac{3}{x}+\frac{1}{2}=\frac{3\times2}{x\times2}+\frac{1\times x}{2\times x}=\frac{6}{2x}+\frac{x}{2x}=\frac{6+x}{2x}.\]</div><p><strong>2.</strong>  Le dénominateur commun est \(x(x+1)\) :</p>
+<div class="formule">\[\frac{2}{x+1}-\frac{1}{x}=\frac{2\times x}{(x+1)\times x}-\frac{1\times(x+1)}{x\times(x+1)}
+   =\frac{2x-(x+1)}{x(x+1)}=\frac{x-1}{x(x+1)}.\]</div></section>
+<section class="encadre attention" id="attention-calculer-avec-des-quotients-on-ne-simplifie-que-des-facteurs"><h3>Attention : on ne simplifie que des facteurs !</h3>
+<p>Dans \(\dfrac{3a}{a-2}\), on ne peut <strong>pas</strong> « barrer » les \(a\) : en bas, \(a\) n'est pas un facteur mais un terme.
+D'ailleurs, pour \(a=4\) : \(\dfrac{3\times4}{4-2}=6\), et non \(\dfrac{3}{-2}\).
+En revanche, \(\dfrac{5x}{x(2-x)}=\dfrac{5}{2-x}\), car \(x\) est un facteur en haut <strong>et</strong> en bas.
+Pour simplifier un quotient, on <strong>factorise d'abord</strong>.</p>
+</section>
+
+</section>
+<section class="partie " id="memo"><h2><span class="num-partie">7</span>Mémo</h2>
+<div class="grille-memo">
+<section class="encadre retenir" id="a-retenir"><h3>À retenir</h3><ul class="memo-retenir"><li><p>\(a^{-n}=\dfrac{1}{a^n}\) ; \ \(a^n\times a^p=a^{n+p}\).</p>
+</li><li><p>\(\dfrac{a^n}{a^p}=a^{n-p}\) ; \ \(\left(a^n\right)^p=a^{np}\) ; \ \((ab)^n=a^nb^n\).</p>
+</li><li><p>\(\sqrt{a}\geqslant 0\) et \(\left(\sqrt{a}\right)^2=a\).</p>
+</li><li><p>\(\sqrt{ab}=\sqrt{a}\sqrt{b}\) ; \ \(\sqrt{a^2}=|a|\).</p>
+</li><li><p>\((a+b)(c+d)=ac+ad+bc+bd\).</p>
+</li><li><p>\((a+b)^2=a^2+2ab+b^2\) ; \ \((a-b)^2=a^2-2ab+b^2\).</p>
+</li><li><p>\((a+b)(a-b)=a^2-b^2\).</p>
+</li><li><p>Factoriser : facteur commun d'abord, sinon identité remarquable.</p>
+</li><li><p>Même dénominateur, puis numérateurs entre parenthèses.</p>
+</li></ul></section>
+<section class="encadre erreurs" id="erreurs-a-eviter"><h3>Erreurs à éviter</h3><ul class="memo-erreurs"><li><p><strong>Confondre</strong> \(-2^4=-16\) et \((-2)^4=16\).</p>
+</li><li><p><strong>Inventer des règles</strong> : \(2^3+2^4\neq2^7\) ; \(\sqrt{a+b}\neq\sqrt{a}+\sqrt{b}\).</p>
+</li><li><p><strong>Oublier le double produit</strong> : \((x+3)^2\neq x^2+9\).</p>
+</li><li><p><strong>Oublier les parenthèses</strong> : \((3x)^2=9x^2\), pas \(3x^2\).</p>
+</li><li><p><strong>Mal gérer le signe moins</strong> : \(-\left(3x^2-1\right)=-3x^2+1\).</p>
+</li><li><p><strong>Simplifier des termes</strong> : \(\dfrac{3a}{a-2}\neq\dfrac{3}{-2}\).</p>
+</li></ul></section>
+</div></section>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="../index.html">Retour à la seconde</a></footer>
+    </div>
+  </div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

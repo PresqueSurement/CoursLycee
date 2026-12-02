@@ -1,0 +1,22 @@
+/* Palette bleue de la fiche et ajustements communs au chapitre. */
+:root[data-page="exercices"] { --fond: #eaf0f5; }
+:root[data-page="exercices"][data-theme="sombre"] {
+  --fond: #131a25;
+  --page: #1a2330;
+  --texte: #edf2fa;
+}
+[data-page="exercices"] .niveau strong { background: #dceaff; color: #132f55; }
+.titre h1 span { display: block; font-size: .73em; }
+.titre > div { min-width: 0; }
+.actions .icone-nouvel-onglet { margin-inline-start: .45rem; }
+.partie > h2 > span:first-child { border-radius: .33rem; }
+.partie > h2 .fusees { padding: 0; }
+figure[id]:target { outline: 2px solid var(--bleu); outline-offset: .25rem; }
+.indices summary:focus-visible { outline-offset: -3px; }
+@media (max-width: 28rem) {
+  .titre { gap: .55rem; }
+  .titre .illustration-bandeau { width: 3.2rem; }
+}
+
+.exercice ol ol > li::marker { content: counter(list-item, lower-alpha) ") "; }
+footer { padding-inline-end: 2.75rem; }

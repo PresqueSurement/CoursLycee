@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 158" font-family="Latin Modern Sans, sans-serif" font-size="15">
+<defs><marker id="fleche" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 6 3 0 6 2 3Z"/></marker></defs>
+<path d="M18 88h570" stroke="#111" stroke-width="1.4"/>
+<g transform="translate(552.36 88) rotate(0)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(501.19 88) rotate(0)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(450.01 88) rotate(0)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(303.16 88) rotate(0)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(251.99 88) rotate(14)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(200.81 88) rotate(32)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(149.63 88) rotate(50)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g transform="translate(98.46 88) rotate(68)" stroke="#111"><rect x="-12.46" y="-60.08" width="12.46" height="60.08" rx="1" fill="#fff"/><path d="M-12.46 -30.04H0"/></g>
+<g text-anchor="middle" fill="#111">
+<text x="92.23" y="106">0</text>
+<text x="143.41" y="106">1</text>
+<text x="194.58" y="106">2</text>
+<text x="245.76" y="106">3</text>
+<text x="296.93" y="106">4</text>
+<text x="443.78" y="106">k</text>
+<text x="494.96" y="106">k + 1</text>
+<text x="364" y="67">⋯</text><text x="584" y="67">⋯</text>
+<text x="66" y="131" font-weight="bold">Initialisation</text>
+<text x="76" y="151">le domino 0 tombe</text>
+<text x="469" y="131" font-weight="bold">Hérédité</text>
+<text x="420" y="151">si le domino k tombe, alors le domino k + 1 tombe</text>
+</g><path d="M444 24c12-19 39-19 51 0" fill="none" stroke="#111" stroke-width="1.3" marker-end="url(#fleche)"/>
+</svg>
