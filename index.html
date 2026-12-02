@@ -52,11 +52,28 @@ main {
 }
 .enseignements { display: grid; gap: .85rem; }
 .guide {
+  position: relative;
+  margin: .9rem .35rem 0;
   padding: clamp(1.2rem, 3vw, 2rem);
-  background: var(--papier);
+  background: color-mix(in srgb, #f8d694 14%, var(--papier));
   border: 1px solid var(--trait);
-  border-radius: .65rem;
+  border-radius: .2rem .35rem .25rem .4rem;
+  box-shadow: .2rem .45rem .9rem #17241e29;
+  transform: rotate(1.6deg);
 }
+.guide::before,
+.guide::after {
+  content: "";
+  position: absolute;
+  top: -.56rem;
+  width: 3.8rem;
+  height: 1.15rem;
+  background: repeating-linear-gradient(105deg, #f1d79baa 0 3px, #f5dfaca6 3px 6px);
+  clip-path: polygon(2% 0, 98% 0, 95% 23%, 100% 48%, 96% 72%, 99% 100%, 0 100%, 4% 76%, 0 51%, 5% 25%);
+  pointer-events: none;
+}
+.guide::before { left: .55rem; transform: rotate(-17deg); }
+.guide::after { right: .6rem; transform: rotate(15deg); }
 .guide h2 { margin: 0 0 .8rem; font-size: 1.45rem; }
 .guide p { margin: .65rem 0 0; }
 .enseignement {
@@ -133,13 +150,17 @@ summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outli
 .exercices { color: #234b74; background: #e2ebf5; }
 .attente { margin: 0 1rem 1rem; padding-top: .75rem; border-top: 1px solid var(--trait); color: var(--secondaire); }
 footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(--secondaire); font-size: .85rem; }
-@media (max-width: 42rem) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 42rem) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .guide { transform: rotate(.7deg); }
+}
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
   .seconde { --accent: #99d2a8; }
   .premiere { --accent: #e7bf83; }
   .terminale { --accent: #a8c9f2; }
   .maths-expertes { --accent: #e0b5eb; }
+  .guide { background: color-mix(in srgb, #f8d694 7%, var(--papier)); }
   .zone-corps::before { opacity: .26; }
 }
 </style>
