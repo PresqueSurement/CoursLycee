@@ -170,10 +170,10 @@ main { padding-top:clamp(1.7rem,4vw,3rem); }
 </div></header>
 <nav class="onglets" aria-label="Niveaux et chapitres">
 <ul class="largeur barre-onglets">
-  <li class="onglet"><a href="seconde/">Seconde</a></li>
-  <li class="onglet"><a href="premiere/">Première spécialité</a></li>
-  <li class="onglet"><a href="terminale/">Terminale spécialité</a></li>
-  <li class="onglet"><a href="maths-expertes/">Terminale maths expertes</a></li>
+  <li class="onglet"><a href="seconde/">Seconde</a><button type="button" aria-label="Chapitres — Seconde" aria-expanded="false" aria-controls="menu-seconde"></button><div class="chapitres-menu" id="menu-seconde" inert><ul><li><a href="seconde/#chapitre-1">Chapitre 1 — Ensembles de nombres</a></li><li><a href="seconde/#chapitre-2">Chapitre 2 — Fonctions : étude graphique</a></li><li><a href="seconde/#chapitre-3">Chapitre 3 — Calculs algébriques</a></li><li><a href="seconde/#chapitre-4">Chapitre 4 — Géométrie plane, vecteurs</a></li><li><a href="seconde/#chapitre-5">Chapitre 5 — Variations d'une fonction</a></li><li><a href="seconde/#chapitre-6">Chapitre 6 — Information chiffrée</a></li><li><a href="seconde/#chapitre-7">Chapitre 7 — Équations de droite et fonctions affines</a></li><li><a href="seconde/#chapitre-8">Chapitre 8 — Calcul algébrique (partie 2)</a></li><li><a href="seconde/#chapitre-9">Chapitre 9 — Géométrie plane et repérage</a></li><li><a href="seconde/#chapitre-10">Chapitre 10 — Statistiques</a></li><li><a href="seconde/#chapitre-11">Chapitre 11 — Fonctions de référence (partie 1)</a></li><li><a href="seconde/#chapitre-12">Chapitre 12 — Probabilités</a></li><li><a href="seconde/#chapitre-13">Chapitre 13 — Fonctions de référence (partie 2)</a></li><li><a href="seconde/#chapitre-14">Chapitre 14 — Arithmétique</a></li><li><a href="seconde/#chapitre-15">Chapitre 15 — Équations de droite (alignement, position relative de droites)</a></li></ul></div></li>
+  <li class="onglet"><a href="premiere/">Première spécialité</a><button type="button" aria-label="Chapitres — Première spécialité" aria-expanded="false" aria-controls="menu-premiere"></button><div class="chapitres-menu" id="menu-premiere" inert><ul><li><a href="premiere/">Chapitres à venir</a></li></ul></div></li>
+  <li class="onglet"><a href="terminale/">Terminale spécialité</a><button type="button" aria-label="Chapitres — Terminale spécialité" aria-expanded="false" aria-controls="menu-terminale"></button><div class="chapitres-menu" id="menu-terminale" inert><ul><li><a href="terminale/#chapitre-1">Chapitre 1 — Le raisonnement par récurrence</a></li><li><a href="terminale/#chapitre-2">Chapitre 2 — Combinatoire et dénombrement</a></li></ul></div></li>
+  <li class="onglet"><a href="maths-expertes/">Terminale maths expertes</a><button type="button" aria-label="Chapitres — Terminale maths expertes" aria-expanded="false" aria-controls="menu-maths-expertes"></button><div class="chapitres-menu" id="menu-maths-expertes" inert><ul><li><a href="maths-expertes/">Chapitres à venir</a></li></ul></div></li>
 </ul>
 </nav>
 <div class="zone-corps">
@@ -191,5 +191,48 @@ main { padding-top:clamp(1.7rem,4vw,3rem); }
 </main>
 <footer class="largeur signature">Luc Pierrejean — Lycée Sainte-Anne</footer>
 </div>
+<script>
+const onglets = [...document.querySelectorAll(".onglet")];
+
+function ouvrirOnglet(onglet, ouvert) {
+  for (const candidat of onglets) {
+    if (!ouvert && candidat !== onglet) continue;
+    const visible = ouvert && candidat === onglet;
+    candidat.querySelector('button').setAttribute('aria-expanded', String(visible));
+    const menu = candidat.querySelector('.chapitres-menu');
+    menu.inert = !visible;
+    menu.classList.toggle('menu-affiche', visible);
+  }
+}
+
+for (const onglet of onglets) {
+  const bouton = onglet.querySelector('button');
+  onglet.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') ouvrirOnglet(onglet, true);
+  });
+  onglet.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !onglet.querySelector('.chapitres-menu').contains(document.activeElement)) {
+      ouvrirOnglet(onglet, false);
+    }
+  });
+  bouton.addEventListener('click', () => ouvrirOnglet(onglet, bouton.getAttribute('aria-expanded') !== 'true'));
+  onglet.addEventListener('focusout', event => {
+    if (!onglet.contains(event.relatedTarget) && !onglet.matches(':hover')) ouvrirOnglet(onglet, false);
+  });
+  onglet.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    ouvrirOnglet(onglet, false);
+    bouton.focus();
+  });
+  onglet.addEventListener('click', event => {
+    if (event.target.closest('a')) ouvrirOnglet(onglet, false);
+  });
+}
+document.addEventListener('pointerdown', event => {
+  if (!event.target.closest('.onglets')) {
+    for (const onglet of onglets) ouvrirOnglet(onglet, false);
+  }
+});
+</script>
 </body>
 </html>
