@@ -140,7 +140,12 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
   h1 { font-size: clamp(2.4rem, 6.4vh, 3.8rem); }
   main { padding-block: clamp(1.5rem, 4.5vh, 3.25rem) 1.65rem; }
   .enseignements { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  summary { min-height: 7rem; }
+  summary {
+    min-height: 7rem;
+    padding-inline: clamp(.85rem, 2vw, 1.35rem);
+    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+    line-height: 1.2;
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
