@@ -13,6 +13,8 @@
   --texte: #192e27;
   --secondaire: #4a6257;
   --trait: #d6e1d9;
+  --fond-tableau: #e8efe8;
+  --opacite-tableau: .12;
 }
 * { box-sizing: border-box; }
 body {
@@ -39,19 +41,25 @@ header p { margin: .8rem 0 0; color: #e3efe7; }
   flex-direction: column;
   position: relative;
   isolation: isolate;
-  background: #35584c;
+  background: var(--fond-tableau);
 }
 .zone-corps::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("fond-tableau-salle-de-classe.png") center top / cover no-repeat;
-  opacity: .64;
+  background: url("fond-tableau-photo.png") center / cover no-repeat;
+  opacity: var(--opacite-tableau);
   pointer-events: none;
 }
 main { padding-block: clamp(1.5rem, 4.5vh, 3.25rem); }
-.enseignements { display: grid; width: min(100%, 38rem); margin-inline: auto; gap: .85rem; }
+.enseignements {
+  display: grid;
+  align-items: start;
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  gap: .85rem;
+}
 .enseignement {
   --accent: #286349;
   background: var(--papier);
@@ -126,12 +134,13 @@ summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outli
 .cours { color: #542d61; background: #eee3f1; }
 .exercices { color: #234b74; background: #e2ebf5; }
 .attente { margin: 0 1rem 1rem; padding-top: .75rem; border-top: 1px solid var(--trait); color: var(--secondaire); }
-footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: #e2eee2; font-size: .85rem; }
+footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(--secondaire); font-size: .85rem; }
 @media (min-width: 52rem) {
   header { padding-block: clamp(1.25rem, 3.2vh, 2.4rem); }
   h1 { font-size: clamp(2.4rem, 6.4vh, 3.8rem); }
   main { padding-block: clamp(1.5rem, 4.5vh, 3.25rem) 1.65rem; }
-  summary { min-height: clamp(4.4rem, 10.4vh, 6rem); padding-block: clamp(.8rem, 2.1vh, 1.4rem); }
+  .enseignements { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  summary { min-height: 7rem; }
 }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
@@ -139,7 +148,7 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: #e2ee
   .premiere { --accent: #e7bf83; }
   .terminale { --accent: #a8c9f2; }
   .maths-expertes { --accent: #e0b5eb; }
-  .zone-corps::before { opacity: .55; }
+  :root { --fond-tableau: #1b2b23; --opacite-tableau: .15; }
 }
 </style>
 </head>
