@@ -25,3 +25,19 @@
     --page: #181f28;
   }
 }
+
+/* Navigation entre un exercice d'autonomie et sa correction. */
+article:has(> .navigation-correction) {
+  scroll-margin-top: 1rem;
+}
+.navigation-correction {
+  margin: .55rem 0 0;
+  font: 700 .9rem/1.35 var(--police-chapitre, system-ui, sans-serif);
+}
+.navigation-correction a { text-underline-offset: .18em; }
+.retour-correction { display: block; }
+[id^="reponse-"]:target {
+  outline: 2px solid var(--bleu, currentColor);
+  outline-offset: .2rem;
+  scroll-margin-top: 1rem;
+}
