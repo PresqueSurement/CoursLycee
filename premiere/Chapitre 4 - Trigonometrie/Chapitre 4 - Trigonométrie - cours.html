@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Trigonométrie · Cours de première spécialité</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="trigonometrie.css">
+  <script src="../../commun/theme.js"></script>
+  <script>window.MathJax = {tex: {macros: {"pv": "\\mathpunct{;}", "arcc": ["\\overset{\\frown}{#1}", 1], "angd": ["\\widehat{#1}", 1], "Ce": "\\mathscr{C}", "Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "Intfo": ["\\left[#1\\,;#2\\right[", 2], "Intof": ["\\left]#1\\,;#2\\right]", 2], "Intff": ["\\left[#1\\,;#2\\right]", 2], "Intoo": ["\\left]#1\\,;#2\\right[", 2]}}, svg: {fontCache: 'global'}};</script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+  <div class="titre">
+    <div><p class="niveau">Première spécialité · Chapitre 4 · <strong>Cours</strong></p><h1>Trigonométrie</h1></div>
+    <img src="figures-cours/figure-00.svg" alt="" width="114">
+  </div>
+  <nav class="actions" aria-label="Liens du chapitre">
+    <a class="lien-exercices" href="Chapitre%204%20-%20Trigonom%C3%A9trie%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+
+    <a href="cours_trigonometrie.pdf">PDF original</a>
+    <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+  </nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+  <details open>
+    <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span>Sommaire</span></summary>
+    <ol><li class=""><a href="#sec:cercle"><span class="sommaire-numero">1</span><span>Cercle trigonométrique, enroulement</span></a></li><li class=""><a href="#sec:radian"><span class="sommaire-numero">2</span><span>Radian, longueur d'arc</span></a></li><li class=""><a href="#sec:symetries"><span class="sommaire-numero">3</span><span>Points symétriques sur le cercle</span></a></li><li class=""><a href="#sec:cossin"><span class="sommaire-numero">4</span><span>Cosinus et sinus d'un réel</span></a></li><li class=""><a href="#sec:associes"><span class="sommaire-numero">5</span><span>Angles associés : lecture du cercle</span></a></li><li class=""><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
+  </details>
+</nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire"><h3>Note historique : des cordes aux sinus</h3><figure><img src="figures-cours/figure-01.svg" width="145" alt="Cercle avec la corde AB et la demi-corde AH"></figure>
+<p><br>
+  <em>En orange, la demi-corde \(AH\) : le « sinus ».</em></p>
+<p>Vers \(150\) av. J.-C., l'astronome grec <strong>Hipparque</strong> dresse une <em>table des cordes</em> : pour chaque angle
+au centre, la longueur de la corde \([AB]\) qu'il intercepte dans un cercle. Ptolémée la reprend dans son
+<em>Almageste</em> (\(\text{II}\)<sup>e</sup> siècle). En Inde, vers \(500\), <strong>Aryabhata</strong> préfère la
+<em>demi-corde</em>, appelée <em>jya</em>. Les savants arabes transcrivent ce mot en <em>jiba</em> ; au
+\(\text{XII}\)<sup>e</sup> siècle, un traducteur latin le lit <em>jaib</em> (« repli, poche ») et le traduit par le mot
+latin <em>sinus</em>, qui a le même sens. Le <em>cosinus</em> est le « sinus du complément ». Bien plus tôt,
+<strong>Archimède</strong> (\(\text{III}\)<sup>e</sup> siècle av. J.-C.) avait encadré \(\pi\) à l'aide de polygones
+(voir partie <a href="#sec:radian">2</a>).</p>
+<p><em>Source : Wikipédia, articles « Sinus (mathématiques) », « Table des cordes de
+Ptolémée » et « Histoire des fonctions trigonométriques ».</em></p></section>
+<section class="encadre vert objectifs-trigo"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs"><li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Placer l'image d'un réel sur le cercle.</p></div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Passer des degrés aux radians.</p></div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Calculer une longueur d'arc.</p></div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Cosinus et sinus d'un réel.</p></div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Valeurs remarquables.</p></div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div><p>Angles associés : lecture du cercle.</p></div></li></ul></section>
+<p><strong>Rappels.</strong> Dans un triangle \(ABC\) rectangle en \(A\) :</p>
+<div class="math-display">\[\cos\widehat{B}=\frac{\text{côté adjacent}}{\text{hypoténuse}}=\frac{BA}{BC}\qquad\text{et}\qquad
+   \sin\widehat{B}=\frac{\text{côté opposé}}{\text{hypoténuse}}=\frac{AC}{BC}.\]</div>
+<p>Un cercle de rayon \(r\) a pour périmètre \(2\pi r\) ; la longueur d'un arc est proportionnelle à l'angle au centre
+qui l'intercepte.</p>
+<p>Dans tout le chapitre, le plan est muni d'un repère orthonormé \((O\pv I, J)\) : \(OI=OJ=1\) et \((OI)\perp(OJ)\).</p>
+<section class="partie partie-1 " id="sec:cercle"><h2><span>1</span> Cercle trigonométrique, enroulement</h2>
+<section class="encadre vert" id="def:cercle"><h3>Définition 1 : cercle trigonométrique</h3><p>Le <strong>cercle trigonométrique</strong> est le cercle de centre \(O\) et de rayon \(1\), sur lequel on choisit un sens
+de parcours : le <strong>sens direct</strong> (ou sens trigonométrique), <strong>contraire</strong> de celui des aiguilles d'une
+montre.</p>
+<p>On note \(I'\) et \(J'\) les points de coordonnées \((-1\pv0)\) et \((0\pv-1)\).</p>
+<figure id="fig:cercle"><img src="figures-cours/figure-02.svg" width="228" alt="Cercle trigonométrique et sens direct"><figcaption><strong>Figure 1</strong> : Le cercle trigonométrique.</figcaption></figure></section>
+<section class="encadre vert" id="def:enroulement"><h3>Définition 2 : enroulement, image d'un réel</h3><p>On trace la droite \(d\) tangente au cercle en \(I\), graduée comme l'axe des ordonnées : son origine est \(I\) et
+le point de \(d\) d'abscisse \(x\) est à la distance \(|x|\) de \(I\), vers le haut si \(x&gt;0\), vers le bas si \(x&lt;0\).</p>
+<p>On <strong>enroule</strong> la droite \(d\) autour du cercle : la partie positive dans le sens direct, la partie négative
+dans l'autre sens. Le point de \(d\) d'abscisse \(x\) vient se poser sur un point \(M\) du cercle :
+\(M\) est l'<strong>image</strong> du réel \(x\) sur le cercle (on dit aussi que \(M\) est <strong>associé</strong> à \(x\)).</p>
+<p>Pour \(x&gt;0\), l'arc \(\arcc{IM}\) parcouru dans le sens direct a pour longueur \(x\) : c'est le segment de \(d\) entre
+\(0\) et \(x\) qui s'est « couché » sur le cercle (voir activité 1).</p>
+<figure id="fig:enroulement"><img src="figures-cours/figure-03.svg" width="206" alt="Enroulement dans les deux sens"><figcaption><strong>Figure 2</strong> : \(M\) est l'image de \(x=1{,}2\) et \(M'\) celle de \(-2\).</figcaption></figure></section>
+<section class="encadre proposition" id="prop:2kpi"><h3>Proposition 3 : réels associés au même point</h3><p>Si \(M\) est l'image du réel \(x\), alors \(M\) est aussi l'image de tous les réels \(x+2k\pi\), où \(k\) est un entier
+relatif. Réciproquement, deux réels \(x\) et \(y\) ont la même image si et seulement si leur différence \(y-x\) est un
+multiple entier de \(2\pi\).</p></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>Le cercle a pour rayon \(1\), donc pour périmètre \(2\pi\times1=2\pi\). Enrouler un segment de longueur \(2\pi\) fait faire
+<strong>exactement un tour</strong> : les points de \(d\) d'abscisses \(x\) et \(x+2\pi\) arrivent donc au même point, et de même
+pour \(x\) et \(x-2\pi\). En répétant, \(x\) et \(x+2k\pi\) ont la même image pour tout entier \(k\).
+Réciproquement, si \(x\) et \(y\) ont la même image, le segment de \(d\) entre \(x\) et \(y\) s'enroule en un nombre entier
+de tours : sa longueur \(|y-x|\) est un multiple entier de \(2\pi\).</p></section>
+<section class="encadre exemple" id="ex:images"><h3>Exemple 1 : images de quelques réels</h3><p>Un quart de tour a pour longueur \(\dfrac{2\pi}{4}=\dfrac{\pi}{2}\), un demi-tour \(\pi\). Donc :</p>
+<ul><li><p>\(0\) a pour image \(I\) ; \(\dfrac{\pi}{2}\) a pour image \(J\) ; \(\pi\) a pour image \(I'\) ;
+        \(\dfrac{3\pi}{2}\) a pour image \(J'\) ;</p></li><li><p>\(-\dfrac{\pi}{2}\) a pour image \(J'\) (un quart de tour dans le sens indirect), comme \(\dfrac{3\pi}{2}\)
+        (leur différence vaut \(\frac{3\pi}{2}+\frac{\pi}{2}=2\pi\)) ;</p></li><li><p>\(2\pi\), \(4\pi\), \(-2\pi\) ont pour image \(I\), comme \(0\).</p></li></ul></section>
+<section class="encadre vert" id="methode-1"><h3>Méthode : placer l'image d'un réel sur le cercle</h3><p>Pour placer l'image d'un réel de la forme \(\dfrac{a\pi}{b}\) :</p>
+<ol><li><p>on enlève (ou on ajoute) des tours complets \(2\pi=\dfrac{2b\pi}{b}\) pour se ramener à un réel de
+        \(\Intfo{0}{2\pi}\) (ou de \(\Intof{-\pi}{\pi}\)), qui a la même image d'après la proposition <a href="#prop:2kpi">3</a> ;</p></li><li><p>on place ce réel en comptant des fractions de demi-tour : \(\dfrac{\pi}{2}\) est un quart de tour,
+        \(\dfrac{\pi}{4}\) un huitième de tour, \(\dfrac{\pi}{3}\) un sixième de tour, \(\dfrac{\pi}{6}\) un douzième.</p></li></ol>
+<p>Pour enlever le plus de tours d'un coup, on fait la division euclidienne du numérateur par \(2b\).</p></section>
+<section class="encadre exemple" id="ex:placer"><h3>Exemple 2 : réel de \(\Intfo{0}{2\pi}\) associé au même point</h3><p>Quel réel de \(\Intfo{0}{2\pi}\) a la même image que \(\dfrac{23\pi}{4}\) ? Placer cette image.</p></section>
+<section class="encadre redaction"><h3>Rédaction</h3><p>Un tour vaut \(2\pi=\dfrac{8\pi}{4}\), et \(23=2\times8+7\). Donc
+\(\dfrac{23\pi}{4}=\dfrac{7\pi}{4}+2\times2\pi\) : d'après la proposition <a href="#prop:2kpi">3</a>, \(\dfrac{23\pi}{4}\) a la même
+image que \(\dfrac{7\pi}{4}\), et \(\dfrac{7\pi}{4}\in\Intfo{0}{2\pi}\).
+Comme \(\dfrac{7\pi}{4}=2\pi-\dfrac{\pi}{4}\), c'est aussi l'image de \(-\dfrac{\pi}{4}\) : on part de \(I\) et on parcourt
+un huitième de tour dans le sens indirect.</p></section>
+
+<section class="entrainement-cours" id="entrainement-sec:cercle" aria-labelledby="entrainement-sec:cercle-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:cercle-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le sens direct sur le cercle trigonométrique est contraire à celui des aiguilles d’une montre.</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il correspond à l’orientation positive.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Deux réels différents ont toujours deux images différentes sur le cercle.</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un tour complet, de longueur \(2\pi\), ramène au même point.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Quel réel a la même image que \(\frac{\pi}{3}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-3" value="0" required> <span>\(-\frac{\pi}{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-3" value="1" required> <span>\(\frac{\pi}{6}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-3" value="2" required> <span>\(\frac{7\pi}{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-3" value="3" required> <span>\(\frac{4\pi}{3}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La différence vaut \(2\pi\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Les réels \(0\) et \(-2\pi\) ont la même image.</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ils diffèrent d’un tour complet.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quel réel de \([0\,;2\pi[\) a la même image que \(-\frac{\pi}{4}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-5" value="0" required> <span>\(\frac{7\pi}{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-5" value="1" required> <span>\(\frac{\pi}{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-5" value="2" required> <span>\(\frac{3\pi}{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-5" value="3" required> <span>\(\frac{5\pi}{4}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ajoute \(2\pi\) à \(-\frac{\pi}{4}\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-2 " id="sec:radian"><h2><span>2</span> Radian, longueur d'arc</h2>
+<section class="encadre vert" id="def:radian"><h3>Définition 4 : radian</h3><p>Soit \(x\) un réel de \(\Intff{0}{\pi}\) et \(M\) son image sur le cercle trigonométrique. L'arc \(\arcc{IM}\) a pour
+longueur \(x\).</p>
+<p>On dit que l'angle géométrique \(\widehat{IOM}\) mesure <strong>\(x\) radians</strong> (en abrégé : \(x\) rad).</p>
+<p>Ainsi, un angle de \(1\) radian intercepte, sur un cercle de rayon \(1\), un arc de longueur \(1\) : l'arc a la même
+longueur que le rayon.</p>
+<figure id="fig:radian"><img src="figures-cours/figure-04.svg" width="219" alt="Angle au centre et arc de longueur x"><figcaption><strong>Figure 3</strong> : L'angle \(\widehat{IOM}\) mesure \(x\) radians.</figcaption></figure></section>
+<section class="encadre proposition" id="prop:conversion"><h3>Proposition 5 : degrés et radians, longueur d'arc</h3><ul><li><p>\(\pi\) radians \(=180^\circ\) : les mesures en degrés et en radians d'un même angle sont proportionnelles, et
+        un angle de \(\alpha\) radians mesure \(\dfrac{180\,\alpha}{\pi}\) degrés.</p></li><li><p>Sur un cercle de rayon \(r\), un arc intercepté par un angle au centre de \(\alpha\) radians a pour
+        <strong>longueur</strong> \(\ell=r\,\alpha\).</p></li></ul></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>Sur le cercle trigonométrique, le demi-cercle d'extrémités \(I\) et \(I'\) a pour longueur \(\pi\) : l'angle plat
+\(\widehat{IOI'}\) mesure donc \(\pi\) radians, et aussi \(180^\circ\). La longueur d'un arc étant proportionnelle à
+l'angle au centre, la mesure en radians l'est aussi ; d'où le tableau de proportionnalité
+\(\pi\ \text{rad}\leftrightarrow180^\circ\), \(\alpha\ \text{rad}\leftrightarrow\left(\dfrac{180\,\alpha}{\pi}\right)^\circ\).</p>
+<p>Sur un cercle de rayon \(r\), l'angle de \(2\pi\) radians (un tour) intercepte le cercle entier, de longueur \(2\pi r\).
+Par proportionnalité, l'angle de \(\alpha\) radians intercepte un arc de longueur \(\dfrac{2\pi r\times\alpha}{2\pi}=r\,\alpha\).</p></section>
+<div class="table-defilante"><table class="table-grille"><tbody><tr><th scope="row">Degrés</th><td>\(0\)</td><td>\(30\)</td><td>\(45\)</td><td>\(60\)</td><td>\(90\)</td><td>\(120\)</td><td>\(180\)</td><td>\(360\)</td></tr><tr><th scope="row">Radians</th><td>\(0\)</td><td>\(\dfrac{\pi}{6}\)</td><td>\(\dfrac{\pi}{4}\)</td><td>\(\dfrac{\pi}{3}\)</td><td>\(\dfrac{\pi}{2}\)</td><td>\(\dfrac{2\pi}{3}\)</td><td>\(\pi\)</td><td>\(2\pi\)</td></tr></tbody></table></div>
+<section class="encadre exemple" id="ex:conversion"><h3>Exemple 3 : conversion et longueur d'arc</h3><ul><li><p>\(75^\circ=\dfrac{75\pi}{180}\) rad \(=\dfrac{5\pi}{12}\) rad ; 
+        \(\dfrac{3\pi}{5}\) rad \(=\left(\dfrac{180\times3\pi}{5\pi}\right)^\circ=108^\circ\) ; 
+        \(1\) rad \(=\left(\dfrac{180}{\pi}\right)^\circ\approx57{,}3^\circ\).</p></li><li><p>Sur un cercle de rayon \(5\) cm, un angle au centre de \(\dfrac{\pi}{5}\) rad intercepte un arc de longueur
+        \(5\times\dfrac{\pi}{5}=\pi\approx3{,}14\) cm.</p></li></ul></section>
+<section class="encadre violet"><h3>Attention : la calculatrice et les radians</h3><p>Désormais, les angles se mesurent en <strong>radians</strong>. Avant tout calcul de cosinus ou de sinus, vérifier que la
+calculatrice est en mode <strong>radian</strong> (et non degré).</p></section>
+<section class="encadre vert" id="methode-2"><h3>Méthode : encadrer \(\pi\) par la méthode d'Archimède, en Python</h3><pre><code>from math import sqrt
+
+def archimede(etapes):
+    n, a, b = 6, 2 * sqrt(3), 3
+    liste = [(n, b, a)]
+    for k in range(etapes):
+        a = 2 * a * b / (a + b)
+        b = sqrt(a * b)
+        n = 2 * n
+        liste.append((n, round(b, 6),
+                      round(a, 6)))
+    return liste
+
+print(archimede(4))</code></pre>
+<p>Le cercle trigonométrique a pour demi-périmètre \(\pi\). Archimède l'encadre par les demi-périmètres \(b\) et \(a\)
+de deux polygones réguliers à \(n\) côtés, l'un <strong>inscrit</strong> dans le cercle, l'autre <strong>circonscrit</strong> :
+\(b&lt;\pi&lt;a\).</p>
+<figure><img src="figures-cours/figure-05.svg" width="106" alt="Polygones inscrit et circonscrit"></figure>
+<p>Pour l'hexagone (\(n=6\)) : \(b=3\) et \(a=2\sqrt3\). On admet les formules qui passent de \(n\) à \(2n\) côtés
+(lignes 7 et 8 ; voir l'exercice 53 pour les polygones inscrits). On obtient pour \(n=96\), comme Archimède : \(3{,}141\,032&lt;\pi&lt;3{,}142\,715\).</p></section>
+
+<section class="entrainement-cours" id="entrainement-sec:radian" aria-labelledby="entrainement-sec:radian-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:radian-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Un demi-tour correspond à \(\pi\) radians.</legend>
+      <label><input type="radio" name="entrainement-sec:radian-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un tour complet mesure \(2\pi\) radians.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Un angle de \(90^\circ\) mesure \(\pi/4\) radians.</legend>
+      <label><input type="radio" name="entrainement-sec:radian-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il représente un quart de tour et mesure \(\pi/2\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Combien de radians représente \(60^\circ\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:radian-3" value="0" required> <span>\(\frac{\pi}{2}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-3" value="1" required> <span>\(\frac{\pi}{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-3" value="2" required> <span>\(\frac{\pi}{6}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-3" value="3" required> <span>\(\frac{2\pi}{3}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie \(60\) par \(\pi/180\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. À angle fixé, doubler le rayon double la longueur de l’arc.</legend>
+      <label><input type="radio" name="entrainement-sec:radian-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La longueur vaut \(R\theta\) si \(\theta\) est en radians.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Sur un cercle de rayon \(3\), quelle est la longueur de l’arc d’angle \(\pi/6\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:radian-5" value="0" required> <span>\(\pi/18\)</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-5" value="1" required> <span>\(\pi/6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-5" value="2" required> <span>\(2\pi\)</span></label>
+      <label><input type="radio" name="entrainement-sec:radian-5" value="3" required> <span>\(\pi/2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(3\times\frac{\pi}{6}\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-3 " id="sec:symetries"><h2><span>3</span> Points symétriques sur le cercle</h2>
+<section class="encadre vert" id="methode-3"><h3>Méthode : images de \(-x\), \(\pi-x\) et \(\pi+x\)</h3><p>Soit \(M\) l'image du réel \(x\) sur le cercle trigonométrique.</p>
+<ul><li><p>L'image de \(-x\) est le symétrique de \(M\) par rapport à l'<strong>axe des abscisses</strong> : on parcourt la même
+        longueur, dans l'autre sens.</p></li><li><p>L'image de \(\pi-x\) est le symétrique de \(M\) par rapport à l'<strong>axe des ordonnées</strong> : on part de \(I'\)
+        (image de \(\pi\)) et on recule de \(x\).</p></li><li><p>L'image de \(\pi+x\) est le symétrique de \(M\) par rapport à l'<strong>origine \(O\)</strong> : on ajoute un
+        demi-tour.</p></li></ul>
+<p>On le constate sur la figure ; on l'admet.</p>
+<figure id="fig:symetries"><img src="figures-cours/figure-06.svg" width="234" alt="Les trois symétriques du point M"><figcaption><strong>Figure 4</strong> : Les symétriques de \(M\).</figcaption></figure></section>
+<section class="encadre exemple" id="ex:symetries"><h3>Exemple 4 : les symétriques de l'image de \(\frac{\pi}{6}\)</h3><p>\(M\) est l'image de \(\dfrac{\pi}{6}\). Son symétrique par rapport à l'axe des ordonnées est l'image de
+\(\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}\) ; son symétrique par rapport à \(O\) est l'image de
+\(\pi+\dfrac{\pi}{6}=\dfrac{7\pi}{6}\) ; son symétrique par rapport à l'axe des abscisses est l'image de
+\(-\dfrac{\pi}{6}\), et aussi de \(2\pi-\dfrac{\pi}{6}=\dfrac{11\pi}{6}\).</p></section>
+
+<section class="entrainement-cours" id="entrainement-sec:symetries" aria-labelledby="entrainement-sec:symetries-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:symetries-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les points associés à \(x\) et à \(-x\) sont symétriques par rapport à l’axe des abscisses.</legend>
+      <label><input type="radio" name="entrainement-sec:symetries-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’enroulement se fait du même angle dans les deux sens.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Les points associés à \(x\) et à \(\pi+x\) sont symétriques par rapport à l’axe des ordonnées.</legend>
+      <label><input type="radio" name="entrainement-sec:symetries-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ils sont diamétralement opposés, donc symétriques par rapport au centre.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Quel réel correspond au symétrique de l’image de \(x\) par rapport à l’axe des ordonnées ?</legend>
+      <label><input type="radio" name="entrainement-sec:symetries-3" value="0" required> <span>\(\pi-x\)</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-3" value="1" required> <span>\(-x\)</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-3" value="2" required> <span>\(\pi+x\)</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-3" value="3" required> <span>\(x+2\pi\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La symétrie par rapport à l’axe vertical conserve l’ordonnée et oppose l’abscisse.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. L’image de \(x+\pi\) est à l’opposé de celle de \(x\) sur le diamètre.</legend>
+      <label><input type="radio" name="entrainement-sec:symetries-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ajouter \(\pi\) revient à faire un demi-tour.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Quel angle donne le symétrique de l’image de \(\pi/6\) par rapport à l’axe des ordonnées ?</legend>
+      <label><input type="radio" name="entrainement-sec:symetries-5" value="0" required> <span>\(7\pi/6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-5" value="1" required> <span>\(11\pi/6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-5" value="2" required> <span>\(5\pi/6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:symetries-5" value="3" required> <span>\(-\pi/6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(\pi-\pi/6\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-4 " id="sec:cossin"><h2><span>4</span> Cosinus et sinus d'un réel</h2>
+<section class="encadre vert" id="def:cossin"><h3>Définition 6 : cosinus et sinus d'un réel</h3><p>Soit \(x\) un réel et \(M\) son image sur le cercle trigonométrique.</p>
+<ul><li><p>Le <strong>cosinus</strong> de \(x\), noté \(\cos x\) ou \(\cos(x)\), est l'<strong>abscisse</strong> de \(M\).</p></li><li><p>Le <strong>sinus</strong> de \(x\), noté \(\sin x\) ou \(\sin(x)\), est l'<strong>ordonnée</strong> de \(M\).</p></li></ul>
+<p>Autrement dit : \(M\big(\cos x\pv\sin x\big)\).</p>
+<figure id="fig:cossin"><img src="figures-cours/figure-07.svg" width="196" alt="Projections de M sur les axes"><figcaption><strong>Figure 5</strong> : Cosinus et sinus de \(x\).</figcaption></figure></section>
+<section class="encadre exemple" id="ex:immediates"><h3>Exemple 5 : valeurs immédiates</h3><p>Avec l'exemple <a href="#ex:images">1</a> : \(I(1\pv0)\) donne \(\cos0=1\) et \(\sin0=0\) ; \(J(0\pv1)\) donne
+\(\cos\dfrac{\pi}{2}=0\) et \(\sin\dfrac{\pi}{2}=1\) ; \(I'(-1\pv0)\) donne \(\cos\pi=-1\) et \(\sin\pi=0\) ;
+\(J'(0\pv-1)\) donne \(\cos\Big(-\dfrac{\pi}{2}\Big)=0\) et \(\sin\Big(-\dfrac{\pi}{2}\Big)=-1\).</p></section>
+<section class="encadre remarque"><h3>Remarque</h3><p><strong>Conséquences immédiates de la définition</strong>, pour tout réel \(x\) :</p>
+<ul><li><p>le point \(M\) est sur le cercle de rayon \(1\), donc \(-1\leqslant\cos x\leqslant1\) et
+        \(-1\leqslant\sin x\leqslant1\) ;</p></li><li><p>pour tout entier relatif \(k\), \(x\) et \(x+2k\pi\) ont la même image (proposition <a href="#prop:2kpi">3</a>), donc
+        \(\cos(x+2k\pi)=\cos x\) et \(\sin(x+2k\pi)=\sin x\).</p></li></ul></section>
+<section class="encadre proposition" id="prop:cos2sin2"><h3>Proposition 7 : relation entre cosinus et sinus</h3><p>Pour tout réel \(x\),</p>
+<div class="math-display">\[(\cos x)^2+(\sin x)^2=1, \qquad\text{que l'on écrit aussi}\qquad \cos^2x+\sin^2x=1.\]</div></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>Soit \(M\) l'image de \(x\) : \(M\big(\cos x\pv\sin x\big)\) et \(M\) est sur le cercle de centre \(O\) et de rayon \(1\), donc
+\(OM=1\). Le repère est orthonormé : d'après la formule de la distance (vue en 2de),
+\(OM^2=(\cos x-0)^2+(\sin x-0)^2=(\cos x)^2+(\sin x)^2\). Comme \(OM^2=1\), on obtient \((\cos x)^2+(\sin x)^2=1\).</p></section>
+<section class="encadre exemple" id="ex:cos2sin2"><h3>Exemple 6 : calculer un sinus à partir d'un cosinus</h3><p>On sait que \(\cos x=-\dfrac{5}{13}\) et que l'image de \(x\) est au-dessous de l'axe des abscisses. D'après la
+proposition <a href="#prop:cos2sin2">7</a>, \((\sin x)^2=1-\dfrac{25}{169}=\dfrac{144}{169}\), donc \(\sin x=\dfrac{12}{13}\) ou
+\(\sin x=-\dfrac{12}{13}\). Comme l'image de \(x\) a une ordonnée négative, \(\sin x=-\dfrac{12}{13}\).</p></section>
+<section class="encadre proposition" id="prop:triangle"><h3>Proposition 8 : lien avec le triangle rectangle</h3><p>Soit \(x\) un réel de \(\Intoo{0}{\frac{\pi}{2}}\), \(M\) son image et \(H\) le point de l'axe des abscisses qui a la même
+abscisse que \(M\). Le triangle \(OHM\) est rectangle en \(H\), l'angle \(\widehat{HOM}\) mesure \(x\) radians, et</p>
+<div class="math-display">\[\cos x=\cos\widehat{HOM}=\frac{OH}{OM}\quad\text{et}\quad \sin x=\sin\widehat{HOM}=\frac{HM}{OM},\]</div>
+<p>où \(\cos\widehat{HOM}\) et \(\sin\widehat{HOM}\) sont ceux du triangle rectangle (rappels).</p>
+<figure id="fig:triangle"><img src="figures-cours/figure-08.svg" width="147" alt="Triangle rectangle OHM"><figcaption><strong>Figure 6</strong> : Le triangle \(OHM\).</figcaption></figure></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>L'arc \(\arcc{IM}\) a pour longueur \(x\), donc \(\widehat{HOM}=\widehat{IOM}\) mesure \(x\) radians (définition <a href="#def:radian">4</a>).
+Comme \(0&lt;x&lt;\frac{\pi}{2}\), le point \(M\) est dans le quart de cercle situé entre \(I\) et \(J\) : ses coordonnées sont
+strictement positives, donc \(OH=x_M=\cos x\) et \(HM=y_M=\sin x\). Enfin \(OM=1\), donc
+\(\dfrac{OH}{OM}=\cos x\) et \(\dfrac{HM}{OM}=\sin x\).</p></section>
+<section class="encadre proposition" id="prop:pisur4"><h3>Proposition 9 : cosinus et sinus de \(\frac{\pi}{4}\)</h3><div class="math-display">\[\cos\frac{\pi}{4}=\frac{\sqrt2}{2}\qquad\text{et}\qquad\sin\frac{\pi}{4}=\frac{\sqrt2}{2}.\]</div></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>Soit \(M\) l'image de \(\frac{\pi}{4}\) et \(H\) le point de l'axe des abscisses de même abscisse que \(M\). D'après la
+proposition <a href="#prop:triangle">8</a>, le triangle \(OHM\) est rectangle en \(H\) et \(\widehat{HOM}=\frac{\pi}{4}\) rad \(=45^\circ\).
+La somme des angles d'un triangle vaut \(180^\circ\), donc \(\widehat{OMH}=180^\circ-90^\circ-45^\circ=45^\circ\) : le triangle
+\(OHM\) est isocèle en \(H\) et \(OH=HM\). Notons \(c\) cette longueur.</p>
+<p>D'après le théorème de Pythagore, \(OH^2+HM^2=OM^2\), soit \(c^2+c^2=1\), donc \(c^2=\dfrac12\). Comme \(c&gt;0\),</p>
+<div class="math-display">\[c=\frac{1}{\sqrt2}=\frac{\sqrt2}{2}.\]</div>
+<p>D'après la proposition <a href="#prop:triangle">8</a>, \(\cos\dfrac{\pi}{4}=OH=\dfrac{\sqrt2}{2}\) et
+\(\sin\dfrac{\pi}{4}=HM=\dfrac{\sqrt2}{2}\).</p>
+<figure><img src="figures-cours/figure-09.svg" width="129" alt="Triangle associé à π/4"></figure></section>
+<section class="encadre proposition" id="prop:pisur3"><h3>Proposition 10 : cosinus et sinus de \(\frac{\pi}{3}\)</h3><div class="math-display">\[\cos\frac{\pi}{3}=\frac{1}{2}\qquad\text{et}\qquad\sin\frac{\pi}{3}=\frac{\sqrt3}{2}.\]</div></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>Soit \(M\) l'image de \(\frac{\pi}{3}\) et \(H\) le point de l'axe des abscisses de même abscisse que \(M\).
+L'angle \(\widehat{IOM}\) mesure \(\frac{\pi}{3}\) rad \(=60^\circ\) et \(OI=OM=1\) : le triangle \(OIM\) est isocèle en \(O\),
+donc ses deux autres angles sont égaux et valent \(\dfrac{180^\circ-60^\circ}{2}=60^\circ\). Le triangle \(OIM\) est donc
+<strong>équilatéral</strong>.</p>
+<p>La hauteur \((MH)\) de ce triangle équilatéral est aussi une médiane : \(H\) est le milieu de \([OI]\), donc
+\(OH=\dfrac12\). D'après le théorème de Pythagore dans le triangle \(OHM\) rectangle en \(H\),
+\(HM^2=OM^2-OH^2=1-\dfrac14=\dfrac34\), donc \(HM=\dfrac{\sqrt3}{2}\) (car \(HM&gt;0\)).</p>
+<p>D'après la proposition <a href="#prop:triangle">8</a>, \(\cos\dfrac{\pi}{3}=OH=\dfrac12\) et \(\sin\dfrac{\pi}{3}=HM=\dfrac{\sqrt3}{2}\).</p>
+<figure><img src="figures-cours/figure-10.svg" width="129" alt="Triangle associé à π/3"></figure></section>
+<section class="encadre proposition" id="prop:pisur6"><h3>Proposition 11 : cosinus et sinus de \(\frac{\pi}{6}\)</h3><div class="math-display">\[\cos\frac{\pi}{6}=\frac{\sqrt3}{2}\qquad\text{et}\qquad\sin\frac{\pi}{6}=\frac{1}{2}.\]</div></section>
+<section class="encadre preuvep"><h3>Preuve</h3><p>Soit \(P\) l'image de \(\frac{\pi}{6}\) et \(K\) le point de l'axe des abscisses de même abscisse que \(P\). Le triangle
+\(OKP\) est rectangle en \(K\), avec \(\widehat{KOP}=30^\circ\), donc \(\widehat{OPK}=180^\circ-90^\circ-30^\circ=60^\circ\).
+Pour l'angle \(\widehat{OPK}\), le côté adjacent est \([PK]\) et le côté opposé est \([OK]\) ; avec \(OP=1\) et la
+proposition <a href="#prop:pisur3">10</a> (où \(\cos60^\circ=\cos\frac{\pi}{3}\) et \(\sin60^\circ=\sin\frac{\pi}{3}\) d'après la
+proposition <a href="#prop:triangle">8</a>) :</p>
+<div class="math-display">\[\cos\frac{\pi}{6}=OK=\sin\widehat{OPK}=\frac{\sqrt3}{2}\qquad\text{et}\qquad
+   \sin\frac{\pi}{6}=KP=\cos\widehat{OPK}=\frac12.\]</div></section>
+<section class="encadre bleu"><h3>À retenir</h3><p><strong>Valeurs remarquables</strong></p>
+<div class="table-defilante"><table class="table-grille"><tbody><tr><th scope="row">\(x\)</th><td>\(0\)</td><td>\(\dfrac{\pi}{6}\)</td><td>\(\dfrac{\pi}{4}\)</td><td>\(\dfrac{\pi}{3}\)</td><td>\(\dfrac{\pi}{2}\)</td><td>\(\pi\)</td></tr><tr><th scope="row">\(\cos x\)</th><td>\(1\)</td><td>\(\dfrac{\sqrt3}{2}\)</td><td>\(\dfrac{\sqrt2}{2}\)</td><td>\(\dfrac12\)</td><td>\(0\)</td><td>\(-1\)</td></tr><tr><th scope="row">\(\sin x\)</th><td>\(0\)</td><td>\(\dfrac12\)</td><td>\(\dfrac{\sqrt2}{2}\)</td><td>\(\dfrac{\sqrt3}{2}\)</td><td>\(1\)</td><td>\(0\)</td></tr></tbody></table></div>
+<p>Moyen mnémotechnique : les sinus de \(0\), \(\frac{\pi}{6}\), \(\frac{\pi}{4}\), \(\frac{\pi}{3}\), \(\frac{\pi}{2}\) sont
+\(\frac{\sqrt0}{2}\), \(\frac{\sqrt1}{2}\), \(\frac{\sqrt2}{2}\), \(\frac{\sqrt3}{2}\), \(\frac{\sqrt4}{2}\) ; les cosinus, dans
+l'ordre inverse.</p>
+<figure id="fig:remarquables"><img src="figures-cours/figure-11.svg" width="205" alt="Valeurs remarquables dans le premier quart"><figcaption><strong>Figure 7</strong> : Le premier quart de cercle.</figcaption></figure></section>
+
+<section class="entrainement-cours" id="entrainement-sec:cossin" aria-labelledby="entrainement-sec:cossin-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:cossin-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le cosinus est l’abscisse du point associé au réel.</legend>
+      <label><input type="radio" name="entrainement-sec:cossin-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ses coordonnées sont \((\cos x\,;\sin x)\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(\cos^2x+\sin^2x=0\) pour tout réel \(x\).</legend>
+      <label><input type="radio" name="entrainement-sec:cossin-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le point est sur le cercle unité, donc la somme vaut \(1\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>3. Que vaut \(\sin(\pi/6)\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:cossin-3" value="0" required> <span>\(\sqrt3/2\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-3" value="1" required> <span>\(\sqrt2/2\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-3" value="2" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-3" value="3" required> <span>\(1/2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À l’angle \(\pi/6\), l’ordonnée vaut \(1/2\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Le sinus d’un réel est compris entre \(-1\) et \(1\).</legend>
+      <label><input type="radio" name="entrainement-sec:cossin-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est l’ordonnée d’un point du cercle de rayon \(1\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>5. Si \(\cos x=3/5\), que vaut \(\sin^2x\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:cossin-5" value="0" required> <span>\(34/25\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-5" value="1" required> <span>\(16/25\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-5" value="2" required> <span>\(9/25\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cossin-5" value="3" required> <span>\(2/5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(1-(3/5)^2=16/25\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-5 " id="sec:associes"><h2><span>5</span> Angles associés : lecture du cercle</h2>
+<section class="encadre vert" id="methode-4"><h3>Méthode : cosinus et sinus d'un angle associé, par lecture du cercle</h3><p>Pour calculer le cosinus ou le sinus d'un réel comme \(\dfrac{5\pi}{6}\), \(\dfrac{7\pi}{6}\), \(-\dfrac{\pi}{6}\) :</p>
+<ol><li><p>on se ramène si besoin à \(\Intof{-\pi}{\pi}\) en enlevant des tours (méthode de la partie <a href="#sec:cercle">1</a>) ;</p></li><li><p>on place son image : c'est le symétrique de l'image d'une valeur remarquable du premier quart
+        (partie <a href="#sec:symetries">3</a>) ;</p></li><li><p>on lit ses coordonnées sur le cercle : <strong>mêmes valeurs absolues</strong>, et les <strong>signes</strong> sont ceux
+        du quart de cercle où se trouve le point.</p></li></ol>
+<figure id="fig:lecture"><img src="figures-cours/figure-12.svg" width="259" alt="Angles associés sur le cercle"><figcaption><strong>Figure 8</strong> : Les images de \(\frac{\pi}{6}\), \(\frac{5\pi}{6}\), \(-\frac{5\pi}{6}\) et \(-\frac{\pi}{6}\).</figcaption></figure></section>
+<section class="encadre exemple" id="ex:associes"><h3>Exemple 7 : lecture du cercle</h3><p>Calculer \(\cos\dfrac{5\pi}{6}\), \(\sin\dfrac{5\pi}{6}\), \(\cos\dfrac{19\pi}{4}\) et \(\sin\dfrac{19\pi}{4}\).</p></section>
+<section class="encadre redaction"><h3>Rédaction</h3><p><strong>1.</strong>  \(\dfrac{5\pi}{6}=\pi-\dfrac{\pi}{6}\) : son image est le symétrique de celle de \(\dfrac{\pi}{6}\)
+par rapport à l'axe des ordonnées (figure <a href="#fig:lecture">8</a>). Elle a la même ordonnée et une abscisse opposée, donc
+\(\cos\dfrac{5\pi}{6}=-\cos\dfrac{\pi}{6}=-\dfrac{\sqrt3}{2}\) et \(\sin\dfrac{5\pi}{6}=\sin\dfrac{\pi}{6}=\dfrac12\).</p>
+<p><strong>2.</strong>  \(\dfrac{19\pi}{4}=\dfrac{3\pi}{4}+2\times2\pi\), donc \(\dfrac{19\pi}{4}\) a la même image que
+\(\dfrac{3\pi}{4}=\pi-\dfrac{\pi}{4}\), symétrique de celle de \(\dfrac{\pi}{4}\) par rapport à l'axe des ordonnées. Donc
+\(\cos\dfrac{19\pi}{4}=-\dfrac{\sqrt2}{2}\) et \(\sin\dfrac{19\pi}{4}=\dfrac{\sqrt2}{2}\).</p></section>
+<section class="encadre remarque"><h3>Remarque</h3><p><strong>Ce qu'on lit sur la figure <a href="#fig:symetries">4</a></strong>, pour tout réel \(x\) (à retrouver sur le cercle plutôt qu'à
+apprendre par cœur) :</p>
+<div class="table-defilante"><table><tbody><tr><td>\(\cos(-x)=\cos x\)</td><td>\(\cos(\pi-x)=-\cos x\)</td><td>\(\cos(\pi+x)=-\cos x\)</td></tr><tr><td>\(\sin(-x)=-\sin x\)</td><td>\(\sin(\pi-x)=\sin x\)</td><td>\(\sin(\pi+x)=-\sin x\)</td></tr><tr><td>(axe des abscisses)</td><td>(axe des ordonnées)</td><td>(centre \(O\))</td></tr></tbody></table></div></section>
+<section class="encadre exemple" id="ex:equation"><h3>Exemple 8 : une équation lue sur le cercle</h3><p>Résoudre l'équation \(\cos x=\dfrac12\) sur l'intervalle \(\Intfo{0}{2\pi}\).</p>
+<p>Les points du cercle d'abscisse \(\dfrac12\) sont sur la droite verticale d'équation \(x=\frac12\) : il y en a deux,
+l'image de \(\dfrac{\pi}{3}\) et son symétrique par rapport à l'axe des abscisses, image de \(-\dfrac{\pi}{3}\).</p>
+<p>Dans \(\Intfo{0}{2\pi}\), \(-\dfrac{\pi}{3}\) est remplacé par \(-\dfrac{\pi}{3}+2\pi=\dfrac{5\pi}{3}\).
+Les solutions sont \(\dfrac{\pi}{3}\) et \(\dfrac{5\pi}{3}\) (voir exercices 21 et 22).</p>
+<figure id="fig:equation"><img src="figures-cours/figure-13.svg" width="203" alt="Intersections du cercle avec la droite d’abscisse 1/2"><figcaption><strong>Figure 9</strong> : \(\cos x=\frac12\) sur \(\Intfo{0}{2\pi}\).</figcaption></figure></section>
+<section class="encadre violet"><h3>Attention : abscisse ou ordonnée ?</h3><p>Le <strong>cosinus</strong> se lit sur l'axe des <strong>abscisses</strong>, le <strong>sinus</strong> sur l'axe des <strong>ordonnées</strong>.
+Avant de donner une valeur, regarder dans quel quart de cercle se trouve le point : il fixe les <strong>signes</strong>.</p></section>
+
+<section class="entrainement-cours" id="entrainement-sec:associes" aria-labelledby="entrainement-sec:associes-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:associes-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(\cos(-x)=\cos x\).</legend>
+      <label><input type="radio" name="entrainement-sec:associes-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La symétrie par rapport à l’axe des abscisses conserve l’abscisse.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(\sin(\pi-x)=-\sin x\).</legend>
+      <label><input type="radio" name="entrainement-sec:associes-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La symétrie par rapport à l’axe des ordonnées conserve l’ordonnée.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Que vaut \(\cos(5\pi/6)\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:associes-3" value="0" required> <span>\(-1/2\)</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-3" value="1" required> <span>\(1/2\)</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-3" value="2" required> <span>\(-\sqrt3/2\)</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-3" value="3" required> <span>\(\sqrt3/2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On utilise \(5\pi/6=\pi-\pi/6\) ; le cosinus change de signe.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \(\sin(x+\pi)=-\sin x\).</legend>
+      <label><input type="radio" name="entrainement-sec:associes-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le demi-tour change le signe des deux coordonnées.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quelles sont les solutions de \(\cos x=0\) dans \([0\,;2\pi[\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:associes-5" value="0" required> <span>\(\pi/2\) et \(3\pi/2\).</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-5" value="1" required> <span>\(0\) et \(\pi\).</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-5" value="2" required> <span>\(\pi/4\) et \(3\pi/4\).</span></label>
+      <label><input type="radio" name="entrainement-sec:associes-5" value="3" required> <span>\(\pi/2\) seulement.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux points du cercle sur l’axe vertical ont une abscisse nulle.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-6 " id="memo"><h2><span>6</span> Mémo</h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3><ul class="memo-retenir"><li><p>Cercle trigonométrique : centre \(O\), rayon \(1\), sens direct ; périmètre \(2\pi\).</p></li><li><p>\(x\) et \(x+2k\pi\) ont la même image (\(k\in\Z\)).</p></li><li><p>\(\pi\) rad \(=180^\circ\) ; arc : \(\ell=r\,\alpha\) (\(\alpha\) en radians).</p></li><li><p>\(M(\cos x\pv\sin x)\) : abscisse et ordonnée de l'image.</p></li><li><p>\(-1\leqslant\cos x\leqslant1\), \(-1\leqslant\sin x\leqslant1\), \(\cos^2x+\sin^2x=1\).</p></li><li><p>\(\cos\frac{\pi}{4}=\sin\frac{\pi}{4}=\frac{\sqrt2}{2}\) ; \(\cos\frac{\pi}{3}=\sin\frac{\pi}{6}=\frac12\) ;
+        \(\cos\frac{\pi}{6}=\sin\frac{\pi}{3}=\frac{\sqrt3}{2}\).</p></li><li><p>Symétries : \(-x\) (axe des abscisses), \(\pi-x\) (axe des ordonnées), \(\pi+x\) (centre \(O\)).</p></li></ul></section>
+<section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs"><li><p><strong>Confondre cosinus et sinus</strong> : abscisse ou ordonnée ?</p></li><li><p><strong>Oublier le signe</strong> : regarder le quart de cercle.</p></li><li><p><strong>Calculatrice en degrés</strong> : passer en radians.</p></li><li><p><strong>Écrire \(\pi=180\)</strong> : c'est \(\pi\) rad \(=180^\circ\).</p></li><li><p><strong>Enlever des demi-tours</strong> : on n'enlève que des tours entiers \(2\pi\).</p></li><li><p><strong>Échanger \(\frac{\sqrt2}{2}\) et \(\frac{\sqrt3}{2}\)</strong>.</p></li></ul></section></div></section>
+<footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</div>
+</div>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</main>
+</body>
+</html>

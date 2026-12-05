@@ -1,0 +1,132 @@
+:root {
+  --violet-partie: #633b87;
+}
+
+:root[data-theme="sombre"] {
+  --violet-partie: #d3b3f0;
+}
+
+.titre img {
+  flex-shrink: 0;
+}
+
+.actions a {
+  gap: .45rem;
+}
+
+.contenu-chapitre figure {
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.contenu-chapitre figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  border-radius: .25rem;
+}
+
+.contenu-chapitre figcaption {
+  margin-top: .35rem;
+  font-size: .9em;
+}
+
+.contenu-chapitre :is(pre, .tableau, mjx-container[display="true"]) {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.tableau td {
+  border: 1px solid var(--ligne);
+}
+
+.objectifs-derivation {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  column-gap: 1rem;
+}
+
+.objectifs-derivation h3 {
+  grid-column: 1 / -1;
+}
+
+.objectifs-derivation ul {
+  margin-block: .2rem;
+}
+
+:is(.objectifs-derivation, .memoa) li::marker {
+  content: "✓  ";
+  color: var(--vert);
+}
+
+.memob li::marker {
+  content: "✕  ";
+  color: var(--rose-memo);
+}
+
+.encadre.memoa { --accent: var(--vert); }
+.encadre.memob { --accent: var(--rose-memo); }
+.encadre.theoreme { --accent: var(--bleu); }
+.encadre.corollaire { --accent: var(--rouge); }
+
+[data-page="exercices"] :is(.partie-4, .sommaire li:nth-child(4)) {
+  --accent: var(--violet-partie);
+}
+
+[data-page="exercices"] .cours-a-lire {
+  padding: .65rem .85rem;
+  border: 1px solid var(--accent-cours);
+  border-radius: .5rem;
+  color: var(--accent-cours);
+}
+
+[data-page="exercices"] .cours-a-lire p {
+  margin-block: .2rem;
+}
+
+.exercice h3 small {
+  margin-inline-start: .4em;
+  font-weight: normal;
+}
+
+.aides {
+  margin: .55rem 0;
+}
+
+.aides details {
+  border: 1px solid var(--ligne);
+  border-radius: .4rem;
+  padding: .35rem .6rem;
+}
+
+.aides summary {
+  min-height: 2rem;
+  color: var(--liens);
+  font-weight: 700;
+}
+
+.aides p {
+  margin-block: .3rem .6rem;
+}
+
+@media (max-width: 34rem) {
+  .titre img {
+    width: 3.75rem;
+  }
+
+  .exercice :is(ol, ul) {
+    padding-inline-start: 1.25rem;
+  }
+}
+
+.objectifs-derivation {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 34rem) {
+  .objectifs-derivation {
+    grid-template-columns: 1fr;
+  }
+}

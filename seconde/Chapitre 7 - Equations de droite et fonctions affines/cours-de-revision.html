@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Équations de droite et fonctions affines</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="chapitre-7.css">
+<script src="../../commun/theme.js"></script>
+<script>
+    window.MathJax = {
+      tex: {macros: {"R": "\\mathbb{R}", "Q": "\\mathbb{Q}", "Dte": "\\mathscr{D}", "Cf": "\\mathscr{C}_f", "pv": "\\,;\\,", "degres": "{}^\\circ", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Équations de droite et fonctions affines</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:affine"><section class="encadre definition" id="def:affine"><h3>Définition 1 <span>— fonction affine</span></h3>
+<p>Une fonction \(f\) définie sur \(\R\) est <strong>affine</strong> s'il existe deux réels \(m\) et \(p\) tels que, pour tout réel \(x\),</p>
+<div class="math-display">\[f(x)=mx+p.\]</div>
+<p>Deux cas particuliers :</p>
+<ul>
+<li><p>si \(p=0\), \(f(x)=mx\) : on dit que \(f\) est <strong>linéaire</strong> (situation de proportionnalité) ;</p></li>
+<li><p>si \(m=0\), \(f(x)=p\) : on dit que \(f\) est <strong>constante</strong> (toutes les images sont égales à \(p\)).</p></li>
+</ul>
+</section></template>
+<template data-extrait="ex:reconnaitre"><section class="encadre exemple" id="ex:reconnaitre"><h3>Exemple 1 <span>— reconnaître une fonction affine</span></h3>
+<p>Les fonctions suivantes, définies sur \(\R\), sont-elles affines ? Si oui, donner \(m\) et \(p\).</p>
+<div class="formules-groupees"><span>\(\displaystyle f(x)=3-2x\)</span><span>\(\displaystyle g(x)=\frac{x}{4}\)</span><span>\(\displaystyle h(x)=-5\)</span><span>\(\displaystyle k(x)=(x+1)^2-x^2\)</span><span>\(\displaystyle u(x)=x^2+1\)</span></div>
+</section></template>
+<template data-extrait="prop:tauxaffine"><section class="encadre proposition" id="prop:tauxaffine"><h3>Proposition 4 <span>— taux d'accroissement d'une fonction affine</span></h3>
+<p>Soit \(f\) la fonction affine définie sur \(\R\) par \(f(x)=mx+p\). Pour tous réels distincts \(x_1\) et \(x_2\), le taux
+d'accroissement de \(f\) entre \(x_1\) et \(x_2\) est égal à \(m\) :</p>
+<div class="math-display">\[\frac{f(x_2)-f(x_1)}{x_2-x_1}=m.\]</div>
+</section></template>
+<template data-extrait="def:coefdir"><section class="encadre definition" id="def:coefdir"><h3>Définition 5 <span>— coefficient directeur, ordonnée à l'origine</span></h3>
+<p>Soit \(\Dte\) la droite d'équation \(y=mx+p\), qui représente la fonction affine \(f:x\longmapsto mx+p\).</p>
+<ul>
+<li><p>Le réel \(m\) est le <strong>coefficient directeur</strong> (ou la <strong>pente</strong>) de \(\Dte\) : c'est le taux
+        d'accroissement de \(f\). Quand on avance de \(1\) sur \(\Dte\), on monte de \(m\).</p></li>
+<li><p>Le réel \(p\) est l'<strong>ordonnée à l'origine</strong> de \(\Dte\) : \(f(0)=p\), donc \(\Dte\) coupe l'axe des ordonnées au
+        point \((0\pv p)\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="ex:lire"><section class="encadre exemple" id="ex:lire"><h3>Exemple 3 <span>— lire une équation de droite</span></h3>
+<p>Donner l'équation de chacune des droites \(d_1\), \(d_2\) et \(d_3\) ci-contre, puis l'expression de la fonction affine
+qu'elle représente.</p>
+<figure><img src="figures/cours-06.svg" width="222" alt="Trois droites d₁, d₂ et d₃ dans un même repère"></figure>
+</section></template>
+<template data-extrait="th:variations"><section class="encadre theoreme" id="th:variations"><h3>Théorème 7 <span>— variations d'une fonction affine</span></h3>
+<p>Soit \(f\) la fonction affine définie sur \(\R\) par \(f(x)=mx+p\). Son sens de variation ne dépend que du
+<strong>signe de \(m\)</strong> :</p>
+<ul>
+<li><p>si \(m&gt;0\), \(f\) est strictement croissante sur \(\R\) ;</p></li>
+<li><p>si \(m&lt;0\), \(f\) est strictement décroissante sur \(\R\) ;</p></li>
+<li><p>si \(m=0\), \(f\) est constante sur \(\R\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="ex:variations"><section class="encadre exemple" id="ex:variations"><h3>Exemple 6 <span>— sens de variation</span></h3>
+<p>Donner le sens de variation sur \(\R\) des fonctions définies par
+\(f(x)=3x-4\),  \(g(x)=-2x+1\),  \(h(x)=5-\dfrac{x}{3}\)  et  \(k(x)=-7\).</p>
+</section></template>
+<template data-extrait="def:signe"><section class="encadre definition" id="def:signe"><h3>Définition 8 <span>— fonction positive, négative ; tableau de signes</span></h3>
+<p>Soit \(f\) une fonction et \(I\) un intervalle inclus dans son ensemble de définition.</p>
+<ul>
+<li><p>\(f\) est <strong>positive</strong> sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\geqslant 0\) ;
+        \(f\) est <strong>négative</strong> sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\leqslant 0\).</p></li>
+<li><p><strong>Étudier le signe</strong> de \(f\), c'est trouver les intervalles où \(f(x)\) est positif et ceux où il est
+        négatif. On résume ces informations dans un <strong>tableau de signes</strong> : la première ligne donne les bornes
+        et les valeurs de \(x\) où \(f(x)\) s'annule ou change de signe ; la seconde ligne donne le signe de \(f(x)\)
+        (\(+\) ou \(-\)) entre ces valeurs, et un \(0\) sur un trait vertical là où \(f(x)=0\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="ex:lireSigne"><section class="encadre exemple" id="ex:lireSigne"><h3>Exemple 7 <span>— lire un tableau de signes sur une courbe</span></h3>
+<p>On a tracé ci-contre la courbe \(\Cf\) d'une fonction \(f\) définie sur \(\Intff{-2{,}5}{3{,}5}\).
+Dresser le tableau de signes de \(f\).</p>
+<figure><img src="figures/cours-10.svg" width="262" alt="Courbe C_f sur [−2,5 ; 3,5], avec les portions positives et négatives colorées"></figure>
+</section></template>
+<template data-extrait="prop:signeaffine"><section class="encadre proposition" id="prop:signeaffine"><h3>Proposition 9 <span>— signe de \(mx+p\)</span></h3>
+<p>Soit \(f\) la fonction affine définie sur \(\R\) par \(f(x)=mx+p\), avec \(m\neq0\). Alors \(f(x)\) s'annule pour
+\(x_0=-\dfrac{p}{m}\) (seule solution de l'équation \(mx+p=0\)), et \(f(x)\) <strong>change de signe en \(x_0\)</strong> :</p>
+<p>si \(m&gt;0\) : \(f(x)\) est négatif puis positif</p>
+<figure><img src="figures/cours-12.svg" width="322" alt="Signe de mx+p pour m positif : moins, zéro, plus"></figure>
+<p>si \(m&lt;0\) : \(f(x)\) est positif puis négatif</p>
+<figure><img src="figures/cours-13.svg" width="322" alt="Signe de mx+p pour m négatif : plus, zéro, moins"></figure>
+</section></template>
+<template data-extrait="ex:tableausignes"><section class="encadre exemple" id="ex:tableausignes"><h3>Exemple 8 <span>— tableaux de signes</span></h3>
+<p>Dresser le tableau de signes sur \(\R\) de \(f(x)=2x+6\), puis de \(h(x)=-\dfrac13\,x+1\).</p>
+</section></template>
+</body></html>

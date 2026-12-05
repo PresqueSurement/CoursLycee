@@ -26,6 +26,8 @@ window.MathJax = {
 };
 </script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body class="cours">
 <main id="haut">
@@ -58,7 +60,8 @@ window.MathJax = {
 <li class=""><a href="#factoriser-une-expression"><span class="sommaire-numero">5</span><span>Factoriser une expression</span></a></li>
 <li class=""><a href="#calculer-avec-des-quotients"><span class="sommaire-numero">6</span><span>Calculer avec des quotients</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero">7</span><span>Mémo</span></a></li>
-        </ol>
+        <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
       </details>
     </nav>
     <div class="contenu-chapitre">
@@ -166,6 +169,49 @@ L'<strong>écriture scientifique</strong> d'un nombre décimal non nul est son �
 (au signe près) et \(n\) est un entier relatif : \(45\,300=4{,}53\times10^4\) et \(0{,}0072=7{,}2\times10^{-3}\).</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-fractions-et-puissances-entieres-relatives" aria-labelledby="entrainement-fractions-et-puissances-entieres-relatives-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-fractions-et-puissances-entieres-relatives-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(\frac23+\frac13=1\).</legend>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les fractions ont le même dénominateur, donc on additionne les numérateurs.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(2^{-3}=-8\).</legend>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un exposant négatif indique un inverse : \(2^{-3}=\frac18\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Combien vaut \(\frac12+\frac13\) ?</legend>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-3" value="0" required> <span>\(\frac26\)</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-3" value="1" required> <span>\(\frac16\)</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-3" value="2" required> <span>\(\frac56\)</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-3" value="3" required> <span>\(\frac25\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On écrit \(\frac36+\frac26\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \((-3)^2=9\).</legend>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les parenthèses font entrer le signe moins dans la base.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quelle puissance est égale à \(5^2\times5^4\) ?</legend>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-5" value="0" required> <span>\(5^6\)</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-5" value="1" required> <span>\(5^8\)</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-5" value="2" required> <span>\(5^2\)</span></label>
+      <label><input type="radio" name="entrainement-fractions-et-puissances-entieres-relatives-5" value="3" required> <span>\(10^6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour des puissances de même base, on additionne les exposants.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="racines-carrees"><h2><span class="num-partie">2</span>Racines carrées</h2>
 <section class="encadre definition" id="def-racine"><h3>Définition 3 <span>(racine carrée)</span></h3>
@@ -232,6 +278,49 @@ L'entier \(b\) obtenu doit être le plus petit possible.</p>
 <p>\(\dfrac{2}{\sqrt{5}}=\dfrac{2\times\sqrt{5}}{\sqrt{5}\times\sqrt{5}}=\dfrac{2\sqrt{5}}{5}\).</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-racines-carrees" aria-labelledby="entrainement-racines-carrees-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-racines-carrees-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(\sqrt{49}=7\).</legend>
+      <label><input type="radio" name="entrainement-racines-carrees-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La racine carrée est le nombre positif dont le carré vaut \(49\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(\sqrt{9+16}=\sqrt9+\sqrt{16}\).</legend>
+      <label><input type="radio" name="entrainement-racines-carrees-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le membre de gauche vaut \(5\), celui de droite vaut \(7\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Combien vaut \(\sqrt{(-6)^2}\) ?</legend>
+      <label><input type="radio" name="entrainement-racines-carrees-3" value="0" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-3" value="1" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-3" value="2" required> <span>\(-6\)</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-3" value="3" required> <span>\(36\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La racine carrée d’un carré donne la valeur absolue du nombre initial.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \(\sqrt{12}=2\sqrt3\).</legend>
+      <label><input type="radio" name="entrainement-racines-carrees-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On écrit \(12=4\times3\) et on extrait la racine du carré parfait.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Quelle expression est égale à \(\frac1{\sqrt5}\) ?</legend>
+      <label><input type="radio" name="entrainement-racines-carrees-5" value="0" required> <span>\(\frac15\)</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-5" value="1" required> <span>\(\sqrt5\)</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-5" value="2" required> <span>\(\frac{\sqrt5}{25}\)</span></label>
+      <label><input type="radio" name="entrainement-racines-carrees-5" value="3" required> <span>\(\frac{\sqrt5}{5}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le numérateur et le dénominateur par \(\sqrt5\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="expressions-algebriques-et-distributivite"><h2><span class="num-partie">3</span>Expressions algébriques et distributivité</h2>
 <p>On utilise des lettres pour désigner une grandeur qui varie (on parle de <strong>variable</strong>) ou une grandeur inconnue.
@@ -294,6 +383,49 @@ et on les <strong>ordonne</strong>, en général par puissances décroissantes d
         on la met <strong>toujours entre parenthèses</strong> :</p>
 <div class="formule">\[5-(x+2)=3-x\ \text{ mais }\ 5-x+2=7-x\ ;\qquad 3\times(x+1)=3x+3\ \text{ mais }\ 3\times x+1=3x+1.\]</div></li></ul></section>
 
+
+<section class="entrainement-cours" id="entrainement-expressions-algebriques-et-distributivite" aria-labelledby="entrainement-expressions-algebriques-et-distributivite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-expressions-algebriques-et-distributivite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(5(x-2)=5x-10\) pour tout réel \(x\).</legend>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le facteur \(5\) multiplie les deux termes.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(-(x-3)=-x-3\).</legend>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> En multipliant par \(-1\), on obtient \(-x+3\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Développe \(2(x+4)-x\).</legend>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-3" value="0" required> <span>\(x+8\)</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-3" value="1" required> <span>\(x+4\)</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-3" value="2" required> <span>\(3x+8\)</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-3" value="3" required> <span>\(2x+8\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On obtient \(2x+8-x\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Un seul contre-exemple suffit pour montrer qu’une égalité n’est pas une identité.</legend>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une identité doit être vraie pour toutes les valeurs autorisées.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Développe et réduis \((x+1)(x+3)\).</legend>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-5" value="0" required> <span>\(x^2+3x+1\)</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-5" value="1" required> <span>\(x^2+4x+4\)</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-5" value="2" required> <span>\(x^2+4x+3\)</span></label>
+      <label><input type="radio" name="entrainement-expressions-algebriques-et-distributivite-5" value="3" required> <span>\(x^2+3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les produits croisés valent \(3x\) et \(x\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="identites-remarquables"><h2><span class="num-partie">4</span>Identités remarquables</h2>
 <section class="encadre proposition" id="prop-identites"><h3>Proposition 9 <span>(identités remarquables)</span></h3>
@@ -330,6 +462,49 @@ et on remplace en mettant des parenthèses : \((3x)^2=9x^2\), et non \(3x^2\).</
 \(49\times51=(50-1)(50+1)=2\,500-1=2\,499\).</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-identites-remarquables" aria-labelledby="entrainement-identites-remarquables-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-identites-remarquables-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \((a+b)^2=a^2+2ab+b^2\).</legend>
+      <label><input type="radio" name="entrainement-identites-remarquables-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le terme \(2ab\) provient des deux produits croisés.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \((a-b)^2=a^2-b^2\).</legend>
+      <label><input type="radio" name="entrainement-identites-remarquables-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré d’une différence vaut \(a^2-2ab+b^2\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>3. Quel est le développement de \((x-4)^2\) ?</legend>
+      <label><input type="radio" name="entrainement-identites-remarquables-3" value="0" required> <span>\(x^2-16\)</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-3" value="1" required> <span>\(x^2+8x+16\)</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-3" value="2" required> <span>\(x^2-4x+16\)</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-3" value="3" required> <span>\(x^2-8x+16\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le double produit vaut \(-8x\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \((x-3)(x+3)=x^2-9\).</legend>
+      <label><input type="radio" name="entrainement-identites-remarquables-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux produits croisés s’annulent.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>5. Quel terme complète \(x^2+\ldots+25=(x+5)^2\) ?</legend>
+      <label><input type="radio" name="entrainement-identites-remarquables-5" value="0" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-5" value="1" required> <span>\(10x\)</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-5" value="2" required> <span>\(5x\)</span></label>
+      <label><input type="radio" name="entrainement-identites-remarquables-5" value="3" required> <span>\(25x\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le double produit est \(2\times x\times5\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="factoriser-une-expression"><h2><span class="num-partie">5</span>Factoriser une expression</h2>
 <p>Factoriser, c'est transformer une somme en un produit. Pour factoriser une expression, on utilise essentiellement deux techniques :
@@ -367,6 +542,49 @@ Pour tout réel \(x\),</p>
 <div class="formule">\[x(3x+6)+x^2-4=x\times3(x+2)+(x+2)(x-2)=(x+2)\Big(3x+(x-2)\Big)=(x+2)(4x-2).\]</div><p>On peut toujours <strong>vérifier</strong> une factorisation en redéveloppant le résultat.</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-factoriser-une-expression" aria-labelledby="entrainement-factoriser-une-expression-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-factoriser-une-expression-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(6x+9=3(2x+3)\).</legend>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le nombre \(3\) est un facteur commun.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(x^2+9=(x-3)(x+3)\).</legend>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit proposé donne \(x^2-9\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Factorise \(5x^2-10x\).</legend>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-3" value="0" required> <span>\(5x(x+2)\)</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-3" value="1" required> <span>\(x(5x-2)\)</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-3" value="2" required> <span>\(5x(x-2)\)</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-3" value="3" required> <span>\(5(x-2)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le facteur commun est \(5x\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \(x^2+6x+9=(x+3)^2\).</legend>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On reconnaît le carré de \(x+3\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quelle est la factorisation de \(4x^2-25\) ?</legend>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-5" value="0" required> <span>\((2x-5)(2x+5)\)</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-5" value="1" required> <span>\((4x-5)(x+5)\)</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-5" value="2" required> <span>\((2x-5)^2\)</span></label>
+      <label><input type="radio" name="entrainement-factoriser-une-expression-5" value="3" required> <span>\((2x+5)^2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On applique l’identité de la différence de deux carrés à \(2x\) et \(5\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="calculer-avec-des-quotients"><h2><span class="num-partie">6</span>Calculer avec des quotients</h2>
 <p>On calcule avec des quotients qui contiennent des lettres <strong>exactement comme avec des fractions</strong> (partie 1).
@@ -390,6 +608,49 @@ En revanche, \(\dfrac{5x}{x(2-x)}=\dfrac{5}{2-x}\), car \(x\) est un facteur en 
 Pour simplifier un quotient, on <strong>factorise d'abord</strong>.</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-calculer-avec-des-quotients" aria-labelledby="entrainement-calculer-avec-des-quotients-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-calculer-avec-des-quotients-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour \(x\ne0\), on a \(\frac{3x}{x}=3\).</legend>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le facteur commun \(x\) est non nul.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Pour \(x\ne0\), on a \(\frac{x+2}{x}=2\).</legend>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le \(x\) du numérateur est un terme d’une somme ; la fraction vaut \(1+\frac2x\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour \(x\ne0\), à quoi est égal \(\frac2x+\frac13\) ?</legend>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-3" value="0" required> <span>\(\frac{2+x}{3x}\)</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-3" value="1" required> <span>\(\frac{6+x}{3x}\)</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-3" value="2" required> <span>\(\frac3{x+3}\)</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-3" value="3" required> <span>\(\frac3{3x}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend \(3x\) comme dénominateur commun.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. L’expression \(\frac{x-2}{x-2}\) est définie seulement si \(x\ne2\).</legend>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La simplification donne \(1\) mais ne rétablit pas la valeur interdite.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Pour \(x\ne-1\), simplifie \(\frac{x^2-1}{x+1}\).</legend>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-5" value="0" required> <span>\(x+1\)</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-5" value="1" required> <span>\(x^2-1\)</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-5" value="2" required> <span>\(1\)</span></label>
+      <label><input type="radio" name="entrainement-calculer-avec-des-quotients-5" value="3" required> <span>\(x-1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On factorise le numérateur en \((x-1)(x+1)\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="memo"><h2><span class="num-partie">7</span>Mémo</h2>
 <div class="grille-memo">
@@ -411,7 +672,7 @@ Pour simplifier un quotient, on <strong>factorise d'abord</strong>.</p>
 </li><li><p><strong>Simplifier des termes</strong> : \(\dfrac{3a}{a-2}\neq\dfrac{3}{-2}\).</p>
 </li></ul></section>
 </div></section>
-      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="../index.html">Retour à la seconde</a></footer>
+      <footer><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span><a href="cours_calculs_algebriques.pdf">Cours en PDF</a><a href="../index.html">Retour à la seconde</a></footer>
     </div>
   </div>
 </main>

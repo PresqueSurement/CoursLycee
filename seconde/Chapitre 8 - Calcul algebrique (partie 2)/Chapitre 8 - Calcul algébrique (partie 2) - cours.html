@@ -19,6 +19,8 @@
     };
   </script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -30,6 +32,7 @@
   </div>
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <a class="pdf" href="cours_calcul_algebrique2.pdf">PDF original</a>
     <a href="../index.html">Tous les chapitres de seconde</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
@@ -48,7 +51,8 @@
 <li class="partie partie-4"><a href="#inequations-premier-degre"><span class="sommaire-numero">4</span><span>Inéquations du premier degré</span></a></li>
 <li class="partie partie-5"><a href="#signes-inequations"><span class="sommaire-numero">5</span><span>Signe d'un produit, d'un quotient ; inéquations</span></a></li>
 <li class="partie partie-6"><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -181,6 +185,49 @@
 </li>
 </ul>
 </section>
+
+<section class="entrainement-cours" id="entrainement-equations" aria-labelledby="entrainement-equations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-equations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Ajouter le même nombre aux deux membres conserve les solutions d’une équation.</legend>
+      <label><input type="radio" name="entrainement-equations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-equations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Ajouter le même nombre aux deux membres conserve les solutions d’une équation.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Résous \(2x+3=11\).</legend>
+      <label><input type="radio" name="entrainement-equations-2" value="0" required> <span>\(x=7\)</span></label>
+      <label><input type="radio" name="entrainement-equations-2" value="1" required> <span>\(x=8\)</span></label>
+      <label><input type="radio" name="entrainement-equations-2" value="2" required> <span>\(x=-4\)</span></label>
+      <label><input type="radio" name="entrainement-equations-2" value="3" required> <span>\(x=4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On soustrait 3 puis on divise par 2.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. On peut toujours diviser les deux membres par l’inconnue.</legend>
+      <label><input type="radio" name="entrainement-equations-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-equations-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Diviser par l’inconnue sans vérifier qu’elle est non nulle risque d’éliminer la solution zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Résous \(2x+3=13\).</legend>
+      <label><input type="radio" name="entrainement-equations-4" value="0" required> <span>\(x=-5\)</span></label>
+      <label><input type="radio" name="entrainement-equations-4" value="1" required> <span>\(x=5\)</span></label>
+      <label><input type="radio" name="entrainement-equations-4" value="2" required> <span>\(x=8\)</span></label>
+      <label><input type="radio" name="entrainement-equations-4" value="3" required> <span>\(x=10\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On soustrait 3 puis on divise par 2.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une équation du type \(ax=b\) avec \(a\ne0\) admet une solution unique.</legend>
+      <label><input type="radio" name="entrainement-equations-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-equations-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une équation du type \(ax=b\) avec \(a\ne0\) admet une solution unique.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie partie-2" id="produit-nul-quotient">
 <h2><span>2</span> Équations produit nul, équations quotient</h2>
@@ -272,6 +319,49 @@
 <h3>Méthode : le produit en croix</h3>
 <p>Pour \(b\neq0\) et \(d\neq0\) :  \(\dfrac{a}{b}=\dfrac{c}{d}\iff a\times d=b\times c\).</p>
 <p>En effet, on passe d'une égalité à l'autre en multipliant les deux membres par \(bd\), qui n'est pas nul, ou en les divisant par \(bd\) (proposition <a href="#prop:transfo">3</a>). Exemple : les valeurs interdites de \(\dfrac{3}{x+1}=\dfrac{2}{x}\) sont \(-1\) et \(0\) ; pour \(x\neq-1\) et \(x\neq0\), l'équation équivaut à \(3x=2(x+1)\), soit \(x=2\). Ce n'est pas une valeur interdite : \(S=\{2\}\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-produit-nul-quotient" aria-labelledby="entrainement-produit-nul-quotient-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-produit-nul-quotient-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si un produit de deux réels est nul, au moins un facteur est nul.</legend>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Si un produit de deux réels est nul, au moins un facteur est nul.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Résous \(\frac{x-3}{x+1}=0\).</legend>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-2" value="0" required> <span>\(x=-3\)</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-2" value="1" required> <span>Aucune solution.</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-2" value="2" required> <span>\(x=3\)</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-2" value="3" required> <span>\(x=-1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le numérateur s’annule en \(3\) et le dénominateur y est non nul.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une fraction est nulle dès que son dénominateur est nul.</legend>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un dénominateur nul rend le quotient non défini. Pour obtenir zéro, il faut annuler le numérateur.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Résous \(\frac{x-4}{x+1}=0\).</legend>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-4" value="0" required> <span>\(x=4\)</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-4" value="1" required> <span>\(x=-1\)</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-4" value="2" required> <span>\(x=-4\)</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-4" value="3" required> <span>Aucune solution.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le numérateur s’annule en \(4\) et le dénominateur y est non nul.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Dans une équation quotient, on vérifie les valeurs interdites.</legend>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-produit-nul-quotient-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans une équation quotient, on vérifie les valeurs interdites.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-3" id="inegalites">
@@ -382,6 +472,49 @@
 <p><strong class="etape">2.</strong> \(C-D=a^2+2a+1-a^2-1=2a\), qui a le signe de \(a\) : si \(a&gt;0\), \(C&gt;D\) ; si \(a&lt;0\), \(C&lt;D\) ; si \(a=0\), \(C=D\). La réponse <strong>dépend</strong> de \(a\).</p>
 <p><strong class="etape">3.</strong> \(E\) et \(F\) sont strictement positifs et \(\dfrac{E}{F}=\dfrac{2^{31}}{3\times2^{29}}=\dfrac{2^2}{3}=\dfrac43&gt;1\), donc \(E&gt;F\). De même, \(t^3\) et \(t^2\) sont strictement positifs et \(\dfrac{t^3}{t^2}=t&lt;1\), donc \(t^3&lt;t^2\).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-inegalites" aria-labelledby="entrainement-inegalites-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-inegalites-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Ajouter un même réel aux deux membres conserve le sens d’une inégalité.</legend>
+      <label><input type="radio" name="entrainement-inegalites-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inegalites-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Ajouter un même réel aux deux membres conserve le sens d’une inégalité.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Si \(u&lt;v\), quelle relation est certaine ?</legend>
+      <label><input type="radio" name="entrainement-inegalites-2" value="0" required> <span>\(3u&gt;3v\)</span></label>
+      <label><input type="radio" name="entrainement-inegalites-2" value="1" required> <span>\(-3u&gt;-3v\)</span></label>
+      <label><input type="radio" name="entrainement-inegalites-2" value="2" required> <span>\(-3u&lt;-3v\)</span></label>
+      <label><input type="radio" name="entrainement-inegalites-2" value="3" required> <span>\(u+3&gt;v+3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Multiplier par un négatif inverse le sens de l’inégalité.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Multiplier par un nombre négatif conserve le sens d’une inégalité.</legend>
+      <label><input type="radio" name="entrainement-inegalites-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inegalites-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Multiplier par un négatif inverse le sens de l’inégalité.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Si \(u&lt;v\), quelle relation est certaine ?</legend>
+      <label><input type="radio" name="entrainement-inegalites-4" value="0" required> <span>\(-4u&lt;-4v\)</span></label>
+      <label><input type="radio" name="entrainement-inegalites-4" value="1" required> <span>\(u+4&gt;v+4\)</span></label>
+      <label><input type="radio" name="entrainement-inegalites-4" value="2" required> <span>\(4u&gt;4v\)</span></label>
+      <label><input type="radio" name="entrainement-inegalites-4" value="3" required> <span>\(-4u&gt;-4v\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Multiplier par un négatif inverse le sens de l’inégalité.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Pour comparer deux réels, on peut étudier le signe de leur différence.</legend>
+      <label><input type="radio" name="entrainement-inegalites-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inegalites-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour comparer deux réels, on peut étudier le signe de leur différence.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie partie-4" id="inequations-premier-degre">
 <h2><span>4</span> Inéquations du premier degré</h2>
@@ -438,6 +571,49 @@
 <section class="encadre redaction" id="redaction-inequations-premier-degre-22014">
 <h3>Rédaction</h3>
 <p>Notons \(n\) le nombre de séances dans l'année. La formule A coûte \(8n\) euros, la formule B \(45+3n\) euros. B est plus avantageuse quand \(45+3n&lt;8n\iff 45&lt;5n\iff n&gt;9\). Comme \(n\) est un entier, la formule B est plus avantageuse à partir de \(10\) séances par an (pour \(9\) séances, les deux formules coûtent \(72\) €).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-inequations-premier-degre" aria-labelledby="entrainement-inequations-premier-degre-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-inequations-premier-degre-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Diviser une inégalité par un nombre positif conserve son sens.</legend>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Diviser une inégalité par un nombre positif conserve son sens.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Résous \(-2x&gt;-6\).</legend>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-2" value="0" required> <span>\(x&lt;3\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-2" value="1" required> <span>\(x&gt;3\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-2" value="2" required> <span>\(x\le3\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-2" value="3" required> <span>\(x&lt;-3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Diviser par \(-2\) inverse le sens, sans transformer l’inégalité stricte.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le seuil d’une inéquation stricte appartient toujours à l’ensemble solution.</legend>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’égalité est exclue dans une inéquation stricte.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Résous \(-2x&gt;-8\).</legend>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-4" value="0" required> <span>\(x\le4\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-4" value="1" required> <span>\(x&lt;-4\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-4" value="2" required> <span>\(x&lt;4\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-4" value="3" required> <span>\(x&gt;4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Diviser par \(-2\) inverse le sens, sans transformer l’inégalité stricte.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une inéquation peut avoir une infinité de solutions.</legend>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inequations-premier-degre-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une inéquation peut avoir une infinité de solutions.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-5" id="signes-inequations">
@@ -511,6 +687,49 @@
 <section class="encadre attention" id="attention-signes-inequations-ne-pas-diviser-par-une-expression-de-signe-inconnu">
 <h3>Attention : ne pas diviser par une expression de signe inconnu</h3>
 <p>Dans le 1, il est tentant de diviser les deux membres par \(x+1\) et d'écrire \(x-3&gt;2\), soit \(x&gt;5\). C'est faux : \(x+1\) peut être nul, ou négatif, et alors le sens de l'inégalité changerait. On <strong>perd</strong> ainsi les solutions de \(\Intoo{-\infty}{-1}\) (par exemple, \(x=-2\) donne \((-1)\times(-5)=5&gt;-2\)). On vide plutôt le second membre et on factorise.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-signes-inequations" aria-labelledby="entrainement-signes-inequations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-signes-inequations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le signe d’un quotient se détermine par les signes du numérateur et du dénominateur.</legend>
+      <label><input type="radio" name="entrainement-signes-inequations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le signe d’un quotient se détermine par les signes du numérateur et du dénominateur.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Où \((x-3)(x+1)&lt;0\) ?</legend>
+      <label><input type="radio" name="entrainement-signes-inequations-2" value="0" required> <span>\([-1;3]\)</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-2" value="1" required> <span>\(]3;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-2" value="2" required> <span>\(]-\infty;-1[\)</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-2" value="3" required> <span>\(]-1;3[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux facteurs ont des signes opposés entre les deux zéros.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. On inclut les zéros du dénominateur dans une inéquation large.</legend>
+      <label><input type="radio" name="entrainement-signes-inequations-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les zéros du dénominateur sont toujours des valeurs interdites.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Où \((x-4)(x+1)&lt;0\) ?</legend>
+      <label><input type="radio" name="entrainement-signes-inequations-4" value="0" required> <span>\(]-\infty;-1[\)</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-4" value="1" required> <span>\(]-1;4[\)</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-4" value="2" required> <span>\([-1;4]\)</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-4" value="3" required> <span>\(]4;+\infty[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux facteurs ont des signes opposés entre les deux zéros.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Un produit de deux facteurs de signes opposés est négatif.</legend>
+      <label><input type="radio" name="entrainement-signes-inequations-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-signes-inequations-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Un produit de deux facteurs de signes opposés est négatif.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-6" id="memo">

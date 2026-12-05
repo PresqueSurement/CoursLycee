@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Ensembles de nombres</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<style>
+.contenu-chapitre { min-width: 0; }
+.partie { scroll-margin-top: 1rem; }
+.math-display { overflow-x: auto; }
+.tableau { overflow-x: auto; margin-block: .8rem; }
+.tableau table { border-collapse: collapse; margin-inline: auto; }
+.tableau :is(th, td) { border: 1px solid var(--ligne); padding: .35rem .6rem; text-align: center; }
+.tableau th { background: color-mix(in srgb, var(--bleu) 9%, var(--page)); }
+figure { margin: .85rem auto; text-align: center; }
+.diagramme { max-width: 100%; height: auto; background: #fff; border-radius: .25rem; vertical-align: middle; }
+ol ol:not(.tasks) { list-style-type: lower-alpha; }
+figcaption { margin-top: .35rem; font-size: .92rem; }
+.petites-capitales { font-variant: small-caps; }
+.difficulte { font-size: .75em; color: var(--orange, currentColor); }
+</style>
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      degres: '{}^\\circ',
+      pv: '\\,;\\,',
+      Intff: ['\\left[#1\\pv #2\\right]', 2],
+      Intfo: ['\\left[#1\\pv #2\\right[', 2],
+      Intof: ['\\left]#1\\pv #2\\right]', 2],
+      Intoo: ['\\left]#1\\pv #2\\right[', 2]
+    }
+  },
+  svg: {fontCache: 'global'}
+};
+</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Ensembles de nombres</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def-ensembles"><section class="encadre definition" id="def-ensembles">
+<h3>Définition 2 <span>(des ensembles de nombres particuliers)</span></h3>
+<ul>
+<li><p>Les entiers positifs ou nuls \(0\), \(1\), \(2\), \(3\), … sont les <strong>entiers naturels</strong>.
+        Leur ensemble est noté \(\mathbb{N}\).</p></li>
+<li><p>Les entiers positifs et négatifs …, \(-2\), \(-1\), \(0\), \(1\), \(2\), … sont les
+        <strong>entiers relatifs</strong>. Leur ensemble est noté \(\mathbb{Z}\).</p></li>
+<li><p>Les nombres qui peuvent s'écrire \(\dfrac{a}{10^n}\), où \(a\) est un entier relatif et \(n\) un
+        entier naturel, sont les <strong>nombres décimaux</strong>. Leur ensemble est noté \(\mathbb{D}\).</p></li>
+<li><p>Les nombres qui peuvent s'écrire \(\dfrac{a}{b}\), où \(a\) et \(b\) sont des entiers relatifs avec
+        \(b\neq 0\), sont les <strong>nombres rationnels</strong>. Leur ensemble est noté \(\mathbb{Q}\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="exemple-1"><section class="encadre exemple" id="exemple-1">
+<h3>Exemple 1 : à quel ensemble appartient ce nombre ?</h3>
+<p>Pour dire qu'un nombre appartient à un ensemble, on utilise le symbole \(\in\) («  appartient à  ») ;
+pour dire le contraire, le symbole \(\notin\) («  n'appartient pas à  »).</p>
+<ul>
+<li><p>\(12\in\mathbb{N}\) ; \(\ -3\notin\mathbb{N}\) mais \(-3\in\mathbb{Z}\).</p></li>
+<li><p>\(3{,}8=\dfrac{38}{10^1}\), donc \(3{,}8\in\mathbb{D}\) ; de même \(-0{,}012=\dfrac{-12}{10^3}\in\mathbb{D}\).</p></li>
+<li><p>\(\dfrac{7}{6}\in\mathbb{Q}\) ; \(\ \dfrac{12}{4}=3\), donc \(\dfrac{12}{4}\in\mathbb{N}\).</p></li>
+<li><p>\(\sqrt{2}\in\mathbb{R}\) et \(\pi\in\mathbb{R}\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="attention-1"><section class="encadre attention" id="attention-1">
+<h3>Attention : la nature dépend du nombre, pas de son écriture !</h3>
+<p>\(\dfrac{12}{4}\) est écrit comme une fraction, mais c'est l'entier \(3\). De même
+\(\dfrac{7}{20}=\dfrac{35}{100}=0{,}35\) est décimal. Avant de conclure, on simplifie l'écriture.</p>
+</section></template>
+<template data-extrait="def-encadrement"><section class="encadre definition" id="def-encadrement">
+<h3>Définition 6 <span>(encadrement décimal)</span></h3>
+<p>Soit \(x\) un nombre réel et \(n\) un entier naturel. Donner un <strong>encadrement décimal de \(x\) à \(10^{-n}\)
+près</strong>, c'est trouver deux nombres décimaux \(a\) et \(b\) tels que
+</p><div class="math-display">\[ a\leqslant x\leqslant b \qquad\text{avec}\qquad b-a=10^{-n}. \]</div><p>
+Le nombre \(b-a\) est l'<strong>amplitude</strong> de l'encadrement.</p>
+</section></template>
+<template data-extrait="attention-2"><section class="encadre attention" id="attention-2">
+<h3>Attention : l'ordre change avec les nombres négatifs !</h3>
+<p>\(-0{,}1428\) est compris entre \(-0{,}15\) et \(-0{,}14\) : le plus petit des deux est \(-0{,}15\). Sur la droite des réels,
+le nombre de gauche est toujours le plus petit.</p>
+</section></template>
+<template data-extrait="def-arrondi"><section class="encadre definition" id="def-arrondi">
+<h3>Définition 7 <span>(arrondi)</span></h3>
+<p>L'<strong>arrondi</strong> d'un réel \(x\) à \(10^{-n}\) près est le nombre décimal ayant \(n\) chiffres après la virgule
+le plus proche de \(x\). Si \(x\) est exactement au milieu de deux tels nombres, on prend le plus grand.</p>
+</section></template>
+<template data-extrait="exemple-3"><section class="encadre exemple" id="exemple-3">
+<h3>Exemple 3 : des arrondis</h3>
+<ul>
+<li><p>\(\dfrac23=0{,}6666\ldots\) : son arrondi au millième est \(0{,}667\) ; on écrit \(\dfrac23\approx 0{,}667\).</p></li>
+<li><p>\(\pi=3{,}14159\ldots\) : son arrondi au centième est \(3{,}14\), son arrondi au dix-millième est \(3{,}1416\).</p></li>
+<li><p>L'arrondi de \(2{,}45\) au dixième est \(2{,}5\) (cas du milieu : on prend le plus grand).</p></li>
+</ul>
+</section></template>
+<template data-extrait="def-irrationnel"><section class="encadre definition" id="def-irrationnel">
+<h3>Définition 8 <span>(nombre irrationnel)</span></h3>
+<p>Un nombre réel qui n'est pas rationnel est appelé un nombre <strong>irrationnel</strong>.</p>
+</section></template>
+<template data-extrait="th-racine2"><section class="encadre theoreme" id="th-racine2">
+<h3>Théorème 11 <span>(irrationalité de \(\sqrt{2}\))</span></h3>
+<p>Le nombre \(\sqrt{2}\) est irrationnel.</p>
+</section></template>
+<template data-extrait="def-intervalles"><section class="encadre definition" id="def-intervalles">
+<h3>Définition 12 <span>(intervalles)</span></h3>
+<p>Soient \(a\) et \(b\) deux réels tels que \(a\leqslant b\).</p>
+<ul>
+<li><p>L'<strong>intervalle</strong> \(\Intff{a}{b}\) est l'ensemble des réels \(x\) tels que \(a\leqslant x\leqslant b\).
+        Sur la droite des réels, il est représenté par le segment d'extrémités les points d'abscisses \(a\) et \(b\).</p></li>
+<li><p>L'intervalle \(\Intfo{a}{+\infty}\) est l'ensemble des réels \(x\) tels que \(x\geqslant a\).
+        Il est représenté par une demi-droite d'origine le point d'abscisse \(a\).</p></li>
+</ul>
+<p>On définit de la même façon les intervalles du tableau ci-dessous. Les réels \(a\) et \(b\) sont les
+<strong>bornes</strong> de l'intervalle.</p>
+</section></template>
+<template data-extrait="def-interunion"><section class="encadre definition" id="def-interunion">
+<h3>Définition 13 <span>(intersection et réunion)</span></h3>
+<p>Soient \(I\) et \(J\) deux intervalles.</p>
+<ul>
+<li><p>L'<strong>intersection</strong> de \(I\) et \(J\), notée \(I\cap J\) (lire «  \(I\) inter \(J\)  »), est l'ensemble
+        des réels qui appartiennent à \(I\) <strong>et</strong> à \(J\).</p></li>
+<li><p>La <strong>réunion</strong> de \(I\) et \(J\), notée \(I\cup J\) (lire «  \(I\) union \(J\)  »), est l'ensemble des
+        réels qui appartiennent à \(I\) <strong>ou</strong> à \(J\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="attention-3"><section class="encadre attention" id="attention-3">
+<h3>Attention : le «  ou  » des mathématiques est inclusif !</h3>
+<p>Une entreprise cherche une secrétaire «  qui parle allemand ou anglais  ». Si une candidate parle
+les deux langues, elle convient évidemment aussi ! C'est le «  ou  » des mathématiques : il est
+<strong>inclusif</strong>, il autorise les deux à la fois. Ainsi, un réel qui appartient à \(I\) <em>et</em> à \(J\)
+appartient aussi à \(I\cup J\).</p>
+<p>Dans la vie courante, il existe aussi un «  ou  » <strong>exclusif</strong>, qui interdit les deux à la fois :
+au restaurant, «  fromage ou dessert  » veut dire l'un ou l'autre, mais pas les deux. Ce n'est pas le
+«  ou  » des mathématiques.</p>
+</section></template>
+<template data-extrait="methode-3"><section class="encadre methode" id="methode-3">
+<h3>Méthode : déterminer une intersection et une réunion</h3>
+<p>On représente les deux intervalles sur la même droite, dans deux couleurs.</p>
+<ul>
+<li><p>\(I\cap J\) : la partie coloriée <strong>deux fois</strong> (là où les couleurs se superposent).</p></li>
+<li><p>\(I\cup J\) : la partie coloriée <strong>au moins une fois</strong>.</p></li>
+</ul>
+</section></template>
+<template data-extrait="ex-interunion"><section class="encadre exemple" id="ex-interunion">
+<h3>Exemple 4 : intersection et réunion de deux intervalles</h3>
+<ol>
+<li><p>\(I=\Intff{-3}{6}\) et \(J=\Intff{1}{9}\).</p></li>
+<li><p>\(I=\Intff{-5}{2}\) et \(J=\Intof{2}{8}\).</p></li>
+</ol>
+</section></template>
+<template data-extrait="prop-distance"><section class="encadre proposition" id="prop-distance">
+<h3>Proposition 16 <span>(distance entre deux réels)</span></h3>
+<p>Soient \(A\) et \(B\) deux points de la droite des réels, d'abscisses respectives \(a\) et \(b\). Alors
+</p><div class="math-display">\[ AB=|b-a|=|a-b|. \]</div><p>
+On dit aussi que \(|b-a|\) est la <strong>distance entre les réels \(a\) et \(b\)</strong>.</p>
+</section></template>
+<template data-extrait="exemple-5"><section class="encadre exemple" id="exemple-5">
+<h3>Exemple 5 : une distance</h3>
+<p>La distance entre \(-4{,}5\) et \(2\) est \(|2-(-4{,}5)|=|6{,}5|=6{,}5\). Et \(|3-\pi|=\pi-3\), car \(3-\pi&lt;0\).</p>
+</section></template>
+<template data-extrait="prop-absintervalle"><section class="encadre proposition" id="prop-absintervalle">
+<h3>Proposition 17 <span>(valeur absolue et intervalle)</span></h3>
+<p>Soient \(a\) un réel et \(r\) un réel strictement positif. Pour tout réel \(x\) :
+</p><div class="math-display">\[ |x-a|\leqslant r \iff x\in\Intff{a-r}{a+r}. \]</div>
+</section></template>
+<template data-extrait="methode-4"><section class="encadre methode" id="methode-4">
+<h3>Méthode : traduire une condition avec une valeur absolue</h3>
+<p>On écrit la condition sous la forme \(|x-a|\leqslant r\) (ou \(&lt;r\)), on repère le centre \(a\) et le rayon \(r\),
+puis on écrit l'intervalle \(\Intff{a-r}{a+r}\) (ou \(\Intoo{a-r}{a+r}\)).</p>
+</section></template>
+</body></html>

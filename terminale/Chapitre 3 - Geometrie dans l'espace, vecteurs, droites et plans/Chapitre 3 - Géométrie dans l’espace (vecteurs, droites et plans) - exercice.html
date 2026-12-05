@@ -1,0 +1,1387 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Géométrie dans l’espace (vecteurs, droites et plans) · Fiche d’exercices</title>
+<link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="chapitre.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Intff": ["[#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intoo": ["]#1\\,;\\,#2[", 2], "R": "\\mathbb{R}", "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "e": "\\mathrm{e}", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "ijk": "(\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "oijk": "(O\\,;\\,\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "coordp": ["\\,(#1\\,;\\,#2\\,;\\,#3)", 3], "Pc": "\\mathscr{P}", "repar": ["\\left\\{\\begin{aligned}x&=#1\\\\y&=#2\\\\z&=#3\\end{aligned}\\right.", 3], "limn": "\\lim\\limits_{n\\to+\\infty}", "suiten": ["(#1_n)", 1], "FI": "\\text{F.\\,I.}", "np": ["#1", 1], "intff": ["[#1\\,;\\,#2]", 2], "intfo": ["[#1\\,;\\,#2[", 2], "intof": ["]#1\\,;\\,#2]", 2], "intoo": ["]#1\\,;\\,#2[", 2]}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script></head>
+<body><main id="haut">
+<header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 3 · <strong>Fiche d’exercices</strong></p><h1>Géométrie dans l’espace (vecteurs, droites et plans)</h1></div><img src="figures-exercices/figure-00.svg" alt="Illustration du chapitre"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_geometrie_espace.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header><div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li class="fil"><a href="#partie-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li class="autonomie"><a href="#partie-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li class="plus-loin"><a href="#partie-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  🚀</span></a></li><li class="reponses"><a href="#partie-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav><div class="contenu-chapitre">
+<p>Lorsque cela est nécessaire, on se place dans un repère \(\oijk\) de l&#x27;espace.</p>
+<p>Lorsque l&#x27;exercice désigne <strong>le cube ABCDEFGH</strong>, il se réfère au cube représenté ci-contre.</p>
+<figure><img src="figures-exercices/figure-01.svg" alt="Figure du document source"></figure>
+<section class="partie partie-1 fil" aria-labelledby="partie-1"><h2 id="partie-1"><span>1</span> Au fil du cours</h2>
+<article class="activite exercice" id="activite-1"><h3><span class="numero">Activité 1</span> <span>Points alignés</span></h3>
+<ol>
+<li>
+<p>Reproduire le parallélépipède rectangle ABCDEFGH ci-dessous.</p>
+<figure><img src="figures-exercices/figure-02.svg" alt="Figure du document source"></figure>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Nommer tous les vecteurs égaux à \(\vecteur{AB}\) dont les extrémités sont des sommets de ce parallélépipède rectangle.</p>
+</li>
+<li>
+<p>Nommer tous les vecteurs égaux au vecteur \(\vecteur{AB}+\vecteur{CG}\) dont les extrémités sont des sommets de ce parallélépipède rectangle.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Recopier puis compléter les égalités suivantes à l&#x27;aide d&#x27;un des sommets du parallélépipède.</p>
+<ol type="a">
+
+<li>
+<p>\(\vecteur{DC}+\vecteur{BG}=\vecteur{A\ldots}\)</p>
+</li>
+<li>
+<p>\(\vecteur{D\ldots}=\vecteur{DA}+\vecteur{DC}\)</p>
+</li>
+<li>
+<p>\(\vecteur{H\ldots}=\vecteur{HE}+\vecteur{HG}+\vecteur{HD}\)</p>
+</li>
+<li>
+<p>\(\vecteur{AG}+\vecteur{FD}=2\vecteur{B\ldots}\)</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Placer le point R défini par l&#x27;égalité \(\vecteur{FR}=\vecteur{FE}+\vecteur{GB}\).</p>
+</li>
+<li>
+<p>Exprimer le vecteur \(\vecteur{BR}\) en fonction du vecteur \(\vecteur{GE}\).</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Placer le point S tel que \(\vecteur{AS}=\vecteur{AD}+2\vecteur{AB}\).</p>
+</li>
+<li>
+<p>Justifier que \(\vecteur{BS}=\vecteur{AC}\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Conjecturer, puis justifier les positions des points R, B et S.</p>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Vecteurs de l&#x27;espace (déf. 1 à prop. 10)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<p>Remplacer les pointillés par le sommet du cube ABCDEFGH qui convient.</p>
+<ol>
+
+<li>
+<p>\(\vecteur{B\ldots}=\vecteur{BA}+\vecteur{BG}\)</p>
+</li>
+<li>
+<p>\(\vecteur{B\ldots}=\vecteur{BE}+\vecteur{DC}+\vecteur{GD}\)</p>
+</li>
+<li>
+<p>\(\vecteur{C\ldots}=\vecteur{CA}+\vecteur{DG}\)</p>
+</li>
+<li>
+<p>\(\vecteur{A\ldots}=\vecteur{AC}+\vecteur{DE}+\vecteur{BD}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<ol>
+<li>
+<p>Reproduire le cube ABCDEFGH.</p>
+</li>
+<li>
+<p>Placer le point K tel que \(\vecteur{AK}=\vecteur{AE}+\dfrac12\vecteur{BC}\).</p>
+</li>
+<li>
+<p>Placer le point L tel que \(\vecteur{EL}=\vecteur{EH}+\dfrac13\vecteur{EF}+\vecteur{EA}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Dans chacun des cas suivants, exprimer le vecteur \(\vecteur{AB}\) en fonction du vecteur \(\vecteur{AC}\).</p>
+<ol>
+<li>
+<p>\(4\vecteur{AB}+3\vecteur{BC}=\vec0\)</p>
+</li>
+<li>
+<p>\(2\vecteur{AB}-3\vecteur{AC}=\vecteur{BC}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>On considère le cube ABCDEFGH.
+Exprimer les vecteurs suivants comme combinaison linéaire des vecteurs \(\vecteur{AB}\), \(\vecteur{AD}\) et \(\vecteur{AE}\).</p>
+<ol type="a">
+<li>
+<p>\(\vecteur{AF}\)</p>
+</li>
+<li>
+<p>\(\vecteur{AH}\)</p>
+</li>
+<li>
+<p>\(\vecteur{AG}\)</p>
+</li>
+<li>
+<p>\(\vecteur{EB}\)</p>
+</li>
+<li>
+<p>\(\vecteur{CF}\)</p>
+</li>
+<li>
+<p>\(\vecteur{BH}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+<p>Reproduire sur une feuille quadrillée le tétraèdre ABCD ci-dessous.</p>
+<figure><img src="figures-exercices/figure-03.svg" alt="Figure du document source"></figure>
+<p>Construire les points E et F tels que :
+\[\vecteur{AE}=\frac12\vecteur{AD}\quad\text{et}\quad\vecteur{BF}=\frac23\vecteur{BC}+\frac12\vecteur{CD}.\]</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Pour placer \(E\), lis l’égalité comme un déplacement à partir de \(A\).</p><details><summary>Indice 2</summary><p>Pour \(F\), construis d’abord le point atteint en effectuant les deux tiers du déplacement de \(B\) vers \(C\).</p><details><summary>Indice 3</summary><p>Translate ensuite la moitié du vecteur \(\vecteur{CD}\) en faisant partir ce second déplacement du point obtenu.</p></details></details></details></div>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>On reprend le tétraèdre ABCD de l&#x27;exercice <a href="#exercice-5">5</a>.</p>
+<ol>
+<li>
+<p>Placer I, J et K, les milieux respectifs des arêtes [CD], [BD] et [BC].</p>
+</li>
+<li>
+<p>Construire les points E, F et G tels que :
+  \[\vecteur{AE}=2\vecteur{AI},\quad\vecteur{AF}=2\vecteur{AJ}\quad\text{et}\quad\vecteur{AG}=2\vecteur{AK}.\]</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Justifier que BCEF est un parallélogramme.</p>
+</li>
+<li>
+<p>Pourquoi les segments [BE], [CF] et [DG] ont-ils le même milieu ? Justifier.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+<p>ABCDEFGH est un parallélépipède.
+Les graduations sur chaque arête sont régulières.</p>
+<figure><img src="figures-exercices/figure-04.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Exprimer \(\vecteur{BK}\) en fonction de \(\vecteur{BA}\) et \(\vecteur{BC}\).</p>
+</li>
+<li>
+<p>Exprimer \(\vecteur{IJ}\) en fonction de \(\vecteur{EA}\) et \(\vecteur{EH}\).</p>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Droites et plans de l&#x27;espace (prop. 11 à th. 18)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> <span>À l&#x27;oral</span></h3>
+<p>Citer au moins deux méthodes qui permettent de justifier que trois points A, B et C de l&#x27;espace sont alignés.</p>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si les affirmations sont vraies ou fausses, puis justifier.</p>
+<ol>
+<li>
+<p>Les vecteurs \(\vec u\), \(\vec v\) et \(\vec w\) tels que \(3\vec u+4\vec v-2\vec w=\vec0\) ne sont pas coplanaires.</p>
+</li>
+<li>
+<p>A, B et C sont trois points non alignés.
+  Le point M de l&#x27;espace tel que \(\vecteur{AM}=3\vecteur{AB}+5\vecteur{AC}\) appartient au plan (ABC).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+<p>On considère le cube ABCDEFGH.</p>
+<ol>
+<li>
+<p>Les vecteurs \(\vecteur{AB}\), \(\vecteur{AC}\) et \(\vecteur{BC}\) sont-ils coplanaires ?</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Donner un représentant du vecteur \(\vecteur{AD}\) dans le plan (BCG).</p>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{AD}\), \(\vecteur{CF}\) et \(\vecteur{BG}\) sont-ils coplanaires ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{AE}\), \(\vecteur{BC}\) et \(\vecteur{AB}\) sont-ils coplanaires ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+<p>ABCDEFGH est un parallélépipède et K est le point de l&#x27;espace tel que
+\(\vecteur{BK}=\dfrac13\vecteur{BD}+\dfrac13\vecteur{BE}\).</p>
+<figure><img src="figures-exercices/figure-05.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Démontrer que \(\vecteur{AB}+\vecteur{AD}+\vecteur{AE}=3\vecteur{AK}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Commence par écrire \(\vecteur{AK}=\vecteur{AB}+\vecteur{BK}\).</p><details><summary>Indice 2</summary><p>Décompose \(\vecteur{BD}\) et \(\vecteur{BE}\) en passant par \(A\), puis regroupe les termes dans \(3\vecteur{AK}\).</p></details></details></div>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Exprimer \(\vecteur{AG}\) en fonction de \(\vecteur{AB}\), \(\vecteur{AD}\) et \(\vecteur{AE}\).</p>
+</li>
+<li>
+<p>En déduire que A, K et G sont alignés.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Compare l’expression de \(\vecteur{AG}\) de la question 2 avec celle de \(3\vecteur{AK}\). Quelle propriété permet de conclure à l’alignement ?</p></details></div>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> <span>Logique</span></h3>
+<ol>
+<li>
+<p>La proposition suivante est-elle vraie ?<br>
+  «  Si les points A, B, C et D sont alignés, alors les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont colinéaires. »</p>
+</li>
+<li>
+<p>La propriété réciproque est-elle vraie ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+<p>On considère le tétraèdre ABCD représenté ci-dessous.
+I, J, K et L sont les milieux respectifs des arêtes [AB], [AC], [AD] et [CD].</p>
+<figure><img src="figures-exercices/figure-06.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Justifier que \(\vecteur{IJ}=-\dfrac12\vecteur{AB}+\dfrac12\vecteur{AC}\).</p>
+</li>
+<li>
+<p>Justifier que \(\vecteur{KL}=\dfrac12\vecteur{AC}\).</p>
+</li>
+<li>
+<p>En déduire que \(\vecteur{IJ}\), \(\vecteur{KL}\) et \(\vecteur{AB}\) sont coplanaires.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> <span>À l&#x27;oral</span></h3>
+<p>On définit les points E, F et G par les égalités vectorielles :
+\[\begin{gathered}
+  \vecteur{AE}=3\vecteur{AB}+6\vecteur{AC},\quad\vecteur{AF}=2\vecteur{AB}+4\vecteur{AC}\\
+  \text{et}\quad\vecteur{AG}=\frac23\vecteur{AD}.
+\end{gathered}\]</p>
+<ol>
+<li>
+<p>Comment démontrer que les points A, E et F sont alignés ?</p>
+</li>
+<li>
+<p>Comment démontrer que (FG) et (DE) sont parallèles ?</p>
+</li>
+<li>
+<p>Quels points sont coplanaires d&#x27;après les deux questions précédentes ?</p>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Positions relatives de droites et de plans (déf. 19 à prop. 27)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> <span>QCM</span></h3>
+<p>Choisir la ou les bonnes réponses.
+On considère le cube ABCDEFGH.</p>
+<ol>
+<li>
+<p>La droite (DC) est :</p>
+<ol type="a">
+<li>
+<p>sécante au plan (ABC) ;</p>
+</li>
+<li>
+<p>incluse dans (ABC) ;</p>
+</li>
+<li>
+<p>strictement parallèle à (ABC).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>La droite (AB) est :</p>
+<ol type="a">
+<li>
+<p>sécante au plan (ADF) ;</p>
+</li>
+<li>
+<p>incluse dans (ADF) ;</p>
+</li>
+<li>
+<p>strictement parallèle à (ADF).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>La droite (HC) est :</p>
+<ol type="a">
+<li>
+<p>sécante au plan (ABF) ;</p>
+</li>
+<li>
+<p>incluse dans (ABF) ;</p>
+</li>
+<li>
+<p>strictement parallèle à (ABF).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+On considère le cube ABCDEFGH.</p>
+<ol>
+<li>
+<p>\(\vecteur{EG}\) appartient à la direction du plan (BEG).</p>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{EF}\) et \(\vecteur{HG}\) engendrent la direction du plan (EFG).</p>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{AB}\) et \(\vecteur{BC}\) engendrent la direction du plan (ABC).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si l&#x27;affirmation est vraie ou fausse, puis justifier.</p>
+<p>Deux droites de l&#x27;espace sont soit sécantes, soit parallèles.</p>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+<p>ABCDEFGH est le parallélépipède rectangle représenté ci-dessous.</p>
+<figure><img src="figures-exercices/figure-07.svg" alt="Figure du document source"></figure>
+<p>Pour chacun des couples de plans qui suivent, préciser si ces plans sont sécants, confondus ou strictement parallèles.
+S&#x27;ils sont sécants, préciser leur droite d&#x27;intersection.</p>
+<ol>
+<li>
+<p>(ABC) et (FGH)</p>
+</li>
+<li>
+<p>(ABF) et (AEG)</p>
+</li>
+<li>
+<p>(EFG) et (EHF)</p>
+</li>
+<li>
+<p>(ADE) et (BFH)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<p>Dans le tétraèdre ABCD, on place les points I et J tels que
+\(\vecteur{AI}=\dfrac34\vecteur{AC}\) et \(\vecteur{AJ}=\dfrac34\vecteur{AB}\).</p>
+<figure><img src="figures-exercices/figure-08.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Montrer que \(\vecteur{JI}=\dfrac34\vecteur{BC}\).</p>
+</li>
+<li>
+<p>Que peut-on en déduire pour la droite (IJ) et le plan (BCD) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+<p>ABCDEFGH est un cube, K est le milieu de [AE] et L est le milieu de [EF].</p>
+<figure><img src="figures-exercices/figure-09.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Justifier que K appartient au plan (ADH).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Repère la face du cube qui contient à la fois A, D et H. Où se situe l’arête [AE] ?</p></details></div>
+</li>
+<li>
+<p>Justifier que les vecteurs \(\vecteur{AD}\) et \(\vecteur{KH}\) ne sont pas colinéaires.</p>
+</li>
+<li>
+<p>Que peut-on en déduire pour les droites (AD) et (KH) ?</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Les deux droites sont dans le même plan. Combine cette information avec la non-colinéarité de leurs vecteurs directeurs.</p></details></div>
+</li>
+</ol>
+</li>
+<li>
+<p>À l&#x27;aide d&#x27;un raisonnement par l&#x27;absurde, démontrer que les droites (AL) et (KH) ne sont pas parallèles.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Suppose les deux droites parallèles. La droite passant par A et parallèle à (KH) serait alors contenue dans le plan (ADH). Compare cette conséquence à la position de L.</p></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+<p>SABCD est une pyramide dont la base ABCD est un parallélogramme.
+Les points I et J sont tels que :
+\[\vecteur{BI}=\frac13\vecteur{BS}\quad\text{et}\quad\vecteur{SJ}=\frac23\vecteur{SC}.\]</p>
+<figure><img src="figures-exercices/figure-10.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Justifier que les droites (IJ) et (BC) sont parallèles.</p>
+</li>
+<li>
+<p>Démontrer que les droites (AJ) et (DI) sont sécantes.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+<p>ABCDEF est un polyèdre tel que les faces ABCD, ABEF et CEFD sont des rectangles.</p>
+<figure><img src="figures-exercices/figure-11.svg" alt="Figure du document source"></figure>
+<p>Les points G et H sont tels que :
+\[\vecteur{AG}=\frac23\vecteur{AF}\quad\text{et}\quad\vecteur{AH}=\frac23\vecteur{AD}.\]</p>
+<ol>
+<li>
+<p>Justifier que les plans (BCE) et (ADF) sont parallèles.</p>
+</li>
+<li>
+<p>Justifier que les plans (BCE) et (ECG) sont sécants.
+  Préciser leur droite d&#x27;intersection \(d_1\).</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Exprimer \(\vecteur{GH}\) en fonction de \(\vecteur{EC}\).</p>
+</li>
+<li>
+<p>En déduire que H est un point du plan (ECG).</p>
+</li>
+<li>
+<p>Justifier que les plans (ADF) et (ECG) sont sécants.
+    Préciser leur droite d&#x27;intersection \(d_2\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Que peut-on dire des droites \(d_1\) et \(d_2\) ? Justifier.</p>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Bases et repères de l&#x27;espace (déf. 28 à prop. 32)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+<ol>
+<li>
+<p>Soit \(\left(\vec\imath,\vec\jmath,\vec k\right)\) une base de l&#x27;espace.
+  On pose : \(\vec u=3\vec\imath-2\vec\jmath+\vec k\).
+  Quelles sont les coordonnées de \(\vec u\) dans la base \(\left(\vec\imath,\vec\jmath,\vec k\right)\) ?</p>
+</li>
+<li>
+<p>Dans le repère \(\oijk\), quelles sont les coordonnées du point A tel que
+  \(\vecteur{OA}=-2\vec\imath+\vec\jmath+3\vec k\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+Soit le cube ABCDEFGH.
+On se place dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).
+Dans ce repère :</p>
+<ol>
+<li>
+<p>les coordonnées de A sont \((0\pv0\pv0)\) ;</p>
+</li>
+<li>
+<p>les coordonnées de C sont \((1\pv0\pv1)\) ;</p>
+</li>
+<li>
+<p>les coordonnées de F sont \((1\pv1\pv0)\) ;</p>
+</li>
+<li>
+<p>les coordonnées de G sont \((1\pv1\pv1)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+<p>Soit \(\vec u\,(2\pv4\pv-3)\) et \(\vec v\,(0\pv-5\pv7)\).
+Déterminer les coordonnées du vecteur \(\vec w=3\vec u+2\vec v\).</p>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+<p>Soit A\((9\pv-4\pv1)\) et B\((-1\pv4\pv3)\).</p>
+<ol>
+<li>
+<p>Calculer les coordonnées du vecteur \(\vecteur{AB}\).</p>
+</li>
+<li>
+<p>Calculer les coordonnées du milieu I de [AB].</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+<p>Soit A\((-1\pv2\pv3)\), B\((0\pv-1\pv2)\) et C\((2\pv-7\pv0)\).</p>
+<ol>
+<li>
+<p>Calculer les coordonnées du vecteur \(\vecteur{AB}\) puis celles du vecteur \(\vecteur{AC}\).</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Justifier que les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires.</p>
+</li>
+<li>
+<p>Que peut-on en déduire ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+<p>On considère les points A\((1\pv0\pv4)\), B\((2\pv0\pv6)\), C\((3\pv4\pv0)\) et D\((2\pv4\pv-2)\).
+Justifier que ABCD est un parallélogramme.</p>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+<p>ABCDEF est un prisme à base triangulaire.
+I est le milieu de [BC] et J est celui de [EF].</p>
+<figure><img src="figures-exercices/figure-12.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Justifier que les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) forment une base du plan (ABC).</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Justifier que \(\left(\vecteur{AI},\vecteur{BC}\right)\) est aussi une base du plan (ABC).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Dans le triangle ABC, le milieu I appartient à (BC). Compare les directions de (AI) et (BC).</p></details></div>
+</li>
+<li>
+<p>Compléter cette base pour former une base de l&#x27;espace.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Pour compléter une base du plan (ABC), cherche une arête dont la direction sort de ce plan.</p></details></div>
+</li>
+</ol>
+</li>
+<li>
+<p>\(\left(\vecteur{AI},\vecteur{AE},\vecteur{JC}\right)\) est-elle une base de l&#x27;espace ?</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Décompose \(\vecteur{JC}\) en passant par \(I\). Quelle direction du prisme donne \(\vecteur{JI}\) ?</p><details><summary>Indice 2</summary><p>Justifie que \(\vecteur{AI}\) et \(\vecteur{IC}\) sont indépendants dans le plan (ABC). Demande-toi ensuite si remplacer \(\vecteur{IC}\) par \(\vecteur{JC}\) change le plan engendré avec \(\vecteur{AE}\).</p></details></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+<p>On reprend le prisme ABCDEF de l&#x27;exercice <a href="#exercice-29">29</a> : I est le milieu de [BC] et J celui de [EF].</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Décomposer le vecteur \(\vecteur{AI}\) dans la base \((\vecteur{AB},\vecteur{AC})\).</p>
+</li>
+<li>
+<p>Décomposer le vecteur \(\vecteur{AB}\) dans la base \((\vecteur{AI},\vecteur{BC})\).</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Décomposer le vecteur \(\vecteur{AJ}\) dans la base \((\vecteur{AB},\vecteur{AC},\vecteur{AD})\).</p>
+</li>
+<li>
+<p>Décomposer le vecteur \(\vecteur{DI}\) dans la base \((\vecteur{AB},\vecteur{AC},\vecteur{AD})\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+<p>Soit les points A\((3\pv0\pv-1)\), B\((5\pv1\pv-2)\) et C\((-3\pv2\pv3)\).
+Déterminer les coordonnées du point D tel que ABCD soit un parallélogramme.</p>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span></h3>
+<p>On considère les vecteurs \(\vec u\,(-5\pv6\pv-4)\), \(\vec v\,(1\pv0\pv-2)\) et \(\vec w\,(0\pv3\pv5)\).</p>
+<ol>
+<li>
+<p>Démontrer que \(\vec u\) et \(\vec v\) forment une base d&#x27;un plan.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Compare la deuxième coordonnée de chaque vecteur pour tester une éventuelle colinéarité.</p></details></div>
+</li>
+<li>
+<p>Démontrer que \(\vec u\), \(\vec v\) et \(\vec w\) forment une base de l&#x27;espace.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Si \(\vec w\) appartenait au plan engendré par \(\vec u\) et \(\vec v\), quels coefficients permettraient d’écrire \(\vec w=a\vec u+b\vec v\) ?</p><details><summary>Indice 2</summary><p>Utilise d’abord la deuxième coordonnée, puis la première, pour déterminer les coefficients candidats. Vérifie la troisième égalité.</p></details></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span></h3>
+<p>Dans chacun des cas suivants, indiquer si les vecteurs \(\vec u\) et \(\vec v\) forment une base d&#x27;un plan en justifiant.</p>
+<ol>
+<li>
+<p>\(\vec u\,(1\pv2\pv3)\) et \(\vec v\,(4\pv5\pv6)\).</p>
+</li>
+<li>
+<p>\(\vec u\,(3\pv9\pv-6)\) et \(\vec v\,(2\pv6\pv-4)\).</p>
+</li>
+<li>
+<p>\(\vec u\,(4\pv-2\pv1)\) et \(\vec v\,(2\pv-1\pv0)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span></h3>
+<p>Démontrer que les vecteurs \(\vec u\,(1\pv0\pv3)\), \(\vec v\,(2\pv1\pv0)\) et \(\vec w\,(0\pv-4\pv-2)\) forment une base de l&#x27;espace.</p>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span></h3>
+<p>Démontrer que les vecteurs \(\vec u\,(0\pv3\pv2)\), \(\vec v\,(3\pv9\pv18)\) et \(\vec w\,(1\pv0\pv4)\) ne forment pas une base de l&#x27;espace.</p>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> <span>Règle de Sarrus</span></h3>
+<p><em>Condition de coplanarité de trois vecteurs.</em></p>
+<ol>
+<li>
+<p>Montrer que les vecteurs \(\vec u\,(15\pv-14\pv12)\), \(\vec v\,(6\pv-4\pv0)\) et \(\vec w\,(-1\pv2\pv-4)\) sont coplanaires.</p>
+</li>
+<li>
+<p>\(\vec u\,(x_1\pv y_1\pv z_1)\), \(\vec v\,(x_2\pv y_2\pv z_2)\) et \(\vec w\,(x_3\pv y_3\pv z_3)\) sont trois vecteurs donnés par leurs coordonnées dans une base de l&#x27;espace.
+  La <strong>règle de Sarrus</strong> permet de calculer le déterminant \(d\) des trois vecteurs :</p>
+<figure><img src="figures-exercices/figure-13.svg" alt="Figure du document source"></figure>
+<p>\[\begin{aligned}
+    d={}&amp;x_1y_2z_3+x_2y_3z_1+x_3y_1z_2\\
+        &amp;-x_3y_2z_1-x_1y_3z_2-x_2y_1z_3.
+  \end{aligned}\]
+  Lorsque ce déterminant est nul, les trois vecteurs sont coplanaires.</p>
+<ol type="a">
+<li>
+<p>Appliquer la règle de Sarrus aux vecteurs \(\vec u\), \(\vec v\) et \(\vec w\) de la question 1.
+    La valeur obtenue confirme-t-elle la coplanarité des trois vecteurs ?</p>
+</li>
+<li>
+<p>On considère les points A\((-1\pv7\pv0)\), B\((-4\pv7\pv3)\), C\((-1\pv4\pv3)\) et D\((-3\pv5\pv1)\).
+    En utilisant la règle de Sarrus, déterminer si ces quatre points sont coplanaires.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Recopier et compléter la définition de la fonction Python <code>sont\_coplan</code> qui renvoie <code>True</code> lorsque
+  \(\vec u\,(x_1\pv y_1\pv z_1)\), \(\vec v\,(x_2\pv y_2\pv z_2)\) et \(\vec w\,(x_3\pv y_3\pv z_3)\) sont coplanaires et <code>False</code> sinon.</p>
+<pre><code>def sont_coplan(x1, y1, z1,
+                x2, y2, z2,
+                x3, y3, z3):
+    d = ..............
+    if ............... :
+        return ...............
+    else:
+        return ...............</code></pre>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Représentation paramétrique d&#x27;une droite (th. 33 et déf. 34)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si l&#x27;affirmation est vraie ou fausse, puis justifier.</p>
+<p>La droite \(d\) de vecteur directeur \(\vec u\,(3\pv2\pv4)\) et passant par le point A\((1\pv5\pv3)\) a pour représentation paramétrique :
+\[\repar{1+3t}{5+2t}{3+4t}.\]</p>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span></h3>
+<p>Soit \(d\) la droite de représentation paramétrique :
+\[\repar{3-2t}{1+3t}{2+t}.\]</p>
+<ol>
+<li>
+<p>Déterminer les coordonnées d&#x27;un vecteur directeur de \(d\).</p>
+</li>
+<li>
+<p>Déterminer les coordonnées du point A de \(d\) de paramètre \(1\).</p>
+</li>
+<li>
+<p>Déterminer les coordonnées du point B de \(d\) de paramètre \(0\).</p>
+</li>
+<li>
+<p>E est le point de \(d\) de cote \(1\).
+  Déterminer le paramètre \(t\) correspondant au point E puis les coordonnées de E.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span></h3>
+<p>A\((-3\pv2\pv8)\) et B\((4\pv5\pv-2)\) sont deux points de l&#x27;espace.</p>
+<ol>
+<li>
+<p>Déterminer les coordonnées du vecteur \(\vecteur{AB}\).</p>
+</li>
+<li>
+<p>En déduire une représentation paramétrique de la droite (AB).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Prends A comme point de la droite et le vecteur calculé à la question 1 comme vecteur directeur.</p></details></div>
+</li>
+<li>
+<p>Soit C le point de (AB) d&#x27;abscisse \(-11\).</p>
+<ol type="a">
+<li>
+<p>Déterminer le paramètre correspondant au point C dans la représentation paramétrique obtenue à la question 2.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Écris uniquement l’équation de l’abscisse avec la valeur imposée. Résous-la pour le paramètre.</p></details></div>
+</li>
+<li>
+<p>En déduire les coordonnées de C.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Reporte la même valeur du paramètre dans les deux autres coordonnées de la représentation.</p></details></div>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span></h3>
+<p>Soit les droites \(d\) et \(d&#x27;\) de représentations paramétriques respectives :
+\[\repar{2-3t}{4+9t}{5-12t}\]
+\[\text{et}\quad\repar{-1+2k}{3-6k}{2+8k}.\]</p>
+<ol>
+<li>
+<p>Donner les coordonnées d&#x27;un vecteur directeur de chacune des droites.</p>
+</li>
+<li>
+<p>Démontrer que les droites \(d\) et \(d&#x27;\) sont parallèles.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span></h3>
+<p>Déterminer une représentation paramétrique de la droite passant par A et de vecteur directeur \(\vec u\).</p>
+<ol>
+<li>
+<p>A\((3\pv5\pv-2)\) et \(\vec u\,(3\pv2\pv-1)\).</p>
+</li>
+<li>
+<p>A\((2\pv0\pv-2)\) et \(\vec u\,(3\pv-5\pv0)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span></h3>
+<p>Dans un repère \(\oijk\) de l&#x27;espace, on a représenté les points A et B :</p>
+<figure><img src="figures-exercices/figure-14.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Lire graphiquement les coordonnées de ces points.</p>
+</li>
+<li>
+<p>Déterminer les coordonnées du vecteur \(\vecteur{AB}\).</p>
+</li>
+<li>
+<p>Déterminer deux représentations paramétriques différentes de la droite (AB).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span></h3>
+<p>Soit \(d\) la droite de représentation paramétrique :
+\[\repar{-5+t}{8-7t}{1+2t}.\]</p>
+<ol>
+<li>
+<p>Le point A\((-4\pv1\pv3)\) appartient-il à la droite \(d\) ?</p>
+</li>
+<li>
+<p>Donner les coordonnées d&#x27;un autre point de \(d\), ainsi que celles d&#x27;un vecteur directeur de \(d\).</p>
+</li>
+<li>
+<p>\(d\) est-elle parallèle à la droite \(d&#x27;\) de représentation paramétrique :
+  \[\repar{1-2k}{3-14k}{5+4k}\ ?\]</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span></h3>
+<p>Soit \(d\) et \(d&#x27;\) les droites de représentations paramétriques :
+\[\repar{8-t}{-6+2t}{15+t}\]
+\[\text{et}\quad\repar{-2+4k}{6-6k}{1+2k}.\]
+Démontrer que les droites \(d\) et \(d&#x27;\) sont sécantes en un point A dont on déterminera les coordonnées.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Un point commun doit avoir les mêmes coordonnées dans les deux représentations.</p><details><summary>Indice 2</summary><p>Égalise les abscisses et les ordonnées. Tu obtiens deux équations en \(t\) et \(k\).</p><details><summary>Indice 3</summary><p>Résous ces deux équations, puis vérifie aussi l’égalité des cotes.</p><details><summary>Indice 4</summary><p>Reporte les paramètres obtenus dans les représentations pour déterminer les coordonnées et vérifier qu’elles coïncident.</p></details></details></details></details></div>
+</article>
+</section>
+<section class="partie partie-2 autonomie" aria-labelledby="partie-2"><h2 id="partie-2"><span>2</span> Autonomie</h2>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Vecteurs, droites et plans de l&#x27;espace (déf. 1 à th. 18)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> <span>Deux cubes</span></h3>
+<p>On considère deux cubes ABCDEFGH et BIJCFLKG placés côte à côte, comme ci-dessous.</p>
+<figure><img src="figures-exercices/figure-15.svg" alt="Figure du document source"></figure>
+<p>Compléter les égalités suivantes.</p>
+<ol>
+
+<li>
+<p>\(\vecteur{FG}=\vecteur{A\ldots}\)</p>
+</li>
+<li>
+<p>\(\vecteur{EK}+\vecteur{LF}=\vecteur{B\ldots}\)</p>
+</li>
+<li>
+<p>\(\vecteur{AD}+2\vecteur{HG}+\vecteur{GE}=\vecteur{F\ldots}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> <span>Combinaisons linéaires</span></h3>
+<p>On reprend les deux cubes de l&#x27;exercice <a href="#exercice-45">45</a>.</p>
+<ol>
+
+<li>
+<p>Exprimer \(\vecteur{AK}\) comme combinaison linéaire de \(\vecteur{AB}\) et \(\vecteur{IK}\).</p>
+</li>
+<li>
+<p>Exprimer \(\vecteur{AG}\) comme combinaison linéaire de \(\vecteur{AK}\) et \(\vecteur{JD}\).</p>
+</li>
+<li>
+<p>Exprimer \(\vecteur{DL}\) comme combinaison linéaire de \(\vecteur{AI}\) et \(\vecteur{JE}\).</p>
+</li>
+<li>
+<p>Exprimer \(\vecteur{BK}\) comme combinaison linéaire de \(\vecteur{AI}\), \(\vecteur{EH}\) et \(\vecteur{CG}\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> <span>Où est M ?</span></h3>
+<p>Toujours avec les deux cubes de l&#x27;exercice <a href="#exercice-45">45</a>, où se trouve le point M tel que
+\(\vecteur{BM}=\vecteur{ID}+\vecteur{CK}\) ?</p>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> <span>Dans le cube</span></h3>
+<p>Dans le cube ABCDEFGH, on note O le centre de la face ABCD, I et J les milieux respectifs
+de [AB] et [BC], K et L ceux de [EF] et [FG].</p>
+<ol>
+
+<li>
+<p>Donner un vecteur égal à \(\vecteur{IJ}\), puis trois vecteurs égaux à \(\vecteur{OJ}\).</p>
+</li>
+<li>
+<p>Donner trois vecteurs colinéaires à \(\vecteur{IJ}\).</p>
+</li>
+<li>
+<p>Donner deux vecteurs, colinéaires ni à \(\vecteur{EF}\) ni à \(\vecteur{AD}\), qui sont
+  coplanaires avec \(\vecteur{EF}\) et \(\vecteur{AD}\). Justifier.</p>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{AB}\), \(\vecteur{AD}\) et \(\vecteur{AG}\) sont-ils coplanaires ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> <span>Une pyramide</span></h3>
+<p>SABCD est une pyramide de sommet S dont la base ABCD est un carré. On pose
+\[\vec u=\vecteur{AC}-\vecteur{SA},\quad \vec v=\vecteur{AB}\quad\text{et}\quad \vec w=2\vecteur{BC}+\vecteur{DS}.\]
+Montrer que \(\vec u=\vec v+\vec w\).</p>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Positions relatives de droites et de plans (déf. 19 à prop. 27)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> <span>Coplanaires ou non</span></h3>
+<p>Dans le cube ABCDEFGH, on place un point I sur le segment [AE], distinct de A et de E.
+Dans chacun des cas suivants, dire si les droites sont coplanaires ou non. Si oui, préciser
+si elles sont parallèles ou sécantes. Lorsqu&#x27;elles sont sécantes, construire leur point
+d&#x27;intersection.</p>
+<div class="tableau"><table><tr><td>a) (AB) et (FG)</td><td>b) (AF) et (IE)</td></tr><tr><td>c) (CD) et (EB)</td><td>d) (DI) et (EH)</td></tr><tr><td>e) (IB) et (FA)</td><td>f) (GF) et (DA)</td></tr></table></div>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> <span>Intersections de plans</span></h3>
+<p>Avec le cube et le point I de l&#x27;exercice <a href="#exercice-50">50</a>, déterminer :</p>
+<ol>
+
+<li>
+<p>l&#x27;intersection des plans (EFH) et (ADH) ;</p>
+</li>
+<li>
+<p>un plan parallèle au plan (BFG) ;</p>
+</li>
+<li>
+<p>l&#x27;intersection des plans (IFB) et (HDB) ;</p>
+</li>
+<li>
+<p>l&#x27;intersection des plans (GIC) et (HAD) ;</p>
+</li>
+<li>
+<p>un plan parallèle au plan (IEB).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> <span>Section d&#x27;une pyramide</span></h3>
+<p>SABCD est une pyramide de sommet S, de base le carré ABCD. On place un point I sur [DS], un
+point J sur [AS] et un point K sur [BS], de sorte que les droites (IJ) et (AD) ne soient pas
+parallèles, ni les droites (IK) et (BD), ni les droites (JK) et (AB).</p>
+<figure><img src="figures-exercices/figure-16.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Justifier que les droites (IJ) et (AD) sont sécantes et construire leur point d&#x27;intersection.</p>
+</li>
+<li>
+<p>Justifier que les droites (IK) et (BD) sont sécantes et construire leur point d&#x27;intersection.</p>
+</li>
+<li>
+<p>Construire alors l&#x27;intersection des plans (ABD) et (IJK).</p>
+</li>
+<li>
+<p>Sans justifier, construire le point d&#x27;intersection des droites (JK) et (AB) et vérifier
+  qu&#x27;il se trouve sur la droite de la question 3. Pourquoi était-ce prévisible ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Bases et repères de l&#x27;espace (déf. 28 à prop. 32)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> <span>Changer de repère</span></h3>
+<p>Dans le cube ABCDEFGH, donner :</p>
+<ol>
+
+<li>
+<p>les coordonnées du vecteur \(\vecteur{BH}\) dans le repère
+  \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\) ;</p>
+</li>
+<li>
+<p>les coordonnées du point F dans ce même repère ;</p>
+</li>
+<li>
+<p>les coordonnées du vecteur \(\vecteur{CD}\) dans le repère
+  \(\left(\text{A}\pv\vecteur{AC},\vecteur{AG},\vecteur{AH}\right)\) ;</p>
+</li>
+<li>
+<p>les coordonnées du point G dans le repère
+  \(\left(\text{B}\pv\vecteur{AC},\vecteur{AG},\vecteur{AH}\right)\) ;</p>
+</li>
+<li>
+<p>les coordonnées du milieu I de [BG] dans le repère
+  \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\) ;</p>
+</li>
+<li>
+<p>les coordonnées du milieu J de [FH] dans le repère
+  \(\left(\text{A}\pv\vecteur{AE},\vecteur{AD},\vecteur{AB}\right)\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> <span>Un prisme hexagonal</span></h3>
+<p>ABCDEFGHIJKL est un prisme droit dont la base ABCDEF est un hexagone régulier
+(G, H, I, J, K et L sont au-dessus de A, B, C, D, E et F).</p>
+<figure><img src="figures-exercices/figure-17.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>On se place dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AF},\vecteur{AG}\right)\).</p>
+<ol type="a">
+<li>
+<p>Donner les coordonnées des points D, E, H et J.</p>
+</li>
+<li>
+<p>Donner les coordonnées des vecteurs \(\vecteur{BK}\) et \(\vecteur{GD}\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Reprendre la question 1 dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AE},\vecteur{AH}\right)\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> <span>Droites parallèles</span></h3>
+<p>On considère les points A\((1\pv-1\pv2)\), B\((5\pv1\pv8)\), C\((-3\pv2\pv-1)\) et D\((-1\pv3\pv2)\).</p>
+<ol>
+<li>
+<p>Calculer les coordonnées des vecteurs \(\vecteur{AB}\), \(\vecteur{AC}\) et \(\vecteur{CD}\).</p>
+</li>
+<li>
+<p>Que peut-on en déduire pour les droites (AB) et (CD) ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> <span>Points alignés</span></h3>
+<p>On considère les points A\((1\pv3\pv5)\), B\((2\pv7\pv-1)\) et C\((5\pv19\pv-19)\).</p>
+<ol>
+<li>
+<p>Calculer les coordonnées des vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\).</p>
+</li>
+<li>
+<p>En déduire que les points A, B et C sont alignés.</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> <span>Points coplanaires</span></h3>
+<p>On considère les points A\((1\pv2\pv3)\), B\((3\pv-1\pv2)\), C\((0\pv1\pv1)\) et D\((5\pv1\pv6)\).</p>
+<ol>
+<li>
+<p>Calculer les coordonnées des vecteurs \(\vecteur{AB}\), \(\vecteur{AC}\) et \(\vecteur{AD}\).</p>
+</li>
+<li>
+<p>Montrer que ces trois vecteurs sont coplanaires. Que peut-on en déduire pour les
+  points A, B, C et D ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> <span>Milieux et points</span></h3>
+<p>On considère les points A\((2\pv4\pv-1)\), B\((3\pv-2\pv5)\) et C\((6\pv7\pv-2)\).</p>
+<ol>
+<li>
+<p>Montrer que les points A, B et C ne sont pas alignés.</p>
+</li>
+<li>
+<p>Calculer les coordonnées du milieu I de [BC].</p>
+</li>
+<li>
+<p>Calculer les coordonnées du point J tel que \(\vecteur{AJ}=2\vecteur{AB}-3\vecteur{AC}\).</p>
+</li>
+<li>
+<p>Calculer les coordonnées du point K tel que C soit le milieu de [AK].</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> <span>Une nouvelle base</span></h3>
+<p>On considère les points A\((2\pv2\pv0)\), B\((0\pv1\pv0)\), C\((1\pv0\pv1)\), D\((0\pv0\pv3)\) et E\((-1\pv4\pv0)\).</p>
+<ol>
+<li>
+<p>Calculer les coordonnées des vecteurs \(\vecteur{AB}\), \(\vecteur{AC}\), \(\vecteur{AD}\) et \(\vecteur{AE}\).</p>
+</li>
+<li>
+<p>Les vecteurs \(\vecteur{AB}\), \(\vecteur{AC}\) et \(\vecteur{AD}\) forment-ils une base de l&#x27;espace ?</p>
+</li>
+<li>
+<p>Donner les coordonnées du point E dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AC},\vecteur{AD}\right)\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> <span>Sécantes ?</span></h3>
+<p>Dans le prisme hexagonal de l&#x27;exercice <a href="#exercice-54">54</a>, les droites (AI) et (BK) sont-elles sécantes ?</p>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Représentation paramétrique d&#x27;une droite (th. 33 et déf. 34)</p><div class="renvoi-liens"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> <span>Un point, un vecteur</span></h3>
+<p>Donner une représentation paramétrique de la droite passant par le point A\((2\pv5\pv-3)\)
+et de vecteur directeur \(\vec u\,(3\pv2\pv-3)\).</p>
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> <span>Deux points</span></h3>
+<p>On considère les points A\((1\pv3\pv-2)\) et B\((2\pv5\pv-4)\).
+Donner une représentation paramétrique de la droite (AB).</p>
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> <span>Appartenance, parallélisme</span></h3>
+<p>On considère les points A\((1\pv2\pv7)\) et B\((3\pv-1\pv6)\), ainsi que la droite \(\Delta\) de
+représentation paramétrique
+\[\repar{5-4t}{1+6t}{-3+2t}.\]</p>
+<ol>
+<li>
+<p>Le point A appartient-il à la droite \(\Delta\) ?</p>
+</li>
+<li>
+<p>Les droites (AB) et \(\Delta\) sont-elles parallèles ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> <span>Droites sécantes</span></h3>
+<p>On considère les droites \(d_1\) et \(d_2\) de représentations paramétriques
+\[\repar{-5+2t}{11-3t}{11-2t}\]
+\[\text{et}\quad\repar{7-4k}{1-2k}{-2+5k}.\]
+Montrer que les droites \(d_1\) et \(d_2\) sont sécantes en un point dont on donnera les coordonnées.</p>
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> <span>Synthèse dans le cube</span></h3>
+<p>Dans le cube ABCDEFGH, on considère le milieu I de [EF], le point J tel que
+\(\vecteur{BJ}=\dfrac14\vecteur{BF}\) et le point K tel que \(\vecteur{CK}=\dfrac13\vecteur{CG}\).
+On se place dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).</p>
+<ol>
+<li>
+<p>Montrer que les droites (IJ) et (AB) sont sécantes. On note M leur point d&#x27;intersection.</p>
+</li>
+<li>
+<p>À l&#x27;aide de deux autres droites sécantes, construire, en justifiant, l&#x27;intersection
+  des plans (ABC) et (IJK).</p>
+</li>
+<li>
+<p>On considère le point L\(\left(\dfrac59\pv1\pv1\right)\).</p>
+<ol type="a">
+<li>
+<p>Sur quelle arête du cube se trouve le point L ?</p>
+</li>
+<li>
+<p>Montrer que les points I, J, K et L sont coplanaires.</p>
+</li>
+<li>
+<p>En déduire que les droites (IK) et (LJ) sont sécantes.</p>
+</li>
+<li>
+<p>Donner une représentation paramétrique de chacune de ces deux droites et calculer
+    les coordonnées de leur point d&#x27;intersection.</p>
+</li>
+</ol>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-65">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> <span>D&#x27;après un sujet de bac</span></h3>
+<p>Dans le cube ABCDEFGH, I est le milieu de [EF], J celui de [BC] et K celui de [AE].</p>
+<ol>
+<li>
+<p>Les droites (AI) et (KH) sont-elles parallèles ? Justifier.</p>
+</li>
+</ol>
+<p>Dans la suite, on se place dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).</p>
+<ol>
+<li value="2">
+<p>Donner les coordonnées des points I et J.</p>
+</li>
+<li value="3">
+<p>Montrer que les vecteurs \(\vecteur{IJ}\), \(\vecteur{AE}\) et \(\vecteur{AC}\) sont coplanaires.</p>
+</li>
+<li value="4">
+<p>On considère les droites \(d_1\) et \(d_2\) de représentations paramétriques
+  \[\repar{3+t}{8-2t}{-2+3t}\]
+  \[\text{et}\quad\repar{4+k}{1+k}{8+2k}.\]
+  Les droites \(d_1\) et \(d_2\) sont-elles parallèles ? Justifier.</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-66">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> <span>QCM de bac</span></h3>
+<p>Pour chaque question, une seule des quatre propositions est exacte.</p>
+<p>SABCD est une pyramide régulière à base carrée ABCD dont toutes les arêtes ont la même
+longueur. Le point I est le centre du carré ABCD, et \(\text{IC}=\text{IB}=\text{IS}=1\).
+Les points K, L et M sont les milieux respectifs des arêtes [SD], [SC] et [SB].</p>
+<ol>
+<li>
+<p>Les droites suivantes ne sont pas coplanaires :<br>
+  a. (DK) et (SD)  b. (AS) et (IC)  c. (AC) et (SB)  d. (LM) et (AD)</p>
+</li>
+</ol>
+<p>Pour la suite, on se place dans le repère \(\left(\text{I}\pv\vecteur{IC},\vecteur{IB},\vecteur{IS}\right)\),
+où I\((0\pv0\pv0)\), A\((-1\pv0\pv0)\), B\((0\pv1\pv0)\), C\((1\pv0\pv0)\), D\((0\pv-1\pv0)\) et S\((0\pv0\pv1)\).</p>
+<ol>
+<li value="2">
+<p>Les coordonnées du milieu N de [KL] sont :<br>
+  a. \(\left(\frac14\pv\frac14\pv\frac12\right)\)
+  b. \(\left(\frac14\pv-\frac14\pv\frac12\right)\)<br>
+  c. \(\left(-\frac14\pv\frac14\pv\frac12\right)\)
+  d. \(\left(\frac12\pv\frac12\pv-1\right)\)</p>
+</li>
+<li value="3">
+<p>Les coordonnées du vecteur \(\vecteur{AS}\) sont :<br>
+  a. \((1\pv1\pv0)\)  b. \((1\pv0\pv1)\)  c. \((2\pv1\pv-1)\)  d. \((1\pv1\pv1)\)</p>
+</li>
+<li value="4">
+<p>Une représentation paramétrique de la droite (AS) est :</p>
+<p>a. \(\left\{\begin{aligned}x&amp;=-1-t\\ y&amp;=t\\ z&amp;=-t\end{aligned}\right.\)
+  b. \(\left\{\begin{aligned}x&amp;=-1+2t\\ y&amp;=0\\ z&amp;=1+2t\end{aligned}\right.\)<br>
+  c. \(\left\{\begin{aligned}x&amp;=t\\ y&amp;=0\\ z&amp;=1+t\end{aligned}\right.\)
+  d. \(\left\{\begin{aligned}x&amp;=-1+t\\ y&amp;=1+t\\ z&amp;=1-t\end{aligned}\right.\)</p>
+<p>avec \(t\in\R\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-67">Voir la correction</a></p>
+</article>
+</section>
+<section class="partie partie-3 plus-loin" aria-labelledby="partie-3"><h2 id="partie-3"><span>3</span> Pour aller plus loin  🚀</h2>
+<article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> <span>Vecteurs coplanaires  🚀</span></h3>
+<p>Dans un cube ABCDEFGH, on considère un point M tel que
+\[\vecteur{BM}=k\vecteur{BC},\quad\text{avec } 0&lt;k&lt;1.\]
+Pour quelle valeur du réel \(k\) les vecteurs \(\vecteur{HC}\), \(\vecteur{AM}\) et \(\vecteur{AG}\) sont-ils coplanaires ?</p>
+</article>
+<article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> <span>Bases de \(\vec{\mathcal{E}}\)  🚀</span></h3>
+<p>Relativement à une base \(\left(\vec\imath,\vec\jmath,\vec k\right)\) de \(\vec{\mathcal{E}}\), on donne les vecteurs
+\(\vec u\,(1\pv-1\pv2)\), \(\vec v\,(3\pv2\pv5)\) et \(\vec w\,(a\pv b\pv c)\), avec \((a\pv b\pv c)\in\R^3\).</p>
+<ol>
+<li>
+<p>Montrer que ces trois vecteurs sont coplanaires si et seulement si \(9a-b-5c=0\).</p>
+</li>
+<li>
+<p>On suppose que \(\vec w\,(0\pv1\pv1)\).
+  Justifier que le triplet \(\left(\vec u,\vec v,\vec w\right)\) est une base de \(\vec{\mathcal{E}}\).</p>
+<p>On donne le vecteur \(\vec h\,(1\pv2\pv3)\) dans la base \(\left(\vec\imath,\vec\jmath,\vec k\right)\).
+  Quelles sont les coordonnées du vecteur \(\vec h\) dans la base \(\left(\vec u,\vec v,\vec w\right)\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> <span>Barycentres  🚀🚀</span></h3>
+<p>Soit \(n\geqslant2\) un entier, \(A_1\), \(A_2\), …, \(A_n\) des points de l&#x27;espace (pas forcément distincts)
+et \(a_1\), \(a_2\), …, \(a_n\) des réels dont la somme \(S=a_1+a_2+\dots+a_n\) est <strong>non nulle</strong>.</p>
+<ol>
+<li>
+<p><em>Existence et unicité.</em></p>
+<ol type="a">
+<li>
+<p>Montrer que, pour tout point M de l&#x27;espace,
+    \[\begin{aligned}
+      &amp;a_1\vecteur{MA_1}+\dots+a_n\vecteur{MA_n}\\
+      &amp;\qquad=S\,\vecteur{MA_1}+a_2\vecteur{A_1A_2}+\dots+a_n\vecteur{A_1A_n}.
+    \end{aligned}\]</p>
+</li>
+<li>
+<p>En déduire qu&#x27;il existe un unique point G tel que
+    \[a_1\vecteur{GA_1}+a_2\vecteur{GA_2}+\dots+a_n\vecteur{GA_n}=\vec0.\]</p>
+</li>
+</ol>
+<p>Ce point G est appelé le <strong>barycentre</strong> des points pondérés \((A_1,a_1)\), …, \((A_n,a_n)\).</p>
+</li>
+<li>
+<p><em>Réduction.</em> Montrer que, pour tout point O de l&#x27;espace,
+  \[a_1\vecteur{OA_1}+a_2\vecteur{OA_2}+\dots+a_n\vecteur{OA_n}=S\,\vecteur{OG}.\]</p>
+</li>
+<li>
+<p><em>Deux points.</em> Soit A et B deux points distincts, \(a\) et \(b\) deux réels tels que \(a+b\neq0\),
+  et G le barycentre de \((A,a)\) et \((B,b)\).</p>
+<ol type="a">
+<li>
+<p>Montrer que \(\vecteur{AG}=\dfrac{b}{a+b}\vecteur{AB}\).
+    En déduire que les points A, B et G sont alignés.</p>
+</li>
+<li>
+<p>Quel est le barycentre de \((A,1)\) et \((B,1)\) ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p><em>Centre de gravité.</em> Soit ABC un triangle, A\(&#x27;\) le milieu de [BC] et G son centre de gravité :
+  on rappelle que \(\vecteur{AG}=\dfrac23\vecteur{AA&#x27;}\).
+  Montrer que \(\vecteur{GA}+\vecteur{GB}+\vecteur{GC}=\vec0\).
+  Que peut-on en déduire pour G ?</p>
+</li>
+<li>
+<p><em>Associativité.</em> On reprend les points pondérés \((A_1,a_1)\), …, \((A_n,a_n)\) et leur barycentre G.
+  On les partage en deux groupes : on note \(S_1\) et \(S_2\) les sommes des poids de chaque groupe,
+  que l&#x27;on suppose non nulles, et \(G_1\) et \(G_2\) les barycentres de chaque groupe.</p>
+<ol type="a">
+<li>
+<p>Justifier que \(S_1+S_2=S\).</p>
+</li>
+<li>
+<p>En appliquant la question 2 avec \(\text{O}=\text{G}\) à chaque groupe, montrer que
+    \(S_1\vecteur{GG_1}+S_2\vecteur{GG_2}=\vec0\).</p>
+</li>
+<li>
+<p>Conclure : G est le barycentre de \((G_1,S_1)\) et \((G_2,S_2)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> <span>Un alignement  🚀</span></h3>
+<p><em>Cet exercice utilise les résultats sur les barycentres établis à l&#x27;exercice <a href="#exercice-70">70</a>.</em>
+Soit ABCD un tétraèdre. On désigne par :</p>
+<ul>
+<li>
+<p>I le milieu du segment [CD] ;</p>
+</li>
+<li>
+<p>J le milieu du segment [AC] ;</p>
+</li>
+<li>
+<p>G le centre de gravité du triangle ABC ;</p>
+</li>
+<li>
+<p>E l&#x27;image de B par la translation de vecteur \(\vecteur{DA}\).</p>
+</li>
+</ul>
+<p>Que peut-on dire des points I, G et E ?</p>
+</article>
+</section>
+<section class="partie partie-4 reponses" aria-labelledby="partie-4"><h2 id="partie-4"><span>4</span> Réponses de l&#x27;Autonomie</h2>
+<article class="exercice" id="correction-45"><h3><span class="numero">Exercice 45</span></h3>
+<p><strong>1.</strong> \(\vecteur{FG}=\vecteur{AD}\).
+<strong>2.</strong> \(\vecteur{EK}+\vecteur{LF}=\vecteur{BJ}\).
+<strong>3.</strong> \(\vecteur{AD}+2\vecteur{HG}+\vecteur{GE}=\vecteur{FL}\).</p>
+<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-46"><h3><span class="numero">Exercice 46</span></h3>
+<p><strong>1.</strong> \(\vecteur{AK}=2\vecteur{AB}+\vecteur{IK}\).
+<strong>2.</strong> \(\vecteur{AG}=\vecteur{AK}+\frac12\vecteur{JD}\).
+<strong>3.</strong> \(\vecteur{DL}=2\vecteur{AI}+\vecteur{JE}\).
+<strong>4.</strong> \(\vecteur{BK}=\frac12\vecteur{AI}+\vecteur{EH}+\vecteur{CG}\).</p>
+<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-47"><h3><span class="numero">Exercice 47</span></h3>
+<p>\(\vecteur{ID}+\vecteur{CK}=\vecteur{AD}-\vecteur{AB}+\vecteur{AE}=\vecteur{BH}\) : M est le point H.</p>
+<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-48"><h3><span class="numero">Exercice 48</span></h3>
+<p><strong>1.</strong> \(\vecteur{KL}\) ;  \(\vecteur{OJ}=\frac12\vecteur{AB}\), égal à
+\(\vecteur{AI}\), \(\vecteur{IB}\), \(\vecteur{EK}\) et \(\vecteur{KF}\).
+<strong>2.</strong> Par exemple \(\vecteur{AC}\), \(\vecteur{EG}\) et \(\vecteur{KL}\).
+<strong>3.</strong> Par exemple \(\vecteur{AC}=\vecteur{EF}+\vecteur{AD}\) et
+\(\vecteur{IJ}=\frac12\vecteur{EF}+\frac12\vecteur{AD}\).
+<strong>4.</strong> Non : sinon, comme \(\vecteur{AG}=\vecteur{AB}+\vecteur{AD}+\vecteur{AE}\), le vecteur
+\(\vecteur{AE}\) serait une combinaison linéaire de \(\vecteur{AB}\) et \(\vecteur{AD}\), et E serait
+dans le plan (ABD).</p>
+<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-49"><h3><span class="numero">Exercice 49</span></h3>
+<p>\(\vec v+\vec w=\vecteur{AB}+\vecteur{BC}+\vecteur{BC}+\vecteur{DS}\), et
+\(\vecteur{BC}=\vecteur{AD}\) : \(\vec v+\vec w=\vecteur{AC}+\vecteur{AD}+\vecteur{DS}
+=\vecteur{AC}+\vecteur{AS}=\vec u\).</p>
+<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-50"><h3><span class="numero">Exercice 50</span></h3>
+<p><strong>a)</strong> Non coplanaires.  <strong>b)</strong> Sécantes en A.
+<strong>c)</strong> Non coplanaires.  <strong>d)</strong> Sécantes (plan (ADH)).
+<strong>e)</strong> Sécantes (plan (ABF)).  <strong>f)</strong> Parallèles.</p>
+<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-51"><h3><span class="numero">Exercice 51</span></h3>
+<p><strong>1.</strong> La droite (EH).  <strong>2.</strong> Le plan (AEH).
+<strong>3.</strong> La droite (FB) (le plan (IFB) est le plan (ABF)).
+<strong>4.</strong> La droite (AE) (le plan (GIC) est le plan (ACG)).
+<strong>5.</strong> Le plan (DCG) (le plan (IEB) est le plan (ABF)).</p>
+<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-52"><h3><span class="numero">Exercice 52</span></h3>
+<p><strong>1.</strong> (IJ) et (AD) sont dans le plan (SAD) et ne sont pas parallèles :
+elles sont sécantes en un point P.
+<strong>2.</strong> De même dans le plan (SBD) : point Q.
+<strong>3.</strong> P et Q sont dans les deux plans, qui sont distincts : leur intersection est la droite (PQ).
+<strong>4.</strong> Le point R d&#x27;intersection de (JK) et (AB) est lui aussi dans les deux plans, donc sur (PQ).</p>
+<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-53"><h3><span class="numero">Exercice 53</span></h3>
+<p><strong>1.</strong> \((-1\pv1\pv1)\).  <strong>2.</strong> \((1\pv0\pv1)\).
+<strong>3.</strong> \((0\pv-1\pv1)\), car \(\vecteur{CD}=-\vecteur{AB}=-\vecteur{AG}+\vecteur{AH}\).
+<strong>4.</strong> \((0\pv0\pv1)\), car \(\vecteur{BG}=\vecteur{AH}\).
+<strong>5.</strong> \(\left(1\pv\frac12\pv\frac12\right)\).
+<strong>6.</strong> \(\left(1\pv\frac12\pv\frac12\right)\) (attention à l&#x27;ordre des vecteurs).</p>
+<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-54"><h3><span class="numero">Exercice 54</span></h3>
+<p><strong>1. a)</strong> D\((2\pv2\pv0)\), E\((1\pv2\pv0)\), H\((1\pv0\pv1)\), J\((2\pv2\pv1)\).
+<strong>b)</strong> \(\vecteur{BK}\,(0\pv2\pv1)\), \(\vecteur{GD}\,(2\pv2\pv-1)\).
+<strong>2.</strong> D\((1\pv1\pv0)\), E\((0\pv1\pv0)\), H\((0\pv0\pv1)\), J\((0\pv1\pv1)\),
+\(\vecteur{BK}\,(-2\pv1\pv1)\), \(\vecteur{GD}\,(2\pv1\pv-1)\).</p>
+<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-55"><h3><span class="numero">Exercice 55</span></h3>
+<p><strong>1.</strong> \(\vecteur{AB}\,(4\pv2\pv6)\), \(\vecteur{AC}\,(-4\pv3\pv-3)\),
+\(\vecteur{CD}\,(2\pv1\pv3)\).  <strong>2.</strong> \(\vecteur{AB}=2\vecteur{CD}\) : les droites
+(AB) et (CD) sont parallèles (et distinctes, car \(\vecteur{AB}\) et \(\vecteur{AC}\) ne sont pas colinéaires).</p>
+<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-56"><h3><span class="numero">Exercice 56</span></h3>
+<p><strong>1.</strong> \(\vecteur{AB}\,(1\pv4\pv-6)\) et \(\vecteur{AC}\,(4\pv16\pv-24)\).
+<strong>2.</strong> \(\vecteur{AC}=4\vecteur{AB}\) : A, B et C sont alignés.</p>
+<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-57"><h3><span class="numero">Exercice 57</span></h3>
+<p><strong>1.</strong> \(\vecteur{AB}\,(2\pv-3\pv-1)\), \(\vecteur{AC}\,(-1\pv-1\pv-2)\),
+\(\vecteur{AD}\,(4\pv-1\pv3)\).
+<strong>2.</strong> \(\vecteur{AB}=2\vecteur{AC}+\vecteur{AD}\) : les vecteurs sont coplanaires, donc
+les points A, B, C et D sont dans un même plan.</p>
+<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-58"><h3><span class="numero">Exercice 58</span></h3>
+<p><strong>1.</strong> \(\vecteur{AB}\,(1\pv-6\pv6)\) et \(\vecteur{AC}\,(4\pv3\pv-1)\) ne
+sont pas colinéaires.
+<strong>2.</strong> I\(\left(\frac92\pv\frac52\pv\frac32\right)\).
+<strong>3.</strong> \(2\vecteur{AB}-3\vecteur{AC}\,(-10\pv-21\pv9)\), donc J\((-8\pv-17\pv8)\).
+<strong>4.</strong> K\((10\pv10\pv-3)\).</p>
+<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-59"><h3><span class="numero">Exercice 59</span></h3>
+<p><strong>1.</strong> \(\vecteur{AB}\,(-2\pv-1\pv0)\), \(\vecteur{AC}\,(-1\pv-2\pv1)\),
+\(\vecteur{AD}\,(-2\pv-2\pv3)\), \(\vecteur{AE}\,(-3\pv2\pv0)\).
+<strong>2.</strong> Oui : \(\vecteur{AB}=\lambda\vecteur{AC}+\mu\vecteur{AD}\) donne (lignes 3 et 1)
+\(\lambda=6\) et \(\mu=-2\), mais alors la deuxième ligne donne \(-8\neq-1\) ; les trois vecteurs
+ne sont pas coplanaires.
+<strong>3.</strong> \(\vecteur{AE}=2\vecteur{AB}-3\vecteur{AC}+\vecteur{AD}\) : E\((2\pv-3\pv1)\).</p>
+<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-60"><h3><span class="numero">Exercice 60</span></h3>
+<p>Non. Dans le repère \(\left(\text{A}\pv\vecteur{AB},\vecteur{AF},\vecteur{AG}\right)\) :
+\(\vecteur{AB}\,(1\pv0\pv0)\), \(\vecteur{AI}\,(2\pv1\pv1)\), \(\vecteur{AK}\,(1\pv2\pv1)\).
+\(\vecteur{AB}=\lambda\vecteur{AI}+\mu\vecteur{AK}\) donne \(\lambda=\mu=0\) (lignes 2 et 3), puis
+\(1=0\) : A, B, I et K ne sont pas coplanaires, donc (AI) et (BK) non plus.</p>
+<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-61"><h3><span class="numero">Exercice 61</span></h3>
+<p>\(\repar{2+3t}{5+2t}{-3-3t}\)</p>
+<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-62"><h3><span class="numero">Exercice 62</span></h3>
+<p>\(\vecteur{AB}\,(1\pv2\pv-2)\) : \(\repar{1+t}{3+2t}{-2-2t}\)</p>
+<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-63"><h3><span class="numero">Exercice 63</span></h3>
+<p><strong>1.</strong> Non : la première ligne donne \(t=1\), et la deuxième donne alors \(2=7\).
+<strong>2.</strong> Oui : \(\vecteur{AB}\,(2\pv-3\pv-1)\) et \(\vec u\,(-4\pv6\pv2)=-2\vecteur{AB}\).</p>
+<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-64"><h3><span class="numero">Exercice 64</span></h3>
+<p>En ajoutant les lignes 1 et 3 : \(6=5+k\), donc \(k=1\), puis \(t=4\). Les droites
+sont sécantes au point \((3\pv-1\pv3)\) (on vérifie la deuxième ligne).</p>
+<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-65"><h3><span class="numero">Exercice 65</span></h3>
+<p><strong>1.</strong> (IJ) et (AB) sont dans le plan (ABF) ; \(\vecteur{IJ}\,\left(\frac12\pv0\pv-\frac34\right)\)
+et \(\vecteur{AB}\,(1\pv0\pv0)\) ne sont pas colinéaires (M\(\left(\frac76\pv0\pv0\right)\)).
+<strong>2.</strong> (KJ) et (BC) sont sécantes en un point N du plan (BCG) ; l&#x27;intersection est la droite (MN).
+<strong>3. a)</strong> Sur [HG].
+<strong>b)</strong> \(\vecteur{IJ}=\frac98\vecteur{IK}-\frac98\vecteur{IL}\).
+<strong>c)</strong> Elles sont coplanaires et \(\vecteur{IK}\,\left(\frac12\pv1\pv-\frac23\right)\),
+\(\vecteur{LJ}\,\left(\frac49\pv-1\pv-\frac34\right)\) ne sont pas colinéaires.
+<strong>d)</strong> Point d&#x27;intersection \(\left(\frac{13}{17}\pv\frac{9}{17}\pv\frac{11}{17}\right)\).</p>
+<p class="navigation-correction"><a href="#exercice-65">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-66"><h3><span class="numero">Exercice 66</span></h3>
+<p><strong>1.</strong> Non : A, I et K sont dans le plan (ABF), mais pas H ; les droites
+ne sont pas coplanaires.
+<strong>2.</strong> I\(\left(\frac12\pv0\pv1\right)\), J\(\left(1\pv\frac12\pv0\right)\).
+<strong>3.</strong> \(\vecteur{IJ}=\frac12\vecteur{AC}-\vecteur{AE}\).
+<strong>4.</strong> Non : \((1\pv-2\pv3)\) et \((1\pv1\pv2)\) ne sont pas colinéaires.</p>
+<p class="navigation-correction"><a href="#exercice-66">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-67"><h3><span class="numero">Exercice 67</span></h3>
+<p><strong>1.</strong> c.  <strong>2.</strong> b.  <strong>3.</strong> b.
+<strong>4.</strong> c (\(t=-1\) donne A, \(t=0\) donne S).</p>
+<p class="navigation-correction"><a href="#exercice-67">Retour à l’exercice</a></p></article>
+</section>
+</div></div><a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a></main></body></html>

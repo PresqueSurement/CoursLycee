@@ -13,6 +13,8 @@
   <script src="../../commun/theme.js"></script>
   <script src="statistiques-mathjax.js"></script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -24,6 +26,7 @@
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre 10 - Statistiques - exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
     <a href="../index.html">Tous les chapitres de seconde</a>
+    <a href="cours_statistiques.pdf" target="_blank" rel="noopener">PDF source</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -39,7 +42,8 @@
 <li class=""><a href="#medianeclasses"><span class="sommaire-numero" aria-hidden="true">5</span><span>Médiane d'une série regroupée par classes</span></a></li>
 <li class=""><a href="#croisement"><span class="sommaire-numero" aria-hidden="true">6</span><span>Croisement de deux variables qualitatives</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">7</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -158,6 +162,49 @@ Quelle est la nouvelle moyenne de la classe ?</p>
 <p>La somme des \(24\) notes est \(24\times11=264\). La nouvelle moyenne est \(\dfrac{264+15}{25}=\dfrac{279}{25}=11{,}16\).
 Elle augmente, car \(15&gt;11\) (proposition <a href="#prop-ajout">4</a>), mais peu : la nouvelle note est « diluée » parmi \(25\).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-moyenne" aria-labelledby="entrainement-moyenne-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-moyenne-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La moyenne tient compte de toutes les valeurs.</legend>
+      <label><input type="radio" name="entrainement-moyenne-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-moyenne-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La moyenne tient compte de toutes les valeurs.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quelle est la moyenne des deux nombres \(3\) et \(7\) ?</legend>
+      <label><input type="radio" name="entrainement-moyenne-2" value="0" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-moyenne-2" value="1" required> <span>\(10\)</span></label>
+      <label><input type="radio" name="entrainement-moyenne-2" value="2" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-moyenne-2" value="3" required> <span>\(5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise la somme des deux valeurs par 2.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La moyenne est toujours une valeur observée dans la série.</legend>
+      <label><input type="radio" name="entrainement-moyenne-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-moyenne-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une moyenne peut être absente de la liste des valeurs observées.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quelle est la moyenne des deux nombres \(4\) et \(8\) ?</legend>
+      <label><input type="radio" name="entrainement-moyenne-4" value="0" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-moyenne-4" value="1" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-moyenne-4" value="2" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-moyenne-4" value="3" required> <span>\(12\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise la somme des deux valeurs par 2.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Pour une moyenne pondérée, chaque valeur est multipliée par son effectif.</legend>
+      <label><input type="radio" name="entrainement-moyenne-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-moyenne-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour une moyenne pondérée, chaque valeur est multipliée par son effectif.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="ecarttype"><h2 id="ecarttype"><span>2</span> Écart type</h2>
 <p>Deux séries peuvent avoir la même moyenne et pourtant être très différentes : les valeurs peuvent être regroupées
@@ -222,6 +269,49 @@ l'effectif total \(N\).</p>
 <p><code>ecart_type(L)</code> additionne de même les carrés des écarts à la moyenne, divise par \(N\), puis prend la racine
 carrée (définition <a href="#def-ecarttype">5</a>).</p>
 <p>Ici, <code>moyenne(L)</code> renvoie <code>9.0</code> et <code>ecart_type(L)</code> environ <code>3.29</code>.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-ecarttype" aria-labelledby="entrainement-ecarttype-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-ecarttype-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. L’écart type mesure la dispersion autour de la moyenne.</legend>
+      <label><input type="radio" name="entrainement-ecarttype-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’écart type mesure la dispersion autour de la moyenne.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Une série contient seulement des valeurs toutes égales à \(3\). Quel est son écart type ?</legend>
+      <label><input type="radio" name="entrainement-ecarttype-2" value="0" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-2" value="1" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-2" value="2" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-2" value="3" required> <span>\(3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Chaque écart à la moyenne est nul.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. L’écart type peut être négatif.</legend>
+      <label><input type="radio" name="entrainement-ecarttype-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’écart type est la racine carrée de la variance, donc il est positif ou nul.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Une série contient seulement des valeurs toutes égales à \(4\). Quel est son écart type ?</legend>
+      <label><input type="radio" name="entrainement-ecarttype-4" value="0" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-4" value="1" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-4" value="2" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-4" value="3" required> <span>\(-4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Chaque écart à la moyenne est nul.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quand toutes les valeurs sont égales, l’écart type vaut zéro.</legend>
+      <label><input type="radio" name="entrainement-ecarttype-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-ecarttype-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Quand toutes les valeurs sont égales, l’écart type vaut zéro.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="mediane"><h2 id="mediane"><span>3</span> Médiane, quartiles et boîte à moustaches</h2>
@@ -315,6 +405,49 @@ de \(A\) ont \(12\) ou plus.</p>
 de \(A\) (\(13\)) dépasse celle de \(B\) (\(7\)).</p>
 <p><strong>Conclusion</strong> : la classe \(A\) a de meilleurs résultats, mais la classe \(B\) est plus homogène.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-mediane" aria-labelledby="entrainement-mediane-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-mediane-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La médiane se détermine en ordonnant la série.</legend>
+      <label><input type="radio" name="entrainement-mediane-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-mediane-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La médiane se détermine en ordonnant la série.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quelle est la médiane de \(3,5,7\) ?</legend>
+      <label><input type="radio" name="entrainement-mediane-2" value="0" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-mediane-2" value="1" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-mediane-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-mediane-2" value="3" required> <span>\(7\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Dans cette liste ordonnée de trois valeurs, on choisit celle du milieu.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le premier quartile est toujours la médiane de la série entière.</legend>
+      <label><input type="radio" name="entrainement-mediane-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-mediane-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier quartile repère un seuil d’environ un quart des données, la médiane un seuil de moitié.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quelle est la médiane de \(4,6,8\) ?</legend>
+      <label><input type="radio" name="entrainement-mediane-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-mediane-4" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-mediane-4" value="2" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-mediane-4" value="3" required> <span>\(6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Dans cette liste ordonnée de trois valeurs, on choisit celle du milieu.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Dans une boîte à moustaches, le trait dans la boîte représente la médiane.</legend>
+      <label><input type="radio" name="entrainement-mediane-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-mediane-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans une boîte à moustaches, le trait dans la boîte représente la médiane.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="classes"><h2 id="classes"><span>4</span> Séries regroupées par classes</h2>
 <p>Quand le caractère peut prendre beaucoup de valeurs (une taille, un temps, un salaire…), on regroupe les valeurs
@@ -389,6 +522,49 @@ divise par l'effectif total \(N\) pour obtenir \(\xb\).</p>
 <p>Dans la question 2, la moyenne des \(50\) élèves n'est pas \(\dfrac{11+13{,}5}{2}=12{,}25\) : la 2<sup>de</sup> 1 compte plus
 d'élèves, elle « pèse » plus dans la moyenne.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-classes" aria-labelledby="entrainement-classes-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-classes-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le centre d’une classe est la moyenne de ses bornes.</legend>
+      <label><input type="radio" name="entrainement-classes-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-classes-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le centre d’une classe est la moyenne de ses bornes.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quel est le centre de la classe \([3;9[\) ?</legend>
+      <label><input type="radio" name="entrainement-classes-2" value="0" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-classes-2" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-classes-2" value="2" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-classes-2" value="3" required> <span>\(5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le centre est à égale distance des deux bornes.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Un tableau par classes donne les valeurs individuelles exactes.</legend>
+      <label><input type="radio" name="entrainement-classes-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-classes-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un tableau regroupé donne les effectifs par classe, mais on ignore les valeurs individuelles.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quel est le centre de la classe \([4;10[\) ?</legend>
+      <label><input type="radio" name="entrainement-classes-4" value="0" required> <span>\(10\)</span></label>
+      <label><input type="radio" name="entrainement-classes-4" value="1" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-classes-4" value="2" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-classes-4" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le centre est à égale distance des deux bornes.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’effectif total est la somme des effectifs des classes.</legend>
+      <label><input type="radio" name="entrainement-classes-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-classes-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’effectif total est la somme des effectifs des classes.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="medianeclasses"><h2 id="medianeclasses"><span>5</span> Médiane d'une série regroupée par classes</h2>
 <section class="encadre definition" id="def-classemediane"><h3>Définition 12 <span>(classe médiane)</span></h3>
@@ -455,6 +631,49 @@ les relie (figure <a href="#fig-polygone">4</a>).</p>
 <p>Ici, le centre de la classe médiane est \(25\), mais la médiane est estimée à \(22{,}5\). Pour estimer la médiane, on utilise
 le polygone ou la proportionnalité, pas le centre de la classe.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-medianeclasses" aria-labelledby="entrainement-medianeclasses-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-medianeclasses-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une classe médiane se repère à partir des effectifs cumulés.</legend>
+      <label><input type="radio" name="entrainement-medianeclasses-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une classe médiane se repère à partir des effectifs cumulés.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Dans une série de \(60\) valeurs, à quel effectif cumulé correspond le seuil médian ?</legend>
+      <label><input type="radio" name="entrainement-medianeclasses-2" value="0" required> <span>\(15\)</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-2" value="1" required> <span>\(60\)</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-2" value="2" required> <span>\(45\)</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-2" value="3" required> <span>\(30\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On cherche la moitié de l’effectif total.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le tableau par classes donne toujours une médiane exacte.</legend>
+      <label><input type="radio" name="entrainement-medianeclasses-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le regroupement permet d’identifier la classe médiane ; une valeur obtenue dans la classe reste une estimation.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Dans une série de \(80\) valeurs, à quel effectif cumulé correspond le seuil médian ?</legend>
+      <label><input type="radio" name="entrainement-medianeclasses-4" value="0" required> <span>\(60\)</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-4" value="1" required> <span>\(40\)</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-4" value="2" required> <span>\(20\)</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-4" value="3" required> <span>\(80\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On cherche la moitié de l’effectif total.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La médiane partage l’effectif en deux moitiés au sens des rangs.</legend>
+      <label><input type="radio" name="entrainement-medianeclasses-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-medianeclasses-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La médiane partage l’effectif en deux moitiés au sens des rangs.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="croisement"><h2 id="croisement"><span>6</span> Croisement de deux variables qualitatives</h2>
 <section class="encadre definition" id="def-tableaucroise"><h3>Définition 14 <span>(tableau croisé d'effectifs)</span></h3>
@@ -517,6 +736,49 @@ et additions :</p>
 qui ont les valeurs \(A\) et \(B\) :
  \(f(A)=\dfrac{\Card(A)}{\Card(E)}\)  et  \(f_B(A)=\dfrac{\Card(A\cap B)}{\Card(B)}\).
 Ces formules reviendront au chapitre 12, en probabilités.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-croisement" aria-labelledby="entrainement-croisement-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-croisement-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans un tableau croisé, une case intérieure dénombre les individus qui ont les deux modalités.</legend>
+      <label><input type="radio" name="entrainement-croisement-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-croisement-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans un tableau croisé, une case intérieure dénombre les individus qui ont les deux modalités.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Dans une ligne de \(12\) individus, une case contient \(3\) individus. Quelle est sa fréquence dans la ligne ?</legend>
+      <label><input type="radio" name="entrainement-croisement-2" value="0" required> <span>\(\frac12\)</span></label>
+      <label><input type="radio" name="entrainement-croisement-2" value="1" required> <span>\(\frac34\)</span></label>
+      <label><input type="radio" name="entrainement-croisement-2" value="2" required> <span>\(\frac14\)</span></label>
+      <label><input type="radio" name="entrainement-croisement-2" value="3" required> <span>\(\frac13\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise l’effectif de la case par le total de la ligne.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une fréquence conditionnelle se calcule toujours en divisant par l’effectif total général.</legend>
+      <label><input type="radio" name="entrainement-croisement-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-croisement-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour une fréquence dans une ligne, on divise par le total de cette ligne.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Dans une ligne de \(16\) individus, une case contient \(4\) individus. Quelle est sa fréquence dans la ligne ?</legend>
+      <label><input type="radio" name="entrainement-croisement-4" value="0" required> <span>\(\frac14\)</span></label>
+      <label><input type="radio" name="entrainement-croisement-4" value="1" required> <span>\(\frac13\)</span></label>
+      <label><input type="radio" name="entrainement-croisement-4" value="2" required> <span>\(\frac12\)</span></label>
+      <label><input type="radio" name="entrainement-croisement-4" value="3" required> <span>\(\frac34\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise l’effectif de la case par le total de la ligne.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le total d’une ligne sert de référence pour une fréquence dans cette ligne.</legend>
+      <label><input type="radio" name="entrainement-croisement-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-croisement-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le total d’une ligne sert de référence pour une fréquence dans cette ligne.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="memo"><h2 id="memo"><span>7</span> Mémo</h2>

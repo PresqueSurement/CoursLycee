@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Géométrie plane et repérage</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<style>
+    .bandeau .titre {display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .bandeau .titre img {max-width:22%;height:auto;border-radius:.25rem}
+    .actions .icone-nouvel-onglet {margin-inline-start:.35rem}
+    .paragraphe {display:block;height:.5rem}
+    .petites-capitales {font-variant:small-caps}
+    .formule, pre {max-width:100%;overflow-x:auto}
+    .contenu-chapitre {min-width:0;overflow-x:clip}
+    mjx-container[jax="SVG"]:not([display]) {display:inline-block;max-width:100%}
+    mjx-container[jax="SVG"]:not([display]) > svg {max-width:100%;height:auto}
+    mjx-assistive-mml {contain:strict}
+    pre {padding:.65rem;background:var(--fond);border:1px solid var(--ligne);border-radius:.35rem}
+    figure {margin:.7rem auto;text-align:center}
+    figure img {max-width:100%;height:auto;background:white;border-radius:.25rem}
+    figcaption {font-size:.9rem}
+    ol ol {list-style-type:lower-alpha}
+    .proportion {display:inline-table;vertical-align:middle;border-collapse:collapse;margin:.15rem .65rem .5rem 0}
+    .proportion caption {text-align:left;font-weight:bold}
+    .proportion td,.proportion th {border:1px solid var(--ligne);min-width:2rem;padding:.1rem .42rem;text-align:center}
+    .sommaire a.autonomie .sommaire-numero,.sommaire a.plus-loin .sommaire-numero,.sommaire a.reponses .sommaire-numero {background:var(--accent);border-color:var(--accent);color:var(--numero-sur-accent)}
+    .sommaire a:is(.autonomie,.plus-loin,.reponses) {color:var(--accent);border-color:var(--accent)}
+    @media(max-width:35rem) {.indices .indice-contenu {padding-inline:.4rem}.tasks {display:block}}
+  </style>
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"vecteur": ["\\overrightarrow{#1}", 1], "pv": "\\:;\\,", "norme": ["\\left\\lVert #1\\right\\rVert", 1], "coord": ["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "dt": ["\\det\\left(#1,#2\\right)", 2], "vi": "\\vec{\\imath}", "vj": "\\vec{\\jmath}", "oij": "(O\\,;\\vec{\\imath},\\vec{\\jmath}\\,)", "R": "\\mathbb R", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, svg: {fontCache: 'global'}};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Géométrie plane et repérage</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:coordpoint"><section class="encadre definition" id="def:coordpoint"><h3>Définition 2 <span>(coordonnées d&#x27;un point)</span></h3>
+
+Dans un repère, chaque point \(M\) est repéré par un <strong>unique</strong> couple de réels \((x_M\pv y_M)\), appelé
+<strong>coordonnées</strong> du point \(M\). On écrit \(M(x_M\pv y_M)\) :
+<ul><li>\(x_M\) est l&#x27;<strong>abscisse</strong> de \(M\) : on la lit sur l&#x27;axe des abscisses, en suivant la parallèle à l&#x27;axe des ordonnées qui passe par \(M\) ;</li><li>\(y_M\) est l&#x27;<strong>ordonnée</strong> de \(M\) : on la lit sur l&#x27;axe des ordonnées, en suivant la parallèle à l&#x27;axe des abscisses.</li></ul>
+</section></template>
+<template data-extrait="prop:operations"><section class="encadre proposition" id="prop:operations"><h3>Proposition 6 <span>(calculs avec les coordonnées)</span></h3>
+
+Soient \(\vec{u}\coordp{x}{y}\) et \(\vec{v}\coordp{x&#x27;}{y&#x27;}\) deux vecteurs, et \(k\) un réel.
+<ul><li>\(\vec{u}=\vec{v}\) si et seulement si \(x=x&#x27;\) et \(y=y&#x27;\) ;</li><li>le vecteur \(\vec{u}+\vec{v}\) a pour coordonnées \(\coord{x+x&#x27;}{y+y&#x27;}\) ;</li><li>le vecteur \(k\vec{u}\) a pour coordonnées \(\coord{kx}{ky}\).</li></ul>
+</section></template>
+<template data-extrait="prop:milieu"><section class="encadre proposition" id="prop:milieu"><h3>Proposition 8 <span>(coordonnées du milieu)</span></h3>
+
+Soient \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\) deux points. Le milieu \(K\) du segment \([AB]\) a pour coordonnées
+<div class="formule">\[ K\left(\frac{x_A+x_B}{2}\pv\frac{y_A+y_B}{2}\right). \]</div>
+</section></template>
+<template data-extrait="prop:norme"><section class="encadre proposition" id="prop:norme"><h3>Proposition 10 <span>(norme d&#x27;un vecteur)</span></h3>
+
+Dans une base <strong>orthonormée</strong>, la norme du vecteur \(\vec{u}\coordp{x}{y}\) est \(\norme{\vec{u}}=\sqrt{x^2+y^2}\).
+</section></template>
+<template data-extrait="def:determinant"><section class="encadre definition" id="def:determinant"><h3>Définition 11 <span>(déterminant de deux vecteurs)</span></h3>
+
+Le <strong>déterminant</strong> des vecteurs \(\vec{u}\coord{x}{y}\) et \(\vec{v}\coord{x&#x27;}{y&#x27;}\) est le nombre
+<div class="formule">\[ \dt{\vec{u}}{\vec{v}}=\begin{vmatrix} x &amp; x&#x27;\\ y &amp; y&#x27;\end{vmatrix}=xy&#x27;-yx&#x27;. \]</div>
+</section></template>
+<template data-extrait="prop:combinaison"><section class="encadre proposition" id="prop:combinaison"><h3>Proposition 14 <span>(combinaison de deux vecteurs non colinéaires)</span></h3>
+
+Soient \(\vec{u}\) et \(\vec{v}\) deux vecteurs <strong>non colinéaires</strong>. Pour tout vecteur \(\vec{w}\), il existe un
+unique couple de réels \((\alpha\pv\beta)\) tel que \(\vec{w}=\alpha\vec{u}+\beta\vec{v}\).
+</section></template>
+</body></html>

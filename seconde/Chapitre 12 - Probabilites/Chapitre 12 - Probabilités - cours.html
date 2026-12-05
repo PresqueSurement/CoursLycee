@@ -79,6 +79,8 @@
   }
 };</script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -90,6 +92,7 @@
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre 12 - Probabilités - exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
     <a href="../index.html">Tous les chapitres de seconde</a>
+    <a href="cours_probabilites.pdf" target="_blank" rel="noopener">PDF source</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -105,7 +108,8 @@
 <li class=""><a href="#sec-arbres"><span class="sommaire-numero" aria-hidden="true">5</span><span>Arbres pondérés</span></a></li>
 <li class=""><a href="#sec-inversion"><span class="sommaire-numero" aria-hidden="true">6</span><span>Distinguer \(\p_A(B)\) et \(\p_B(A)\) : les tests de dépistage</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">7</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -215,6 +219,49 @@ face). L'arbre ci-contre donne les \(2\times2\times2=8\) issues :
 L'événement « obtenir exactement deux fois pile » est \(\{PPF\pv PFP\pv FPP\}\) : il contient \(3\) issues.</p>
 <figure class="graphique"><img src="figures/cours-05.svg" alt="Arbre des trois lancers de pièce" width="112" height="133" style="--largeur-figure:112" loading="lazy"></figure>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-vocabulaire" aria-labelledby="entrainement-sec-vocabulaire-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-vocabulaire-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. L’événement contraire contient les issues qui ne réalisent pas l’événement donné.</legend>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’événement contraire contient les issues qui ne réalisent pas l’événement donné.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Dans une urne avec \(3\) billes bleues et une verte, quel est le contraire de « tirer une bleue » ?</legend>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-2" value="0" required> <span>Tirer deux bleues.</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-2" value="1" required> <span>Ne tirer aucune bille.</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-2" value="2" required> <span>Tirer une bleue ou la verte.</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-2" value="3" required> <span>Tirer la verte.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La seule couleur autre que le bleu est le vert.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. L’intersection de deux événements se réalise dès que l’un des deux se réalise.</legend>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une intersection se réalise lorsque les deux événements se réalisent en même temps.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Dans une urne avec \(4\) billes bleues et une verte, quel est le contraire de « tirer une bleue » ?</legend>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-4" value="0" required> <span>Tirer une bleue ou la verte.</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-4" value="1" required> <span>Tirer la verte.</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-4" value="2" required> <span>Tirer deux bleues.</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-4" value="3" required> <span>Ne tirer aucune bille.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La seule couleur autre que le bleu est le vert.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Deux événements incompatibles ont une intersection vide.</legend>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-vocabulaire-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux événements incompatibles ont une intersection vide.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-fluctuation"><h2 id="sec-fluctuation"><span>2</span> <b>Fluctuation d'échantillonnage et loi des grands nombres</b></h2>
 <section class="encadre definition" id="def-echantillon"><h3>Définition 5 <span>(échantillon, fréquence observée, fluctuation)</span></h3>
@@ -266,6 +313,49 @@ for n in [10, 100, 1000, 100000]:
 observée.</p>
 <p>La boucle finale affiche la fréquence pour des tailles de plus en plus grandes : on observe qu'elle se rapproche de
 \(\frac16\approx0{,}167\) (théorème <a href="#th-lgn">6</a>).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-fluctuation" aria-labelledby="entrainement-sec-fluctuation-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-fluctuation-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fréquence observée varie d’un échantillon à l’autre.</legend>
+      <label><input type="radio" name="entrainement-sec-fluctuation-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fréquence observée varie d’un échantillon à l’autre.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Un événement est observé \(9\) fois sur \(30\) essais. Quelle est sa fréquence ?</legend>
+      <label><input type="radio" name="entrainement-sec-fluctuation-2" value="0" required> <span>\(0{,}7\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-2" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-2" value="2" required> <span>\(0{,}3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-2" value="3" required> <span>\(0{,}03\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La fréquence est le nombre de succès divisé par le nombre d’essais.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Un grand échantillon donne toujours exactement la probabilité théorique.</legend>
+      <label><input type="radio" name="entrainement-sec-fluctuation-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La fréquence peut fluctuer ; des échantillons nombreux tendent à stabiliser les fréquences sans imposer l’égalité exacte.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Un événement est observé \(12\) fois sur \(40\) essais. Quelle est sa fréquence ?</legend>
+      <label><input type="radio" name="entrainement-sec-fluctuation-4" value="0" required> <span>\(0{,}3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-4" value="1" required> <span>\(0{,}03\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-4" value="2" required> <span>\(0{,}7\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-4" value="3" required> <span>\(3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La fréquence est le nombre de succès divisé par le nombre d’essais.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La fréquence d’un événement est sa proportion de réalisations.</legend>
+      <label><input type="radio" name="entrainement-sec-fluctuation-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-fluctuation-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fréquence d’un événement est sa proportion de réalisations.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="sec-loi"><h2 id="sec-loi"><span>3</span> <b>Loi de probabilité</b></h2>
@@ -350,6 +440,49 @@ contraire est \(\nA\) : « n'obtenir aucun \(6\) ». Le tableau des \(6\times6
 \(5\times5=25\) couples sans \(6\), donc \(\p(\nA)=\dfrac{25}{36}\) et
 <div class="formule">\[\p(A)=1-\p(\nA)=1-\dfrac{25}{36}=\dfrac{11}{36}.\]</div></p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-loi" aria-labelledby="entrainement-sec-loi-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-loi-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les probabilités de toutes les issues d’un univers fini ont pour somme 1.</legend>
+      <label><input type="radio" name="entrainement-sec-loi-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Les probabilités de toutes les issues d’un univers fini ont pour somme 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Une loi a deux issues. L’une a pour probabilité \(\frac1{3}\). Quelle est la probabilité de l’autre ?</legend>
+      <label><input type="radio" name="entrainement-sec-loi-2" value="0" required> <span>\(\frac1{9}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-2" value="1" required> <span>\(1-\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-2" value="2" required> <span>\(1+\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-2" value="3" required> <span>\(\frac1{4}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On complète la somme des probabilités à 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Toutes les issues d’une expérience ont forcément la même probabilité.</legend>
+      <label><input type="radio" name="entrainement-sec-loi-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Seule une loi équiprobable attribue la même probabilité à toutes ses issues.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Une loi a deux issues. L’une a pour probabilité \(\frac1{4}\). Quelle est la probabilité de l’autre ?</legend>
+      <label><input type="radio" name="entrainement-sec-loi-4" value="0" required> <span>\(1+\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-4" value="1" required> <span>\(\frac1{5}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-4" value="2" required> <span>\(\frac1{16}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-4" value="3" required> <span>\(1-\frac1{4}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On complète la somme des probabilités à 1.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une probabilité est comprise entre 0 et 1.</legend>
+      <label><input type="radio" name="entrainement-sec-loi-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-loi-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une probabilité est comprise entre 0 et 1.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-conditionnelles"><h2 id="sec-conditionnelles"><span>4</span> <b>Probabilités conditionnelles</b></h2>
 <p>Dans toute la suite, \(A\) et \(B\) sont deux événements d'un même univers \(\Omega\).</p>
@@ -394,6 +527,49 @@ réalisé : il est au dénominateur. Les mots « sachant que », « parmi »
 <p>Dans un lycée, \(60\,\%\) des élèves sont demi-pensionnaires (\(D\)) et, parmi eux, \(25\,\%\) prennent un dessert (\(S\)).
 On choisit un élève au hasard : \(\p(D)=0{,}6\) et \(\p_D(S)=0{,}25\), donc la probabilité qu'il soit demi-pensionnaire et
 prenne un dessert est \(\p(D\cap S)=\p(D)\times\p_D(S)=0{,}6\times0{,}25=0{,}15\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-conditionnelles" aria-labelledby="entrainement-sec-conditionnelles-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-conditionnelles-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Conditionner par un événement revient à restreindre le groupe de référence.</legend>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Conditionner par un événement revient à restreindre le groupe de référence.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Sur \(15\) personnes dans A, \(6\) sont aussi dans B. Quelle est la fréquence de B dans A ?</legend>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-2" value="0" required> <span>\(\frac25\)</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-2" value="1" required> <span>\(\frac35\)</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-2" value="2" required> <span>\(\frac15\)</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-2" value="3" required> <span>\(\frac52\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise l’effectif commun par celui de A.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La probabilité de A sachant B est toujours la même que celle de B sachant A.</legend>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le groupe de référence diffère selon que l’on conditionne par A ou par B.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Sur \(20\) personnes dans A, \(8\) sont aussi dans B. Quelle est la fréquence de B dans A ?</legend>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-4" value="0" required> <span>\(\frac15\)</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-4" value="1" required> <span>\(\frac52\)</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-4" value="2" required> <span>\(\frac25\)</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-4" value="3" required> <span>\(\frac35\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise l’effectif commun par celui de A.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. On ne conditionne par un événement que s’il a une probabilité non nulle.</legend>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-conditionnelles-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. On ne conditionne par un événement que s’il a une probabilité non nulle.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="sec-arbres"><h2 id="sec-arbres"><span>5</span> <b>Arbres pondérés</b></h2>
@@ -460,6 +636,49 @@ au hasard.</p>
 <figure class="graphique"><img src="figures/cours-08.svg" alt="Arbre pondéré pour pluie ou non et bus ou non" width="143" height="120" style="--largeur-figure:143" loading="lazy"></figure>
 <p> En bleu : les probabilités complétées.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-arbres" aria-labelledby="entrainement-sec-arbres-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-arbres-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le produit des poids des branches donne la probabilité d’un chemin.</legend>
+      <label><input type="radio" name="entrainement-sec-arbres-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le produit des poids des branches donne la probabilité d’un chemin.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Les branches d’un chemin ont des poids \(\frac12\) et \(\frac1{3}\). Quel est le poids du chemin ?</legend>
+      <label><input type="radio" name="entrainement-sec-arbres-2" value="0" required> <span>\(\frac12+\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-2" value="1" required> <span>\(\frac1{5}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-2" value="2" required> <span>\(\frac1{2}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-2" value="3" required> <span>\(\frac1{6}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie les poids le long du chemin.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Les poids de deux branches issues du même nœud se multiplient pour donner 1.</legend>
+      <label><input type="radio" name="entrainement-sec-arbres-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les poids des branches qui partent du même nœud s’additionnent et leur somme vaut 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Les branches d’un chemin ont des poids \(\frac12\) et \(\frac1{4}\). Quel est le poids du chemin ?</legend>
+      <label><input type="radio" name="entrainement-sec-arbres-4" value="0" required> <span>\(\frac1{2}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-4" value="1" required> <span>\(\frac1{8}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-4" value="2" required> <span>\(\frac12+\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-4" value="3" required> <span>\(\frac1{6}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie les poids le long du chemin.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Les probabilités de chemins disjoints qui réalisent un événement s’ajoutent.</legend>
+      <label><input type="radio" name="entrainement-sec-arbres-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-arbres-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Les probabilités de chemins disjoints qui réalisent un événement s’ajoutent.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-inversion"><h2 id="sec-inversion"><span>6</span> <b>Distinguer \(\p_A(B)\) et \(\p_B(A)\) : les tests de dépistage</b></h2>
 <p>Un test de dépistage d'une maladie peut se tromper. On choisit une personne au hasard dans une population et on note
@@ -512,6 +731,49 @@ les \(980\) faux positifs sont bien plus nombreux que les \(190\) malades positi
 <p>Ce n'est pas une raison pour se méfier des tests : un test positif fait passer la probabilité d'être malade de
 \(2\,\%\) à environ \(16\,\%\), et l'on confirme ensuite par un second examen. Mais confondre \(\p_M(T)\) et \(\p_T(M)\)
 mène à de fausses affirmations, très fréquentes dans les médias.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-inversion" aria-labelledby="entrainement-sec-inversion-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-inversion-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour une probabilité sachant que le test est positif, on se limite aux tests positifs.</legend>
+      <label><input type="radio" name="entrainement-sec-inversion-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour une probabilité sachant que le test est positif, on se limite aux tests positifs.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Parmi \(30\) tests positifs, \(9\) personnes sont malades. Quelle est la proportion de malades parmi les positifs ?</legend>
+      <label><input type="radio" name="entrainement-sec-inversion-2" value="0" required> <span>\(3\%\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-2" value="1" required> <span>\(10\%\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-2" value="2" required> <span>\(30\%\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-2" value="3" required> <span>\(70\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le groupe de référence est celui des tests positifs.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La part de malades parmi les positifs égale toujours la part de positifs parmi les malades.</legend>
+      <label><input type="radio" name="entrainement-sec-inversion-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les dénominateurs sont différents : on peut connaître l’une des probabilités sans que l’autre lui soit égale.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Parmi \(40\) tests positifs, \(12\) personnes sont malades. Quelle est la proportion de malades parmi les positifs ?</legend>
+      <label><input type="radio" name="entrainement-sec-inversion-4" value="0" required> <span>\(30\%\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-4" value="1" required> <span>\(70\%\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-4" value="2" required> <span>\(3\%\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-4" value="3" required> <span>\(10\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le groupe de référence est celui des tests positifs.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le choix du dénominateur dépend de l’événement après « sachant ».</legend>
+      <label><input type="radio" name="entrainement-sec-inversion-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-inversion-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le choix du dénominateur dépend de l’événement après « sachant ».</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="memo"><h2 id="memo"><span>7</span> <b>Mémo</b></h2>

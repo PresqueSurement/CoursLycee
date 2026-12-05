@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Second degré</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="second-degre.css">
+<script src="../../commun/theme.js"></script>
+<script src="second-degre-mathjax.js"></script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<header class="bandeau"><p class="niveau">Première spécialité · Second degré</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:poly"><section class="encadre definition" id="def:poly"><h3>Définition 1 <span>(fonction polynôme du second degré)</span></h3>
+
+Une fonction \(f\) définie sur \(\R\) est une <strong>fonction polynôme du second degré</strong> s'il existe trois réels \(a\),
+\(b\), \(c\), avec \(a\neq0\), tels que, pour tout réel \(x\),
+<div class="formule">\[f(x)=ax^2+bx+c.\]</div>
+Cette écriture est la <strong>forme développée réduite</strong> de \(f(x)\) ; \(a\), \(b\) et \(c\) sont ses <strong>coefficients</strong>.
+</section></template>
+<template data-extrait="prop:canonique"><section class="encadre proposition" id="prop:canonique"><h3>Proposition 3 <span>(forme canonique)</span></h3>
+
+Il existe deux réels \(\alpha\) et \(\beta\) tels que, pour tout réel \(x\),
+<div class="formule">\[f(x)=a(x-\alpha)^2+\beta, \qquad\text{avec}\qquad \alpha=-\frac{b}{2a} \quad\text{et}\quad \beta=f(\alpha).\]</div>
+Cette écriture est la <strong>forme canonique</strong> de \(f(x)\).
+</section></template>
+<template data-extrait="attention-15"><section class="encadre attention" id="attention-15"><h3>Attention : les signes dans la forme canonique</h3>
+<ul class="">
+<li> \(\alpha=-\dfrac{b}{2a}\) : ne pas oublier le signe \(-\), ni les parenthèses autour de \(2a\).
+  </li>
+<li> La forme canonique s'écrit avec \(x-\alpha\) : si \(\alpha=-3\), on écrit \((x-(-3))^2=(x+3)^2\). Ainsi, dans
+        \(f(x)=4(x+3)^2+1\), on lit \(\alpha=-3\) (et non \(3\)) et \(\beta=1\).
+  </li>
+<li> \(-3^2=-9\), alors que \((-3)^2=9\) : le carré porte sur \(3\) seulement s'il n'y a pas de parenthèses.
+</li>
+</ul>
+</section></template>
+<template data-extrait="fig:paraboles"><figure class="figure-source"><img src="figures/cours-02.svg" width="258" height="229" alt="Deux paraboles : en bleu y = x² − 2x − 3, en orange y = −0,5x² − x + 3,5." loading="lazy"><figcaption id="fig:paraboles"><strong>Figure 1</strong> · En bleu, \(y=x^2-2x-3\) ; en orange, \(y=-0{,}5x^2-x+3{,}5\).</figcaption></figure></template>
+<template data-extrait="prop:variations"><section class="encadre proposition" id="prop:variations"><h3>Proposition 5 <span>(variations)</span></h3>
+
+Soit \(f(x)=a(x-\alpha)^2+\beta\) la forme canonique de \(f(x)\).
+<ul class="">
+<li> Si \(a&gt;0\), \(f\) est <strong>décroissante</strong> sur \(\Intof{-\infty}{\alpha}\) et <strong>croissante</strong> sur
+        \(\Intfo{\alpha}{+\infty}\) : \(f\) admet un <strong>minimum</strong>, égal à \(\beta\), atteint en \(x=\alpha\).
+  </li>
+<li> Si \(a&lt;0\), \(f\) est <strong>croissante</strong> sur \(\Intof{-\infty}{\alpha}\) et <strong>décroissante</strong> sur
+        \(\Intfo{\alpha}{+\infty}\) : \(f\) admet un <strong>maximum</strong>, égal à \(\beta\), atteint en \(x=\alpha\).
+</li>
+</ul>
+
+<div class="bloc-source">
+<span> Si \(a&gt;0\)</span>
+<figure class="figure-source"><img src="figures/cours-03.svg" width="266" height="89" alt="Variations si a &gt; 0 : décroissance jusqu’à α puis croissance, minimum β." loading="lazy"></figure>
+</div> 
+<div class="bloc-source">
+<span> Si \(a&lt;0\)</span>
+<figure class="figure-source"><img src="figures/cours-04.svg" width="266" height="89" alt="Variations si a &lt; 0 : croissance jusqu’à α puis décroissance, maximum β." loading="lazy"></figure>
+</div>
+</section></template>
+<template data-extrait="remarque-19"><section class="encadre remarque" id="remarque-19"><h3>Remarque</h3>
+<ul class="">
+<li> Le point \(S(\alpha\pv\beta)\) s'appelle le <strong>sommet</strong> de la parabole : c'est son point le plus bas si
+        \(a&gt;0\), le plus haut si \(a&lt;0\). Sur la figure <a href="#fig:paraboles">1</a>, les sommets sont \((1\pv -4)\) et \((-1\pv 4)\).
+  </li>
+<li> La droite d'équation \(x=\alpha\) est un <strong>axe de symétrie</strong> de la parabole : pour tout réel \(h\),
+        \(f(\alpha+h)=ah^2+\beta=f(\alpha-h)\), donc les points d'abscisses \(\alpha+h\) et \(\alpha-h\) sont à la même hauteur.
+</li>
+</ul>
+</section></template>
+<template data-extrait="remarque-20"><section class="encadre remarque" id="remarque-20"><h3>Remarque</h3>
+<div class="bloc-source">
+La parabole d'équation \(y=a(x-\alpha)^2+\beta\) s'obtient en <strong>décalant</strong> celle d'équation \(y=ax^2\) de \(\alpha\)
+horizontalement, puis de \(\beta\) verticalement. Ci-contre, \(y=0{,}5x^2\) (en gris) et \(y=0{,}5(x-3)^2+1\) (en bleu) :
+le sommet passe de \((0\pv 0)\) à \((3\pv 1)\).
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/cours-05.svg" width="227" height="163" alt="De y = 0,5x² à y = 0,5(x − 3)² + 1 : le sommet passe de (0 ; 0) à (3 ; 1)." loading="lazy"><figcaption id="fig:decalage"><strong>Figure 2</strong> · Décaler une parabole.</figcaption></figure>
+
+</div>
+</section></template>
+<template data-extrait="ex:variations"><section class="encadre exemple" id="ex:variations"><h3>Exemple 4 : variations et extremum</h3>
+
+<div class="bloc-source">
+Dresser le tableau de variations de \(h(x)=-x^2+6x-5\) et donner son extremum.
+
+D'après l'exemple <a href="#ex:canonique">3</a>, \(h(x)=-(x-3)^2+4\) : \(a=-1&lt;0\), \(\alpha=3\) et \(\beta=4\). D'après la
+proposition <a href="#prop:variations">5</a>, \(h\) est croissante sur \(\Intof{-\infty}{3}\), décroissante sur
+\(\Intfo{3}{+\infty}\), et admet un <strong>maximum</strong> égal à \(4\), atteint en \(x=3\). Le sommet de la parabole est \((3\pv 4)\).
+
+<figure class="figure-source"><img src="figures/cours-06.svg" width="266" height="93" alt="Variations de h : croissante jusqu’à 3, décroissante ensuite, maximum 4." loading="lazy"></figure>
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/cours-07.svg" width="186" height="237" alt="Parabole de h, de sommet (3 ; 4)." loading="lazy"><figcaption id="fig:h"><strong>Figure 3</strong> · \(y=-x^2+6x-5\).</figcaption></figure>
+
+</div>
+</section></template>
+<template data-extrait="def:racine"><section class="encadre definition" id="def:racine"><h3>Définition 6 <span>(racine, équation du second degré)</span></h3>
+
+<ul class="">
+<li> Une <strong>racine</strong> de \(f\) est un réel \(x_0\) tel que \(f(x_0)=0\).
+  </li>
+<li> L'équation \(ax^2+bx+c=0\), d'inconnue \(x\), est une <strong>équation du second degré</strong>. Ses solutions sont
+        les racines de \(f\) ; graphiquement, ce sont les abscisses des points d'intersection de la parabole avec
+        l'axe des abscisses.
+</li>
+</ul>
+</section></template>
+<template data-extrait="def:discriminant"><section class="encadre definition" id="def:discriminant"><h3>Définition 7 <span>(discriminant)</span></h3>
+
+Le <strong>discriminant</strong> de \(f\) (ou de l'équation \(ax^2+bx+c=0\)) est le réel
+<div class="formule">\[\Delta=b^2-4ac.\]</div>
+</section></template>
+<template data-extrait="th:resolution"><section class="encadre theoreme" id="th:resolution"><h3>Théorème 9 <span>(résolution de l'équation du second degré)</span></h3>
+
+<ul class="">
+<li> Si \(\Delta&gt;0\), l'équation \(ax^2+bx+c=0\) a <strong>deux solutions</strong> distinctes :
+        <div class="formule">\[x_1=\frac{-b-\sqrt{\Delta}}{2a} \qquad\text{et}\qquad x_2=\frac{-b+\sqrt{\Delta}}{2a}.\]</div>
+  </li>
+<li> Si \(\Delta=0\), elle a <strong>une seule solution</strong> : \(x_0=-\dfrac{b}{2a}\) (on dit que c'est une
+        <strong>racine double</strong>).
+  </li>
+<li> Si \(\Delta&lt;0\), elle n'a <strong>aucune solution</strong> réelle.
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex:resolution"><section class="encadre exemple" id="ex:resolution"><h3>Exemple 6 : résoudre trois équations</h3>
+
+Résoudre dans \(\R\) :   (E\(_1\)) \(2x^2-4x-6=0\) ;   (E\(_2\)) \(4x^2-12x+9=0\) ;   (E\(_3\)) \(x^2+x+1=0\).
+</section></template>
+<template data-extrait="redaction-32"><section class="encadre redaction" id="redaction-32"><h3>Rédaction</h3>
+
+<strong>(E\(_1\)).</strong>  \(a=2\), \(b=-4\), \(c=-6\).   \(\Delta=(-4)^2-4\times2\times(-6)=16+48=64&gt;0\) : deux solutions,
+<div class="formule">\[x_1=\frac{4-\sqrt{64}}{2\times2}=\frac{4-8}{4}=-1 \qquad\text{et}\qquad x_2=\frac{4+8}{4}=3. \qquad
+   \mathscr{S}=\{-1\pv 3\}.\]</div>
+
+<strong>(E\(_2\)).</strong>  \(\Delta=(-12)^2-4\times4\times9=144-144=0\) : une seule solution, \(x_0=-\dfrac{-12}{2\times4}=\dfrac{3}{2}\).
+  \(\mathscr{S}=\left\{\dfrac32\right\}\).
+
+<strong>(E\(_3\)).</strong>  \(\Delta=1^2-4\times1\times1=-3&lt;0\) : aucune solution.   \(\mathscr{S}=\varnothing\).
+</section></template>
+<template data-extrait="th:factorisation"><section class="encadre theoreme" id="th:factorisation"><h3>Théorème 10 <span>(forme factorisée)</span></h3>
+
+<ul class="">
+<li> Si \(\Delta&gt;0\), pour tout réel \(x\) :   \(f(x)=a(x-x_1)(x-x_2)\),   où \(x_1\) et \(x_2\) sont les racines de \(f\).
+  </li>
+<li> Si \(\Delta=0\), pour tout réel \(x\) :   \(f(x)=a(x-x_0)^2\),   où \(x_0\) est la racine double.
+  </li>
+<li> Si \(\Delta&lt;0\), \(f(x)\) ne peut pas s'écrire comme un produit de deux facteurs du premier degré.
+</li>
+</ul>
+</section></template>
+<template data-extrait="prop:signefact"><section class="encadre proposition" id="prop:signefact"><h3>Proposition 13 <span>(signe d'une forme factorisée)</span></h3>
+
+Soient \(x_1&lt;x_2\) et \(f(x)=a(x-x_1)(x-x_2)\). Alors \(f(x)\) est <strong>du signe de \(a\)</strong> à l'extérieur de l'intervalle
+\(\Intff{x_1}{x_2}\), <strong>du signe contraire</strong> à l'intérieur, et nul en \(x_1\) et \(x_2\).
+<div class="centre">
+<figure class="figure-source"><img src="figures/cours-09.svg" width="608" height="70" alt="Signe de f : signe de a à l’extérieur des racines, signe contraire entre les racines, zéro aux racines." loading="lazy"></figure>
+</div>
+</section></template>
+<template data-extrait="methode-48"><section class="encadre methode" id="methode-48"><h3>Méthode : résoudre une inéquation du second degré</h3>
+<ol class="">
+<li> On <strong>vide un membre</strong> (on soustrait aux deux membres ce qu'il contient) pour se ramener à
+        \(f(x)&gt;0\), \(f(x)\geqslant0\), \(f(x)&lt;0\) ou \(f(x)\leqslant0\).
+  </li>
+<li> On cherche les racines de \(f\) (factorisation directe ou discriminant).
+  </li>
+<li> On dresse le tableau de signes de \(f(x)\) (théorème <a href="#th:signe">14</a>), puis on lit l'ensemble des solutions,
+        en faisant attention aux crochets (racines comprises ou non).
+</li>
+</ol>
+</section></template>
+<template data-extrait="ex:inequation"><section class="encadre exemple" id="ex:inequation"><h3>Exemple 8 : inéquations</h3>
+
+Résoudre dans \(\R\) :   (I\(_1\)) \(-x^2+6x\geqslant5\)   et   (I\(_2\)) \(x^2+x+1&gt;0\).
+</section></template>
+<template data-extrait="redaction-50"><section class="encadre redaction" id="redaction-50"><h3>Rédaction</h3>
+
+<strong>(I\(_1\)).</strong>  On soustrait \(5\) aux deux membres : (I\(_1\)) \(\iff -x^2+6x-5\geqslant0\). On note \(h(x)=-x^2+6x-5\).
+\(h(1)=-1+6-5=0\) : \(1\) est une racine évidente ; le produit des racines vaut \(\dfrac{c}{a}=\dfrac{-5}{-1}=5\), donc
+l'autre racine est \(5\). Comme \(a=-1&lt;0\), \(h(x)\) est négatif à l'extérieur des racines et positif entre elles :
+<div class="centre">
+<figure class="figure-source"><img src="figures/cours-17.svg" width="396" height="66" alt="Signe de h : négatif avant 1, positif entre 1 et 5, négatif après 5, nul en 1 et 5." loading="lazy"></figure>
+</div>
+\(\mathscr{S}=\Intff{1}{5}\) (les racines sont comprises, car l'inégalité est large). Voir la figure <a href="#fig:h">3</a>.
+
+<strong>(I\(_2\)).</strong>  \(\Delta=1-4=-3&lt;0\) et \(a=1&gt;0\) : \(x^2+x+1\) est strictement positif pour tout réel \(x\).   \(\mathscr{S}=\R\).
+</section></template>
+<template data-extrait="lire-ordonnee"><section class="encadre methode" id="lire-ordonnee"><h3>Lire l’ordonnée à l’origine</h3><div class="formule">\[f(x)=\underbrace{2x^2-4x-6}_{\text{développée}}=\underbrace{2(x-1)^2-8}_{\text{canonique}}
+       =\underbrace{2(x+1)(x-3)}_{\text{factorisée}}.\]</div><ul><li> <strong>Forme développée</strong> : pour calculer \(f(0)=c\), et pour les équations \(f(x)=c\) :
+        \(f(x)=-6\iff2x^2-4x=0\iff2x(x-2)=0\iff x=0\) ou \(x=2\).
+  </li></ul></section></template>
+<script>
+const cours = 'Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html';
+const sortie = document.querySelector('#extraits-cours');
+const synthese = document.querySelector('#synthese');
+const selection = new Set((new URLSearchParams(location.search).get('extraits') ?? '').split(','));
+const extraits = [...document.querySelectorAll('template[data-extrait]')].filter(template => selection.has(template.dataset.extrait));
+
+async function lireCours() {
+  if (location.protocol === 'file:' || !extraits.length) return null;
+  try {
+    const reponse = await fetch(cours);
+    if (!reponse.ok) return null;
+    return new DOMParser().parseFromString(await reponse.text(), 'text/html');
+  } catch {
+    return null;
+  }
+}
+function passageActuel(documentCours, id) {
+  if (!documentCours) return null;
+  if (id === 'lire-ordonnee') {
+    const methode = documentCours.getElementById('methode-51');
+    const formule = methode?.querySelector('.formule');
+    const ligne = [...(methode?.querySelectorAll('li') ?? [])].find(li => li.querySelector('strong')?.textContent === 'Forme développée');
+    if (!formule || !ligne) return null;
+    const extrait = document.createElement('section');
+    extrait.id = id;
+    extrait.className = 'encadre methode';
+    const titre = document.createElement('h3');
+    titre.textContent = 'Lire l’ordonnée à l’origine';
+    const liste = document.createElement('ul');
+    liste.append(ligne.cloneNode(true));
+    extrait.append(titre, formule.cloneNode(true), liste);
+    return extrait;
+  }
+  const element = documentCours.getElementById(id);
+  return (id.startsWith('fig:') ? element?.closest('figure') : element)?.cloneNode(true) ?? null;
+}
+async function afficherCours() {
+  if (!extraits.length) {
+    synthese.textContent = 'Valide une série dans le QCM pour ouvrir le cours de révision correspondant.';
+    return;
+  }
+  const documentCours = await lireCours();
+  for (const extrait of extraits) {
+    sortie.append(passageActuel(documentCours, extrait.dataset.extrait) ?? extrait.content.cloneNode(true));
+  }
+  const ancres = new Set([...sortie.querySelectorAll('[id]')].map(element => element.id));
+  for (const lien of sortie.querySelectorAll('a[href^="#"]')) {
+    if (!ancres.has(decodeURIComponent(lien.hash.slice(1)))) lien.href = cours + lien.hash;
+  }
+  synthese.textContent = 'Passages du cours sélectionnés d’après tes réponses au QCM.';
+  await MathJax.startup.promise;
+  await MathJax.typesetPromise([sortie]);
+}
+addEventListener('DOMContentLoaded', afficherCours);
+</script>
+</body></html>

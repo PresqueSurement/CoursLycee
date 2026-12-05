@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 9 – Suites (partie 2) · Cours</title>
+<style>
+.math-display,.tableau,pre { overflow-x:auto; }
+table { border-collapse:collapse; margin:.6rem auto; }
+td,th { border:1px solid currentColor; padding:.25rem .55rem; text-align:center; }
+pre { padding:.65rem; border:1px solid var(--ligne,#a7aab2); border-radius:.4rem; }
+figcaption { font-size:.9em; }
+[data-page="cours"] .bandeau .titre-chapitre img { background:#204a83; }
+[data-page="exercices"] .bandeau .titre-chapitre img { background:#204a83; }
+[data-page="exercices"] .sommaire li:nth-child(2) { --accent:#13676a; }
+[data-page="exercices"] .sommaire li:nth-child(3) { --accent:var(--orange); }
+[data-page="exercices"] .sommaire li:nth-child(4) { --accent:#65478a; }
+.titre-chapitre { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+.bandeau .titre-chapitre img { width:160px; max-width:100%; border-radius:.25rem; }
+.figure { max-width:min(var(--figure-width),100%); }
+figure img { max-width:100%; height:auto; }
+.reponse:target,.exercice:target { outline:2px solid currentColor; outline-offset:.2rem; }
+ol[type="a"] { list-style-type:lower-alpha; }
+</style>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"N": "\\mathbb{N}", "R": "\\mathbb{R}", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "Intoo": ["\\left]#1\\pv #2\\right[", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2]}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre-chapitre"><div><p class="niveau">Première spécialité · Chapitre 9 · <strong>Cours</strong></p><h1>Suites (partie 2)</h1></div><img src="figures/cours-00.svg" width="171" alt="Deux lignes de termes reliés par des flèches +r et ×q"></div>
+<nav class="actions" aria-label="Liens du chapitre">
+<a class="lien-cours" href="Chapitre%209%20-%20Suites%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <span aria-hidden="true">↗</span></a>
+<a class="pdf" href="cours_suites_2.pdf">PDF original</a>
+<button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+</nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><span>Sommaire</span></summary><ol><li><a href="#arithmetiques"><span class="sommaire-numero">1</span><span>Suites arithmétiques</span></a></li><li><a href="#geometriques"><span class="sommaire-numero">2</span><span>Suites géométriques</span></a></li><li><a href="#sommes"><span class="sommaire-numero">3</span><span>Sommes de termes</span></a></li><li><a href="#memo"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol></details></nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique : Le petit Gauss</h3><figure id="fig:gauss"><img src="figures/cours-01.svg" width="203" alt="Les paires 1 et 100, 2 et 99, 3 et 98 ont pour somme 101"><figcaption><strong>Figure 1</strong> : \(50\) paires de somme \(101\).</figcaption></figure>
+<p>Vers 1786, à Brunswick, un maître d'école demande à ses élèves d'additionner les nombres de \(1\) à \(100\), pour avoir la paix. Le jeune Carl Friedrich <strong>Gauss</strong>, neuf ans, rend sa réponse au bout de quelques instants : \(5\,050\). Il a regroupé les nombres par paires, \(1+100\), \(2+99\), \(3+98\)… : \(50\) paires valant chacune \(101\). L'anecdote est peut-être embellie, mais l'idée est celle de la proposition <a href="#prop:entiers">11</a>. Bien avant lui, au <span>xiv</span><sup>e</sup> siècle, Nicole <strong>Oresme</strong> calculait déjà des sommes de termes de suites géométriques.</p>
+<p>Source : Wikipédia, article « Carl Friedrich Gauss  ».</p></section>
+<section class="encadre vert" id="tcolorbox-1"><h3>Objectifs du chapitre</h3><ul><li><p>Reconnaître arithmétique, géométrique.</p></li><li><p>Calculer le terme général.</p></li><li><p>Étudier le sens de variation.</p></li></ul>
+<ul><li><p>Modéliser une évolution.</p></li><li><p>Calculer une somme de termes consécutifs.</p></li><li><p>Seuils et sommes en Python.</p></li></ul></section>
+<p><strong>Rappels.</strong> Chapitre 7 : relation de récurrence (définition 5), sens de variation (définition 6), nuage de points sur la courbe de \(f\) si \(u_n=f(n)\) (proposition 4). Puissances (2de) : pour tout réel \(a\) et tous entiers naturels \(n\) et \(p\), \(a^n\times a^p=a^{n+p}\) et \(a^0=1\). Augmenter de \(t\,\%\), c'est multiplier par \(1+t/100\) ; diminuer de \(t\,\%\), c'est multiplier par \(1-t/100\).</p>
+<section class="partie partie-1 arithmetiques"><h2 id="arithmetiques"><span>1</span> Suites arithmétiques</h2>
+<section class="encadre definition" id="def:arithmetique"><h3>Définition 1 <span>(suite arithmétique)</span></h3><p>Une suite \((u_n)\) est <strong>arithmétique</strong> s'il existe un réel \(r\) tel que, pour tout entier naturel \(n\),</p>
+<div class="math-display">\[u_{n+1}=u_n+r.\]</div>
+<p>Le réel \(r\) s'appelle la <strong>raison</strong> de la suite. On passe d'un terme au suivant en <strong>ajoutant</strong> toujours le même nombre \(r\).</p></section>
+<section class="encadre exemple" id="ex:arith"><h3>Exemple 1 : des termes de proche en proche</h3><p>La suite \((u_n)\) définie par \(u_0=4\) et \(u_{n+1}=u_n-1{,}5\) est arithmétique de raison \(r=-1{,}5\) :</p>
+<figure id="illustration-2"><img src="figures/cours-02.svg" width="451" alt="Cinq termes consécutifs de la suite arithmétique"></figure></section>
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3><p>Une suite arithmétique modélise une <strong>évolution à accroissements constants</strong> : une quantité qui augmente (ou diminue) chaque année, chaque mois, chaque étape… de la même valeur \(r\) (voir activité 1).</p></section>
+<section class="encadre methode" id="methode-1"><h3>Méthode : reconnaître une suite arithmétique</h3><p>On calcule \(u_{n+1}-u_n\) pour tout entier naturel \(n\) :</p>
+<ul><li><p>si on trouve un nombre \(r\) qui <strong>ne dépend pas de \(n\)</strong>, la suite est arithmétique de raison \(r\) ;</p></li><li><p>pour montrer qu'elle <strong>n'est pas</strong> arithmétique, un contre-exemple suffit : \(u_1-u_0\neq u_2-u_1\).</p></li></ul></section>
+<section class="encadre exemple" id="ex:reconnaitre-arith"><h3>Exemple 2 : arithmétique ou non ?</h3><p>Pour tout entier naturel \(n\), \(u_n=3n-2\) et \(v_n=n^2\).</p></section>
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3><p><strong>Suite \((u_n)\).</strong> Pour tout entier naturel \(n\), \(u_{n+1}-u_n=3(n+1)-2-(3n-2)=3n+3-2-3n+2=3\). Ce nombre ne dépend pas de \(n\) : la suite \((u_n)\) est arithmétique de raison \(3\), de premier terme \(u_0=-2\).</p>
+<p><strong>Suite \((v_n)\).</strong> \(v_0=0\), \(v_1=1\), \(v_2=4\), donc \(v_1-v_0=1\) et \(v_2-v_1=3\). Ces différences ne sont pas égales : ce contre-exemple suffit pour montrer que la suite \((v_n)\) n'est pas arithmétique.</p></section>
+<section class="encadre proposition" id="prop:terme-arith"><h3>Proposition 2 <span>(terme général)</span></h3><p>Une suite \((u_n)\) est arithmétique de raison \(r\) si et seulement si, pour tout entier naturel \(n\),</p>
+<div class="math-display">\[u_n=u_0+nr.\]</div></section>
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3><ul><li><p>Supposons \((u_n)\) arithmétique de raison \(r\). On pose, pour tout entier naturel \(n\), \(v_n=u_n-nr\). Alors</p>
+<div class="math-display">\[v_{n+1}=u_{n+1}-(n+1)r=u_n+r-nr-r=u_n-nr=v_n.\]</div>
+<p>La suite \((v_n)\) est donc constante : pour tout \(n\), \(v_n=v_0=u_0\), c'est-à-dire \(u_n-nr=u_0\), d'où \(u_n=u_0+nr\).</p></li><li><p>Réciproquement, si \(u_n=u_0+nr\) pour tout \(n\), alors \(u_{n+1}-u_n=u_0+(n+1)r-(u_0+nr)=r\) : la suite est arithmétique de raison \(r\).</p></li></ul></section>
+<section class="encadre proposition" id="prop:up-arith"><h3>Proposition 3 <span>(à partir d'un autre terme)</span></h3><p>Si \((u_n)\) est arithmétique de raison \(r\), alors, pour tous entiers naturels \(n\) et \(p\),</p>
+<div class="math-display">\[u_n=u_p+(n-p)r.\]</div></section>
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3><p>D'après la proposition <a href="#prop:terme-arith">2</a>, \(u_n-u_p=u_0+nr-(u_0+pr)=(n-p)r\).</p></section>
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3><p>Si la suite commence à \(u_1\), la proposition <a href="#prop:up-arith">3</a> avec \(p=1\) donne \(u_n=u_1+(n-1)r\). Pour aller de \(u_p\) à \(u_n\), on ajoute \(n-p\) fois la raison.</p></section>
+<section class="encadre exemple" id="ex:terme-arith"><h3>Exemple 3 : utiliser le terme général</h3><ul><li><p>\((u_n)\) est arithmétique de raison \(4\) et \(u_5=-11\). Alors \(u_{20}=u_5+(20-5)\times4=-11+60=49\) et \(u_0=u_5-5\times4=-31\).</p></li><li><p>\((w_n)\) est arithmétique, \(w_3=3\) et \(w_9=15\). Alors \(w_9=w_3+6r\), donc \(15=3+6r\) et \(r=2\).</p></li></ul></section>
+<section class="encadre proposition" id="prop:affine"><h3>Proposition 4 <span>(lien avec les fonctions affines)</span></h3><p>Si \((u_n)\) est arithmétique de raison \(r\), les points de son nuage sont <strong>alignés</strong> sur la droite d'équation</p>
+<div class="math-display">\[y=rx+u_0.\]</div>
+<p>On dit que la suite a une <strong>croissance linéaire</strong>.</p>
+<p><strong>Exemple.</strong> Léa a \(12\) € dans sa tirelire et y ajoute \(5\) € chaque semaine. Au bout de \(n\) semaines, elle a \(t_n=12+5n\) euros : la suite \((t_n)\) est arithmétique de raison \(5\) et les points de son nuage sont sur la droite d'équation \(y=5x+12\) (figure <a href="#fig:tirelire">2</a>).</p>
+<figure id="fig:tirelire"><img src="figures/cours-03.svg" width="268" alt="Nuage aligné sur la droite y = 5x + 12"><figcaption><strong>Figure 2</strong> : Le nuage de \((t_n)\) est sur une droite.</figcaption></figure></section>
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3><p>Pour tout entier naturel \(n\), \(u_n=u_0+nr=f(n)\) avec \(f(x)=rx+u_0\) (proposition <a href="#prop:terme-arith">2</a>). D'après la proposition 4 du chapitre 7, les points du nuage sont sur la courbe de la fonction affine \(f\), qui est la droite d'équation \(y=rx+u_0\).</p></section>
+<section class="encadre proposition" id="prop:var-arith"><h3>Proposition 5 <span>(sens de variation)</span></h3><p>Soit \((u_n)\) une suite arithmétique de raison \(r\).</p>
+<ul><li><p>Si \(r&gt;0\), la suite \((u_n)\) est strictement croissante.</p></li><li><p>Si \(r&lt;0\), la suite \((u_n)\) est strictement décroissante.</p></li><li><p>Si \(r=0\), la suite \((u_n)\) est constante.</p></li></ul></section>
+<section class="encadre preuvep" id="preuvep-4"><h3>Preuve</h3><p>Pour tout entier naturel \(n\), \(u_{n+1}-u_n=r\) : la différence a le signe de \(r\) (définition 6 du chapitre 7).</p></section>
+<section class="encadre exemple" id="ex:var-arith"><h3>Exemple 4 : sens de variation</h3><p>La suite \((t_n)\) de Léa est strictement croissante (raison \(5&gt;0\)) ; la suite \((u_n)\) de l'exemple <a href="#ex:arith">1</a> est strictement décroissante (raison \(-1{,}5&lt;0\)).</p></section>
+
+<section class="entrainement-cours" id="entrainement-arithmetiques" aria-labelledby="entrainement-arithmetiques-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-arithmetiques-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans une suite arithmétique, la différence de deux termes successifs est constante.</legend>
+      <label><input type="radio" name="entrainement-arithmetiques-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans une suite arithmétique, la différence de deux termes successifs est constante.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Une suite arithmétique a \(u_0=3\) et pour raison \(2\). Que vaut \(u_3\) ?</legend>
+      <label><input type="radio" name="entrainement-arithmetiques-2" value="0" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-2" value="1" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-2" value="2" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-2" value="3" required> <span>\(9\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ajoute trois fois la raison au terme de rang zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le passage d’un terme au suivant dans une suite arithmétique se fait en multipliant par la raison.</legend>
+      <label><input type="radio" name="entrainement-arithmetiques-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Dans une suite arithmétique, on ajoute la raison.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Une suite arithmétique a \(u_0=5\) et pour raison \(2\). Que vaut \(u_3\) ?</legend>
+      <label><input type="radio" name="entrainement-arithmetiques-4" value="0" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-4" value="1" required> <span>\(11\)</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-4" value="2" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-4" value="3" required> <span>\(10\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ajoute trois fois la raison au terme de rang zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une raison négative donne une suite arithmétique décroissante.</legend>
+      <label><input type="radio" name="entrainement-arithmetiques-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-arithmetiques-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une raison négative donne une suite arithmétique décroissante.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-2 geometriques"><h2 id="geometriques"><span>2</span> Suites géométriques</h2>
+<section class="encadre definition" id="def:geometrique"><h3>Définition 6 <span>(suite géométrique)</span></h3><p>Une suite \((u_n)\) est <strong>géométrique</strong> s'il existe un réel \(q\) tel que, pour tout entier naturel \(n\),</p>
+<div class="math-display">\[u_{n+1}=q\times u_n.\]</div>
+<p>Le réel \(q\) s'appelle la <strong>raison</strong> de la suite. On passe d'un terme au suivant en <strong>multipliant</strong> toujours par le même nombre \(q\).</p></section>
+<section class="encadre exemple" id="ex:geo"><h3>Exemple 5 : des termes de proche en proche</h3><p>La suite \((u_n)\) définie par \(u_0=2\) et \(u_{n+1}=1{,}5\,u_n\) est géométrique de raison \(q=1{,}5\) :</p>
+<figure id="illustration-4"><img src="figures/cours-04.svg" width="468" alt="Cinq termes consécutifs de la suite géométrique"></figure></section>
+<section class="encadre methode" id="methode-2"><h3>Méthode : modéliser une évolution à taux constant</h3><p>Une quantité qui augmente de \(t\,\%\) à chaque étape est multipliée à chaque étape par \(1+\dfrac{t}{100}\) : elle est modélisée par une suite géométrique de raison \(q=1+\dfrac{t}{100}\). Si elle diminue de \(t\,\%\), la raison est \(q=1-\dfrac{t}{100}\) (voir activité 2).</p>
+<ul><li><p>Un capital de \(2\,000\) € est placé à \(3\,\%\) par an. Le capital \(c_n\) au bout de \(n\) années vérifie \(c_0=2\,000\) et \(c_{n+1}=1{,}03\,c_n\) : la suite \((c_n)\) est géométrique de raison \(1{,}03\).</p></li><li><p>Une voiture perd \(15\,\%\) de sa valeur chaque année : sa valeur est multipliée chaque année par \(1-0{,}15=0{,}85\).</p></li></ul>
+<p>Voir l'exercice 17.</p></section>
+<section class="encadre attention" id="attention-1"><h3>Attention : la raison n'est pas le taux</h3><p>Une baisse de \(15\,\%\) correspond à la raison \(q=0{,}85\), et non à \(-0{,}15\) ni à \(0{,}15\). Une hausse de \(3\,\%\) correspond à \(q=1{,}03\), et non à \(0{,}03\).</p></section>
+<section class="encadre methode" id="methode-3"><h3>Méthode : reconnaître une suite géométrique</h3><ul><li><p>On exprime \(u_{n+1}\) en fonction de \(u_n\) : si \(u_{n+1}=q\times u_n\) avec un nombre \(q\) qui <strong>ne dépend pas de \(n\)</strong>, la suite est géométrique de raison \(q\). Si les termes ne sont pas nuls, cela revient à montrer que le quotient \(\dfrac{u_{n+1}}{u_n}\) est constant.</p></li><li><p>Pour montrer qu'une suite <strong>n'est pas</strong> géométrique, un contre-exemple suffit : \(\dfrac{u_1}{u_0}\neq\dfrac{u_2}{u_1}\).</p></li></ul></section>
+<section class="encadre exemple" id="ex:reconnaitre-geo"><h3>Exemple 6 : géométrique ou non ?</h3><p>Pour tout entier naturel \(n\), \(w_n=3\times2^n\) et \(z_n=n^2+1\).</p></section>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3><p><strong>Suite \((w_n)\).</strong> Pour tout entier naturel \(n\), \(w_{n+1}=3\times2^{n+1}=2\times\big(3\times2^n\big)=2\,w_n\). La suite \((w_n)\) est géométrique de raison \(2\), de premier terme \(w_0=3\).</p>
+<p><strong>Suite \((z_n)\).</strong> \(z_0=1\), \(z_1=2\), \(z_2=5\), donc \(\dfrac{z_1}{z_0}=2\) et \(\dfrac{z_2}{z_1}=2{,}5\). Ces quotients ne sont pas égaux : ce contre-exemple suffit pour montrer que la suite \((z_n)\) n'est pas géométrique.</p></section>
+<section class="encadre proposition" id="prop:terme-geo"><h3>Proposition 7 <span>(terme général)</span></h3><p>Une suite \((u_n)\) est géométrique de raison \(q\) si et seulement si, pour tout entier naturel \(n\),</p>
+<div class="math-display">\[u_n=u_0\times q^n.\]</div></section>
+<section class="encadre preuvep" id="preuvep-5"><h3>Preuve</h3><ul><li><p>Supposons \((u_n)\) géométrique de raison \(q\). Si \(q=0\), tous les termes sont nuls à partir de \(u_1\), comme \(q^n\) pour \(n\geqslant1\), et \(u_0=u_0\times q^0\) : la formule est vraie. Sinon, on pose, pour tout entier naturel \(n\), \(v_n=\dfrac{u_n}{q^n}\). Alors</p>
+<div class="math-display">\[v_{n+1}=\frac{u_{n+1}}{q^{n+1}}=\frac{q\times u_n}{q\times q^n}=\frac{u_n}{q^n}=v_n.\]</div>
+<p>La suite \((v_n)\) est donc constante : pour tout \(n\), \(v_n=v_0=u_0\), c'est-à-dire \(u_n=u_0\times q^n\).</p></li><li><p>Réciproquement, si \(u_n=u_0\times q^n\) pour tout \(n\), alors \(u_{n+1}=u_0\times q^{n+1}=q\times\big(u_0\times
+        q^n\big)=q\times u_n\) : la suite est géométrique de raison \(q\).</p></li></ul></section>
+<section class="encadre proposition" id="prop:up-geo"><h3>Proposition 8 <span>(à partir d'un autre terme)</span></h3><p>Si \((u_n)\) est géométrique de raison \(q\), alors, pour tous entiers naturels \(n\) et \(p\) tels que \(n\geqslant p\),</p>
+<div class="math-display">\[u_n=u_p\times q^{n-p}.\]</div></section>
+<section class="encadre preuvep" id="preuvep-6"><h3>Preuve</h3><p>D'après la proposition <a href="#prop:terme-geo">7</a>, \(u_n=u_0\times q^{n}=u_0\times q^{p}\times q^{n-p}=u_p\times q^{n-p}\).</p></section>
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3><p>Si la suite commence à \(u_1\), on obtient \(u_n=u_1\times q^{n-1}\). Pour aller de \(u_p\) à \(u_n\), on multiplie \(n-p\) fois par la raison. Le capital de la méthode ci-dessus vaut \(c_n=2\,000\times1{,}03^n\) ; au bout de dix ans, \(c_{10}=2\,000\times1{,}03^{10}\approx2\,687{,}83\)\Euro.</p></section>
+<section class="encadre exemple" id="ex:terme-geo"><h3>Exemple 7 : utiliser le terme général</h3><ul><li><p>\((u_n)\) est géométrique de raison \(2\) et \(u_4=0{,}1\). Alors \(u_9=u_4\times2^{5}=0{,}1\times32=3{,}2\).</p></li><li><p>\((w_n)\) est géométrique, \(w_2=12\) et \(w_4=108\). Alors \(w_4=w_2\times q^2\), donc \(q^2=\dfrac{108}{12}=9\) : \(q=3\) ou \(q=-3\). Les deux sont possibles ! Il faut une autre information (par exemple, des termes tous positifs) pour conclure.</p></li></ul></section>
+<section class="encadre proposition" id="prop:var-geo"><h3>Proposition 9 <span>(sens de variation)</span></h3><p>Soit \((u_n)\) une suite géométrique de raison \(q\) non nulle, de premier terme \(u_0\) non nul.</p>
+<div class="tableau"><table><tbody><tr><td></td><td>\(u_0&gt;0\)</td><td>\(u_0&lt;0\)</td></tr><tr><td>\(q&lt;0\)</td><td colspan="2">\((u_n)\) n'est pas monotone</td></tr><tr><td>\(0&lt;q&lt;1\)</td><td>strictement décroissante</td><td>strictement croissante</td></tr><tr><td>\(q=1\)</td><td colspan="2">constante</td></tr><tr><td>\(q&gt;1\)</td><td>strictement croissante</td><td>strictement décroissante</td></tr></tbody></table></div></section>
+<section class="encadre preuvep" id="preuvep-7"><h3>Preuve</h3><ul><li><p>Pour tout entier naturel \(n\), \(u_{n+1}-u_n=u_0\,q^{n+1}-u_0\,q^n=u_0\,q^n(q-1)\).</p></li><li><p>Si \(q&gt;0\), alors \(q^n&gt;0\) : la différence a le signe de \(u_0(q-1)\). Par exemple, si \(u_0&gt;0\) et \(q&gt;1\), elle est strictement positive et la suite est strictement croissante ; si \(q=1\), elle est nulle. Les autres cases se traitent de la même façon (règle des signes).</p></li><li><p>Si \(q&lt;0\), alors \(u_1=u_0\,q\) est du signe contraire de \(u_0\), et \(u_2=u_0\,q^2\) est du signe de \(u_0\) (car \(q^2&gt;0\)). Si \(u_0&gt;0\), on a \(u_1&lt;0&lt;u_0\) et \(u_2&gt;0&gt;u_1\) : la suite n'est ni croissante, ni décroissante. De même si \(u_0&lt;0\).</p></li></ul></section>
+<section class="encadre exemple" id="ex:var-geo"><h3>Exemple 8 : sens de variation</h3><ul><li><p>\(a_n=0{,}5\times2^n\) : \(q=2&gt;1\) et \(a_0=0{,}5&gt;0\), donc \((a_n)\) est strictement croissante.</p></li><li><p>\(b_n=8\times0{,}5^n\) : \(0&lt;q&lt;1\) et \(b_0=8&gt;0\), donc \((b_n)\) est strictement décroissante.</p></li><li><p>\(c_n=-3\times2^n\) : \(q=2&gt;1\) et \(c_0=-3&lt;0\), donc \((c_n)\) est strictement décroissante.</p></li><li><p>\(d_n=(-3)^n\) : \(q=-3&lt;0\), donc \((d_n)\) n'est pas monotone (\(1\) ; \(-3\) ; \(9\) ; \(-27\)…).</p></li></ul>
+<figure id="fig:geo"><img src="figures/cours-05.svg" width="229" alt="Nuages de points des trois suites géométriques"><figcaption><strong>Figure 3</strong> : Les nuages de \((a_n)\) et \((b_n)\) (point commun \((2\pv2)\)).</figcaption></figure></section>
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3><ul><li><p>Une suite géométrique de raison \(q&gt;1\) et de premier terme positif a une <strong>croissance exponentielle</strong> : les termes augmentent de plus en plus vite (figure <a href="#fig:geo">3</a>), alors qu'une suite arithmétique augmente toujours de la même quantité. On fera le lien avec la fonction exponentielle au chapitre 10.</p></li><li><p>Avec une calculatrice : \(1{,}5^{10}\approx57{,}7\), \(1{,}5^{20}\approx3\,325\), \(1{,}5^{30}\approx191\,751\) ; et \(0{,}5^{10}\approx0{,}000\,98\), \(0{,}5^{20}\approx0{,}000\,000\,95\). On conjecture que \(q^n\) a pour limite \(+\infty\) si \(q&gt;1\), et \(0\) si \(0&lt;q&lt;1\) (chapitre 7, partie 4).</p></li></ul></section>
+<section class="encadre methode" id="methode-4"><h3>Méthode : algorithme de seuil en Python</h3><pre><code>c = 2000
+n = 0
+while c &lt;= 3000:
+    c = 1.03 * c
+    n = n + 1
+print(n, 2026 + n)</code></pre>
+<p>Le capital de \(2\,000\) € est placé en 2026 à \(3\,\%\) par an. En quelle année dépassera-t-il \(3\,000\) € ?</p>
+<p>Tant que <code>c</code> ne dépasse pas \(3\,000\), on multiplie par la raison et on augmente <code>n</code> de \(1\). Le programme affiche <code>14 2040</code> : le capital dépasse \(3\,000\) € pour la première fois en 2040 (\(c_{14}\approx3\,025{,}18\)\Euro).</p></section>
+
+<section class="entrainement-cours" id="entrainement-geometriques" aria-labelledby="entrainement-geometriques-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-geometriques-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans une suite géométrique, on multiplie le terme précédent par une constante.</legend>
+      <label><input type="radio" name="entrainement-geometriques-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-geometriques-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans une suite géométrique, on multiplie le terme précédent par une constante.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Une suite géométrique vérifie \(u_0=3\) et \(q=2\). Que vaut \(u_3\) ?</legend>
+      <label><input type="radio" name="entrainement-geometriques-2" value="0" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-geometriques-2" value="1" required> <span>\(12\)</span></label>
+      <label><input type="radio" name="entrainement-geometriques-2" value="2" required> <span>\(24\)</span></label>
+      <label><input type="radio" name="entrainement-geometriques-2" value="3" required> <span>\(18\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le terme initial par \(2^3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour une suite géométrique, \(u_n=u_0+nq\).</legend>
+      <label><input type="radio" name="entrainement-geometriques-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-geometriques-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Dans une suite géométrique, on a \(u_n=u_0q^n\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Une suite géométrique vérifie \(u_0=4\) et \(q=2\). Que vaut \(u_3\) ?</legend>
+      <label><input type="radio" name="entrainement-geometriques-4" value="0" required> <span>\(32\)</span></label>
+      <label><input type="radio" name="entrainement-geometriques-4" value="1" required> <span>\(24\)</span></label>
+      <label><input type="radio" name="entrainement-geometriques-4" value="2" required> <span>\(10\)</span></label>
+      <label><input type="radio" name="entrainement-geometriques-4" value="3" required> <span>\(16\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le terme initial par \(2^3\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Avec un premier terme positif et une raison entre 0 et 1, la suite est décroissante.</legend>
+      <label><input type="radio" name="entrainement-geometriques-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-geometriques-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Avec un premier terme positif et une raison entre 0 et 1, la suite est décroissante.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-3 sommes"><h2 id="sommes"><span>3</span> Sommes de termes</h2>
+<section class="encadre definition" id="def:sigma"><h3>Définition 10 <span>(notation \(\Sigma\))</span></h3><p>Soit \((u_n)\) une suite et \(p\leqslant n\) deux entiers naturels. La somme des termes d'indices \(p\) à \(n\) se note</p>
+<div class="math-display">\[\sum_{k=p}^{n}u_k=u_p+u_{p+1}+\dots+u_n\qquad\text{(on lit «  somme pour $k$ allant de $p$ à $n$ de $u_k$  »).}\]</div>
+<ul><li><p>\(\Sigma\) est la lettre grecque sigma majuscule (le « S  » de « somme  »).</p></li><li><p>\(k\) est l'<strong>indice de sommation</strong> : il prend toutes les valeurs entières de \(p\) à \(n\). On peut le remplacer par une autre lettre : \(\displaystyle\sum_{k=p}^{n}u_k=\sum_{j=p}^{n}u_j\).</p></li><li><p>Cette somme compte \(n-p+1\) termes.</p></li></ul></section>
+<section class="encadre exemple" id="ex:sigma"><h3>Exemple 9 : lire et écrire avec \(\Sigma\)</h3><p>\(\displaystyle\sum_{k=1}^{4}k^2=1^2+2^2+3^2+4^2=30\)    ;    \(\displaystyle\sum_{k=0}^{n}q^k=1+q+q^2+\dots+q^n\)    ;    \(u_3+u_4+\dots+u_9=\displaystyle\sum_{k=3}^{9}u_k\) compte \(9-3+1=7\) termes.</p></section>
+<section class="encadre proposition" id="prop:entiers"><h3>Proposition 11 <span>(somme des premiers entiers)</span></h3><p>Pour tout entier naturel \(n\geqslant1\),</p>
+<div class="math-display">\[\sum_{k=1}^{n}k=1+2+\dots+n=\frac{n(n+1)}{2}.\]</div>
+<p><strong>Exemple.</strong> C'est le calcul du petit Gauss (voir activité 3) :</p>
+<div class="math-display">\[1+2+\dots+100=\frac{100\times101}{2}=5\,050.\]</div>
+<figure id="fig:escalier"><img src="figures/cours-06.svg" width="152" alt="Deux escaliers forment un rectangle"><figcaption><strong>Figure 4</strong> : Deux escaliers \(1+2+\dots+n\) forment un rectangle (ici \(n=5\)).</figcaption></figure></section>
+<section class="encadre preuvep" id="preuvep-8"><h3>Preuve</h3><p>On note \(S=1+2+\dots+n\) et on écrit cette somme dans les deux sens :</p>
+<div class="math-display">\[\begin{array}{rcccccccc}
+S  &amp;=&amp;1      &amp;+&amp;2      &amp;+&amp;\dots&amp;+&amp;n\\
+S  &amp;=&amp;n      &amp;+&amp;(n-1)  &amp;+&amp;\dots&amp;+&amp;1\\ \hline
+2S &amp;=&amp;(n+1)  &amp;+&amp;(n+1)  &amp;+&amp;\dots&amp;+&amp;(n+1)
+\end{array}\]</div>
+<p>En ajoutant membre à membre, on obtient \(n\) termes égaux à \(n+1\) : \(2S=n(n+1)\), donc \(S=\dfrac{n(n+1)}{2}\) (figure <a href="#fig:escalier">4</a>).</p></section>
+<section class="encadre proposition" id="prop:puissances"><h3>Proposition 12 <span>(somme des premières puissances)</span></h3><p>Pour tout réel \(q\neq1\) et tout entier naturel \(n\),</p>
+<div class="math-display">\[\sum_{k=0}^{n}q^k=1+q+q^2+\dots+q^n=\frac{1-q^{n+1}}{1-q}.\]</div></section>
+<section class="encadre preuvep" id="preuvep-9"><h3>Preuve</h3><p>On note \(S=1+q+q^2+\dots+q^n\). En multipliant par \(q\) : \(qS=q+q^2+\dots+q^n+q^{n+1}\). Dans la différence \(S-qS\), tous les termes se simplifient sauf \(1\) et \(q^{n+1}\) :</p>
+<div class="math-display">\[S-qS=1-q^{n+1},\qquad\text{donc}\qquad(1-q)\,S=1-q^{n+1}.\]</div>
+<p>Comme \(q\neq1\), \(1-q\neq0\) et on peut diviser par \(1-q\) : \(S=\dfrac{1-q^{n+1}}{1-q}\).</p></section>
+<section class="encadre exemple" id="ex:puissances"><h3>Exemple 10 : avec la proposition <a href="#prop:puissances">12</a></h3><p>\(1+2+2^2+\dots+2^{10}=\dfrac{1-2^{11}}{1-2}=\dfrac{1-2\,048}{-1}=2\,047\). Attention : cette somme compte \(11\) termes (de \(2^0\) à \(2^{10}\)), d'où l'exposant \(11\). Voir aussi l'échiquier de l'activité 3.</p></section>
+<section class="encadre attention" id="attention-2"><h3>Attention : compter les termes</h3><p>\(1+q+\dots+q^n\) compte \(n+1\) termes (de \(q^0\) à \(q^n\)), et l'exposant du numérateur est \(n+1\). La formule ne s'applique pas si \(q=1\) : dans ce cas, la somme vaut \(n+1\).</p></section>
+<section class="encadre proposition" id="prop:somme-arith"><h3>Proposition 13 <span>(somme de termes consécutifs d'une suite arithmétique)</span></h3><p>Si \((u_n)\) est arithmétique, alors, pour tous entiers naturels \(p\leqslant n\),</p>
+<div class="math-display">\[\sum_{k=p}^{n}u_k=u_p+u_{p+1}+\dots+u_n=(n-p+1)\times\frac{u_p+u_n}{2}.\]</div>
+<p>Autrement dit : <strong>nombre de termes</strong> \(\times\) \(\dfrac{\text{premier terme}+\text{dernier terme}}{2}\).</p></section>
+<section class="encadre preuvep" id="preuvep-10"><h3>Preuve</h3><p>On note \(r\) la raison et \(m=n-p\). D'après la proposition <a href="#prop:up-arith">3</a>, \(u_p=u_p+0\times r\), \(u_{p+1}=u_p+1\times r\), …, \(u_n=u_p+m\,r\). On regroupe les \(m+1\) termes \(u_p\) d'un côté et les multiples de \(r\) de l'autre :</p>
+<div class="math-display">\[\sum_{k=p}^{n}u_k=(m+1)\,u_p+r\,(1+2+\dots+m)=(m+1)\,u_p+r\,\frac{m(m+1)}{2}=\frac{m+1}{2}\,\big(2u_p+m\,r\big)\]</div>
+<p>(proposition <a href="#prop:entiers">11</a> ; si \(m=0\), la somme \(1+\dots+m\) est vide et vaut \(0\), et le résultat reste vrai). Or \(2u_p+m\,r=u_p+(u_p+m\,r)=u_p+u_n\) et \(m+1=n-p+1\) : d'où la formule.</p></section>
+<section class="encadre exemple" id="ex:somme-arith"><h3>Exemple 11 : somme arithmétique</h3><ul><li><p>\((u_n)\) est arithmétique de premier terme \(u_0=3\) et de raison \(4\) : \(u_n=3+4n\), donc \(u_{19}=79\). La somme \(\displaystyle S=\sum_{k=0}^{19}u_k\) compte \(20\) termes : \(S=20\times\dfrac{3+79}{2}=820\).</p></li><li><p>La suite \((w_n)\) de l'exemple <a href="#ex:terme-arith">3</a> vérifie \(w_3=3\) et \(w_9=15\) : \(\displaystyle\sum_{k=3}^{9}w_k=7\times\frac{3+15}{2}=63\).</p></li></ul></section>
+<section class="encadre proposition" id="prop:somme-geo"><h3>Proposition 14 <span>(somme de termes consécutifs d'une suite géométrique)</span></h3><p>Si \((u_n)\) est géométrique de raison \(q\neq1\), alors, pour tous entiers naturels \(p\leqslant n\),</p>
+<div class="math-display">\[\sum_{k=p}^{n}u_k=u_p+u_{p+1}+\dots+u_n=u_p\times\frac{1-q^{\,n-p+1}}{1-q}.\]</div>
+<p>Autrement dit : <strong>premier terme</strong> \(\times\) \(\dfrac{1-q^{\text{nombre de termes}}}{1-q}\).</p></section>
+<section class="encadre preuvep" id="preuvep-11"><h3>Preuve</h3><p>On note \(m=n-p\). D'après la proposition <a href="#prop:up-geo">8</a>, \(u_p=u_p\times q^0\), \(u_{p+1}=u_p\times q\), …, \(u_n=u_p\times q^m\). On met \(u_p\) en facteur et on applique la proposition <a href="#prop:puissances">12</a> :</p>
+<div class="math-display">\[\sum_{k=p}^{n}u_k=u_p\,\big(1+q+\dots+q^m\big)=u_p\times\frac{1-q^{m+1}}{1-q}\qquad\text{avec } m+1=n-p+1.\]</div></section>
+<section class="encadre exemple" id="ex:somme-geo"><h3>Exemple 12 : somme géométrique</h3><p>\((v_n)\) est géométrique de premier terme \(v_0=5\) et de raison \(3\) : \(v_n=5\times3^n\).</p>
+<ul><li><p>\(\displaystyle\sum_{k=0}^{5}v_k\) compte \(6\) termes : \(\displaystyle\sum_{k=0}^{5}v_k=5\times\frac{1-3^6}{1-3}
+        =5\times\frac{-728}{-2}=1\,820\).</p></li><li><p>\(\displaystyle\sum_{k=2}^{5}v_k\) compte \(4\) termes et commence à \(v_2=45\) : \(\displaystyle\sum_{k=2}^{5}v_k=45\times\frac{1-3^4}{1-3}=45\times40=1\,800\).</p></li></ul></section>
+<section class="encadre methode" id="methode-5"><h3>Méthode : calculer une somme de termes consécutifs</h3><ol><li><p>On reconnaît une suite arithmétique ou géométrique (et sa raison).</p></li><li><p>On compte les termes : de \(u_p\) à \(u_n\), il y en a \(n-p+1\).</p></li><li><p>On applique la proposition <a href="#prop:somme-arith">13</a> (premier et dernier terme) ou la proposition <a href="#prop:somme-geo">14</a> (premier terme et raison). Voir aussi les tours de Hanoï (exercice 26).</p></li></ol></section>
+<section class="encadre methode" id="methode-6"><h3>Méthode : calculer une somme en Python</h3><pre><code>def somme(n):
+    S = 0
+    for k in range(n + 1):
+        S = S + (3 + 4 * k)
+    return S
+
+print(somme(19))
+
+L = [3 + 4 * k for k in range(20)]
+print(sum(L))
+
+S = 0
+n = 0
+while S &lt;= 1000:
+    n = n + 1
+    S = S + n
+print(n)</code></pre>
+<ul><li><p><code>somme(n)</code> ajoute un à un les termes \(u_0\), …, \(u_n\) de l'exemple <a href="#ex:somme-arith">11</a> : <code>somme(19)</code> renvoie <code>820</code>.</p></li><li><p>Avec une <strong>liste</strong> définie en compréhension : <code>L</code> contient \(u_0\), …, \(u_{19}\) et <code>sum(L)</code> renvoie aussi <code>820</code>.</p></li><li><p>La dernière boucle est un algorithme de seuil : elle cherche le premier entier \(n\) tel que \(1+2+\dots+n\) dépasse \(1\,000\). Elle affiche <code>45</code> : en effet, \(\dfrac{44\times45}{2}=990\) et \(\dfrac{45\times46}{2}=1\,035\) (voir exercice 25).</p></li></ul></section>
+<section class="encadre remarque" id="remarque-5"><h3>Remarque</h3><p>Pour aller plus loin : somme des premiers carrés et des premiers cubes (exercices 56 et 57), remboursement d'un emprunt par annuités constantes (exercice 58).</p></section>
+
+<section class="entrainement-cours" id="entrainement-sommes" aria-labelledby="entrainement-sommes-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sommes-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans une somme de rangs de \(p\) à \(n\), il y a \(n-p+1\) termes.</legend>
+      <label><input type="radio" name="entrainement-sommes-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sommes-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans une somme de rangs de \(p\) à \(n\), il y a \(n-p+1\) termes.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quelle est la somme de \(3+5+7\) ?</legend>
+      <label><input type="radio" name="entrainement-sommes-2" value="0" required> <span>\(17\)</span></label>
+      <label><input type="radio" name="entrainement-sommes-2" value="1" required> <span>\(15\)</span></label>
+      <label><input type="radio" name="entrainement-sommes-2" value="2" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-sommes-2" value="3" required> <span>\(13\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le nombre de termes par la moyenne du premier et du dernier.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour une suite arithmétique, la somme vaut le nombre de termes multiplié par le premier terme.</legend>
+      <label><input type="radio" name="entrainement-sommes-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sommes-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le nombre de termes par la moyenne du premier et du dernier.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quelle est la somme de \(4+6+8\) ?</legend>
+      <label><input type="radio" name="entrainement-sommes-4" value="0" required> <span>\(12\)</span></label>
+      <label><input type="radio" name="entrainement-sommes-4" value="1" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-sommes-4" value="2" required> <span>\(20\)</span></label>
+      <label><input type="radio" name="entrainement-sommes-4" value="3" required> <span>\(18\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le nombre de termes par la moyenne du premier et du dernier.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Pour une somme géométrique, la raison 1 se traite en additionnant des termes identiques.</legend>
+      <label><input type="radio" name="entrainement-sommes-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sommes-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour une somme géométrique, la raison 1 se traite en additionnant des termes identiques.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-4 memo"><h2 id="memo"><span>4</span> Mémo</h2>
+<div class="grille-memo"><div class="encadre"><h3>À retenir</h3><ul class="memo-retenir"><li><p>Arithmétique : \(u_{n+1}=u_n+r\), \(u_n=u_0+nr=u_p+(n-p)r\).</p></li><li><p>Géométrique : \(u_{n+1}=q\,u_n\), \(u_n=u_0\,q^n=u_p\,q^{n-p}\).</p></li><li><p>Hausse de \(t\,\%\) : \(q=1+\dfrac{t}{100}\) ; baisse : \(q=1-\dfrac{t}{100}\).</p></li><li><p>Variations : signe de \(r\) ; pour \(q&gt;0\), signe de \(u_0(q-1)\).</p></li><li><p>\(1+2+\dots+n=\dfrac{n(n+1)}{2}\) ; \(1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}\) (\(q\neq1\)).</p></li><li><p>Somme de termes consécutifs : arithmétique, nombre de termes \(\times\) moyenne du premier et du dernier ; géométrique, \(u_p\times\dfrac{1-q^{n-p+1}}{1-q}\).</p></li></ul></div><div class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs"><li><p><strong>Confondre raison et taux</strong> : \(-15\,\%\) donne \(q=0{,}85\).</p></li><li><p><strong>Se tromper d'exposant</strong> : de \(u_p\) à \(u_n\), \(n-p\) sauts.</p></li><li><p><strong>Mal compter les termes</strong> : \(u_0\) à \(u_n\), c'est \(n+1\) termes.</p></li><li><p><strong>Oublier le signe de \(u_0\)</strong> dans le sens de variation.</p></li><li><p><strong>Conclure avec deux termes</strong> qu'une suite est arithmétique ou géométrique.</p></li></ul></div></div>
+</section>
+<footer class="credits"><span>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</span> <a href="#haut">Haut de page</a></footer>
+</div>
+</div>
+</main>
+</body>
+</html>

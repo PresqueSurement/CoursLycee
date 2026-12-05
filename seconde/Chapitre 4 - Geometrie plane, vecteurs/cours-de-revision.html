@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Géométrie plane, vecteurs</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<script src="../../commun/theme.js"></script>
+<script>
+    window.MathJax = {
+      tex: {macros: {vecteur: ['\\overrightarrow{#1}', 1], degres: '{}^\\circ', norme: ['\\left\\lVert #1\\right\\rVert', 1]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Géométrie plane, vecteurs</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="rappels-college"><section class="encadre bleu" id="rappels-college">
+<h3>Rappels du collège</h3>
+<ul>
+<li><strong>Somme des angles.</strong> Dans un triangle, la somme des mesures des trois angles est égale à \(180\degres\).</li>
+<li><strong>Théorème de Pythagore.</strong> Si \(ABC\) est rectangle en \(A\), alors \(BC^2=AB^2+AC^2\) (\([BC]\) est l'hypoténuse).<br>
+
+        <strong>Réciproque.</strong> Si \(BC^2=AB^2+AC^2\), alors le triangle \(ABC\) est rectangle en \(A\).</li>
+<li><strong>Théorème de Thalès.</strong> Soient \(d\) et \(d&#x27;\) deux droites sécantes en \(A\), \(B\) et \(M\) deux points de \(d\) distincts de \(A\),
+        \(C\) et \(N\) deux points de \(d&#x27;\) distincts de \(A\).<br>
+ Si \((MN)\) et \((BC)\) sont parallèles,
+        alors  \(\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}\).<br>
+
+        <strong>Réciproque.</strong> Avec les mêmes hypothèses, si les points \(A\), \(M\), \(B\) et les points \(A\), \(N\), \(C\) sont dans le <strong>même ordre</strong>
+        et si \(\dfrac{AM}{AB}=\dfrac{AN}{AC}\), alors \((MN)\) et \((BC)\) sont parallèles.</li>
+<li><strong>Théorème des milieux.</strong> Dans un triangle, la droite qui joint les milieux de deux côtés est parallèle au troisième côté,
+        et le segment qui joint ces milieux mesure la moitié du troisième côté.</li>
+<li><strong>Médiatrice.</strong> La médiatrice d'un segment \([AB]\) est la droite perpendiculaire à \([AB]\) qui passe par son milieu ;
+        c'est l'ensemble des points situés à égale distance de \(A\) et de \(B\).</li>
+</ul>
+</section></template>
+<template data-extrait="def:remarquables"><section class="encadre definition" id="def:remarquables">
+<h3>Définition 1 <span>(droites remarquables d'un triangle)</span></h3>
+<p>Soit \(ABC\) un triangle et \(A&#x27;\) le milieu de \([BC]\).</p>
+<ul>
+<li>La <strong>médiatrice</strong> du côté \([BC]\) est la droite perpendiculaire à \((BC)\) qui passe par \(A&#x27;\).</li>
+<li>La <strong>hauteur</strong> issue de \(A\) est la droite qui passe par \(A\) et qui est perpendiculaire à \((BC)\).</li>
+<li>La <strong>médiane</strong> issue de \(A\) est la droite \((AA&#x27;)\), qui passe par \(A\) et par le milieu du côté opposé.</li>
+</ul>
+<p>On définit de même les médiatrices de \([AC]\) et \([AB]\), les hauteurs et les médianes issues de \(B\) et de \(C\).</p>
+</section></template>
+<template data-extrait="prop:mediatrices"><section class="encadre proposition" id="prop:mediatrices">
+<h3>Proposition 2 <span>(les médiatrices)</span></h3>
+<p>Les trois médiatrices d'un triangle \(ABC\) sont concourantes en un point \(O\), qui est le <strong>centre du cercle circonscrit</strong> au triangle (le cercle qui passe par \(A\), \(B\) et \(C\)).</p>
+</section></template>
+<template data-extrait="def:trigo"><section class="encadre definition" id="def:trigo">
+<h3>Définition 4 <span>(cosinus, sinus, tangente)</span></h3>
+<p>Soit \(ABC\) un triangle rectangle en \(A\). On définit, pour l'angle aigu \(\widehat{B}\) :</p>
+<div class="formule">\[ \cos\widehat{B}=\frac{\text{adjacent}}{\text{hypoténuse}}=\frac{AB}{BC},\]</div>
+<div class="formule">\[ \sin\widehat{B}=\frac{\text{opposé}}{\text{hypoténuse}}=\frac{AC}{BC},\]</div>
+<div class="formule">\[ \tan\widehat{B}=\frac{\text{opposé}}{\text{adjacent}}=\frac{AC}{AB}. \]</div>
+</section></template>
+<template data-extrait="prop:tan"><section class="encadre proposition" id="prop:tan">
+<h3>Proposition 5</h3>
+<p>Pour tout angle aigu \(\alpha\) d'un triangle rectangle :</p>
+<div class="formule">\[ 0&lt;\cos\alpha&lt;1,\qquad 0&lt;\sin\alpha&lt;1\qquad\text{et}\qquad \tan\alpha=\frac{\sin\alpha}{\cos\alpha}. \]</div>
+</section></template>
+<template data-extrait="methode-calculer-longueur-angle"><section class="encadre methode" id="methode-calculer-longueur-angle">
+<h3>Méthode : calculer une longueur ou un angle</h3>
+<ul>
+<li>On repère l'angle connu (ou cherché), puis l'<strong>hypoténuse</strong>, le côté <strong>opposé</strong> et le côté <strong>adjacent</strong> à cet angle.</li>
+<li>On choisit la formule qui relie l'angle, la longueur connue et la longueur cherchée (SOH CAH TOA).</li>
+<li>Pour retrouver un angle à partir de son cosinus, on utilise la touche \(\cos^{-1}\) (ou Arccos) de la calculatrice, réglée en <strong>degrés</strong> ;
+        de même avec \(\sin^{-1}\) et \(\tan^{-1}\).</li>
+</ul>
+</section></template>
+<template data-extrait="def:parallelogramme"><section class="encadre definition" id="def:parallelogramme">
+<h3>Définition 6 <span>(parallélogramme)</span></h3>
+<p>Un <strong>parallélogramme</strong> est un quadrilatère dont les côtés opposés sont parallèles deux à deux.</p>
+</section></template>
+<template data-extrait="prop:parallelogramme"><section class="encadre proposition" id="prop:parallelogramme">
+<h3>Proposition 7 <span>(caractérisations)</span></h3>
+<p>Soit \(ABCD\) un quadrilatère non croisé. Les affirmations suivantes sont équivalentes :</p>
+<ol class="numerote">
+<li>\(ABCD\) est un parallélogramme ;</li>
+<li>ses diagonales \([AC]\) et \([BD]\) ont le même milieu ;</li>
+<li>ses côtés opposés ont deux à deux la même longueur ;</li>
+<li>deux de ses côtés opposés sont parallèles et de même longueur.</li>
+</ol>
+</section></template>
+<template data-extrait="def:translation"><section class="encadre definition" id="def:translation">
+<h3>Définition 10 <span>(translation)</span></h3>
+<p>Soient \(M\) et \(M&#x27;\) deux points du plan. La <strong>translation qui transforme \(M\) en \(M&#x27;\)</strong> associe à tout point \(N\) du plan l'unique point \(N&#x27;\) tel que les segments \([MN&#x27;]\) et \([M&#x27;N]\) ont le même milieu.<br></p>
+<p>Si \(N\) n'est pas sur la droite \((MM&#x27;)\), cela signifie que \(MM&#x27;N&#x27;N\) est un <strong>parallélogramme</strong>.</p>
+</section></template>
+<template data-extrait="def:vecteur"><section class="encadre definition" id="def:vecteur">
+<h3>Définition 11 <span>(vecteur)</span></h3>
+<p>La translation qui transforme \(M\) en \(M&#x27;\) est appelée <strong>translation de vecteur \(\vecteur{MM&#x27;}\)</strong>. Lorsque \(M\neq M&#x27;\), le vecteur \(\vecteur{MM&#x27;}\) est caractérisé par :</p>
+<ul>
+<li>sa <strong>direction</strong> : celle de la droite \((MM&#x27;)\) ;</li>
+<li>son <strong>sens</strong> : de \(M\) vers \(M&#x27;\) ;</li>
+<li>sa <strong>norme</strong> (ou longueur) : la longueur \(MM&#x27;\).</li>
+</ul>
+<p>On le représente par une flèche qui va de \(M\) (l'<strong>origine</strong>) à \(M&#x27;\) (l'<strong>extrémité</strong>). Le vecteur \(\vecteur{MM}\), dont l'origine et l'extrémité sont confondues, est le <strong>vecteur nul</strong>, noté \(\vec{0}\) ; la translation de vecteur \(\vec{0}\) ne déplace aucun point.</p>
+</section></template>
+<template data-extrait="def:egalite"><section class="encadre definition" id="def:egalite">
+<h3>Définition 12 <span>(vecteurs égaux)</span></h3>
+<p>Soient \(A\), \(B\), \(C\), \(D\) quatre points. Les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont <strong>égaux</strong> lorsque la translation de vecteur \(\vecteur{AB}\) transforme \(C\) en \(D\), c'est-à-dire lorsque les segments \([AD]\) et \([BC]\) ont le même milieu : \(ABDC\) est un parallélogramme, éventuellement « aplati » (si les quatre points sont alignés). On note \(\vecteur{AB}=\vecteur{CD}\).</p>
+</section></template>
+<template data-extrait="prop:caracteristiques"><section class="encadre proposition" id="prop:caracteristiques">
+<h3>Proposition 13</h3>
+<p>Deux vecteurs non nuls sont égaux si et seulement s'ils ont la même direction, le même sens et la même norme.</p>
+</section></template>
+<template data-extrait="prop:milieu"><section class="encadre proposition" id="prop:milieu">
+<h3>Proposition 15 <span>(caractérisation du milieu)</span></h3>
+<p>Le point \(I\) est le milieu du segment \([AB]\) si et seulement si \(\vecteur{AI}=\vecteur{IB}\).</p>
+</section></template>
+<template data-extrait="prop:chasles"><section class="encadre proposition" id="prop:chasles">
+<h3>Proposition 17 <span>(relation de Chasles)</span></h3>
+<p>Pour tous points \(A\), \(B\), \(C\) du plan :</p>
+<div class="formule">\[ \vecteur{AB}+\vecteur{BC}=\vecteur{AC}. \]</div>
+</section></template>
+<template data-extrait="exemple-3"><section class="encadre exemple" id="exemple-3">
+<h3>Exemple 3 : simplifier avec la relation de Chasles</h3>
+<p>Soient \(A\), \(B\), \(C\), \(D\) quatre points. Simplifier \(\vec{w}=\vecteur{AB}-\vecteur{CB}+\vecteur{CD}-\vecteur{AD}\).</p>
+</section></template>
+<template data-extrait="prop:milieu2"><section class="encadre proposition" id="prop:milieu2">
+<h3>Proposition 23 <span>(milieu, autres écritures)</span></h3>
+<p>Soient \(A\), \(B\), \(I\) trois points. Les affirmations suivantes sont équivalentes :</p>
+<div class="formule">\[\begin{aligned}
+I \text{ est le milieu de } [AB] &amp;\iff \vecteur{AB}=2\vecteur{AI} \iff \vecteur{AI}=\tfrac12\vecteur{AB}\\
+&amp;\iff \vecteur{IA}+\vecteur{IB}=\vec{0}.
+\end{aligned}\]</div>
+</section></template>
+<template data-extrait="def:colineaires"><section class="encadre definition" id="def:colineaires">
+<h3>Définition 24 <span>(vecteurs colinéaires)</span></h3>
+<p>Deux vecteurs non nuls \(\vec{u}\) et \(\vec{v}\) sont <strong>colinéaires</strong> lorsqu'il existe un réel \(k\) tel que \(\vec{u}=k\vec{v}\). Par convention, le vecteur nul est colinéaire à tout vecteur.</p>
+</section></template>
+<template data-extrait="prop:colinedirection"><section class="encadre proposition" id="prop:colinedirection">
+<h3>Proposition 25</h3>
+<p>Deux vecteurs non nuls sont colinéaires si et seulement s'ils ont la même direction.</p>
+</section></template>
+<template data-extrait="prop:alignement"><section class="encadre proposition" id="prop:alignement">
+<h3>Proposition 26 <span>(parallélisme et alignement)</span></h3>
+<ul>
+<li>Soient \(A\), \(B\), \(C\), \(D\) quatre points avec \(A\neq B\) et \(C\neq D\). Les droites \((AB)\) et \((CD)\) sont <strong>parallèles</strong>
+        si et seulement si les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont colinéaires.</li>
+<li>Soient \(A\), \(B\), \(C\) trois points distincts. Les points \(A\), \(B\), \(C\) sont <strong>alignés</strong>
+        si et seulement si les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires.</li>
+</ul>
+</section></template>
+</body></html>

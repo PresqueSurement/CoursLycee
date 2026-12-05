@@ -1,0 +1,12 @@
+.figure-source { margin: .85rem auto; text-align: center; }
+.figure-source img { display: block; max-width: 100%; height: auto; margin: auto; }
+.figure-source figcaption { margin-top: .35rem; font-size: .9em; }
+.titre img { width: clamp(4rem, 11vw, 8rem); height: auto; border-radius: .25rem; }
+.renvoi-liens { display: flex; flex-wrap: wrap; gap: .45rem; }
+.renvoi-liens a { gap: .4rem; }
+.sommaire .fil { --accent: var(--bleu); }
+.contenu-chapitre :is(.exercice, .reponse):target { outline: 2px solid var(--bleu); outline-offset: .25rem; }
+.contenu-chapitre :is(h2, article, .encadre) { scroll-margin-block-start: 1rem; }
+.exercice li p, .activite li p, .encadre li p { margin-block: .2em; }
+.encadre.propriete { --accent: var(--rouge); }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }

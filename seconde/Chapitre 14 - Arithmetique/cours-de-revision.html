@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Arithmétique</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="arithmetique.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "R": "\\mathbb{R}", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Arithmétique</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="definition-1"><section class="encadre definition" id="definition-1"><h3>Définition 1 <span>(multiple, diviseur)</span></h3><p>Soient \(a\) et \(b\) deux entiers relatifs. On dit que \(a\) est un <strong>multiple</strong> de \(b\) s'il existe un entier relatif \(k\) tel que</p>
+<div class="formule">\[a=k\times b.\]</div>
+<p>On dit aussi que \(b\) est un <strong>diviseur</strong> de \(a\), que \(b\) <strong>divise</strong> \(a\), ou que \(a\) est <strong>divisible</strong> par \(b\).</p></section></template>
+<template data-extrait="lister-diviseurs"><section class="encadre methode" id="lister-diviseurs"><h3>Méthode<span>: lister les diviseurs positifs d'un entier \(n&gt;0\)</span></h3><p>On teste les entiers \(d=1\), \(2\), \(3\)… dans l'ordre. Chaque fois que \(d\) divise \(n\), on écrit \(n=d\times q\) : on obtient <strong>deux</strong> diviseurs d'un coup, \(d\) et \(q\). On s'arrête dès que \(d\) dépasse \(q\) : les diviseurs suivants ont déjà été trouvés. Les critères de divisibilité du collège font gagner du temps : un entier est divisible par \(2\) si son chiffre des unités est pair, par \(5\) s'il se termine par \(0\) ou \(5\), par \(3\) (ou par \(9\)) si la somme de ses chiffres est divisible par \(3\) (ou par \(9\)).</p></section></template>
+<template data-extrait="exemple-1"><section class="encadre exemple" id="exemple-1"><h3>Exemple 1 <span>(diviseurs de \(48\) et de \(72\))</span></h3><p>Déterminer les diviseurs positifs de \(48\), puis les diviseurs positifs communs à \(48\) et à \(72\).</p></section></template>
+<template data-extrait="definition-3"><section class="encadre definition" id="definition-3"><h3>Définition 3 <span>(fraction irréductible)</span></h3><p>Soient \(a\) et \(b\) deux entiers, avec \(b\neq0\). La fraction \(\dfrac ab\) est <strong>irréductible</strong> si le seul diviseur positif commun à \(a\) et à \(b\) est \(1\) : on ne peut plus la simplifier.</p></section></template>
+<template data-extrait="simplifier-fraction"><section class="encadre methode" id="simplifier-fraction"><h3>Méthode<span>: écrire une fraction sous forme irréductible</span></h3><ul>
+<li>
+<p>On simplifie par un diviseur commun au numérateur et au dénominateur (critères de divisibilité), puis on recommence tant que c'est possible.</p>
+</li>
+<li>
+<p>Pour aller plus vite, on simplifie directement par le <strong>plus grand diviseur positif commun</strong>, trouvé en listant les diviseurs (exemple <a href="#exemple-1">1</a>).</p>
+</li>
+<li>
+<p>On termine en vérifiant que le seul diviseur positif commun restant est \(1\).</p>
+</li>
+</ul></section></template>
+<template data-extrait="exemple-3"><section class="encadre exemple" id="exemple-3"><h3>Exemple 3 <span>(simplifier \(\tfrac{84}{126}\))</span></h3><p>Écrire \(\dfrac{84}{126}\) sous forme irréductible.</p></section></template>
+<template data-extrait="definition-4"><section class="encadre definition" id="definition-4"><h3>Définition 4 <span>(nombre pair, nombre impair)</span></h3><p>Soit \(n\) un entier relatif.</p>
+<ul>
+<li>
+<p>\(n\) est <strong>pair</strong> s'il est un multiple de \(2\) : il existe un entier relatif \(k\) tel que \(n=2k\).</p>
+</li>
+<li>
+<p>\(n\) est <strong>impair</strong> s'il n'est pas pair. Il existe alors un entier relatif \(k\) tel que \(n=2k+1\).</p>
+</li>
+</ul></section></template>
+<template data-extrait="proposition-5"><section class="encadre proposition" id="proposition-5"><h3>Proposition 5 <span>(parité d'une somme)</span></h3><ul>
+<li>
+<p>La somme de deux nombres pairs est paire.</p>
+</li>
+<li>
+<p>La somme de deux nombres impairs est paire.</p>
+</li>
+<li>
+<p>La somme d'un nombre pair et d'un nombre impair est impaire.</p>
+</li>
+</ul></section></template>
+<template data-extrait="exemple-5"><section class="encadre exemple" id="exemple-5"><h3>Exemple 5 <span>(parité d'expressions)</span></h3><p>Soit \(n\) un entier relatif. Déterminer la parité de :   <strong>a.</strong> \(4n+6\)   <strong>b.</strong> \(4n+3\)   <strong>c.</strong> \(n(n+1)\).</p></section></template>
+</body></html>

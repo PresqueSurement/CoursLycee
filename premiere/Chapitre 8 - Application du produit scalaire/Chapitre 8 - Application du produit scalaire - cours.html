@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Application du produit scalaire · Cours de première spécialité</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="chapitre-8.css">
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {tex:{macros:{
+vecteur:['\\overrightarrow{#1}',1],coordp:['\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)',2],
+coord:['\\begin{pmatrix}#1\\\\#2\\end{pmatrix}',2], norme:['\\left\\lVert #1\\right\\rVert',1],
+pv:'\\,;\\,', oij:'(O;\\vec\\imath,\\vec\\jmath)', Cer:'\\mathscr{C}', Cercle:'\\mathscr{C}', R:'\\mathbb{R}',
+Pb:'\\mathbb{P}', Intoo:['\\left]#1\\,;\\,#2\\right[',2]}},svg:{fontCache:'global'}};
+</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre"><div><p class="niveau">Première spécialité · Chapitre 8 · <strong>Cours</strong></p><h1>Application du produit scalaire</h1></div><img src="figures-cours/figure-00.svg" width="190" alt="Projection orthogonale de M sur d"></div>
+<nav class="actions" aria-label="Liens du chapitre">
+<a href="Chapitre 8 - Application du produit scalaire - exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+<a href="cours_application_produit_scalaire.pdf">PDF original</a>
+<a href="../">Première spécialité</a>
+<button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+</nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary>Sommaire</summary><ol><li class=""><a href="#sec:normal"><span class="sommaire-numero">1</span><span>Vecteur normal et équation cartésienne</span></a></li><li class=""><a href="#sec:projete"><span class="sommaire-numero">2</span><span>Projeté orthogonal d&#x27;un point sur une droite</span></a></li><li class=""><a href="#sec:cercle"><span class="sommaire-numero">3</span><span>Équation d&#x27;un cercle</span></a></li><li class=""><a href="#sec:mamb"><span class="sommaire-numero">4</span><span>Cercle et produit scalaire</span></a></li><li class=""><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol></details></nav>
+<div class="contenu-chapitre">
+<section class="encadre histoire"><h3>Note historique <span>(De Thalès à Descartes)</span></h3><figure><img src="figures-cours/figure-01.svg" width="170" alt="Triangle inscrit dans un demi-cercle"></figure>
+<br>
+   Un triangle inscrit dans un demi-cercle est rectangle.
+On attribue à <strong>Thalès de Milet</strong> (vers 600 av. J.-C.) la propriété suivante : si \(M\) est un point du cercle
+de diamètre \([AB]\), autre que \(A\) et \(B\), alors le triangle \(AMB\) est rectangle en \(M\). Il faut attendre 1637 pour
+que <strong>René Descartes</strong>, dans <em>La Géométrie</em>, repère les points par des nombres (nos coordonnées) et
+traduise les figures par des équations : une droite, un cercle deviennent des égalités entre \(x\) et \(y\). Dans ce
+chapitre, le produit scalaire fait le lien entre ces deux visions : il donne en quelques lignes l&#x27;équation d&#x27;une
+droite connaissant une perpendiculaire, et il redémontre la propriété de Thalès.
+Source : Wikipédia, articles «  Théorème de Thalès (cercle)  » et «  La Géométrie  ».</section>
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs"><li><span class="coche-objectif" aria-hidden="true">✓</span>Équation avec un vecteur normal.</li><li><span class="coche-objectif" aria-hidden="true">✓</span>Droites perpendiculaires.</li><li><span class="coche-objectif" aria-hidden="true">✓</span>Coordonnées d&#x27;un projeté orthogonal.</li><li><span class="coche-objectif" aria-hidden="true">✓</span>Équation d&#x27;un cercle.</li><li><span class="coche-objectif" aria-hidden="true">✓</span>Reconnaître une équation de cercle.</li><li><span class="coche-objectif" aria-hidden="true">✓</span>Cercle de diamètre \([AB]\) et \(\vecteur{MA}\cdot\vecteur{MB}\).</li></ul></section>
+<strong>Rappels.</strong> Dans tout le chapitre, le plan est muni d&#x27;un <strong>repère orthonormé</strong> \(\oij\).
+<ul>
+  <li> <em>2de.</em> Toute droite a une <strong>équation cartésienne</strong> \(ax+by+c=0\), avec \((a\pv b)\neq(0\pv0)\), et
+        \(\vec u\coordp{-b}{a}\) est un <strong>vecteur directeur</strong> de cette droite. Une droite non parallèle à l&#x27;axe
+        des ordonnées a une <strong>équation réduite</strong> \(y=mx+p\). Le milieu de \([AB]\) a pour coordonnées
+        \(\Big(\dfrac{x_A+x_B}{2}\pv\dfrac{y_A+y_B}{2}\Big)\) et \(AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\).
+  </li><li> <em>Chapitre 6.</em> \(\vec u\cdot\vec v=xx&#x27;+yy&#x27;\) (proposition 8) et \(\vec u\perp\vec v\iff xx&#x27;+yy&#x27;=0\)
+        (corollaire 13). Un <strong>vecteur normal</strong> à une droite \(d\) est un vecteur non nul orthogonal à un vecteur
+        directeur de \(d\) (définition 14). Le <strong>projeté orthogonal</strong> d&#x27;un point \(M\) sur \(d\) est le point
+        d&#x27;intersection de \(d\) et de la perpendiculaire à \(d\) passant par \(M\) (définition 1).
+</li></ul>
+<section class="partie partie-1 " aria-labelledby="sec:normal"><h2 id="sec:normal"><span>1</span> Vecteur normal et équation cartésienne</h2>
+<section class="encadre proposition" id="prop:normal"><h3>Proposition 1 <span>(vecteur normal et équation cartésienne)</span></h3>Soit \(a\) et \(b\) deux réels tels que \((a\pv b)\neq(0\pv0)\), et \(\vec n\coordp{a}{b}\).
+<ol type="1" start="1">
+  <li> Une droite \(d\) de vecteur normal \(\vec n\) a une équation de la forme \(ax+by+c=0\), où \(c\) est un réel.
+  </li><li> Réciproquement, si \(d\) a pour équation \(ax+by+c=0\), alors \(\vec n\coordp{a}{b}\) est un vecteur normal
+        à \(d\).
+</li></ol></section>
+<section class="encadre preuveP"><h3>Démonstration</h3><ol type="1" start="1">
+  <li> Soit \(A(x_A\pv y_A)\) un point de \(d\) et \(\vec u\) un vecteur directeur de \(d\). Montrons que, pour tout point
+        \(M\), \(M\in d\) si et seulement si \(\vecteur{AM}\cdot\vec n=0\).
+        <ul>
+          <li> Si \(M\in d\) : \(\vecteur{AM}\) est nul ou colinéaire à \(\vec u\), donc orthogonal à \(\vec n\).
+          </li><li> Si \(\vecteur{AM}\cdot\vec n=0\) et \(M\neq A\) : les droites \((AM)\) et \(d\) sont toutes deux
+                perpendiculaires à une droite dirigée par \(\vec n\). Elles sont donc parallèles ; comme elles ont
+                le point \(A\) en commun, elles sont confondues, et \(M\in d\).
+        </li></ul>
+        Or, si \(M(x\pv y)\), \(\vecteur{AM}\coordp{x-x_A}{y-y_A}\) et
+        \(\vecteur{AM}\cdot\vec n=a(x-x_A)+b(y-y_A)=ax+by+c\) en posant \(c=-ax_A-by_A\). Donc \(M\in d\) si et
+        seulement si \(ax+by+c=0\).
+  </li><li> Le vecteur \(\vec u\coordp{-b}{a}\) dirige \(d\) (rappel de 2de), et \(\vec u\cdot\vec n=-ba+ab=0\). Comme
+        \(\vec n\neq\vec0\), c&#x27;est un vecteur normal à \(d\).
+</li></ol></section>
+<section class="encadre remarque"><h3>Remarque</h3><ul>
+  <li> Avec une équation réduite : \(y=mx+p\) s&#x27;écrit \(mx-y+p=0\), donc \(\vec n\coordp{m}{-1}\) est normal à la
+        droite. Par exemple, \(\vec n\coordp{2}{-1}\) est normal à la droite d&#x27;équation \(y=2x+1\).
+  </li><li> Tout vecteur non nul colinéaire à un vecteur normal est encore un vecteur normal.
+  </li><li> Avec les équations réduites \(y=mx+p\) et \(y=m&#x27;x+p&#x27;\), la condition de perpendicularité devient \(mm&#x27;=-1\)
+        (voir exercice 48).
+</li></ul></section>
+<section class="encadre attention"><h3>Attention <span>(normal ou directeur ?)</span></h3>Pour la droite \(ax+by+c=0\), le vecteur \(\coordp{a}{b}\) est <strong>normal</strong> (on lit les coefficients tels quels)
+et le vecteur \(\coordp{-b}{a}\) est <strong>directeur</strong> (on échange et on change un signe). Ne pas les confondre !</section>
+<section class="encadre methode"><h3>Méthode <span>(équation d&#x27;une droite donnée par un point et un vecteur normal)</span></h3><ol type="1" start="1">
+  <li> On écrit \(ax+by+c=0\), où \(a\) et \(b\) sont les coordonnées du vecteur normal.
+  </li><li> On trouve \(c\) en écrivant que les coordonnées du point vérifient l&#x27;équation.
+</li></ol></section>
+<section class="encadre exemple" id="ex:normal"><h3>Exemple 1 <span>(une droite par un point et un vecteur normal)</span></h3>Déterminer une équation de la droite \(d\) passant par \(A(2\pv1)\) et de vecteur normal \(\vec n\coordp{3}{-4}\).
+D&#x27;après la proposition <a href="#prop:normal">1</a>, \(d\) a une équation de la forme \(3x-4y+c=0\). Comme \(A\in d\),
+\(3\times2-4\times1+c=0\), donc \(c=-2\).
+Une équation de \(d\) est \(3x-4y-2=0\).
+On vérifie sur la figure : \(\vec u\coordp{4}{3}\) dirige \(d\), et \(\vec u\cdot\vec n=12-12=0\).
+<figure><img src="figures-cours/figure-02.svg" width="278" alt="Vecteurs directeur et normal à d"></figure>
+<br>
+<p class="legende">\(\vec n\) est normal à \(d\), \(\vec u\) la dirige.</p></section>
+<section class="encadre exemple" id="ex:mediatrice"><h3>Exemple 2 <span>(droite perpendiculaire, médiatrice)</span></h3><ul>
+  <li> <strong>Perpendiculaire à \(d : 2x+5y-1=0\) passant par \(A(1\pv3)\).</strong> Le vecteur \(\vec u\coordp{-5}{2}\) dirige
+        \(d\), donc il est normal à la perpendiculaire \(d&#x27;\) : \(d&#x27;\) a une équation \(-5x+2y+c=0\), et
+        \(-5+6+c=0\) donne \(c=-1\). Donc \(d&#x27; : -5x+2y-1=0\), ou encore \(5x-2y+1=0\).
+  </li><li> <strong>Médiatrice de \([AB]\), avec \(A(-1\pv2)\) et \(B(3\pv4)\).</strong> La médiatrice passe par le milieu \(I(1\pv3)\) de
+        \([AB]\) et elle est perpendiculaire à \((AB)\) : \(\vecteur{AB}\coordp{4}{2}\) lui est normal. Elle a une
+        équation \(4x+2y+c=0\), et \(4+6+c=0\) donne \(c=-10\) : \(4x+2y-10=0\), ou encore \(2x+y-5=0\).
+</li></ul></section>
+<section class="encadre proposition" id="prop:perpendiculaires"><h3>Proposition 2 <span>(droites perpendiculaires)</span></h3>Les droites \(d : ax+by+c=0\) et \(d&#x27; : a&#x27;x+b&#x27;y+c&#x27;=0\) sont perpendiculaires si et seulement si \(aa&#x27;+bb&#x27;=0\).</section>
+<section class="encadre preuveP"><h3>Démonstration</h3>Les vecteurs \(\vec u\coordp{-b}{a}\) et \(\vec u&#x27;\coordp{-b&#x27;}{a&#x27;}\) dirigent \(d\) et \(d&#x27;\). Les droites sont
+perpendiculaires si et seulement si \(\vec u\perp\vec u&#x27;\), c&#x27;est-à-dire, d&#x27;après le corollaire 13 du chapitre 6,
+si et seulement si \((-b)(-b&#x27;)+aa&#x27;=0\), soit \(aa&#x27;+bb&#x27;=0\).</section>
+<section class="encadre exemple"><h3>Exemple 3 <span>(deux droites perpendiculaires)</span></h3>Les droites \(3x+2y-1=0\) et \(2x-3y+5=0\) sont perpendiculaires, car \(3\times2+2\times(-3)=0\).</section>
+
+<section class="entrainement-cours" id="entrainement-sec:normal" aria-labelledby="entrainement-sec:normal-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:normal-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans le repère orthonormé, \((a;b)\) est normal à \(ax+by+c=0\).</legend>
+      <label><input type="radio" name="entrainement-sec:normal-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans le repère orthonormé, \((a;b)\) est normal à \(ax+by+c=0\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel vecteur est normal à \(3x+2y-3=0\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:normal-2" value="0" required> <span>\((-2;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-2" value="1" required> <span>\((0;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-2" value="2" required> <span>\((3;-2)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-2" value="3" required> <span>\((3;2)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On lit les coefficients de \(x\) et de \(y\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le vecteur normal d’une droite est parallèle à cette droite.</legend>
+      <label><input type="radio" name="entrainement-sec:normal-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un vecteur normal est perpendiculaire à la droite.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel vecteur est normal à \(4x+2y-3=0\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:normal-4" value="0" required> <span>\((4;-2)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-4" value="1" required> <span>\((4;2)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-4" value="2" required> <span>\((-2;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-4" value="3" required> <span>\((0;0)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On lit les coefficients de \(x\) et de \(y\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Changer le signe d’un vecteur normal donne encore un vecteur normal.</legend>
+      <label><input type="radio" name="entrainement-sec:normal-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:normal-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Changer le signe d’un vecteur normal donne encore un vecteur normal.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-2 " aria-labelledby="sec:projete"><h2 id="sec:projete"><span>2</span> Projeté orthogonal d'un point sur une droite</h2>
+Le projeté orthogonal \(H\) d&#x27;un point \(A\) sur une droite \(d\) est sur \(d\) et sur la perpendiculaire à \(d\) passant par
+\(A\) (définition 1 du chapitre 6). D&#x27;où la méthode suivante.
+<section class="encadre methode"><h3>Méthode <span>(coordonnées du projeté orthogonal de \(A\) sur \(d\))</span></h3><ol type="1" start="1">
+  <li> On cherche une équation de la perpendiculaire \(\Delta\) à \(d\) passant par \(A\) : un vecteur directeur de \(d\) est
+        normal à \(\Delta\) (partie <a href="#sec:normal">1</a>).
+  </li><li> \(H\) est le point d&#x27;intersection de \(d\) et de \(\Delta\) : on écrit les deux équations réduites et on cherche
+        l&#x27;abscisse commune, comme en 2de.
+  </li><li> On calcule l&#x27;ordonnée de \(H\) avec l&#x27;une des deux équations, et on vérifie avec l&#x27;autre.
+</li></ol>
+L&#x27;exercice 6 reprend cette méthode pas à pas.</section>
+<section class="encadre exemple" id="ex:projete"><h3>Exemple 4 <span>(un projeté orthogonal)</span></h3>Déterminer les coordonnées du projeté orthogonal \(H\) du point \(A(6\pv-2)\) sur la droite \(d\) d&#x27;équation
+\(2x-y+1=0\), puis la longueur \(AH\).
+<figure><img src="figures-cours/figure-03.svg" width="261" alt="Projeté orthogonal H sur d"></figure>
+<br>
+<p class="legende">Le projeté \(H\) de \(A\) sur \(d\).</p></section>
+<section class="encadre redaction"><h3>Rédaction</h3><p class="etape"><strong>Perpendiculaire.</strong> \(\vec u\coordp{1}{2}\) dirige \(d\) (rappel : \(\coordp{-b}{a}=\coordp{1}{2}\)), donc il est
+normal à la perpendiculaire \(\Delta\) à \(d\) passant par \(A\). Ainsi \(\Delta : x+2y+c=0\), et \(A\in\Delta\) donne
+\(6-4+c=0\), soit \(c=-2\) : \(\Delta : x+2y-2=0\).
+<p class="etape"><strong>Équations réduites.</strong> \(d : y=2x+1\) et \(\Delta : y=-\dfrac12x+1\).
+<p class="etape"><strong>Intersection.</strong> L&#x27;abscisse de \(H\) vérifie \(2x+1=-\dfrac12x+1\), soit \(\dfrac52x=0\), donc \(x=0\). Alors
+\(y=2\times0+1=1\) ; on vérifie : \(-\dfrac12\times0+1=1\). Donc \(H(0\pv1)\).
+<p class="etape"><strong>Longueur.</strong> \(AH=\sqrt{(0-6)^2+\big(1-(-2)\big)^2}=\sqrt{36+9}=\sqrt{45}=3\sqrt5\).</section>
+<section class="encadre proposition" id="prop:plusproche"><h3>Proposition 3 <span>(le point le plus proche)</span></h3>Soit \(H\) le projeté orthogonal d&#x27;un point \(A\) sur une droite \(d\). Pour tout point \(M\) de \(d\) distinct de \(H\),
+\(AM&gt;AH\) : \(H\) est le point de \(d\) le plus proche de \(A\).</section>
+<section class="encadre preuveP"><h3>Démonstration</h3>Si \(A\in d\), alors \(H=A\) et \(AM&gt;0=AH\). Sinon, pour \(M\in d\), \(M\neq H\), le triangle \(AHM\) est rectangle en \(H\) et,
+d&#x27;après le théorème de Pythagore, \(AM^2=AH^2+HM^2&gt;AH^2\), car \(HM&gt;0\). Les longueurs étant positives, \(AM&gt;AH\).</section>
+<section class="encadre remarque"><h3>Remarque</h3>La longueur \(AH\) est la plus courte distance entre \(A\) et un point de \(d\) : on l&#x27;appelle la <strong>distance du point
+\(A\) à la droite \(d\)</strong>. Dans l&#x27;exemple <a href="#ex:projete">4</a>, la distance de \(A\) à \(d\) vaut \(3\sqrt5\approx6{,}7\). Un programme Python qui la calcule est
+proposé à l&#x27;exercice 18.</section>
+
+<section class="entrainement-cours" id="entrainement-sec:projete" aria-labelledby="entrainement-sec:projete-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:projete-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le projeté orthogonal d’un point sur une droite appartient à la droite.</legend>
+      <label><input type="radio" name="entrainement-sec:projete-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le projeté orthogonal d’un point sur une droite appartient à la droite.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Quel est le projeté de \((3;3)\) sur l’axe des abscisses ?</legend>
+      <label><input type="radio" name="entrainement-sec:projete-2" value="0" required> <span>\((-3;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-2" value="1" required> <span>\((3;1)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-2" value="2" required> <span>\((3;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-2" value="3" required> <span>\((0;3)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On conserve l’abscisse et on annule l’ordonnée.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le segment entre un point extérieur et son projeté est parallèle à la droite.</legend>
+      <label><input type="radio" name="entrainement-sec:projete-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le segment entre le point et son projeté suit une direction perpendiculaire à la droite.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quel est le projeté de \((4;3)\) sur l’axe des abscisses ?</legend>
+      <label><input type="radio" name="entrainement-sec:projete-4" value="0" required> <span>\((4;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-4" value="1" required> <span>\((0;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-4" value="2" required> <span>\((-4;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-4" value="3" required> <span>\((4;1)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On conserve l’abscisse et on annule l’ordonnée.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Un point déjà sur la droite est son propre projeté.</legend>
+      <label><input type="radio" name="entrainement-sec:projete-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:projete-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Un point déjà sur la droite est son propre projeté.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-3 " aria-labelledby="sec:cercle"><h2 id="sec:cercle"><span>3</span> Équation d'un cercle</h2>
+L&#x27;activité 1 (l&#x27;arroseur) introduit les équations de cercle.
+<section class="encadre definition" id="def:cercle"><h3>Définition 4 <span>(cercle)</span></h3>Soit \(\Omega\) un point et \(r\) un réel strictement positif. Le <strong>cercle</strong> \(\Cercle\) de <strong>centre</strong> \(\Omega\) et
+de <strong>rayon</strong> \(r\) est l&#x27;ensemble des points \(M\) tels que \(\Omega M=r\).</section>
+<section class="encadre proposition" id="prop:equationcercle"><h3>Proposition 5 <span>(équation d&#x27;un cercle)</span></h3>Le cercle \(\Cercle\) de centre \(\Omega(a\pv b)\) et de rayon \(r\) a pour équation
+\[(x-a)^2+(y-b)^2=r^2.\]
+Autrement dit, un point \(M(x\pv y)\) appartient à \(\Cercle\) si et seulement si \((x-a)^2+(y-b)^2=r^2\).
+<figure><img src="figures-cours/figure-04.svg" width="160" alt="Cercle de centre Ω et de rayon r"></figure>
+<br>
+<p class="legende">\(M\in\Cercle\iff\Omega M=r\).</p></section>
+<section class="encadre preuveP"><h3>Démonstration</h3>\(M\in\Cercle\iff\Omega M=r\). Les nombres \(\Omega M\) et \(r\) sont positifs, donc \(\Omega M=r\iff\Omega M^2=r^2\). Or,
+dans un repère orthonormé, \(\Omega M^2=(x-a)^2+(y-b)^2\) (rappel de 2de).</section>
+<section class="encadre exemple" id="ex:equationcercle"><h3>Exemple 5 <span>(écrire une équation de cercle)</span></h3>Le cercle de centre \(\Omega(2\pv-1)\) et de rayon \(3\) a pour équation \((x-2)^2+(y+1)^2=9\). En développant :
+\(x^2-4x+4+y^2+2y+1=9\), soit \(x^2+y^2-4x+2y-4=0\) (autre équation du même cercle).</section>
+<section class="encadre proposition" id="prop:nature"><h3>Proposition 6 <span>(nature de l&#x27;ensemble \((x-a)^2+(y-b)^2=S\))</span></h3>Soit \(a\), \(b\) et \(S\) trois réels. L&#x27;ensemble des points \(M(x\pv y)\) tels que \((x-a)^2+(y-b)^2=S\) est :
+<ul>
+  <li> le cercle de centre \(\Omega(a\pv b)\) et de rayon \(\sqrt S\) si \(S&gt;0\) ;
+  </li><li> le point \(\Omega(a\pv b)\) seul si \(S=0\) ;
+  </li><li> l&#x27;ensemble vide si \(S&lt;0\).
+</li></ul></section>
+<section class="encadre preuveP"><h3>Démonstration</h3><ul>
+  <li> Si \(S&gt;0\), on pose \(r=\sqrt S&gt;0\) : \(S=r^2\), et la proposition <a href="#prop:equationcercle">5</a> conclut.
+  </li><li> Si \(S=0\) : une somme de deux carrés est nulle si et seulement si chacun est nul (ce sont deux nombres
+        positifs). Donc \(x-a=0\) et \(y-b=0\) : \(M=\Omega\).
+  </li><li> Si \(S&lt;0\) : \((x-a)^2+(y-b)^2\geqslant0&gt;S\), l&#x27;équation n&#x27;a aucune solution.
+</li></ul></section>
+<section class="encadre exemple"><h3>Exemple 6 <span>(trois cas)</span></h3>\((x+1)^2+(y-3)^2=7\) : cercle de centre \((-1\pv3)\) et de rayon \(\sqrt7\).   \((x-2)^2+y^2=0\) : le point
+\((2\pv0)\).   \(x^2+(y+4)^2=-1\) : aucun point.</section>
+<section class="encadre attention"><h3>Attention <span>(les signes du centre)</span></h3>Dans \((x+1)^2+(y-3)^2=7\), le centre est \((-1\pv3)\) : on écrit \(x+1=x-(-1)\). Et le rayon est \(\sqrt7\), pas \(7\).</section>
+<section class="encadre methode"><h3>Méthode <span>(reconnaître une équation de cercle)</span></h3>Pour une équation \(x^2+y^2+\alpha x+\beta y+\gamma=0\) :
+<ol type="1" start="1">
+  <li> on fait apparaître des carrés avec \(x^2+2kx=(x+k)^2-k^2\) (forme canonique, comme au chapitre 1), en \(x\)
+        puis en \(y\) ;
+  </li><li> on obtient \((x-a)^2+(y-b)^2=S\) et on conclut avec la proposition <a href="#prop:nature">6</a>.
+</li></ol></section>
+<section class="encadre exemple" id="ex:reconnaitre"><h3>Exemple 7 <span>(reconnaître un cercle)</span></h3>Déterminer la nature de l&#x27;ensemble des points \(M(x\pv y)\) tels que \(x^2+y^2+4x-2y-20=0\).</section>
+<section class="encadre redaction"><h3>Rédaction</h3><p class="etape"><strong>Carrés.</strong> \(x^2+4x=(x+2)^2-4\) et \(y^2-2y=(y-1)^2-1\).
+<p class="etape"><strong>Réécrire.</strong> L&#x27;équation équivaut à \((x+2)^2-4+(y-1)^2-1-20=0\), soit \((x+2)^2+(y-1)^2=25\).
+<p class="etape"><strong>Conclure.</strong> \(25&gt;0\) : c&#x27;est le cercle de centre \(\Omega(-2\pv1)\) et de rayon \(\sqrt{25}=5\).</section>
+<section class="encadre attention"><h3>Attention <span>(toute équation n&#x27;est pas celle d&#x27;un cercle)</span></h3>Une équation \(x^2+y^2+\alpha x+\beta y+\gamma=0\) peut représenter un point ou l&#x27;ensemble vide : par exemple,
+\(x^2+y^2+2y+5=0\) équivaut à \(x^2+(y+1)^2=-4\), aucun point ne la vérifie.</section>
+<section class="encadre remarque"><h3>Remarque</h3><strong>Rappel du collège.</strong> La <strong>tangente</strong> au cercle \(\Cercle\) de centre \(\Omega\) en un point \(A\) de \(\Cercle\) est la droite passant par \(A\)
+et perpendiculaire au rayon \([\Omega A]\). Le vecteur \(\vecteur{\Omega A}\) est donc normal à la tangente.
+<strong>Exemple.</strong> Le point \(A(1\pv5)\) est sur le cercle de l&#x27;exemple <a href="#ex:reconnaitre">7</a>, car
+\((1+2)^2+(5-1)^2=9+16=25\). Comme \(\vecteur{\Omega A}\coordp{3}{4}\), la tangente en \(A\) a une équation
+\(3x+4y+c=0\), avec \(3+20+c=0\) : c&#x27;est la droite \(3x+4y-23=0\).
+<figure><img src="figures-cours/figure-05.svg" width="242" alt="Tangente en A au cercle"></figure>
+<br>
+<p class="legende">La tangente en \(A\) est perpendiculaire à \([\Omega A]\).</p></section>
+<section class="encadre methode"><h3>Méthode <span>(nature d&#x27;une équation de cercle en Python)</span></h3><pre><code>from math import sqrt
+
+def nature(alpha, beta, gamma):
+    a = -alpha / 2
+    b = -beta / 2
+    S = a**2 + b**2 - gamma
+    if S &gt; 0:
+        return [&quot;cercle&quot;, [a, b], sqrt(S)]
+    elif S == 0:
+        return [&quot;point&quot;, [a, b]]
+    else:
+        return [&quot;vide&quot;]
+
+print(nature(4, -2, -20))</code></pre>
+La fonction <code>nature</code> étudie l&#x27;équation \(x^2+y^2+\alpha x+\beta y+\gamma=0\). En faisant apparaître les carrés,
+elle s&#x27;écrit \((x-a)^2+(y-b)^2=S\) avec
+\[a=-\frac{\alpha}{2},\quad b=-\frac{\beta}{2},\quad S=a^2+b^2-\gamma.\]
+Elle renvoie une <strong>liste</strong> : la nature, puis le centre (lui-même une liste) et le rayon.
+Le programme affiche <code>[&#x27;cercle&#x27;, [-2.0, 1.0], 5.0]</code> : on retrouve l&#x27;exemple <a href="#ex:reconnaitre">7</a>.</section>
+
+<section class="entrainement-cours" id="entrainement-sec:cercle" aria-labelledby="entrainement-sec:cercle-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:cercle-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. L’équation d’un cercle de centre \((a;b)\) et de rayon \(r\) est \((x-a)^2+(y-b)^2=r^2\).</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’équation d’un cercle de centre \((a;b)\) et de rayon \(r\) est \((x-a)^2+(y-b)^2=r^2\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quel est le rayon de \(x^2+(y-1)^2=9\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-2" value="0" required> <span>\(1\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-2" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-2" value="2" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-2" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le membre de droite est le carré du rayon.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le nombre du membre de droite est le rayon lui-même.</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le membre de droite est le carré du rayon.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quel est le rayon de \(x^2+(y-1)^2=16\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-4" value="0" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-4" value="1" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-4" value="2" required> <span>\(1\)</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-4" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le membre de droite est le carré du rayon.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Un point du cercle est à la distance \(r\) du centre.</legend>
+      <label><input type="radio" name="entrainement-sec:cercle-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:cercle-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Un point du cercle est à la distance \(r\) du centre.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-4 " aria-labelledby="sec:mamb"><h2 id="sec:mamb"><span>4</span> Cercle et produit scalaire</h2>
+<section class="encadre proposition" id="prop:mamb"><h3>Proposition 7 <span>(transformation de \(\vecteur{MA}\cdot\vecteur{MB}\))</span></h3>Soit \(A\) et \(B\) deux points et \(I\) le milieu de \([AB]\). Pour tout point \(M\) :
+\[\vecteur{MA}\cdot\vecteur{MB}=MI^2-IA^2=MI^2-\frac{AB^2}{4}.\]</section>
+<section class="encadre preuveP"><h3>Démonstration</h3>D&#x27;après la relation de Chasles, \(\vecteur{MA}=\vecteur{MI}+\vecteur{IA}\) et \(\vecteur{MB}=\vecteur{MI}+\vecteur{IB}
+=\vecteur{MI}-\vecteur{IA}\), car \(I\) est le milieu de \([AB]\). On développe (proposition 10 du chapitre 6) :
+\[\vecteur{MA}\cdot\vecteur{MB}=\big(\vecteur{MI}+\vecteur{IA}\big)\cdot\big(\vecteur{MI}-\vecteur{IA}\big)
+=\vecteur{MI}^2-\vecteur{MI}\cdot\vecteur{IA}+\vecteur{IA}\cdot\vecteur{MI}-\vecteur{IA}^2=MI^2-IA^2,\]
+et \(IA=\dfrac{AB}{2}\), donc \(IA^2=\dfrac{AB^2}{4}\).</section>
+<section class="encadre theoreme" id="th:diametre"><h3>Théorème 8 <span>(cercle de diamètre \(\lbrack AB\rbrack\))</span></h3>Soit \(A\) et \(B\) deux points distincts. L&#x27;ensemble des points \(M\) tels que
+\[\vecteur{MA}\cdot\vecteur{MB}=0\]
+est le <strong>cercle de diamètre \([AB]\)</strong>.
+<figure><img src="figures-cours/figure-06.svg" width="141" alt="Triangle rectangle inscrit dans le cercle de diamètre AB"></figure>
+<br>
+<p class="legende">\(\vecteur{MA}\cdot\vecteur{MB}=0\).</p></section>
+<section class="encadre preuveT"><h3>Démonstration</h3>Soit \(I\) le milieu de \([AB]\). D&#x27;après la proposition <a href="#prop:mamb">7</a>,
+\[\vecteur{MA}\cdot\vecteur{MB}=0\iff MI^2-IA^2=0\iff MI^2=IA^2\iff MI=IA,\]
+car \(MI\) et \(IA\) sont des nombres positifs. L&#x27;ensemble cherché est donc le cercle de centre \(I\) et de rayon
+\(IA=\dfrac{AB}{2}\), c&#x27;est-à-dire le cercle de diamètre \([AB]\).</section>
+<section class="encadre remarque"><h3>Remarque</h3>Pour \(M\) distinct de \(A\) et de \(B\), \(\vecteur{MA}\cdot\vecteur{MB}=0\) signifie que le triangle \(AMB\) est rectangle en
+\(M\) : on retrouve la propriété de Thalès de la note historique, et sa réciproque.</section>
+<section class="encadre corollaire" id="cor:diametre"><h3>Corollaire 9 <span>(équation du cercle de diamètre \(\lbrack AB\rbrack\))</span></h3>Si \(A(x_A\pv y_A)\) et \(B(x_B\pv y_B)\) sont distincts, le cercle de diamètre \([AB]\) a pour équation
+\[(x-x_A)(x-x_B)+(y-y_A)(y-y_B)=0.\]</section>
+<section class="encadre preuveC"><h3>Démonstration</h3>Pour \(M(x\pv y)\) : \(\vecteur{MA}\coordp{x_A-x}{y_A-y}\) et \(\vecteur{MB}\coordp{x_B-x}{y_B-y}\), donc
+\(\vecteur{MA}\cdot\vecteur{MB}=(x_A-x)(x_B-x)+(y_A-y)(y_B-y)=(x-x_A)(x-x_B)+(y-y_A)(y-y_B)\) (on a changé le signe des
+deux facteurs de chaque produit). Le théorème <a href="#th:diametre">8</a> conclut. Une autre démonstration est proposée à
+l&#x27;exercice 47.</section>
+<section class="encadre exemple" id="ex:diametre"><h3>Exemple 8 <span>(le cercle de diamètre \(\lbrack AB\rbrack\), avec \(A(1\pv-2)\) et \(B(5\pv4)\))</span></h3>D&#x27;après le corollaire <a href="#cor:diametre">9</a>, une équation est \((x-1)(x-5)+(y+2)(y-4)=0\), soit
+\(x^2+y^2-6x-2y-3=0\). On vérifie avec la méthode de la partie <a href="#sec:cercle">3</a> : elle équivaut à
+\((x-3)^2+(y-1)^2=13\), cercle de centre \((3\pv1)\), le milieu de \([AB]\), et de rayon \(\sqrt{13}=\dfrac{AB}{2}\), car
+\(AB=\sqrt{16+36}=\sqrt{52}=2\sqrt{13}\).</section>
+<section class="encadre methode"><h3>Méthode <span>(ensemble des points \(M\) tels que \(\vecteur{MA}\cdot\vecteur{MB}=k\))</span></h3>Avec la proposition <a href="#prop:mamb">7</a>, l&#x27;égalité devient \(MI^2=k+\dfrac{AB^2}{4}\). Selon le signe du second membre,
+on obtient un cercle de centre \(I\), le point \(I\) seul, ou l&#x27;ensemble vide.</section>
+<section class="encadre exemple" id="ex:mambk"><h3>Exemple 9 <span>(avec \(AB=6\))</span></h3>\(A\) et \(B\) sont deux points tels que \(AB=6\), et \(I\) est le milieu de \([AB]\) : \(\dfrac{AB^2}{4}=9\).
+<ul>
+  <li> \(\vecteur{MA}\cdot\vecteur{MB}=7\iff MI^2=16\iff MI=4\) : c&#x27;est le cercle de centre \(I\) et de rayon \(4\).
+  </li><li> \(\vecteur{MA}\cdot\vecteur{MB}=-9\iff MI^2=0\) : c&#x27;est le point \(I\) seul.
+  </li><li> \(\vecteur{MA}\cdot\vecteur{MB}=-10\iff MI^2=-1\) : aucun point.
+</li></ul></section>
+
+<section class="entrainement-cours" id="entrainement-sec:mamb" aria-labelledby="entrainement-sec:mamb-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:mamb-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si \(M\) est sur le cercle de diamètre \([AB]\), avec \(M\ne A,B\), alors \(\overrightarrow{MA}\cdot\overrightarrow{MB}=0\).</legend>
+      <label><input type="radio" name="entrainement-sec:mamb-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Si \(M\) est sur le cercle de diamètre \([AB]\), avec \(M\ne A,B\), alors \(\overrightarrow{MA}\cdot\overrightarrow{MB}=0\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Pour \(A(-3;0)\) et \(B(3;0)\), quel point appartient au cercle de diamètre \([AB]\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:mamb-2" value="0" required> <span>\((0;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-2" value="1" required> <span>\((0;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-2" value="2" required> <span>\((0;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-2" value="3" required> <span>\((0;-4)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le centre est l’origine et le rayon vaut \(3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le produit scalaire nul décrit un angle plat dans un triangle non dégénéré.</legend>
+      <label><input type="radio" name="entrainement-sec:mamb-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Dans un triangle non dégénéré, l’annulation du produit scalaire des deux vecteurs non nuls indique un angle droit.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Pour \(A(-4;0)\) et \(B(4;0)\), quel point appartient au cercle de diamètre \([AB]\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:mamb-4" value="0" required> <span>\((0;5)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-4" value="1" required> <span>\((0;-5)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-4" value="2" required> <span>\((0;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-4" value="3" required> <span>\((0;0)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le centre est l’origine et le rayon vaut \(4\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’orthogonalité peut servir à reconnaître un point d’un cercle de diamètre donné.</legend>
+      <label><input type="radio" name="entrainement-sec:mamb-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:mamb-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’orthogonalité peut servir à reconnaître un point d’un cercle de diamètre donné.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-5 " aria-labelledby="memo"><h2 id="memo"><span>5</span> Mémo</h2><div class="grille-memo"><section class="encadre vert"><h3>À retenir</h3><ul>
+  <li> \(ax+by+c=0\) : \(\coordp{a}{b}\) normal, \(\coordp{-b}{a}\) directeur.
+  </li><li> \(d\perp d&#x27;\iff aa&#x27;+bb&#x27;=0\).
+  </li><li> Projeté \(H\) : intersection de \(d\) et de la perpendiculaire par \(A\).
+  </li><li> Cercle de centre \((a\pv b)\), de rayon \(r\) : \((x-a)^2+(y-b)^2=r^2\).
+  </li><li> \(x^2+2kx=(x+k)^2-k^2\) pour reconnaître un cercle.
+  </li><li> \(\vecteur{MA}\cdot\vecteur{MB}=MI^2-\dfrac{AB^2}{4}\).
+  </li><li> \(\vecteur{MA}\cdot\vecteur{MB}=0\iff M\) sur le cercle de diamètre \([AB]\).
+</li></ul></section><section class="encadre rouge"><h3>Erreurs à éviter</h3><ul>
+  <li> <strong>Confondre normal et directeur</strong> : \(\coordp{a}{b}\) est normal à \(ax+by+c=0\).
+  </li><li> <strong>Oublier de calculer \(c\)</strong> avec le point donné.
+  </li><li> <strong>Se tromper de signe</strong> : \((x+1)^2\) donne l&#x27;abscisse \(-1\) du centre.
+  </li><li> <strong>Oublier la racine</strong> : \((x-a)^2+(y-b)^2=7\) a pour rayon \(\sqrt7\).
+  </li><li> <strong>Conclure trop vite</strong> : \(x^2+y^2+\dots=0\) n&#x27;est pas toujours un cercle.
+</li></ul></section></div></section>
+</div>
+</div>
+<footer>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body>
+</html>

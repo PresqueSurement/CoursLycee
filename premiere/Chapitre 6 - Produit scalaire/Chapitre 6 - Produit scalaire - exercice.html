@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 6 — Produit scalaire · Fiche d’exercices</title>
+<style>
+:root{--numero-sur-accent:#fff;color-scheme:light dark;--fond:#eaf0f5;--page:#fff;--texte:#182333;--liens:#194781;--bleu:#194582;--ligne:#afc2db;--badge:#194582;--encart:#f1f6fc;--sep:#dce4ed;--orange:#9b4508;--orange-fond:#fbf2e8;--nav:#dceaff;--nav-texte:#132f55}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.1rem/1.63 var(--police-chapitre)}main{max-width:57rem;margin:auto;background:var(--page);min-height:100vh;padding:clamp(.85rem,4vw,2.5rem)}
+.bandeau{border-radius:1rem;background:#173861;color:white;padding:clamp(1.15rem,4vw,2.35rem);font-family:var(--police-chapitre)}.niveau{font-size:.85rem;margin:0;color:#d7e9ff;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(1.75rem,5vw,3.05rem);line-height:1.13;margin:.35rem 0 1.15rem;letter-spacing:-.035em}.actions{display:flex;flex-wrap:wrap;gap:.55rem}.actions a{display:inline-flex;align-items:center;padding:.47rem .78rem;min-height:2.75rem;background:var(--nav);color:var(--nav-texte);text-decoration:none;border:1px solid transparent;border-radius:.52rem;font-size:.9rem;font-weight:720;line-height:1.25}.actions a:hover{background:white;border-color:#8bb7e8}.actions a.pdf{background:transparent;color:white;border-color:#9bb9de}.actions a.pdf:hover{background:#244e7f}
+a{color:var(--liens)}a:focus-visible{outline:3px solid #b96317;outline-offset:3px}
+.partie{--accent:var(--bleu);margin-top:1.85rem}.autonomie{--accent:#13676a}.plus-loin{--accent:var(--orange)}.reponses{--accent:#65478a}
+h2,h3,h4{font-family:var(--police-chapitre);line-height:1.25;scroll-margin-top:1rem}h2{color:var(--accent);border-bottom:3px solid currentColor;display:flex;align-items:center;gap:.65rem;padding-bottom:.45rem;font-size:clamp(1.27rem,3vw,1.75rem);margin:0 0 1.15rem}h2 span:first-child{background:var(--accent);color:white;border-radius:.33rem;padding:.25rem .53rem;font-size:.8em;color:var(--numero-sur-accent)}
+h3{display:flex;align-items:center;flex-wrap:wrap;gap:.32rem .6rem;font-size:1.12rem;color:var(--bleu);margin:0 0 .58rem}.numero,.activite h3 span{background:var(--badge);color:white;border-radius:.26rem;padding:.22rem .47rem;font-size:.85em}.rocket{color:var(--orange);font-size:.8em;letter-spacing:.13em}
+.activite h3,.activite h4{color:var(--orange)}.activite h3 span{background:#a3480c}.activite h4{font-size:1.03rem;margin:1.05rem 0 .35rem}.exercice,.activite{padding:1rem 0;border-bottom:1px solid var(--sep);scroll-margin-top:1rem}.activite{padding-top:.35rem}
+.renvoi{background:color-mix(in srgb,var(--accent-cours) 8%,var(--page));border:1px solid color-mix(in srgb,var(--accent-cours) 35%,var(--page));border-left:.25rem solid var(--accent-cours);padding:.55rem .82rem;margin:1rem 0 .4rem;border-radius:.42rem}.renvoi strong{font:750 .92rem/1.2 var(--police-chapitre);color:var(--accent-cours)}.renvoi div{font-size:1rem}.renvoi span{white-space:normal}
+ol,ul{margin:.48rem 0 .55rem;padding-inline-start:1.65em}li+li{margin-top:.3rem}.tasks{display:grid;grid-template-columns:repeat(var(--colonnes,1),minmax(0,1fr));gap:.35rem 1.45rem}.tasks li+li{margin:0}.tasks .large{grid-column:1/-1}.figure{margin:.8rem auto;max-width:min(var(--figure-width),100%);text-align:center}.figure img,.figure svg{display:block;width:100%;height:auto;background:#fff;border-radius:.3rem}.figures{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.35rem}.figures .figure{margin:.6rem 0;max-width:min(var(--figure-width),46%)}.definitions{position:absolute;width:0;height:0;overflow:hidden}
+.math-display{overflow-x:auto}mjx-container[jax="SVG"]:not([display]){display:inline-block;max-width:100%}mjx-container[jax="SVG"]:not([display])>svg{max-width:100%;height:auto}.reponse{margin:.55rem 0}.reponse a{font:750 .91rem var(--police-chapitre)}.credits{font: .86rem/1.5 var(--police-chapitre);border-top:1px solid var(--sep);padding-top:1rem;margin-top:1.5rem;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+@media(max-width:38rem){.tasks{grid-template-columns:repeat(min(var(--colonnes,1),2),minmax(0,1fr))}.actions a{font-size:.85rem}body{font-size:1.02rem}}
+@media(max-width:29rem){.tasks{display:block}.tasks li+li{margin-top:.3rem}}
+
+:root[data-theme="sombre"]{--numero-sur-accent:#152338;color-scheme:dark;--fond:#131a25;--page:#1a2330;--texte:#edf2fa;--liens:#a9cefb;--bleu:#a7cdfc;--ligne:#4c637e;--badge:#254e81;--encart:#233247;--sep:#36455a;--orange:#ffb77f}
+[data-theme="sombre"] .autonomie{--accent:#80cbd0}
+[data-theme="sombre"] .reponses{--accent:#c8b1ee}
+:root[data-theme="clair"]{color-scheme:light}
+.bandeau{padding:clamp(.65rem,2.2vw,1.3rem) clamp(.8rem,3vw,1.55rem)}
+.bandeau h1{font-size:clamp(1.35rem,4vw,2.35rem);margin:.18rem 0 .55rem}
+.actions button{font:inherit;cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;padding:.44rem .68rem;border:1px solid #9bb9de;border-radius:.52rem;background:#244e7f;color:white;font-family:var(--police-chapitre);font-size:.9rem;font-weight:720;line-height:1.25}
+.actions button:hover{background:#32639b}
+.actions button[aria-pressed="true"]{background:#dceaff;color:#132f55;border-color:#dceaff;box-shadow:inset 0 0 0 2px #32639b}
+.actions button:focus-visible{outline:3px solid #ffd090;outline-offset:3px}
+@media(max-width:38rem){.bandeau .niveau{font-size:.7rem;letter-spacing:.04em}.actions{gap:.32rem}.actions a,.actions button{padding:.32rem .48rem;font-size:.79rem;min-height:2.35rem}}
+@media print{body,main{background:white;color:black}.bandeau{background:white;color:#172c4a;padding:0}.niveau{color:#172c4a}.actions{display:none}.figures,.figure,h3,h2{break-inside:avoid}h2,h3{break-after:avoid}}
+
+.indices { margin-top: .8rem; font-size: .98rem; }
+.indices details { border: 1px solid var(--ligne); border-radius: .48rem; background: var(--encart); }
+.indices summary { cursor: pointer; padding: .43rem .7rem; color: var(--bleu); font: 650 .88rem/1.4 var(--police-chapitre); }
+.indice-contenu { padding: 0 .55rem .5rem; }
+.indice-contenu > p { margin: .15rem .15rem .4rem; }
+.indice-contenu details { background: var(--page); }
+.sommaire .sommaire-numero { border-radius: .33rem; color: var(--numero-sur-accent); }
+.actions .lien-cours { background: #f2e0f7; color: var(--couleur-cours); }
+.actions .lien-cours:hover { background: #fff; border-color: #f2e0f7; }
+.renvoi a { display: inline-flex; align-items: center; gap: .55rem; margin-top: .35rem; min-height: 2.75rem; padding: .35rem .65rem; border: 1px solid color-mix(in srgb, var(--accent-cours) 50%, var(--page)); border-radius: .5rem; background: var(--page); color: var(--accent-cours); font-weight: 700; }
+.renvoi a:hover { border-color: var(--accent-cours); background: color-mix(in srgb, var(--accent-cours) 13%, var(--page)); }
+.renvoi-icone { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; flex: none; border-radius: .25rem; background: var(--accent-cours); color: var(--page); text-decoration: none; }
+</style>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="produit-scalaire.css">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "macros": {"vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert #1\\right\\rVert", 1], "coord": ["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "Dte": "\\mathscr{D}", "Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "pv": "\\,;\\,", "oij": "(O\\,;\\vec{\\imath},\\vec{\\jmath})", "Intff": ["\\left[#1\\,;#2\\right]", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script src="../../commun/theme.js"></script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body id="haut"><main>
+<header class="bandeau"><p class="niveau">Première spécialité mathématiques · Chapitre 6 · Fiche d’exercices</p>
+<h1>Produit scalaire</h1>
+<div class="actions"><a class="lien-cours" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html" target="_blank" rel="noopener">Voir le cours ↗</a> <a class="pdf" href="exercices_produit_scalaire.pdf">PDF original</a> <button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></div></header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Sommaire</span></summary><ol><li class=""><a href="#partie-1"><span class="sommaire-numero">1</span> <span>Au fil du cours</span></a></li><li class="autonomie"><a href="#partie-2"><span class="sommaire-numero">2</span> <span>Autonomie</span></a></li><li class="plus-loin"><a href="#partie-3"><span class="sommaire-numero">3</span> <span>Pour aller plus loin ◆</span></a></li><li class="reponses"><a href="#partie-4"><span class="sommaire-numero">4</span> <span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie "><h2 id="partie-1" class=""><span>1</span> Au fil du cours</h2>
+
+
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Révisions de Seconde : les vecteurs</h3>
+ Avant de commencer, relire les « <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#rappels">Rappels de 2de</a> » au début du cours. Le plan est
+muni d&#x27;un repère orthonormé \(\oij\).
+<br>
+
+<strong>Partie A. Lire des vecteurs.</strong>  On considère la figure
+ci-contre.
+<ol type="a">
+  <li> Citer les vecteurs de même direction.
+  </li><li> Parmi eux, citer ceux qui ont le même sens.
+  </li><li> Citer les vecteurs égaux.
+  </li><li> Donner les coordonnées de chaque vecteur.
+</li></ol>
+
+
+<figure class="figure" style="--figure-width:180px"><img src="figures/exercice-01.svg" alt="Figure 1 du document source"></figure>
+
+<br>
+<strong>Partie B. Construire des vecteurs.</strong> 
+<ol type="a">
+  <li> Construire un représentant des vecteurs \(\vec u\coord{1}{-2}\), \(\vec v\coord{-1}{0}\) et
+  \(\vec w\coord{-2}{-3}\).
+  </li><li> Construire un représentant de \(-\vec u\) et de \(-\vec v\), puis donner leurs coordonnées.
+</li></ol>
+<strong>Partie C. Coordonnées et longueurs.</strong> 
+\(A(2\pv-3)\), \(B(4\pv5)\) et \(C(-1\pv-2)\) sont trois points.
+<ol type="a">
+  <li> Calculer les coordonnées du vecteur \(\vecteur{AB}\).
+  </li><li> Déterminer les coordonnées du point \(D\) tel que le quadrilatère \(ABCD\) soit un
+  parallélogramme.
+  </li><li> Calculer les longueurs des côtés de \(ABCD\).
+</li></ol>
+<strong>Partie D. Relation de Chasles.</strong> 
+\(ABCD\) est un parallélogramme de centre \(O\). Recopier et compléter les égalités suivantes.<br>
+
+<ol class="tasks" style="--colonnes:3" type="a">
+  <li> \(\vecteur{AD}+\vecteur{DC}=\ldots\)
+  </li><li> \(\vecteur{OD}+\vecteur{OB}=\ldots\)
+  </li><li> \(\vecteur{BD}+\vecteur{DA}=\ldots\)
+  </li><li> \(\vecteur{AB}+\vecteur{OD}=\ldots\)
+  </li><li> \(\vecteur{AD}+\vecteur{CB}=\ldots\)
+  </li><li> \(\vecteur{BC}+\vecteur{BA}=\ldots\)
+</li></ol>
+</article>
+
+
+
+<article class="activite" id="activite-2"><h3><span class="numero">Activité 2</span> La voiture en panne</h3>
+Une voiture est tombée en panne. On souhaite la déplacer d&#x27;un point \(A\) vers un point \(B\).
+Quatre personnes la poussent en exerçant des forces de même intensité, mais avec des directions
+différentes (schéma ci-dessous, vue de dessus). Elles n&#x27;ont pas toutes la même efficacité pour
+déplacer la voiture de \(A\) vers \(B\) : on dit que ces forces «  n&#x27;effectuent pas le même
+travail  ».
+<br>
+
+<figure class="figure" style="--figure-width:283px"><img src="figures/exercice-02.svg" alt="Figure 2 du document source"></figure>
+
+<ol><li> Classer ces personnes de la plus efficace à la moins efficace pour déplacer la voiture
+  de \(A\) vers \(B\). Expliquer ce classement.
+</li></ol>
+Pour traduire l&#x27;efficacité d&#x27;une force \(\vec F\), on s&#x27;intéresse au vecteur \(\vec p\) obtenu en
+projetant orthogonalement \(\vec F\) sur la droite \((AB)\) : c&#x27;est la seule partie de la force qui
+fait avancer la voiture dans la direction voulue. Les physiciens ont introduit au <span>xix</span><sup>e</sup>
+siècle la notion de <strong>travail</strong> d&#x27;une force :
+<br><blockquote>
+Le travail d&#x27;une force constante \(\vec F\) sur le trajet de \(A\) vers \(B\) est appelé
+<strong>produit scalaire</strong> de \(\vec F\) et de \(\vecteur{AB}\). On le note
+\(\vec F\cdot\vecteur{AB}\) et il vaut :<br>
+•  \(AB\times\norme{\vec p}\) si \(\vecteur{AB}\) et \(\vec p\) ont le même
+sens ; 
+•  \(-AB\times\norme{\vec p}\) si \(\vecteur{AB}\) et \(\vec p\) sont de sens
+contraires.</blockquote>
+<br>
+
+<ol start="2">
+  <li> On a reproduit ci-contre les quatre forces dans un repère orthonormé, avec \(A(0\pv0)\) et
+  \(B(4\pv0)\). Elles ont toutes pour norme \(2\), et \(\vec F_2\) fait un angle de \(45^\circ\) avec la
+  droite \((AB)\).
+  <ol type="a">
+    <li> Reproduire le schéma et construire le projeté orthogonal de chaque vecteur sur la
+    droite \((AB)\).
+    </li><li> Calculer le produit scalaire \(\vec F_k\cdot\vecteur{AB}\) pour \(k\) allant de \(1\) à \(4\).
+    </li><li> Vérifier la réponse donnée à la question 1.
+  </li></ol>
+</li></ol>
+
+
+<figure class="figure" style="--figure-width:132px"><img src="figures/exercice-03.svg" alt="Figure 3 du document source"></figure>
+
+</article>
+
+
+
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Produit scalaire et projection orthogonale (déf. 1 et déf. 2)</div><div class="renvoi-liens"><a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:projete">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> QCM</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+<ol><li> Dans le triangle \(AEB\) ci-dessous, \(C\) est le pied de la hauteur issue de \(E\).
+  <div>
+  <figure class="figure" style="--figure-width:102px"><img src="figures/exercice-04.svg" alt="Figure 4 du document source"></figure></div>
+  <strong>a)</strong> \({\vecteur{AB}\cdot\vecteur{AE}}=30\)  <strong>b)</strong> \({\vecteur{AB}\cdot\vecteur{AE}}=15\)<br>
+  <strong>c)</strong> \({\vecteur{EB}\cdot\vecteur{EC}}=16\)  <strong>d)</strong> \({\vecteur{EB}\cdot\vecteur{EC}}=8\)
+  </li><li> \(ABD\) et \(BCD\) sont des triangles équilatéraux et \(BD=6\) cm.
+  <div>
+  <figure class="figure" style="--figure-width:118px"><img src="figures/exercice-05.svg" alt="Figure 5 du document source"></figure></div>
+  <strong>a)</strong> \({\vecteur{AB}\cdot\vecteur{AD}}=18\)  <strong>b)</strong> \({\vecteur{BA}\cdot\vecteur{CD}}=6\)<br>
+  <strong>c)</strong> \({\vecteur{BA}\cdot\vecteur{BC}}=-18\)  <strong>d)</strong> \({\vecteur{DB}\cdot\vecteur{CD}}=18\)
+  </li><li> Sur quelle(s) figure(s) a-t-on \({\vec u\cdot\vec v}&gt;0\) ?
+  <div>
+  <figure class="figure" style="--figure-width:197px"><img src="figures/exercice-06.svg" alt="Figure 6 du document source"></figure></div>
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> Questions flash</h3>
+\(ACBD\) est un losange de centre \(O\). \(E\) et \(F\) sont les projetés orthogonaux de \(O\) sur les
+droites \((CB)\) et \((AD)\).
+<div>
+<figure class="figure" style="--figure-width:133px"><img src="figures/exercice-07.svg" alt="Figure 7 du document source"></figure></div>
+Dans chaque cas, on projette orthogonalement les deux extrémités du vecteur sur la droite
+indiquée. Quel vecteur obtient-on ?<br>
+<ol class="tasks" style="--colonnes:2" type="a">
+  <li> \(\vecteur{AC}\) sur \((AB)\)
+  </li><li> \(\vecteur{BD}\) sur \((DC)\)
+  </li><li> \(\vecteur{OC}\) sur \((BC)\)
+  </li><li> \(\vecteur{AD}\) sur \((CD)\)
+  </li><li> \(\vecteur{OB}\) sur \((EF)\)
+  </li><li> \(\vecteur{AB}\) sur \((EF)\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> </h3>
+Les carrés du quadrillage sont de côté \(1\). Calculer \({\vecteur{AB}\cdot\vecteur{AC}}\) dans chaque
+cas.
+<div>
+<figure class="figure" style="--figure-width:230px"><img src="figures/exercice-08.svg" alt="Figure 8 du document source"></figure></div>
+<div class="indices"><details><summary>Indice 1 · cas c) et d)</summary><div class="indice-contenu"><p>Projette C sur la droite (AB). Le projeté peut se trouver hors du segment [AB].</p><details><summary>Indice 2 · cas c) et d)</summary><div class="indice-contenu"><p>Appelle H ce projeté. Lis AB et AH sur le quadrillage, puis forme leur produit.</p><details><summary>Indice 3 · cas c) et d)</summary><div class="indice-contenu"><p>Compare le sens de A vers H au sens de A vers B pour choisir le signe.</p></div></details></div></details></div></details></div></article>
+
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> </h3>
+Les carrés du quadrillage sont de côté \(1\). Calculer les produits scalaires suivants.
+<div>
+<figure class="figure" style="--figure-width:140px"><img src="figures/exercice-09.svg" alt="Figure 9 du document source"></figure></div>
+<ol class="tasks" style="--colonnes:3" type="a">
+  <li> \({\vec u\cdot\vec v}\)
+  </li><li> \({\vec t\cdot\vec w}\)
+  </li><li> \({\vec m\cdot\vec h}\)
+  </li><li> \({\vec w\cdot\vec u}\)
+  </li><li> \({\vec v\cdot\vec w}\)
+  </li><li> \({\vec m\cdot\vec u}\)
+</li></ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Cosinus, règles de calcul, coordonnées, orthogonalité (déf. 3 à cor. 13)</div><div class="renvoi-liens"><a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:angle">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a> <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#partie-3">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a> <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:orthogonaux">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> QCM</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+<ol><li> Sur la figure ci-dessous :
+  <div>
+  <figure class="figure" style="--figure-width:112px"><img src="figures/exercice-10.svg" alt="Figure 10 du document source"></figure></div>
+  <strong>a)</strong> \({\vecteur{AB}\cdot\vecteur{AC}}=20\)  <strong>b)</strong> \({\vecteur{AB}\cdot\vecteur{AC}}=10\)<br>
+  <strong>c)</strong> \({\vecteur{AB}\cdot\vecteur{AC}}=10\sqrt3\) 
+  <strong>d)</strong> \({\vecteur{AB}\cdot\vecteur{AC}}=\dfrac{9\sqrt3}{2}\)
+  </li><li> Si \(\vec u\coord{2}{-1}\) et \(\vec v\coord{1}{3}\) dans un repère orthonormé, alors :<br>
+  <strong>a)</strong> \(\norme{\vec u}^2=1\)  <strong>b)</strong> \(\norme{\vec v}^2=10\) 
+  <strong>c)</strong> \(\norme{\vec u+\vec v}^2=13\)  <strong>d)</strong> \(\norme{\vec u+\vec v}^2=15\)
+  </li><li> Dans un repère orthonormé, \(\vec u\coord{6}{-3}\) est orthogonal à :<br>
+  <strong>a)</strong> \(\vec v\coord{10}{20}\)  <strong>b)</strong> \(\vec v\coord{1}{-2}\) 
+  <strong>c)</strong> \(\vec v\coord{-15}{30}\)  <strong>d)</strong> \(\vec v\coord{a}{2a}\) avec \(a\in\R\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol><li> Les vecteurs \(\vec u\coordp{2}{-3}\) et \(\vec v\coordp{-4}{6}\) :<br>
+  <strong>a)</strong> sont colinéaires  <strong>b)</strong> ont le même sens 
+  <strong>c)</strong> vérifient \(\vec v=-2\vec u\)
+  </li><li> Les solutions de l&#x27;équation \(2x^2-8x+6=0\) sont :<br>
+  <strong>a)</strong> \(1\) et \(3\)  <strong>b)</strong> \(-1\) et \(-3\)  <strong>c)</strong> \(2\) et \(6\)
+  </li><li> \(\Pb(A)=0{,}5\) et \(\Pb_A(B)=0{,}4\). Alors \(\Pb(A\cap B)\) est égal à :<br>
+  <strong>a)</strong> \(0{,}2\)  <strong>b)</strong> \(0{,}9\)  <strong>c)</strong> \(0{,}8\)
+  </li><li> \(f(x)=x^2-3x\). Alors \(f&#x27;(2)\) est égal à :<br>
+  <strong>a)</strong> \(1\)  <strong>b)</strong> \(-2\)  <strong>c)</strong> \(4\)
+  </li><li> \(\sin\Big(\dfrac{5\pi}{6}\Big)\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac12\)  <strong>b)</strong> \(-\dfrac12\) 
+  <strong>c)</strong> \(\sin\Big(\dfrac{\pi}{6}\Big)\)
+  </li><li> La fonction \(g : x\mapsto x^3-3x\) est décroissante sur :<br>
+  <strong>a)</strong> \(\Intff{-1}{1}\)  <strong>b)</strong> \(\Intfo{0}{+\infty}\) 
+  <strong>c)</strong> \(\Intff{-1}{0}\)
+  </li><li> Dans un repère orthonormé, \(A(1\pv2)\) et \(B(4\pv6)\). Alors \(AB\) est égal à :<br>
+  <strong>a)</strong> \(5\)  <strong>b)</strong> \(7\)  <strong>c)</strong> \(\sqrt{25}\)
+  </li><li> Une équation de la tangente à la parabole d&#x27;équation \(y=x^2\) au point d&#x27;abscisse \(1\)
+  est :<br>
+  <strong>a)</strong> \(y=2x-1\)  <strong>b)</strong> \(y=2x+1\)  <strong>c)</strong> \(y=x\)
+  </li><li> La fonction \(x\mapsto x^4+x^2\) définie sur \(\R\) est :<br>
+  <strong>a)</strong> paire  <strong>b)</strong> impaire  <strong>c)</strong> ni paire, ni impaire
+  </li><li> \(ABCD\) est un carré de côté \(3\). Alors \({\vecteur{AB}\cdot\vecteur{AC}}\) est égal à :<br>
+  <strong>a)</strong> \(9\)  <strong>b)</strong> \(9\sqrt2\)  <strong>c)</strong> \({\vecteur{AB}\cdot\vecteur{AB}}\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> </h3>
+Dans le repère orthonormé \(\oij\), calculer \({\vec u\cdot\vec v}\) dans chacun des cas suivants.
+<ol type="a">
+  <li> \(\vec u=3\vec\imath-5\vec\jmath\) et \(\vec v=-\vec\jmath\).
+  </li><li> \(\norme{\vec u}=7\), \(\norme{\vec v}=2\) et \((\vec u,\vec v)=60^\circ\).
+  </li><li> \(\norme{\vec u}=3\), \(\norme{\vec v}=4\) et \(\norme{\vec u+\vec v}=5\).
+<div class="indices"><details><summary>Indice 1 · question c)</summary><div class="indice-contenu"><p>Quelle identité relie le carré de la norme de la somme au produit scalaire ?</p><details><summary>Indice 2 · question c)</summary><div class="indice-contenu"><p>Dans cette identité, remplace les trois normes par les données, puis élève-les au carré.</p><details><summary>Indice 3 · question c)</summary><div class="indice-contenu"><p>Soustrais les deux carrés des normes individuelles, puis divise par 2.</p></div></details></div></details></div></details></div></li></ol>
+</article>
+
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> </h3>
+Dans un repère orthonormé \(\oij\), les points \(A\), \(B\), \(C\), \(D\) ont pour coordonnées
+respectives \((-3\pv8)\), \((-1\pv3)\), \((0\pv7)\) et \((-5\pv5)\). Démontrer que les droites \((AB)\) et
+\((CD)\) sont perpendiculaires.
+</article>
+
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> </h3>
+\(ABCD\) est un carré, \(I\) est le milieu de \([AD]\) et \(J\) est le milieu de \([CD]\). Démontrer que
+les droites \((IB)\) et \((AJ)\) sont perpendiculaires en utilisant deux méthodes différentes
+(on s&#x27;aidera d&#x27;un schéma).
+<div class="indices"><details><summary>Indice 1 · méthode géométrique</summary><div class="indice-contenu"><p>Décompose IB en IA + AB et AJ en AD + DJ avec Chasles.</p><details><summary>Indice 2 · méthode géométrique</summary><div class="indice-contenu"><p>Dans le développement, deux produits sont nuls par orthogonalité. Compare les deux produits restants à l’aide des milieux.</p></div></details></div></details></div><div class="indices"><details><summary>Indice 3 · méthode par coordonnées</summary><div class="indice-contenu"><p>Prends A pour origine et oriente les axes suivant AB et AD. Tu peux choisir le côté du carré comme unité.</p><details><summary>Indice 4 · méthode par coordonnées</summary><div class="indice-contenu"><p>Lis les coordonnées de I et J à partir des milieux. Calcule ensuite celles de IB et AJ puis leur produit scalaire.</p></div></details></div></details></div></article>
+
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> </h3>
+Dans chaque cas, calculer le produit scalaire \({\vecteur{AB}\cdot\vecteur{AC}}\). Dans le cas c),
+\(ABCD\) est un trapèze rectangle ; dans le cas d), \(ABCD\) est un parallélogramme ; dans le cas
+e), \(ABDC\) est un parallélogramme.
+<div>
+<figure class="figure" style="--figure-width:237px"><img src="figures/exercice-11.svg" alt="Figure 11 du document source"></figure></div>
+<div>
+<figure class="figure" style="--figure-width:222px"><img src="figures/exercice-12.svg" alt="Figure 12 du document source"></figure></div>
+<div>
+<figure class="figure" style="--figure-width:110px"><img src="figures/exercice-13.svg" alt="Figure 13 du document source"></figure></div>
+</article>
+
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> </h3>
+Dans un repère orthonormé, les vecteurs \(\vec u\) et \(\vec v\) sont-ils orthogonaux ?
+<ol type="a">
+  <li> \(\vec u\coord{-1}{2}\) et \(\vec v\coord{-1}{0}\).
+  </li><li> \(\vec u\coord{2}{-3}\) et \(\vec v\coord{6}{4}\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> </h3>
+Dans un repère orthonormé, \(A(-2\pv5)\), \(B(4\pv3)\) et \(C(1\pv-6)\) sont trois points.
+<ol type="a">
+  <li> Déterminer les coordonnées des vecteurs \(\vecteur{BA}\) et \(\vecteur{BC}\).
+  </li><li> Calculer \({\vecteur{BA}\cdot\vecteur{BC}}\).
+  </li><li> En déduire la nature du triangle \(ABC\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> La formule de polarisation</h3>
+<ol><li> Démontrer que, pour tous vecteurs \(\vec u\) et \(\vec v\) :
+  <div class="math-display">\[\vec u\cdot\vec v=\frac14\Big(\norme{\vec u+\vec v}^2-\norme{\vec u-\vec v}^2\Big).\]</div>
+  </li><li> <strong>Un cadre d&#x27;équerre ?</strong> Un encadreur assemble un cadre \(ABCD\) de \(50\) cm sur \(70\) cm
+  (\(AB=50\) et \(AD=70\)). Ses côtés opposés sont de même longueur : \(ABCD\) est un parallélogramme. Pour
+  vérifier qu&#x27;il est d&#x27;équerre, il mesure les diagonales : \(AC=88\) cm et \(BD=84\) cm.
+  <ol type="a">
+    <li> Exprimer \(\vecteur{AC}\) et \(\vecteur{DB}\) en fonction de \(\vecteur{AB}\) et \(\vecteur{AD}\).
+    </li><li> En déduire \({\vecteur{AB}\cdot\vecteur{AD}}\). Le cadre est-il d&#x27;équerre ?
+    </li><li> Donner une mesure de l&#x27;angle \(\widehat{BAD}\), arrondie au dixième de degré.
+  </li></ol>
+  </li><li> Démontrer qu&#x27;un parallélogramme dont les diagonales ont la même longueur est un rectangle :
+  c&#x27;est le contrôle de l&#x27;encadreur.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Changer de base</h3>
+Dans un repère orthonormé \(\oij\), on considère les vecteurs
+\(\vec e_1\coord{\frac35}{\frac45}\) et \(\vec e_2\coord{-\frac45}{\frac35}\).
+<ol><li> Démontrer que \(\norme{\vec e_1}=\norme{\vec e_2}=1\) et que \(\vec e_1\) et \(\vec e_2\) sont
+  orthogonaux : \((\vec e_1\pv\vec e_2)\) est une base orthonormée.
+  <div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Calcule les deux normes au carré, puis le produit scalaire des deux vecteurs de la base proposée.</p></div></details></div></li><li> On considère le vecteur \(\vec u\coord{5}{10}\).
+  <ol type="a">
+    <li> Calculer \(\vec u\cdot\vec e_1\) et \(\vec u\cdot\vec e_2\).
+    </li><li> En déduire les coordonnées de \(\vec u\) dans la base \((\vec e_1\pv\vec e_2)\), puis
+    vérifier le résultat en calculant \(11\vec e_1+2\vec e_2\).
+    <div class="indices"><details><summary>Indice 2 · question 2b</summary><div class="indice-contenu"><p>Dans une base orthonormée, chaque coordonnée se lit comme un produit scalaire avec le vecteur de base correspondant.</p></div></details></div></li><li> Calculer \(\norme{\vec u}\) de deux façons.
+  <div class="indices"><details><summary>Indice 3 · question 2c</summary><div class="indice-contenu"><p>Applique la formule de la norme aux coordonnées dans chacun des deux repères. Dans les deux cas, les axes sont orthonormés.</p></div></details></div></li></ol>
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol><li> La forme canonique de \(x^2+6x+5\) est :<br>
+  <strong>a)</strong> \((x+3)^2-4\)  <strong>b)</strong> \((x+3)^2+5\)  <strong>c)</strong> \((x-3)^2-4\)
+  </li><li> La somme des racines du trinôme \(x^2-7x+10\) est égale à :<br>
+  <strong>a)</strong> \(7\)  <strong>b)</strong> \(-7\)  <strong>c)</strong> \(10\)
+  </li><li> \(A\) et \(B\) sont deux évènements indépendants tels que \(\Pb(A)=0{,}3\) et \(\Pb(B)=0{,}5\).
+  Alors \(\Pb(A\cap B)\) est égal à :<br>
+  <strong>a)</strong> \(0{,}15\)  <strong>b)</strong> \(0{,}8\)  <strong>c)</strong> \(\Pb_B(A)\times\Pb(B)\)
+  </li><li> La dérivée de \(x\mapsto(2x+1)(x-3)\) est :<br>
+  <strong>a)</strong> \(x\mapsto4x-5\)  <strong>b)</strong> \(x\mapsto2\) 
+  <strong>c)</strong> \(x\mapsto2(x-3)+(2x+1)\)
+  </li><li> La dérivée de \(x\mapsto\dfrac3x\) sur \(\R^*\) est :<br>
+  <strong>a)</strong> \(x\mapsto-\dfrac{3}{x^2}\)  <strong>b)</strong> \(x\mapsto\dfrac{3}{x^2}\) 
+  <strong>c)</strong> \(x\mapsto-3x^{-2}\)
+  </li><li> \(\cos\Big(-\dfrac{2\pi}{3}\Big)\) est égal à :<br>
+  <strong>a)</strong> \(-\dfrac12\)  <strong>b)</strong> \(\dfrac12\) 
+  <strong>c)</strong> \(\cos\Big(\dfrac{2\pi}{3}\Big)\)
+  </li><li> Sur le cercle trigonométrique, le réel \(\dfrac{25\pi}{4}\) a la même image que :<br>
+  <strong>a)</strong> \(\dfrac{\pi}{4}\)  <strong>b)</strong> \(-\dfrac{\pi}{4}\) 
+  <strong>c)</strong> \(\dfrac{3\pi}{4}\)
+  </li><li> \(f\) est dérivable sur \(\Intff{0}{5}\), \(f(0)=2\) et \(f&#x27;(x)\geqslant0\) pour tout \(x\) de
+  \(\Intff{0}{5}\). Alors :<br>
+  <strong>a)</strong> \(f(5)\geqslant2\)  <strong>b)</strong> \(f\) est croissante sur \(\Intff{0}{5}\) 
+  <strong>c)</strong> \(f(5)=2\)
+  </li><li> Un vecteur directeur de la droite d&#x27;équation \(y=3x-1\) est :<br>
+  <strong>a)</strong> \(\coordp{1}{3}\)  <strong>b)</strong> \(\coordp{3}{-1}\) 
+  <strong>c)</strong> \(\coordp{-2}{-6}\)
+  </li><li> \(\norme{\vec u}=2\), \(\norme{\vec v}=5\) et \((\vec u,\vec v)=\dfrac{\pi}{3}\). Alors
+  \({\vec u\cdot\vec v}\) est égal à :<br>
+  <strong>a)</strong> \(5\)  <strong>b)</strong> \(10\)  <strong>c)</strong> \(5\sqrt3\)
+</li></ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Vecteur normal, formule d&#x27;Al-Kashi (déf. 14 et th. 15)</div><div class="renvoi-liens"><a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:normal">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a> <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#th:alkashi">Partie 5 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> Vecteur normal</h3>
+Dans un repère orthonormé, la droite \(d\) de vecteur directeur \(\vec u\coord{-3}{5}\) admet pour
+vecteur normal (une ou plusieurs bonnes réponses) :<br>
+<strong>a)</strong> \(\vec n\coordp{6}{-10}\)  <strong>b)</strong> \(\vec n\coordp{15}{9}\) 
+<strong>c)</strong> \(\vec n\coordp{5}{-3}\)  <strong>d)</strong> \(\vec n\coordp{-6}{10}\)
+</article>
+
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> Démonstration d&#x27;Al-Kashi</h3>
+\(ABC\) est un triangle.
+<ol type="a">
+  <li> En écrivant \(\vecteur{AB}=\vecteur{AC}+\vecteur{CB}\), prouver que
+  \(AB^2=AC^2+BC^2-2\,{\vecteur{CA}\cdot\vecteur{CB}}\).
+  </li><li> En déduire l&#x27;une des formules d&#x27;Al-Kashi.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> </h3>
+Dans le triangle \(DEF\), \(DE=4\), \(DF=7\) et \(EF=8\).
+<ol type="a">
+  <li> Calculer \(\cos\widehat D\), puis une mesure de l&#x27;angle \(\widehat D\) au dixième de degré.
+  <div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Dans le triangle DEF, le côté opposé à l’angle en D est EF. Isole le cosinus en partant du carré de ce côté.</p></div></details></div></li><li> On note \(E&#x27;\) le milieu de \([DF]\). En utilisant la formule d&#x27;Al-Kashi dans le triangle
+  \(DEE&#x27;\), calculer la longueur \(EE&#x27;\).
+<div class="indices"><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Dans le triangle DEE′, déduis DE′ du fait que E′ est le milieu de [DF].</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>L’angle en D du triangle DEE′ est le même que celui déjà étudié. Utilise son cosinus avec les deux longueurs adjacentes.</p></div></details></div></details></div></li></ol>
+</article>
+
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> </h3>
+\(ABC\) est un triangle. Déterminer la longueur \(x\) du côté manquant (valeur exacte, puis valeur
+approchée au centième) dans chacun des cas suivants.
+<div>
+<figure class="figure" style="--figure-width:245px"><img src="figures/exercice-14.svg" alt="Figure 14 du document source"></figure></div>
+</article>
+
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Mesure à distance</h3>
+Afin de repérer un rocher placé en \(R\), un marin mesure depuis les points \(A\) et \(B\), espacés de
+\(5\) milles marins (\(1\) mille marin \(=1\,852\) m), les angles \(\widehat{RAB}=30^\circ\) et
+\(\widehat{ABR}=45^\circ\).
+<div>
+<figure class="figure" style="--figure-width:138px"><img src="figures/exercice-15.svg" alt="Figure 15 du document source"></figure></div>
+Déterminer les longueurs \(AR\) et \(BR\) (en milles, puis en mètres). On pourra introduire le
+pied \(H\) de la hauteur issue de \(R\) et poser \(h=RH\).
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Appelle H le pied de la hauteur issue de R. Repère les deux triangles rectangles qui partagent RH.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise les tangentes en A et en B pour exprimer AH et BH en fonction de RH. Quelle est la somme de ces deux segments ?</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Une fois RH déterminée, utilise les sinus des angles donnés pour retrouver AR et BR.</p></div></details></div></details></div></details></div></article>
+
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Cité administrative</h3>
+Afin d&#x27;estimer la hauteur (antenne comprise) d&#x27;une des tours de la Cité administrative de
+Bordeaux, représentée par le segment \([AC]\), Linh fait deux relevés d&#x27;angle depuis la rue :
+le premier en \(N\), le second en \(M\), après avoir parcouru \(100\) mètres en direction de la tour.
+<div>
+<figure class="figure" style="--figure-width:210px"><img src="figures/exercice-16.svg" alt="Figure 16 du document source"></figure></div>
+<ol type="a">
+  <li> Estimer la hauteur de la tour.
+  </li><li> À quelle distance se trouvait Linh du pied de la tour au moment du premier relevé ?
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Longueur à distance</h3>
+
+Jake et Finn doivent traverser un pont \([TP]\) pour délivrer la princesse, mais le gardien leur
+demande d&#x27;abord d&#x27;annoncer la longueur du pont. Jake et Finn se placent en \(J\) et \(F\), à
+\(6\) mètres l&#x27;un de l&#x27;autre, et mesurent les angles \(\widehat{PJF}=67^\circ\) et
+\(\widehat{PFJ}=82^\circ\) ; le pont \([TP]\) est perpendiculaire à \((JF)\).<br>
+Quelle réponse doivent-ils donner au gardien ?
+
+
+<figure class="figure" style="--figure-width:82px"><img src="figures/exercice-17.svg" alt="Figure 17 du document source"></figure>
+
+</article>
+
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Centre de gravité</h3>
+\(ABC\) est un triangle, \(A&#x27;\), \(B&#x27;\) et \(C&#x27;\) sont les milieux respectifs des segments \([BC]\),
+\([AC]\) et \([AB]\). Le point \(G\) est défini par \(\vecteur{GA}+\vecteur{GB}+\vecteur{GC}=\vec0\) :
+c&#x27;est le <strong>centre de gravité</strong> du triangle \(ABC\).
+<ol><li> a) Exprimer le vecteur \(\vecteur{AG}\) en fonction de \(\vecteur{AB}\) et
+  \(\vecteur{AC}\).<br>
+  b) En déduire que \(\vecteur{AG}=\dfrac23\vecteur{AA&#x27;}\).
+  </li><li> Prouver que \(\vecteur{BG}=\dfrac23\vecteur{BB&#x27;}\) et que
+  \(\vecteur{CG}=\dfrac23\vecteur{CC&#x27;}\).
+  </li><li> En déduire que \(G\) est le point de concours des trois médianes du triangle.
+</li></ol>
+</article>
+
+
+
+
+</section><section class="partie autonomie"><h2 id="partie-2" class="autonomie"><span>2</span> Autonomie</h2>
+
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Produit scalaire et projection orthogonale (déf. 1 et déf. 2)</div><div class="renvoi-liens"><a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:projete">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Sur une droite graduée</h3>
+Les points \(A\), \(B\), \(C\), \(D\) sont placés sur une droite graduée (une unité par carreau).
+Calculer les produits scalaires.
+<div>
+<figure class="figure" style="--figure-width:113px"><img src="figures/exercice-18.svg" alt="Figure 18 du document source"></figure></div>
+<ol class="tasks" style="--colonnes:3" type="a">
+  <li> \({\vecteur{AC}\cdot\vecteur{AD}}\)
+  </li><li> \({\vecteur{CD}\cdot\vecteur{CA}}\)
+  </li><li> \({\vecteur{BA}\cdot\vecteur{DB}}\)
+  </li><li> \({\vecteur{AB}\cdot\vecteur{DC}}\)
+  </li><li> \({\vecteur{DB}\cdot\vecteur{AC}}\)
+  </li><li> \({\vecteur{AB}\cdot\vecteur{CB}}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-24">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Dans un rectangle</h3>
+\(ABCD\) est un rectangle de centre \(O\) tel que \(AB=2\) et \(AD=6\). Calculer les produits
+scalaires suivants.
+<ol class="tasks" style="--colonnes:3" type="a">
+  <li> \({\vecteur{AB}\cdot\vecteur{AC}}\)
+  </li><li> \({\vecteur{AD}\cdot\vecteur{AB}}\)
+  </li><li> \({\vecteur{AD}\cdot\vecteur{CB}}\)
+  </li><li> \({\vecteur{AC}\cdot\vecteur{BC}}\)
+  </li><li> \({\vecteur{DO}\cdot\vecteur{DC}}\)
+  </li><li> \({\vecteur{OA}\cdot\vecteur{AD}}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-25">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Dans un carré</h3>
+\(ABCD\) est un carré de centre \(O\) et de côté \(2\). Les points \(I\), \(J\), \(K\) et \(L\) sont les
+milieux des côtés \([AB]\), \([AD]\), \([DC]\) et \([BC]\).
+<div>
+<figure class="figure" style="--figure-width:103px"><img src="figures/exercice-19.svg" alt="Figure 19 du document source"></figure></div>
+Calculer les produits scalaires suivants.
+<ol class="tasks" style="--colonnes:3" type="a">
+  <li> \({\vecteur{AD}\cdot\vecteur{AC}}\)
+  </li><li> \({\vecteur{KL}\cdot\vecteur{AC}}\)
+  </li><li> \({\vecteur{KL}\cdot\vecteur{BD}}\)
+  </li><li> \({\vecteur{KC}\cdot\vecteur{LJ}}\)
+  </li><li> \({\vecteur{BJ}\cdot\vecteur{AI}}\)
+  </li><li> \({\vecteur{BJ}\cdot\vecteur{LD}}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-26">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Vrai ou faux ?</h3>
+Préciser si les affirmations suivantes sont vraies ou fausses. Justifier.
+<ol><li> Si \({\vec u\cdot\vec v}=0\), alors \(\vec u=\vec0\) ou \(\vec v=\vec0\).
+  </li><li> Si \(\vec u\) et \(\vec v\) sont colinéaires, alors
+  \({\vec u\cdot\vec v}=\norme{\vec u}\times\norme{\vec v}\).
+  </li><li> Dans le parallélogramme \(ABCD\), on a \({\vecteur{AB}\cdot\vecteur{DC}}=-AB^2\).
+  </li><li> Si \({\vec u\cdot\vec v}={\vec u\cdot\vec w}\), alors \(\vec v=\vec w\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-27">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Triangle et rectangle</h3>
+\(ABC\) est un triangle équilatéral de côté \(4\), \(J\) est le milieu de \([AB]\) et \(AJCD\) est un
+rectangle de centre \(K\).
+<div>
+<figure class="figure" style="--figure-width:93px"><img src="figures/exercice-20.svg" alt="Figure 20 du document source"></figure></div>
+<ol><li> Calculer les produits scalaires suivants.
+  <ol class="tasks" style="--colonnes:2" type="a">
+    <li> \({\vecteur{AC}\cdot\vecteur{AB}}\)
+    </li><li> \({\vecteur{CK}\cdot\vecteur{BC}}\)
+    </li><li> \({\vecteur{BA}\cdot\vecteur{DC}}\)
+    </li><li> \({\vecteur{AC}\cdot\vecteur{AD}}\)
+  </li></ol>
+  </li><li> On note \(H\) le projeté orthogonal de \(D\) sur la droite \((AC)\). En calculant
+  \({\vecteur{AC}\cdot\vecteur{AD}}\) d&#x27;une autre façon, déterminer la longueur \(AH\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-28">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Cosinus, règles de calcul, coordonnées, orthogonalité (déf. 3 à cor. 13)</div><div class="renvoi-liens"><a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:angle">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a> <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#partie-3">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a> <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:orthogonaux">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Avec un angle</h3>
+Dans chaque cas, calculer le produit scalaire \({\vecteur{AB}\cdot\vecteur{AC}}\).
+<ol type="a">
+  <li> \(AB=6\), \(AC=2\) et \(\widehat{BAC}=30^\circ\).
+  </li><li> \(AB=2\), \(AC=3\) et \(\widehat{BAC}=120^\circ\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-29">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Retrouver l&#x27;angle</h3>
+Dans chaque cas, calculer une mesure en degrés de l&#x27;angle \(\widehat{BAC}\) (au degré près si
+besoin).
+<ol type="a">
+  <li> \(AB=3\), \(AC=6\) et \({\vecteur{AB}\cdot\vecteur{AC}}=9\sqrt2\).
+  </li><li> \(AB=2\), \(AC=5\) et \({\vecteur{AB}\cdot\vecteur{AC}}=-8\).
+  </li><li> \(AB=3\), \(AC=7\) et \({\vecteur{AB}\cdot\vecteur{AC}}=0\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-30">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Avec les coordonnées</h3>
+Le plan est muni d&#x27;un repère orthonormé.
+<ol><li> Calculer \({\vec u\cdot\vec v}\) : a) \(\vec u\coordp{4}{9}\) et \(\vec v\coordp{-2}{3}\) ; 
+  b) \(\vec u\coordp{-1}{3}\) et \(\vec v\coordp{-2}{5}\).
+  </li><li> On considère \(\vec u\coordp{2}{-3}\) et \(\vec v\coordp{1}{2}\).<br>
+  a) Calculer \({\vec u\cdot\vec v}\), \(\norme{\vec u}\) et \(\norme{\vec v}\).<br>
+  b) Calculer de deux façons \(\norme{\vec u+\vec v}^2\) et \(\norme{\vec u-\vec v}^2\).<br>
+  c) Calculer de deux façons \((\vec u+\vec v)\cdot(\vec u-\vec v)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-31">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Vrai ou faux ?</h3>
+Dans un repère orthonormé, on considère \(\vec u\coordp{-3}{2}\), \(\vec v\coordp{1}{3}\),
+\(\vec w\coordp{6}{-2}\), et les points \(A\), \(B\), \(C\) tels que \(\vecteur{AB}=\vec u\) et
+\(\vecteur{AC}=\vec v\). Les affirmations suivantes sont-elles vraies ou fausses ?
+<ol class="tasks" style="--colonnes:2" type="a">
+  <li> \(\norme{\vec u}=\sqrt{13}\)
+  </li><li> \({\vec u\cdot\vec v}=-9\)
+  </li><li> \({\vec v\cdot\vec w}=0\)
+  </li><li> \(\norme{\vec u+\vec v}^2=29\)
+  </li><li> \(\cos\widehat{BAC}=\dfrac{3}{\sqrt{130}}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-32">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Avec les normes</h3>
+\(\vec u\) et \(\vec v\) sont deux vecteurs tels que \(\norme{\vec u+\vec v}=5\) et
+\(\norme{\vec u-\vec v}=3\). Calculer \({\vec u\cdot\vec v}\).
+<p class="navigation-correction"><a href="#correction-33">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Un parallélogramme</h3>
+\(ABCD\) est un parallélogramme tel que \(AB=3\), \(AD=5\) et \(AC=6\).
+<ol><li> Exprimer \({\vec u\cdot\vec v}\) en fonction de \(\norme{\vec u}\), \(\norme{\vec v}\) et
+  \(\norme{\vec u+\vec v}\). En déduire \({\vecteur{AB}\cdot\vecteur{AD}}\).
+  </li><li> En déduire une mesure de l&#x27;angle \(\widehat{BAD}\), arrondie au degré.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-34">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Deux méthodes</h3>
+\(ABCD\) est un carré de côté \(4\). Les points \(E\) et \(F\) sont tels que
+\(\vecteur{AE}=\dfrac14\vecteur{AD}\) et \(\vecteur{BF}=\dfrac14\vecteur{BA}\).
+<ol><li> Faire une figure et conjecturer les positions relatives des droites \((DF)\) et \((EC)\).
+  </li><li> Démontrer la conjecture :<br>
+  a) en calculant \({\vecteur{EC}\cdot\vecteur{DF}}\) à l&#x27;aide de la relation de Chasles ;<br>
+  b) en calculant \({\vecteur{EC}\cdot\vecteur{DF}}\) dans un repère orthonormé bien choisi.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-35">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Diagonales d&#x27;un trapèze</h3>
+\(ABCD\) est un trapèze rectangle de bases \([BC]\) et \([AD]\), de longueurs \(9\) cm et \(4\) cm ; sa
+hauteur \([AB]\) mesure \(6\) cm.
+<ol><li> Calculer le produit scalaire \({\vecteur{AC}\cdot\vecteur{BD}}\).
+  </li><li> Que peut-on en déduire pour les diagonales \((AC)\) et \((BD)\) ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-36">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Un quadrilatère</h3>
+Dans un repère orthonormé, on considère \(A(1\pv-1)\), \(B(-1\pv5)\) et \(C(-4\pv4)\).
+<ol><li> Quelle est la nature du triangle \(ABC\) ? Justifier.
+  </li><li> Déterminer les coordonnées du point \(D\) tel que \(ABCD\) soit un parallélogramme. Préciser
+  la nature du quadrilatère \(ABCD\).
+  </li><li> On note \(O\) le centre de \(ABCD\). En calculant de deux façons le produit scalaire
+  \({\vecteur{OA}\cdot\vecteur{OB}}\), calculer une mesure arrondie au degré de l&#x27;angle
+  \(\widehat{AOB}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-37">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Base orthonormée</h3>
+Dans une base orthonormée \((\vec\imath\pv\vec\jmath)\), un vecteur \(\vec u\) vérifie
+\(\vec u\cdot\vec\imath=3\) et \(\vec u\cdot\vec\jmath=-2\).
+<ol><li> Donner les coordonnées de \(\vec u\), puis sa norme.
+  </li><li> On considère \(\vec e_1\coordp{0{,}6}{-0{,}8}\) et \(\vec e_2\coordp{0{,}8}{0{,}6}\).<br>
+  a) Vérifier que \((\vec e_1\pv\vec e_2)\) est une base orthonormée.<br>
+  b) Déterminer les coordonnées de \(\vec u\) dans cette base.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-38">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Vecteur normal, formule d&#x27;Al-Kashi (déf. 14 et th. 15)</div><div class="renvoi-liens"><a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#def:normal">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a> <a target="_blank" rel="noopener" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html#th:alkashi">Partie 5 <svg class="icone-nouvel-onglet" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 4H4v12h12v-5M10 10l6-6m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Questions flash</h3>
+Dans un repère orthonormé, donner un vecteur normal à la droite \(d\).
+<ol type="a">
+  <li> \(d\) a pour vecteur directeur \(\vec u\coordp{2}{5}\).
+  </li><li> \(d\) a pour vecteur directeur \(\vec u\coordp{-1}{3}\).
+  </li><li> \(d\) est parallèle à l&#x27;axe des abscisses.
+  </li><li> \(d\) passe par \(A(1\pv2)\) et \(B(4\pv-1)\).
+  </li><li> \(d\) a pour équation \(y=2x+1\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Les trois angles</h3>
+\(ABC\) est un triangle tel que \(AB=8\) cm, \(AC=6\) cm et \(BC=5\) cm. Calculer, à l&#x27;aide de la
+formule d&#x27;Al-Kashi, les mesures des angles du triangle \(ABC\) (arrondies au degré).
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Le côté manquant</h3>
+\(ABC\) est un triangle. Dans chacun des cas suivants, calculer la longueur du côté manquant
+(valeur exacte et valeur approchée au centième).
+<ol type="a">
+  <li> \(AB=5\), \(AC=7\) et \(\widehat{BAC}=45^\circ\).
+  </li><li> \(AB=6\), \(BC=8\) et \(\widehat{ABC}=30^\circ\).
+  </li><li> \(AB=10\), \(BC=6\) et \(\widehat{ACB}=60^\circ\). On sera amené à résoudre l&#x27;équation
+  \(x^2-6x-64=0\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> La régate</h3>
+On modélise le parcours d&#x27;une régate par le triangle \(ABC\) ci-dessous (longueurs en
+mètres).
+<div>
+<figure class="figure" style="--figure-width:125px"><img src="figures/exercice-21.svg" alt="Figure 21 du document source"></figure></div>
+<ol><li> Déterminer la longueur totale du parcours.
+  </li><li> Calculer l&#x27;angle \(\theta=\widehat{ACB}\) que doit choisir le skipper pour revenir au point
+  de départ \(A\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Les angles en Python</h3>
+On souhaite calculer les angles d&#x27;un triangle \(ABC\) connaissant ses côtés \(a=BC\), \(b=AC\) et
+\(c=AB\). On considère la fonction Python ci-dessous.
+<br>
+<pre><code>from math import acos, degrees
+
+def angle(a, b, c):
+    k = (b**2 + c**2 - a**2) / (2*b*c)
+    return degrees(acos(k))</code></pre>
+
+<ol><li> Quelle quantité la fonction <code>angle</code> renvoie-t-elle ? Justifier.
+  <div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Dans la formule d’Al-Kashi, quel angle est opposé au côté passé en premier à la fonction ?</p></div></details></div></li><li> Écrire une fonction <code>angles(a, b, c)</code> qui renvoie la liste
+  <code>[A, B, C]</code> des mesures des trois angles du triangle.
+  <div class="indices"><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Pour calculer l’angle en B, passe d’abord le côté b. Fais de même avec c pour l’angle en C et conserve l’ordre A, B, C dans la liste.</p></div></details></div></li><li> Déterminer les angles du triangle \(ABC\) dans les cas suivants (au dixième de degré).<br>
+  a) \(a=7\), \(b=9\) et \(c=12\) ;  b) \(a=10\), \(b=8\) et \(c=15\).
+  </li><li> Que se passe-t-il avec \(a=2\), \(b=3\) et \(c=7\) ? Pourquoi ?
+<div class="indices"><details><summary>Indice 3 · question 4</summary><div class="indice-contenu"><p>Compare 7 avec 2 + 3, puis vérifie si le quotient k appartient à l’intervalle sur lequel acos est définie.</p></div></details></div></li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Décomposer</h3>
+\(ABC\) est un triangle tel que \(AB=4\), \(AC=3\) et \(\widehat{BAC}=135^\circ\). \(M\) est le milieu
+du segment \([AC]\) et \(P\) est le point défini par
+\(\vecteur{AP}=\dfrac34\vecteur{AB}\).
+<ol><li> En écrivant \(\vecteur{MP}=\vecteur{AP}-\vecteur{AM}\), calculer \(MP^2\).
+  </li><li> En déduire la longueur \(MP\) (valeur exacte et valeur approchée au centième).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Angle et projection</h3>
+\(ABCD\) est un carré de côté \(1\). Les points \(I\) et \(J\) sont les milieux respectifs de \([AB]\) et
+\([BC]\).
+<ol><li> En calculant de deux manières différentes le produit scalaire
+  \({\vecteur{AJ}\cdot\vecteur{AC}}\), déterminer une mesure en degrés de l&#x27;angle \(\widehat{JAC}\)
+  (arrondie au degré).
+  </li><li> Soit \(L\) le projeté orthogonal du point \(A\) sur la droite \((DI)\).<br>
+  a) Calculer le produit scalaire \({\vecteur{DI}\cdot\vecteur{DA}}\).<br>
+  b) En déduire la longueur \(DL\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article>
+
+
+
+
+</section><section class="partie plus-loin"><h2 id="partie-3" class="plus-loin"><span>3</span> Pour aller plus loin <span class="rocket" aria-label="Approfondissement">◆</span></h2>
+
+
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> La distributivité <span class="rocket" aria-label="Approfondissement">◆</span></h3>
+\(\vec u\), \(\vec v\) et \(\vec w\) sont trois vecteurs non nuls tels que les angles
+\((\vec u,\vec v)\) et \((\vec u,\vec w)\) sont aigus.
+<ol><li> À l&#x27;aide de la formule du cosinus, prouver que \({\vec u\cdot\vec v}={\vec v\cdot\vec u}\).
+  </li><li> Les points \(A\), \(B\), \(C\), \(D\) et \(E\) sont tels que
+  \(\vecteur{AB}=\vecteur{CE}=\vec u\), \(\vecteur{AC}=\vec v\) et \(\vecteur{CD}=\vec w\). Les points
+  \(F\) et \(G\) sont les projetés orthogonaux de \(C\) et \(D\) sur la droite \((AB)\), et \(H\) est le
+  projeté orthogonal de \(D\) sur la droite \((CE)\).
+  <div>
+  <figure class="figure" style="--figure-width:152px"><img src="figures/exercice-22.svg" alt="Figure 22 du document source"></figure></div>
+  a) Justifier que \({\vec u\cdot\vec v}=AB\times AF\) et \({\vec u\cdot\vec w}=AB\times CH\).<br>
+  b) Montrer que \(\vec u\cdot(\vec v+\vec w)=AB\times AG\).<br>
+  c) En déduire que \(\vec u\cdot(\vec v+\vec w)={\vec u\cdot\vec v}+{\vec u\cdot\vec w}\).
+  </li><li> On suppose maintenant que \(\vecteur{AB}=\vec u\), \(\vecteur{AC}=\vec v\), que \(F\) est le
+  projeté orthogonal de \(C\) sur \((AB)\) et que \(k\) est un réel positif. Justifier que
+  \(\vec u\cdot(k\vec v)=k\times AB\times AF\), puis que \(\vec u\cdot(k\vec v)=k\,({\vec u\cdot\vec v})\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Formules de la médiane <span class="rocket" aria-label="Approfondissement">◆</span></h3>
+\(A\) et \(B\) sont deux points du plan et \(I\) est le milieu du segment \([AB]\).
+<ol><li> Démontrer que, pour tout point \(M\) du plan, \(MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}\).
+  </li><li> Démontrer que, pour tout point \(M\) du plan,
+  \(MA^2-MB^2=2\,{\vecteur{MI}\cdot\vecteur{BA}}\).
+  </li><li> \(ABCD\) est un parallélogramme. Démontrer que \(AC^2+BD^2=2AB^2+2AD^2\).
+  </li><li> Application : \(ABCD\) est un parallélogramme tel que \(AB=5\), \(AD=3\) et \(BD=6\). Calculer
+  \(AC\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> \(\cos15^\circ\) et \(\sin15^\circ\) <span class="rocket" aria-label="Approfondissement">◆</span><span class="rocket" aria-label="Approfondissement">◆</span></h3>
+Le triangle \(QNZ\) est isocèle en \(Q\), avec \(QN=QZ=1\) et \(\widehat{NQZ}=30^\circ\).
+<ol><li> Calculer la longueur \(NZ\).
+  </li><li> On note \(H\) le pied de la hauteur issue de \(Q\).<br>
+  a) Justifier que \(H\) est le milieu du segment \([NZ]\) et que \(\widehat{ZQH}=15^\circ\).<br>
+  b) En déduire \(\sin15^\circ\).<br>
+  c) Calculer la longueur \(QH\). En déduire \(\cos15^\circ\).
+  </li><li> Vérifier que \(\sin15^\circ=\dfrac{\sqrt6-\sqrt2}{4}\) et
+  \(\cos15^\circ=\dfrac{\sqrt6+\sqrt2}{4}\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> La loi des sinus <span class="rocket" aria-label="Approfondissement">◆</span><span class="rocket" aria-label="Approfondissement">◆</span></h3>
+Dans un triangle \(ABC\), on note \(a=BC\), \(b=AC\), \(c=AB\), \(\mathscr{S}\) l&#x27;aire du triangle, et
+\(H_A\), \(H_B\), \(H_C\) les pieds des hauteurs issues de \(A\), \(B\) et \(C\). On admet que, pour un angle
+\(\alpha\) (en degrés), \(\sin(180^\circ-\alpha)=\sin\alpha\) (chapitre 4).
+<ol><li> Exprimer l&#x27;aire \(\mathscr{S}\) de trois manières différentes à l&#x27;aide des trois hauteurs.
+  </li><li> Justifier que \(AH_C=b\sin\widehat A\) (on pourra distinguer selon que l&#x27;angle
+  \(\widehat A\) est aigu ou obtus). En déduire que \(\mathscr{S}=\dfrac12\,bc\sin\widehat A\).
+  </li><li> En déduire la loi des sinus :
+  <div class="math-display">\[\dfrac{\sin\widehat A}{a}=\dfrac{\sin\widehat B}{b}=\dfrac{\sin\widehat C}{c}=\dfrac{2\mathscr{S}}{abc}.\]</div>
+  </li><li> Application : le triangle \(DEF\) est tel que \(DE=4\), \(\widehat D=35^\circ\) et
+  \(\widehat E=48^\circ\). Calculer les longueurs \(DF\) et \(EF\) (au centième).
+  </li><li> Reprendre l&#x27;exercice «  Mesure à distance  » du fil du cours avec la loi des sinus.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Le format A4 <span class="rocket" aria-label="Approfondissement">◆</span></h3>
+\(ABCD\) est un rectangle avec \(BC=a\) et \(CD=b\). \(I\) est le milieu de \([AB]\).
+<ol><li> Exprimer le produit scalaire \({\vecteur{DI}\cdot\vecteur{AC}}\) en fonction de \(a\) et \(b\).
+  </li><li> En déduire que les droites \((DI)\) et \((AC)\) sont perpendiculaires si, et seulement si,
+  \(b=a\sqrt2\).
+  </li><li> Une feuille A4 mesure \(21\) cm sur \(29{,}7\) cm. Vérifier cette propriété (à peu près),
+  puis expliquer pourquoi, en pliant une feuille A4 en deux, on obtient un rectangle de mêmes
+  proportions.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Hauteurs concourantes <span class="rocket" aria-label="Approfondissement">◆</span><span class="rocket" aria-label="Approfondissement">◆</span><span class="rocket" aria-label="Approfondissement">◆</span></h3>
+\(ABC\) est un triangle.
+<ol><li> Démontrer que, pour tout point \(M\) du plan,
+  \({\vecteur{MA}\cdot\vecteur{BC}}+{\vecteur{MB}\cdot\vecteur{CA}}+{\vecteur{MC}\cdot\vecteur{AB}}=0\).
+  </li><li> Les hauteurs issues de \(A\) et de \(B\) se coupent en un point \(H\). Démontrer que \(H\)
+  appartient aussi à la hauteur issue de \(C\).
+</li></ol>
+</article>
+
+
+
+
+</section><section class="partie reponses"><h2 id="partie-4" class="reponses"><span>4</span> Réponses de l&#x27;Autonomie</h2>
+
+
+
+<article class="reponse" id="correction-24"><h3>Exercice 24.</h3> a) \(24\) ; b) \(-8\) ; c) \(5\) ; d) \(-2\) ; e) \(-20\) ; f) \(-3\). <a href="#exercice-24">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-25"><h3>Exercice 25.</h3> a) \(4\) ; b) \(0\) ; c) \(-36\) ; d) \(36\) ; e) \(2\) ; f) \(-18\). <a href="#exercice-25">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-26"><h3>Exercice 26.</h3> a) \(4\) ; b) \(0\) ; c) \(-4\) ; d) \(-2\) ; e) \(-2\) ; f) \(5\). <a href="#exercice-26">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-27"><h3>Exercice 27.</h3> <strong>1.</strong> Faux (vecteurs orthogonaux non nuls).  <strong>2.</strong> Faux (s&#x27;ils
+sont de sens contraires, \({\vec u\cdot\vec v}=-\norme{\vec u}\times\norme{\vec v}\)). 
+<strong>3.</strong> Faux : \({\vecteur{AB}\cdot\vecteur{DC}}=AB^2\).  <strong>4.</strong> Faux (par exemple
+\(\vec v\) et \(\vec w\) distincts ayant le même projeté sur la direction de \(\vec u\)). <a href="#exercice-27">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-28"><h3>Exercice 28.</h3> <strong>1.</strong> a) \(8\) ; b) \(-4\) ; c) \(-8\) ; d) \(12\).  <strong>2.</strong> \(AH=3\). <a href="#exercice-28">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-29"><h3>Exercice 29.</h3> a) \(6\sqrt3\) ; b) \(-3\). <a href="#exercice-29">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-30"><h3>Exercice 30.</h3> a) \(45^\circ\) ; b) environ \(143^\circ\) ; c) \(90^\circ\). <a href="#exercice-30">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-31"><h3>Exercice 31.</h3> <strong>1.</strong> a) \(19\) ; b) \(17\).  <strong>2.</strong> a) \(-4\) ; \(\sqrt{13}\) ;
+\(\sqrt5\).  b) \(10\) et \(26\).  c) \(8\). <a href="#exercice-31">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-32"><h3>Exercice 32.</h3> a) Vrai ; b) Faux (\({\vec u\cdot\vec v}=3\)) ; c) Vrai ; d) Vrai ; e) Vrai. <a href="#exercice-32">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-33"><h3>Exercice 33.</h3> \({\vec u\cdot\vec v}=4\). <a href="#exercice-33">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-34"><h3>Exercice 34.</h3> <strong>1.</strong> \({\vecteur{AB}\cdot\vecteur{AD}}=1\).  <strong>2.</strong> Environ
+\(86^\circ\). <a href="#exercice-34">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-35"><h3>Exercice 35.</h3> Les droites \((DF)\) et \((EC)\) sont perpendiculaires :
+\({\vecteur{EC}\cdot\vecteur{DF}}=0\). <a href="#exercice-35">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-36"><h3>Exercice 36.</h3> <strong>1.</strong> \(0\).  <strong>2.</strong> Les diagonales sont perpendiculaires. <a href="#exercice-36">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-37"><h3>Exercice 37.</h3> <strong>1.</strong> Rectangle en \(B\).  <strong>2.</strong> \(D(-2\pv-2)\) ; \(ABCD\) est un
+rectangle.  <strong>3.</strong> \({\vecteur{OA}\cdot\vecteur{OB}}=-7{,}5\) ;
+\(\widehat{AOB}\approx127^\circ\). <a href="#exercice-37">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-38"><h3>Exercice 38.</h3> <strong>1.</strong> \(\vec u\coordp{3}{-2}\) ; \(\norme{\vec u}=\sqrt{13}\). 
+<strong>2.</strong> b) \(\vec u\cdot\vec e_1=3{,}4\) et \(\vec u\cdot\vec e_2=1{,}2\) :
+\(\vec u=3{,}4\,\vec e_1+1{,}2\,\vec e_2\). <a href="#exercice-38">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-39"><h3>Exercice 39.</h3> Par exemple : a) \(\coordp{5}{-2}\) ; b) \(\coordp{3}{1}\) ; c) \(\coordp{0}{1}\) ;
+d) \(\coordp{1}{1}\) ; e) \(\coordp{2}{-1}\). <a href="#exercice-39">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-40"><h3>Exercice 40.</h3> \(\widehat A\approx39^\circ\) ; \(\widehat B\approx49^\circ\) ;
+\(\widehat C\approx93^\circ\). <a href="#exercice-40">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-41"><h3>Exercice 41.</h3> a) \(BC=\sqrt{74-35\sqrt2}\approx4{,}95\) ;
+b) \(AC=\sqrt{100-48\sqrt3}\approx4{,}11\) ; c) \(AC=3+\sqrt{73}\approx11{,}54\). <a href="#exercice-41">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-42"><h3>Exercice 42.</h3> <strong>1.</strong> \(AC\approx2\,457\) m ; parcours d&#x27;environ \(5\,457\) m. 
+<strong>2.</strong> \(\theta\approx52^\circ\) (environ \(51{,}8^\circ\)). <a href="#exercice-42">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-43"><h3>Exercice 43.</h3> <strong>1.</strong> La mesure en degrés de l&#x27;angle \(\widehat A\), d&#x27;après la formule
+d&#x27;Al-Kashi \(a^2=b^2+c^2-2bc\cos\widehat A\).  <strong>3.</strong> a) \(35{,}4^\circ\) ; \(48{,}2^\circ\) ;
+\(96{,}4^\circ\).  b) \(38{,}0^\circ\) ; \(29{,}5^\circ\) ; \(112{,}4^\circ\). 
+<strong>4.</strong> Erreur : le nombre <code>k</code> n&#x27;est pas entre \(-1\) et \(1\) ; un tel triangle n&#x27;existe
+pas (\(7&gt;2+3\)). <a href="#exercice-43">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-44"><h3>Exercice 44.</h3> <strong>1.</strong> \(MP^2=\dfrac{45}{4}+\dfrac{9\sqrt2}{2}\). 
+<strong>2.</strong> \(MP\approx4{,}20\). <a href="#exercice-44">Retour à l’exercice</a></article>
+
+<article class="reponse" id="correction-45"><h3>Exercice 45.</h3> <strong>1.</strong> \({\vecteur{AJ}\cdot\vecteur{AC}}=\dfrac32\) ;
+\(\widehat{JAC}\approx18^\circ\).  <strong>2.</strong> a) \(1\) ; b) \(DL=\dfrac{2}{\sqrt5}\approx0{,}89\). <a href="#exercice-45">Retour à l’exercice</a></article></section>
+</div></div></main><a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a></body></html>

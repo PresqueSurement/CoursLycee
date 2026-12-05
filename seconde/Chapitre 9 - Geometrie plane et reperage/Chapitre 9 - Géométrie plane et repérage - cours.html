@@ -6,7 +6,7 @@
   <meta name="author" content="Luc Pierrejean">
   <link rel="icon" href="data:,">
   <title>Chapitre 9 — Géométrie plane et repérage · Cours</title>
-  
+
   <link rel="stylesheet" href="../../commun/charte.css">
   <link rel="stylesheet" href="../../commun/typographie.css">
   <link rel="stylesheet" href="../../commun/cours.css">
@@ -38,6 +38,8 @@
   <script src="../../commun/theme.js"></script>
   <script>window.MathJax = {tex: {macros: {"vecteur": ["\\overrightarrow{#1}", 1], "pv": "\\:;\\,", "norme": ["\\left\\lVert #1\\right\\rVert", 1], "coord": ["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "dt": ["\\det\\left(#1,#2\\right)", 2], "vi": "\\vec{\\imath}", "vj": "\\vec{\\jmath}", "oij": "(O\\,;\\vec{\\imath},\\vec{\\jmath}\\,)", "R": "\\mathbb R", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, svg: {fontCache: 'global'}};</script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -49,6 +51,7 @@
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="../index.html">Seconde</a>
     <a href="Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <a href="cours_geometrie_reperage.pdf">PDF original</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -61,15 +64,16 @@
 <li><a href="#sec:milieu" class=""><span class="sommaire-numero">3</span><span>Coordonnées du milieu d&#x27;un segment</span></a></li>
 <li><a href="#sec:distance" class=""><span class="sommaire-numero">4</span><span>Distance entre deux points, norme d&#x27;un vecteur</span></a></li>
 <li><a href="#sec:determinant" class=""><span class="sommaire-numero">5</span><span>Déterminant et colinéarité</span></a></li>
-<li><a href="#memo" class=""><span class="sommaire-numero">6</span><span>Mémo</span></a></li></ol>
+<li><a href="#memo" class=""><span class="sommaire-numero">6</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
 <section class="encadre histoire"><h3>Note historique · la géométrie devient calcul</h3>
 
-  
+
   <figure><img src="figures-cours/figure-01.svg" width="150" alt="Projection de M sur les deux axes"><figcaption>Un point, deux nombres.</figcaption></figure><br>
-  
+
 
 
 Chez les Grecs (<strong>Euclide</strong>, vers \(300\) av. J.-C.), tout se démontre par des figures, à la règle et au compas :
@@ -123,6 +127,49 @@ Dans un repère, chaque point \(M\) est repéré par un <strong>unique</strong> 
 </section>
 
 <span class="paragraphe"></span>
+
+<section class="entrainement-cours" id="entrainement-sec:repere" aria-labelledby="entrainement-sec:repere-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:repere-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. On lit d’abord l’abscisse puis l’ordonnée d’un point.</legend>
+      <label><input type="radio" name="entrainement-sec:repere-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. On lit d’abord l’abscisse puis l’ordonnée d’un point.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel point est sur l’axe des ordonnées ?</legend>
+      <label><input type="radio" name="entrainement-sec:repere-2" value="0" required> <span>\((3;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-2" value="1" required> <span>\((3;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-2" value="2" required> <span>\((-3;1)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-2" value="3" required> <span>\((0;3)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Sur cet axe, l’abscisse est nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Sur l’axe des abscisses, c’est l’abscisse qui vaut zéro.</legend>
+      <label><input type="radio" name="entrainement-sec:repere-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Sur l’axe des abscisses, l’ordonnée est nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel point est sur l’axe des ordonnées ?</legend>
+      <label><input type="radio" name="entrainement-sec:repere-4" value="0" required> <span>\((-4;1)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-4" value="1" required> <span>\((0;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-4" value="2" required> <span>\((4;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-4" value="3" required> <span>\((4;4)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Sur cet axe, l’abscisse est nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’origine du repère a pour coordonnées \((0;0)\).</legend>
+      <label><input type="radio" name="entrainement-sec:repere-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:repere-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’origine du repère a pour coordonnées \((0;0)\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section><section class="partie "><h2 id="sec:vecteurs"><span>2</span> Coordonnées d&#x27;un vecteur</h2>
 
 <span class="paragraphe"></span><section class="encadre definition" id="def:base"><h3>Définition 3 <span>(base orthonormée)</span></h3>
@@ -241,6 +288,49 @@ Donc \(D(2\pv 4)\).
 </section>
 
 <span class="paragraphe"></span>
+
+<section class="entrainement-cours" id="entrainement-sec:vecteurs" aria-labelledby="entrainement-sec:vecteurs-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:vecteurs-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les coordonnées de \(\overrightarrow{AB}\) se calculent en soustrayant celles de \(A\) à celles de \(B\).</legend>
+      <label><input type="radio" name="entrainement-sec:vecteurs-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Les coordonnées de \(\overrightarrow{AB}\) se calculent en soustrayant celles de \(A\) à celles de \(B\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Si \(A(1;2)\) et \(B(4;5)\), quelles sont les coordonnées de \(\overrightarrow{AB}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:vecteurs-2" value="0" required> <span>\((5;7)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-2" value="1" required> <span>\((3;7)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-2" value="2" required> <span>\((3;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-2" value="3" required> <span>\((-3;-3)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(x_B-x_A\) et \(y_B-y_A\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. \(\overrightarrow{AB}\) et \(\overrightarrow{BA}\) ont toujours les mêmes coordonnées.</legend>
+      <label><input type="radio" name="entrainement-sec:vecteurs-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux vecteurs sont opposés ; leurs coordonnées changent de signe.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si \(A(1;2)\) et \(B(5;5)\), quelles sont les coordonnées de \(\overrightarrow{AB}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:vecteurs-4" value="0" required> <span>\((4;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-4" value="1" required> <span>\((-4;-3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-4" value="2" required> <span>\((6;7)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-4" value="3" required> <span>\((4;7)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(x_B-x_A\) et \(y_B-y_A\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Deux vecteurs égaux ont les mêmes coordonnées.</legend>
+      <label><input type="radio" name="entrainement-sec:vecteurs-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:vecteurs-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux vecteurs égaux ont les mêmes coordonnées.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section><section class="partie "><h2 id="sec:milieu"><span>3</span> Coordonnées du milieu d&#x27;un segment</h2>
 
 <span class="paragraphe"></span>Dans les parties&nbsp;<a href="#sec:milieu">3</a> et&nbsp;<a href="#sec:distance">4</a>, le plan est muni d&#x27;un repère orthonormé \(\oij\).
@@ -286,6 +376,49 @@ Donc \(E(6\pv 5)\).
 </section>
 
 <span class="paragraphe"></span>
+
+<section class="entrainement-cours" id="entrainement-sec:milieu" aria-labelledby="entrainement-sec:milieu-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:milieu-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les coordonnées du milieu sont les moyennes des coordonnées des extrémités.</legend>
+      <label><input type="radio" name="entrainement-sec:milieu-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Les coordonnées du milieu sont les moyennes des coordonnées des extrémités.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quel est le milieu de \(A(0;2)\) et \(B(6;6)\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:milieu-2" value="0" required> <span>\((6;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-2" value="1" required> <span>\((3;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-2" value="2" required> <span>\((6;8)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-2" value="3" required> <span>\((3;3)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend la moyenne sur chaque axe.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour obtenir l’abscisse du milieu, on soustrait les abscisses des extrémités.</legend>
+      <label><input type="radio" name="entrainement-sec:milieu-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’abscisse du milieu est la demi-somme des abscisses.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quel est le milieu de \(A(0;2)\) et \(B(8;6)\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:milieu-4" value="0" required> <span>\((8;8)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-4" value="1" required> <span>\((4;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-4" value="2" required> <span>\((8;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-4" value="3" required> <span>\((4;4)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend la moyenne sur chaque axe.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Si les deux extrémités ont la même ordonnée, leur milieu aussi.</legend>
+      <label><input type="radio" name="entrainement-sec:milieu-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:milieu-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Si les deux extrémités ont la même ordonnée, leur milieu aussi.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section><section class="partie "><h2 id="sec:distance"><span>4</span> Distance entre deux points, norme d&#x27;un vecteur</h2>
 
 <span class="paragraphe"></span>
@@ -346,6 +479,49 @@ théorème de Pythagore, il est rectangle en \(B\). Le triangle \(ABC\) est <str
 </section>
 
 <span class="paragraphe"></span>
+
+<section class="entrainement-cours" id="entrainement-sec:distance" aria-labelledby="entrainement-sec:distance-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:distance-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La formule usuelle de distance à partir des coordonnées suppose un repère orthonormé.</legend>
+      <label><input type="radio" name="entrainement-sec:distance-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La formule usuelle de distance à partir des coordonnées suppose un repère orthonormé.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quelle est la norme du vecteur \((9;12)\) dans un repère orthonormé ?</legend>
+      <label><input type="radio" name="entrainement-sec:distance-2" value="0" required> <span>\(15\)</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-2" value="1" required> <span>\(21\)</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-2" value="3" required> <span>\(225\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On applique Pythagore et on prend la racine carrée.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La norme du vecteur \((3;4)\) est \(7\).</legend>
+      <label><input type="radio" name="entrainement-sec:distance-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La norme vaut 5, par la relation de Pythagore.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quelle est la norme du vecteur \((12;16)\) dans un repère orthonormé ?</legend>
+      <label><input type="radio" name="entrainement-sec:distance-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-4" value="1" required> <span>\(400\)</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-4" value="2" required> <span>\(20\)</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-4" value="3" required> <span>\(28\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On applique Pythagore et on prend la racine carrée.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une distance est positive ou nulle.</legend>
+      <label><input type="radio" name="entrainement-sec:distance-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:distance-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une distance est positive ou nulle.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section><section class="partie "><h2 id="sec:determinant"><span>5</span> Déterminant et colinéarité</h2>
 
 <span class="paragraphe"></span>Le plan est muni d&#x27;une base orthonormée \((\vi\pv\vj)\). Rappel (chapitre&nbsp;4, définition&nbsp;24) : deux vecteurs non nuls \(\vec{u}\) et
@@ -479,6 +655,49 @@ résolvant les deux équations \(\alpha a+\beta c=x\) et \(\alpha b+\beta d=y\) 
 
 
 <span class="paragraphe"></span>
+
+<section class="entrainement-cours" id="entrainement-sec:determinant" aria-labelledby="entrainement-sec:determinant-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:determinant-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Deux vecteurs sont colinéaires si et seulement si leur déterminant est nul.</legend>
+      <label><input type="radio" name="entrainement-sec:determinant-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux vecteurs sont colinéaires si et seulement si leur déterminant est nul.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel vecteur est colinéaire à \((1;3)\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:determinant-2" value="0" required> <span>\((2;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-2" value="1" required> <span>\((1;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-2" value="2" required> <span>\((0;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-2" value="3" required> <span>\((2;6)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier couple est le double des coordonnées du vecteur donné.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. \((1;0)\) et \((0;1)\) sont colinéaires.</legend>
+      <label><input type="radio" name="entrainement-sec:determinant-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Leur déterminant vaut 1 ; ils ne sont donc pas colinéaires.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel vecteur est colinéaire à \((1;4)\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:determinant-4" value="0" required> <span>\((0;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-4" value="1" required> <span>\((2;8)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-4" value="2" required> <span>\((2;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-4" value="3" required> <span>\((1;5)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier couple est le double des coordonnées du vecteur donné.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Échanger les deux vecteurs change le signe de leur déterminant.</legend>
+      <label><input type="radio" name="entrainement-sec:determinant-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:determinant-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Échanger les deux vecteurs change le signe de leur déterminant.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section><section class="partie "><h2 id="memo"><span>6</span> Mémo</h2><div class="grille-memo"><section class="encadre"><h3>À retenir</h3>
 <ul class="memo-retenir"><li>\(M(x\pv y)\) : abscisse, puis ordonnée.</li><li>\(\vec{u}\coordp{x}{y}\) signifie \(\vec{u}=x\vi+y\vj\).</li><li>\(\vecteur{AB}\coord{x_B-x_A}{y_B-y_A}\).</li><li>\(\vec{u}+\vec{v}\coord{x+x&#x27;}{y+y&#x27;}\) et \(k\vec{u}\coord{kx}{ky}\).</li><li>Milieu de \([AB]\) : \(\left(\dfrac{x_A+x_B}{2}\pv\dfrac{y_A+y_B}{2}\right)\).</li><li>Distance (repère orthonormé) :<br> \(AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\).</li><li>Base orthonormée : \(\norme{\vec{u}}=\sqrt{x^2+y^2}\).</li><li>\(\dt{\vec{u}}{\vec{v}}=xy&#x27;-yx&#x27;\).</li><li>\(\dt{\vec{u}}{\vec{v}}=0\) \(\iff\) \(\vec{u}\) et \(\vec{v}\) colinéaires.</li><li>Parallélisme, alignement : déterminant nul.</li></ul></section><section class="encadre"><h3>Erreurs à éviter</h3>
 <ul class="memo-erreurs"><li><strong>Inverser l&#x27;ordre</strong> : \(\vecteur{AB}\), c&#x27;est «&nbsp;\(B\) moins \(A\) &nbsp;».</li><li><strong>Confondre</strong> point \((x\pv y)\) et vecteur \(\coordp{x}{y}\).</li><li><strong>Oublier les parenthèses</strong> : \(1-(-3)=4\), et non \(-2\).</li><li><strong>Simplifier</strong> \(\sqrt{a^2+b^2}\) en \(a+b\).</li><li><strong>Calculer une distance</strong> dans un repère non orthonormé.</li><li><strong>Conclure sur une figure</strong> au lieu de calculer le déterminant.</li></ul></section></div>

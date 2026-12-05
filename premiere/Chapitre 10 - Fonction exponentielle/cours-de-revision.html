@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Fonction exponentielle</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<style>
+.contenu-chapitre {min-width:0}
+[data-page="exercices"] { --fond: #eaf0f5; --page: #f7faff; }
+[data-page="exercices"][data-theme="sombre"] { --fond: #131a25; --page: #1a2330; }
+[data-page="exercices"] .niveau strong {background:#dceaff;color:#132f55}
+.partie h2 {display:block}
+.partie h2 > span:first-child {display:inline-block;margin-inline-end:.25em}
+.encadre.rouge { --accent: var(--rouge); }
+.encadre.orange { --accent: var(--ambre); }
+.encadre.gris, .encadre.preuve { --accent: var(--gris); }
+.encadre.preuve {background:transparent;border-block:0;border-inline-end:0}
+#objectifs li {margin:0}
+@media(min-width:45rem) {
+  .grille-memo {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+mjx-container, .formule {max-width:100%}
+.formule {overflow-x:auto}
+.graphique img {background:#fff; border-radius:.25rem}
+.legende {font-size:.9em}
+.reponse {padding:.65rem 0;border-bottom:1px solid var(--ligne)}
+.reponse:target, .exercice:target, .activite:target {outline:2px solid var(--bleu);outline-offset:.25rem}
+[data-page="exercices"] ol[type="a"] > li::marker {content:counter(list-item,lower-alpha) ") "}
+[data-page="exercices"] .actions .lien-cours {background:#f2e0f7;color:#4f245a}
+</style>
+<script>window.MathJax = {tex: {macros: {"e": "\\mathrm{e}", "R": "\\mathbb R", "N": "\\mathbb N", "Cf": "\\mathscr C", "Pb": "\\mathbb P", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}},svg:{fontCache:'global'}};</script>
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Fonction exponentielle</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2010%20-%20Fonction%20exponentielle%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="th-definition"><section class="encadre bleu" id="th-definition"><h3>Théorème 1 (définition de la fonction exponentielle)</h3>
+
+Il existe une <strong>unique</strong> fonction \(f\) dérivable sur \(\R\) telle que
+<div class="formule">\[f&#x27;=f\qquad\text{et}\qquad f(0)=1.\]</div>
+Cette fonction s&#x27;appelle la <strong>fonction exponentielle</strong> et se note \(\exp\). Ainsi, pour tout réel \(x\),
+<div class="formule">\[\exp&#x27;(x)=\exp(x)\qquad\text{et}\qquad\exp(0)=1.\]</div>
+</section></template>
+<template data-extrait="ex-euler"><section class="encadre orange" id="ex-euler"><h3>Exemple 1 : la méthode d&#x27;Euler avec un pas de \(0{,}5\) puis de \(0{,}25\)</h3>
+
+
+Avec \(h=0{,}5\), on multiplie par \(1{,}5\) à chaque pas :
+
+
+<div class="tableau tableau-trace"><table><tbody><tr><th>\(x\) </th><th> \(0\) </th><th> \(0{,}5\) </th><th> \(1\) </th><th> \(1{,}5\) </th><th> \(2\)</th></tr><tr><td>\(y\) </td><td> \(1\) </td><td> \(1{,}5\) </td><td> \(2{,}25\) </td><td> \(3{,}375\) </td><td> \(5{,}0625\)</td></tr></tbody></table></div>
+
+On obtient \(\exp(2)\approx5{,}06\). Avec \(h=0{,}25\) (on multiplie par \(1{,}25\)), on obtient
+\(\exp(2)\approx1{,}25^8\approx5{,}96\). La calculatrice donne \(\exp(2)\approx7{,}39\) : l&#x27;approximation s&#x27;améliore quand le
+pas diminue (figure <a href="#fig-euler">2</a>).<pre><code>def euler(h, n):
+    x, y = 0, 1
+    L = [(x, y)]
+    for k in range(n):
+        x = x + h
+        y = (1 + h) * y
+        L.append((x, y))
+    return L
+
+print(euler(0.5, 4))</code></pre>
+La fonction <code>euler</code> renvoie la liste des \(n+1\) points construits.
+
+
+<figure class="graphique" style="--largeur-figure:211"><img src="figures-exponentielle/cours-1.svg" width="211" height="232" alt="Courbe de exp et deux constructions d’Euler, pour des pas de 0,25 et 0,5"><figcaption id="fig-euler"><strong>Figure 2</strong> · Courbe de \(\exp\) et deux constructions d&#x27;Euler.</figcaption></figure>
+
+
+</section></template>
+<template data-extrait="prop-inverse"><section class="encadre rouge" id="prop-inverse"><h3>Proposition 2 (l&#x27;exponentielle ne s&#x27;annule pas)</h3>
+
+Pour tout réel \(x\),   \(\exp(x)\times\exp(-x)=1\).  En particulier, \(\exp(x)\neq0\).
+</section></template>
+<template data-extrait="ex-simplifier"><section class="encadre orange" id="ex-simplifier"><h3>Exemple 2 : simplifier</h3>
+
+Pour tout réel \(x\) :
+<ul class=""><li> \(A=\e^{3x}\times\e^{-x+2}=\e^{3x+(-x+2)}=\e^{2x+2}\) ;
+  </li><li> \(B=\dfrac{\big(\e^x\big)^2}{\e^{x-1}}=\dfrac{\e^{2x}}{\e^{x-1}}=\e^{2x-(x-1)}=\e^{x+1}\) ;
+  </li><li> \(C=\big(\e^x+\e^{-x}\big)^2=\big(\e^x\big)^2+2\,\e^x\times\e^{-x}+\big(\e^{-x}\big)^2=\e^{2x}+2+\e^{-2x}\)
+        (identité remarquable, et \(\e^x\times\e^{-x}=\e^0=1\)).
+</li></ul>
+</section></template>
+<template data-extrait="prop-signe"><section class="encadre rouge" id="prop-signe"><h3>Proposition 7 (signe)</h3>
+
+Pour tout réel \(x\),   \(\e^x&gt;0\).
+</section></template>
+<template data-extrait="ex-equations"><section class="encadre orange" id="ex-equations"><h3>Exemple 3 : équations et inéquation</h3>
+
+Résoudre dans \(\R\) :   (a) \(\e^{2x-1}=\e^{x+3}\) ;   (b) \(\e^{3x}&gt;\e\) ;   (c) \(\e^{x^2}=\e^{x+2}\).
+</section></template>
+<template data-extrait="prop-derivee"><section class="encadre rouge" id="prop-derivee"><h3>Proposition 10 (dérivée de \(t\mapsto\e^{at}\))</h3>
+
+Soit \(a\) un réel. La fonction \(f:t\mapsto\e^{at}\) est dérivable sur \(\R\) et, pour tout réel \(t\),
+<div class="formule">\[f&#x27;(t)=a\,\e^{at}.\]</div>
+</section></template>
+<template data-extrait="ex-deriver"><section class="encadre orange" id="ex-deriver"><h3>Exemple 4 : dériver</h3>
+
+<ul class=""><li> \(f(t)=\e^{0{,}5t}\) : \(f&#x27;(t)=0{,}5\,\e^{0{,}5t}\).  \(g(t)=\e^{-3t}\) : \(g&#x27;(t)=-3\,\e^{-3t}\).
+  </li><li> \(h(x)=\e^{-5x+3}=\e^3\times\e^{-5x}\) (\(\e^3\) est une constante) : \(h&#x27;(x)=\e^3\times(-5)\,\e^{-5x}=-5\,\e^{-5x+3}\).
+</li></ul>
+</section></template>
+<template data-extrait="def-modele"><section class="encadre vert" id="def-modele"><h3>Définition 14 (croissance, décroissance exponentielle)</h3>
+
+Soit \(C&gt;0\) et \(k&gt;0\). Un phénomène (physique, économique…) a une <strong>croissance exponentielle</strong>
+(resp. une <strong>décroissance exponentielle</strong>) s&#x27;il est modélisé :
+<ul class=""><li> <strong>de façon continue</strong>, par une fonction \(f(t)=C\,\e^{kt}\) (resp. \(f(t)=C\,\e^{-kt}\)) ;
+  </li><li> <strong>de façon discrète</strong>, par une suite dont le nuage est sur la courbe d&#x27;une telle fonction, c&#x27;est-à-dire une
+        suite géométrique de premier terme \(C\) et de raison \(q&gt;1\) (resp. \(0&lt;q&lt;1\)).
+</li></ul>
+</section></template>
+<template data-extrait="ex-radon"><section class="encadre orange" id="ex-radon"><h3>Exemple 8 : la décroissance radioactive (modèle continu)</h3>
+
+Un échantillon contient \(10\,000\) noyaux de radon 222. Au bout de \(t\) jours, il en reste environ
+\(N(t)=10\,000\,\e^{-0{,}18t}\) : c&#x27;est une décroissance exponentielle (\(k=0{,}18&gt;0\)). Au bout de \(10\) jours,
+\(N(10)=10\,000\,\e^{-1{,}8}\approx1\,653\) noyaux. Comme \(\e^{-0{,}18\times3{,}85}\approx0{,}500\), la moitié des noyaux
+a disparu au bout d&#x27;environ \(3{,}85\) jours (c&#x27;est la <strong>demi-vie</strong> du radon 222).
+</section></template>
+</body></html>

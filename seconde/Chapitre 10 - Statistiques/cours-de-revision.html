@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Statistiques</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="statistiques.css">
+<script src="../../commun/theme.js"></script>
+<script src="statistiques-mathjax.js"></script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Statistiques</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2010%20-%20Statistiques%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def-moyenne"><section class="encadre definition" id="def-moyenne"><h3>Définition 2 <span>(moyenne)</span></h3>
+<p>La <strong>moyenne</strong> d'une série, notée \(\xb\), est le quotient de la somme de toutes les valeurs par l'effectif total.</p>
+<ul>
+<li>
+<p>Pour une série de \(N\) valeurs \(x_1\), \(x_2\), …, \(x_N\) :  \(\xb=\dfrac{x_1+x_2+\dots+x_N}{N}\).</p>
+</li>
+<li>
+<p>Si la série est donnée par un tableau d'effectifs (la valeur \(x_1\) a l'effectif \(n_1\), etc.) :
+        <div class="formule">\[\xb=\dfrac{n_1x_1+n_2x_2+\dots+n_px_p}{n_1+n_2+\dots+n_p}.\]</div></p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex-notes"><section class="encadre exemple" id="ex-notes"><h3>Exemple 1<span> : calculer une moyenne</span></h3>
+<p>Voici les notes sur \(20\) d'un contrôle, dans une classe de \(25\) élèves. Calculer la note moyenne.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><strong>Note</strong></th><th scope="col">\(5\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th><th scope="col">\(12\)</th><th scope="col">\(14\)</th><th scope="col">\(15\)</th><th scope="col">\(18\)</th></tr></thead><tbody><tr><th scope="row"><strong>Effectif</strong></th><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(6\)</td><td>\(4\)</td><td>\(3\)</td><td>\(2\)</td></tr></tbody></table></div>
+</div>
+</section></template>
+<template data-extrait="def-ecarttype"><section class="encadre definition" id="def-ecarttype"><h3>Définition 5 <span>(écart type)</span></h3>
+<p>Soit une série de \(N\) valeurs \(x_1\), …, \(x_N\), de moyenne \(\xb\). Son <strong>écart type</strong>, noté \(\sigma\) (lettre grecque
+« sigma »), est le nombre
+<div class="formule">\[\sigma=\sqrt{\dfrac{(x_1-\xb)^2+(x_2-\xb)^2+\dots+(x_N-\xb)^2}{N}}.\]</div>
+C'est la racine carrée de la moyenne des carrés des écarts à la moyenne. Pour un tableau d'effectifs, chaque carré
+\((x_i-\xb)^2\) est compté \(n_i\) fois :
+ \(\sigma=\sqrt{\dfrac{n_1(x_1-\xb)^2+\dots+n_p(x_p-\xb)^2}{N}}\).</p>
+</section></template>
+<template data-extrait="ex-ecarttype"><section class="encadre exemple" id="ex-ecarttype"><h3>Exemple 4<span> : calculer un écart type à la main</span></h3>
+<p>Calculer la moyenne et l'écart type des séries \(A\) : \(4\pv 7\pv 9\pv 12\pv 13\)  et  \(B\) : \(8\pv 8\pv 9\pv 10\pv 10\).</p>
+</section></template>
+<template data-extrait="methode-9627"><section class="encadre methode" id="methode-9627"><h3>Méthode<span> : déterminer la médiane et les quartiles</span></h3>
+<p>On range les valeurs par ordre croissant et on calcule l'effectif total \(N\).</p>
+<ul>
+<li>
+<p><strong>Médiane</strong> : rang \(\dfrac{N+1}{2}\) si \(N\) est impair ; moyenne des rangs \(\dfrac{N}{2}\) et \(\dfrac{N}{2}+1\) si \(N\) est pair.</p>
+</li>
+<li>
+<p><strong>Quartiles</strong> : on calcule \(\dfrac{N}{4}\) et \(\dfrac{3N}{4}\). Le rang de \(Q_1\) est le premier entier
+        <strong>supérieur ou égal</strong> à \(\dfrac{N}{4}\), celui de \(Q_3\) le premier entier supérieur ou égal à \(\dfrac{3N}{4}\).</p>
+</li>
+<li>
+<p>Avec un tableau d'effectifs, la ligne des ECC permet de trouver la valeur qui occupe un rang donné.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex-quartiles"><section class="encadre exemple" id="ex-quartiles"><h3>Exemple 5<span> : médiane et quartiles d'un tableau d'effectifs</span></h3>
+<p>Déterminer la médiane, les quartiles et l'écart interquartile des notes de l'exemple <a href="#ex-notes">1</a>.</p>
+<div class="centre">
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col"><strong>Note</strong></th><th scope="col">\(5\)</th><th scope="col">\(8\)</th><th scope="col">\(10\)</th><th scope="col">\(12\)</th><th scope="col">\(14\)</th><th scope="col">\(15\)</th><th scope="col">\(18\)</th></tr></thead><tbody><tr><th scope="row"><strong>Effectif</strong></th><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(6\)</td><td>\(4\)</td><td>\(3\)</td><td>\(2\)</td></tr>
+<tr><th scope="row"><strong>ECC</strong></th><td>\(2\)</td><td>\(5\)</td><td>\(10\)</td><td>\(16\)</td><td>\(20\)</td><td>\(23\)</td><td>\(25\)</td></tr></tbody></table></div>
+</div>
+</section></template>
+<template data-extrait="def-classes"><section class="encadre definition" id="def-classes"><h3>Définition 9 <span>(classes)</span></h3>
+<p>On peut regrouper les valeurs d'une série dans des intervalles appelés <strong>classes</strong>, en général de la forme
+\(\Intfo{a}{b}\). Pour une classe \(\Intfo{a}{b}\) :</p>
+<ul>
+<li>
+<p>son <strong>amplitude</strong> est \(b-a\) ;</p>
+</li>
+<li>
+<p>son <strong>centre</strong> est \(\dfrac{a+b}{2}\).</p>
+</li>
+</ul>
+<p>Dans ce chapitre, les classes ont toutes la <strong>même amplitude</strong>.</p>
+</section></template>
+<template data-extrait="exemple-8"><section class="encadre exemple" id="exemple-8"><h3>Exemple 8<span> : moyenne d'une série regroupée</span></h3>
+<ol>
+<li>
+<p>Calculer le temps de trajet moyen des élèves de l'exemple <a href="#ex-trajet">7</a>, en supposant la répartition
+        uniforme dans chaque classe.</p>
+</li>
+<li>
+<p>Au même devoir, la 2<sup>de</sup> 1 (\(30\) élèves) a \(11\) de moyenne, la 2<sup>de</sup> 2 (\(20\) élèves) a \(13{,}5\).
+        Quelle est la moyenne de l'ensemble des \(50\) élèves ?</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="def-classemediane"><section class="encadre definition" id="def-classemediane"><h3>Définition 12 <span>(classe médiane)</span></h3>
+<p>La <strong>classe médiane</strong> est la classe qui contient la médiane de la série. Pour la trouver, on calcule
+\(N/2\) et on cherche, grâce aux effectifs cumulés croissants, la première classe dont l'ECC atteint ou
+dépasse \(N/2\) (c'est aussi la première classe dont la FCC atteint \(50\,\%\)).</p>
+</section></template>
+<template data-extrait="ex-medianeclasses"><section class="encadre exemple" id="ex-medianeclasses"><h3>Exemple 9<span> : classe médiane et estimation de la médiane</span></h3>
+<p>Pour les temps de trajet de l'exemple <a href="#ex-trajet">7</a>, déterminer la classe médiane, tracer le polygone des
+fréquences cumulées croissantes, puis estimer la médiane.</p>
+</section></template>
+<template data-extrait="methode-19785"><section class="encadre methode" id="methode-19785"><h3>Méthode<span> : estimer la médiane d'une série regroupée</span></h3>
+<ul>
+<li>
+<p>On trouve la classe médiane \(\Intfo{a}{b}\) grâce aux ECC (ou aux FCC).</p>
+</li>
+<li>
+<p>En supposant la répartition uniforme dans cette classe, on estime la médiane :</p>
+<ul>
+<li>
+<p><strong>graphiquement</strong>, en lisant l'abscisse du point du polygone des FCC d'ordonnée \(50\,\%\) ;</p>
+</li>
+<li>
+<p><strong>par le calcul</strong>, par proportionnalité sur la classe médiane, comme ci-dessus.</p>
+</li>
+</ul>
+</li>
+</ul>
+</section></template>
+<template data-extrait="def-tableaucroise"><section class="encadre definition" id="def-tableaucroise"><h3>Définition 14 <span>(tableau croisé d'effectifs)</span></h3>
+<p>Quand on étudie <strong>deux caractères</strong> sur une même population, un <strong>tableau croisé d'effectifs</strong> (ou tableau
+à double entrée) donne le nombre d'individus pour chaque couple de valeurs : les valeurs d'un caractère sont en
+lignes, celles de l'autre en colonnes.</p>
+<p>La ligne et la colonne « Total » sont les <strong>marges</strong> du tableau. L'<strong>effectif marginal</strong> d'une valeur
+d'un caractère est le nombre total d'individus qui ont cette valeur.</p>
+</section></template>
+<template data-extrait="def-frequencemarginale"><section class="encadre definition" id="def-frequencemarginale"><h3>Définition 15 <span>(fréquence marginale)</span></h3>
+<p>La <strong>fréquence marginale</strong> d'une valeur \(A\) d'un caractère est le quotient de son effectif marginal par
+l'effectif total :
+<div class="formule">\[f(A)=\dfrac{\text{effectif marginal de }A}{\text{effectif total}}.\]</div></p>
+</section></template>
+<template data-extrait="exemple-11"><section class="encadre exemple" id="exemple-11"><h3>Exemple 11<span> : fréquences marginales et conditionnelles</span></h3>
+<p>Avec le tableau de l'exemple <a href="#ex-croise">10</a> (\(S\) désigne les sportifs, \(T\) les élèves de terminale, « 2de » ceux de seconde), calculer
+la fréquence marginale des sportifs, puis les fréquences conditionnelles \(f_{\text{2de}}(S)\), \(f_T(S)\) et \(f_S(\text{2de})\).</p>
+</section></template>
+</body></html>

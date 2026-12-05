@@ -79,6 +79,8 @@
   }
 };</script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -90,6 +92,7 @@
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre 11 - Fonctions de référence (partie 1) - exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
     <a href="../index.html">Tous les chapitres de seconde</a>
+    <a href="cours_fonctions_reference1.pdf" target="_blank" rel="noopener">PDF source</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -105,7 +108,8 @@
 <li class=""><a href="#sec-variations"><span class="sommaire-numero" aria-hidden="true">5</span><span>Variations des fonctions carré et valeur absolue</span></a></li>
 <li class=""><a href="#sec-position"><span class="sommaire-numero" aria-hidden="true">6</span><span>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\)</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">7</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -208,6 +212,49 @@ droite horizontale d'équation \(y=k\) (chapitre 2, proposition 6) : deux poin
 <p>\(-5&lt;2\), et pourtant \((-5)^2=25\) n'est pas inférieur à \(4\). Les solutions de \(x^2&lt;4\) forment l'intervalle
 \(\Intoo{-2}{2}\) : il y a une borne de <strong>chaque côté</strong> de \(0\).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-carre" aria-labelledby="entrainement-sec-carre-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-carre-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fonction carré est définie sur tous les réels.</legend>
+      <label><input type="radio" name="entrainement-sec-carre-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction carré est définie sur tous les réels.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quelle est l’image de \(-3\) par la fonction carré ?</legend>
+      <label><input type="radio" name="entrainement-sec-carre-2" value="0" required> <span>\(-9\)</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-2" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-2" value="2" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-2" value="3" required> <span>\(9\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit de deux nombres négatifs est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le carré d’un réel négatif est négatif.</legend>
+      <label><input type="radio" name="entrainement-sec-carre-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré d’un réel négatif est strictement positif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quelle est l’image de \(-4\) par la fonction carré ?</legend>
+      <label><input type="radio" name="entrainement-sec-carre-4" value="0" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-4" value="1" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-4" value="2" required> <span>\(-16\)</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-4" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit de deux nombres négatifs est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Deux réels opposés ont le même carré.</legend>
+      <label><input type="radio" name="entrainement-sec-carre-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-carre-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux réels opposés ont le même carré.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-valabs"><h2 id="sec-valabs"><span>2</span> <b>La fonction valeur absolue</b></h2>
 <p>Au chapitre 1 (définition 14 et proposition 15), on a vu que \(|x|\) est la distance entre \(x\) et \(0\) sur la droite
@@ -264,6 +311,49 @@ situés à une distance inférieure à \(k\) sont entre \(-k\) et \(k\) (c'est l
 <p><strong>a.</strong> \(3|x|+1=7\iff 3|x|=6\iff|x|=2\). Or \(2&gt;0\) :  \(S=\{-2\pv2\}\).</p>
 <p><strong>b.</strong> \(|x|-4\leqslant1\iff|x|\leqslant5\) :  \(S=\Intff{-5}{5}\).</p>
 <p><strong>c.</strong> \(2|x|&gt;6\iff|x|&gt;3\) :  \(S=\Intoo{-\infty}{-3}\cup\Intoo{3}{+\infty}\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-valabs" aria-labelledby="entrainement-sec-valabs-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-valabs-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La valeur absolue d’un réel est sa distance à zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-valabs-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La valeur absolue d’un réel est sa distance à zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Quelle est l’image de \(-3\) par la valeur absolue ?</legend>
+      <label><input type="radio" name="entrainement-sec-valabs-2" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-2" value="1" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-2" value="3" required> <span>\(-3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La distance de \(-3\) à zéro est \(3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La valeur absolue d’un réel peut être négative.</legend>
+      <label><input type="radio" name="entrainement-sec-valabs-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur absolue est une distance, donc elle ne peut pas être négative.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quelle est l’image de \(-4\) par la valeur absolue ?</legend>
+      <label><input type="radio" name="entrainement-sec-valabs-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-4" value="1" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-4" value="2" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-4" value="3" required> <span>\(0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La distance de \(-4\) à zéro est \(4\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Deux réels opposés ont la même valeur absolue.</legend>
+      <label><input type="radio" name="entrainement-sec-valabs-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-valabs-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux réels opposés ont la même valeur absolue.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="sec-racine"><h2 id="sec-racine"><span>3</span> <b>La fonction racine carrée</b></h2>
@@ -328,6 +418,49 @@ positifs ou nuls ont une racine carrée, donc \(S=\Intfo{0}{9}\).</p>
 (figure <a href="#fig-racine">6</a>) : par exemple, les points de la courbe situés en dessous de la droite d'équation \(y=3\) ont
 une abscisse comprise entre \(0\) et \(9\).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-racine" aria-labelledby="entrainement-sec-racine-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-racine-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La racine carrée d’un réel positif est positive ou nulle.</legend>
+      <label><input type="radio" name="entrainement-sec-racine-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La racine carrée d’un réel positif est positive ou nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quel est le domaine de \(x\mapsto\sqrt{x-3}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-racine-2" value="0" required> <span>\(\mathbb R\)</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-2" value="1" required> <span>\([3;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-2" value="2" required> <span>\(]3;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-2" value="3" required> <span>\(]-\infty;3]\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On exige \(x-3\ge0\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La fonction racine carrée est définie sur les réels négatifs.</legend>
+      <label><input type="radio" name="entrainement-sec-racine-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Dans les réels, la racine carrée n’est définie que pour les arguments positifs ou nuls.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quel est le domaine de \(x\mapsto\sqrt{x-4}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-racine-4" value="0" required> <span>\(]4;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-4" value="1" required> <span>\(]-\infty;4]\)</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-4" value="2" required> <span>\(\mathbb R\)</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-4" value="3" required> <span>\([4;+\infty[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On exige \(x-4\ge0\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La racine carrée de zéro est zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-racine-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-racine-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La racine carrée de zéro est zéro.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-signe"><h2 id="sec-signe"><span>4</span> <b>Signe des fonctions de référence</b></h2>
 <section class="encadre proposition" id="prop-signe"><h3>Proposition 8 <span>(signe du carré, de la valeur absolue, de la racine carrée)</span></h3>
@@ -390,6 +523,49 @@ forcément dire que le signe change.</p>
 après.<br>
 </p>
 <figure class="graphique"><img src="figures/cours-11.svg" alt="Tableau de signes de h" width="172" height="77" style="--largeur-figure:172" loading="lazy"></figure>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-signe" aria-labelledby="entrainement-sec-signe-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-signe-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le carré et la valeur absolue s’annulent uniquement en zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-signe-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le carré et la valeur absolue s’annulent uniquement en zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quel est le signe de \(\sqrt x\) en \(x=3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="0" required> <span>Strictement positif.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="1" required> <span>Strictement négatif.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="2" required> <span>Nul.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="3" required> <span>La fonction n’est pas définie.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> \(3\) est strictement positif, ainsi que sa racine.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La fonction carré est strictement positive sur tout son domaine.</legend>
+      <label><input type="radio" name="entrainement-sec-signe-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> En zéro, le carré vaut zéro ; la stricte positivité vaut seulement hors de zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quel est le signe de \(\sqrt x\) en \(x=4\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="0" required> <span>Nul.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="1" required> <span>La fonction n’est pas définie.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="2" required> <span>Strictement positif.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="3" required> <span>Strictement négatif.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> \(4\) est strictement positif, ainsi que sa racine.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La racine carrée est positive ou nulle sur son domaine.</legend>
+      <label><input type="radio" name="entrainement-sec-signe-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La racine carrée est positive ou nulle sur son domaine.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="sec-variations"><h2 id="sec-variations"><span>5</span> <b>Variations des fonctions carré et valeur absolue</b></h2>
@@ -533,6 +709,49 @@ fonction carré est strictement croissante sur \(\Intfo{0}{+\infty}\), donc \((a
 <p>La calculatrice ou Python permettent de <strong>conjecturer</strong> ces variations en traçant la courbe ; l'enchaînement des
 inégalités les <strong>démontre</strong>.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-variations" aria-labelledby="entrainement-sec-variations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-variations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fonction carré est décroissante sur les réels négatifs.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction carré est décroissante sur les réels négatifs.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel ordre a-t-on pour les carrés de \(-4\) et \(-3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="0" required> <span>\((-4)^2&lt;(-3)^2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="1" required> <span>Les carrés sont égaux.</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="2" required> <span>On ne peut pas les comparer.</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="3" required> <span>\((-4)^2&gt;(-3)^2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La fonction carré décroît lorsqu’on se rapproche de zéro depuis la gauche.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La valeur absolue est croissante sur tout son domaine.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur absolue décroît sur les réels négatifs et croît sur les réels positifs.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel ordre a-t-on pour les carrés de \(-5\) et \(-4\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="0" required> <span>On ne peut pas les comparer.</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="1" required> <span>\((-5)^2&gt;(-4)^2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="2" required> <span>\((-5)^2&lt;(-4)^2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="3" required> <span>Les carrés sont égaux.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La fonction carré décroît lorsqu’on se rapproche de zéro depuis la gauche.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La fonction carré est croissante sur les réels positifs.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction carré est croissante sur les réels positifs.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-position"><h2 id="sec-position"><span>6</span> <b>Comparer \(x\) et \(x^2\) pour \(x\geqslant0\)</b></h2>
 <p>Le carré d'un nombre est-il toujours plus grand que ce nombre ? \(3^2=9&gt;3\), mais \(0{,}5^2=0{,}25&lt;0{,}5\) : cela dépend du
@@ -571,6 +790,49 @@ Enfin \(x^2=x\iff x(x-1)=0\iff x=0\) ou \(x=1\) (produit nul).</p>
 <section class="encadre remarque" id="remarque-6"><h3>Remarque</h3>
 <p>En mots : pour un nombre positif, <strong>multiplier par un nombre compris entre \(0\) et \(1\) rend plus petit</strong>,
 multiplier par un nombre supérieur à \(1\) rend plus grand. Or \(x^2\), c'est \(x\) multiplié par lui-même.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-position" aria-labelledby="entrainement-sec-position-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-position-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour \(0\le x\le1\), on a \(x^2\le x\).</legend>
+      <label><input type="radio" name="entrainement-sec-position-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-position-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour \(0\le x\le1\), on a \(x^2\le x\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Quel ordre est vrai pour \(x=3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-position-2" value="0" required> <span>\(x^2=x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-2" value="1" required> <span>\(x^2&lt;0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-2" value="2" required> <span>\(x^2&gt;x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-2" value="3" required> <span>\(x^2&lt;x\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour \(x&gt;1\), le produit \(x(x-1)\) est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour tout réel positif, \(x^2\ge x\).</legend>
+      <label><input type="radio" name="entrainement-sec-position-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-position-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Entre zéro et un, le produit d’un réel par lui-même est inférieur ou égal à ce réel.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quel ordre est vrai pour \(x=4\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-position-4" value="0" required> <span>\(x^2&gt;x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-4" value="1" required> <span>\(x^2&lt;x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-4" value="2" required> <span>\(x^2=x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-4" value="3" required> <span>\(x^2&lt;0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour \(x&gt;1\), le produit \(x(x-1)\) est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Les nombres 0 et 1 vérifient \(x^2=x\).</legend>
+      <label><input type="radio" name="entrainement-sec-position-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-position-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Les nombres 0 et 1 vérifient \(x^2=x\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="memo"><h2 id="memo"><span>7</span> <b>Mémo</b></h2>

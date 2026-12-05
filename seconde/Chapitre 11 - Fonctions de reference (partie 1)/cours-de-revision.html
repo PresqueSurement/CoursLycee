@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Fonctions de référence (partie 1)</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Fonctions de référence (partie 1)</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2011%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%201%29%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def-carre"><section class="encadre definition" id="def-carre"><h3>Définition 1 <span>(fonction carré)</span></h3>
+<p>La <strong>fonction carré</strong> est la fonction définie sur \(\R\) par
+<div class="formule">\[x\longmapsto x^2.\]</div>
+Sa courbe représentative dans un repère orthonormé s'appelle une <strong>parabole</strong> ; on la note \(\Pa\). Son point le
+plus bas, l'origine \(O\), est le <strong>sommet</strong> de la parabole.</p>
+</section></template>
+<template data-extrait="ex-eqcarre"><section class="encadre exemple" id="ex-eqcarre"><h3>Exemple 1<span> : résoudre une équation avec un carré</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(x^2=7\)  <strong>b.</strong> \(2x^2+8=0\)  <strong>c.</strong> \(3x^2-1=26\).</p>
+</section></template>
+<template data-extrait="def-valabs"><section class="encadre definition" id="def-valabs"><h3>Définition 3 <span>(fonction valeur absolue)</span></h3>
+<p>La <strong>fonction valeur absolue</strong> est la fonction définie sur \(\R\) par
+<div class="formule">\[x\longmapsto |x|, \qquad\text{avec}\qquad |x|=x \ \text{ si } x\geqslant0 \qquad\text{et}\qquad |x|=-x \ \text{ si } x\leqslant0.\]</div></p>
+</section></template>
+<template data-extrait="ex-valabs"><section class="encadre exemple" id="ex-valabs"><h3>Exemple 3<span> : équation et inéquations avec une valeur absolue</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(3|x|+1=7\)  <strong>b.</strong> \(|x|-4\leqslant 1\)  <strong>c.</strong> \(2|x|&gt;6\).</p>
+</section></template>
+<template data-extrait="def-racine"><section class="encadre definition" id="def-racine"><h3>Définition 5 <span>(fonction racine carrée)</span></h3>
+<p>La <strong>fonction racine carrée</strong> est la fonction définie sur \(\Intfo{0}{+\infty}\) par
+<div class="formule">\[x\longmapsto\sqrt{x}.\]</div></p>
+</section></template>
+<template data-extrait="prop-eqracine"><section class="encadre proposition" id="prop-eqracine"><h3>Proposition 6 <span>(équation \(\sqrt{x}=k\))</span></h3>
+<p>Soit \(k\) un réel.</p>
+<ul>
+<li>
+<p>Si \(k\geqslant0\), l'équation \(\sqrt{x}=k\) a une <strong>seule</strong> solution : \(k^2\).</p>
+</li>
+<li>
+<p>Si \(k&lt;0\), l'équation \(\sqrt{x}=k\) n'a <strong>aucune</strong> solution.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex-racine"><section class="encadre exemple" id="ex-racine"><h3>Exemple 4<span> : équation et inéquations avec une racine carrée</span></h3>
+<p>Résoudre :  <strong>a.</strong> \(\sqrt{x}=5\)  <strong>b.</strong> \(2\sqrt{x}+1=0\)  <strong>c.</strong> \(\sqrt{x}\leqslant3\)
+ <strong>d.</strong> \(4\sqrt{x}&gt;8\).</p>
+</section></template>
+<template data-extrait="prop-signe"><section class="encadre proposition" id="prop-signe"><h3>Proposition 8 <span>(signe du carré, de la valeur absolue, de la racine carrée)</span></h3>
+<p>Les fonctions carré, valeur absolue et racine carrée sont <strong>positives</strong> sur leur ensemble de définition, et elles
+ne s'annulent qu'en \(0\) :</p>
+<ul>
+<li>
+<p>pour tout réel \(x\),  \(x^2\geqslant0\)  et  \(|x|\geqslant0\) ;</p>
+</li>
+<li>
+<p>pour tout réel \(x\geqslant0\),  \(\sqrt{x}\geqslant0\).</p>
+</li>
+</ul>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-08.svg" alt="Tableau de signes du carré et de la valeur absolue" width="187" height="73" style="--largeur-figure:187" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/cours-09.svg" alt="Tableau de signes de la racine carrée" width="151" height="58" style="--largeur-figure:151" loading="lazy"></figure>
+</div>
+</section></template>
+<template data-extrait="ex-signe"><section class="encadre exemple" id="ex-signe"><h3>Exemple 5<span> : étudier un signe</span></h3>
+<p>Étudier le signe de :  <strong>a.</strong> \(f(x)=x^2+3\) sur \(\R\) ;  <strong>b.</strong> \(g(x)=x^2(x-4)\) sur \(\R\) ;  <strong>c.</strong> \(h(x)=\sqrt{x}\,(2x-1)\) sur \(\Intfo{0}{+\infty}\).</p>
+</section></template>
+<template data-extrait="th-carre"><section class="encadre theoreme" id="th-carre"><h3>Théorème 9 <span>(variations de la fonction carré)</span></h3>
+<p>La fonction carré est <strong>strictement décroissante</strong> sur \(\Intof{-\infty}{0}\) et <strong>strictement
+croissante</strong> sur \(\Intfo{0}{+\infty}\). Elle admet un <strong>minimum</strong> égal à \(0\), atteint en \(0\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-12.svg" alt="Tableau de variations de la fonction carré" width="198" height="62" style="--largeur-figure:198" loading="lazy"></figure>
+</div>
+</section></template>
+<template data-extrait="methode-3"><section class="encadre methode" id="methode-3"><h3>Méthode<span> : comparer des carrés, encadrer un carré</span></h3>
+<ul>
+<li>
+<p>Pour comparer \(a^2\) et \(b^2\) sans calculatrice, on regarde si \(a\) et \(b\) sont tous les deux positifs (ordre
+        conservé) ou tous les deux négatifs (ordre renversé).</p>
+</li>
+<li>
+<p>Pour encadrer \(x^2\) quand \(x\) est dans un intervalle, on s'aide du <strong>tableau de variations</strong> :
+        si l'intervalle contient \(0\), le minimum de \(x^2\) est \(0\).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex-variations"><section class="encadre exemple" id="ex-variations"><h3>Exemple 7<span> : variations de \(f:x\longmapsto 4-2(x+1)^2\)</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\R\) par
+<div class="formule">\[f(x)=4-2(x+1)^2.\]</div>
+Étudier les variations de \(f\) sur \(\Intof{-\infty}{-1}\) puis sur \(\Intfo{-1}{+\infty}\), et dresser son tableau de
+variations.</p>
+</section></template>
+<template data-extrait="prop-position"><section class="encadre proposition" id="prop-position"><h3>Proposition 11 <span>(position relative de \(y=x\) et \(y=x^2\))</span></h3>
+<p>Soit \(\mathscr{D}\) la droite d'équation \(y=x\) et \(\Pa\) la parabole d'équation \(y=x^2\).</p>
+<ul>
+<li>
+<p>Pour tout réel \(x\) de \(\Intff{0}{1}\),  \(x^2\leqslant x\) : sur \(\Intff{0}{1}\), \(\Pa\) est <strong>en dessous</strong>
+        de \(\mathscr{D}\).</p>
+</li>
+<li>
+<p>Pour tout réel \(x\) de \(\Intfo{1}{+\infty}\),  \(x^2\geqslant x\) : sur \(\Intfo{1}{+\infty}\), \(\Pa\) est
+        <strong>au-dessus</strong> de \(\mathscr{D}\).</p>
+</li>
+</ul>
+<p>Les deux courbes se coupent aux points d'abscisses \(0\) et \(1\).</p>
+</section></template>
+<template data-extrait="ex-position"><section class="encadre exemple" id="ex-position"><h3>Exemple 8<span> : comparer un nombre et son carré</span></h3>
+<p>Comparer \(0{,}7\) et \(0{,}7^2\), puis \(\dfrac{5}{4}\) et \(\left(\dfrac54\right)^2\), sans calculatrice.</p>
+</section></template>
+</body></html>

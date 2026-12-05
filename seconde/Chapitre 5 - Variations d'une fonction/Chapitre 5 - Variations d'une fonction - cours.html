@@ -12,6 +12,8 @@
   <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "pv": "\\,;\\,", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
   <script src="../../commun/theme.js"></script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body class="cours">
 <main id="haut">
@@ -26,6 +28,7 @@
     <div class="actions">
       <a href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
       <a href="../index.html">Seconde</a>
+      <a href="cours_variations_fonction.pdf" target="_blank" rel="noopener">PDF original</a>
       <button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button>
     </div>
   </header>
@@ -39,7 +42,8 @@
 <li class=""><a href="#extremums"><span class="sommaire-numero">3</span> Extremums d&#x27;une fonction</a></li>
 <li class=""><a href="#calcul"><span class="sommaire-numero">4</span> Étudier une fonction par le calcul</a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero">5</span> Mémo</a></li>
-        </ol>
+        <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
       </details>
     </nav>
     <div class="contenu-chapitre">
@@ -137,6 +141,49 @@
 </li>
 </ul>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sens" aria-labelledby="entrainement-sens-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sens-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une fonction croissante conserve l’ordre des abscisses.</legend>
+      <label><input type="radio" name="entrainement-sens-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sens-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fonction croissante conserve l’ordre des abscisses.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Si \(f\) est décroissante et \(3&lt;6\), que sait-on ?</legend>
+      <label><input type="radio" name="entrainement-sens-2" value="0" required> <span>\(f(3)&lt; f(6)\)</span></label>
+      <label><input type="radio" name="entrainement-sens-2" value="1" required> <span>\(f(3)=f(6)\) nécessairement</span></label>
+      <label><input type="radio" name="entrainement-sens-2" value="2" required> <span>\(f(3)\ge 6\)</span></label>
+      <label><input type="radio" name="entrainement-sens-2" value="3" required> <span>\(f(3)\ge f(6)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une fonction décroissante inverse l’ordre au sens large.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une fonction décroissante conserve l’ordre des abscisses.</legend>
+      <label><input type="radio" name="entrainement-sens-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sens-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Quand la fonction décroît, l’image du plus petit nombre est supérieure ou égale à l’autre image.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Si \(f\) est décroissante et \(4&lt;7\), que sait-on ?</legend>
+      <label><input type="radio" name="entrainement-sens-4" value="0" required> <span>\(f(4)\ge 7\)</span></label>
+      <label><input type="radio" name="entrainement-sens-4" value="1" required> <span>\(f(4)\ge f(7)\)</span></label>
+      <label><input type="radio" name="entrainement-sens-4" value="2" required> <span>\(f(4)&lt; f(7)\)</span></label>
+      <label><input type="radio" name="entrainement-sens-4" value="3" required> <span>\(f(4)=f(7)\) nécessairement</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une fonction décroissante inverse l’ordre au sens large.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une fonction peut changer de sens de variation selon l’intervalle.</legend>
+      <label><input type="radio" name="entrainement-sens-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sens-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fonction peut changer de sens de variation selon l’intervalle.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="tableau"><h2><span class="sommaire-numero">2</span> Tableau de variations</h2>
 <section class="encadre definition" id="definition-3"><h3>Définition 3 <span>(tableau de variations)</span></h3>
@@ -204,6 +251,49 @@
 <p>\(-2\) et \(4\) ne sont pas dans un même intervalle de monotonie. D&#x27;après le tableau, \(f(-2)\) est entre \(1\) et \(3\), et \(f(4)\) entre \(-1\) et \(2\) : ces encadrements se chevauchent, le tableau seul ne permet pas de comparer \(f(-2)\) et \(f(4)\).</p>
 </li>
 </ul>
+</section>
+
+<section class="entrainement-cours" id="entrainement-tableau" aria-labelledby="entrainement-tableau-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-tableau-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans un tableau de variations, les abscisses sont rangées par ordre croissant.</legend>
+      <label><input type="radio" name="entrainement-tableau-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-tableau-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans un tableau de variations, les abscisses sont rangées par ordre croissant.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Sur \([0;2]\), le tableau indique une décroissance de \(7\) vers \(3\). Que vaut \(f(2)\) ?</legend>
+      <label><input type="radio" name="entrainement-tableau-2" value="0" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-tableau-2" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-tableau-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-tableau-2" value="3" required> <span>\(7\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur en bout de flèche se lit sous l’abscisse \(2\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une flèche descendante signifie que toutes les images sont négatives.</legend>
+      <label><input type="radio" name="entrainement-tableau-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-tableau-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La flèche indique le sens de variation ; les images peuvent toutes être positives.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Sur \([0;2]\), le tableau indique une décroissance de \(8\) vers \(4\). Que vaut \(f(2)\) ?</legend>
+      <label><input type="radio" name="entrainement-tableau-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-tableau-4" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-tableau-4" value="2" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-tableau-4" value="3" required> <span>\(9\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur en bout de flèche se lit sous l’abscisse \(2\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une flèche relie les images aux extrémités de l’intervalle considéré.</legend>
+      <label><input type="radio" name="entrainement-tableau-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-tableau-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une flèche relie les images aux extrémités de l’intervalle considéré.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="extremums"><h2><span class="sommaire-numero">3</span> Extremums d&#x27;une fonction</h2>
@@ -307,6 +397,49 @@ print(round(xmax, 2), round(ymax, 2))</code></pre>
 <p>Le programme affiche <code>1.0 2.0</code> : le maximum de \(f\) sur \(\Intff{0}{2}\) semble valoir \(2\), atteint en \(1\).</p>
 <p>C&#x27;est une <strong>conjecture</strong> : on n&#x27;a regardé qu&#x27;un nombre fini de valeurs. La calculatrice (menu «&nbsp;table &nbsp;» ou «&nbsp;maximum &nbsp;» du graphique) permet le même genre de conjecture.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-extremums" aria-labelledby="entrainement-extremums-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-extremums-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Un maximum est une valeur prise par la fonction.</legend>
+      <label><input type="radio" name="entrainement-extremums-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-extremums-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Un maximum est une valeur prise par la fonction.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Sur son domaine, \(f\) atteint sa plus grande valeur \(6\) en \(x=3\). Quel est son maximum ?</legend>
+      <label><input type="radio" name="entrainement-extremums-2" value="0" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-extremums-2" value="1" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-extremums-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-extremums-2" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le maximum est une image, ici \(6\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le minimum d’une fonction est forcément atteint à la plus petite abscisse du domaine.</legend>
+      <label><input type="radio" name="entrainement-extremums-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-extremums-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le minimum peut être atteint ailleurs sur l’intervalle.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Sur son domaine, \(f\) atteint sa plus grande valeur \(7\) en \(x=4\). Quel est son maximum ?</legend>
+      <label><input type="radio" name="entrainement-extremums-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-extremums-4" value="1" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-extremums-4" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-extremums-4" value="3" required> <span>\(7\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le maximum est une image, ici \(7\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le maximum dépend de l’intervalle sur lequel on étudie la fonction.</legend>
+      <label><input type="radio" name="entrainement-extremums-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-extremums-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le maximum dépend de l’intervalle sur lequel on étudie la fonction.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="calcul"><h2><span class="sommaire-numero">4</span> Étudier une fonction par le calcul</h2>
 <p>Une courbe tracée à la calculatrice permet de <strong>conjecturer</strong> des variations et des extremums. Pour les <strong>démontrer</strong>, on calcule.</p>
@@ -366,6 +499,49 @@ print(round(xmax, 2), round(ymax, 2))</code></pre>
 </section>
 <section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
 <p>L&#x27;écriture \((x-1)^2-1\) de la question 1 rend le minimum évident. On l&#x27;appelle la <strong>forme canonique</strong> de \(x^2-2x\) ; tu l&#x27;étudieras en détail en Première.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-calcul" aria-labelledby="entrainement-calcul-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-calcul-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour montrer que \(m\) est un minimum, une minoration et un cas d’égalité suffisent.</legend>
+      <label><input type="radio" name="entrainement-calcul-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-calcul-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour montrer que \(m\) est un minimum, une minoration et un cas d’égalité suffisent.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quel est le minimum sur \(\mathbb R\) de \(f(x)=(x-3)^2+7\) ?</legend>
+      <label><input type="radio" name="entrainement-calcul-2" value="0" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-calcul-2" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-calcul-2" value="2" required> <span>\(-7\)</span></label>
+      <label><input type="radio" name="entrainement-calcul-2" value="3" required> <span>\(8\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré s’annule en \(x=3\) et ne peut pas diminuer le terme constant.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Un tracé à la calculatrice constitue une preuve d’un extremum.</legend>
+      <label><input type="radio" name="entrainement-calcul-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-calcul-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le graphique donne une conjecture ; il reste à établir la borne et à montrer qu’elle est atteinte.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quel est le minimum sur \(\mathbb R\) de \(f(x)=(x-4)^2+8\) ?</legend>
+      <label><input type="radio" name="entrainement-calcul-4" value="0" required> <span>\(-8\)</span></label>
+      <label><input type="radio" name="entrainement-calcul-4" value="1" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-calcul-4" value="2" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-calcul-4" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré s’annule en \(x=4\) et ne peut pas diminuer le terme constant.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Un carré réel est toujours positif ou nul.</legend>
+      <label><input type="radio" name="entrainement-calcul-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-calcul-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Un carré réel est toujours positif ou nul.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="memo"><h2><span class="sommaire-numero">5</span> Mémo</h2>

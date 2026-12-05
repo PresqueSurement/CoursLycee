@@ -1,0 +1,31 @@
+:root[data-page="exercices"] {
+  --fond: #eaf0f5;
+  --page: #f7faff;
+  --texte: #182333;
+}
+
+:root[data-page="exercices"][data-theme="sombre"] {
+  --fond: #131a25;
+  --page: #1a2330;
+  --texte: #edf2fa;
+}
+
+.sous-titre { font-size: .73em; }
+#objectifs .liste-objectifs { --lignes-objectifs: 3; }
+.graphique img { border-radius: .3rem; }
+.legende { font-size: .9em; }
+.navigation-correction { font-size: .92em; font-weight: 700; }
+.retour-correction { display: inline-block; margin-inline-start: .45em; }
+.reponse:target {
+  border-inline-start: .25rem solid var(--accent);
+  padding-inline-start: .6rem;
+}
+.exercice :is(ol, ul) li > p:first-child { margin-block-start: .25rem; }
+.exercice :is(ol, ul) li > p:last-child { margin-block-end: .25rem; }
+.bandeau .icone-nouvel-onglet { margin-inline-start: .4em; }
+
+@media (max-width: 24rem) {
+  .titre { gap: .45rem; }
+  .titre .illustration-bandeau { width: 3.3rem; }
+  .indices .indice-contenu { padding-inline: .3rem; }
+}

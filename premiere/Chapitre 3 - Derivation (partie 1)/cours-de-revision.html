@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Dérivation (partie 1)</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="derivation.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Cf": "\\mathscr{C}_f", "Tg": "\\mathscr T", "Pb": "\\mathbb P", "R": "\\mathbb R", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2], "vecteur": ["\\overrightarrow{#1}", 1], "wideparen": ["\\overset{\\frown}{#1}", 1]}}, svg: {fontCache: 'global'}};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Dérivation (partie 1)</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:taux"><section class="encadre definition" id="def:taux">
+<h3>Définition 1 <span>(taux de variation)</span>
+</h3><p>Le <strong>taux de variation</strong> de \(f\) entre \(a\) et \(a+h\) est le nombre</p>
+<div class="math-display">\[ t(h)=\frac{f(a+h)-f(a)}{h}. \]</div><p>Si \(A\) et \(M\) sont les points de \(\Cf\) d'abscisses \(a\) et \(a+h\), c'est la <strong>pente de la sécante</strong> \((AM)\) :</p>
+<div class="math-display">\[ \frac{y_M-y_A}{x_M-x_A}=\frac{f(a+h)-f(a)}{(a+h)-a}=t(h). \]</div><p>On le note aussi \(\dfrac{\Delta y}{\Delta x}\) : variation de \(y\) divisée par variation de \(x\).</p>
+<figure class="graphique" id="fig:secantes" style="--largeur-figure:233"><img src="figures-cours/figure-02.svg" alt="Courbe de f, trois sécantes et tangente au point A" width="373" height="230"><figcaption>Figure 1 – Sécantes \((AM)\), \((AM&#x27;)\) et tangente en \(A\).</figcaption>
+</figure>
+</section></template>
+<template data-extrait="ex:tauxcarre"><section class="encadre exemple" id="ex:tauxcarre">
+<h3>Exemple 1 <span>(un taux de variation de la fonction carré)</span>
+</h3><p>Soit \(f\) la fonction carré : \(f(x)=x^2\). Le taux de variation de \(f\) entre \(1\) et \(1+h\) est</p>
+<div class="math-display">\[ t(h)=\frac{(1+h)^2-1^2}{h}=\frac{1+2h+h^2-1}{h}=\frac{2h+h^2}{h}=\frac{h(2+h)}{h}=2+h. \]</div><div class="tableau tableau-trace">
+<table><tbody><tr><td>\(h\)</td><td>\(1\)</td><td>\(0{,}1\)</td><td>\(0{,}01\)</td><td>\(0{,}001\)</td><td>\(-0{,}01\)</td><td>\(-0{,}001\)</td></tr><tr><td>\(t(h)\)</td><td>\(3\)</td><td>\(2{,}1\)</td><td>\(2{,}01\)</td><td>\(2{,}001\)</td><td>\(1{,}99\)</td><td>\(1{,}999\)</td></tr></tbody>
+</table></div><p>Quand \(h\) se rapproche de \(0\), \(t(h)\) se rapproche de \(2\).</p>
+</section></template>
+<template data-extrait="def:nombrederive"><section class="encadre definition" id="def:nombrederive">
+<h3>Définition 2 <span>(nombre dérivé)</span>
+</h3><p>On dit que \(f\) est <strong>dérivable en \(a\)</strong> si, quand \(h\) se rapproche de \(0\), le taux de variation \(t(h)\) se
+rapproche autant qu'on veut d'un nombre réel \(\ell\). Ce nombre \(\ell\) est le <strong>nombre dérivé de \(f\) en \(a\)</strong>.
+On le note \(f&#x27;(a)\) et on écrit</p>
+<div class="math-display">\[ f&#x27;(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h} \qquad\text{(«  limite quand $h$ tend vers $0$  »).} \]</div>
+</section></template>
+<template data-extrait="def:tangente"><section class="encadre definition" id="def:tangente">
+<h3>Définition 3 <span>(tangente)</span>
+</h3><p>On suppose \(f\) dérivable en \(a\). La <strong>tangente</strong> à \(\Cf\) au point \(A\big(a\pv f(a)\big)\) est la droite qui passe
+par \(A\) et dont la pente est \(f&#x27;(a)\).</p>
+</section></template>
+<template data-extrait="methode-2"><section class="encadre methode" id="methode-2">
+<h3>Méthode <span>(lire un nombre dérivé, construire une tangente)</span>
+</h3>
+<ul><li><p><strong>Lire \(f&#x27;(a)\)</strong> : c'est la pente de la tangente au point d'abscisse \(a\). On choisit deux points de
+        la tangente \(P\) et \(Q\) bien placés sur le quadrillage et on calcule \(\dfrac{y_Q-y_P}{x_Q-x_P}\).
+        Une tangente horizontale a pour pente \(0\).</p>
+</li><li><p><strong>Construire la tangente connaissant \(f&#x27;(a)\)</strong> : depuis \(A\), on avance de \(1\) (ou de \(k\)) en
+        abscisse et on monte de \(f&#x27;(a)\) (ou de \(k\times f&#x27;(a)\)) ; on trace la droite passant par \(A\) et ce
+        point.</p>
+</li>
+</ul>
+<figure class="graphique" id="fig:lecture" style="--largeur-figure:153"><img src="figures-cours/figure-03.svg" alt="Courbe et tangente au point A avec un triangle de pente" width="245" height="226"><figcaption>Figure 2 – \(f&#x27;(1)=f&#x27;(3)=0\) et \(f&#x27;(2)=-\frac32\).</figcaption>
+</figure>
+</section></template>
+<template data-extrait="ex:lecture"><section class="encadre exemple" id="ex:lecture">
+<h3>Exemple 3 <span>(lecture graphique)</span>
+</h3><p>Sur la figure&nbsp;<a href="#fig:lecture">2</a>, les tangentes aux points d'abscisses \(1\) et \(3\) sont horizontales :
+\(f&#x27;(1)=0\) et \(f&#x27;(3)=0\). La tangente en \(A(2\pv1)\) passe par \((0\pv4)\) et \((4\pv-2)\) : depuis \(A\), quand on avance de
+\(2\), on descend de \(3\), donc \(f&#x27;(2)=\dfrac{-3}{2}=-1{,}5\).</p>
+</section></template>
+<template data-extrait="prop:equationtangente"><section class="encadre proposition" id="prop:equationtangente">
+<h3>Proposition 4 <span>(équation de la tangente)</span>
+</h3><p>Si \(f\) est dérivable en \(a\), la tangente à \(\Cf\) au point d'abscisse \(a\) a pour équation</p>
+<div class="math-display">\[ y=f(a)+f&#x27;(a)(x-a). \]</div>
+</section></template>
+<template data-extrait="ex:tangente"><section class="encadre exemple" id="ex:tangente">
+<h3>Exemple 4 <span>(équation d'une tangente)</span>
+</h3><p>Déterminer l'équation réduite de la tangente à la courbe de la fonction carré au point d'abscisse \(1\).</p>
+</section></template>
+<template data-extrait="def:approximation"><section class="encadre definition" id="def:approximation">
+<h3>Définition 5 <span>(fonction affine tangente, approximation affine)</span>
+</h3><p>On suppose \(f\) dérivable en \(a\).</p>
+<ul><li><p>La <strong>fonction affine tangente</strong> à \(f\) en \(a\) est la fonction affine</p>
+<div class="math-display">\[ x\longmapsto f(a)+f&#x27;(a)(x-a). \]</div><p>Sa courbe représentative est la tangente à \(\Cf\) au point d'abscisse \(a\).</p>
+</li><li><p>Pour \(h\) proche de \(0\), on <strong>approche</strong> \(f(a+h)\) par \(f(a)+f&#x27;(a)\,h\) :</p>
+<div class="math-display">\[ f(a+h)\approx f(a)+f&#x27;(a)\,h. \]</div><p>C'est l'<strong>approximation affine</strong> (ou approximation linéaire) de \(f(a+h)\).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="methode-3"><section class="encadre methode" id="methode-3">
+<h3>Méthode <span>(calculer une valeur approchée de \(f(a+h)\))</span>
+</h3>
+<ol><li><p>On écrit le nombre comme \(f(a+h)\) avec \(a\) «&nbsp;simple &nbsp;» et \(h\) proche de \(0\).</p>
+</li><li><p>On calcule \(f(a)\) et \(f&#x27;(a)\).</p>
+</li><li><p>On écrit \(f(a+h)\approx f(a)+f&#x27;(a)\,h\).</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="ex:approximation"><section class="encadre exemple" id="ex:approximation">
+<h3>Exemple 5 <span>(deux approximations en \(a=1\))</span>
+</h3>
+<ul><li><p><strong>Carré.</strong> \(f(1)=1\) et \(f&#x27;(1)=2\), donc \((1+h)^2\approx1+2h\).<br>
+        Par exemple, \(1{,}003^2\approx1+2\times0{,}003=1{,}006\) (valeur exacte : \(1{,}006\,009\)).</p>
+</li><li><p><strong>Inverse.</strong> \(g(1)=1\) et \(g&#x27;(1)=-1\) (exemple&nbsp;<a href="#ex:inverseen1">2</a>), donc \(\dfrac{1}{1+h}\approx1-h\).<br>
+        Par exemple, \(\dfrac{1}{0{,}98}=\dfrac{1}{1+(-0{,}02)}\approx1+0{,}02=1{,}02\) (valeur exacte : \(1{,}0204\dots\)).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="prop:cube"><section class="encadre proposition" id="prop:cube">
+<h3>Proposition 9 <span>(fonction cube)</span>
+</h3><p>La fonction cube \(f : x\mapsto x^3\) est dérivable sur \(\R\) et \(f&#x27;(x)=3x^2\).</p>
+</section></template>
+<template data-extrait="prop:puissance"><section class="encadre proposition" id="prop:puissance">
+<h3>Proposition 11 <span>(puissances)</span>
+</h3><p>Soit \(n\) un entier relatif non nul. La fonction \(f : x\mapsto x^n\) est dérivable et \(f&#x27;(x)=n\,x^{n-1}\),</p>
+<ul><li><p>sur \(\R\) si \(n\geqslant1\) ;</p>
+</li><li><p>sur \(\Intoo{-\infty}{0}\) et sur \(\Intoo{0}{+\infty}\) si \(n\leqslant-1\).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="prop:valeurabsolue"><section class="encadre proposition" id="prop:valeurabsolue">
+<h3>Proposition 14 <span>(valeur absolue en \(0\))</span>
+</h3><p>La fonction valeur absolue \(x\mapsto|x|\) n'est <strong>pas dérivable en \(0\)</strong>.</p>
+<p><strong>Rappel.</strong> \(|x|\) est la distance de \(x\) à \(0\) : \(|x|=x\) si \(x\geqslant0\) et \(|x|=-x\) si \(x&lt;0\).
+La courbe a un «&nbsp;angle &nbsp;» à l'origine : pas de tangente en ce point.</p>
+<figure class="graphique" id="fig:valeurabsolue" style="--largeur-figure:122"><img src="figures-cours/figure-06.svg" alt="Courbe en V de la valeur absolue, avec le sommet en O" width="195" height="122"><figcaption>Figure 5 – Un «&nbsp;angle &nbsp;» en \(0\).</figcaption>
+</figure>
+</section></template>
+<template data-extrait="prop:somme"><section class="encadre proposition" id="prop:somme">
+<h3>Proposition 15 <span>(dérivée d'une somme)</span>
+</h3><p>Si \(u\) et \(v\) sont dérivables sur \(I\), alors la fonction \(u+v : x\mapsto u(x)+v(x)\) est dérivable sur \(I\) et</p>
+<div class="math-display">\[ (u+v)&#x27;=u&#x27;+v&#x27;. \]</div>
+</section></template>
+<template data-extrait="prop:ku"><section class="encadre proposition" id="prop:ku">
+<h3>Proposition 16 <span>(produit par un réel)</span>
+</h3><p>Si \(u\) est dérivable sur \(I\) et \(k\) est un réel, alors la fonction \(ku : x\mapsto k\times u(x)\) est dérivable sur \(I\)
+et</p>
+<div class="math-display">\[ (ku)&#x27;=k\,u&#x27;. \]</div>
+</section></template>
+<template data-extrait="ex:somme"><section class="encadre exemple" id="ex:somme">
+<h3>Exemple 6 <span>(dériver une somme)</span>
+</h3>
+<ul><li><p>\(f(x)=3x^4-5x^2+2x-7\) sur \(\R\) :   \(f&#x27;(x)=3\times4x^3-5\times2x+2=12x^3-10x+2\).</p>
+</li><li><p>\(g(x)=x^2+\dfrac{4}{x}\) sur \(\Intoo{0}{+\infty}\) :
+        \(g&#x27;(x)=2x+4\times\Big(-\dfrac{1}{x^2}\Big)=2x-\dfrac{4}{x^2}\).</p>
+</li><li><p>\(k(x)=6\sqrt{x}-x\) sur \(\Intoo{0}{+\infty}\) :
+        \(k&#x27;(x)=6\times\dfrac{1}{2\sqrt{x}}-1=\dfrac{3}{\sqrt{x}}-1\).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="prop:produit"><section class="encadre proposition" id="prop:produit">
+<h3>Proposition 17 <span>(dérivée d'un produit)</span>
+</h3><p>La fonction \(uv : x\mapsto u(x)\times v(x)\) est dérivable sur \(I\) et</p>
+<div class="math-display">\[ (uv)&#x27;=u&#x27;v+uv&#x27;. \]</div>
+</section></template>
+<template data-extrait="ex:produit"><section class="encadre exemple" id="ex:produit">
+<h3>Exemple 7 <span>(dériver un produit)</span>
+</h3><p>Soit \(f(x)=(2x+1)\sqrt{x}\) sur \(\Intoo{0}{+\infty}\). Déterminer \(f&#x27;(x)\).</p>
+</section></template>
+<template data-extrait="prop:quotient"><section class="encadre proposition" id="prop:quotient">
+<h3>Proposition 19 <span>(dérivée d'un quotient)</span>
+</h3><p>Si \(v\) ne s'annule pas sur \(I\), la fonction \(\dfrac uv : x\mapsto\dfrac{u(x)}{v(x)}\) est dérivable sur \(I\) et</p>
+<div class="math-display">\[ \Big(\frac uv\Big)&#x27;=\frac{u&#x27;v-uv&#x27;}{v^2}. \]</div>
+</section></template>
+<template data-extrait="ex:quotient"><section class="encadre exemple" id="ex:quotient">
+<h3>Exemple 8 <span>(dériver un inverse, un quotient)</span>
+</h3>
+<ul><li><p>\(f(x)=\dfrac{1}{x^2+1}\) sur \(\R\) : \(v(x)=x^2+1\) ne s'annule pas et \(v&#x27;(x)=2x\), donc
+        \(f&#x27;(x)=-\dfrac{2x}{(x^2+1)^2}\).</p>
+</li><li><p>\(g(x)=\dfrac{2x-4}{x+2}\) sur \(\Intoo{-2}{+\infty}\) : \(u(x)=2x-4\), \(u&#x27;(x)=2\), \(v(x)=x+2\) (non nul sur cet
+        intervalle), \(v&#x27;(x)=1\). Donc</p>
+<div class="math-display">\[ g&#x27;(x)=\frac{2(x+2)-(2x-4)\times1}{(x+2)^2}=\frac{2x+4-2x+4}{(x+2)^2}=\frac{8}{(x+2)^2}. \]</div></li>
+</ul>
+</section></template>
+</body></html>

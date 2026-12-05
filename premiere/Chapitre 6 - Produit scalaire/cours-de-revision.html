@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Produit scalaire</title>
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="produit-scalaire.css">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "macros": {"vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert #1\\right\\rVert", 1], "coord": ["\\begin{pmatrix}#1\\\\#2\\end{pmatrix}", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "Dte": "\\mathscr{D}", "Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "pv": "\\,;\\,", "oij": "(O\\,;\\vec{\\imath},\\vec{\\jmath})", "Intff": ["\\left[#1\\,;#2\\right]", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Produit scalaire</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="partie-1"><section class="partie "><h2 id="partie-1" class=""><span>1</span> Produit scalaire et projection orthogonale</h2>
+
+
+<div class="encadre definition" id="def:projete"><h3>Définition 1 <span>(projeté orthogonal)</span></h3>
+
+Soit \(d\) une droite et \(M\) un point. Le <strong>projeté orthogonal</strong> de \(M\) sur \(d\) est le point \(H\) d&#x27;intersection
+de \(d\) et de la perpendiculaire à \(d\) passant par \(M\).
+
+
+Si \(M\) est sur \(d\), son projeté orthogonal est \(M\) lui-même.
+
+
+<figure class="figure" style="--figure-width:108px"><img src="figures/cours-02.svg" alt="Figure 2 du document source"></figure><br>
+<p class="legende">Figure 1. \(H\) est le projeté orthogonal de \(M\) sur \(d\).</p>
+<span id="fig:projete"></span>
+
+</div>
+
+<div class="encadre definition" id="def:ps"><h3>Définition 2 <span>(produit scalaire)</span></h3>
+Soit \(\vec u\) et \(\vec v\) deux vecteurs. On choisit trois points \(O\), \(A\), \(B\) tels que \(\vec u=\vecteur{OA}\) et
+\(\vec v=\vecteur{OB}\).
+<ul><li> Si \(\vec u\neq\vec0\), on note \(H\) le projeté orthogonal de \(B\) sur la droite \((OA)\). Le
+        <strong>produit scalaire</strong> de \(\vec u\) et \(\vec v\) est le <strong>nombre réel</strong>
+        <div class="math-display">\[\vec u\cdot\vec v=\vecteur{OA}\cdot\vecteur{OB}=
+        \begin{cases} \phantom{-}OA\times OH &amp; \text{si } \vecteur{OA} \text{ et } \vecteur{OH} \text{ sont de même sens}\,;\\
+        -OA\times OH &amp; \text{si } \vecteur{OA} \text{ et } \vecteur{OH} \text{ sont de sens contraires.}\end{cases}\]</div>
+  </li><li> Si \(\vec u=\vec 0\) ou \(\vec v=\vec 0\), on pose \(\vec u\cdot\vec v=0\).
+</li></ul>
+\(\vec u\cdot\vec v\) se lit «  \(\vec u\) scalaire \(\vec v\)  ». On admet que le résultat ne dépend pas des points
+\(O\), \(A\), \(B\) choisis.
+
+
+
+<figure class="figure" style="--figure-width:137px"><img src="figures/cours-03.svg" alt="Figure 3 du document source"></figure><br>
+<p class="legende">Figure 2. Même sens : \(\vec u\cdot\vec v=OA\times OH&gt;0\).</p>
+<span id="fig:memesens"></span>
+
+
+<figure class="figure" style="--figure-width:118px"><img src="figures/cours-04.svg" alt="Figure 4 du document source"></figure><br>
+<p class="legende">Figure 3. Sens contraires : \(\vec u\cdot\vec v=-OA\times OH&lt;0\).</p>
+<span id="fig:senscontraires"></span>
+
+</div>
+
+<div class="encadre remarque"><h3>Remarque </h3><ul><li> Le produit scalaire est un <strong>nombre</strong>, pas un vecteur ; il peut être positif, négatif ou nul.
+  </li><li> Si \(H=O\) (c&#x27;est-à-dire si \((OB)\) est perpendiculaire à \((OA)\)), alors \(\vec u\cdot\vec v=0\).
+  </li><li> Le produit scalaire traduit le <strong>travail d&#x27;une force</strong> en physique (voir activité 2) : seule compte la
+        partie de \(\vec v\) «  le long de  » \(\vec u\).
+</li></ul>
+</div>
+
+<div class="encadre vert"><h3>Méthode  <span>(calculer un produit scalaire par projection)</span></h3>
+<ol><li> On écrit les deux vecteurs avec la <strong>même origine</strong> (on remplace au besoin un vecteur par un vecteur
+        égal).
+  </li><li> On projette l&#x27;extrémité de l&#x27;un sur la droite qui porte l&#x27;autre (on cherche un angle droit sur la figure).
+  </li><li> On multiplie les longueurs, avec le signe \(+\) si les sens sont les mêmes, \(-\) sinon.
+</li></ol>
+</div>
+
+<div class="encadre ambre" id="ex:carre"><h3>Exemple 1 <span>(dans un carré)</span></h3>
+
+\(ABCD\) est un carré de côté \(4\), de centre \(O\), et \(I\) est le milieu de \([AB]\).
+<ul><li> Le projeté de \(C\) sur \((AB)\) est \(B\) : \(\vecteur{AB}\cdot\vecteur{AC}=AB\times AB=16\).
+  </li><li> Le projeté de \(D\) sur \((AB)\) est \(A\) : \(\vecteur{AB}\cdot\vecteur{AD}=0\).
+  </li><li> Le projeté de \(O\) sur \((AB)\) est \(I\) : \(\vecteur{AB}\cdot\vecteur{AO}=AB\times AI=4\times2=8\).
+  </li><li> \(\vecteur{AB}=\vecteur{DC}\), et le projeté de \(O\) sur \((DC)\) est le milieu de \([DC]\) :
+        \(\vecteur{AB}\cdot\vecteur{DO}=\vecteur{DC}\cdot\vecteur{DO}=4\times2=8\).
+  </li><li> \(\vecteur{IA}\) et \(\vecteur{IB}\) sont de sens contraires et \(B\) est sur \((IA)\) :
+        \(\vecteur{IA}\cdot\vecteur{IB}=-IA\times IB=-2\times2=-4\).
+</li></ul>
+
+
+<figure class="figure" style="--figure-width:93px"><img src="figures/cours-05.svg" alt="Figure 5 du document source"></figure>
+
+</div>
+
+
+</section></template>
+<template data-extrait="partie-2"><section class="partie "><h2 id="partie-2" class=""><span>2</span> Formule du cosinus et normes</h2>
+
+
+<div class="encadre definition" id="def:angle"><h3>Définition 3 <span>(angle de deux vecteurs)</span></h3>
+
+Soit \(\vec u\) et \(\vec v\) deux vecteurs <strong>non nuls</strong>, et \(A\), \(B\), \(C\) tels que \(\vec u=\vecteur{AB}\) et
+\(\vec v=\vecteur{AC}\). L&#x27;<strong>angle</strong> des vecteurs \(\vec u\) et \(\vec v\), noté \((\vec u,\vec v)\), est l&#x27;angle
+géométrique \(\widehat{BAC}\). Sa mesure est comprise entre \(0\) et \(\pi\) radians (entre \(0^\circ\) et \(180^\circ\)).
+
+
+<figure class="figure" style="--figure-width:98px"><img src="figures/cours-06.svg" alt="Figure 6 du document source"></figure><br>
+<p class="legende">Figure 4. L&#x27;angle \((\vec u,\vec v)=\widehat{BAC}\).</p>
+<span id="fig:angle"></span>
+
+</div>
+
+<div class="encadre propriete" id="prop:cosinus"><h3>Proposition 4 <span>(formule du cosinus)</span></h3>
+Si \(\vec u\) et \(\vec v\) sont deux vecteurs non nuls, alors
+<div class="math-display">\[\vec u\cdot\vec v=\norme{\vec u}\times\norme{\vec v}\times\cos(\vec u,\vec v).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>On reprend les notations de la définition <a href="#def:ps">2</a> : \(\vec u=\vecteur{OA}\), \(\vec v=\vecteur{OB}\), \(H\) projeté
+orthogonal de \(B\) sur \((OA)\), et on note \(\theta=\widehat{AOB}=(\vec u,\vec v)\).
+<ul><li> Si \(0&lt;\theta&lt;\dfrac{\pi}{2}\) (figure <a href="#fig:memesens">2</a>) : le triangle \(OHB\) est rectangle en \(H\) et
+        \(\vecteur{OH}\) a le sens de \(\vecteur{OA}\). D&#x27;après la proposition 8 du chapitre 4,
+        \(OH=OB\cos\theta\), donc \(\vec u\cdot\vec v=OA\times OH=OA\times OB\times\cos\theta\).
+  </li><li> Si \(\dfrac{\pi}{2}&lt;\theta&lt;\pi\) (figure <a href="#fig:senscontraires">3</a>) : dans le triangle \(OHB\) rectangle en \(H\),
+        l&#x27;angle en \(O\) mesure \(\pi-\theta\), donc \(OH=OB\cos(\pi-\theta)=-OB\cos\theta\) (chapitre 4 : lecture du
+        cercle). Les sens sont contraires, donc \(\vec u\cdot\vec v=-OA\times OH=OA\times OB\times\cos\theta\).
+  </li><li> Si \(\theta=\dfrac{\pi}{2}\) : \(H=O\) et \(\vec u\cdot\vec v=0=OA\times OB\times\cos\dfrac{\pi}{2}\).
+  </li><li> Si \(\theta=0\) ou \(\theta=\pi\) : \(B\) est sur \((OA)\), donc \(H=B\) et \(\vec u\cdot\vec v=\pm OA\times OB\),
+        avec \(\cos0=1\) et \(\cos\pi=-1\).
+</li></ul>
+Dans tous les cas, \(\vec u\cdot\vec v=OA\times OB\times\cos\theta=\norme{\vec u}\times\norme{\vec v}\times\cos(\vec u,\vec v)\).
+</div>
+
+<div class="encadre ambre" id="ex:cosinus"><h3>Exemple 2 <span>(avec la formule du cosinus)</span></h3>
+<ul><li> Dans un triangle \(ABC\) tel que \(AB=6\), \(AC=3\) et \(\widehat{BAC}=\dfrac{\pi}{3}\) :
+        <div class="math-display">\[\vecteur{AB}\cdot\vecteur{AC}=6\times3\times\cos\frac{\pi}{3}=18\times\frac12=9.\]</div>
+  </li><li> Si \(\norme{\vec u}=2\), \(\norme{\vec v}=3\) et \((\vec u,\vec v)=\dfrac{3\pi}{4}\) :
+        \(\vec u\cdot\vec v=2\times3\times\Big(-\dfrac{\sqrt2}{2}\Big)=-3\sqrt2\).
+</li></ul>
+</div>
+
+<div class="encadre remarque"><h3>Remarque </h3>Le signe de \(\vec u\cdot\vec v\) est celui de \(\cos(\vec u,\vec v)\) : le produit scalaire est <strong>positif</strong> si
+l&#x27;angle est aigu, <strong>négatif</strong> s&#x27;il est obtus, <strong>nul</strong> s&#x27;il est droit.
+</div>
+
+<div class="encadre propriete" id="prop:carre"><h3>Proposition 5 <span>(carré scalaire)</span></h3>
+Pour tout vecteur \(\vec u\), \(\vec u\cdot\vec u=\norme{\vec u}^2\). On note \(\vec u^{\,2}=\vec u\cdot\vec u\) (le
+<strong>carré scalaire</strong> de \(\vec u\)). En particulier, \(\vecteur{AB}^2=AB^2\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>Si \(\vec u=\vec0\), les deux membres sont nuls. Sinon, l&#x27;angle \((\vec u,\vec u)\) est nul, et
+\(\vec u\cdot\vec u=\norme{\vec u}\times\norme{\vec u}\times\cos0=\norme{\vec u}^2\).
+</div>
+
+<div class="encadre propriete" id="prop:normes"><h3>Proposition 6 <span>(norme d&#x27;une différence)</span></h3>
+Pour tous vecteurs \(\vec u\) et \(\vec v\) :
+<div class="math-display">\[\norme{\vec u-\vec v}^2=\norme{\vec u}^2+\norme{\vec v}^2-2\,\vec u\cdot\vec v.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>On pose \(\vec u=\vecteur{OA}\) et \(\vec v=\vecteur{OB}\). Alors \(\vec u-\vec v=\vecteur{OA}+\vecteur{BO}=\vecteur{BA}\),
+donc il s&#x27;agit de montrer que \(AB^2=OA^2+OB^2-2\,\vec u\cdot\vec v\).
+<ul><li> Si \(\vec u=\vec0\) (\(A=O\)) : \(AB^2=OB^2\) et \(\vec u\cdot\vec v=0\), l&#x27;égalité est vraie. De même si \(\vec v=\vec0\).
+  </li><li> Sinon, soit \(H\) le projeté orthogonal de \(B\) sur \((OA)\) (figures <a href="#fig:memesens">2</a> et <a href="#fig:senscontraires">3</a>).
+        Le théorème de Pythagore dans les triangles \(OHB\) et \(AHB\), rectangles en \(H\), donne \(OB^2=OH^2+HB^2\) et
+        \(AB^2=HA^2+HB^2\) (ces égalités restent vraies si \(H\) est confondu avec \(O\), \(A\) ou \(B\)). Donc
+        <div class="math-display">\[AB^2=OB^2-OH^2+HA^2.\]</div>
+  </li><li> Si \(\vecteur{OH}\) a le sens de \(\vecteur{OA}\) (ou si \(H=O\)) : \(H\) et \(A\) sont sur la même demi-droite
+        d&#x27;origine \(O\), donc \(HA=|OA-OH|\) et \(HA^2=OA^2-2\,OA\times OH+OH^2=OA^2-2\,\vec u\cdot\vec v+OH^2\).
+  </li><li> Si \(\vecteur{OH}\) et \(\vecteur{OA}\) sont de sens contraires : \(O\) est entre \(H\) et \(A\), donc \(HA=OH+OA\) et
+        \(HA^2=OA^2+2\,OA\times OH+OH^2=OA^2-2\,\vec u\cdot\vec v+OH^2\), car ici \(\vec u\cdot\vec v=-OA\times OH\).
+</li></ul>
+Dans les deux cas, \(AB^2=OB^2-OH^2+OA^2-2\,\vec u\cdot\vec v+OH^2=OA^2+OB^2-2\,\vec u\cdot\vec v\).
+</div>
+
+<div class="encadre propriete" id="cor:normes"><h3>Corollaire 7 <span>(produit scalaire et normes)</span></h3>
+Pour tous vecteurs \(\vec u\) et \(\vec v\) :
+<div class="math-display">\[\vec u\cdot\vec v=\frac12\Big(\norme{\vec u}^2+\norme{\vec v}^2-\norme{\vec u-\vec v}^2\Big).\]</div>
+En particulier, dans un triangle \(ABC\) : \(\vecteur{AB}\cdot\vecteur{AC}=\dfrac12\big(AB^2+AC^2-BC^2\big)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>On isole \(\vec u\cdot\vec v\) dans l&#x27;égalité de la proposition <a href="#prop:normes">6</a>. Pour le triangle, on prend
+\(\vec u=\vecteur{AB}\) et \(\vec v=\vecteur{AC}\) : \(\vec u-\vec v=\vecteur{AB}+\vecteur{CA}=\vecteur{CB}\), de norme \(BC\).
+</div>
+
+<div class="encadre ambre" id="ex:normes"><h3>Exemple 3 <span>(avec les normes seulement)</span></h3>
+<ul><li> \(ABC\) est un triangle tel que \(AB=4\), \(AC=5\) et \(BC=6\) :
+        \(\vecteur{AB}\cdot\vecteur{AC}=\dfrac12\big(16+25-36\big)=\dfrac52\).
+  </li><li> \(\norme{\vec u}=3\), \(\norme{\vec v}=5\) et \(\norme{\vec u-\vec v}=7\) :
+        \(\vec u\cdot\vec v=\dfrac12\big(9+25-49\big)=-\dfrac{15}{2}\).
+</li></ul>
+</div>
+
+
+</section></template>
+<template data-extrait="partie-3"><section class="partie "><h2 id="partie-3" class=""><span>3</span> Base orthonormée et règles de calcul</h2>
+
+
+Dans cette partie, le plan est muni d&#x27;un repère orthonormé \(\oij\) : les vecteurs \(\vec\imath\) et \(\vec\jmath\) sont de
+norme \(1\) et dirigent deux droites perpendiculaires. On dit que \((\vec\imath,\vec\jmath)\) est une <strong>base
+orthonormée</strong>. Un vecteur \(\vec u\coordp{x}{y}\) s&#x27;écrit \(\vec u=x\,\vec\imath+y\,\vec\jmath\).
+
+<div class="encadre propriete" id="prop:coordonnees"><h3>Proposition 8 <span>(expression avec les coordonnées)</span></h3>
+Si \(\vec u\coordp{x}{y}\) et \(\vec v\coordp{x&#x27;}{y&#x27;}\) dans une base orthonormée, alors
+<div class="math-display">\[\vec u\cdot\vec v=xx&#x27;+yy&#x27;\qquad\text{et}\qquad\norme{\vec u}^2=x^2+y^2.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>La seconde égalité est la formule de 2de (rappels). Comme \(\vec u-\vec v\coordp{x-x&#x27;}{y-y&#x27;}\), le
+corollaire <a href="#cor:normes">7</a> donne
+<div class="math-display">\[\vec u\cdot\vec v=\frac12\Big(x^2+y^2+x&#x27;^2+y&#x27;^2-(x-x&#x27;)^2-(y-y&#x27;)^2\Big)=\frac12\big(2xx&#x27;+2yy&#x27;\big)=xx&#x27;+yy&#x27;.\]</div>
+</div>
+
+<div class="encadre ambre" id="ex:coordonnees"><h3>Exemple 4 <span>(avec les coordonnées)</span></h3>
+<ul><li> \(\vec u\coordp{6}{-3}\) et \(\vec v\coordp{2}{-1}\) : \(\vec u\cdot\vec v=6\times2+(-3)\times(-1)=12+3=15\).
+  </li><li> \(\vec u=2\vec\imath-5\vec\jmath\) et \(\vec v=\vec\imath+\vec\jmath\), donc \(\vec u\coordp{2}{-5}\) et
+        \(\vec v\coordp{1}{1}\) : \(\vec u\cdot\vec v=2-5=-3\).
+</li></ul>
+</div>
+
+<div class="encadre propriete" id="prop:coordbase"><h3>Proposition 9 <span>(coordonnées et produit scalaire)</span></h3>
+Si \(\vec u\coordp{x}{y}\) dans une base orthonormée \((\vec\imath,\vec\jmath)\), alors \(x=\vec u\cdot\vec\imath\) et
+\(y=\vec u\cdot\vec\jmath\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>\(\vec\imath\) a pour coordonnées \(\coordp{1}{0}\), donc d&#x27;après la proposition <a href="#prop:coordonnees">8</a>,
+\(\vec u\cdot\vec\imath=x\times1+y\times0=x\). De même avec \(\vec\jmath\coordp{0}{1}\) : \(\vec u\cdot\vec\jmath=y\).
+</div>
+
+<div class="encadre remarque"><h3>Remarque </h3>Géométriquement, \(x=\vec u\cdot\vec\imath\) : l&#x27;abscisse de \(\vec u\) est la mesure, avec son signe, du projeté
+orthogonal de \(\vec u\) sur l&#x27;axe des abscisses.
+</div>
+
+<div class="encadre propriete" id="prop:bilinearite"><h3>Proposition 10 <span>(règles de calcul)</span></h3>
+Pour tous vecteurs \(\vec u\), \(\vec v\), \(\vec w\) et tout réel \(k\) :
+<ol><li> \(\vec u\cdot\vec v=\vec v\cdot\vec u\)  (<strong>symétrie</strong>) ;
+  </li><li> \((k\vec u)\cdot\vec v=k\,(\vec u\cdot\vec v)=\vec u\cdot(k\vec v)\) ;
+  </li><li> \(\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w\)  (<strong>distributivité</strong>) ;
+  </li><li> \(\norme{\vec u+\vec v}^2=\norme{\vec u}^2+2\,\vec u\cdot\vec v+\norme{\vec v}^2\).
+</li></ol>
+On dit que le produit scalaire est <strong>symétrique</strong> et <strong>bilinéaire</strong> : on développe comme avec des
+nombres.
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>Le produit scalaire est défini sans repère : on peut donc le calculer dans n&#x27;importe quel repère orthonormé. On
+en choisit un, et on note \(\vec u\coordp{x}{y}\), \(\vec v\coordp{x&#x27;}{y&#x27;}\), \(\vec w\coordp{x&#x27;&#x27;}{y&#x27;&#x27;}\). D&#x27;après la
+proposition <a href="#prop:coordonnees">8</a> :
+<ol><li> \(\vec u\cdot\vec v=xx&#x27;+yy&#x27;=x&#x27;x+y&#x27;y=\vec v\cdot\vec u\) ;
+  </li><li> \(k\vec u\coordp{kx}{ky}\), donc \((k\vec u)\cdot\vec v=kxx&#x27;+kyy&#x27;=k\,(xx&#x27;+yy&#x27;)=k\,(\vec u\cdot\vec v)\) ; de même
+        pour \(\vec u\cdot(k\vec v)\) ;
+  </li><li> \(\vec v+\vec w\coordp{x&#x27;+x&#x27;&#x27;}{y&#x27;+y&#x27;&#x27;}\), donc
+        <div class="math-display">\[\vec u\cdot(\vec v+\vec w)=x(x&#x27;+x&#x27;&#x27;)+y(y&#x27;+y&#x27;&#x27;)=(xx&#x27;+yy&#x27;)+(xx&#x27;&#x27;+yy&#x27;&#x27;)=\vec u\cdot\vec v+\vec u\cdot\vec w\,;\]</div>
+  </li><li> d&#x27;après la proposition <a href="#prop:carre">5</a> et les points 1 et 3 :
+        <div class="math-display">\[\norme{\vec u+\vec v}^2=(\vec u+\vec v)\cdot(\vec u+\vec v)=\vec u\cdot\vec u+\vec u\cdot\vec v+\vec v\cdot\vec u
+        +\vec v\cdot\vec v=\norme{\vec u}^2+2\,\vec u\cdot\vec v+\norme{\vec v}^2.\]</div>
+</li></ol>
+Une démonstration géométrique de la distributivité, avec les projections, est proposée à l&#x27;<a href="Chapitre%206%20-%20Produit%20scalaire%20-%20exercice.html#exercice-46">exercice 46</a>.
+</div>
+
+<div class="encadre remarque"><h3>Remarque </h3>Avec le point 4, on calcule aussi \(\vec u\cdot\vec v=\dfrac12\Big(\norme{\vec u+\vec v}^2-\norme{\vec u}^2-\norme{\vec v}^2\Big)\).
+Par exemple, si \(\norme{\vec u}=3\), \(\norme{\vec v}=5\) et \(\norme{\vec u+\vec v}=7\), alors
+\(\vec u\cdot\vec v=\dfrac12(49-9-25)=\dfrac{15}{2}\).
+</div>
+
+<div class="encadre attention"><h3>Attention </h3>le carré d&#x27;une somme
+\(\norme{\vec u+\vec v}^2\) n&#x27;est pas égal à \(\norme{\vec u}^2+\norme{\vec v}^2\) : il ne faut pas oublier le
+«  double produit  » \(2\,\vec u\cdot\vec v\), comme dans \((a+b)^2=a^2+2ab+b^2\). De même,
+\(\norme{\vec u+\vec v}\neq\norme{\vec u}+\norme{\vec v}\) en général.
+</div>
+
+<div class="encadre vert"><h3>Méthode  <span>(calculer un angle)</span></h3>
+On calcule \(\vec u\cdot\vec v\) de deux façons : avec les coordonnées (ou par projection), puis avec la formule du
+cosinus. On en déduit \(\cos(\vec u,\vec v)=\dfrac{\vec u\cdot\vec v}{\norme{\vec u}\times\norme{\vec v}}\), puis
+l&#x27;angle (valeur remarquable, ou calculatrice : touche \(\cos^{-1}\), <strong>en mode degrés ou radians</strong>).
+</div>
+
+<div class="encadre ambre" id="ex:angle"><h3>Exemple 5 <span>(un angle par les coordonnées)</span></h3>
+\(\vec u\coordp{3}{1}\) et \(\vec v\coordp{1}{2}\) : \(\vec u\cdot\vec v=3+2=5\), \(\norme{\vec u}=\sqrt{10}\) et
+\(\norme{\vec v}=\sqrt5\). Donc
+<div class="math-display">\[\cos(\vec u,\vec v)=\frac{5}{\sqrt{10}\times\sqrt5}=\frac{5}{\sqrt{50}}=\frac{5}{5\sqrt2}=\frac{\sqrt2}{2},\]</div>
+d&#x27;où \((\vec u,\vec v)=\dfrac{\pi}{4}\) (\(45^\circ\)).
+</div>
+
+
+</section></template>
+<template data-extrait="partie-4"><section class="partie "><h2 id="partie-4" class=""><span>4</span> Orthogonalité</h2>
+
+
+<div class="encadre definition" id="def:orthogonaux"><h3>Définition 11 <span>(vecteurs orthogonaux)</span></h3>
+Deux vecteurs non nuls \(\vec u=\vecteur{AB}\) et \(\vec v=\vecteur{CD}\) sont <strong>orthogonaux</strong> si les droites \((AB)\)
+et \((CD)\) sont perpendiculaires. Par convention, le vecteur nul est orthogonal à tout vecteur. On note
+\(\vec u\perp\vec v\).
+</div>
+
+<div class="encadre propriete" id="prop:orthogonalite"><h3>Proposition 12 <span>(critère d&#x27;orthogonalité)</span></h3>
+\(\vec u\) et \(\vec v\) sont orthogonaux si et seulement si \(\vec u\cdot\vec v=0\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>Si l&#x27;un des vecteurs est nul, ils sont orthogonaux et \(\vec u\cdot\vec v=0\). Sinon, \(\norme{\vec u}\neq0\) et
+\(\norme{\vec v}\neq0\), donc, d&#x27;après la formule du cosinus, \(\vec u\cdot\vec v=0\) si et seulement si
+\(\cos(\vec u,\vec v)=0\), c&#x27;est-à-dire (l&#x27;angle étant entre \(0\) et \(\pi\)) si et seulement si
+\((\vec u,\vec v)=\dfrac{\pi}{2}\) : les vecteurs dirigent alors deux droites perpendiculaires.
+</div>
+
+<div class="encadre propriete" id="cor:orthocoord"><h3>Corollaire 13 <span>(orthogonalité et coordonnées)</span></h3>
+Dans une base orthonormée, \(\vec u\coordp{x}{y}\) et \(\vec v\coordp{x&#x27;}{y&#x27;}\) sont orthogonaux si et seulement si
+\(xx&#x27;+yy&#x27;=0\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>C&#x27;est la proposition <a href="#prop:orthogonalite">12</a>, avec \(\vec u\cdot\vec v=xx&#x27;+yy&#x27;\) (proposition <a href="#prop:coordonnees">8</a>).
+</div>
+
+<div class="encadre ambre" id="ex:rectangle"><h3>Exemple 6 <span>(un triangle rectangle, avec un repère)</span></h3>
+Dans un repère orthonormé, \(A(1\pv 2)\), \(B(4\pv 3)\) et \(C(0\pv 5)\). Alors \(\vecteur{AB}\coordp{3}{1}\),
+\(\vecteur{AC}\coordp{-1}{3}\) et \(\vecteur{AB}\cdot\vecteur{AC}=3\times(-1)+1\times3=0\). Les vecteurs sont
+orthogonaux : le triangle \(ABC\) est rectangle en \(A\).
+</div>
+
+<div class="encadre vert"><h3>Méthode  <span>(démontrer une orthogonalité sans repère)</span></h3>
+Pour montrer que \((MN)\perp(PQ)\), on montre que \(\vecteur{MN}\cdot\vecteur{PQ}=0\) : on décompose les vecteurs avec
+la relation de Chasles en vecteurs «  faciles  » (côtés de la figure), puis on développe (bilinéarité).
+</div>
+
+<div class="encadre ambre" id="ex:chasles"><h3>Exemple 7 <span>(dans un rectangle)</span></h3>
+
+\(ABCD\) est un rectangle tel que \(AB=4\) et \(AD=2\), et \(E\) est le point de \([AB]\) tel que \(AE=1\). Démontrer que les
+droites \((DE)\) et \((AC)\) sont perpendiculaires.
+
+
+<figure class="figure" style="--figure-width:107px"><img src="figures/cours-07.svg" alt="Figure 7 du document source"></figure><br>
+<p class="legende">Figure 5. Le rectangle \(ABCD\).</p>
+<span id="fig:rectangle"></span>
+
+</div>
+
+<div class="encadre redaction"><h3>Rédaction </h3><strong>Décomposer</strong> \(\vecteur{DE}=\vecteur{DA}+\vecteur{AE}\) et \(\vecteur{AC}=\vecteur{AB}+\vecteur{BC}\).
+
+<strong>Développer</strong>
+\(\vecteur{DE}\cdot\vecteur{AC}=\vecteur{DA}\cdot\vecteur{AB}+\vecteur{DA}\cdot\vecteur{BC}+\vecteur{AE}\cdot\vecteur{AB}
++\vecteur{AE}\cdot\vecteur{BC}\).
+
+<strong>Calculer</strong> \(\vecteur{DA}\perp\vecteur{AB}\) et \(\vecteur{AE}\perp\vecteur{BC}\) : ces produits sont nuls.
+\(\vecteur{DA}\) et \(\vecteur{BC}\) sont colinéaires de sens contraires : \(\vecteur{DA}\cdot\vecteur{BC}=-2\times2=-4\).
+\(\vecteur{AE}\) et \(\vecteur{AB}\) sont de même sens : \(\vecteur{AE}\cdot\vecteur{AB}=1\times4=4\).
+
+<strong>Conclure</strong> \(\vecteur{DE}\cdot\vecteur{AC}=0-4+4+0=0\), donc \(\vecteur{DE}\perp\vecteur{AC}\) : les droites
+\((DE)\) et \((AC)\) sont perpendiculaires.
+</div>
+
+<div class="encadre definition" id="def:normal"><h3>Définition 14 <span>(vecteur normal à une droite)</span></h3>
+
+Un <strong>vecteur normal</strong> à une droite \(d\) est un vecteur <strong>non nul</strong> orthogonal à un vecteur directeur de
+\(d\).
+
+
+<strong>Exemple.</strong> Dans un repère orthonormé, la droite \(d\) de vecteur directeur \(\vec u\coordp{2}{-1}\) admet
+\(\vec n\coordp{1}{2}\) comme vecteur normal, car \(\vec u\cdot\vec n=2\times1+(-1)\times2=0\).
+
+
+Les vecteurs normaux serviront au chapitre 8 pour écrire des équations de droites.
+
+
+<figure class="figure" style="--figure-width:120px"><img src="figures/cours-08.svg" alt="Figure 8 du document source"></figure><br>
+<p class="legende">Figure 6. \(\vec n\) est normal à \(d\).</p>
+<span id="fig:normal"></span>
+
+</div>
+
+
+</section></template>
+<template data-extrait="partie-5"><section class="partie "><h2 id="partie-5" class=""><span>5</span> Longueurs et angles : la formule d&#x27;Al-Kashi</h2>
+
+
+<div class="encadre theoreme" id="th:alkashi"><h3>Théorème 15 <span>(formule d&#x27;Al-Kashi)</span></h3>
+
+Dans un triangle \(ABC\), on note \(a=BC\), \(b=CA\) et \(c=AB\). Alors
+<div class="math-display">\[a^2=b^2+c^2-2bc\cos\widehat{A}.\]</div>
+De même :
+<div class="math-display">\[b^2=a^2+c^2-2ac\cos\widehat{B}\quad\text{et}\quad c^2=a^2+b^2-2ab\cos\widehat{C}.\]</div>
+
+
+<figure class="figure" style="--figure-width:92px"><img src="figures/cours-09.svg" alt="Figure 9 du document source"></figure><br>
+<p class="legende">Figure 7. Notations du triangle.</p>
+<span id="fig:triangle"></span>
+
+</div>
+
+<div class="encadre preuve"><h3>Preuve </h3>D&#x27;après la relation de Chasles, \(\vecteur{BC}=\vecteur{BA}+\vecteur{AC}=\vecteur{AC}-\vecteur{AB}\). Donc, d&#x27;après la
+proposition <a href="#prop:normes">6</a> puis la formule du cosinus (proposition <a href="#prop:cosinus">4</a>) :
+<div class="math-display">\[a^2=\norme{\vecteur{AC}-\vecteur{AB}}^2=AC^2-2\,\vecteur{AC}\cdot\vecteur{AB}+AB^2
+=b^2+c^2-2bc\cos\widehat{A}.\]</div>
+Les deux autres formules s&#x27;obtiennent de la même façon, en partant du sommet \(B\) puis du sommet \(C\) (une autre
+démonstration est guidée à l&#x27;<a href="Chapitre%206%20-%20Produit%20scalaire%20-%20exercice.html#exercice-17">exercice 17</a>).
+</div>
+
+<div class="encadre remarque"><h3>Remarque </h3>Si \(\widehat{A}\) est droit, \(\cos\widehat{A}=0\) et on retrouve le <strong>théorème de Pythagore</strong> :
+\(a^2=b^2+c^2\). La formule d&#x27;Al-Kashi le généralise à tous les triangles.
+</div>
+
+<div class="encadre vert"><h3>Méthode  <span>(calculer une longueur ou un angle dans un triangle)</span></h3>
+<ul><li> On connaît <strong>deux côtés et l&#x27;angle entre eux</strong> : la formule d&#x27;Al-Kashi donne le carré du troisième côté.
+  </li><li> On connaît <strong>les trois côtés</strong> : la formule d&#x27;Al-Kashi donne le cosinus d&#x27;un angle, puis l&#x27;angle.
+</li></ul>
+</div>
+
+<div class="encadre ambre" id="ex:alkashi"><h3>Exemple 8 <span>(une longueur, puis un angle)</span></h3>
+Dans le triangle \(ABC\) de la figure <a href="#fig:triangle">7</a>, \(AB=5\), \(AC=8\) et \(\widehat{A}=60^\circ\).
+</div>
+
+<div class="encadre redaction"><h3>Rédaction </h3><strong>Longueur \(BC\)</strong> D&#x27;après la formule d&#x27;Al-Kashi :
+<div class="math-display">\[BC^2=AC^2+AB^2-2\times AC\times AB\times\cos\widehat{A}=64+25-2\times8\times5\times\frac12=49,\]</div>
+donc \(BC=7\).
+
+<strong>Angle \(\widehat{B}\)</strong> \(AC^2=AB^2+BC^2-2\times AB\times BC\times\cos\widehat{B}\), soit
+\(64=25+49-70\cos\widehat{B}\). Donc \(70\cos\widehat{B}=10\) et \(\cos\widehat{B}=\dfrac17\). À la calculatrice,
+\(\widehat{B}\approx81{,}8^\circ\).
+
+<strong>Angle \(\widehat{C}\)</strong> La somme des angles d&#x27;un triangle vaut \(180^\circ\) :
+\(\widehat{C}\approx180-60-81{,}8=38{,}2^\circ\).
+</div>
+
+<div class="encadre vert"><h3>Méthode  <span>(choisir une formule pour calculer \(\vec u\cdot\vec v\))</span></h3>
+
+<div class="table-wrap"><table><tr><th><strong>On connaît…</strong></th><th><strong>On utilise…</strong></th></tr><tr><td>une figure avec un angle droit</td><td>la projection orthogonale (définition <a href="#def:ps">2</a>)</td></tr><tr><td>les normes et l&#x27;angle</td><td>\(\norme{\vec u}\times\norme{\vec v}\times\cos(\vec u,\vec v)\) (proposition <a href="#prop:cosinus">4</a>)</td></tr><tr><td>les coordonnées (repère orthonormé)</td><td>\(xx&#x27;+yy&#x27;\) (proposition <a href="#prop:coordonnees">8</a>)</td></tr><tr><td>seulement des longueurs</td><td>les normes (corollaire <a href="#cor:normes">7</a>)</td></tr><tr><td>des points d&#x27;une figure</td><td>Chasles, puis on développe (proposition <a href="#prop:bilinearite">10</a>)</td></tr></table></div>
+</div>
+
+
+<div class="encadre vert"><h3>Méthode  <span>(produit scalaire et angle en Python)</span></h3>
+
+<pre><code>from math import sqrt, acos, degrees
+
+def ps(u, v):
+    return u[0] * v[0] + u[1] * v[1]
+
+def norme(u):
+    return sqrt(ps(u, u))
+
+def angle(u, v):
+    c = ps(u, v) / (norme(u) * norme(v))
+    return degrees(acos(c))
+
+u = [3, 1]
+v = [1, 2]
+print(ps(u, v), round(angle(u, v), 2))</code></pre>
+
+
+Un vecteur \(\vec u\coordp{x}{y}\) est représenté par la <strong>liste</strong> <code>[x, y]</code> :
+<code>u[0]</code> est son abscisse, <code>u[1]</code> son ordonnée.
+<ul><li> <code>ps</code> calcule \(xx&#x27;+yy&#x27;\) (proposition <a href="#prop:coordonnees">8</a>) ;
+  </li><li> <code>norme</code> calcule \(\sqrt{\vec u\cdot\vec u}\) ;
+  </li><li> <code>angle</code> calcule \(\cos(\vec u,\vec v)\), puis l&#x27;angle en degrés (<code>acos</code> donne des radians,
+        <code>degrees</code> les convertit).
+</li></ul>
+Le programme affiche <code>5 45.0</code> : on retrouve l&#x27;exemple <a href="#ex:angle">5</a>.
+
+</div>
+
+</section></template>
+</body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Probabilités conditionnelles</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="probabilites.css">
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {
+  tex: {macros: {
+    Card: '\\text{Card}', pv: '\\,;\\,',
+    Intff: ['\\left[#1\\pv #2\\right]', 2],
+    Intof: ['\\left]#1\\pv #2\\right]', 2],
+    Intoo: ['\\left]#1\\pv #2\\right[', 2]
+  }},
+  svg: {fontCache: 'global'}
+};
+</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Probabilités conditionnelles</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%202%20-%20Probabilit%C3%A9s%20conditionnelles%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:conditionnelle"><section class="encadre definition" id="def:conditionnelle"><h3>Définition 1 <span>(probabilité conditionnelle)</span></h3><p>On suppose \(\mathbb{P}(A)\neq0\). La <strong>probabilité de \(B\) sachant \(A\)</strong> est le nombre</p>
+<div class="formule">\[\mathbb{P}_A(B)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(A)}.\]</div>
+<p>C&#x27;est la probabilité que \(B\) soit réalisé, <strong>quand on sait</strong> que \(A\) est réalisé.</p></section></template>
+<template data-extrait="prop:tableau"><section class="encadre proposition" id="prop:tableau"><h3>Proposition 2 <span>(avec un tableau d&#x27;effectifs)</span></h3><p>On choisit au hasard (équiprobabilité) un individu dans une population finie. Si \(A\) n&#x27;est pas vide,</p>
+<div class="formule">\[\mathbb{P}_A(B)=\frac{\Card(A\cap B)}{\Card(A)} :\]</div>
+<p>c&#x27;est la <strong>proportion</strong> des individus de \(A\) qui sont dans \(B\).</p></section></template>
+<template data-extrait="ex:tableau"><section class="encadre exemple" id="ex:tableau"><h3>Exemple 1 : lire un tableau croisé</h3><p>Dans un lycée, on a interrogé les \(400\) élèves de 1re. On choisit l&#x27;un d&#x27;eux au hasard et on note \(M\) : « l&#x27;élève suit la spécialité mathématiques » et \(D\) : « l&#x27;élève est demi-pensionnaire ».</p>
+<div class="tableau tableau-trace" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col"></th><th scope="col">\(D\)</th><th scope="col">\(\overline{D}\)</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">\(M\)</th><td>\(150\)</td><td>\(90\)</td><td>\(240\)</td></tr><tr><th scope="row">\(\overline{M}\)</th><td>\(70\)</td><td>\(90\)</td><td>\(160\)</td></tr><tr><th scope="row">Total</th><td>\(220\)</td><td>\(180\)</td><td>\(400\)</td></tr></tbody></table></div>
+<ul><li><p>\(\mathbb{P}(M\cap D)=\dfrac{150}{400}=0{,}375\) : l&#x27;élève fait des maths <strong>et</strong> il est demi-pensionnaire (on divise par l&#x27;effectif total).</p></li><li><p>\(\mathbb{P}_M(D)=\dfrac{150}{240}=0{,}625\) : <strong>parmi</strong> les élèves de spécialité maths, \(62{,}5\) % sont demi-pensionnaires (on divise par l&#x27;effectif de \(M\)).</p></li><li><p>\(\mathbb{P}_D(M)=\dfrac{150}{220}=\dfrac{15}{22}\approx0{,}682\) : <strong>parmi</strong> les demi-pensionnaires, environ \(68{,}2\) % font des maths (on divise par l&#x27;effectif de \(D\)).</p></li></ul></section></template>
+<template data-extrait="prop:produit"><section class="encadre proposition" id="prop:produit"><h3>Proposition 3 <span>(formule du produit)</span></h3><p>Si \(\mathbb{P}(A)\neq0\), alors \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}_A(B)\).</p></section></template>
+<template data-extrait="def:arbre"><section class="encadre definition" id="def:arbre"><h3>Définition 4 <span>(arbre pondéré)</span></h3><p>Un <strong>arbre pondéré</strong> représente une expérience en plusieurs étapes. Chaque branche porte une probabilité :</p>
+<ul><li><p>au premier niveau, les probabilités \(\mathbb{P}(A)\) et \(\mathbb{P}\big(\overline{A}\big)\) ;</p></li><li><p>au second niveau, des probabilités <strong>conditionnelles</strong> : la branche de \(A\) vers \(B\) porte \(\mathbb{P}_A(B)\).</p></li></ul>
+<p>Un <strong>chemin</strong> est une suite de branches : le chemin \(A\) puis \(B\) représente \(A\cap B\).</p>
+<figure class="graphique" style="--largeur-figure:148"><img src="figures/cours-02.svg" alt="Arbre pondéré générique à deux niveaux"></figure></section></template>
+<template data-extrait="prop:regles"><section class="encadre proposition" id="prop:regles"><h3>Proposition 5 <span>(règles de l&#x27;arbre pondéré)</span></h3><p>On suppose \(\mathbb{P}(A)\neq0\) et \(\mathbb{P}\big(\overline{A}\big)\neq0\).</p>
+<ul><li><p><strong>Règle des nœuds</strong> : la somme des probabilités des branches issues d&#x27;un même nœud est égale à \(1\). En particulier, \(\mathbb{P}_A\big(\overline{B}\big)=1-\mathbb{P}_A(B)\).</p></li><li><p><strong>Règle du produit</strong> : la probabilité d&#x27;un chemin est le produit des probabilités de ses branches.</p></li></ul></section></template>
+<template data-extrait="methode-1"><section class="encadre methode" id="methode-1"><h3>Méthode : construire un arbre pondéré</h3><ol><li><p>On nomme les évènements de chaque étape et on repère, dans l&#x27;énoncé, les probabilités « simples » et les probabilités « sachant que » (mots « parmi », « si », « sachant »).</p></li><li><p>On place au premier niveau les probabilités simples, au second les probabilités conditionnelles.</p></li><li><p>On complète chaque nœud avec la règle des nœuds (somme égale à \(1\)).</p></li></ol></section></template>
+<template data-extrait="ex:sansremise"><section class="encadre exemple" id="ex:sansremise"><h3>Exemple 2 : deux tirages sans remise</h3><p>Un sac contient \(5\) jetons indiscernables au toucher : \(2\) rouges et \(3\) bleus. On tire au hasard un jeton, on le garde, puis on en tire un second. On note \(R_1\) : « le premier jeton est rouge » et \(R_2\) : « le second jeton est rouge ».</p>
+<p>Si le premier est rouge, il reste \(1\) rouge sur \(4\) jetons : \(\mathbb{P}_{R_1}(R_2)=\dfrac14\). S&#x27;il est bleu, il reste \(2\) rouges sur \(4\) : \(\mathbb{P}_{\overline{R_1}}(R_2)=\dfrac24=\dfrac12\).</p>
+<p>Règle du produit : \(\mathbb{P}(R_1\cap R_2)=\dfrac25\times\dfrac14=\dfrac{2}{20}=\dfrac{1}{10}\).</p>
+<figure class="graphique" style="--largeur-figure:148"><img src="figures/cours-03.svg" alt="Arbre des deux tirages sans remise"></figure></section></template>
+<template data-extrait="def:partition"><section class="encadre definition" id="def:partition"><h3>Définition 6 <span>(partition de l&#x27;univers)</span></h3><p>Les évènements \(A_1\), \(A_2\), …, \(A_k\) forment une <strong>partition</strong> de l&#x27;univers \(\Omega\) (on dit aussi un <strong>système complet d&#x27;évènements</strong>) si :</p>
+<ul><li><p>aucun d&#x27;eux n&#x27;est vide ;</p></li><li><p>ils sont deux à deux disjoints ;</p></li><li><p>leur réunion \(A_1\cup A_2\cup\dots\cup A_k\) est \(\Omega\).</p></li></ul>
+<p>Autrement dit, chaque issue de \(\Omega\) appartient à <strong>un et un seul</strong> des évènements \(A_i\).</p></section></template>
+<template data-extrait="th:totales"><section class="encadre theoreme" id="th:totales"><h3>Théorème 7 <span>(formule des probabilités totales)</span></h3><p>Si \(A_1\), …, \(A_k\) forment une partition de \(\Omega\), alors pour tout évènement \(B\) :</p>
+<div class="formule">\[\mathbb{P}(B)=\mathbb{P}(B\cap A_1)+\mathbb{P}(B\cap A_2)+\dots+\mathbb{P}(B\cap A_k).\]</div>
+<p>En particulier, si \(0&lt;\mathbb{P}(A)&lt;1\) :</p>
+<div class="formule">\[\mathbb{P}(B)=\mathbb{P}(A)\times\mathbb{P}_A(B)+\mathbb{P}\big(\overline{A}\big)\times\mathbb{P}_{\overline{A}}(B).\]</div>
+<figure class="graphique" style="--largeur-figure:149"><img src="figures/cours-04.svg" alt="Partition de l’univers en trois évènements et intersections avec B"></figure>
+<p><br></p>
+<p id="fig:partition" class="centre legende">Figure 1&nbsp;: Une partition en trois évènements.</p></section></template>
+<template data-extrait="methode-2"><section class="encadre methode" id="methode-2"><h3>Méthode : calculer \(\mathbb{P}(B)\) avec un arbre</h3><p>On repère <strong>tous</strong> les chemins qui mènent à \(B\). On calcule la probabilité de chacun (règle du produit), puis on les <strong>additionne</strong> (formule des probabilités totales).</p></section></template>
+<template data-extrait="ex:totales"><section class="encadre exemple" id="ex:totales"><h3>Exemple 3 : le second jeton est rouge</h3><p>On reprend l&#x27;exemple <a href="#ex:sansremise">2</a>. Calculer la probabilité que le second jeton soit rouge.</p></section></template>
+<template data-extrait="ex:depistage"><section class="encadre exemple" id="ex:depistage"><h3>Exemple 4 : un test de dépistage : retourner le conditionnement</h3><p>Une maladie touche \(2\) % d&#x27;une population. Un test est positif chez \(95\) % des malades, mais aussi chez \(3\) % des personnes non malades. On choisit une personne au hasard ; on note \(M\) : « elle est malade » et \(T\) : « son test est positif ».</p>
+<ol><li><p>Calculer \(\mathbb{P}(T)\).</p></li><li><p>Le test d&#x27;une personne est positif. Quelle est la probabilité qu&#x27;elle soit malade ?</p></li></ol>
+<figure class="graphique" style="--largeur-figure:145"><img src="figures/cours-05.svg" alt="Arbre du test de dépistage"></figure></section></template>
+<template data-extrait="def:independance"><section class="encadre definition" id="def:independance"><h3>Définition 8 <span>(évènements indépendants)</span></h3><p>Les évènements \(A\) et \(B\) sont <strong>indépendants</strong> si \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}(B)\).</p></section></template>
+<template data-extrait="prop:independance"><section class="encadre proposition" id="prop:independance"><h3>Proposition 9 <span>(indépendance et probabilité conditionnelle)</span></h3><p>Si \(\mathbb{P}(A)\neq0\) :   \(A\) et \(B\) sont indépendants   si et seulement si   \(\mathbb{P}_A(B)=\mathbb{P}(B)\).<br>
+ Savoir que \(A\) est réalisé ne change pas la probabilité de \(B\).</p></section></template>
+<template data-extrait="ex:independance"><section class="encadre exemple" id="ex:independance"><h3>Exemple 5 : justifier l&#x27;indépendance</h3><p>On lance un dé équilibré. On note \(D\) : « le nombre est pair » et \(T\) : « le nombre est un multiple de \(3\) ».</p>
+<ul><li><p><strong>Dé à six faces.</strong> \(D=\{2\pv 4\pv 6\}\), \(T=\{3\pv 6\}\) et \(D\cap T=\{6\}\). Donc \(\mathbb{P}(D)=\dfrac12\), \(\mathbb{P}(T)=\dfrac26=\dfrac13\) et \(\mathbb{P}(D\cap T)=\dfrac16\). Comme \(\mathbb{P}(D)\times\mathbb{P}(T)=\dfrac12\times\dfrac13=\dfrac16=\mathbb{P}(D\cap T)\), les évènements \(D\) et \(T\) sont <strong>indépendants</strong>.</p></li><li><p><strong>Dé à quatre faces.</strong> \(D=\{2\pv 4\}\), \(T=\{3\}\) et \(D\cap T=\varnothing\). Donc \(\mathbb{P}(D\cap T)=0\), alors que \(\mathbb{P}(D)\times\mathbb{P}(T)=\dfrac12\times\dfrac14=\dfrac18\) : \(D\) et \(T\) ne sont <strong>pas indépendants</strong>.</p></li></ul></section></template>
+<template data-extrait="remarque-2"><section class="encadre remarque" id="remarque-2"><h3>Remarque</h3><p>Dans l&#x27;exemple <a href="#ex:tableau">1</a>, \(\mathbb{P}_M(D)=0{,}625\) alors que \(\mathbb{P}(D)=\dfrac{220}{400}=0{,}55\) : d&#x27;après la proposition <a href="#prop:independance">9</a>, \(M\) et \(D\) ne sont pas indépendants. La demi-pension est plus fréquente parmi les élèves de spécialité maths que dans l&#x27;ensemble des élèves de 1re.</p></section></template>
+</body></html>

@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Fonction exponentielle · Cours de première spécialité</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+
+<style>
+.contenu-chapitre {min-width:0}
+[data-page="exercices"] { --fond: #eaf0f5; --page: #f7faff; }
+[data-page="exercices"][data-theme="sombre"] { --fond: #131a25; --page: #1a2330; }
+[data-page="exercices"] .niveau strong {background:#dceaff;color:#132f55}
+.partie h2 {display:block}
+.partie h2 > span:first-child {display:inline-block;margin-inline-end:.25em}
+.encadre.rouge { --accent: var(--rouge); }
+.encadre.orange { --accent: var(--ambre); }
+.encadre.gris, .encadre.preuve { --accent: var(--gris); }
+.encadre.preuve {background:transparent;border-block:0;border-inline-end:0}
+#objectifs li {margin:0}
+@media(min-width:45rem) {
+  .grille-memo {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+mjx-container, .formule {max-width:100%}
+.formule {overflow-x:auto}
+.graphique img {background:#fff; border-radius:.25rem}
+.legende {font-size:.9em}
+.reponse {padding:.65rem 0;border-bottom:1px solid var(--ligne)}
+.reponse:target, .exercice:target, .activite:target {outline:2px solid var(--bleu);outline-offset:.25rem}
+[data-page="exercices"] ol[type="a"] > li::marker {content:counter(list-item,lower-alpha) ") "}
+[data-page="exercices"] .actions .lien-cours {background:#f2e0f7;color:#4f245a}
+</style>
+<script>window.MathJax = {tex: {macros: {"e": "\\mathrm{e}", "R": "\\mathbb R", "N": "\\mathbb N", "Cf": "\\mathscr C", "Pb": "\\mathbb P", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}},svg:{fontCache:'global'}};</script>
+<script src="../../commun/theme.js"></script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body><main id="haut">
+<header class="bandeau">
+<div class="titre">
+<div><p class="niveau">Première spécialité mathématiques · Chapitre 10 · <strong>Cours</strong></p><h1>Fonction exponentielle</h1></div>
+<img class="illustration-bandeau" src="figures-exponentielle/cours-0.svg" alt="Courbe de l’exponentielle et tangente en zéro">
+</div>
+<nav class="actions" aria-label="Liens du chapitre">
+<a class="" href="Chapitre%2010%20-%20Fonction%20exponentielle%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+<a href="cours_exponentielle.pdf">PDF original</a>
+<a href="../">Index de première</a>
+<button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+</nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sommaire</span></summary><ol><li class=""><a href="#sec-definition"><span class="sommaire-numero">1</span><span>La fonction exponentielle</span></a></li><li class=""><a href="#sec-algebre"><span class="sommaire-numero">2</span><span>Propriétés algébriques</span></a></li><li class=""><a href="#sec-variations"><span class="sommaire-numero">3</span><span>Signe, variations et courbe</span></a></li><li class=""><a href="#sec-ekt"><span class="sommaire-numero">4</span><span>Les fonctions \(t\mapsto\e^{kt}\)</span></a></li><li class=""><a href="#sec-modeliser"><span class="sommaire-numero">5</span><span>Croissance et décroissance exponentielles</span></a></li><li class=""><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol></details></nav>
+<div class="contenu-chapitre">
+
+
+
+
+<section class="encadre histoire" id="bloc-0-20"><h3>Note historique : Le nombre d&#x27;Euler</h3>
+
+
+
+  <div class="tableau tableau-trace"><table><tbody><tr><th>\(n\) </th><th> \(\left(1+\frac1n\right)^n\)</th></tr><tr><td>\(1\) </td><td> \(2\)</td></tr><tr><td>\(2\) </td><td> \(2{,}25\)</td></tr><tr><td>\(12\) </td><td> \(2{,}613\dots\)</td></tr><tr><td>\(365\) </td><td> \(2{,}714\dots\)</td></tr></tbody></table></div>
+<p class="centre legende" id="fig-bernoulli"><strong>Figure 1</strong> · \(1\) € placé un an à \(100\,\%\), intérêts versés \(n\) fois.</p>
+
+
+
+En 1683, Jacob <strong>Bernoulli</strong> étudie les intérêts composés. On place \(1\) € à \(100\,\%\) par an : au bout d&#x27;un an,
+on a \(2\) €. Si l&#x27;on verse \(50\,\%\) d&#x27;intérêts tous les six mois, on a \(1{,}5^2=2{,}25\) € ; avec \(\frac{100}{12}\,\%\)
+chaque mois, \(\big(1+\frac1{12}\big)^{12}\approx2{,}61\) €… Plus les versements sont fréquents, plus on gagne,
+mais sans jamais dépasser un certain nombre, proche de \(2{,}718\). Leonhard <strong>Euler</strong> le note \(\e\) (vers 1728) et
+étudie la fonction \(x\mapsto\e^x\), la seule (à un facteur près) qui est égale à sa propre dérivée.<br><br> Source : Wikipédia, article «  e (nombre)  ».
+
+</section>
+
+<section class="encadre vert objectifs" id="objectifs"><h3>Objectifs du chapitre</h3>
+
+<ul class="liste-objectifs"><li><span class="coche-objectif" aria-hidden="true">✓</span><div> Connaître la définition de \(\exp\).
+  </div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div> Transformer avec les règles de calcul.
+  </div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div> Résoudre \(\e^a=\e^b\), \(\e^a&lt;\e^b\).
+</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div> Dériver \(t\mapsto\e^{at}\), étudier les variations.
+  </div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div> Modéliser une évolution exponentielle.
+  </div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div> Méthode d&#x27;Euler, valeur approchée de \(\e\).
+</div></li></ul>
+
+</section>
+
+<strong>Rappels.</strong> Chapitre 3 : nombre dérivé, limite d&#x27;un taux de variation (définition 2), équation de la tangente
+(proposition 4), approximation affine (définition 5), dérivée d&#x27;un produit (proposition 17). Chapitre 5 : signe de
+la dérivée et variations (théorème 4), fonctions constantes (corollaire 5) et stricte monotonie (remarque qui le suit).
+Chapitre 9 : suites géométriques (propositions 7 et 9). Puissances (2de) : pour tout réel \(a\neq0\) et tous entiers
+relatifs \(n\) et \(p\), \(a^n\times a^p=a^{n+p}\), \((a^n)^p=a^{np}\), \(a^{-n}=\dfrac1{a^n}\) et \(a^0=1\).<section class="partie partie-1 " id="sec-definition"><h2><span>1</span> La fonction exponentielle</h2><br><br>Existe-t-il une fonction égale à sa propre dérivée (voir <a href="Chapitre%2010%20-%20Fonction%20exponentielle%20-%20exercice.html#activite-1">activité 1</a>) ?<section class="encadre bleu" id="th-definition"><h3>Théorème 1 (définition de la fonction exponentielle)</h3>
+
+Il existe une <strong>unique</strong> fonction \(f\) dérivable sur \(\R\) telle que
+<div class="formule">\[f&#x27;=f\qquad\text{et}\qquad f(0)=1.\]</div>
+Cette fonction s&#x27;appelle la <strong>fonction exponentielle</strong> et se note \(\exp\). Ainsi, pour tout réel \(x\),
+<div class="formule">\[\exp&#x27;(x)=\exp(x)\qquad\text{et}\qquad\exp(0)=1.\]</div>
+</section>
+
+<section class="encadre preuve" id="bloc-1-21"><h3>Preuve</h3>
+Admis. L&#x27;unicité se démontre en exercice (voir <a href="Chapitre%2010%20-%20Fonction%20exponentielle%20-%20exercice.html#exercice-61">exercice 61</a>).
+</section>
+
+<section class="encadre gris" id="bloc-1-22"><h3>Remarque</h3>
+<ul class=""><li> \(\exp&#x27;(0)=\exp(0)=1\) : la tangente à la courbe de \(\exp\) au point d&#x27;abscisse \(0\) a pour équation
+        \(y=\exp&#x27;(0)(x-0)+\exp(0)\), c&#x27;est-à-dire \(y=x+1\) (proposition 4 du chapitre 3).
+  </li><li> Pour \(h\) proche de \(0\), on a donc l&#x27;approximation affine \(\exp(h)\approx1+h\) (définition 5 du chapitre 3).
+  </li><li> En tout point de la courbe, la pente de la tangente, \(\exp&#x27;(a)\), est égale à l&#x27;ordonnée du point, \(\exp(a)\).
+</li></ul>
+</section>
+
+
+<section class="encadre vert" id="bloc-1-23"><h3>Méthode : la méthode d&#x27;Euler</h3>
+On ne sait pas calculer \(\exp(x)\) à la main, mais on peut construire point par point une approximation de sa courbe.
+On choisit un <strong>pas</strong> \(h&gt;0\) petit. D&#x27;après l&#x27;approximation affine, pour tout réel \(a\),
+<div class="formule">\[\exp(a+h)\approx\exp(a)+h\times\exp&#x27;(a)=\exp(a)+h\times\exp(a)=(1+h)\exp(a).\]</div>
+On part du point \((0\pv1)\) et, à chaque pas, on avance de \(h\) en abscisse et on <strong>multiplie l&#x27;ordonnée par \(1+h\)</strong>.
+Les ordonnées obtenues \(y_0=1\), \(y_1=1+h\), \(y_2=(1+h)^2\), … forment une suite géométrique de raison \(1+h\) :
+<div class="formule">\[\exp(nh)\approx(1+h)^n.\]</div>
+Plus le pas \(h\) est petit, meilleure est l&#x27;approximation (voir <a href="Chapitre%2010%20-%20Fonction%20exponentielle%20-%20exercice.html#exercice-7">exercice 7</a>).
+</section>
+
+<section class="encadre orange" id="ex-euler"><h3>Exemple 1 : la méthode d&#x27;Euler avec un pas de \(0{,}5\) puis de \(0{,}25\)</h3>
+
+
+Avec \(h=0{,}5\), on multiplie par \(1{,}5\) à chaque pas :
+
+
+<div class="tableau tableau-trace"><table><tbody><tr><th>\(x\) </th><th> \(0\) </th><th> \(0{,}5\) </th><th> \(1\) </th><th> \(1{,}5\) </th><th> \(2\)</th></tr><tr><td>\(y\) </td><td> \(1\) </td><td> \(1{,}5\) </td><td> \(2{,}25\) </td><td> \(3{,}375\) </td><td> \(5{,}0625\)</td></tr></tbody></table></div>
+
+On obtient \(\exp(2)\approx5{,}06\). Avec \(h=0{,}25\) (on multiplie par \(1{,}25\)), on obtient
+\(\exp(2)\approx1{,}25^8\approx5{,}96\). La calculatrice donne \(\exp(2)\approx7{,}39\) : l&#x27;approximation s&#x27;améliore quand le
+pas diminue (figure <a href="#fig-euler">2</a>).<pre><code>def euler(h, n):
+    x, y = 0, 1
+    L = [(x, y)]
+    for k in range(n):
+        x = x + h
+        y = (1 + h) * y
+        L.append((x, y))
+    return L
+
+print(euler(0.5, 4))</code></pre>
+La fonction <code>euler</code> renvoie la liste des \(n+1\) points construits.
+
+
+<figure class="graphique" style="--largeur-figure:211"><img src="figures-exponentielle/cours-1.svg" width="211" height="232" alt="Courbe de exp et deux constructions d’Euler, pour des pas de 0,25 et 0,5"><figcaption id="fig-euler"><strong>Figure 2</strong> · Courbe de \(\exp\) et deux constructions d&#x27;Euler.</figcaption></figure>
+
+
+</section>
+
+
+
+<section class="entrainement-cours" id="entrainement-sec-definition" aria-labelledby="entrainement-sec-definition-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-definition-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fonction exponentielle vaut 1 en zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-definition-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction exponentielle vaut 1 en zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Si \(f(x)=3\mathrm e^x\), quelle est sa dérivée ?</legend>
+      <label><input type="radio" name="entrainement-sec-definition-2" value="0" required> <span>\(\mathrm e^x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-2" value="1" required> <span>\(-3\mathrm e^x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-2" value="2" required> <span>\(3x\mathrm e^x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-2" value="3" required> <span>\(3\mathrm e^x\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée de \(\mathrm e^x\) est elle-même et le coefficient constant est conservé.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La dérivée de l’exponentielle est sa fonction opposée.</legend>
+      <label><input type="radio" name="entrainement-sec-definition-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’exponentielle est sa propre dérivée.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Si \(f(x)=4\mathrm e^x\), quelle est sa dérivée ?</legend>
+      <label><input type="radio" name="entrainement-sec-definition-4" value="0" required> <span>\(4x\mathrm e^x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-4" value="1" required> <span>\(4\mathrm e^x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-4" value="2" required> <span>\(\mathrm e^x\)</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-4" value="3" required> <span>\(-4\mathrm e^x\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée de \(\mathrm e^x\) est elle-même et le coefficient constant est conservé.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La fonction exponentielle est définie sur tous les réels.</legend>
+      <label><input type="radio" name="entrainement-sec-definition-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-definition-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction exponentielle est définie sur tous les réels.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-2 " id="sec-algebre"><h2><span>2</span> Propriétés algébriques</h2>
+
+<section class="encadre rouge" id="prop-inverse"><h3>Proposition 2 (l&#x27;exponentielle ne s&#x27;annule pas)</h3>
+
+Pour tout réel \(x\),   \(\exp(x)\times\exp(-x)=1\).  En particulier, \(\exp(x)\neq0\).
+</section>
+
+<section class="encadre preuve" id="bloc-2-24"><h3>Preuve</h3>
+<ul class=""><li> <strong>Dérivée de \(u:x\mapsto\exp(-x)\).</strong> Son taux de variation entre \(x\) et \(x+h\) est
+        \(\dfrac{\exp(-x-h)-\exp(-x)}{h}\). En posant \(k=-h\), il s&#x27;écrit \(-\dfrac{\exp(-x+k)-\exp(-x)}{k}\). Quand \(h\)
+        tend vers \(0\), \(k\) tend vers \(0\), et \(\dfrac{\exp(-x+k)-\exp(-x)}{k}\) (taux de variation de \(\exp\) entre \(-x\)
+        et \(-x+k\)) tend vers \(\exp&#x27;(-x)=\exp(-x)\). Donc \(u\) est dérivable et \(u&#x27;(x)=-\exp(-x)\).
+  </li><li> On pose, pour tout réel \(x\), \(g(x)=\exp(x)\times\exp(-x)\). D&#x27;après la dérivée d&#x27;un produit,
+        <div class="formule">\[g&#x27;(x)=\exp(x)\times\exp(-x)+\exp(x)\times\big(-\exp(-x)\big)=0.\]</div>
+        La fonction \(g\) est donc constante sur \(\R\) (corollaire 5 du chapitre 5) : pour tout réel \(x\),
+        \(g(x)=g(0)=\exp(0)\times\exp(0)=1\).
+  </li><li> Si l&#x27;on avait \(\exp(x)=0\) pour un réel \(x\), on aurait \(\exp(x)\times\exp(-x)=0\neq1\) : c&#x27;est impossible.
+</li></ul>
+</section>
+
+<section class="encadre rouge" id="prop-fonctionnelle"><h3>Proposition 3 (relation fonctionnelle)</h3>
+
+Pour tous réels \(x\) et \(y\),   \(\exp(x+y)=\exp(x)\times\exp(y)\).
+</section>
+
+<section class="encadre preuve" id="bloc-2-25"><h3>Preuve</h3>
+On fixe le réel \(y\) et on pose, pour tout réel \(x\), \(g(x)=\exp(x+y)\times\exp(-x)\).
+<ul class=""><li> Le taux de variation de \(x\mapsto\exp(x+y)\) entre \(x\) et \(x+h\) est \(\dfrac{\exp(x+y+h)-\exp(x+y)}{h}\) : c&#x27;est
+        celui de \(\exp\) entre \(x+y\) et \(x+y+h\), qui tend vers \(\exp&#x27;(x+y)=\exp(x+y)\). La dérivée de \(x\mapsto\exp(x+y)\)
+        est donc \(x\mapsto\exp(x+y)\).
+  </li><li> Avec la dérivée de \(x\mapsto\exp(-x)\) (preuve de la proposition <a href="#prop-inverse">2</a>) :
+        <div class="formule">\[g&#x27;(x)=\exp(x+y)\times\exp(-x)+\exp(x+y)\times\big(-\exp(-x)\big)=0.\]</div>
+        \(g\) est constante : pour tout réel \(x\), \(g(x)=g(0)=\exp(y)\times\exp(0)=\exp(y)\).
+  </li><li> Donc \(\exp(x+y)\times\exp(-x)=\exp(y)\). En multipliant les deux membres par \(\exp(x)\) et en utilisant
+        \(\exp(-x)\times\exp(x)=1\), on obtient \(\exp(x+y)=\exp(x)\times\exp(y)\).
+</li></ul>
+</section>
+
+<section class="encadre gris" id="bloc-2-26"><h3>Remarque</h3>
+On dit que l&#x27;exponentielle <strong>transforme les sommes en produits</strong>.
+</section>
+
+<section class="encadre rouge" id="cor-regles"><h3>Corollaire 4 (autres règles de calcul)</h3>
+
+Pour tous réels \(x\) et \(y\) et tout entier relatif \(n\) :
+<div class="formule">\[\exp(-x)=\frac{1}{\exp(x)}\ ;\qquad\exp(x-y)=\frac{\exp(x)}{\exp(y)}\ ;\qquad\exp(nx)=\big(\exp(x)\big)^n.\]</div>
+</section>
+
+<section class="encadre preuve" id="bloc-2-27"><h3>Preuve</h3>
+<ul class=""><li> La première égalité vient de la proposition <a href="#prop-inverse">2</a>, en divisant par \(\exp(x)\neq0\).
+  </li><li> \(\exp(x-y)=\exp\big(x+(-y)\big)=\exp(x)\times\exp(-y)=\exp(x)\times\dfrac1{\exp(y)}\).
+  </li><li> Pour tout entier naturel \(n\), on pose \(u_n=\exp(nx)\). Alors
+        \(u_{n+1}=\exp(nx+x)=\exp(x)\times u_n\) : la suite \((u_n)\) est géométrique de raison \(\exp(x)\) et de premier
+        terme \(u_0=\exp(0)=1\). D&#x27;après la proposition 7 du chapitre 9, \(u_n=\big(\exp(x)\big)^n\).
+        Si \(n\) est un entier négatif, \(n=-p\) avec \(p\) entier naturel, et
+        \(\exp(nx)=\exp(-px)=\dfrac1{\exp(px)}=\dfrac1{\big(\exp(x)\big)^p}=\big(\exp(x)\big)^{-p}=\big(\exp(x)\big)^n\).
+</li></ul>
+</section>
+
+<section class="encadre vert" id="def-e"><h3>Définition 5 (le nombre \(\e\))</h3>
+
+On note \(\e\) l&#x27;image de \(1\) par la fonction exponentielle :  \(\e=\exp(1)\approx2{,}718\,28\).
+</section>
+
+<section class="encadre gris" id="bloc-2-28"><h3>Remarque</h3>
+Avec \(x=1\), le corollaire <a href="#cor-regles">4</a> donne, pour tout entier relatif \(n\), \(\exp(n)=\big(\exp(1)\big)^n=\e^n\).
+Par exemple \(\exp(2)=\e^2\), \(\exp(-1)=\dfrac1\e\), \(\exp(0)=\e^0=1\) (voir exercice 8).
+</section>
+
+<section class="encadre vert" id="def-notation"><h3>Définition 6 (notation \(\e^x\))</h3>
+
+Pour tout réel \(x\), on note   \(\exp(x)=\e^x\)   (on lit «  exponentielle de \(x\)  » ou «  \(\e\) puissance \(x\)  »).
+</section>
+
+
+<section class="encadre bleu" id="bloc-2-29"><h3>À retenir</h3>
+Avec cette notation, les règles de calcul sont celles des puissances. Pour tous réels \(x\) et \(y\) et tout entier relatif
+\(n\) :
+<div class="formule">\[\e^0=1\ ;\quad\e^1=\e\ ;\quad\e^{x+y}=\e^x\times\e^y\ ;\quad\e^{-x}=\frac1{\e^x}\ ;\quad
+  \e^{x-y}=\frac{\e^x}{\e^y}\ ;\quad\big(\e^x\big)^n=\e^{nx}\ ;\quad\big(\e^x\big)&#x27;=\e^x.\]</div>
+</section>
+
+<section class="encadre attention" id="bloc-2-30"><h3>Attention : pas de règle pour les sommes</h3>
+\(\e^x+\e^y\) ne se simplifie pas : \(\e^1+\e^1=2\e\), alors que \(\e^{1+1}=\e^2\approx7{,}39\).
+De même, \(\big(\e^x\big)^2=\e^{2x}\), et non \(\e^{x^2}\).
+</section>
+
+<section class="encadre vert" id="bloc-2-31"><h3>Méthode : transformer une expression</h3>
+On écrit chaque produit, quotient ou puissance d&#x27;exponentielles comme <strong>une seule</strong> exponentielle, en
+travaillant sur les exposants (avec des parenthèses quand on soustrait).
+</section>
+
+<section class="encadre orange" id="ex-simplifier"><h3>Exemple 2 : simplifier</h3>
+
+Pour tout réel \(x\) :
+<ul class=""><li> \(A=\e^{3x}\times\e^{-x+2}=\e^{3x+(-x+2)}=\e^{2x+2}\) ;
+  </li><li> \(B=\dfrac{\big(\e^x\big)^2}{\e^{x-1}}=\dfrac{\e^{2x}}{\e^{x-1}}=\e^{2x-(x-1)}=\e^{x+1}\) ;
+  </li><li> \(C=\big(\e^x+\e^{-x}\big)^2=\big(\e^x\big)^2+2\,\e^x\times\e^{-x}+\big(\e^{-x}\big)^2=\e^{2x}+2+\e^{-2x}\)
+        (identité remarquable, et \(\e^x\times\e^{-x}=\e^0=1\)).
+</li></ul>
+</section>
+
+
+<section class="encadre vert" id="bloc-2-32"><h3>Méthode : une valeur approchée de \(\e\) en Python</h3>
+
+<pre><code>for n in [10, 100, 1000, 10**6]:
+    print(n, (1 + 1/n)**n)</code></pre>
+
+
+La méthode d&#x27;Euler avec le pas \(h=\frac1n\) donne, en \(x=1\) (\(n\) pas) : \(\e=\exp(1)\approx\left(1+\frac1n\right)^n\).
+Le programme affiche \(2{,}5937\dots\), \(2{,}7048\dots\), \(2{,}7169\dots\), \(2{,}718\,280\dots\) : la suite
+\(\left(\left(1+\frac1n\right)^n\right)\) semble avoir pour limite \(\e\approx2{,}718\,28\) (c&#x27;est le calcul de Bernoulli de
+la note historique). Un encadrement de \(\e\) est démontré à l&#x27;exercice 62.
+
+</section>
+
+
+
+<section class="entrainement-cours" id="entrainement-sec-algebre" aria-labelledby="entrainement-sec-algebre-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-algebre-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. On a \(\mathrm e^{a+b}=\mathrm e^a\mathrm e^b\).</legend>
+      <label><input type="radio" name="entrainement-sec-algebre-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. On a \(\mathrm e^{a+b}=\mathrm e^a\mathrm e^b\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Quelle expression vaut \(\mathrm e^{6}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-algebre-2" value="0" required> <span>\(\mathrm e^{3}-\mathrm e^3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-2" value="1" required> <span>\(\frac{\mathrm e^{3}}{\mathrm e^3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-2" value="2" required> <span>\(\mathrm e^{3}\mathrm e^3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-2" value="3" required> <span>\(\mathrm e^{3}+\mathrm e^3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Multiplier deux exponentielles revient à additionner les exposants.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. On a \(\mathrm e^{a+b}=\mathrm e^a+\mathrm e^b\).</legend>
+      <label><input type="radio" name="entrainement-sec-algebre-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’exponentielle d’une somme est le produit des exponentielles.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quelle expression vaut \(\mathrm e^{7}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-algebre-4" value="0" required> <span>\(\mathrm e^{4}\mathrm e^3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-4" value="1" required> <span>\(\mathrm e^{4}+\mathrm e^3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-4" value="2" required> <span>\(\mathrm e^{4}-\mathrm e^3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-4" value="3" required> <span>\(\frac{\mathrm e^{4}}{\mathrm e^3}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Multiplier deux exponentielles revient à additionner les exposants.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’exponentielle de l’opposé est l’inverse de l’exponentielle.</legend>
+      <label><input type="radio" name="entrainement-sec-algebre-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-algebre-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’exponentielle de l’opposé est l’inverse de l’exponentielle.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-3 " id="sec-variations"><h2><span>3</span> Signe, variations et courbe</h2>
+
+<section class="encadre rouge" id="prop-signe"><h3>Proposition 7 (signe)</h3>
+
+Pour tout réel \(x\),   \(\e^x&gt;0\).
+</section>
+
+<section class="encadre preuve" id="bloc-3-33"><h3>Preuve</h3>
+Pour tout réel \(x\), \(\e^x=\e^{\frac x2+\frac x2}=\e^{\frac x2}\times\e^{\frac x2}=\left(\e^{\frac x2}\right)^2\) : c&#x27;est un
+carré, donc \(\e^x\geqslant0\). Et \(\e^x\neq0\) (proposition <a href="#prop-inverse">2</a>). Donc \(\e^x&gt;0\).
+</section>
+
+<section class="encadre rouge" id="prop-variations"><h3>Proposition 8 (sens de variation)</h3>
+
+La fonction exponentielle est <strong>strictement croissante</strong> sur \(\R\).
+
+<figure class="graphique" style="--largeur-figure:343"><img src="figures-exponentielle/cours-2.svg" width="343" height="88" alt="Tableau de variations : exp est strictement croissante sur ℝ, avec exp(0) = 1 et exp(1) = e"></figure>
+
+</section>
+
+<section class="encadre preuve" id="bloc-3-34"><h3>Preuve</h3>
+Pour tout réel \(x\), \(\exp&#x27;(x)=\e^x&gt;0\) (proposition <a href="#prop-signe">7</a>). D&#x27;après la remarque sur la stricte monotonie du
+chapitre 5 (après le corollaire 5), la fonction exponentielle est strictement croissante sur \(\R\).
+</section>
+
+
+<section class="encadre gris" id="bloc-3-35"><h3>Remarque</h3>
+
+<ul class=""><li> La courbe de \(\exp\) est <strong>au-dessus de l&#x27;axe des abscisses</strong> et passe par les points \((0\pv1)\) et
+        \((1\pv\e)\).
+  </li><li> Tangente en \(0\) : \(y=x+1\). Tangente en \(1\) : \(y=\e(x-1)+\e\), c&#x27;est-à-dire \(y=\e x\) ; elle passe par l&#x27;origine
+        (figure <a href="#fig-courbe">3</a>).
+  </li><li> Pour \(x\) «  très négatif  », \(\e^x\) est très proche de \(0\) (\(\e^{-10}\approx0{,}000\,045\)) ; pour \(x\)
+        «  très grand  », \(\e^x\) est très grand (\(\e^{10}\approx22\,026\)).
+</li></ul>
+
+
+<figure class="graphique" style="--largeur-figure:210"><img src="figures-exponentielle/cours-3.svg" width="210" height="192" alt="Courbe de exp et tangentes aux points d’abscisse 0 et 1"><figcaption id="fig-courbe"><strong>Figure 3</strong> · La courbe de \(\exp\) et ses tangentes en \(0\) et en \(1\).</figcaption></figure>
+
+
+</section>
+
+<section class="encadre rouge" id="prop-comparer"><h3>Proposition 9 (comparer deux exponentielles)</h3>
+
+Pour tous réels \(a\) et \(b\) :
+<div class="formule">\[\e^a=\e^b\iff a=b\qquad\text{et}\qquad\e^a&lt;\e^b\iff a&lt;b.\]</div>
+</section>
+
+<section class="encadre preuve" id="bloc-3-36"><h3>Preuve</h3>
+<ul class=""><li> Si \(a&lt;b\), alors \(\e^a&lt;\e^b\) car \(\exp\) est strictement croissante. Si \(a=b\), alors \(\e^a=\e^b\).
+  </li><li> Réciproquement, si \(\e^a&lt;\e^b\), on ne peut pas avoir \(a=b\) (les images seraient égales), ni \(a&gt;b\) (on aurait
+        \(\e^a&gt;\e^b\)) : donc \(a&lt;b\). De même, si \(\e^a=\e^b\), on ne peut avoir ni \(a&lt;b\), ni \(a&gt;b\) : donc \(a=b\).
+</li></ul>
+</section>
+
+<section class="encadre gris" id="bloc-3-37"><h3>Remarque</h3>
+Avec \(b=0\) : \(\e^x&gt;1\iff x&gt;0\) et \(\e^x&lt;1\iff x&lt;0\).
+</section>
+
+<section class="encadre vert" id="bloc-3-38"><h3>Méthode : résoudre une équation ou une inéquation</h3>
+On écrit chaque membre sous la forme d&#x27;<strong>une seule</strong> exponentielle (avec \(1=\e^0\), \(\e=\e^1\),
+\(\dfrac1\e=\e^{-1}\)…), puis on compare les exposants (proposition <a href="#prop-comparer">9</a>).
+</section>
+
+<section class="encadre orange" id="ex-equations"><h3>Exemple 3 : équations et inéquation</h3>
+
+Résoudre dans \(\R\) :   (a) \(\e^{2x-1}=\e^{x+3}\) ;   (b) \(\e^{3x}&gt;\e\) ;   (c) \(\e^{x^2}=\e^{x+2}\).
+</section>
+
+<section class="encadre preuve" id="bloc-3-39"><h3>Rédaction</h3>
+<strong>(a)</strong>.  \(\e^{2x-1}=\e^{x+3}\iff2x-1=x+3\iff x=4\).   \(\mathcal{S}=\{4\}\).<br><br><strong>(b)</strong>.  \(\e^{3x}&gt;\e\iff\e^{3x}&gt;\e^1\iff3x&gt;1\iff x&gt;\dfrac13\).   \(\mathcal{S}=\Intoo{\frac13}{+\infty}\).<br><br><strong>(c)</strong>.  \(\e^{x^2}=\e^{x+2}\iff x^2=x+2\iff x^2-x-2=0\iff(x+1)(x-2)=0\) (racines \(-1\) et \(2\) : somme \(1\),
+produit \(-2\)) \(\iff x=-1\) ou \(x=2\).   \(\mathcal{S}=\{-1\pv2\}\).
+</section>
+
+<section class="encadre attention" id="bloc-3-40"><h3>Attention : une exponentielle est toujours strictement positive</h3>
+L&#x27;équation \(\e^x=-2\) n&#x27;a <strong>aucune</strong> solution, et l&#x27;équation \(\e^x=0\) non plus. L&#x27;inéquation \(\e^{x}&gt;-5\) est vraie
+pour tout réel \(x\) : \(\mathcal{S}=\R\).
+</section>
+
+
+
+<section class="entrainement-cours" id="entrainement-sec-variations" aria-labelledby="entrainement-sec-variations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-variations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. L’exponentielle est strictement positive sur tout réel.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’exponentielle est strictement positive sur tout réel.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quelle inégalité est vraie ?</legend>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="0" required> <span>\(\mathrm e^{-3}&lt;0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="1" required> <span>\(\mathrm e^{-3}&lt;1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="2" required> <span>\(\mathrm e^{-3}&gt;1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="3" required> <span>\(\mathrm e^{-3}=0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le réel \(-3\) est inférieur à 0, dont l’image vaut 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. L’exponentielle s’annule en zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’exponentielle vaut 1 en zéro et elle est strictement positive ailleurs aussi.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quelle inégalité est vraie ?</legend>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="0" required> <span>\(\mathrm e^{-4}&gt;1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="1" required> <span>\(\mathrm e^{-4}=0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="2" required> <span>\(\mathrm e^{-4}&lt;0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="3" required> <span>\(\mathrm e^{-4}&lt;1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le réel \(-4\) est inférieur à 0, dont l’image vaut 1.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’exponentielle est strictement croissante.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’exponentielle est strictement croissante.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-4 " id="sec-ekt"><h2><span>4</span> Les fonctions \(t\mapsto\e^{kt}\)</h2>
+
+<section class="encadre rouge" id="prop-derivee"><h3>Proposition 10 (dérivée de \(t\mapsto\e^{at}\))</h3>
+
+Soit \(a\) un réel. La fonction \(f:t\mapsto\e^{at}\) est dérivable sur \(\R\) et, pour tout réel \(t\),
+<div class="formule">\[f&#x27;(t)=a\,\e^{at}.\]</div>
+</section>
+
+<section class="encadre preuve" id="bloc-4-41"><h3>Preuve</h3>
+Si \(a=0\), \(f\) est constante égale à \(1\) et \(f&#x27;(t)=0=0\times\e^{0}\). Si \(a\neq0\), le taux de variation de \(f\) entre \(t\)
+et \(t+h\) s&#x27;écrit, en posant \(k=ah\) :
+<div class="formule">\[\frac{\e^{a(t+h)}-\e^{at}}{h}=a\times\frac{\e^{at+ah}-\e^{at}}{ah}=a\times\frac{\e^{at+k}-\e^{at}}{k}.\]</div>
+Quand \(h\) tend vers \(0\), \(k\) tend vers \(0\), et le dernier quotient (taux de variation de \(\exp\) entre \(at\) et \(at+k\))
+tend vers \(\exp&#x27;(at)=\e^{at}\). Le taux de variation de \(f\) tend donc vers \(a\,\e^{at}\).
+</section>
+
+<section class="encadre orange" id="ex-deriver"><h3>Exemple 4 : dériver</h3>
+
+<ul class=""><li> \(f(t)=\e^{0{,}5t}\) : \(f&#x27;(t)=0{,}5\,\e^{0{,}5t}\).  \(g(t)=\e^{-3t}\) : \(g&#x27;(t)=-3\,\e^{-3t}\).
+  </li><li> \(h(x)=\e^{-5x+3}=\e^3\times\e^{-5x}\) (\(\e^3\) est une constante) : \(h&#x27;(x)=\e^3\times(-5)\,\e^{-5x}=-5\,\e^{-5x+3}\).
+</li></ul>
+</section>
+
+<section class="encadre rouge" id="prop-var-ekt"><h3>Proposition 11 (sens de variation)</h3>
+
+Soit \(k\) un réel <strong>strictement positif</strong>.
+<ul class=""><li> La fonction \(t\mapsto\e^{kt}\) est strictement croissante sur \(\R\).
+  </li><li> La fonction \(t\mapsto\e^{-kt}\) est strictement décroissante sur \(\R\).
+</li></ul>
+</section>
+
+<section class="encadre preuve" id="bloc-4-42"><h3>Preuve</h3>
+D&#x27;après la proposition <a href="#prop-derivee">10</a>, la dérivée de \(t\mapsto\e^{kt}\) est \(t\mapsto k\,\e^{kt}\), strictement
+positive car \(k&gt;0\) et \(\e^{kt}&gt;0\) ; celle de \(t\mapsto\e^{-kt}\) est \(t\mapsto-k\,\e^{-kt}\), strictement négative. On
+conclut avec la remarque sur la stricte monotonie du chapitre 5.
+</section>
+
+
+<section class="encadre gris" id="bloc-4-43"><h3>Remarque</h3>
+
+<figure class="graphique" style="--largeur-figure:141"><img src="figures-exponentielle/cours-4.svg" width="141" height="158" alt="Courbes croissantes pour k = 0,5, 1 et 2"><figcaption id="fig-ekt"><strong>Figure 4</strong> · \(t\mapsto\e^{kt}\) pour \(k=0{,}5\) ; \(1\) ; \(2\).</figcaption></figure>
+
+
+
+<figure class="graphique" style="--largeur-figure:141"><img src="figures-exponentielle/cours-5.svg" width="141" height="158" alt="Courbes décroissantes pour −k = −0,5, −1 et −2"><figcaption id="fig-emkt"><strong>Figure 5</strong> · \(t\mapsto\e^{-kt}\) pour \(k=0{,}5\) ; \(1\) ; \(2\).</figcaption></figure>
+
+
+
+
+
+Toutes ces courbes passent par le point \((0\pv1)\). Plus \(k\) est grand, plus la croissance de \(t\mapsto\e^{kt}\) (ou la
+décroissance de \(t\mapsto\e^{-kt}\)) est rapide. La courbe de \(t\mapsto\e^{-kt}\) est la symétrique de celle de
+\(t\mapsto\e^{kt}\) par rapport à l&#x27;axe des ordonnées.
+</section>
+
+<section class="encadre orange" id="ex-etude-ekt"><h3>Exemple 5 : étude d&#x27;une fonction</h3>
+
+Soit \(f(t)=3\,\e^{-0{,}5t}\). Pour tout réel \(t\), \(f&#x27;(t)=3\times(-0{,}5)\,\e^{-0{,}5t}=-1{,}5\,\e^{-0{,}5t}&lt;0\) : \(f\) est
+strictement décroissante sur \(\R\). La tangente au point d&#x27;abscisse \(0\) a pour équation \(y=f&#x27;(0)(t-0)+f(0)\),
+c&#x27;est-à-dire \(y=-1{,}5t+3\).
+</section>
+
+<section class="encadre vert" id="bloc-4-44"><h3>Méthode : étudier le signe d&#x27;une dérivée qui contient une exponentielle</h3>
+Après avoir dérivé (souvent avec la dérivée d&#x27;un produit), on <strong>factorise par l&#x27;exponentielle</strong> : comme elle est
+strictement positive, la dérivée a le signe de l&#x27;autre facteur.
+</section>
+
+<section class="encadre orange" id="ex-produit"><h3>Exemple 6 : variations de \(f(x)=(x+1)\,\e^{2x}\)</h3>
+
+Soit \(f(x)=(x+1)\,\e^{2x}\) pour tout réel \(x\).
+</section>
+
+<section class="encadre preuve" id="bloc-4-45"><h3>Rédaction</h3>
+<strong>Dériver</strong>.  \(f=uv\) avec \(u(x)=x+1\), \(u&#x27;(x)=1\), \(v(x)=\e^{2x}\), \(v&#x27;(x)=2\,\e^{2x}\) (proposition <a href="#prop-derivee">10</a>).
+<div class="formule">\[f&#x27;(x)=1\times\e^{2x}+(x+1)\times2\,\e^{2x}=\e^{2x}\big(1+2x+2\big)=(2x+3)\,\e^{2x}.\]</div>
+
+<strong>Signe</strong>.  \(\e^{2x}&gt;0\), donc \(f&#x27;(x)\) a le signe de \(2x+3\), qui s&#x27;annule en \(-\dfrac32\) et est positif après.
+\(f\left(-\frac32\right)=-\frac12\,\e^{-3}\approx-0{,}025\).
+
+
+
+<figure class="graphique" style="--largeur-figure:278"><img src="figures-exponentielle/cours-6.svg" width="278" height="96" alt="La dérivée est négative avant −3/2, nulle en −3/2, positive après. La fonction décroît puis croît, de minimum −e⁻³/2."></figure>
+
+
+<strong>Conclure</strong>.  \(f\) est décroissante sur \(\Intof{-\infty}{-\frac32}\) et croissante sur \(\Intfo{-\frac32}{+\infty}\) ;
+son minimum est \(-\frac12\,\e^{-3}\), atteint en \(-\frac32\).
+</section>
+
+
+
+<section class="entrainement-cours" id="entrainement-sec-ekt" aria-labelledby="entrainement-sec-ekt-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-ekt-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La dérivée de \(\mathrm e^{kt}\) par rapport à \(t\) vaut \(k\mathrm e^{kt}\).</legend>
+      <label><input type="radio" name="entrainement-sec-ekt-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La dérivée de \(\mathrm e^{kt}\) par rapport à \(t\) vaut \(k\mathrm e^{kt}\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quelle est la dérivée de \(t\mapsto\mathrm e^{-3t}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-ekt-2" value="0" required> <span>\(-3\mathrm e^{-3t}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-2" value="1" required> <span>\(3\mathrm e^{-3t}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-2" value="2" required> <span>\(-\mathrm e^{-3t}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-2" value="3" required> <span>\(\mathrm e^{-3t}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie par le coefficient \(-3\) de l’exposant.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La fonction \(t\mapsto\mathrm e^{kt}\) est croissante pour tout réel \(k\).</legend>
+      <label><input type="radio" name="entrainement-sec-ekt-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le signe de k détermine le sens de variation.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quelle est la dérivée de \(t\mapsto\mathrm e^{-4t}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-ekt-4" value="0" required> <span>\(-\mathrm e^{-4t}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-4" value="1" required> <span>\(\mathrm e^{-4t}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-4" value="2" required> <span>\(-4\mathrm e^{-4t}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-4" value="3" required> <span>\(4\mathrm e^{-4t}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie par le coefficient \(-4\) de l’exposant.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Pour \(k=0\), la fonction \(t\mapsto\mathrm e^{kt}\) est constante.</legend>
+      <label><input type="radio" name="entrainement-sec-ekt-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-ekt-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour \(k=0\), la fonction \(t\mapsto\mathrm e^{kt}\) est constante.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-5 " id="sec-modeliser"><h2><span>5</span> Croissance et décroissance exponentielles</h2><br><br>Une population de bactéries observée heure par heure, ou à chaque instant (voir <a href="Chapitre%2010%20-%20Fonction%20exponentielle%20-%20exercice.html#activite-2">activité 2</a>) ?<section class="encadre rouge" id="prop-suites"><h3>Proposition 12 (lien avec les suites géométriques)</h3>
+
+Soit \(a\) un réel. La suite \(\big(\e^{na}\big)\) est géométrique, de premier terme \(1\) et de raison \(\e^a\).<br><br>Si \(a&gt;0\), elle est strictement croissante ; si \(a&lt;0\), elle est strictement décroissante ; si \(a=0\), elle est constante
+(tous ses termes valent \(1\)).
+</section>
+
+<section class="encadre preuve" id="bloc-5-46"><h3>Preuve</h3>
+Pour tout entier naturel \(n\), \(\e^{(n+1)a}=\e^{na+a}=\e^a\times\e^{na}\), et \(\e^{0\times a}=1\). La raison \(q=\e^a\) est
+strictement positive, et \(q&gt;1\iff a&gt;0\), \(q&lt;1\iff a&lt;0\) (remarque qui suit la proposition <a href="#prop-comparer">9</a>). On
+conclut avec la proposition 9 du chapitre 9 (premier terme \(1&gt;0\)).
+</section>
+
+<section class="encadre gris" id="bloc-5-47"><h3>Remarque</h3>
+Le nuage de la suite \(\big(\e^{na}\big)\) est donc sur la courbe de la fonction \(t\mapsto\e^{at}\) : une suite géométrique
+décrit une évolution <strong>à temps discret</strong> (d&#x27;année en année, d&#x27;heure en heure…), la fonction exponentielle
+décrit la même évolution <strong>à temps continu</strong> (à chaque instant).
+</section>
+
+<section class="encadre rouge" id="prop-raison"><h3>Proposition 13 (écrire une raison sous la forme \(\e^b\))</h3>
+
+Pour tout réel \(q\) <strong>strictement positif</strong>, il existe un <strong>unique</strong> réel \(b\) tel que \(\e^b=q\).
+</section>
+
+<section class="encadre preuve" id="bloc-5-48"><h3>Preuve</h3>
+L&#x27;existence est admise. Unicité : si \(\e^b=q\) et \(\e^{b&#x27;}=q\), alors \(\e^b=\e^{b&#x27;}\), donc \(b=b&#x27;\)
+(proposition <a href="#prop-comparer">9</a>).
+</section>
+
+<section class="encadre gris" id="bloc-5-49"><h3>Remarque</h3>
+On ne sait pas calculer \(b\) exactement en Première, mais on en trouve une valeur approchée par balayage (calculatrice,
+Python) ou par lecture graphique sur la courbe de \(\exp\). Si \(q=\e^b\), une suite géométrique \(u_n=u_0\,q^n\) s&#x27;écrit
+\(u_n=u_0\big(\e^b\big)^n=u_0\,\e^{bn}\) : son nuage est sur la courbe de \(t\mapsto u_0\,\e^{bt}\).
+</section>
+
+<section class="encadre vert" id="def-modele"><h3>Définition 14 (croissance, décroissance exponentielle)</h3>
+
+Soit \(C&gt;0\) et \(k&gt;0\). Un phénomène (physique, économique…) a une <strong>croissance exponentielle</strong>
+(resp. une <strong>décroissance exponentielle</strong>) s&#x27;il est modélisé :
+<ul class=""><li> <strong>de façon continue</strong>, par une fonction \(f(t)=C\,\e^{kt}\) (resp. \(f(t)=C\,\e^{-kt}\)) ;
+  </li><li> <strong>de façon discrète</strong>, par une suite dont le nuage est sur la courbe d&#x27;une telle fonction, c&#x27;est-à-dire une
+        suite géométrique de premier terme \(C\) et de raison \(q&gt;1\) (resp. \(0&lt;q&lt;1\)).
+</li></ul>
+</section>
+
+
+<section class="encadre orange" id="ex-capital"><h3>Exemple 7 : un capital à intérêts composés (modèle discret)</h3>
+
+
+On place \(500\) € à \(2\,\%\) par an (intérêts composés). Le capital au bout de \(n\) années est
+\(C_n=500\times1{,}02^n\) : c&#x27;est une croissance exponentielle discrète (raison \(1{,}02&gt;1\)). Par balayage, \(\e^{0{,}0198}
+\approx1{,}019\,997\) et \(\e^{0{,}0199}\approx1{,}020\,099\) : le réel \(b\) tel que \(\e^b=1{,}02\) vaut environ
+\(0{,}0198\). Donc \(C_n\approx500\,\e^{0{,}0198n}\) : le nuage de \((C_n)\) est (presque exactement) sur la courbe de
+\(t\mapsto500\,\e^{0{,}0198t}\) (figure <a href="#fig-capital">6</a>).
+
+
+<figure class="graphique" style="--largeur-figure:195"><img src="figures-exponentielle/cours-7.svg" width="195" height="172" alt="Nuage des capitaux et courbe du modèle continu"><figcaption id="fig-capital"><strong>Figure 6</strong> · Le nuage de \((C_n)\) (une croix tous les \(5\) ans) et la courbe de \(t\mapsto500\,\e^{0{,}0198t}\).</figcaption></figure>
+
+
+</section>
+
+<section class="encadre orange" id="ex-radon"><h3>Exemple 8 : la décroissance radioactive (modèle continu)</h3>
+
+Un échantillon contient \(10\,000\) noyaux de radon 222. Au bout de \(t\) jours, il en reste environ
+\(N(t)=10\,000\,\e^{-0{,}18t}\) : c&#x27;est une décroissance exponentielle (\(k=0{,}18&gt;0\)). Au bout de \(10\) jours,
+\(N(10)=10\,000\,\e^{-1{,}8}\approx1\,653\) noyaux. Comme \(\e^{-0{,}18\times3{,}85}\approx0{,}500\), la moitié des noyaux
+a disparu au bout d&#x27;environ \(3{,}85\) jours (c&#x27;est la <strong>demi-vie</strong> du radon 222).
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-sec-modeliser" aria-labelledby="entrainement-sec-modeliser-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-modeliser-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans un modèle \(C(t)=C_0\mathrm e^{kt}\), le rapport \(C(t+1)/C(t)\) est constant si \(C_0\ne0\).</legend>
+      <label><input type="radio" name="entrainement-sec-modeliser-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans un modèle \(C(t)=C_0\mathrm e^{kt}\), le rapport \(C(t+1)/C(t)\) est constant si \(C_0\ne0\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Dans \(C(t)=3\mathrm e^{-2t}\), quelle est la valeur initiale ?</legend>
+      <label><input type="radio" name="entrainement-sec-modeliser-2" value="0" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-2" value="1" required> <span>\(3\mathrm e^{-2}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-2" value="2" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-2" value="3" required> <span>\(3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On remplace \(t\) par zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une modélisation de décroissance exponentielle à population initiale positive utilise un coefficient \(k\) positif.</legend>
+      <label><input type="radio" name="entrainement-sec-modeliser-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Si la valeur initiale est positive, la décroissance correspond à k négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Dans \(C(t)=4\mathrm e^{-2t}\), quelle est la valeur initiale ?</legend>
+      <label><input type="radio" name="entrainement-sec-modeliser-4" value="0" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-4" value="1" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-4" value="2" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-4" value="3" required> <span>\(4\mathrm e^{-2}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On remplace \(t\) par zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La valeur initiale du modèle \(C_0\mathrm e^{kt}\) est \(C_0\).</legend>
+      <label><input type="radio" name="entrainement-sec-modeliser-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-modeliser-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La valeur initiale du modèle \(C_0\mathrm e^{kt}\) est \(C_0\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section><section class="partie partie-6 " id="memo"><h2><span>6</span> Mémo</h2><div class="grille-memo"><section class="encadre"><h3>À retenir</h3>
+
+<ul class="memo-retenir"><li> \(\exp&#x27;=\exp\) et \(\exp(0)=1\).
+  </li><li> \(\exp(x)=\e^x\) ; \(\e=\exp(1)\approx2{,}718\).
+  </li><li> \(\e^{x+y}=\e^x\,\e^y\) ; \(\e^{-x}=\dfrac1{\e^x}\).
+  </li><li> \(\e^{x-y}=\dfrac{\e^x}{\e^y}\) ; \((\e^x)^n=\e^{nx}\).
+  </li><li> \(\e^x&gt;0\) ; \(\exp\) strictement croissante.
+  </li><li> \(\e^a=\e^b\iff a=b\) ; \(\e^a&lt;\e^b\iff a&lt;b\).
+  </li><li> \((\e^{at})&#x27;=a\,\e^{at}\).
+  </li><li> \(k&gt;0\) : \(\e^{kt}\) croît, \(\e^{-kt}\) décroît.
+  </li><li> \((\e^{na})\) géométrique de raison \(\e^a\).
+</li></ul></section><section class="encadre"><h3>Erreurs à éviter</h3>
+
+<ul class="memo-erreurs"><li> <strong>Simplifier une somme</strong> : \(\e^x+\e^y\neq\e^{x+y}\).
+  </li><li> <strong>Confondre</strong> \((\e^x)^2=\e^{2x}\) et \(\e^{x^2}\).
+  </li><li> <strong>Oublier le facteur \(a\)</strong> : \((\e^{at})&#x27;=a\,\e^{at}\).
+  </li><li> <strong>Chercher une solution</strong> à \(\e^x=0\) ou à \(\e^x=-2\).
+  </li><li> <strong>Oublier les parenthèses</strong> : \(\dfrac{\e^{2x}}{\e^{x-1}}=\e^{2x-(x-1)}\).
+</li></ul></section></div>
+
+</section></div>
+</div>
+<footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main></body></html>

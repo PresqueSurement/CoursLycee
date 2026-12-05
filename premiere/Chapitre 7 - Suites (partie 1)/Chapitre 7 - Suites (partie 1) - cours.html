@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Suites (partie 1) · Cours · Première spécialité</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="suites.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "R": "\\mathbb{R}", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2], "vecteur": ["\\overrightarrow{#1}", 1]}}, "svg": {"fontCache": "global"}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre"><div><p class="niveau">Première spécialité · Chapitre 7 · <strong>Cours</strong></p><h1>Suites (partie 1)</h1></div><img src="figures/cours-00.svg" width="162" alt="Nuage de points du bandeau"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a class="" href="Chapitre%207%20-%20Suites%20%28partie%201%29%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+<a href="cours_suites_1.pdf">PDF original</a>
+<button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button></nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><span aria-hidden="true">☰</span> Sommaire</summary><ol><li class="sec:definir"><a href="#sec:definir"><span class="sommaire-numero">1</span><span>Définir une suite</span></a></li><li class="sec:recurrence"><a href="#sec:recurrence"><span class="sommaire-numero">2</span><span>Suites définies par récurrence</span></a></li><li class="sec:variations"><a href="#sec:variations"><span class="sommaire-numero">3</span><span>Sens de variation d’une suite</span></a></li><li class="sec:limite"><a href="#sec:limite"><span class="sommaire-numero">4</span><span>Notion de limite</span></a></li><li class="memo"><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol></details></nav>
+<div class="contenu-chapitre"><section class="encadre histoire" id="bloc-1"><h3>Note historique : Les lapins de Fibonacci</h3>
+<figure class="figure-source"><img src="figures/cours-01.svg" width="168" alt="Quarts de cercle de la spirale de Fibonacci"></figure>
+<p>Carrés de côtés 1, 1, 2, 3, 5, 8 : chaque côté est la somme des deux précédents.</p>
+<p>En 1202, le marchand pisan <strong>Leonardo Fibonacci</strong>, qui a appris le calcul indo-arabe en Afrique du Nord,
+publie le <em>Liber abaci</em>. Il y pose ce problème : un couple de lapereaux devient adulte en un mois, puis
+donne naissance chaque mois à un nouveau couple. Combien de couples au bout d'un an ? Mois après mois, on obtient
+\(1\), \(1\), \(2\), \(3\), \(5\), \(8\), \(13\)… : chaque nombre est la somme des deux précédents. Ce n'est qu'au
+<span class="petites-capitales">xix</span><sup>e</sup> siècle qu'Édouard <strong>Lucas</strong> étudie en détail cette « suite de Fibonacci  » , que l'on
+retrouve dans les spirales des tournesols et des pommes de pin.</p>
+<p>Source : Wikipédia, article « Suite de Fibonacci  » .</p>
+</section>
+<section class="encadre objectifs" id="objectifs"><h3>Objectifs du chapitre</h3>
+<ul class="liste-objectifs">
+<li>
+<span class="coche-objectif" aria-hidden="true">✓</span>
+<p>Formule explicite, relation de récurrence.</p>
+</li>
+<li>
+<span class="coche-objectif" aria-hidden="true">✓</span>
+<p>Calculer des termes (à la main, en Python).</p>
+</li>
+<li>
+<span class="coche-objectif" aria-hidden="true">✓</span>
+<p>Représenter une suite graphiquement.</p>
+</li></ul>
+<ul class="liste-objectifs">
+<li>
+<span class="coche-objectif" aria-hidden="true">✓</span>
+<p>Modéliser une situation par une suite.</p>
+</li>
+<li>
+<span class="coche-objectif" aria-hidden="true">✓</span>
+<p>Étudier le sens de variation d'une suite.</p>
+</li>
+<li>
+<span class="coche-objectif" aria-hidden="true">✓</span>
+<p>Conjecturer une limite.</p>
+</li></ul>
+</section>
+<p><strong>Rappels de 2de.</strong> Une fonction \(f\) est <strong>croissante</strong> sur un intervalle \(I\) si, pour tous \(a\) et \(b\) de
+\(I\), \(a\leqslant b\) entraîne \(f(a)\leqslant f(b)\) (<strong>décroissante</strong> si \(a\leqslant b\) entraîne
+\(f(a)\geqslant f(b)\)). Augmenter une quantité de \(t\,\%\) revient à la multiplier par le <strong>coefficient
+multiplicateur</strong> \(1+\dfrac{t}{100}\) ; la diminuer de \(t\,\%\), à la multiplier par \(1-\dfrac{t}{100}\).</p>
+<section class="partie partie-1"><h2 id="sec:definir"><span>1</span> <b>Définir une suite</b></h2>
+<section class="encadre definition" id="def:suite"><h3>Définition 1 <span>(suite numérique)</span></h3>
+<p>Une <strong>suite numérique</strong> \(u\) est une fonction qui, à tout entier naturel \(n\), associe un nombre réel noté
+\(u(n)\) ou \(u_n\) :
+\[u:\ \N\longrightarrow\R,\qquad n\longmapsto u_n.\]</p>
+<ul class="">
+<li>
+<p>Le nombre \(u_n\) est le <strong>terme d'indice \(n\)</strong> de la suite.</p>
+</li>
+<li>
+<p>La suite elle-même se note \(u\), \((u_n)\) ou \(\big(u(n)\big)\).</p>
+</li>
+<li>
+<p>Le terme qui suit \(u_n\) est \(u_{n+1}\) ; le terme qui précède \(u_n\) (pour \(n\geqslant1\)) est \(u_{n-1}\).</p>
+</li></ul>
+<p>Une suite peut n'être définie qu'à partir d'un certain indice : par exemple, pour tout entier \(n\geqslant1\).</p>
+</section>
+<section class="encadre remarque" id="bloc-2"><h3>Remarque</h3>
+<ul class="">
+<li>
+<p>Une suite est une <strong>liste ordonnée</strong> de nombres : \(u_0\), \(u_1\), \(u_2\), … Si elle commence à
+        \(u_0\), alors \(u_0\) est le premier terme, \(u_1\) le deuxième, et \(u_n\) le \((n+1)\)-ième.</p>
+</li>
+<li>
+<p>Les suites servent à modéliser des <strong>phénomènes discrets</strong> (« pas à pas  » ) : une population
+        année après année, un capital, un nombre d'objets dans la \(n\)-ième figure d'un motif (voir activité 1).</p>
+</li></ul>
+</section>
+<section class="encadre attention" id="bloc-3"><h3>Attention : suite ou nombre ?</h3>
+<p>\(u_n\) est un <strong>nombre</strong> (un terme) ; \((u_n)\) est la <strong>suite</strong> (toute la liste). De même, \(u_{n+1}\) est
+le terme d'indice \(n+1\) : à ne pas confondre avec \(u_n+1\).</p>
+</section>
+<section class="encadre definition" id="def:nuage"><h3>Définition 2 <span>(représentation graphique)</span></h3>
+<p>Dans un repère, la <strong>représentation graphique</strong> d'une suite \((u_n)\) est le <strong>nuage de points</strong> de
+coordonnées \((n\pv u_n)\), où \(n\) est un entier naturel. On ne relie pas les points.</p>
+</section>
+<section class="encadre definition" id="def:explicite"><h3>Définition 3 <span>(formule explicite)</span></h3>
+<p>Une suite \((u_n)\) est définie par une <strong>formule explicite</strong> lorsque \(u_n\) est donné directement en fonction
+de \(n\) : \(u_n=f(n)\), où \(f\) est une fonction définie sur \(\Intfo{0}{+\infty}\) (ou sur un intervalle qui contient
+les entiers concernés).</p>
+</section>
+<section class="encadre exemple" id="ex:explicite"><h3>Exemple 1 : une suite définie par une formule explicite</h3>
+<p>La suite \((u_n)\) est définie pour tout entier naturel \(n\) par \(u_n=n^2-4n+5\) ; donc \(u_n=f(n)\) avec
+\(f(x)=x^2-4x+5\).</p>
+<ul class="">
+<li>
+<p>On calcule directement n'importe quel terme : \(u_0=5\), \(u_1=1-4+5=2\), \(u_{10}=100-40+5=65\).</p>
+</li>
+<li>
+<p>On remplace \(n\) par \(n+1\) <strong>entre parenthèses</strong> :
+        \[u_{n+1}=(n+1)^2-4(n+1)+5=n^2+2n+1-4n-4+5=n^2-2n+2.\]</p>
+</li></ul>
+</section>
+<section class="encadre propriete" id="prop:nuage"><h3>Proposition 4 <span>(nuage et courbe)</span></h3>
+<p>Si \(u_n=f(n)\) pour tout entier naturel \(n\), alors les points du nuage de la suite \((u_n)\) sont sur la courbe
+représentative de la fonction \(f\).</p>
+<figure id="fig:nuage" class="figure-source"><img src="figures/cours-02.svg" width="204" alt="Termes de la suite sur la parabole"><figcaption>Figure 1 : Les termes de \(u_n=n^2-4n+5\) sur la parabole.</figcaption></figure>
+</section>
+<section class="encadre preuvet" id="bloc-4"><h3>Preuve</h3>
+<p>Pour tout entier naturel \(n\), le point \((n\pv u_n)\) du nuage a pour coordonnées \(\big(n\pv f(n)\big)\) : il est
+donc sur la courbe de \(f\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:definir" aria-labelledby="entrainement-sec:definir-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:definir-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une suite associe un terme à chaque indice de son ensemble de définition.</legend>
+      <label><input type="radio" name="entrainement-sec:definir-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une suite associe un terme à chaque indice de son ensemble de définition.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Si \(u_n=2n+3\), que vaut \(u_3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:definir-2" value="0" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-2" value="1" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-2" value="3" required> <span>\(9\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On remplace \(n\) par 3 dans la formule.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. L’indice d’une suite est toujours un réel quelconque.</legend>
+      <label><input type="radio" name="entrainement-sec:definir-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les indices usuels sont des entiers naturels, éventuellement à partir d’un rang fixé.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Si \(u_n=2n+4\), que vaut \(u_3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:definir-4" value="0" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-4" value="1" required> <span>\(10\)</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-4" value="2" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-4" value="3" required> <span>\(6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On remplace \(n\) par 3 dans la formule.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une formule explicite calcule le terme directement à partir de son rang.</legend>
+      <label><input type="radio" name="entrainement-sec:definir-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:definir-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une formule explicite calcule le terme directement à partir de son rang.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-2"><h2 id="sec:recurrence"><span>2</span> <b>Suites définies par récurrence</b></h2>
+<section class="encadre definition" id="def:recurrence"><h3>Définition 5 <span>(relation de récurrence)</span></h3>
+<p>Une suite \((u_n)\) est définie <strong>par récurrence</strong> lorsqu'on donne :</p>
+<ul class="">
+<li>
+<p>son premier terme (par exemple \(u_0\)) ;</p>
+</li>
+<li>
+<p>une relation qui permet de calculer chaque terme à partir du précédent :
+        \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\), où \(f\) est une fonction.</p>
+</li></ul>
+<p>L'égalité \(u_{n+1}=f(u_n)\) s'appelle la <strong>relation de récurrence</strong>.</p>
+</section>
+<section class="encadre exemple" id="ex:recurrence"><h3>Exemple 2 : calculer des termes de proche en proche</h3>
+<p>La suite \((u_n)\) est définie par \(u_0=3\) et, pour tout entier naturel \(n\), \(u_{n+1}=2u_n-1\).</p>
+<ul class="">
+<li>
+<p>Avec \(n=0\) : \(u_1=2u_0-1=2\times3-1=5\).</p>
+</li>
+<li>
+<p>Avec \(n=1\) : \(u_2=2u_1-1=9\), puis \(u_3=17\) et \(u_4=33\).</p>
+</li></ul>
+<p>Pour calculer \(u_{10}\), il faut d'abord calculer tous les termes précédents : c'est le travail d'un algorithme
+(voir la méthode en Python ci-dessous et l'activité 3).</p>
+</section>
+<section class="encadre remarque" id="bloc-5"><h3>Remarque</h3>
+<p>On rencontre aussi des suites où un terme dépend du précédent <strong>et de \(n\)</strong>, ou des <strong>deux</strong>
+précédents. Aucune connaissance n'est exigée à leur sujet.</p>
+<ul class="">
+<li>
+<p>\(u_0=1\) et \(u_{n+1}=(n+1)\,u_n\) : \(u_n=1\times2\times\dots\times n\) (pour \(n\geqslant1\)), noté \(n!\)
+        (« factorielle \(n\)  » ) ; par exemple \(5!=120\) (voir exercice 61).</p>
+</li>
+<li>
+<p>La suite de Fibonacci : \(F_0=1\), \(F_1=1\) et \(F_{n+2}=F_{n+1}+F_n\) : \(1\), \(1\), \(2\), \(3\), \(5\), \(8\), \(13\), … (voir exercice 65).</p>
+</li></ul>
+</section>
+<section class="encadre methode" id="bloc-6"><h3>Méthode : modéliser une situation par une suite</h3>
+<ol class="">
+<li>
+<p>On définit la suite par une phrase (« \(a_n\) est le nombre de… à l'étape \(n\)  » ) et on calcule les
+        premiers termes.</p>
+</li>
+<li value="2">
+<p>On cherche comment on passe d'une étape à la suivante : c'est la <strong>relation de récurrence</strong>.</p>
+</li>
+<li value="3">
+<p>Si possible, on cherche aussi une <strong>formule explicite</strong>, plus pratique pour calculer un terme lointain.</p>
+</li></ol>
+</section>
+<section class="encadre exemple" id="ex:allumettes"><h3>Exemple 3 : un motif géométrique</h3>
+<p>On forme une bande de triangles avec des allumettes (figure <a href="#fig:allumettes">2</a>). On note \(a_n\) le nombre
+d'allumettes de la figure \(n\) (formée de \(n\) triangles).</p>
+<ul class="">
+<li>
+<p>\(a_1=3\), \(a_2=5\), \(a_3=7\).</p>
+</li>
+<li>
+<p>Pour passer de la figure \(n\) à la figure \(n+1\), on ajoute un triangle avec \(2\) allumettes :
+        \(a_{n+1}=a_n+2\).</p>
+</li>
+<li>
+<p>La figure \(n\) compte \(1\) allumette à gauche puis \(2\) par triangle : \(a_n=2n+1\). Par exemple,
+        \(a_{20}=41\).</p>
+</li></ul>
+<figure id="fig:allumettes" class="figure-source"><img src="figures/cours-03.svg" width="216" alt="Trois figures d’allumettes"><figcaption>Figure 2 : Les figures 1, 2 et 3.</figcaption></figure>
+</section>
+<section class="encadre exemple" id="ex:population"><h3>Exemple 4 : une évolution</h3>
+<p>Une ville compte \(5\,000\) habitants en 2026. Chaque année, sa population augmente de \(2\,\%\), et \(30\) personnes
+de plus s'y installent. On note \(p_n\) le nombre d'habitants en \(2026+n\). Augmenter de \(2\,\%\), c'est multiplier
+par \(1{,}02\), donc
+\[p_0=5\,000\qquad\text{et, pour tout entier naturel } n,\qquad p_{n+1}=1{,}02\,p_n+30.\]
+Ainsi \(p_1=1{,}02\times5\,000+30=5\,130\) et \(p_2=1{,}02\times5\,130+30=5\,262{,}6\).</p>
+</section>
+<section class="encadre methode" id="bloc-7"><h3>Méthode : représenter graphiquement une suite récurrente</h3>
+<p>Pour \(u_{n+1}=f(u_n)\), on trace la courbe de \(f\) et la droite \(\Delta\) d'équation \(y=x\).</p>
+<ol class="">
+<li>
+<p>On place \(u_0\) sur l'axe des abscisses.</p>
+</li>
+<li value="2">
+<p>On monte jusqu'à la courbe : le point a pour ordonnée \(f(u_0)=u_1\).</p>
+</li>
+<li value="3">
+<p>On se déplace horizontalement jusqu'à \(\Delta\) : ce point a pour abscisse \(u_1\), que l'on reporte sur
+        l'axe des abscisses.</p>
+</li>
+<li value="4">
+<p>On recommence à partir de \(u_1\) pour obtenir \(u_2\), etc.</p>
+</li></ol>
+<p>Ci-contre, \(u_0=0\) et \(u_{n+1}=0{,}5\,u_n+2\) : on lit \(u_1=2\), \(u_2=3\), \(u_3=3{,}5\). Les termes
+« montent l'escalier  »  vers le point d'intersection de la courbe et de \(\Delta\) (voir aussi exercice 63).</p>
+<figure id="fig:escalier" class="figure-source"><img src="figures/cours-04.svg" width="224" alt="Construction graphique en escalier"><figcaption>Figure 3 : Construction des premiers termes.</figcaption></figure>
+</section>
+<section class="encadre methode" id="bloc-8"><h3>Méthode : calculer des termes en Python</h3>
+<pre><code>def terme(n):
+    u = 3
+    for k in range(n):
+        u = 2 * u - 1
+    return u
+
+def premiers_termes(n):
+    L = [3]
+    for k in range(n):
+        L.append(2 * L[-1] - 1)
+    return L
+
+print(terme(10))
+print(premiers_termes(4))</code></pre>
+<p>On reprend \(u_0=3\) et \(u_{n+1}=2u_n-1\) (exemple <a href="#ex:recurrence">2</a>).</p>
+<ul class="">
+<li>
+<p><code>terme(n)</code> part de \(u_0\) et applique \(n\) fois la relation de récurrence : elle renvoie \(u_n\).
+        Le programme affiche <code>2049</code>.</p>
+</li>
+<li>
+<p><code>premiers_termes(n)</code> renvoie la <strong>liste</strong> \([u_0, u_1,\dots,u_n]\) : <code>L[-1]</code> est le
+        dernier terme calculé et <code>L.append(\dots)</code> ajoute le suivant en fin de liste. Le programme affiche
+        <code>[3, 5, 9, 17, 33]</code>.</p>
+</li></ul>
+</section>
+<section class="encadre exemple" id="ex:syracuse"><h3>Exemple 5 : une suite définie par un algorithme : Syracuse</h3>
+<pre><code>def syracuse(a):
+    L = [a]
+    while a != 1:
+        if a
+            a = a // 2
+        else:
+            a = 3 * a + 1
+        L.append(a)
+    return L
+
+print(syracuse(6))</code></pre>
+<p>On part d'un entier \(a\geqslant1\). S'il est pair, on le divise par \(2\) ; sinon, on le multiplie par \(3\) et on
+ajoute \(1\). On recommence jusqu'à obtenir \(1\).</p>
+<p><code>syracuse(6)</code> renvoie <code>[6, 3, 10, 5, 16, 8, 4, 2, 1]</code>.</p>
+<p>Personne ne sait démontrer qu'on finit toujours par arriver à \(1\), quel que soit l'entier de départ ! (voir exercice 64)</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:recurrence" aria-labelledby="entrainement-sec:recurrence-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:recurrence-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une définition par récurrence demande un terme initial.</legend>
+      <label><input type="radio" name="entrainement-sec:recurrence-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une définition par récurrence demande un terme initial.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Si \(u_0=3\) et \(u_{n+1}=u_n+3\), combien vaut \(u_2\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:recurrence-2" value="0" required> <span>\(12\)</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-2" value="1" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-2" value="2" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-2" value="3" required> <span>\(6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ajoute 3 deux fois à partir du rang zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une relation \(u_{n+1}=u_n+2\) suffit à déterminer la suite sans terme initial.</legend>
+      <label><input type="radio" name="entrainement-sec:recurrence-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Plusieurs suites suivent la même relation si leurs termes initiaux diffèrent.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si \(u_0=4\) et \(u_{n+1}=u_n+3\), combien vaut \(u_2\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:recurrence-4" value="0" required> <span>\(10\)</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-4" value="1" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-4" value="2" required> <span>\(13\)</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-4" value="3" required> <span>\(-2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ajoute 3 deux fois à partir du rang zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une relation de récurrence permet de passer d’un terme au suivant.</legend>
+      <label><input type="radio" name="entrainement-sec:recurrence-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:recurrence-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une relation de récurrence permet de passer d’un terme au suivant.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-3"><h2 id="sec:variations"><span>3</span> <b>Sens de variation d'une suite</b></h2>
+<section class="encadre definition" id="def:variations"><h3>Définition 6 <span>(sens de variation)</span></h3>
+<p>Soit \((u_n)\) une suite et \(p\) un entier naturel.</p>
+<ul class="">
+<li>
+<p>\((u_n)\) est <strong>croissante</strong> à partir de l'indice \(p\) si, pour tout entier \(n\geqslant p\),
+        \(u_{n+1}\geqslant u_n\) ; <strong>strictement croissante</strong> si \(u_{n+1}&gt;u_n\).</p>
+</li>
+<li>
+<p>\((u_n)\) est <strong>décroissante</strong> à partir de l'indice \(p\) si, pour tout entier \(n\geqslant p\),
+        \(u_{n+1}\leqslant u_n\) ; <strong>strictement décroissante</strong> si \(u_{n+1}&lt;u_n\).</p>
+</li>
+<li>
+<p>\((u_n)\) est <strong>constante</strong> si, pour tout entier naturel \(n\), \(u_{n+1}=u_n\).</p>
+</li></ul>
+<p>Une suite croissante ou décroissante est dite <strong>monotone</strong>. Si \(p=0\), on dit simplement que la suite est
+croissante (ou décroissante).</p>
+</section>
+<section class="encadre exemple" id="ex:monotonie"><h3>Exemple 6 : lire le sens de variation</h3>
+<ul class="">
+<li>
+<p>\(u_n=n^2-4n+5\) (figure <a href="#fig:nuage">1</a>) : \(5\), \(2\), \(1\), \(2\), \(5\), \(10\)… La suite n'est pas
+        monotone, mais elle semble croissante à partir de l'indice \(2\).</p>
+</li>
+<li>
+<p>\(w_n=(-1)^n\) : \(w_0=1\), \(w_1=-1\), \(w_2=1\). On a \(w_1&lt;w_0\) et \(w_2&gt;w_1\) : ce
+        <strong>contre-exemple</strong> suffit pour montrer que la suite n'est ni croissante, ni décroissante.</p>
+</li></ul>
+</section>
+<section class="encadre methode" id="bloc-9"><h3>Méthode : étudier le signe de \(u_{n+1}-u_n\)</h3>
+<p>On calcule \(u_{n+1}-u_n\) et on étudie son signe : s'il est positif pour tout \(n\geqslant p\), la suite est
+croissante à partir de l'indice \(p\) (strictement s'il est strictement positif) ; s'il est négatif, elle est
+décroissante (strictement s'il est strictement négatif). Cette méthode convient à toutes
+les suites, en particulier aux suites définies par récurrence.</p>
+</section>
+<section class="encadre exemple" id="ex:difference"><h3>Exemple 7 : avec la différence</h3>
+<p>La suite \((u_n)\) est définie pour tout entier naturel \(n\) par \(u_n=3n^2-n\).</p>
+</section>
+<section class="encadre preuvet" id="bloc-10"><h3>Rédaction</h3>
+<p><strong>Calculer.</strong> Pour tout entier naturel \(n\),
+\(u_{n+1}-u_n=3(n+1)^2-(n+1)-\big(3n^2-n\big)=3n^2+6n+3-n-1-3n^2+n=6n+2\).</p>
+<p><strong>Signe.</strong> \(n\geqslant0\), donc \(6n+2\geqslant2&gt;0\) : \(u_{n+1}-u_n&gt;0\), c'est-à-dire \(u_{n+1}&gt;u_n\).</p>
+<p><strong>Conclure.</strong> La suite \((u_n)\) est strictement croissante.</p>
+</section>
+<section class="encadre propriete" id="prop:quotient"><h3>Proposition 7 <span>(avec le quotient)</span></h3>
+<p>Soit \((u_n)\) une suite dont tous les termes sont <strong>strictement positifs</strong> à partir de l'indice \(p\).</p>
+<ul class="">
+<li>
+<p>Si \(\dfrac{u_{n+1}}{u_n}\geqslant1\) pour tout entier \(n\geqslant p\), alors \((u_n)\) est croissante à partir
+        de l'indice \(p\).</p>
+</li>
+<li>
+<p>Si \(\dfrac{u_{n+1}}{u_n}\leqslant1\) pour tout entier \(n\geqslant p\), alors \((u_n)\) est décroissante à
+        partir de l'indice \(p\).</p>
+</li></ul>
+<p>Avec des inégalités strictes (\(&gt;1\) ou \(&lt;1\)), la suite est strictement croissante ou strictement décroissante.</p>
+</section>
+<section class="encadre preuvet" id="bloc-11"><h3>Preuve</h3>
+<p>Pour \(n\geqslant p\), on a \(u_n&gt;0\) et \(u_{n+1}-u_n=u_n\left(\dfrac{u_{n+1}}{u_n}-1\right)\) : c'est le produit
+d'un nombre strictement positif par \(\dfrac{u_{n+1}}{u_n}-1\). Si le quotient est supérieur ou égal à \(1\), ce
+produit est positif, donc \(u_{n+1}\geqslant u_n\). S'il est inférieur ou égal à \(1\), ce produit est négatif, donc
+\(u_{n+1}\leqslant u_n\). Avec des inégalités strictes, le produit est strictement positif ou strictement négatif.</p>
+</section>
+<section class="encadre exemple" id="ex:quotient"><h3>Exemple 8 : avec le quotient</h3>
+<p>Pour tout entier \(n\geqslant1\), \(u_n=\dfrac{2^n}{n}\). Tous les termes sont strictement positifs, et
+\[\frac{u_{n+1}}{u_n}=\frac{2^{n+1}}{n+1}\times\frac{n}{2^n}=\frac{2n}{n+1}.\]
+Or \(2n-(n+1)=n-1\geqslant0\) (car \(n\geqslant1\)), donc \(\dfrac{u_{n+1}}{u_n}\geqslant1\) : la suite \((u_n)\) est
+croissante à partir de l'indice \(1\). De plus, \(n-1&gt;0\) dès que \(n\geqslant2\) : elle est strictement croissante à
+partir de l'indice \(2\) (mais \(u_1=u_2=2\)). Le quotient est bien adapté aux puissances et aux produits.</p>
+</section>
+<section class="encadre attention" id="bloc-12"><h3>Attention : le signe des termes</h3>
+<p>La proposition <a href="#prop:quotient">7</a> n'est valable que si les termes sont <strong>strictement positifs</strong> : il faut
+toujours le vérifier (et le dire) avant de comparer le quotient à \(1\).</p>
+</section>
+<section class="encadre propriete" id="prop:fonction"><h3>Proposition 8 <span>(avec une fonction)</span></h3>
+<p>Soit \(f\) une fonction définie sur \(\Intfo{p}{+\infty}\) et \((u_n)\) la suite définie par \(u_n=f(n)\) pour tout
+entier \(n\geqslant p\).</p>
+<ul class="">
+<li>
+<p>Si \(f\) est croissante sur \(\Intfo{p}{+\infty}\), alors \((u_n)\) est croissante à partir de l'indice \(p\).</p>
+</li>
+<li>
+<p>Si \(f\) est décroissante sur \(\Intfo{p}{+\infty}\), alors \((u_n)\) est décroissante à partir de l'indice
+        \(p\).</p>
+</li></ul>
+<p>Si \(f\) est strictement croissante (ou strictement décroissante), la suite l'est aussi.</p>
+</section>
+<section class="encadre preuvet" id="bloc-13"><h3>Preuve</h3>
+<p>Soit \(n\geqslant p\). Les nombres \(n\) et \(n+1\) sont dans \(\Intfo{p}{+\infty}\) et \(n\leqslant n+1\). Si \(f\) est
+croissante, \(f(n)\leqslant f(n+1)\), c'est-à-dire \(u_n\leqslant u_{n+1}\). Si \(f\) est décroissante,
+\(f(n)\geqslant f(n+1)\), c'est-à-dire \(u_n\geqslant u_{n+1}\). Comme \(n&lt;n+1\), les inégalités sont strictes si \(f\)
+est strictement monotone.</p>
+</section>
+<section class="encadre exemple" id="ex:fonction"><h3>Exemple 9 : avec une fonction et la dérivée</h3>
+<p>Pour tout entier \(n\geqslant1\), \(u_n=n+\dfrac1n\). On a \(u_n=f(n)\) avec \(f(x)=x+\dfrac1x\) sur \(\Intfo{1}{+\infty}\).
+D'après le chapitre 3, \(f&#x27;(x)=1-\dfrac{1}{x^2}=\dfrac{x^2-1}{x^2}\), positive sur \(\Intfo{1}{+\infty}\) car
+\(x^2\geqslant1\) ; donc \(f\) y est croissante (chapitre 5). D'après la proposition <a href="#prop:fonction">8</a>, la suite
+\((u_n)\) est croissante à partir de l'indice \(1\). Comme \(f&#x27;(1)=0\), la remarque du chapitre 5 sur la stricte
+monotonie ne s'applique pas sur \(\Intfo{1}{+\infty}\) ; la différence \(u_{n+1}-u_n=1-\dfrac{1}{n(n+1)}&gt;0\) montre que
+la suite est même strictement croissante.</p>
+</section>
+<section class="encadre attention" id="bloc-14"><h3>Attention : pas avec une relation de récurrence</h3>
+<p>La proposition <a href="#prop:fonction">8</a> concerne les formules explicites \(u_n=f(n)\), <strong>pas</strong> les relations de
+récurrence \(u_{n+1}=f(u_n)\). Avec \(f(x)=0{,}5x+2\), fonction croissante :</p>
+<ul class="">
+<li>
+<p>si \(u_0=0\), on obtient \(0\) ; \(2\) ; \(3\) ; \(3{,}5\)… (la suite semble croissante) ;</p>
+</li>
+<li>
+<p>si \(u_0=6\), on obtient \(6\) ; \(5\) ; \(4{,}5\) ; \(4{,}25\)… (la suite semble décroissante).</p>
+</li></ul>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:variations" aria-labelledby="entrainement-sec:variations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:variations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si \(u_{n+1}-u_n\ge0\) pour chaque rang, la suite est croissante.</legend>
+      <label><input type="radio" name="entrainement-sec:variations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Si \(u_{n+1}-u_n\ge0\) pour chaque rang, la suite est croissante.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Pour \(u_n=5-3n\), quel est le sens de variation ?</legend>
+      <label><input type="radio" name="entrainement-sec:variations-2" value="0" required> <span>Cela dépend du rang.</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-2" value="1" required> <span>Strictement décroissante.</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-2" value="2" required> <span>Strictement croissante.</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-2" value="3" required> <span>Constante.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La différence entre deux termes successifs vaut \(-3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une suite croissante a forcément tous ses termes positifs.</legend>
+      <label><input type="radio" name="entrainement-sec:variations-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La croissance indique l’ordre des termes successifs, même s’ils sont négatifs.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Pour \(u_n=5-4n\), quel est le sens de variation ?</legend>
+      <label><input type="radio" name="entrainement-sec:variations-4" value="0" required> <span>Strictement croissante.</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-4" value="1" required> <span>Constante.</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-4" value="2" required> <span>Cela dépend du rang.</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-4" value="3" required> <span>Strictement décroissante.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La différence entre deux termes successifs vaut \(-4\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une suite constante est à la fois croissante et décroissante au sens large.</legend>
+      <label><input type="radio" name="entrainement-sec:variations-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:variations-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une suite constante est à la fois croissante et décroissante au sens large.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-4"><h2 id="sec:limite"><span>4</span> <b>Notion de limite</b></h2>
+<p>Que deviennent les termes \(u_n\) quand \(n\) devient très grand ? On répond ici de façon intuitive, sur des exemples,
+avec des calculs, des tableaux de valeurs et des graphiques.</p>
+<section class="encadre definition" id="def:limite"><h3>Définition 9 <span>(limite d'une suite, approche intuitive)</span></h3>
+<ul class="">
+<li>
+<p>La suite \((u_n)\) a pour <strong>limite</strong> le réel \(\ell\) si les termes \(u_n\) deviennent aussi proches que
+        l'on veut de \(\ell\) dès que \(n\) est assez grand. On dit que \((u_n)\) <strong>tend vers</strong> \(\ell\), et on note
+        \(\displaystyle\lim_{n\to+\infty}u_n=\ell\).</p>
+</li>
+<li>
+<p>La suite \((u_n)\) a pour limite \(+\infty\) si les termes \(u_n\) deviennent aussi grands que l'on veut dès que
+        \(n\) est assez grand (ils finissent par dépasser \(1\,000\), \(10^6\), n'importe quel nombre). On note
+        \(\displaystyle\lim_{n\to+\infty}u_n=+\infty\). On définit de même une limite égale à \(-\infty\).</p>
+</li>
+<li>
+<p>Une suite peut n'avoir <strong>aucune</strong> limite.</p>
+</li></ul>
+</section>
+<section class="encadre exemple" id="ex:limites"><h3>Exemple 10 : trois comportements</h3>
+<figure class="figure-source"><img src="figures/cours-05.svg" width="165" alt="Suite qui tend vers zéro"></figure>
+<p>\(u_n=\dfrac1n\) : limite \(0\).</p>
+<figure class="figure-source"><img src="figures/cours-06.svg" width="174" alt="Suite qui tend vers plus l’infini"></figure>
+<p>\(v_n=\dfrac{n^2}{4}\) : limite \(+\infty\).</p>
+<figure class="figure-source"><img src="figures/cours-07.svg" width="179" alt="Suite qui alterne entre −1 et 1"></figure>
+<p>\(w_n=(-1)^n\) : pas de limite.</p>
+<ul class="">
+<li>
+<p>\(u_{100}=0{,}01\), \(u_{10\,000}=0{,}000\,1\) : les termes se rapprochent de \(0\) autant qu'on veut.</p>
+</li>
+<li>
+<p>\(v_{100}=2\,500\), \(v_{10\,000}=25\,000\,000\) : les termes dépassent n'importe quel nombre.</p>
+</li>
+<li>
+<p>\(w_n\) vaut alternativement \(1\) et \(-1\) : les termes ne se rapprochent d'aucun nombre.</p>
+</li></ul>
+</section>
+<section class="encadre methode" id="bloc-15"><h3>Méthode : conjecturer une limite</h3>
+<p>On calcule des termes d'indices de plus en plus grands (calculatrice, tableur, Python) ou on observe le nuage de
+points (ou l'escalier, figure <a href="#fig:escalier">3</a>). Par exemple, avec \(u_0=0\) et \(u_{n+1}=0{,}5\,u_n+2\), on
+trouve \(u_{10}\approx3{,}996\) et \(u_{20}\approx3{,}999\,996\) : on conjecture que \(\displaystyle\lim_{n\to+\infty}u_n=4\).
+Ce n'est qu'une <strong>conjecture</strong> : en 1re, on ne démontre pas les limites (voir activité 4 et exercice 32).</p>
+</section>
+<section class="encadre attention" id="bloc-16"><h3>Attention : croissante ne veut pas dire limite \(+\infty\)</h3>
+<p>La suite définie par \(u_0=0\) et \(u_{n+1}=0{,}5\,u_n+2\) semble croissante, mais ses termes restent inférieurs à
+\(4\) : sa limite semble être \(4\), pas \(+\infty\).</p>
+</section>
+<section class="encadre methode" id="bloc-17"><h3>Méthode : algorithme de seuil en Python</h3>
+<pre><code>p = 5000
+n = 0
+while p &lt;= 6000:
+    p = 1.02 * p + 30
+    n = n + 1
+print(n, 2026 + n)</code></pre>
+<p>On reprend la population de l'exemple <a href="#ex:population">4</a>. En quelle année dépassera-t-elle \(6\,000\)
+habitants ?</p>
+<p>Tant que <code>p</code> ne dépasse pas \(6\,000\), on calcule le terme suivant et on augmente <code>n</code> de \(1\).
+Le programme affiche <code>8 2034</code> : la population dépasse \(6\,000\) habitants pour la première fois en 2034 (voir exercice 33).
+En remplaçant \(6\,000\) par \(10^6\) ou \(10^9\), on obtient aussi une réponse : on conjecture que
+\(\displaystyle\lim_{n\to+\infty}p_n=+\infty\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:limite" aria-labelledby="entrainement-sec:limite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:limite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une suite peut converger vers une valeur qu’aucun terme n’atteint.</legend>
+      <label><input type="radio" name="entrainement-sec:limite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une suite peut converger vers une valeur qu’aucun terme n’atteint.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quelle est la limite de \(u_n=3+\frac1{n+1}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:limite-2" value="0" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-2" value="1" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-2" value="2" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-2" value="3" required> <span>\(+\infty\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le terme \(1/(n+1)\) tend vers zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Toute suite possède une limite réelle.</legend>
+      <label><input type="radio" name="entrainement-sec:limite-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une suite peut ne pas avoir de limite, ou tendre vers l’infini.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quelle est la limite de \(u_n=4+\frac1{n+1}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:limite-4" value="0" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-4" value="1" required> <span>\(+\infty\)</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-4" value="2" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-4" value="3" required> <span>\(5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le terme \(1/(n+1)\) tend vers zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une suite qui tend vers \(+\infty\) dépasse finalement toute valeur fixée.</legend>
+      <label><input type="radio" name="entrainement-sec:limite-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:limite-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une suite qui tend vers \(+\infty\) dépasse finalement toute valeur fixée.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-5"><h2 id="memo"><span>5</span> <b>Mémo</b></h2>
+<div class="grille-memo"><section class="encadre vert" id="bloc-18"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li>
+<p>Explicite : \(u_n=f(n)\), on calcule directement.</p>
+</li>
+<li>
+<p>Récurrence : \(u_0\) et \(u_{n+1}=f(u_n)\), on calcule de proche en proche.</p>
+</li>
+<li>
+<p>Nuage de points \((n\pv u_n)\), sur la courbe de \(f\) si \(u_n=f(n)\).</p>
+</li>
+<li>
+<p>Variations : signe de \(u_{n+1}-u_n\) ; ou \(\dfrac{u_{n+1}}{u_n}\) comparé à \(1\) (termes \(&gt;0\)) ; ou \(f\) si
+        \(u_n=f(n)\).</p>
+</li>
+<li>
+<p>Limite : on la conjecture avec des termes de grand indice.</p>
+</li></ul>
+</section>
+<section class="encadre " id="bloc-19"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li>
+<p><strong>Confondre \(u_{n+1}\) et \(u_n+1\).</strong></p>
+</li>
+<li>
+<p><strong>Oublier les parenthèses</strong> quand on remplace \(n\) par \(n+1\).</p>
+</li>
+<li>
+<p><strong>Comparer le quotient à \(1\)</strong> sans vérifier que les termes sont positifs.</p>
+</li>
+<li>
+<p><strong>Utiliser \(f\) croissante</strong> avec une relation \(u_{n+1}=f(u_n)\).</p>
+</li>
+<li>
+<p><strong>Croire qu'une suite croissante</strong> tend forcément vers \(+\infty\).</p>
+</li></ul>
+</section></div>
+</section></div>
+</div>
+<footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body>
+</html>

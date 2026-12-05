@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suites · Cours</title>
+<link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="chapitre.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Intff": ["[#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intoo": ["]#1\\,;\\,#2[", 2], "R": "\\mathbb{R}", "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "e": "\\mathrm{e}", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "ijk": "(\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "oijk": "(O\\,;\\,\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "coordp": ["\\,(#1\\,;\\,#2\\,;\\,#3)", 3], "Pc": "\\mathscr{P}", "repar": ["\\left\\{\\begin{aligned}x&=#1\\\\y&=#2\\\\z&=#3\\end{aligned}\\right.", 3], "limn": "\\lim\\limits_{n\\to+\\infty}", "suiten": ["(#1_n)", 1], "FI": "\\text{F.\\,I.}", "np": ["#1", 1], "intff": ["[#1\\,;\\,#2]", 2], "intfo": ["[#1\\,;\\,#2[", 2], "intof": ["]#1\\,;\\,#2]", 2], "intoo": ["]#1\\,;\\,#2[", 2]}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script></head>
+<body><main id="haut">
+<header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 4 · <strong>Cours</strong></p><h1>Suites</h1></div><img src="figures-cours/figure-00.svg" alt="Illustration du chapitre"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%204%20-%20Suites%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_suites.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header><div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li class=""><a href="#partie-1"><span class="sommaire-numero">1</span><span>Limite finie ou infinie d&#x27;une suite</span></a></li><li class=""><a href="#partie-2"><span class="sommaire-numero">2</span><span>Opérations sur les limites</span></a></li><li class=""><a href="#partie-3"><span class="sommaire-numero">3</span><span>Autres théorèmes sur les limites</span></a></li><li class=""><a href="#partie-4"><span class="sommaire-numero">4</span><span>Suites bornées, suites monotones</span></a></li><li class=""><a href="#partie-5"><span class="sommaire-numero">5</span><span>Mémo</span></a></li></ol></details></nav><div class="contenu-chapitre">
+<section class="encadre histoire"><h3>Note historique <span>(«  aussi peu que l&#x27;on voudra  »)</span></h3>
+<figure><img class="portrait" src="Cauchy.png" alt="Augustin-Louis Cauchy"><figcaption>Augustin-Louis Cauchy (1789–1857)</figcaption></figure>
+<p>Depuis les paradoxes de Zénon (Achille ne rattraperait jamais la tortue), l&#x27;infini intrigue les
+mathématiciens. Newton et Leibniz calculent avec des quantités «  infiniment petites  » sans
+pouvoir dire ce qu&#x27;elles sont. En 1821, dans son <em>Cours d&#x27;analyse</em> de l&#x27;École polytechnique,
+<strong>Augustin-Louis Cauchy</strong> donne la première définition précise d&#x27;une <strong>limite</strong> : une
+variable a pour limite une valeur fixe lorsqu&#x27;elle s&#x27;en approche «  de manière à finir par en différer
+aussi peu que l&#x27;on voudra  ». Weierstrass traduit ensuite cette idée en inégalités, sous la forme
+que nous utilisons dans ce chapitre.</p>
+<p>   Source : Wikipédia, article «  Augustin Louis Cauchy  ».</p>
+</section>
+<section id="objectifs" class="encadre vert objectifs-derivation"><h3>Objectifs du chapitre</h3>
+<ul>
+<li>
+<p>Utiliser la définition de la limite d&#x27;une suite ; déterminer un seuil avec un algorithme.</p>
+</li>
+<li>
+<p>Calculer une limite par opérations ; lever une forme indéterminée.</p>
+</li>
+<li>
+<p>Utiliser les théorèmes de comparaison et le théorème des gendarmes.</p>
+</li>
+</ul>
+<ul>
+<li>
+<p>Connaître la limite de la suite \((q^n)\) selon la valeur de \(q\).</p>
+</li>
+<li>
+<p>Démontrer qu&#x27;une suite est majorée, minorée ou bornée.</p>
+</li>
+<li>
+<p>Utiliser le théorème de convergence monotone.</p>
+</li>
+</ul>
+</section>
+<section class="partie partie-1 " aria-labelledby="partie-1"><h2 id="partie-1"><span>1</span> Limite finie ou infinie d&#x27;une suite</h2>
+<p>Dans tout le chapitre, \(\suiten{u}\) désigne une suite de nombres réels définie sur \(\N\) (ou à partir
+d&#x27;un certain rang). On s&#x27;intéresse au comportement des termes \(u_n\) quand \(n\) devient très grand.</p>
+<h3 class="sous-partie">Suites convergentes</h3>
+<section class="encadre definition"><h3>Définition 1 <span>(suite convergente)</span></h3>
+<p>Soit \(\ell\) un réel. La suite \(\suiten{u}\) <strong>converge vers \(\ell\)</strong> si tout intervalle ouvert contenant \(\ell\)
+contient tous les termes de la suite à partir d&#x27;un certain rang. On écrit \(\limn u_n=\ell\).</p>
+</section>
+<figure><img src="figures-cours/figure-01.svg" alt="Figure du document source"></figure>
+<p><p class="legende"><strong>Figure 1.</strong> À partir d&#x27;un certain rang, tous les termes sont dans \(\intoo{\ell-a}{\ell+a}\) : ils
+«  s&#x27;accumulent  » autour de \(\ell\). Seul un nombre fini de termes reste à l&#x27;extérieur.</p></p>
+<section class="encadre proposition" id="prop:centre"><h3>Proposition 2 <span>(intervalles centrés)</span></h3>
+<p>La suite \(\suiten{u}\) converge vers \(\ell\) si et seulement si, pour tout réel \(a&gt;0\), il existe un entier \(N\)
+tel que, pour tout entier \(n\geqslant N\), \(|u_n-\ell|&lt;a\), c&#x27;est-à-dire \(u_n\in\intoo{\ell-a}{\ell+a}\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Pour \(a&gt;0\), l&#x27;inégalité \(|u_n-\ell|&lt;a\) équivaut à \(\ell-a&lt;u_n&lt;\ell+a\).</p>
+<p>Si \(\suiten{u}\) converge vers \(\ell\) : pour tout \(a&gt;0\), \(\intoo{\ell-a}{\ell+a}\) est un intervalle ouvert contenant
+\(\ell\), il contient donc tous les termes à partir d&#x27;un certain rang.</p>
+<p>Réciproquement, soit \(I\) un intervalle ouvert contenant \(\ell\). Il existe un réel \(a&gt;0\) tel que
+\(\intoo{\ell-a}{\ell+a}\subset I\) (par exemple, si \(I=\intoo{\alpha}{\beta}\), on prend pour \(a\) le plus petit des
+nombres \(\ell-\alpha\) et \(\beta-\ell\), qui sont strictement positifs ; si \(I\) n&#x27;est pas borné d&#x27;un côté, on
+ne tient compte que de l&#x27;autre). À partir d&#x27;un certain rang, tous les termes sont dans
+\(\intoo{\ell-a}{\ell+a}\), donc dans \(I\).</p>
+</section>
+<section class="encadre proposition" id="prop:unicite"><h3>Proposition 3 <span>(unicité de la limite)</span></h3>
+<p>Si une suite converge, sa limite est unique.</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Supposons que \(\suiten{u}\) converge vers \(\ell\) et vers \(\ell&#x27;\), avec \(\ell&lt;\ell&#x27;\). Posons \(a=\dfrac{\ell&#x27;-\ell}{2}&gt;0\) :
+les intervalles \(\intoo{\ell-a}{\ell+a}\) et \(\intoo{\ell&#x27;-a}{\ell&#x27;+a}\) n&#x27;ont aucun point commun, car \(\ell+a=\ell&#x27;-a\).
+D&#x27;après la proposition <a href="#prop:centre">2</a>, il existe un rang \(N\) à partir duquel \(u_n\in\intoo{\ell-a}{\ell+a}\)
+et un rang \(N&#x27;\) à partir duquel \(u_n\in\intoo{\ell&#x27;-a}{\ell&#x27;+a}\). Pour \(n\) supérieur à \(N\) et à \(N&#x27;\), \(u_n\)
+serait dans les deux intervalles : c&#x27;est impossible. Donc \(\ell=\ell&#x27;\).</p>
+</section>
+<h3 class="sous-partie">Limite infinie, suites divergentes</h3>
+<section class="encadre definition"><h3>Définition 4 <span>(limite infinie)</span></h3>
+<ul>
+<li>
+<p>La suite \(\suiten{u}\) <strong>a pour limite \(+\infty\)</strong> si, pour tout réel \(A\), l&#x27;intervalle
+        \(\intoo{A}{+\infty}\) contient tous les termes de la suite à partir d&#x27;un certain rang.
+        On écrit \(\limn u_n=+\infty\).</p>
+</li>
+<li>
+<p>La suite \(\suiten{u}\) <strong>a pour limite \(-\infty\)</strong> si, pour tout réel \(A\), l&#x27;intervalle
+        \(\intoo{-\infty}{A}\) contient tous les termes de la suite à partir d&#x27;un certain rang.
+        On écrit \(\limn u_n=-\infty\).</p>
+</li>
+</ul>
+</section>
+<figure><img src="figures-cours/figure-02.svg" alt="Figure du document source"></figure>
+<p><p class="legende"><strong>Figure 2.</strong> Quel que soit le réel \(A\), tous les termes finissent par dépasser \(A\).</p></p>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Une suite qui a pour limite \(+\infty\) prend des valeurs aussi grandes que l&#x27;on veut, mais une suite qui
+prend des valeurs aussi grandes que l&#x27;on veut n&#x27;a pas forcément pour limite \(+\infty\) : les termes de la
+suite définie par \(u_n=n\) pour \(n\) pair et \(u_n=0\) pour \(n\) impair ne restent jamais au-dessus de \(1\).</p>
+</section>
+<section class="encadre definition"><h3>Définition 5 <span>(suite divergente)</span></h3>
+<p>Une suite est <strong>divergente</strong> lorsqu&#x27;elle ne converge pas. Une suite divergente peut avoir pour limite
+\(+\infty\) ou \(-\infty\), ou bien n&#x27;avoir aucune limite, comme la suite de terme général \((-1)^n\).</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Si \(\suiten{u}\) a une limite (finie ou infinie), la suite \((u_{n+1})\) a la même limite : à partir d&#x27;un rang
+\(N\), on a aussi \(n+1\geqslant N\). De même, la limite d&#x27;une suite ne dépend pas de ses premiers termes.</p>
+</section>
+<h3 class="sous-partie">Suites de référence</h3>
+<section class="encadre proposition" id="prop:reference"><h3>Proposition 6 <span>(suites de référence)</span></h3>
+<p>Soit \(p\) un entier naturel non nul.</p>
+<ol>
+<li>
+<p>Les suites de terme général \(\dfrac{1}{n}\), \(\dfrac{1}{n^2}\), …, \(\dfrac{1}{n^p}\) et
+        \(\dfrac{1}{\sqrt{n}}\) (pour \(n\geqslant 1\)) convergent vers \(0\).</p>
+</li>
+<li>
+<p>Les suites de terme général \(n\), \(n^2\), …, \(n^p\) et \(\sqrt{n}\) ont pour limite \(+\infty\).</p>
+</li>
+<li>
+<p>Une suite constante égale à \(c\) converge vers \(c\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(2) Soit \(A\) un réel et \(N\) un entier naturel non nul strictement supérieur à \(|A|\). Pour tout entier
+\(n\geqslant N\), on a \(n^p\geqslant n\) (car \(n\geqslant 1\)) donc \(n^p\geqslant n\geqslant N&gt;|A|\geqslant A\) :
+tous les termes \(n^p\) sont dans \(\intoo{A}{+\infty}\) à partir du rang \(N\). Donc \(\limn n^p=+\infty\).</p>
+<p>Pour \(\sqrt{n}\), on prend \(N\) entier strictement supérieur à \(A^2\) : si \(n\geqslant N\), alors \(n&gt;A^2\),
+donc \(\sqrt{n}&gt;\sqrt{A^2}=|A|\geqslant A\) (la fonction racine carrée est strictement croissante).</p>
+<p>(1) Soit \(a&gt;0\) et \(N\) un entier non nul strictement supérieur à \(\dfrac{1}{a}\). Pour tout entier
+\(n\geqslant N\), on a \(n^p\geqslant n\geqslant N&gt;\dfrac{1}{a}&gt;0\), donc, la fonction inverse étant
+décroissante sur \(\intoo{0}{+\infty}\), \(0&lt;\dfrac{1}{n^p}&lt;a\). Ainsi \(\left|\dfrac{1}{n^p}-0\right|&lt;a\) à partir
+du rang \(N\) et, d&#x27;après la proposition <a href="#prop:centre">2</a>, \(\limn\dfrac{1}{n^p}=0\).</p>
+<p>Pour \(\dfrac{1}{\sqrt{n}}\), on prend \(N\) entier strictement supérieur à \(\dfrac{1}{a^2}\) : si \(n\geqslant N\),
+alors \(\sqrt{n}&gt;\dfrac{1}{a}\), donc \(0&lt;\dfrac{1}{\sqrt{n}}&lt;a\).</p>
+<p>(3) Tout intervalle ouvert contenant \(c\) contient tous les termes de la suite, dès le rang \(0\).</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(utiliser la définition d&#x27;une limite infinie)</span></h3>
+<p>Pour montrer que \(\limn u_n=+\infty\), on fixe un réel \(A\) quelconque et on cherche un rang \(N\) à partir
+duquel \(u_n&gt;A\) : cela revient souvent à résoudre l&#x27;inéquation \(u_n&gt;A\).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 1 <span>(la suite des cubes)</span></h3>
+<p>Soit \(\suiten{v}\) la suite définie sur \(\N\) par \(v_n=n^3\). À partir de quel rang a-t-on \(v_n&gt;\np{1000}\) ?
+Montrer, à l&#x27;aide de la définition, que \(\suiten{v}\) a pour limite \(+\infty\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>Seuil</strong> ·  La fonction cube est strictement croissante, donc \(n^3&gt;\np{1000}\) équivaut à
+\(n&gt;\sqrt[3]{\np{1000}}=10\). C&#x27;est donc à partir du rang \(11\) que \(v_n&gt;\np{1000}\).</p>
+<p><strong>Limite</strong> ·  Soit \(A\) un réel. Si \(A&lt;0\), tous les termes conviennent, car \(n^3\geqslant 0&gt;A\).
+Si \(A\geqslant 0\), \(n^3&gt;A\) équivaut à \(n&gt;\sqrt[3]{A}\) ; en notant \(N\) le plus petit entier strictement
+supérieur à \(\sqrt[3]{A}\), on a \(v_n&gt;A\) pour tout \(n\geqslant N\). Donc \(\limn v_n=+\infty\).</p>
+</section>
+<h3 class="sous-partie">Algorithme de seuil</h3>
+<p>Lorsqu&#x27;une suite a pour limite \(+\infty\), pour tout réel \(A\) il existe un rang à partir duquel \(u_n&gt;A\).
+Si de plus la suite est croissante, le premier terme qui dépasse \(A\) donne ce rang. Un algorithme permet de
+le trouver en calculant les termes un par un.</p>
+<section class="encadre methode"><h3>Méthode <span>(déterminer un seuil avec une boucle «  tant que  »)</span></h3>
+<p>On initialise \(u\) au premier terme et \(n\) à son indice. Tant que \(u\leqslant A\), on calcule le terme
+suivant et on augmente \(n\) de \(1\). À la sortie de la boucle, \(n\) est le plus petit indice tel que \(u_n&gt;A\).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 2 <span>(un seuil pour une suite récurrente)</span></h3>
+<p>On considère la suite \(\suiten{u}\) définie par \(u_0=1\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=u_n+n+1\). Cette suite est croissante (car \(u_{n+1}-u_n=n+1&gt;0\)) et a pour limite \(+\infty\).
+La fonction Python ci-contre renvoie le plus petit entier \(n\) tel que \(u_n&gt;A\).</p>
+<p>Avec \(A=200\), elle renvoie \(20\) ; avec \(A=\np{5000}\), elle renvoie \(100\).</p>
+<pre><code>def seuil(A):
+    u = 1
+    n = 0
+    while u &lt;= A:
+        u = u + n + 1
+        n = n + 1
+    return n</code></pre>
+</section>
+<section class="encadre attention"><h3>Attention</h3>
+<p>l&#x27;ordre des instructions
+Dans la boucle, on calcule \(u_{n+1}\) à partir de \(u_n\) <em>avant</em> d&#x27;augmenter \(n\) : la formule utilise
+l&#x27;ancienne valeur de \(n\). Inverser les deux lignes donnerait une autre suite.</p>
+</section>
+</section>
+<section class="partie partie-2 " aria-labelledby="partie-2"><h2 id="partie-2"><span>2</span> Opérations sur les limites</h2>
+<p>On considère deux suites \(\suiten{u}\) et \(\suiten{v}\) dont on connaît les limites. On veut en déduire, sans
+revenir à la définition, les limites de \((u_n+v_n)\), \((u_n\times v_n)\) et
+\(\left(\dfrac{u_n}{v_n}\right)\). Dans les tableaux, \(\ell\) et \(\ell&#x27;\) sont des réels et F. I. signifie
+«  forme indéterminée  » : on ne peut pas conclure directement.
+Lorsque \(\infty\) n&#x27;est pas signé, on obtient \(+\infty\) ou \(-\infty\) par la <strong>règle des signes</strong>.</p>
+<h3 class="sous-partie">Limite d&#x27;une somme</h3>
+<section class="encadre proposition" id="prop:somme"><h3>Proposition 7 <span>(limite d&#x27;une somme)</span></h3>
+<div class="tableau"><table><tr><td>Si \(\suiten{u}\) a pour limite</td><td>\(\ell\)</td><td>\(\ell\)</td><td>\(\ell\)</td><td>\(+\infty\)</td><td>\(-\infty\)</td><td>\(+\infty\)</td></tr><tr><td>Si \(\suiten{v}\) a pour limite</td><td>\(\ell&#x27;\)</td><td>\(+\infty\)</td><td>\(-\infty\)</td><td>\(+\infty\)</td><td>\(-\infty\)</td><td>\(-\infty\)</td></tr><tr><td>alors \((u_n+v_n)\) a pour limite</td><td>\(\ell+\ell&#x27;\)</td><td>\(+\infty\)</td><td>\(-\infty\)</td><td>\(+\infty\)</td><td>\(-\infty\)</td><td><span class="fi">F. I.</span></td></tr></table></div>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p><strong>Cas \(\ell+\ell&#x27;\).</strong> Soit \(a&gt;0\). D&#x27;après la proposition <a href="#prop:centre">2</a>, il existe un rang \(N_1\) à partir
+duquel \(|u_n-\ell|&lt;\dfrac{a}{2}\) et un rang \(N_2\) à partir duquel \(|v_n-\ell&#x27;|&lt;\dfrac{a}{2}\). Pour \(n\) supérieur à
+\(N_1\) et à \(N_2\), d&#x27;après l&#x27;inégalité triangulaire,
+\[ |(u_n+v_n)-(\ell+\ell&#x27;)|=|(u_n-\ell)+(v_n-\ell&#x27;)|\leqslant|u_n-\ell|+|v_n-\ell&#x27;|&lt;\frac{a}{2}+\frac{a}{2}=a. \]
+Donc \(\limn(u_n+v_n)=\ell+\ell&#x27;\).</p>
+<p><strong>Cas \(\ell+\infty\) et \(+\infty+\infty\).</strong> Dans les deux cas, il existe un réel \(m\) et un rang \(N_1\) à
+partir duquel \(u_n&gt;m\) : si \(\limn u_n=\ell\), on prend \(m=\ell-1\) (proposition <a href="#prop:centre">2</a> avec \(a=1\)) ; si
+\(\limn u_n=+\infty\), on prend \(m=0\). Soit \(A\) un réel. Comme \(\limn v_n=+\infty\), il existe un rang \(N_2\) à
+partir duquel \(v_n&gt;A-m\). Pour \(n\) supérieur à \(N_1\) et à \(N_2\), \(u_n+v_n&gt;m+(A-m)=A\).
+Donc \(\limn(u_n+v_n)=+\infty\).</p>
+<p><strong>Cas avec \(-\infty\).</strong> On applique ce qui précède aux suites \((-u_n)\) et \((-v_n)\), en remarquant que
+\(\limn u_n=-\infty\) équivaut à \(\limn(-u_n)=+\infty\) (car \(u_n&lt;-A\) équivaut à \(-u_n&gt;A\)).</p>
+<p><strong>Forme indéterminée.</strong> Avec \(u_n=n\), on a \(\limn(u_n+v_n)=0\) si \(v_n=-n\), \(+\infty\) si \(v_n=-\sqrt{n}\)
+et \(-\infty\) si \(v_n=-n^2\) (voir l&#x27;exemple <a href="#ex:fi">6</a>) : on ne peut pas conclure en général.</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 3 <span>(sommes)</span></h3>
+<p>\(\limn n^2=+\infty\) et \(\limn 5=5\), donc \(\limn (n^2+5)=+\infty\).
+De même, \(\limn n^3=+\infty\) et \(\limn n=+\infty\), donc \(\limn(n^3+n)=+\infty\).</p>
+</section>
+<h3 class="sous-partie">Limite d&#x27;un produit</h3>
+<section class="encadre proposition" id="prop:produit"><h3>Proposition 8 <span>(limite d&#x27;un produit)</span></h3>
+<div class="tableau"><table><tr><td>Si \(\suiten{u}\) a pour limite</td><td>\(\ell\)</td><td>\(\ell\neq 0\)</td><td>\(0\)</td><td>\(\infty\)</td></tr><tr><td>Si \(\suiten{v}\) a pour limite</td><td>\(\ell&#x27;\)</td><td>\(\infty\)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr><tr><td>alors \((u_n\times v_n)\) a pour limite</td><td>\(\ell\times \ell&#x27;\)</td><td>\(\infty\)</td><td><span class="fi">F. I.</span></td><td>\(\infty\)</td></tr></table></div>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>On démontre le cas où \(\suiten{u}\) a une limite \(\ell&gt;0\) ou \(+\infty\) et \(\limn v_n=+\infty\) ; les autres cas
+infinis s&#x27;en déduisent avec la règle des signes, en remplaçant \(u_n\) par \(-u_n\) ou \(v_n\) par \(-v_n\).
+Le cas \(\ell\times \ell&#x27;\) est admis.</p>
+<p>Il existe un réel \(m&gt;0\) et un rang \(N_1\) à partir duquel \(u_n&gt;m\) : on prend \(m=\dfrac{\ell}{2}\) si
+\(\limn u_n=\ell&gt;0\) (proposition <a href="#prop:centre">2</a> avec \(a=\dfrac{\ell}{2}\)), et \(m=1\) si \(\limn u_n=+\infty\).
+Soit \(A\) un réel strictement positif. Il existe un rang \(N_2\) à partir duquel \(v_n&gt;\dfrac{A}{m}\). Pour \(n\)
+supérieur à \(N_1\) et à \(N_2\), \(u_n\) et \(v_n\) sont positifs, donc \(u_nv_n&gt;m\times\dfrac{A}{m}=A\).
+Si \(A\leqslant 0\), ce qui précède appliqué à \(1\) donne \(u_nv_n&gt;1&gt;A\) à partir d&#x27;un certain rang.
+Donc \(\limn u_nv_n=+\infty\).</p>
+<p><strong>Forme indéterminée.</strong> Avec \(v_n=n\) : si \(u_n=\dfrac{1}{n}\), \(u_nv_n=1\) ; si \(u_n=\dfrac{1}{\sqrt{n}}\),
+\(u_nv_n=\sqrt{n}\), qui tend vers \(+\infty\).</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Pour un réel \(k\), la limite de \((k\,u_n)\) s&#x27;obtient en considérant la suite constante égale à \(k\) : par
+exemple, si \(\limn u_n=\ell\), alors \(\limn k\,u_n=k\ell\).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 4 <span>(produits)</span></h3>
+<p>\(\limn n^2=+\infty\) et \(\limn 2=2&gt;0\), donc \(\limn 2n^2=+\infty\).
+De même, \(\limn\sqrt{n}=+\infty\) et \(\limn(-n^2)=-\infty\), donc \(\limn\left(-\sqrt{n}\,n^2\right)=-\infty\).</p>
+</section>
+<h3 class="sous-partie">Limite d&#x27;un quotient</h3>
+<section class="encadre proposition" id="prop:quotient"><h3>Proposition 9 <span>(limite d&#x27;un quotient)</span></h3>
+<p>On suppose que \(v_n\neq 0\) pour tout \(n\). Dans le cas \(\dfrac{\ell}{0}\), on suppose de plus que \(v_n\) garde
+un signe constant à partir d&#x27;un certain rang.</p>
+<div class="tableau"><table><tr><td>Si \(\suiten{u}\) a pour limite</td><td>\(\ell\)</td><td>\(\ell\neq 0\)</td><td>\(0\)</td><td>\(\ell\)</td><td>\(\infty\)</td><td>\(\infty\)</td></tr><tr><td>Si \(\suiten{v}\) a pour limite</td><td>\(\ell&#x27;\neq 0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(\infty\)</td><td>\(\ell&#x27;\)</td><td>\(\infty\)</td></tr><tr><td>alors \(\left(\dfrac{u_n}{v_n}\right)\) a pour limite</td><td>\(\dfrac{\ell}{\ell&#x27;}\)</td><td>\(\infty\)</td><td><span class="fi">F. I.</span></td><td>\(0\)</td><td>\(\infty\)</td><td><span class="fi">F. I.</span></td></tr></table></div>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Comme \(\dfrac{u_n}{v_n}=u_n\times\dfrac{1}{v_n}\), il suffit de connaître la limite de \(\left(\dfrac{1}{v_n}\right)\)
+et d&#x27;appliquer la proposition <a href="#prop:produit">8</a>. Le cas \(\dfrac{1}{v_n}\to\dfrac{1}{\ell&#x27;}\) est admis.</p>
+<p><strong>Si \(\limn v_n=+\infty\)</strong>, alors \(\limn\dfrac{1}{v_n}=0\). Soit \(a&gt;0\) : à partir d&#x27;un certain rang,
+\(v_n&gt;\dfrac{1}{a}&gt;0\), donc \(0&lt;\dfrac{1}{v_n}&lt;a\). Le cas \(-\infty\) est analogue.</p>
+<p><strong>Si \(\limn v_n=0\) avec \(v_n&gt;0\)</strong>, alors \(\limn\dfrac{1}{v_n}=+\infty\). Soit \(A&gt;0\) : à partir d&#x27;un
+certain rang, \(0&lt;v_n&lt;\dfrac{1}{A}\) (proposition <a href="#prop:centre">2</a> avec \(a=\dfrac{1}{A}\)), donc
+\(\dfrac{1}{v_n}&gt;A\). Si \(v_n&lt;0\), on obtient de même \(\limn\dfrac{1}{v_n}=-\infty\).</p>
+<p><strong>Cas \(\dfrac{\ell}{0}\) avec \(\ell\neq 0\).</strong> On applique ce qui précède : le signe de \(\infty\) dépend du signe de \(\ell\) et
+de celui de \(v_n\) (à partir d&#x27;un certain rang) ; si \(v_n\) change de signe indéfiniment, il n&#x27;y a pas de limite.</p>
+<p><strong>Formes indéterminées.</strong> \(\dfrac{n}{n}=1\) et \(\dfrac{n^2}{n}=n\) ; \(\dfrac{1/n}{1/n}=1\) et
+\(\dfrac{1/n}{1/n^2}=n\).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 5 <span>(un quotient)</span></h3>
+<p>\(\limn\left(3+\dfrac{2}{n}\right)=3\) et \(\limn n^3=+\infty\), donc \(\limn\dfrac{3+\frac{2}{n}}{n^3}=0\).</p>
+</section>
+<h3 class="sous-partie">Lever une indétermination</h3>
+<section class="encadre retenir"><h3>À retenir</h3>
+<p>Il y a quatre formes indéterminées, que l&#x27;on note, par abus d&#x27;écriture,</p>
+<p>«  \(\infty-\infty\)  »,  «  \(0\times\infty\)  »,  «  \(\dfrac{\infty}{\infty}\)  »  et  «  \(\dfrac{0}{0}\)  ».</p>
+<p>Pour lever une indétermination, on transforme l&#x27;écriture de \(u_n\) (factorisation, développement,
+simplification) pour se ramener aux propositions <a href="#prop:somme">7</a>, <a href="#prop:produit">8</a> et <a href="#prop:quotient">9</a>.</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(lever une forme indéterminée)</span></h3>
+<ul>
+<li>
+<p>Pour une somme de puissances de \(n\) (forme «  \(\infty-\infty\)  »), on factorise par le
+        <strong>terme prépondérant</strong>, c&#x27;est-à-dire la plus grande puissance de \(n\).</p>
+</li>
+<li>
+<p>Pour un quotient (forme «  \(\frac{\infty}{\infty}\)  »), on factorise le numérateur et le
+        dénominateur par leurs termes prépondérants, puis on simplifie.</p>
+</li>
+<li>
+<p>Pour un produit (forme «  \(0\times\infty\)  »), on développe.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple" id="ex:fi"><h3>Exemple 6 <span>(trois formes indéterminées)</span></h3>
+<p>Déterminer les limites des suites définies pour \(n\geqslant 1\) par
+\[ u_n=3n-n^2,\qquad v_n=\frac{n^3+2n}{5n^3+1}\qquad\text{et}\qquad w_n=\frac{1}{n^2}\left(1+2n^3\right). \]</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>Suite \(\suiten{u}\)</strong> ·  \(\limn 3n=+\infty\) et \(\limn(-n^2)=-\infty\) : forme «  \(\infty-\infty\)  ».
+On factorise par \(n^2\) : \(u_n=n^2\left(\dfrac{3}{n}-1\right)\). Or \(\limn\left(\dfrac{3}{n}-1\right)=-1\)
+et \(\limn n^2=+\infty\), donc, par produit, \(\limn u_n=-\infty\).</p>
+<p><strong>Suite \(\suiten{v}\)</strong> ·  Numérateur et dénominateur ont pour limite \(+\infty\) : forme
+«  \(\frac{\infty}{\infty}\)  ». On factorise par \(n^3\) :
+\[ v_n=\frac{n^3\left(1+\frac{2}{n^2}\right)}{n^3\left(5+\frac{1}{n^3}\right)}=\frac{1+\frac{2}{n^2}}{5+\frac{1}{n^3}}. \]
+Or \(\limn\left(1+\dfrac{2}{n^2}\right)=1\) et \(\limn\left(5+\dfrac{1}{n^3}\right)=5\), donc, par quotient,
+\(\limn v_n=\dfrac{1}{5}\).</p>
+<p><strong>Suite \(\suiten{w}\)</strong> ·  \(\limn\dfrac{1}{n^2}=0\) et \(\limn(1+2n^3)=+\infty\) : forme «  \(0\times\infty\)  ».
+On développe : \(w_n=\dfrac{1}{n^2}+2n\). Or \(\limn\dfrac{1}{n^2}=0\) et \(\limn 2n=+\infty\), donc, par
+somme, \(\limn w_n=+\infty\).</p>
+</section>
+</section>
+<section class="partie partie-3 " aria-labelledby="partie-3"><h2 id="partie-3"><span>3</span> Autres théorèmes sur les limites</h2>
+<h3 class="sous-partie">Limites et comparaison</h3>
+<section class="encadre theoreme" id="th:comparaison"><h3>Théorème 10 <span>(comparaison)</span></h3>
+<p>Soient \(\suiten{u}\) et \(\suiten{v}\) deux suites telles que, à partir d&#x27;un certain rang, \(u_n\leqslant v_n\).</p>
+<ol>
+<li>
+<p>Si \(\limn u_n=+\infty\), alors \(\limn v_n=+\infty\).</p>
+</li>
+<li>
+<p>Si \(\limn v_n=-\infty\), alors \(\limn u_n=-\infty\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>(1) Soit \(A\) un réel. Comme \(\limn u_n=+\infty\), il existe un entier \(N_1\) tel que, pour tout entier
+\(n\geqslant N_1\), \(u_n&gt;A\). Par hypothèse, il existe un entier \(N_2\) tel que, pour tout entier
+\(n\geqslant N_2\), \(u_n\leqslant v_n\). Soit \(N\) un entier supérieur ou égal à \(N_1\) et à \(N_2\). Pour tout
+entier \(n\geqslant N\), \(v_n\geqslant u_n&gt;A\), c&#x27;est-à-dire \(v_n\in\intoo{A}{+\infty}\).
+Donc, par définition, \(\limn v_n=+\infty\).</p>
+<p>(2) À partir d&#x27;un certain rang, \(-v_n\leqslant -u_n\), et \(\limn(-v_n)=+\infty\). D&#x27;après (1),
+\(\limn(-u_n)=+\infty\), c&#x27;est-à-dire \(\limn u_n=-\infty\).</p>
+</section>
+<figure><img src="figures-cours/figure-03.svg" alt="Figure du document source"></figure>
+<p><p class="legende"><strong>Figure 3.</strong> La suite \(\suiten{u}\) (en bleu) tend vers \(+\infty\) et «  pousse  » vers le haut la suite
+\(\suiten{v}\) (en rouge), qui est au-dessus.</p></p>
+<section class="encadre proposition" id="prop:passage"><h3>Proposition 11 <span>(passage à la limite dans une inégalité)</span></h3>
+<p>Soient \(\suiten{u}\) et \(\suiten{v}\) deux suites convergeant respectivement vers \(\ell\) et \(\ell&#x27;\). Si, à partir d&#x27;un
+certain rang, \(u_n\leqslant v_n\), alors \(\ell\leqslant \ell&#x27;\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Supposons \(\ell&gt;\ell&#x27;\) et posons \(a=\dfrac{\ell-\ell&#x27;}{2}&gt;0\), de sorte que \(\ell&#x27;+a=\ell-a\). À partir d&#x27;un certain rang, on
+aurait à la fois \(u_n&gt;\ell-a\), \(v_n&lt;\ell&#x27;+a\) (proposition <a href="#prop:centre">2</a>) et \(u_n\leqslant v_n\), donc
+\(\ell-a&lt;u_n\leqslant v_n&lt;\ell&#x27;+a=\ell-a\) : c&#x27;est impossible. Donc \(\ell\leqslant \ell&#x27;\).</p>
+</section>
+<section class="encadre attention"><h3>Attention</h3>
+<p>les inégalités strictes deviennent larges
+Si \(u_n&lt;v_n\) pour tout \(n\), on peut seulement conclure que \(\ell\leqslant \ell&#x27;\) : par exemple
+\(0&lt;\dfrac{1}{n}\) pour tout \(n\geqslant 1\), mais ces deux suites ont la même limite \(0\).</p>
+</section>
+<h3 class="sous-partie">Théorème des gendarmes</h3>
+<section class="encadre theoreme" id="th:gendarmes"><h3>Théorème 12 <span>(des gendarmes)</span></h3>
+<p>Soient \(\suiten{u}\), \(\suiten{v}\) et \(\suiten{w}\) trois suites telles que, à partir d&#x27;un certain rang,
+\(u_n\leqslant v_n\leqslant w_n\). Si \(\suiten{u}\) et \(\suiten{w}\) convergent vers le même réel \(\ell\), alors
+\(\suiten{v}\) converge vers \(\ell\).</p>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>Soit \(a&gt;0\). D&#x27;après la proposition <a href="#prop:centre">2</a>, il existe un rang \(N_1\) à partir duquel
+\(\ell-a&lt;u_n&lt;\ell+a\) et un rang \(N_2\) à partir duquel \(\ell-a&lt;w_n&lt;\ell+a\). Par hypothèse, il existe un rang \(N_3\) à
+partir duquel \(u_n\leqslant v_n\leqslant w_n\). Pour \(n\) supérieur à \(N_1\), \(N_2\) et \(N_3\),
+\[ \ell-a&lt;u_n\leqslant v_n\leqslant w_n&lt;\ell+a, \]
+donc \(v_n\in\intoo{\ell-a}{\ell+a}\). D&#x27;après la proposition <a href="#prop:centre">2</a>, \(\limn v_n=\ell\).</p>
+</section>
+<figure><img src="figures-cours/figure-04.svg" alt="Figure du document source"></figure>
+<p><p class="legende"><strong>Figure 4.</strong> Les suites \(\suiten{u}\) (en bleu) et \(\suiten{w}\) (en vert) convergent vers \(\ell\) et
+«  obligent  » la suite \(\suiten{v}\) (en rouge), coincée entre elles, à converger vers \(\ell\).</p></p>
+<section class="encadre methode"><h3>Méthode <span>(utiliser la comparaison ou les gendarmes)</span></h3>
+<p>Lorsque le terme général contient \((-1)^n\), \(\cos(n)\) ou \(\sin(n)\), qui n&#x27;ont pas de limite, on les
+encadre (par exemple \(-1\leqslant(-1)^n\leqslant 1\)), puis on encadre \(u_n\) par opérations. On conclut
+avec le théorème des gendarmes (limite finie) ou un théorème de comparaison (limite infinie).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 7 <span>(encadrer pour conclure)</span></h3>
+<p>Étudier la convergence des suites définies pour \(n\geqslant 1\) par
+\(u_n=\dfrac{4+(-1)^n}{n^2}\) et \(w_n=n^3+(-1)^n\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>Suite \(\suiten{u}\)</strong> ·  Pour tout entier \(n\geqslant 1\), \(-1\leqslant(-1)^n\leqslant 1\), donc
+\(3\leqslant 4+(-1)^n\leqslant 5\) et, en divisant par \(n^2&gt;0\),
+\(\dfrac{3}{n^2}\leqslant u_n\leqslant\dfrac{5}{n^2}\). Or \(\limn\dfrac{3}{n^2}=\limn\dfrac{5}{n^2}=0\), donc,
+d&#x27;après le théorème des gendarmes, \(\suiten{u}\) converge vers \(0\).</p>
+<p><strong>Suite \(\suiten{w}\)</strong> ·  Pour tout entier \(n\), \((-1)^n\geqslant -1\), donc \(w_n\geqslant n^3-1\). Or
+\(\limn(n^3-1)=+\infty\), donc, d&#x27;après le théorème de comparaison, \(\limn w_n=+\infty\) : la suite
+\(\suiten{w}\) diverge.</p>
+</section>
+<h3 class="sous-partie">Limite de la suite géométrique \((q^n)\)</h3>
+<p>On utilise une inégalité démontrée par récurrence.</p>
+<section class="encadre proposition" id="prop:bernoulli"><h3>Proposition 13 <span>(inégalité de Bernoulli)</span></h3>
+<p>Pour tout réel \(x&gt;0\) et tout entier naturel \(n\), \((1+x)^n\geqslant 1+nx\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Soit \(x&gt;0\). Pour tout entier naturel \(n\), on note \(P(n)\) : «  \((1+x)^n\geqslant 1+nx\)  ».</p>
+<p><strong>Initialisation</strong> ·  \((1+x)^0=1\) et \(1+0\times x=1\), donc \(P(0)\) est vraie.</p>
+<p><strong>Hérédité</strong> ·  Soit \(n\) un entier naturel tel que \(P(n)\) est vraie. Comme \(1+x&gt;0\), on peut multiplier
+l&#x27;inégalité \((1+x)^n\geqslant 1+nx\) par \(1+x\) :
+\[ (1+x)^{n+1}\geqslant(1+nx)(1+x)=1+(n+1)x+nx^2\geqslant 1+(n+1)x, \]
+car \(nx^2\geqslant 0\). Donc \(P(n+1)\) est vraie.</p>
+<p><strong>Conclusion</strong> ·  D&#x27;après le principe de récurrence, \(P(n)\) est vraie pour tout entier naturel \(n\).</p>
+</section>
+<section class="encadre theoreme" id="th:qn"><h3>Théorème 14 <span>(limite de \((q^n)\))</span></h3>
+<p>Soit \(q\) un réel.</p>
+<div class="tableau"><table><tr><td>\(q\)</td><td>\(q\leqslant -1\)</td><td>\(-1&lt;q&lt;1\)</td><td>\(q=1\)</td><td>\(q&gt;1\)</td></tr><tr><td>\(\limn q^n\)</td><td>pas de limite</td><td>\(0\)</td><td>\(1\)</td><td>\(+\infty\)</td></tr></table></div>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p><strong>Cas \(q&gt;1\).</strong> On pose \(x=q-1&gt;0\). D&#x27;après la proposition <a href="#prop:bernoulli">13</a>,
+\(q^n=(1+x)^n\geqslant 1+nx\). Or \(x&gt;0\), donc \(\limn(1+nx)=+\infty\) et, d&#x27;après le théorème de comparaison,
+\(\limn q^n=+\infty\).</p>
+<p><strong>Cas \(q=0\) et \(q=1\).</strong> La suite \((q^n)\) est constante (égale à \(0\) à partir du rang \(1\), ou à \(1\)).</p>
+<p><strong>Cas \(0&lt;q&lt;1\).</strong> On pose \(a=\dfrac{1}{q}&gt;1\). D&#x27;après le cas précédent, \(\limn a^n=+\infty\), donc,
+par quotient, \(\limn q^n=\limn\dfrac{1}{a^n}=0\).</p>
+<p><strong>Cas \(-1&lt;q&lt;0\).</strong> On pose \(a=-q\), de sorte que \(0&lt;a&lt;1\) et \(q^n=(-1)^na^n\). Donc
+\(-a^n\leqslant q^n\leqslant a^n\). Comme \(\limn a^n=0\), le théorème des gendarmes donne \(\limn q^n=0\).</p>
+<p><strong>Cas \(q\leqslant -1\).</strong> Pour tout entier \(k\), \(q^{2k}=(q^2)^k\geqslant 1\) car \(q^2\geqslant 1\), et
+\(q^{2k+1}=q\times q^{2k}\leqslant -1\) car \(q\leqslant -1\). Les termes de rang pair sont donc supérieurs ou
+égaux à \(1\), ceux de rang impair inférieurs ou égaux à \(-1\).</p>
+<ul>
+<li>
+<p>La suite n&#x27;a pas pour limite \(+\infty\) : l&#x27;intervalle \(\intoo{0}{+\infty}\) ne contient aucun terme
+        de rang impair. De même, elle n&#x27;a pas pour limite \(-\infty\).</p>
+</li>
+<li>
+<p>Elle ne converge pas : si elle convergeait vers \(\ell\), l&#x27;intervalle \(\intoo{\ell-1}{\ell+1}\), de longueur
+        \(2\), contiendrait à partir d&#x27;un certain rang un terme \(q^{2k}\geqslant 1\) et le terme suivant
+        \(q^{2k+1}\leqslant -1\), distants d&#x27;au moins \(2\) : c&#x27;est impossible.</p>
+</li>
+</ul>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Pour une suite géométrique \(\suiten{u}\) de premier terme \(u_0\neq 0\) et de raison \(q\), on a \(u_n=u_0\,q^n\) : sa
+limite s&#x27;obtient avec le théorème <a href="#th:qn">14</a> et la règle du produit par une constante.</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 8 <span>(suites géométriques)</span></h3>
+<p>Étudier la convergence des suites définies sur \(\N\) par \(u_n=\dfrac{3}{5^n}\), \(v_n=-4\left(\sqrt{3}\right)^n\)
+et \(w_n=3^n-5^n\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>Suite \(\suiten{u}\)</strong> ·  \(u_n=3\times\left(\dfrac{1}{5}\right)^n\) et \(-1&lt;\dfrac{1}{5}&lt;1\), donc
+\(\limn\left(\dfrac{1}{5}\right)^n=0\) et \(\limn u_n=0\).</p>
+<p><strong>Suite \(\suiten{v}\)</strong> ·  \(\sqrt{3}&gt;1\) donc \(\limn\left(\sqrt{3}\right)^n=+\infty\) ; comme \(-4&lt;0\), par
+produit, \(\limn v_n=-\infty\).</p>
+<p><strong>Suite \(\suiten{w}\)</strong> ·  \(\limn 3^n=\limn 5^n=+\infty\) : forme «  \(\infty-\infty\)  ». On factorise par le
+terme prépondérant \(5^n\) : \(w_n=5^n\left(\left(\dfrac{3}{5}\right)^n-1\right)\). Comme \(-1&lt;\dfrac{3}{5}&lt;1\),
+\(\limn\left(\left(\dfrac{3}{5}\right)^n-1\right)=-1\) et, par produit, \(\limn w_n=-\infty\).</p>
+</section>
+</section>
+<section class="partie partie-4 " aria-labelledby="partie-4"><h2 id="partie-4"><span>4</span> Suites bornées, suites monotones</h2>
+<h3 class="sous-partie">Suites majorées, minorées, bornées</h3>
+<section class="encadre definition"><h3>Définition 15 <span>(suite majorée, minorée, bornée)</span></h3>
+<ul>
+<li>
+<p>La suite \(\suiten{u}\) est <strong>majorée</strong> s&#x27;il existe un réel \(M\) tel que, pour tout entier
+        naturel \(n\), \(u_n\leqslant M\). On dit alors que \(M\) est un <strong>majorant</strong> de la suite.</p>
+</li>
+<li>
+<p>La suite \(\suiten{u}\) est <strong>minorée</strong> s&#x27;il existe un réel \(m\) tel que, pour tout entier
+        naturel \(n\), \(u_n\geqslant m\). On dit alors que \(m\) est un <strong>minorant</strong> de la suite.</p>
+</li>
+<li>
+<p>La suite \(\suiten{u}\) est <strong>bornée</strong> si elle est à la fois majorée et minorée.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple"><h3>Exemple 9 <span>(majorants et minorants)</span></h3>
+<ul>
+<li>
+<p>Les suites de terme général \(\sin(n)\), \(\cos(n)\) et \((-1)^n\) sont majorées par \(1\) et minorées
+        par \(-1\) : elles sont bornées.</p>
+</li>
+<li>
+<p>Les suites de terme général \(\sqrt{n}\), \(n\), \(n^2\), … sont minorées par \(0\) mais ne sont pas
+        majorées (elles ont pour limite \(+\infty\)) : elles ne sont pas bornées.</p>
+</li>
+<li>
+<p>Une suite croissante est minorée par son premier terme, car \(u_0\leqslant u_1\leqslant\cdots\leqslant u_n\).
+        Une suite décroissante est majorée par son premier terme.</p>
+</li>
+</ul>
+<p>Un majorant n&#x27;est pas unique : tout réel supérieur à un majorant est encore un majorant.</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(démontrer qu&#x27;une suite est majorée ou minorée)</span></h3>
+<ul>
+<li>
+<p>Si \(u_n\) est donné en fonction de \(n\) : on étudie le signe de \(u_n-M\) (ou de \(u_n-m\)).</p>
+</li>
+<li>
+<p>Si la suite est définie par récurrence (\(u_{n+1}=f(u_n)\)) : on raisonne par récurrence.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple"><h3>Exemple 10 <span>(par le signe d&#x27;une différence)</span></h3>
+<p>Soit \(\suiten{u}\) la suite définie pour \(n\geqslant 1\) par \(u_n=\dfrac{4n+1}{1-5n}\). Démontrer que \(\suiten{u}\)
+est minorée par \(-\dfrac{5}{4}\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>Pour tout entier \(n\geqslant 1\),
+\[ u_n-\left(-\frac{5}{4}\right)=\frac{4(4n+1)+5(1-5n)}{4(1-5n)}=\frac{-9n+9}{4(1-5n)}=\frac{9(1-n)}{4(1-5n)}. \]
+Pour \(n\geqslant 1\), \(1-n\leqslant 0\) et \(1-5n&lt;0\) : le quotient est positif ou nul. Donc
+\(u_n\geqslant-\dfrac{5}{4}\) pour tout \(n\geqslant 1\) : la suite est minorée par \(-\dfrac{5}{4}\).</p>
+</section>
+<h3 class="sous-partie">Suites monotones</h3>
+<section class="encadre proposition" id="prop:croissanteL"><h3>Proposition 16 <span>(suite croissante convergente)</span></h3>
+<p>Si une suite \(\suiten{u}\) est croissante et converge vers \(\ell\), alors elle est majorée par \(\ell\) :
+pour tout entier naturel \(n\), \(u_n\leqslant \ell\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Soit \(p\) un entier naturel. La suite étant croissante, pour tout entier \(n\geqslant p\), \(u_p\leqslant u_n\).
+La suite constante égale à \(u_p\) converge vers \(u_p\) et \(\suiten{u}\) converge vers \(\ell\) ; d&#x27;après la
+proposition <a href="#prop:passage">11</a>, \(u_p\leqslant \ell\). Ceci vaut pour tout \(p\), donc \(\suiten{u}\) est majorée par \(\ell\).</p>
+</section>
+<section class="encadre theoreme" id="th:monotone"><h3>Théorème 17 <span>(limite monotone)</span></h3>
+<ol>
+<li>
+<p>Toute suite croissante et majorée est convergente.</p>
+</li>
+<li>
+<p>Toute suite décroissante et minorée est convergente.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>Admis.</p>
+</section>
+<div class="figures-cote-a-cote"><figure><img src="figures-cours/figure-05.svg" alt="Figure du document source"></figure>
+<figure><img src="figures-cours/figure-06.svg" alt="Figure du document source"></figure>
+</div>
+<p><p class="legende"><strong>Figure 5.</strong> À gauche, une suite croissante majorée par \(M\) ; à droite, une suite décroissante minorée par \(m\).
+Toutes deux convergent, vers une limite que le théorème ne donne pas.</p></p>
+<section class="encadre attention"><h3>Attention</h3>
+<p>le théorème ne donne pas la limite
+Si \(\suiten{u}\) est croissante et majorée par \(M\), elle converge vers un réel \(\ell\leqslant M\)
+(proposition <a href="#prop:passage">11</a>), mais \(\ell\) n&#x27;est pas forcément égal à \(M\) : la suite de terme général
+\(-\dfrac{1}{n+1}\) est croissante, majorée par \(5\), et converge vers \(0\).</p>
+</section>
+<section class="encadre proposition" id="prop:nonmajoree"><h3>Proposition 18 <span>(suite croissante non majorée)</span></h3>
+<ol>
+<li>
+<p>Une suite croissante non majorée a pour limite \(+\infty\).</p>
+</li>
+<li>
+<p>Une suite décroissante non minorée a pour limite \(-\infty\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(1) Soit \(\suiten{u}\) une suite croissante non majorée et \(A\) un réel. Puisque \(\suiten{u}\) n&#x27;est pas
+majorée, \(A\) n&#x27;est pas un majorant : il existe un entier \(p\) tel que \(u_p&gt;A\). La suite étant croissante,
+pour tout entier \(n\geqslant p\), \(u_n\geqslant u_p&gt;A\). Ainsi, à partir du rang \(p\), tous les termes sont
+dans \(\intoo{A}{+\infty}\) : par définition, \(\limn u_n=+\infty\).</p>
+<p>(2) Si \(\suiten{u}\) est décroissante et non minorée, \((-u_n)\) est croissante et non majorée ; d&#x27;après (1),
+\(\limn(-u_n)=+\infty\), donc \(\limn u_n=-\infty\).</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Une suite croissante a donc soit une limite finie (si elle est majorée), soit pour limite \(+\infty\)
+(si elle ne l&#x27;est pas).</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(étudier la convergence d&#x27;une suite monotone)</span></h3>
+<p>On étudie le sens de variation de la suite, puis on cherche un majorant (si elle est croissante) ou un
+minorant (si elle est décroissante) et on applique le théorème de convergence monotone.</p>
+</section>
+<section class="encadre exemple" id="ex:recurrente"><h3>Exemple 11 <span>(une suite récurrente)</span></h3>
+<p>On considère la suite \(\suiten{u}\) définie par \(u_0=1\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac{1}{3}u_n+\dfrac{14}{3}\). Démontrer que \(\suiten{u}\) est majorée par \(7\), qu&#x27;elle est
+croissante, puis qu&#x27;elle converge.</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>Majoration</strong> ·  Pour tout entier naturel \(n\), on note \(P(n)\) : «  \(u_n\leqslant 7\)  ».
+<em>Initialisation :</em> \(u_0=1\leqslant 7\), donc \(P(0)\) est vraie.
+<em>Hérédité :</em> soit \(n\) un entier naturel tel que \(u_n\leqslant 7\). Alors
+\(\dfrac{1}{3}u_n\leqslant\dfrac{7}{3}\), puis \(u_{n+1}=\dfrac{1}{3}u_n+\dfrac{14}{3}\leqslant\dfrac{7}{3}+\dfrac{14}{3}=7\) :
+\(P(n+1)\) est vraie.
+<em>Conclusion :</em> d&#x27;après le principe de récurrence, \(u_n\leqslant 7\) pour tout entier naturel \(n\).</p>
+<p><strong>Sens de variation</strong> ·  Pour tout entier naturel \(n\),
+\(u_{n+1}-u_n=-\dfrac{2}{3}u_n+\dfrac{14}{3}=\dfrac{2}{3}(7-u_n)\geqslant 0\) d&#x27;après la majoration.
+La suite \(\suiten{u}\) est croissante.</p>
+<p><strong>Convergence</strong> ·  La suite \(\suiten{u}\) est croissante et majorée par \(7\) : d&#x27;après le théorème de
+convergence monotone, elle converge.</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Ici, on peut même trouver la limite : la suite \(\suiten{v}\) définie par \(v_n=u_n-7\) vérifie
+\(v_{n+1}=\dfrac{1}{3}u_n+\dfrac{14}{3}-7=\dfrac{1}{3}(u_n-7)=\dfrac{1}{3}v_n\). Elle est géométrique de raison
+\(\dfrac{1}{3}\) et de premier terme \(v_0=-6\), donc \(v_n=-6\left(\dfrac{1}{3}\right)^n\), qui tend vers \(0\)
+(théorème <a href="#th:qn">14</a>). Ainsi \(\limn u_n=7\).</p>
+</section>
+</section>
+<section class="partie partie-5 " aria-labelledby="partie-5"><h2 id="partie-5"><span>5</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre memoa"><h3>À retenir</h3>
+<ul>
+<li>
+<p>\(\limn u_n=\ell\) : à partir d&#x27;un rang, \(|u_n-\ell|&lt;a\) (pour tout \(a&gt;0\)).</p>
+</li>
+<li>
+<p>\(\limn u_n=+\infty\) : à partir d&#x27;un rang, \(u_n&gt;A\) (pour tout \(A\)).</p>
+</li>
+<li>
+<p>\(\dfrac{1}{n^p}\), \(\dfrac{1}{\sqrt{n}}\to 0\) ; \(n^p\), \(\sqrt{n}\to+\infty\).</p>
+</li>
+<li>
+<p>Formes indéterminées : «  \(\infty-\infty\)  », «  \(0\times\infty\)  », «  \(\frac{\infty}{\infty}\)  », «  \(\frac{0}{0}\)  ».</p>
+</li>
+<li>
+<p>Gendarmes : \(u_n\leqslant v_n\leqslant w_n\) et \(u_n,\,w_n\to \ell\) donnent \(v_n\to \ell\).</p>
+</li>
+<li>
+<p>\(q^n\to 0\) si \(-1&lt;q&lt;1\) ; \(q^n\to+\infty\) si \(q&gt;1\).</p>
+</li>
+<li>
+<p>Croissante et majorée \(\Rightarrow\) convergente ;<br> croissante non majorée \(\Rightarrow\) limite \(+\infty\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre memob"><h3>Erreurs à éviter</h3>
+<ul>
+<li>
+<p><strong>Écrire \(\limn u_n\) avant d&#x27;avoir justifié que la limite existe.</strong></p>
+</li>
+<li>
+<p><strong>Conclure sur une forme indéterminée</strong> («  \(\infty-\infty=0\)  », «  \(0\times\infty=0\)  ») : il faut transformer l&#x27;écriture.</p>
+</li>
+<li>
+<p><strong>Garder une inégalité stricte à la limite</strong> : \(u_n&lt;v_n\) donne seulement \(\ell\leqslant \ell&#x27;\).</p>
+</li>
+<li>
+<p><strong>Croire que le théorème de convergence monotone donne la limite</strong> : un majorant n&#x27;est pas forcément la limite.</p>
+</li>
+<li>
+<p><strong>Oublier le cas \(q\leqslant -1\)</strong> : \((q^n)\) n&#x27;a alors pas de limite.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+</div></div><a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a></main></body></html>

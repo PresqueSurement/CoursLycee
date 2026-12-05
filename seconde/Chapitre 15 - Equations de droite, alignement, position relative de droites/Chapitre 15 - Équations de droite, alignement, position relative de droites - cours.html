@@ -15,6 +15,8 @@
 <script src="../../commun/theme.js"></script>
 <script src="mathjax-chapitre-15.js"></script>
 <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -25,6 +27,7 @@
   </div>
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <a href="cours_equations_droites.pdf">PDF original</a>
     <a href="../index.html">Seconde</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
@@ -39,6 +42,7 @@
 <li class=""><a href="#sec-reduite"><span class="sommaire-numero">3</span><span>Équation réduite et pente</span></a></li>
 <li class=""><a href="#sec-position"><span class="sommaire-numero">4</span><span>Position relative de deux droites</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
+<li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
 </ol>
 </details>
 </nav>
@@ -99,6 +103,49 @@
 <section class="encadre redaction"><h3>Rédaction</h3>
 <p>\(\vecteur{AB}\coordp{6}{3}\).  \(\dt{\vecteur{AB}}{\vec{w}_1}=6\times(-2)-3\times(-4)=-12+12=0\) : \(\vec{w}_1\) est un vecteur directeur de \(d\).  \(\dt{\vecteur{AB}}{\vec{w}_2}=6\times2-3\times3=3\neq0\) : \(\vec{w}_2\) n'en est pas un.</p>
 <p>\(\vecteur{AM}\coord{5-(-3)}{3-(-1)}\), soit \(\vecteur{AM}\coordp{8}{4}\), et \(\dt{\vecteur{AM}}{\vecteur{AB}}=8\times3-4\times6=0\) : les vecteurs sont colinéaires, donc \(M\in d\) (proposition <a href="#prop-pointvecteur">2</a>).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-directeur" aria-labelledby="entrainement-sec-directeur-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-directeur-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Tout vecteur directeur d’une droite est non nul.</legend>
+      <label><input type="radio" name="entrainement-sec-directeur-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Tout vecteur directeur d’une droite est non nul.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Un vecteur directeur vaut \((1;3)\). Lequel est aussi directeur ?</legend>
+      <label><input type="radio" name="entrainement-sec-directeur-2" value="0" required> <span>\((1;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-2" value="1" required> <span>\((0;0)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-2" value="2" required> <span>\((2;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-2" value="3" required> <span>\((-2;-6)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier vecteur est obtenu en multipliant par \(-2\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une droite a un unique vecteur directeur.</legend>
+      <label><input type="radio" name="entrainement-sec-directeur-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Tous les multiples non nuls d’un vecteur directeur dirigent aussi la droite.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Un vecteur directeur vaut \((1;4)\). Lequel est aussi directeur ?</legend>
+      <label><input type="radio" name="entrainement-sec-directeur-4" value="0" required> <span>\((2;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-4" value="1" required> <span>\((-2;-8)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-4" value="2" required> <span>\((1;5)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-4" value="3" required> <span>\((0;0)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier vecteur est obtenu en multipliant par \(-2\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Un multiple non nul d’un vecteur directeur est aussi directeur.</legend>
+      <label><input type="radio" name="entrainement-sec-directeur-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-directeur-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Un multiple non nul d’un vecteur directeur est aussi directeur.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="sec-cartesienne"><h2><span>2</span> <b>Équation cartésienne d'une droite</b></h2>
@@ -188,6 +235,49 @@ print(a*7 + b*6 + c == 0)</code></pre>
 <p>La fonction <code>equation</code> renvoie les coefficients \(a\), \(b\), \(c\) d'une équation cartésienne de la droite \((AB)\), calculés comme dans la preuve du théorème <a href="#th-cartesienne">3</a>.</p>
 <p>Ici, elle affiche <code>2 -4 10</code> : c'est l'équation \(2x-4y+10=0\) de l'exemple <a href="#ex-equationAB">2</a>. La dernière ligne teste si \(C(7\pv 6)\) est sur \((AB)\) : elle affiche <code>True</code>.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-cartesienne" aria-labelledby="entrainement-sec-cartesienne-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-cartesienne-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans une équation cartésienne \(ax+by+c=0\), \(a\) et \(b\) ne sont pas tous deux nuls.</legend>
+      <label><input type="radio" name="entrainement-sec-cartesienne-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans une équation cartésienne \(ax+by+c=0\), \(a\) et \(b\) ne sont pas tous deux nuls.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Quel point appartient à \(x+y-5=0\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-cartesienne-2" value="0" required> <span>\((0;3)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-2" value="1" required> <span>\((5;1)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-2" value="2" required> <span>\((3;2)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-2" value="3" required> <span>\((3;1)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux coordonnées du premier point ont pour somme \(5\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour vérifier un point, il suffit de substituer son abscisse sans utiliser son ordonnée.</legend>
+      <label><input type="radio" name="entrainement-sec-cartesienne-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut remplacer à la fois x et y par les coordonnées du point et vérifier l’égalité.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quel point appartient à \(x+y-6=0\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-cartesienne-4" value="0" required> <span>\((4;2)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-4" value="1" required> <span>\((4;1)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-4" value="2" required> <span>\((0;4)\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-4" value="3" required> <span>\((6;1)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux coordonnées du premier point ont pour somme \(6\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. \((-b;a)\) peut diriger la droite d’équation \(ax+by+c=0\).</legend>
+      <label><input type="radio" name="entrainement-sec-cartesienne-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-cartesienne-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. \((-b;a)\) peut diriger la droite d’équation \(ax+by+c=0\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="sec-reduite"><h2><span>3</span> <b>Équation réduite et pente</b></h2>
 <section class="encadre proposition" id="prop-reduite"><h3>Proposition 6 <span>(équation réduite)</span></h3>
@@ -268,6 +358,49 @@ print(a*7 + b*6 + c == 0)</code></pre>
 </ul>
 <figure><img src="figures/cours-06.svg" width="222" alt="Trois droites dans un repère, dont une verticale"></figure>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-reduite" aria-labelledby="entrainement-sec-reduite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-reduite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans \(y=mx+p\), \(m\) est la pente.</legend>
+      <label><input type="radio" name="entrainement-sec-reduite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Dans \(y=mx+p\), \(m\) est la pente.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quelle est la pente de la droite \(y=-4x+3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-reduite-2" value="0" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-2" value="1" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-2" value="2" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-2" value="3" required> <span>\(3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On lit le coefficient de \(x\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Toute droite admet une équation réduite sous la forme \(y=mx+p\).</legend>
+      <label><input type="radio" name="entrainement-sec-reduite-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une droite verticale admet une équation de la forme \(x=k\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quelle est la pente de la droite \(y=-5x+3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-reduite-4" value="0" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-4" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-4" value="2" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-4" value="3" required> <span>\(-5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On lit le coefficient de \(x\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’ordonnée à l’origine d’une droite non verticale vaut \(p\).</legend>
+      <label><input type="radio" name="entrainement-sec-reduite-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-reduite-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’ordonnée à l’origine d’une droite non verticale vaut \(p\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="sec-position"><h2><span>4</span> <b>Position relative de deux droites</b></h2>
 <p>Rappel : deux droites sont <strong>parallèles</strong> si elles ont la même direction ; elles peuvent alors être <strong>confondues</strong> (égales) ou <strong>strictement parallèles</strong> (sans point commun). Deux droites non parallèles sont <strong>sécantes</strong> : elles ont exactement un point commun, leur <strong>point d'intersection</strong>.</p>
@@ -321,6 +454,49 @@ print(a*7 + b*6 + c == 0)</code></pre>
 </section>
 <section class="encadre attention" id="attention-1"><h3>Attention: une figure ne prouve rien !</h3>
 <p>Deux droites qui « semblent  » parallèles sur un dessin peuvent se couper très loin ; un point qui « semble  » être sur une droite peut en être tout proche. Seul le calcul (pentes, déterminant, équation) permet de conclure.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-position" aria-labelledby="entrainement-sec-position-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-position-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Deux droites non verticales de pentes différentes sont sécantes.</legend>
+      <label><input type="radio" name="entrainement-sec-position-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-position-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux droites non verticales de pentes différentes sont sécantes.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quelle droite est parallèle et distincte de \(y=3x+1\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-position-2" value="0" required> <span>\(y=3x-2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-2" value="1" required> <span>\(y=4x+1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-2" value="2" required> <span>\(y=-3x+1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-2" value="3" required> <span>\(y=3x+1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La pente est la même et l’ordonnée à l’origine est différente.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Deux droites non verticales de même pente sont toujours confondues.</legend>
+      <label><input type="radio" name="entrainement-sec-position-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-position-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À même pente, elles sont confondues seulement si leurs ordonnées à l’origine coïncident.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quelle droite est parallèle et distincte de \(y=4x+1\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-position-4" value="0" required> <span>\(y=-4x+1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-4" value="1" required> <span>\(y=4x+1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-4" value="2" required> <span>\(y=4x-2\)</span></label>
+      <label><input type="radio" name="entrainement-sec-position-4" value="3" required> <span>\(y=5x+1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La pente est la même et l’ordonnée à l’origine est différente.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La position relative dépend aussi de l’ordonnée à l’origine si les pentes sont égales.</legend>
+      <label><input type="radio" name="entrainement-sec-position-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-position-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La position relative dépend aussi de l’ordonnée à l’origine si les pentes sont égales.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="memo"><h2><span>5</span> <b>Mémo</b></h2>

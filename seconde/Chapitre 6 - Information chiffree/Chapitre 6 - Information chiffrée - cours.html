@@ -24,6 +24,8 @@
     };
   </script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body class="cours">
 <main id="haut">
@@ -37,6 +39,7 @@
     </div>
     <nav class="actions" aria-label="Liens du chapitre">
       <a href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+      <a href="cours_information_chiffree.pdf">PDF original</a>
       <a href="../index.html">Seconde</a>
       <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
     </nav>
@@ -57,7 +60,8 @@
 <li class=""><a href="#successives"><span class="sommaire-numero">4</span><span>Évolutions successives</span></a></li>
 <li class=""><a href="#reciproque"><span class="sommaire-numero">5</span><span>Évolution réciproque</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
-        </ol>
+        <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
       </details>
     </nav>
     <div class="contenu-chapitre">
@@ -130,6 +134,49 @@ connaissant le tout, ou le tout connaissant une partie.</p>
 </ol>
 <p>On peut contrôler : \(0{,}6\times 35=21\).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-proportions" aria-labelledby="entrainement-proportions-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-proportions-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une proportion s’obtient en divisant l’effectif de la partie par l’effectif total.</legend>
+      <label><input type="radio" name="entrainement-proportions-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-proportions-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une proportion s’obtient en divisant l’effectif de la partie par l’effectif total.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Sur \(30\) élèves, \(9\) prennent le bus. Quelle proportion cela représente-t-il ?</legend>
+      <label><input type="radio" name="entrainement-proportions-2" value="0" required> <span>\(3\%\)</span></label>
+      <label><input type="radio" name="entrainement-proportions-2" value="1" required> <span>\(70\%\)</span></label>
+      <label><input type="radio" name="entrainement-proportions-2" value="2" required> <span>\(\frac{10}{3}\%\)</span></label>
+      <label><input type="radio" name="entrainement-proportions-2" value="3" required> <span>\(30\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le rapport des deux effectifs vaut \(\frac3{10}\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. \(0{,}4\%\) est égal à \(0{,}4\) sous forme décimale.</legend>
+      <label><input type="radio" name="entrainement-proportions-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-proportions-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour la forme décimale, on divise par 100 : 0,4 % vaut \(0{,}004\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Sur \(40\) élèves, \(12\) prennent le bus. Quelle proportion cela représente-t-il ?</legend>
+      <label><input type="radio" name="entrainement-proportions-4" value="0" required> <span>\(\frac{10}{3}\%\)</span></label>
+      <label><input type="radio" name="entrainement-proportions-4" value="1" required> <span>\(30\%\)</span></label>
+      <label><input type="radio" name="entrainement-proportions-4" value="2" required> <span>\(3\%\)</span></label>
+      <label><input type="radio" name="entrainement-proportions-4" value="3" required> <span>\(70\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le rapport des deux effectifs vaut \(\frac3{10}\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. \(25\%\) représente un quart.</legend>
+      <label><input type="radio" name="entrainement-proportions-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-proportions-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. \(25\%\) représente un quart.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="propprop"><h2><span class="numero-section">2</span> Proportion de proportion</h2>
 <p>Dans l'activité 1, on a pris \(15\,\%\) de \(60\,\%\) d'un stock : les ensembles de référence sont
@@ -166,6 +213,49 @@ est</p>
 <li><p>On n'additionne pas des pourcentages qui n'ont pas la même référence : \(60\,\%\) des élèves et \(80\,\%\) des
         filles ne donnent pas \(140\,\%\) de quelque chose !</p></li>
 </ul>
+</section>
+
+<section class="entrainement-cours" id="entrainement-propprop" aria-labelledby="entrainement-propprop-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-propprop-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une proportion de proportion se calcule en multipliant.</legend>
+      <label><input type="radio" name="entrainement-propprop-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-propprop-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une proportion de proportion se calcule en multipliant.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. \(30\%\) des élèves font du sport ; la moitié de ces élèves nagent. Quelle part de l’ensemble nage parmi ce groupe ?</legend>
+      <label><input type="radio" name="entrainement-propprop-2" value="0" required> <span>\(50\%\)</span></label>
+      <label><input type="radio" name="entrainement-propprop-2" value="1" required> <span>\(80\%\)</span></label>
+      <label><input type="radio" name="entrainement-propprop-2" value="2" required> <span>\(15\%\)</span></label>
+      <label><input type="radio" name="entrainement-propprop-2" value="3" required> <span>\(30\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend la moitié de la proportion initiale.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Pour calculer 20 % de 30 %, on additionne 20 et 30.</legend>
+      <label><input type="radio" name="entrainement-propprop-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-propprop-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie les proportions : \(0{,}2\times0{,}3\) donne \(6\,\%\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \(40\%\) des élèves font du sport ; la moitié de ces élèves nagent. Quelle part de l’ensemble nage parmi ce groupe ?</legend>
+      <label><input type="radio" name="entrainement-propprop-4" value="0" required> <span>\(20\%\)</span></label>
+      <label><input type="radio" name="entrainement-propprop-4" value="1" required> <span>\(40\%\)</span></label>
+      <label><input type="radio" name="entrainement-propprop-4" value="2" required> <span>\(50\%\)</span></label>
+      <label><input type="radio" name="entrainement-propprop-4" value="3" required> <span>\(90\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend la moitié de la proportion initiale.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le groupe de référence change entre les deux proportions.</legend>
+      <label><input type="radio" name="entrainement-propprop-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-propprop-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le groupe de référence change entre les deux proportions.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="evolution"><h2><span class="numero-section">3</span> Évolution d'une grandeur</h2>
@@ -243,6 +333,49 @@ est \(1+\dfrac{t}{100}\). Diminuer de \(t\,\%\), c'est avoir un taux égal à \(
         (un prix qui triple a augmenté de \(200\,\%\)).</p></li>
 </ul>
 </section>
+
+<section class="entrainement-cours" id="entrainement-evolution" aria-labelledby="entrainement-evolution-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-evolution-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le taux d’évolution utilise la valeur initiale comme référence.</legend>
+      <label><input type="radio" name="entrainement-evolution-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-evolution-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le taux d’évolution utilise la valeur initiale comme référence.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Un prix passe de \(100\) € à \(115\) €. Quel est son taux d’évolution ?</legend>
+      <label><input type="radio" name="entrainement-evolution-2" value="0" required> <span>\(+3\%\)</span></label>
+      <label><input type="radio" name="entrainement-evolution-2" value="1" required> <span>\(+15\%\)</span></label>
+      <label><input type="radio" name="entrainement-evolution-2" value="2" required> <span>\(+115\%\)</span></label>
+      <label><input type="radio" name="entrainement-evolution-2" value="3" required> <span>\(-15\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise l’augmentation par le prix initial.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une baisse de 10 % correspond à un coefficient de 1,10.</legend>
+      <label><input type="radio" name="entrainement-evolution-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-evolution-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une baisse de \(10\,\%\) donne le coefficient \(0{,}90\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Un prix passe de \(100\) € à \(120\) €. Quel est son taux d’évolution ?</legend>
+      <label><input type="radio" name="entrainement-evolution-4" value="0" required> <span>\(+120\%\)</span></label>
+      <label><input type="radio" name="entrainement-evolution-4" value="1" required> <span>\(-20\%\)</span></label>
+      <label><input type="radio" name="entrainement-evolution-4" value="2" required> <span>\(+4\%\)</span></label>
+      <label><input type="radio" name="entrainement-evolution-4" value="3" required> <span>\(+20\%\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise l’augmentation par le prix initial.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La variation absolue peut être négative.</legend>
+      <label><input type="radio" name="entrainement-evolution-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-evolution-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La variation absolue peut être négative.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="successives"><h2><span class="numero-section">4</span> Évolutions successives</h2>
 <section class="encadre proposition" id="prop:successives"><h3>Proposition 5 <span>(évolutions successives)</span></h3>
@@ -274,6 +407,49 @@ Le nombre d'abonnés a augmenté de \(32\,\%\) au total.</p>
 <li><p>Une hausse de \(50\,\%\) suivie d'une baisse de \(50\,\%\) ne ramène pas à la valeur de départ :
         \(1{,}5\times0{,}5=0{,}75\), c'est une baisse de \(25\,\%\).</p></li>
 </ul>
+</section>
+
+<section class="entrainement-cours" id="entrainement-successives" aria-labelledby="entrainement-successives-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-successives-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les coefficients multiplicateurs successifs se multiplient.</legend>
+      <label><input type="radio" name="entrainement-successives-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-successives-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Les coefficients multiplicateurs successifs se multiplient.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. On augmente une grandeur de \(30\%\), puis on la double. Quel est le coefficient global ?</legend>
+      <label><input type="radio" name="entrainement-successives-2" value="0" required> <span>\(2.6\)</span></label>
+      <label><input type="radio" name="entrainement-successives-2" value="1" required> <span>\(1.3\)</span></label>
+      <label><input type="radio" name="entrainement-successives-2" value="2" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-successives-2" value="3" required> <span>\(3.3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le coefficient de hausse par 2.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une hausse de 20 % puis une baisse de 20 % s’annulent.</legend>
+      <label><input type="radio" name="entrainement-successives-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-successives-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit des coefficients vaut \(1{,}20\times0{,}80=0{,}96\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. On augmente une grandeur de \(40\%\), puis on la double. Quel est le coefficient global ?</legend>
+      <label><input type="radio" name="entrainement-successives-4" value="0" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-successives-4" value="1" required> <span>\(3.4\)</span></label>
+      <label><input type="radio" name="entrainement-successives-4" value="2" required> <span>\(2.8\)</span></label>
+      <label><input type="radio" name="entrainement-successives-4" value="3" required> <span>\(1.4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie le coefficient de hausse par 2.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. On peut retrouver le taux global en retranchant 1 au coefficient global.</legend>
+      <label><input type="radio" name="entrainement-successives-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-successives-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. On peut retrouver le taux global en retranchant 1 au coefficient global.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="reciproque"><h2><span class="numero-section">5</span> Évolution réciproque</h2>
@@ -311,6 +487,49 @@ proposition <a href="#prop:cmtaux">4</a>, \(t'=\CM'-1=\dfrac{1}{\CM}-1\).</p>
 <section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
 <p>Une évolution suivie de son évolution réciproque a pour coefficient global \(\CM\times\dfrac{1}{\CM}=1\) :
 le taux global est \(0\), on est revenu au point de départ (proposition <a href="#prop:successives">5</a>).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-reciproque" aria-labelledby="entrainement-reciproque-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-reciproque-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le coefficient réciproque est l’inverse du coefficient initial.</legend>
+      <label><input type="radio" name="entrainement-reciproque-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-reciproque-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le coefficient réciproque est l’inverse du coefficient initial.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel coefficient annule une multiplication par \(3\) ?</legend>
+      <label><input type="radio" name="entrainement-reciproque-2" value="0" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-reciproque-2" value="1" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-reciproque-2" value="2" required> <span>\(1-3\)</span></label>
+      <label><input type="radio" name="entrainement-reciproque-2" value="3" required> <span>\(\frac1{3}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit des deux coefficients doit valoir 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une hausse de 25 % se compense par une baisse de 25 %.</legend>
+      <label><input type="radio" name="entrainement-reciproque-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-reciproque-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le coefficient réciproque de \(1{,}25\) est \(0{,}80\), ce qui correspond à une baisse de \(20\,\%\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel coefficient annule une multiplication par \(4\) ?</legend>
+      <label><input type="radio" name="entrainement-reciproque-4" value="0" required> <span>\(1-4\)</span></label>
+      <label><input type="radio" name="entrainement-reciproque-4" value="1" required> <span>\(\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-reciproque-4" value="2" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-reciproque-4" value="3" required> <span>\(-4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit des deux coefficients doit valoir 1.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le coefficient réciproque d’une baisse non nulle est supérieur à 1.</legend>
+      <label><input type="radio" name="entrainement-reciproque-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-reciproque-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le coefficient réciproque d’une baisse non nulle est supérieur à 1.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="memo"><h2><span class="numero-section">6</span> Mémo</h2>

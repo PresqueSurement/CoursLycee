@@ -1,0 +1,16 @@
+figure { margin: .85rem auto; text-align: center; }
+figure img { max-width: 100%; height: auto; border-radius: .25rem; }
+.nom-exercice { margin-inline-start: .45rem; }
+.partie > ol, .exercice ol { padding-inline-start: 1.65rem; }
+.exercice li { margin-block: .28rem; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+[data-page="exercices"] .actions a:first-child { background: #f2e0f7; color: var(--couleur-cours); }
+.reponse:target, .exercice:target { outline: 2px solid var(--bleu); outline-offset: 3px; }
+.corollaire { --accent: var(--bleu); }
+.preuveP, .preuveT, .preuveC { --accent: var(--gris); }
+.grille-memo ul { list-style: none; padding-inline-start: 1.3em; }
+.grille-memo li { list-style: "✓  "; }
+.grille-memo li::marker { color: var(--vert); }
+.grille-memo section + section li { list-style: "✕  "; }
+.grille-memo section + section li::marker { color: var(--rose-memo); }
+@media (max-width: 38rem) { .titre img { width: 4.2rem; } }

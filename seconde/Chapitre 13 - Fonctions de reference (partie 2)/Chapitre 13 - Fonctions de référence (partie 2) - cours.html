@@ -79,6 +79,8 @@
   }
 };</script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -90,6 +92,7 @@
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre 13 - Fonctions de référence (partie 2) - exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
     <a href="../index.html">Tous les chapitres de seconde</a>
+    <a href="cours_fonctions_reference2.pdf" target="_blank" rel="noopener">PDF source</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -103,7 +106,8 @@
 <li class=""><a href="#sec-signe"><span class="sommaire-numero" aria-hidden="true">3</span><span>Signe des fonctions inverse et cube</span></a></li>
 <li class=""><a href="#sec-variations"><span class="sommaire-numero" aria-hidden="true">4</span><span>Variations de la fonction inverse</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero" aria-hidden="true">5</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -190,6 +194,49 @@ est entièrement au-dessus de la droite :
 <p>\(-3&lt;1\), et pourtant \(\dfrac1{-3}=-\dfrac13\) n'est pas supérieur à \(1\). Avant de conclure, on regarde toujours les
 <strong>deux branches</strong> de l'hyperbole (ou le signe de \(x\)).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-inverse" aria-labelledby="entrainement-sec-inverse-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-inverse-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fonction inverse est définie sur les réels non nuls.</legend>
+      <label><input type="radio" name="entrainement-sec-inverse-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction inverse est définie sur les réels non nuls.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel est l’inverse de \(-3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-inverse-2" value="0" required> <span>\(\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-2" value="1" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-2" value="2" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-2" value="3" required> <span>\(-\frac1{3}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’inverse de \(x\) est \(1/x\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La fonction inverse est définie en zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-inverse-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> En zéro, on aurait une division par zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel est l’inverse de \(-4\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-inverse-4" value="0" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-4" value="1" required> <span>\(-\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-4" value="2" required> <span>\(\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-4" value="3" required> <span>\(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’inverse de \(x\) est \(1/x\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Deux réels non nuls opposés ont des inverses opposés.</legend>
+      <label><input type="radio" name="entrainement-sec-inverse-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-inverse-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Deux réels non nuls opposés ont des inverses opposés.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-cube"><h2 id="sec-cube"><span>2</span> <b>La fonction cube</b></h2>
 <p>Le cube d'un réel \(x\) est \(x^3=x\times x\times x\). Par exemple, \(2^3=8\), \((-2)^3=-8\), \(0{,}5^3=0{,}125\).</p>
@@ -257,6 +304,49 @@ proposition <a href="#prop-cube">4</a> donne cette solution exactement ; sinon,
 l'autre côté, contrairement à \(x^2&lt;4\) (chapitre 11). Un cube peut être négatif : \(x^3=-8\) a une solution, alors que
 \(x^2=-4\) n'en a pas.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec-cube" aria-labelledby="entrainement-sec-cube-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-cube-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fonction cube est définie sur tous les réels.</legend>
+      <label><input type="radio" name="entrainement-sec-cube-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction cube est définie sur tous les réels.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Que vaut le cube de \(-3\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-cube-2" value="0" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-2" value="1" required> <span>\(-9\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-2" value="2" required> <span>\(-27\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-2" value="3" required> <span>\(27\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit de trois facteurs négatifs est négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Tout cube d’un nombre négatif est positif.</legend>
+      <label><input type="radio" name="entrainement-sec-cube-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit de trois facteurs négatifs est négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Que vaut le cube de \(-4\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-cube-4" value="0" required> <span>\(-64\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-4" value="1" required> <span>\(64\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-4" value="2" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-4" value="3" required> <span>\(-16\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit de trois facteurs négatifs est négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le cube de zéro vaut zéro.</legend>
+      <label><input type="radio" name="entrainement-sec-cube-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-cube-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le cube de zéro vaut zéro.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " aria-labelledby="sec-signe"><h2 id="sec-signe"><span>3</span> <b>Signe des fonctions inverse et cube</b></h2>
 <p>Pour se constituer une « galerie » d'images mentales, voici les courbes des cinq fonctions de référence
@@ -311,6 +401,49 @@ directeur \(-1&lt;0\)).<br>
 <figure class="graphique"><img src="figures/cours-11.svg" alt="Tableau de signes de g" width="193" height="77" style="--largeur-figure:193" loading="lazy"></figure>
 <p><br>
 \(g(x)&gt;0\) sur \(\Intoo{0}{2}\),  \(g(x)&lt;0\) sur \(\Intoo{-\infty}{0}\cup\Intoo{2}{+\infty}\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-signe" aria-labelledby="entrainement-sec-signe-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-signe-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. L’inverse d’un réel non nul a le même signe que ce réel.</legend>
+      <label><input type="radio" name="entrainement-sec-signe-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’inverse d’un réel non nul a le même signe que ce réel.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Pour \(x=-3\), quels sont les signes de \(x^3\) et \(1/x\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="0" required> <span>Cube négatif, inverse positif.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="1" required> <span>Tous deux négatifs.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="2" required> <span>Tous deux positifs.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-2" value="3" required> <span>Cube positif, inverse négatif.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux expressions ont le signe de leur argument.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le cube d’un réel non nul a toujours un signe positif.</legend>
+      <label><input type="radio" name="entrainement-sec-signe-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le cube conserve le signe de son argument.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Pour \(x=-4\), quels sont les signes de \(x^3\) et \(1/x\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="0" required> <span>Tous deux positifs.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="1" required> <span>Cube positif, inverse négatif.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="2" required> <span>Cube négatif, inverse positif.</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-4" value="3" required> <span>Tous deux négatifs.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux expressions ont le signe de leur argument.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La fonction inverse ne s’annule jamais.</legend>
+      <label><input type="radio" name="entrainement-sec-signe-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-signe-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction inverse ne s’annule jamais.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="sec-variations"><h2 id="sec-variations"><span>4</span> <b>Variations de la fonction inverse</b></h2>
@@ -429,6 +562,49 @@ cube</strong> le <strong>conserve</strong> toujours (proposition <a href="#prop
 </ul>
 <p>Donc \(f\) est strictement décroissante sur \(\Intoo{1}{+\infty}\).</p>
 <figure class="graphique"><img src="figures/cours-15.svg" alt="Courbe de f sur ]1 ; +∞[" width="164" height="149" style="--largeur-figure:164" loading="lazy"><figcaption id="fig-variations">Figure 8 : La courbe de \(f\) sur \(\Intoo{1}{+\infty}\).</figcaption></figure>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec-variations" aria-labelledby="entrainement-sec-variations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-variations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La fonction inverse est décroissante sur \(]0;+\infty[\).</legend>
+      <label><input type="radio" name="entrainement-sec-variations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La fonction inverse est décroissante sur \(]0;+\infty[\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Quel ordre est vrai ?</legend>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="0" required> <span>\(\frac1{3}&gt;\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="1" required> <span>\(\frac1{3}&lt;\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="2" required> <span>Les deux inverses sont égaux.</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-2" value="3" required> <span>Les deux inverses sont négatifs.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux arguments sont positifs et l’inverse décroît sur cet intervalle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. On peut comparer deux images de l’inverse par monotonie si les arguments sont de signes opposés.</legend>
+      <label><input type="radio" name="entrainement-sec-variations-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La décroissance s’applique séparément sur les réels négatifs et sur les réels positifs.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Quel ordre est vrai ?</legend>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="0" required> <span>Les deux inverses sont égaux.</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="1" required> <span>Les deux inverses sont négatifs.</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="2" required> <span>\(\frac1{4}&gt;\frac1{5}\)</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-4" value="3" required> <span>\(\frac1{4}&lt;\frac1{5}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux arguments sont positifs et l’inverse décroît sur cet intervalle.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’inverse décroît aussi sur \(]-\infty;0[\).</legend>
+      <label><input type="radio" name="entrainement-sec-variations-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-variations-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’inverse décroît aussi sur \(]-\infty;0[\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " aria-labelledby="memo"><h2 id="memo"><span>5</span> <b>Mémo</b></h2>

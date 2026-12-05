@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Second degré · Cours de première spécialité</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="second-degre.css">
+  <script src="../../commun/theme.js"></script>
+  <script src="second-degre-mathjax.js"></script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Première spécialité · Chapitre 1 · <strong>Cours</strong></p>
+        <h1>Second degré</h1>
+      </div>
+      <svg class="illustration-bandeau" viewBox="0 0 130 58" role="img" aria-label="Parabole, sommet et deux racines">
+        <path d="M4 35h121m-5-3 5 3-5 3M65 5v51" fill="none" stroke="currentColor" stroke-dasharray="0"/>
+        <path d="M13 9q52 88 104 0" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="33" cy="35" r="2"/><circle cx="97" cy="35" r="2"/><circle cx="65" cy="53" r="2"/>
+        <text x="20" y="46" font-size="12">x₁</text><text x="102" y="46" font-size="12">x₂</text></g>
+      </svg>
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+      <a href="cours_second_degre.pdf">PDF original</a>
+      <a href="../">Première spécialité</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span>Sommaire</span></summary>
+        <ol>
+<li class="partie-1"><a href="#canonique"><span class="sommaire-numero">1</span><span>Fonctions polynômes du second degré, forme canonique</span></a></li>
+<li class="partie-2"><a href="#variations"><span class="sommaire-numero">2</span><span>Parabole et variations</span></a></li>
+<li class="partie-3"><a href="#racines"><span class="sommaire-numero">3</span><span>Racines, discriminant, factorisation</span></a></li>
+<li class="partie-4"><a href="#signe"><span class="sommaire-numero">4</span><span>Signe d'une fonction polynôme du second degré</span></a></li>
+<li class="partie-5"><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
+        <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="encadre histoire" id="histoire-1"><h3>Note historique : compléter le carré</h3>
+<div class="bloc-source">
+
+  <figure class="figure-source"><img src="figures/cours-01.svg" width="126" height="142" alt="Carré complété : x², deux rectangles de surface 5x et le carré de surface 25." loading="lazy"></figure><br>
+
+   \(x^2+10x=39\) : on ajoute le carré de \(25\) pour obtenir \((x+5)^2=64\).
+</div> 
+<div class="bloc-source">
+Vers 820, à Bagdad, <strong>Al-Khwârizmî</strong> écrit un traité de calcul dont le titre a donné le mot
+« algèbre  » (<em>al-jabr</em>). Il y résout, sans aucune lettre ni aucun nombre négatif, des problèmes comme
+« un carré et dix de ses racines égalent trente-neuf  », c'est-à-dire \(x^2+10x=39\). Sa justification est
+géométrique : au carré de côté \(x\), on accole deux rectangles de côtés \(x\) et \(5\) ; pour obtenir un grand carré,
+il manque un carré d'aire \(25\). Le grand carré a donc pour aire \(39+25=64\), son côté est \(8\), et \(x=8-5=3\).
+C'est exactement la <strong>complétion du carré</strong> de ce chapitre. Son nom latinisé a donné le mot
+« algorithme  ».
+
+ Source : Wikipédia, articles « Al-Khwârizmî  » et « Équation du second degré  ».
+</div>
+</section>
+
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs" role="list"><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Reconnaître une fonction du second degré.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Compléter le carré ; forme canonique.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Variations, extremum, parabole.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Résoudre une équation du second degré.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Factoriser (racine évidente, somme, produit).</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Signe d'une fonction du second degré.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Résoudre une inéquation.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Choisir la forme adaptée.</div></li></ul></section>
+
+Rappels de 2de : pour tous réels \(u\) et \(v\), \((u+v)^2=u^2+2uv+v^2\), \((u-v)^2=u^2-2uv+v^2\) et \((u+v)(u-v)=u^2-v^2\) ;
+un carré est toujours positif ou nul ; pour \(k&gt;0\), l'équation \(X^2=k\) a deux solutions, \(\sqrt{k}\) et \(-\sqrt{k}\).
+
+<section class="partie partie-1"><h2 id="canonique"><span>1</span> Fonctions polynômes du second degré, forme canonique</h2>
+
+<section class="encadre definition" id="def:poly"><h3>Définition 1 <span>(fonction polynôme du second degré)</span></h3>
+
+Une fonction \(f\) définie sur \(\R\) est une <strong>fonction polynôme du second degré</strong> s'il existe trois réels \(a\),
+\(b\), \(c\), avec \(a\neq0\), tels que, pour tout réel \(x\),
+<div class="formule">\[f(x)=ax^2+bx+c.\]</div>
+Cette écriture est la <strong>forme développée réduite</strong> de \(f(x)\) ; \(a\), \(b\) et \(c\) sont ses <strong>coefficients</strong>.
+</section>
+
+<section class="encadre exemple" id="ex:reconnaitre"><h3>Exemple 1 : reconnaître une fonction du second degré</h3>
+
+<ul class="">
+<li> \(f(x)=3x^2-5x+1\) : oui, avec \(a=3\), \(b=-5\) et \(c=1\).
+  </li>
+<li> \(g(x)=4-x^2\) : oui, avec \(a=-1\), \(b=0\) et \(c=4\) (l'ordre des termes n'a pas d'importance).
+  </li>
+<li> \(h(x)=(x-2)(2x+1)\) : on développe, \(h(x)=2x^2+x-4x-2=2x^2-3x-2\) ; oui, avec \(a=2\), \(b=-3\), \(c=-2\).
+  </li>
+<li> \(k(x)=(x+1)^2-x^2\) : on développe, \(k(x)=x^2+2x+1-x^2=2x+1\) ; <strong>non</strong>, \(k\) est une fonction affine.
+</li>
+</ul>
+</section>
+
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+La fonction carré, \(x\longmapsto x^2\), est la fonction polynôme du second degré la plus simple : \(a=1\), \(b=0\), \(c=0\).
+</section>
+
+Dans toute la suite, \(f\) est la fonction polynôme du second degré définie sur \(\R\) par \(f(x)=ax^2+bx+c\), avec \(a\neq0\).
+
+<section class="encadre proposition" id="prop:completion"><h3>Proposition 2 <span>(complétion du carré)</span></h3>
+
+Pour tous réels \(x\) et \(k\) :
+<div class="formule">\[x^2+2kx=(x+k)^2-k^2 \qquad\text{et}\qquad x^2-2kx=(x-k)^2-k^2.\]</div>
+</section>
+
+<section class="encadre preuvep" id="preuvep-6"><h3>Preuve</h3>
+On développe le second membre : \((x+k)^2-k^2=x^2+2kx+k^2-k^2=x^2+2kx\). De même,
+\((x-k)^2-k^2=x^2-2kx+k^2-k^2=x^2-2kx\).
+</section>
+
+<section class="encadre methode" id="methode-7"><h3>Méthode : compléter le carré (cas simples)</h3>
+On repère le début d'une identité remarquable : \(x^2+2kx\) est le début de \((x+k)^2\). On écrit donc
+\(x^2+2kx=(x+k)^2-k^2\) : on « ajoute et on retranche  » \(k^2\). Si \(a\neq1\), on commence par mettre \(a\) en
+facteur dans les termes en \(x^2\) et en \(x\).
+</section>
+
+<section class="encadre exemple" id="ex:completion"><h3>Exemple 2 : compléter le carré</h3>
+
+Écrire sous la forme \(a(x-\alpha)^2+\beta\) :   \(f(x)=x^2+6x+5\)   et   \(g(x)=2x^2-4x-6\).
+</section>
+
+<section class="encadre redaction" id="redaction-9"><h3>Rédaction</h3>
+\(x^2+6x\) est le début de \((x+3)^2=x^2+6x+9\), donc \(x^2+6x=(x+3)^2-9\) et
+\(f(x)=(x+3)^2-9+5=(x+3)^2-4\).
+
+On met \(2\) en facteur dans les deux premiers termes : \(g(x)=2\big(x^2-2x\big)-6\). Or \(x^2-2x=(x-1)^2-1\), donc
+\(g(x)=2\Big((x-1)^2-1\Big)-6=2(x-1)^2-2-6=2(x-1)^2-8\).
+</section>
+
+<section class="encadre proposition" id="prop:canonique"><h3>Proposition 3 <span>(forme canonique)</span></h3>
+
+Il existe deux réels \(\alpha\) et \(\beta\) tels que, pour tout réel \(x\),
+<div class="formule">\[f(x)=a(x-\alpha)^2+\beta, \qquad\text{avec}\qquad \alpha=-\frac{b}{2a} \quad\text{et}\quad \beta=f(\alpha).\]</div>
+Cette écriture est la <strong>forme canonique</strong> de \(f(x)\).
+</section>
+
+<section class="encadre preuvep" id="preuvep-11"><h3>Preuve</h3>
+On met \(a\) en facteur dans les deux premiers termes, puis on complète le carré (proposition <a href="#prop:completion">2</a>,
+avec \(k=\dfrac{b}{2a}\)) :
+<div class="formule">\[f(x)=a\left(x^2+\frac{b}{a}\,x\right)+c=a\left(\Big(x+\frac{b}{2a}\Big)^2-\frac{b^2}{4a^2}\right)+c
+       =a\Big(x+\frac{b}{2a}\Big)^2-\frac{b^2}{4a}+c.\]</div>
+Avec \(\alpha=-\dfrac{b}{2a}\) et \(\beta=c-\dfrac{b^2}{4a}\), on a bien \(f(x)=a(x-\alpha)^2+\beta\) pour tout réel \(x\).
+En particulier, pour \(x=\alpha\) : \(f(\alpha)=a\times0^2+\beta=\beta\).
+</section>
+
+<section class="encadre methode" id="methode-12"><h3>Méthode : déterminer la forme canonique</h3>
+<ol class="">
+<li> On calcule \(\alpha=-\dfrac{b}{2a}\).
+  </li>
+<li> On calcule \(\beta=f(\alpha)\), en remplaçant \(x\) par \(\alpha\) dans la forme développée.
+  </li>
+<li> On écrit \(f(x)=a(x-\alpha)^2+\beta\), et l'on peut vérifier en développant.
+</li>
+</ol>
+Dans les cas simples, on peut aussi compléter le carré directement (exemple <a href="#ex:completion">2</a>).
+</section>
+
+<section class="encadre exemple" id="ex:canonique"><h3>Exemple 3 : forme canonique par \(\alpha\) et \(\beta\)</h3>
+
+Déterminer la forme canonique de \(f(x)=2x^2-4x-6\), puis celle de \(h(x)=-x^2+6x-5\).
+</section>
+
+<section class="encadre redaction" id="redaction-14"><h3>Rédaction</h3>
+
+<strong>1.</strong>  Pour \(f\) : \(a=2\), \(b=-4\), \(c=-6\).   \(\alpha=-\dfrac{-4}{2\times2}=1\)   et  
+\(\beta=f(1)=2\times1^2-4\times1-6=-8\).   Donc \(f(x)=2(x-1)^2-8\).<br>
+
+Vérification : \(2(x-1)^2-8=2\big(x^2-2x+1\big)-8=2x^2-4x-6\). On retrouve l'exemple <a href="#ex:completion">2</a>.
+
+<strong>2.</strong>  Pour \(h\) : \(a=-1\), \(b=6\), \(c=-5\).   \(\alpha=-\dfrac{6}{2\times(-1)}=3\)   et  
+\(\beta=h(3)=-3^2+6\times3-5=-9+18-5=4\).   Donc \(h(x)=-(x-3)^2+4\).
+</section>
+
+<section class="encadre attention" id="attention-15"><h3>Attention : les signes dans la forme canonique</h3>
+<ul class="">
+<li> \(\alpha=-\dfrac{b}{2a}\) : ne pas oublier le signe \(-\), ni les parenthèses autour de \(2a\).
+  </li>
+<li> La forme canonique s'écrit avec \(x-\alpha\) : si \(\alpha=-3\), on écrit \((x-(-3))^2=(x+3)^2\). Ainsi, dans
+        \(f(x)=4(x+3)^2+1\), on lit \(\alpha=-3\) (et non \(3\)) et \(\beta=1\).
+  </li>
+<li> \(-3^2=-9\), alors que \((-3)^2=9\) : le carré porte sur \(3\) seulement s'il n'y a pas de parenthèses.
+</li>
+</ul>
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-canonique" aria-labelledby="entrainement-canonique-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-canonique-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans \(a(x-\alpha)^2+\beta\), le coefficient \(a\) est celui de \(x^2\) dans la forme développée.</legend>
+      <label><input type="radio" name="entrainement-canonique-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-canonique-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le coefficient de \(x^2\) issu du carré est \(a\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Dans \(2(x+3)^2-1\), on a \(\alpha=3\).</legend>
+      <label><input type="radio" name="entrainement-canonique-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-canonique-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On écrit \(x+3=x-(-3)\) ; donc \(\alpha=-3\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Quelle est la forme canonique de \(x^2-6x+10\) ?</legend>
+      <label><input type="radio" name="entrainement-canonique-3" value="0" required> <span>\((x+3)^2+1\)</span></label>
+      <label><input type="radio" name="entrainement-canonique-3" value="1" required> <span>\((x-6)^2+1\)</span></label>
+      <label><input type="radio" name="entrainement-canonique-3" value="2" required> <span>\((x-3)^2+1\)</span></label>
+      <label><input type="radio" name="entrainement-canonique-3" value="3" required> <span>\((x-3)^2+10\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On utilise \(x^2-6x=(x-3)^2-9\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \(x^2+4x+4=(x+2)^2\).</legend>
+      <label><input type="radio" name="entrainement-canonique-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-canonique-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il s’agit du carré d’une somme.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Dans \(-3(x-2)^2+5\), combien vaut \(\beta\) ?</legend>
+      <label><input type="radio" name="entrainement-canonique-5" value="0" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-canonique-5" value="1" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-canonique-5" value="2" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-canonique-5" value="3" required> <span>\(-5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le terme ajouté après le carré est \(5\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-2"><h2 id="variations"><span>2</span> Parabole et variations</h2>
+
+<section class="encadre definition" id="def:parabole"><h3>Définition 4 <span>(parabole)</span></h3>
+
+Dans un repère orthogonal, la courbe représentative de la fonction polynôme du second degré \(f\) est appelée
+<strong>parabole</strong> d'équation \(y=ax^2+bx+c\).
+</section>
+
+<div class="bloc-source">
+<strong>Exemple.</strong> Sur la figure ci-contre :
+<ul class="">
+<li> en bleu, la parabole d'équation \(y=x^2-2x-3\) : ici \(a=1&gt;0\), elle est « tournée vers le haut  » ;
+  </li>
+<li> en orange, la parabole d'équation \(y=-0{,}5x^2-x+3{,}5\) : ici \(a=-0{,}5&lt;0\), elle est « tournée vers le
+        bas  ».
+</li>
+</ul>
+Chacune a un point « le plus bas  » ou « le plus haut  » : c'est ce que précise la proposition suivante.
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/cours-02.svg" width="258" height="229" alt="Deux paraboles : en bleu y = x² − 2x − 3, en orange y = −0,5x² − x + 3,5." loading="lazy"><figcaption id="fig:paraboles"><strong>Figure 1</strong> · En bleu, \(y=x^2-2x-3\) ; en orange, \(y=-0{,}5x^2-x+3{,}5\).</figcaption></figure>
+
+</div>
+
+<section class="encadre proposition" id="prop:variations"><h3>Proposition 5 <span>(variations)</span></h3>
+
+Soit \(f(x)=a(x-\alpha)^2+\beta\) la forme canonique de \(f(x)\).
+<ul class="">
+<li> Si \(a&gt;0\), \(f\) est <strong>décroissante</strong> sur \(\Intof{-\infty}{\alpha}\) et <strong>croissante</strong> sur
+        \(\Intfo{\alpha}{+\infty}\) : \(f\) admet un <strong>minimum</strong>, égal à \(\beta\), atteint en \(x=\alpha\).
+  </li>
+<li> Si \(a&lt;0\), \(f\) est <strong>croissante</strong> sur \(\Intof{-\infty}{\alpha}\) et <strong>décroissante</strong> sur
+        \(\Intfo{\alpha}{+\infty}\) : \(f\) admet un <strong>maximum</strong>, égal à \(\beta\), atteint en \(x=\alpha\).
+</li>
+</ul>
+
+<div class="bloc-source">
+<span> Si \(a&gt;0\)</span>
+<figure class="figure-source"><img src="figures/cours-03.svg" width="266" height="89" alt="Variations si a &gt; 0 : décroissance jusqu’à α puis croissance, minimum β." loading="lazy"></figure>
+</div> 
+<div class="bloc-source">
+<span> Si \(a&lt;0\)</span>
+<figure class="figure-source"><img src="figures/cours-04.svg" width="266" height="89" alt="Variations si a &lt; 0 : croissance jusqu’à α puis décroissance, maximum β." loading="lazy"></figure>
+</div>
+</section>
+
+<section class="encadre preuvep" id="preuvep-18"><h3>Preuve</h3>
+On traite le cas \(a&gt;0\) ; le cas \(a&lt;0\) est identique, avec toutes les inégalités dans l'autre sens.
+<ul class="">
+<li> <strong>Minimum.</strong> Pour tout réel \(x\), \(f(x)-\beta=a(x-\alpha)^2\geqslant0\), car un carré est positif et
+        \(a&gt;0\). Donc \(f(x)\geqslant\beta=f(\alpha)\) : \(\beta\) est le minimum de \(f\), atteint en \(\alpha\).
+  </li>
+<li> <strong>Variations.</strong> Soient \(u\) et \(v\) deux réels tels que \(u&lt;v\). On factorise avec \(X^2-Y^2=(X-Y)(X+Y)\) :
+        <div class="formule">\[f(v)-f(u)=a\Big((v-\alpha)^2-(u-\alpha)^2\Big)=a(v-u)(v+u-2\alpha).\]</div>
+        Si \(u&lt;v\leqslant\alpha\), alors \(u+v&lt;2\alpha\) : \(v+u-2\alpha&lt;0\), \(v-u&gt;0\) et \(a&gt;0\), donc \(f(v)-f(u)&lt;0\), soit
+        \(f(v)&lt;f(u)\) : \(f\) est décroissante sur \(\Intof{-\infty}{\alpha}\).<br>
+
+        Si \(\alpha\leqslant u&lt;v\), alors \(u+v&gt;2\alpha\), donc \(f(v)-f(u)&gt;0\) : \(f\) est croissante sur \(\Intfo{\alpha}{+\infty}\).
+</li>
+</ul>
+</section>
+
+<section class="encadre remarque" id="remarque-19"><h3>Remarque</h3>
+<ul class="">
+<li> Le point \(S(\alpha\pv\beta)\) s'appelle le <strong>sommet</strong> de la parabole : c'est son point le plus bas si
+        \(a&gt;0\), le plus haut si \(a&lt;0\). Sur la figure <a href="#fig:paraboles">1</a>, les sommets sont \((1\pv -4)\) et \((-1\pv 4)\).
+  </li>
+<li> La droite d'équation \(x=\alpha\) est un <strong>axe de symétrie</strong> de la parabole : pour tout réel \(h\),
+        \(f(\alpha+h)=ah^2+\beta=f(\alpha-h)\), donc les points d'abscisses \(\alpha+h\) et \(\alpha-h\) sont à la même hauteur.
+</li>
+</ul>
+</section>
+
+<section class="encadre remarque" id="remarque-20"><h3>Remarque</h3>
+<div class="bloc-source">
+La parabole d'équation \(y=a(x-\alpha)^2+\beta\) s'obtient en <strong>décalant</strong> celle d'équation \(y=ax^2\) de \(\alpha\)
+horizontalement, puis de \(\beta\) verticalement. Ci-contre, \(y=0{,}5x^2\) (en gris) et \(y=0{,}5(x-3)^2+1\) (en bleu) :
+le sommet passe de \((0\pv 0)\) à \((3\pv 1)\).
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/cours-05.svg" width="227" height="163" alt="De y = 0,5x² à y = 0,5(x − 3)² + 1 : le sommet passe de (0 ; 0) à (3 ; 1)." loading="lazy"><figcaption id="fig:decalage"><strong>Figure 2</strong> · Décaler une parabole.</figcaption></figure>
+
+</div>
+</section>
+
+<section class="encadre exemple" id="ex:variations"><h3>Exemple 4 : variations et extremum</h3>
+
+<div class="bloc-source">
+Dresser le tableau de variations de \(h(x)=-x^2+6x-5\) et donner son extremum.
+
+D'après l'exemple <a href="#ex:canonique">3</a>, \(h(x)=-(x-3)^2+4\) : \(a=-1&lt;0\), \(\alpha=3\) et \(\beta=4\). D'après la
+proposition <a href="#prop:variations">5</a>, \(h\) est croissante sur \(\Intof{-\infty}{3}\), décroissante sur
+\(\Intfo{3}{+\infty}\), et admet un <strong>maximum</strong> égal à \(4\), atteint en \(x=3\). Le sommet de la parabole est \((3\pv 4)\).
+
+<figure class="figure-source"><img src="figures/cours-06.svg" width="266" height="93" alt="Variations de h : croissante jusqu’à 3, décroissante ensuite, maximum 4." loading="lazy"></figure>
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/cours-07.svg" width="186" height="237" alt="Parabole de h, de sommet (3 ; 4)." loading="lazy"><figcaption id="fig:h"><strong>Figure 3</strong> · \(y=-x^2+6x-5\).</figcaption></figure>
+
+</div>
+</section>
+
+<section class="encadre exemple" id="ex:optimisation"><h3>Exemple 5 : un problème d'optimisation</h3>
+
+Un rectangle a un périmètre de \(20\) cm. Quelles dimensions donnent l'aire la plus grande ?
+</section>
+
+<section class="encadre redaction" id="redaction-23"><h3>Rédaction</h3>
+On note \(x\) la largeur, en cm (\(0&lt;x&lt;10\)) ; la longueur est alors \(10-x\), et l'aire est
+\(A(x)=x(10-x)=-x^2+10x\). C'est une fonction polynôme du second degré, avec \(a=-1&lt;0\).<br>
+
+\(\alpha=-\dfrac{10}{2\times(-1)}=5\) et \(\beta=A(5)=-25+50=25\). D'après la proposition <a href="#prop:variations">5</a>,
+\(A\) admet un maximum égal à \(25\), atteint pour \(x=5\). L'aire est la plus grande pour un <strong>carré</strong> de
+côté \(5\) cm ; elle vaut alors \(25\) cm\(^2\).
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-variations" aria-labelledby="entrainement-variations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-variations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour \(a&gt;0\), la fonction \(a(x-\alpha)^2+\beta\) admet un minimum.</legend>
+      <label><input type="radio" name="entrainement-variations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-variations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré est positif ou nul et son coefficient est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Pour \(a&lt;0\), l’ordonnée du sommet est l’abscisse où le maximum est atteint.</legend>
+      <label><input type="radio" name="entrainement-variations-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-variations-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le maximum vaut \(\beta\) et il est atteint en \(x=\alpha\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Quel est le sommet de \(y=-2(x-3)^2+5\) ?</legend>
+      <label><input type="radio" name="entrainement-variations-3" value="0" required> <span>\((3\,;-2)\)</span></label>
+      <label><input type="radio" name="entrainement-variations-3" value="1" required> <span>\((3\,;5)\)</span></label>
+      <label><input type="radio" name="entrainement-variations-3" value="2" required> <span>\((5\,;3)\)</span></label>
+      <label><input type="radio" name="entrainement-variations-3" value="3" required> <span>\((-3\,;5)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On lit \((\alpha\,;\beta)=(3\,;5)\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. L’axe de symétrie de \(y=(x+1)^2-3\) est la droite \(x=-1\).</legend>
+      <label><input type="radio" name="entrainement-variations-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-variations-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’axe vertical passe par le sommet d’abscisse \(-1\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Sur quel intervalle \(f(x)=-(x-4)^2+6\) est-elle décroissante ?</legend>
+      <label><input type="radio" name="entrainement-variations-5" value="0" required> <span>\(]-\infty\,;4]\)</span></label>
+      <label><input type="radio" name="entrainement-variations-5" value="1" required> <span>\([6\,;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-variations-5" value="2" required> <span>\(\mathbb R\)</span></label>
+      <label><input type="radio" name="entrainement-variations-5" value="3" required> <span>\([4\,;+\infty[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La parabole est tournée vers le bas et décroît après son sommet, d’abscisse \(4\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-3"><h2 id="racines"><span>3</span> Racines, discriminant, factorisation</h2>
+
+<section class="encadre definition" id="def:racine"><h3>Définition 6 <span>(racine, équation du second degré)</span></h3>
+
+<ul class="">
+<li> Une <strong>racine</strong> de \(f\) est un réel \(x_0\) tel que \(f(x_0)=0\).
+  </li>
+<li> L'équation \(ax^2+bx+c=0\), d'inconnue \(x\), est une <strong>équation du second degré</strong>. Ses solutions sont
+        les racines de \(f\) ; graphiquement, ce sont les abscisses des points d'intersection de la parabole avec
+        l'axe des abscisses.
+</li>
+</ul>
+</section>
+
+<section class="encadre definition" id="def:discriminant"><h3>Définition 7 <span>(discriminant)</span></h3>
+
+Le <strong>discriminant</strong> de \(f\) (ou de l'équation \(ax^2+bx+c=0\)) est le réel
+<div class="formule">\[\Delta=b^2-4ac.\]</div>
+</section>
+
+<section class="encadre proposition" id="prop:betadelta"><h3>Proposition 8 <span>(forme canonique et discriminant)</span></h3>
+
+Avec \(\alpha=-\dfrac{b}{2a}\) :   \(\beta=f(\alpha)=-\dfrac{\Delta}{4a}\),   donc, pour tout réel \(x\),
+  \(f(x)=a(x-\alpha)^2-\dfrac{\Delta}{4a}\).
+</section>
+
+<section class="encadre preuvep" id="preuvep-27"><h3>Preuve</h3>
+\(f(\alpha)=a\times\dfrac{b^2}{4a^2}+b\times\left(-\dfrac{b}{2a}\right)+c=\dfrac{b^2}{4a}-\dfrac{2b^2}{4a}+\dfrac{4ac}{4a}
+=\dfrac{-b^2+4ac}{4a}=-\dfrac{b^2-4ac}{4a}=-\dfrac{\Delta}{4a}\). On conclut avec la proposition <a href="#prop:canonique">3</a>.
+</section>
+
+<section class="encadre theoreme" id="th:resolution"><h3>Théorème 9 <span>(résolution de l'équation du second degré)</span></h3>
+
+<ul class="">
+<li> Si \(\Delta&gt;0\), l'équation \(ax^2+bx+c=0\) a <strong>deux solutions</strong> distinctes :
+        <div class="formule">\[x_1=\frac{-b-\sqrt{\Delta}}{2a} \qquad\text{et}\qquad x_2=\frac{-b+\sqrt{\Delta}}{2a}.\]</div>
+  </li>
+<li> Si \(\Delta=0\), elle a <strong>une seule solution</strong> : \(x_0=-\dfrac{b}{2a}\) (on dit que c'est une
+        <strong>racine double</strong>).
+  </li>
+<li> Si \(\Delta&lt;0\), elle n'a <strong>aucune solution</strong> réelle.
+</li>
+</ul>
+</section>
+
+<section class="encadre preuvet" id="preuvet-29"><h3>Preuve</h3>
+D'après la proposition <a href="#prop:betadelta">8</a>, en divisant ensuite les deux membres par \(a\), qui n'est pas nul :
+<div class="formule">\[ax^2+bx+c=0 \iff a(x-\alpha)^2-\frac{\Delta}{4a}=0 \iff a(x-\alpha)^2=\frac{\Delta}{4a}
+   \iff (x-\alpha)^2=\frac{\Delta}{4a^2}.\]</div>
+Le nombre \(4a^2\) est strictement positif, donc \(\dfrac{\Delta}{4a^2}\) est du signe de \(\Delta\).
+<ul class="">
+<li> Si \(\Delta&lt;0\) : un carré n'est jamais strictement négatif, donc l'équation n'a aucune solution.
+  </li>
+<li> Si \(\Delta=0\) : \((x-\alpha)^2=0\iff x-\alpha=0\iff x=\alpha=-\dfrac{b}{2a}\).
+  </li>
+<li> Si \(\Delta&gt;0\) : l'équation \(X^2=k\) avec \(k&gt;0\) a deux solutions, \(\sqrt{k}\) et \(-\sqrt{k}\). Ici, les deux nombres
+        \(\dfrac{\sqrt{\Delta}}{2a}\) et \(-\dfrac{\sqrt{\Delta}}{2a}\) ont pour carré \(\dfrac{\Delta}{4a^2}\) et sont opposés :
+        ce sont donc ces deux solutions (dans un ordre qui dépend du signe de \(a\)). Ainsi
+        <div class="formule">\[(x-\alpha)^2=\frac{\Delta}{4a^2}\iff x-\alpha=-\frac{\sqrt{\Delta}}{2a}\ \text{ ou }\ x-\alpha=\frac{\sqrt{\Delta}}{2a}
+           \iff x=\frac{-b-\sqrt{\Delta}}{2a}\ \text{ ou }\ x=\frac{-b+\sqrt{\Delta}}{2a},\]</div>
+        car \(\alpha=\dfrac{-b}{2a}\). Ces deux solutions sont distinctes, car \(\sqrt{\Delta}\neq0\).
+</li>
+</ul>
+</section>
+
+<section class="encadre remarque" id="remarque-30"><h3>Remarque</h3>
+<ul class="">
+<li> Si \(\Delta\geqslant0\), les racines sont symétriques par rapport à \(\alpha\) : \(\alpha=\dfrac{x_1+x_2}{2}\)
+        (le sommet est « à mi-chemin  » des racines, voir le bandeau du chapitre).
+  </li>
+<li> Le mot « discriminant  » vient de ce que le signe de \(\Delta\) permet de distinguer (« discriminer  »)
+        les trois cas.
+</li>
+</ul>
+</section>
+
+<section class="encadre exemple" id="ex:resolution"><h3>Exemple 6 : résoudre trois équations</h3>
+
+Résoudre dans \(\R\) :   (E\(_1\)) \(2x^2-4x-6=0\) ;   (E\(_2\)) \(4x^2-12x+9=0\) ;   (E\(_3\)) \(x^2+x+1=0\).
+</section>
+
+<section class="encadre redaction" id="redaction-32"><h3>Rédaction</h3>
+
+<strong>(E\(_1\)).</strong>  \(a=2\), \(b=-4\), \(c=-6\).   \(\Delta=(-4)^2-4\times2\times(-6)=16+48=64&gt;0\) : deux solutions,
+<div class="formule">\[x_1=\frac{4-\sqrt{64}}{2\times2}=\frac{4-8}{4}=-1 \qquad\text{et}\qquad x_2=\frac{4+8}{4}=3. \qquad
+   \mathscr{S}=\{-1\pv 3\}.\]</div>
+
+<strong>(E\(_2\)).</strong>  \(\Delta=(-12)^2-4\times4\times9=144-144=0\) : une seule solution, \(x_0=-\dfrac{-12}{2\times4}=\dfrac{3}{2}\).
+  \(\mathscr{S}=\left\{\dfrac32\right\}\).
+
+<strong>(E\(_3\)).</strong>  \(\Delta=1^2-4\times1\times1=-3&lt;0\) : aucune solution.   \(\mathscr{S}=\varnothing\).
+</section>
+
+<section class="encadre attention" id="attention-33"><h3>Attention : le carré d'un nombre négatif</h3>
+\((-4)^2=16\), mais à la calculatrice \(-4^2\) donne \(-16\). Toujours mettre \(b\) entre parenthèses quand il est négatif :
+\(\Delta=(-4)^2-\dots\) Et \(\Delta=b^2-4ac\) : le terme \(-4ac\) change de signe quand \(a\) et \(c\) sont de signes contraires.
+</section>
+
+<section class="encadre theoreme" id="th:factorisation"><h3>Théorème 10 <span>(forme factorisée)</span></h3>
+
+<ul class="">
+<li> Si \(\Delta&gt;0\), pour tout réel \(x\) :   \(f(x)=a(x-x_1)(x-x_2)\),   où \(x_1\) et \(x_2\) sont les racines de \(f\).
+  </li>
+<li> Si \(\Delta=0\), pour tout réel \(x\) :   \(f(x)=a(x-x_0)^2\),   où \(x_0\) est la racine double.
+  </li>
+<li> Si \(\Delta&lt;0\), \(f(x)\) ne peut pas s'écrire comme un produit de deux facteurs du premier degré.
+</li>
+</ul>
+</section>
+
+<section class="encadre preuvet" id="preuvet-35"><h3>Preuve</h3>
+D'après la proposition <a href="#prop:betadelta">8</a>, \(f(x)=a\left((x-\alpha)^2-\dfrac{\Delta}{4a^2}\right)\).
+<ul class="">
+<li> Si \(\Delta&gt;0\) : \(\dfrac{\Delta}{4a^2}=\left(\dfrac{\sqrt{\Delta}}{2a}\right)^2\), et avec \(u^2-v^2=(u-v)(u+v)\),
+        <div class="formule">\[\begin{aligned}
+        f(x)&amp;=a\left(x-\alpha-\frac{\sqrt{\Delta}}{2a}\right)\left(x-\alpha+\frac{\sqrt{\Delta}}{2a}\right)\\
+            &amp;=a\left(x-\frac{-b+\sqrt{\Delta}}{2a}\right)\left(x-\frac{-b-\sqrt{\Delta}}{2a}\right)=a(x-x_2)(x-x_1).
+        \end{aligned}\]</div>
+  </li>
+<li> Si \(\Delta=0\) : \(f(x)=a(x-\alpha)^2\), et \(\alpha=x_0\).
+  </li>
+<li> Si \(\Delta&lt;0\) : si l'on avait \(f(x)=(mx+p)(m'x+p')\) avec \(m\neq0\), alors \(f\left(-\dfrac{p}{m}\right)=0\), et \(f\)
+        aurait une racine, ce qui contredit le théorème <a href="#th:resolution">9</a>.
+</li>
+</ul>
+</section>
+
+<section class="encadre corollaire" id="cor:annulent"><h3>Corollaire 11 <span>(fonctions qui s'annulent en deux réels donnés)</span></h3>
+
+Soient \(x_1\) et \(x_2\) deux réels distincts. Les fonctions polynômes du second degré qui s'annulent en \(x_1\) et en \(x_2\)
+sont les fonctions \(x\longmapsto a(x-x_1)(x-x_2)\), où \(a\) est un réel non nul.
+</section>
+
+<section class="encadre preuvec" id="preuvec-37"><h3>Preuve</h3>
+Une telle fonction s'annule bien en \(x_1\) et en \(x_2\) (un produit est nul si l'un de ses facteurs est nul).
+Réciproquement, si une fonction polynôme du second degré \(f\) s'annule en \(x_1\) et en \(x_2\), elle a deux racines
+distinctes : d'après le théorème <a href="#th:resolution">9</a>, son discriminant est strictement positif (sinon elle aurait au plus
+une racine), et ses racines sont \(x_1\) et \(x_2\). Le théorème <a href="#th:factorisation">10</a> donne \(f(x)=a(x-x_1)(x-x_2)\).
+</section>
+
+<div class="bloc-source">
+<strong>Exemple.</strong> Déterminons la fonction polynôme du second degré \(f\) dont la courbe coupe l'axe des abscisses en
+\(-1\) et \(3\) et passe par le point \((0\pv 6)\). D'après le corollaire <a href="#cor:annulent">11</a>, \(f(x)=a(x+1)(x-3)\), avec
+\(a\neq0\). Comme \(f(0)=6\) : \(a\times1\times(-3)=6\), donc \(a=-2\). Ainsi \(f(x)=-2(x+1)(x-3)\), soit, en développant,
+\(f(x)=-2x^2+4x+6\).
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/cours-08.svg" width="153" height="219" alt="Parabole passant par (0 ; 6), de racines −1 et 3." loading="lazy"><figcaption id="fig:annulent"><strong>Figure 4</strong> · \(y=-2(x+1)(x-3)\).</figcaption></figure>
+
+</div>
+
+<section class="encadre proposition" id="prop:somprod"><h3>Proposition 12 <span>(somme et produit des racines)</span></h3>
+
+Si \(\Delta&gt;0\), les racines \(x_1\) et \(x_2\) de \(f\) vérifient :
+<div class="formule">\[x_1+x_2=-\frac{b}{a} \qquad\text{et}\qquad x_1\times x_2=\frac{c}{a}.\]</div>
+</section>
+
+<section class="encadre preuvep" id="preuvep-39"><h3>Preuve</h3>
+Avec les formules du théorème <a href="#th:resolution">9</a> :
+\(x_1+x_2=\dfrac{-b-\sqrt{\Delta}-b+\sqrt{\Delta}}{2a}=\dfrac{-2b}{2a}=-\dfrac{b}{a}\), et, avec \((u-v)(u+v)=u^2-v^2\),
+<div class="formule">\[x_1\times x_2=\frac{(-b-\sqrt{\Delta})(-b+\sqrt{\Delta})}{4a^2}=\frac{b^2-\Delta}{4a^2}=\frac{b^2-b^2+4ac}{4a^2}
+   =\frac{4ac}{4a^2}=\frac{c}{a}.\]</div>
+</section>
+
+<section class="encadre methode" id="methode-40"><h3>Méthode : factoriser sans calculer le discriminant</h3>
+Avant de calculer \(\Delta\), on cherche une factorisation directe :
+<ul class="">
+<li> <strong>pas de terme constant</strong> (\(c=0\)) : on met \(x\) en facteur, \(3x^2-5x=x(3x-5)\) ;
+  </li>
+<li> <strong>pas de terme en \(x\)</strong> (\(b=0\)) : identité remarquable, \(4x^2-9=(2x-3)(2x+3)\) ; et \(x^2+5\), qui est
+        toujours strictement positif, n'a pas de racine ;
+  </li>
+<li> <strong>identité remarquable</strong> reconnue : \(x^2-6x+9=(x-3)^2\) ;
+  </li>
+<li> <strong>racine évidente</strong> : on teste \(0\), \(1\), \(-1\), \(2\), \(-2\)… ; si \(x_1\) est racine, l'autre se déduit du
+        produit \(x_1x_2=\dfrac{c}{a}\) (ou de la somme) ;
+  </li>
+<li> <strong>racines entières</strong> trouvées de tête : pour \(x^2-7x+10\), on cherche deux nombres de somme \(7\) et de
+        produit \(10\) : \(2\) et \(5\), donc \(x^2-7x+10=(x-2)(x-5)\).
+</li>
+</ul>
+Sinon, on applique les formules générales (théorèmes <a href="#th:resolution">9</a> et <a href="#th:factorisation">10</a>).
+</section>
+
+<section class="encadre exemple" id="ex:evidente"><h3>Exemple 7 : racine évidente</h3>
+
+Factoriser \(g(x)=3x^2-x-2\) sans calculer son discriminant.
+</section>
+
+<section class="encadre redaction" id="redaction-42"><h3>Rédaction</h3>
+\(g(1)=3-1-2=0\) : \(x_1=1\) est une racine évidente de \(g\). Le produit des racines vaut \(x_1x_2=\dfrac{c}{a}=-\dfrac23\)
+(proposition <a href="#prop:somprod">12</a>), donc \(x_2=-\dfrac23\). D'après le théorème <a href="#th:factorisation">10</a>, pour tout réel \(x\),
+<div class="formule">\[g(x)=3(x-1)\left(x+\frac23\right)=(x-1)(3x+2).\]</div>
+Vérification : \((x-1)(3x+2)=3x^2+2x-3x-2=3x^2-x-2\).
+</section>
+
+<section class="encadre methode" id="methode-43"><h3>Méthode : résoudre une équation du second degré en Python</h3>
+<div class="bloc-source">
+<pre><code>from math import sqrt
+
+def racines(a, b, c):
+    delta = b**2 - 4*a*c
+    if delta &gt; 0:
+        x1 = (-b - sqrt(delta)) / (2*a)
+        x2 = (-b + sqrt(delta)) / (2*a)
+        return [x1, x2]
+    elif delta == 0:
+        return [-b / (2*a)]
+    else:
+        return []
+
+print(racines(2, -4, -6))</code></pre>
+</div> 
+<div class="bloc-source">
+La fonction <code>racines</code> applique le théorème <a href="#th:resolution">9</a> et renvoie la <strong>liste</strong> des solutions de
+\(ax^2+bx+c=0\) : deux éléments, un seul, ou la liste vide <code>[]</code>.
+
+Ici, elle affiche <code>[-1.0, 3.0]</code> : ce sont les solutions de (E\(_1\)) dans l'exemple <a href="#ex:resolution">6</a>.
+<code>racines(1, 1, 1)</code> renvoie <code>[]</code>.
+</div>
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-racines" aria-labelledby="entrainement-racines-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-racines-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les racines d’un trinôme sont les solutions de \(f(x)=0\).</legend>
+      <label><input type="radio" name="entrainement-racines-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-racines-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une racine est une abscisse dont l’image est nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Un discriminant négatif donne deux racines réelles.</legend>
+      <label><input type="radio" name="entrainement-racines-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-racines-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Si \(\Delta&lt;0\), aucune solution n’est réelle.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Quel est le discriminant de \(x^2-4x+3\) ?</legend>
+      <label><input type="radio" name="entrainement-racines-3" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-racines-3" value="1" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-racines-3" value="2" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-racines-3" value="3" required> <span>\(28\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \((-4)^2-4\times1\times3=4\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quand \(\Delta=0\), il y a une racine réelle double.</legend>
+      <label><input type="radio" name="entrainement-racines-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-racines-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle vaut \(-\frac b{2a}\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Quelle est la forme factorisée de \(x^2-4x+3\) ?</legend>
+      <label><input type="radio" name="entrainement-racines-5" value="0" required> <span>\((x-2)^2\)</span></label>
+      <label><input type="radio" name="entrainement-racines-5" value="1" required> <span>\((x-1)(x+3)\)</span></label>
+      <label><input type="radio" name="entrainement-racines-5" value="2" required> <span>\((x-1)(x-3)\)</span></label>
+      <label><input type="radio" name="entrainement-racines-5" value="3" required> <span>\((x+1)(x+3)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les racines sont \(1\) et \(3\) et le coefficient dominant vaut \(1\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-4"><h2 id="signe"><span>4</span> Signe d'une fonction polynôme du second degré</h2>
+
+<section class="encadre proposition" id="prop:signefact"><h3>Proposition 13 <span>(signe d'une forme factorisée)</span></h3>
+
+Soient \(x_1&lt;x_2\) et \(f(x)=a(x-x_1)(x-x_2)\). Alors \(f(x)\) est <strong>du signe de \(a\)</strong> à l'extérieur de l'intervalle
+\(\Intff{x_1}{x_2}\), <strong>du signe contraire</strong> à l'intérieur, et nul en \(x_1\) et \(x_2\).
+<div class="centre">
+<figure class="figure-source"><img src="figures/cours-09.svg" width="608" height="70" alt="Signe de f : signe de a à l’extérieur des racines, signe contraire entre les racines, zéro aux racines." loading="lazy"></figure>
+</div>
+</section>
+
+<section class="encadre preuvep" id="preuvep-45"><h3>Preuve</h3>
+On dresse le tableau de signes du produit (méthode de 2de). Comme \(x_1&lt;x_2\) :
+<div class="centre">
+<figure class="figure-source"><img src="figures/cours-10.svg" width="421" height="122" alt="Tableau des signes de x − x₁, de x − x₂ et de leur produit." loading="lazy"></figure>
+</div>
+En multipliant par \(a\), on garde ces signes si \(a&gt;0\), on les change tous si \(a&lt;0\).
+</section>
+
+<section class="encadre theoreme" id="th:signe"><h3>Théorème 14 <span>(signe selon le discriminant)</span></h3>
+
+<ul class="">
+<li> Si \(\Delta&gt;0\) : \(f(x)\) est du signe de \(a\) à l'extérieur des racines, du signe contraire entre les racines
+        (proposition <a href="#prop:signefact">13</a>).
+  </li>
+<li> Si \(\Delta=0\) : \(f(x)\) est du signe de \(a\) pour tout \(x\neq x_0\), et \(f(x_0)=0\).
+  </li>
+<li> Si \(\Delta&lt;0\) : \(f(x)\) est du signe de \(a\) pour tout réel \(x\).
+</li>
+</ul>
+</section>
+
+<section class="encadre preuvet" id="preuvet-47"><h3>Preuve</h3>
+Le cas \(\Delta&gt;0\) est la proposition <a href="#prop:signefact">13</a>, grâce au théorème <a href="#th:factorisation">10</a>.
+<ul class="">
+<li> Si \(\Delta=0\) : \(f(x)=a(x-x_0)^2\), et \((x-x_0)^2&gt;0\) pour \(x\neq x_0\).
+  </li>
+<li> Si \(\Delta&lt;0\) : d'après la proposition <a href="#prop:betadelta">8</a>, \(f(x)=a\left((x-\alpha)^2+\dfrac{-\Delta}{4a^2}\right)\).
+        Ici \(-\Delta&gt;0\), donc le second facteur est la somme d'un carré et d'un nombre strictement positif : il est
+        strictement positif, et \(f(x)\) est du signe de \(a\).
+</li>
+</ul>
+</section>
+
+<div class="centre">
+
+<figure class="figure-source"><img src="figures/cours-16.svg" width="588" height="229" alt="Six cas de signe selon a et Δ. Pour Δ &gt; 0, deux racines et signe contraire à a entre elles. Pour Δ = 0, une racine double et signe de a ailleurs. Pour Δ &lt; 0, signe de a partout." loading="lazy"><figcaption id="fig:six"><strong>Figure 5</strong> · Position de la parabole par rapport à l'axe des abscisses, et signe de \(f(x)\), dans les six cas.</figcaption></figure>
+
+</div>
+
+<section class="encadre methode" id="methode-48"><h3>Méthode : résoudre une inéquation du second degré</h3>
+<ol class="">
+<li> On <strong>vide un membre</strong> (on soustrait aux deux membres ce qu'il contient) pour se ramener à
+        \(f(x)&gt;0\), \(f(x)\geqslant0\), \(f(x)&lt;0\) ou \(f(x)\leqslant0\).
+  </li>
+<li> On cherche les racines de \(f\) (factorisation directe ou discriminant).
+  </li>
+<li> On dresse le tableau de signes de \(f(x)\) (théorème <a href="#th:signe">14</a>), puis on lit l'ensemble des solutions,
+        en faisant attention aux crochets (racines comprises ou non).
+</li>
+</ol>
+</section>
+
+<section class="encadre exemple" id="ex:inequation"><h3>Exemple 8 : inéquations</h3>
+
+Résoudre dans \(\R\) :   (I\(_1\)) \(-x^2+6x\geqslant5\)   et   (I\(_2\)) \(x^2+x+1&gt;0\).
+</section>
+
+<section class="encadre redaction" id="redaction-50"><h3>Rédaction</h3>
+
+<strong>(I\(_1\)).</strong>  On soustrait \(5\) aux deux membres : (I\(_1\)) \(\iff -x^2+6x-5\geqslant0\). On note \(h(x)=-x^2+6x-5\).
+\(h(1)=-1+6-5=0\) : \(1\) est une racine évidente ; le produit des racines vaut \(\dfrac{c}{a}=\dfrac{-5}{-1}=5\), donc
+l'autre racine est \(5\). Comme \(a=-1&lt;0\), \(h(x)\) est négatif à l'extérieur des racines et positif entre elles :
+<div class="centre">
+<figure class="figure-source"><img src="figures/cours-17.svg" width="396" height="66" alt="Signe de h : négatif avant 1, positif entre 1 et 5, négatif après 5, nul en 1 et 5." loading="lazy"></figure>
+</div>
+\(\mathscr{S}=\Intff{1}{5}\) (les racines sont comprises, car l'inégalité est large). Voir la figure <a href="#fig:h">3</a>.
+
+<strong>(I\(_2\)).</strong>  \(\Delta=1-4=-3&lt;0\) et \(a=1&gt;0\) : \(x^2+x+1\) est strictement positif pour tout réel \(x\).   \(\mathscr{S}=\R\).
+</section>
+
+<section class="encadre methode" id="methode-51"><h3>Méthode : choisir la forme adaptée</h3>
+Une même fonction peut s'écrire sous trois formes. Par exemple, pour tout réel \(x\) :
+<div class="formule">\[f(x)=\underbrace{2x^2-4x-6}_{\text{développée}}=\underbrace{2(x-1)^2-8}_{\text{canonique}}
+       =\underbrace{2(x+1)(x-3)}_{\text{factorisée}}.\]</div>
+<ul class="">
+<li> <strong>Forme développée</strong> : pour calculer \(f(0)=c\), et pour les équations \(f(x)=c\) :
+        \(f(x)=-6\iff2x^2-4x=0\iff2x(x-2)=0\iff x=0\) ou \(x=2\).
+  </li>
+<li> <strong>Forme canonique</strong> : pour les variations et l'extremum : minimum \(-8\), atteint en \(x=1\) ;
+        et pour les équations \(f(x)=\beta\) : \(f(x)=-8\iff2(x-1)^2=0\iff x=1\).
+  </li>
+<li> <strong>Forme factorisée</strong> : pour les racines (\(-1\) et \(3\)) et le signe : \(f(x)&lt;0\iff x\in\Intoo{-1}{3}\).
+</li>
+</ul>
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-signe" aria-labelledby="entrainement-signe-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-signe-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Entre deux racines distinctes, un trinôme est du signe opposé à celui de \(a\).</legend>
+      <label><input type="radio" name="entrainement-signe-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-signe-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les facteurs associés aux racines ont des signes opposés entre elles.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Si \(\Delta&lt;0\), un trinôme est toujours positif.</legend>
+      <label><input type="radio" name="entrainement-signe-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-signe-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il a le signe de \(a\), qui peut être négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>3. Où \((x-1)(x-4)\) est-il strictement négatif ?</legend>
+      <label><input type="radio" name="entrainement-signe-3" value="0" required> <span>\([1\,;4]\)</span></label>
+      <label><input type="radio" name="entrainement-signe-3" value="1" required> <span>\(]-\infty\,;1[\)</span></label>
+      <label><input type="radio" name="entrainement-signe-3" value="2" required> <span>\(]4\,;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-signe-3" value="3" required> <span>\(]1\,;4[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les facteurs sont de signes opposés uniquement entre les racines.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si le trinôme vaut zéro en \(2\), alors \(2\) est solution de \(f(x)\ge0\).</legend>
+      <label><input type="radio" name="entrainement-signe-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-signe-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une inégalité large inclut l’égalité.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>5. Quel est le signe de \(-(x-2)^2\) pour \(x\ne2\) ?</legend>
+      <label><input type="radio" name="entrainement-signe-5" value="0" required> <span>Positif à droite de \(2\) seulement.</span></label>
+      <label><input type="radio" name="entrainement-signe-5" value="1" required> <span>Strictement négatif.</span></label>
+      <label><input type="radio" name="entrainement-signe-5" value="2" required> <span>Strictement positif.</span></label>
+      <label><input type="radio" name="entrainement-signe-5" value="3" required> <span>Nul.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré est strictement positif hors de \(2\), puis on prend son opposé.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-5"><h2 id="memo"><span>5</span> Mémo</h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3>
+<ul class="memo-retenir">
+<li> \(f(x)=ax^2+bx+c\), avec \(a\neq0\).
+  </li>
+<li> \(x^2+2kx=(x+k)^2-k^2\).
+  </li>
+<li> Forme canonique \(a(x-\alpha)^2+\beta\) : \(\alpha=-\dfrac{b}{2a}\), \(\beta=f(\alpha)\).
+  </li>
+<li> \(a&gt;0\) : minimum \(\beta\) en \(\alpha\) ; \(a&lt;0\) : maximum \(\beta\) en \(\alpha\).
+  </li>
+<li> \(\Delta=b^2-4ac\) ; \(x_{1,2}=\dfrac{-b\mp\sqrt{\Delta}}{2a}\) si \(\Delta&gt;0\) ; \(x_0=-\dfrac{b}{2a}\) si \(\Delta=0\).
+  </li>
+<li> \(f(x)=a(x-x_1)(x-x_2)\) ; \(x_1+x_2=-\dfrac{b}{a}\), \(x_1x_2=\dfrac{c}{a}\).
+  </li>
+<li> \(f(x)\) est du signe de \(a\), sauf entre les racines.
+</li>
+</ul></section><section class="encadre"><h3>Erreurs à éviter</h3>
+<ul class="memo-erreurs">
+<li> <strong>Oublier le signe \(-\)</strong> dans \(\alpha=-\dfrac{b}{2a}\).
+  </li>
+<li> <strong>Lire \(\alpha=3\)</strong> dans \((x+3)^2\) : c'est \(\alpha=-3\).
+  </li>
+<li> <strong>Oublier \(a\)</strong> dans la forme canonique : \(2x^2-4x-6=2(x-1)^2-8\), et non \((x-1)^2-8\).
+  </li>
+<li> <strong>Oublier le carré</strong> : \(a(x-\alpha)^2+\beta\), et non \(a(x-\alpha)+\beta\).
+  </li>
+<li> <strong>Calculer \(-4^2\)</strong> au lieu de \((-4)^2\) dans \(\Delta\).
+  </li>
+<li> <strong>Oublier \(a\)</strong> dans la forme factorisée : \(2x^2-4x-6\neq(x+1)(x-3)\).
+  </li>
+<li> <strong>Calculer \(\Delta\)</strong> quand une factorisation directe suffit.
+</li>
+</ul></section></div>
+
+</section>
+    </div>
+  </div>
+  <footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

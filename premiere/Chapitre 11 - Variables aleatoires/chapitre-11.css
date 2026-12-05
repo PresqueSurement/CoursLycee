@@ -1,0 +1,37 @@
+[hidden] { display: none !important; }
+.contenu-chapitre { min-width: 0; }
+.bandeau .titre > img { background: white; border-radius: .35rem; max-width: 23%; height: auto; }
+figure { margin: .8rem 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border-radius: .3rem; }
+.legende { margin: -.25rem 0 .85rem; text-align: center; font-size: .9em; }
+.math-display { overflow-x: auto; }
+.diagonale { display: grid; min-width: 4.5rem; background: linear-gradient(to top right, transparent 49%, var(--ligne) 50%, transparent 51%); }
+.diagonale span:first-child { text-align: right; }
+.diagonale span:last-child { text-align: left; }
+.encadre.objectifs { --accent: var(--vert); }
+#objectifs > ul { display: inline-block; vertical-align: top; width: 49%; padding-left: 1.5rem; }
+#objectifs li::marker { content: '✓  '; color: var(--vert); }
+article.exercice, article.activite { padding: 1rem 0; border-bottom: 1px solid var(--ligne); }
+article.exercice h3 { color: var(--bleu); }
+article.activite h3 { color: var(--ambre); }
+.renvoi { padding: .65rem .85rem; margin-block: 1rem; border: 1px solid var(--accent-cours); border-left-width: .25rem; border-radius: .45rem; color: var(--accent-cours); }
+.reponse { margin-block: .85rem 1.3rem; }
+.aides { margin-block: .65rem; }
+.aides details { border-left: .2rem solid var(--sarcelle); padding-inline: .75rem .45rem; }
+.aides summary { padding-block: .55rem; cursor: pointer; font-weight: 700; color: var(--sarcelle); }
+.aides p { margin: .15rem 0 .5rem; }
+[data-page="exercices"] { --violet-partie: #65478a; }
+[data-page="exercices"][data-theme="sombre"] { --violet-partie: #e0b9ff; }
+[data-page="exercices"] .bandeau { background: #173861; }
+[data-page="exercices"] .actions .lien-cours { background: var(--couleur-cours); color: white; }
+[data-page="exercices"] :is(.partie, .sommaire li) { --accent: var(--bleu); }
+[data-page="exercices"] .autonomie { --accent: var(--sarcelle) !important; }
+[data-page="exercices"] .plus-loin { --accent: var(--ambre) !important; }
+[data-page="exercices"] .reponses { --accent: var(--violet-partie) !important; }
+[data-page="exercices"] .partie h2 { color: var(--accent); border-color: currentColor; }
+[data-page="exercices"] :is(h2 > span:first-child, .sommaire .sommaire-numero) { background: var(--accent); }
+[data-page="exercices"] .sommaire a { border-color: color-mix(in srgb, var(--accent) 45%, var(--page)); }
+h2[id] { scroll-margin-top: 1rem; }
+@media (max-width: 44rem) {
+  #objectifs > ul { display: block; width: auto; }
+}

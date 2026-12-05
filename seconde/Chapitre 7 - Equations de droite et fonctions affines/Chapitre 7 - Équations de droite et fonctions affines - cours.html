@@ -18,6 +18,8 @@
     };
   </script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body class="cours">
 <main id="haut">
@@ -31,6 +33,7 @@
     </div>
     <nav class="actions" aria-label="Liens du chapitre">
       <a href="Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+      <a href="cours_droites_fonctions_affines.pdf">PDF original</a>
       <a href="../index.html">Index de seconde</a>
       <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
     </nav>
@@ -51,7 +54,8 @@
 <li class=""><a href="#sec:signe"><span class="sommaire-numero">4</span><span>Signe d'une fonction</span></a></li>
 <li class=""><a href="#sec:signeaffine"><span class="sommaire-numero">5</span><span>Signe d'une fonction affine</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
-        </ol>
+        <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
       </details>
     </nav>
     <div class="contenu-chapitre">
@@ -137,6 +141,49 @@ Le point d'abscisse \(0\) est souvent le plus simple : c'est \((0\pv p)\).</p>
 <p><strong>1.</strong> \(f(0)=2\) et \(f(4)=-0{,}5\times4+2=0\) : la droite \(\Dte\) passe par les points \((0\pv 2)\) et \((4\pv 0)\).</p>
 <p><strong>2.</strong> \(f(6)=-0{,}5\times6+2=-1\) : l'ordonnée de \(A\) est bien \(f(6)\), donc \(A\in\Dte\).
 \(f(-3)=-0{,}5\times(-3)+2=3{,}5\neq3\) : donc \(B\notin\Dte\) (il est juste en dessous de la droite).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:affines" aria-labelledby="entrainement-sec:affines-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:affines-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La courbe d’une fonction affine est une droite.</legend>
+      <label><input type="radio" name="entrainement-sec:affines-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La courbe d’une fonction affine est une droite.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quelle est l’ordonnée à l’origine de \(f(x)=3x+5\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:affines-2" value="0" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-2" value="1" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-2" value="2" required> <span>\(-5\)</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-2" value="3" required> <span>\(5\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(f(0)\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Toute fonction affine s’annule en zéro.</legend>
+      <label><input type="radio" name="entrainement-sec:affines-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une fonction affine vaut son ordonnée à l’origine en zéro ; cette valeur peut être non nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quelle est l’ordonnée à l’origine de \(f(x)=4x+6\) ?</legend>
+      <label><input type="radio" name="entrainement-sec:affines-4" value="0" required> <span>\(-6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-4" value="1" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-4" value="2" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-4" value="3" required> <span>\(0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(f(0)\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une fonction constante est un cas particulier de fonction affine.</legend>
+      <label><input type="radio" name="entrainement-sec:affines-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:affines-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fonction constante est un cas particulier de fonction affine.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="sec:taux">
@@ -259,6 +306,49 @@ qu'elle représente.</p>
         augmente de \(1{,}8\)&nbsp;\degres F. Par exemple, \(10\)&nbsp;\degres C de plus, c'est \(18\)&nbsp;\degres F de plus.</p></li>
 </ul>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec:taux" aria-labelledby="entrainement-sec:taux-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:taux-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour une fonction affine, le taux d’accroissement est constant.</legend>
+      <label><input type="radio" name="entrainement-sec:taux-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour une fonction affine, le taux d’accroissement est constant.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Une droite passe par \((1;2)\) et \((3;8)\). Quelle est sa pente ?</legend>
+      <label><input type="radio" name="entrainement-sec:taux-2" value="0" required> <span>\(-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-2" value="1" required> <span>\(\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-2" value="3" required> <span>\(6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise la différence des ordonnées par \(3-1\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La pente est la différence des abscisses divisée par celle des ordonnées.</legend>
+      <label><input type="radio" name="entrainement-sec:taux-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La pente se calcule en divisant l’écart des ordonnées par l’écart des abscisses.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Une droite passe par \((1;2)\) et \((3;10)\). Quelle est sa pente ?</legend>
+      <label><input type="radio" name="entrainement-sec:taux-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-4" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-4" value="2" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-4" value="3" required> <span>\(\frac1{4}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise la différence des ordonnées par \(3-1\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une droite horizontale a un coefficient directeur nul.</legend>
+      <label><input type="radio" name="entrainement-sec:taux-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:taux-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une droite horizontale a un coefficient directeur nul.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="sec:variation">
 <h2><span class="numero-section">3</span>Sens de variation d'une fonction affine</h2>
@@ -302,6 +392,49 @@ D'après la preuve de la proposition&nbsp;<a href="#prop:tauxaffine">4</a>,</p>
 est décroissante. Repère bien \(m\), le nombre qui multiplie \(x\), même s'il est écrit en second : dans
 \(5-\dfrac{x}{3}\), c'est \(-\dfrac13\).</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-sec:variation" aria-labelledby="entrainement-sec:variation-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:variation-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une fonction affine de pente négative est décroissante.</legend>
+      <label><input type="radio" name="entrainement-sec:variation-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fonction affine de pente négative est décroissante.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quelle fonction est strictement décroissante ?</legend>
+      <label><input type="radio" name="entrainement-sec:variation-2" value="0" required> <span>\(x\mapsto x+3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-2" value="1" required> <span>\(x\mapsto -3x+1\)</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-2" value="2" required> <span>\(x\mapsto 3x-1\)</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-2" value="3" required> <span>\(x\mapsto -3\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le coefficient de \(x\) doit être négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La monotonie d’une fonction affine dépend de l’ordonnée à l’origine.</legend>
+      <label><input type="radio" name="entrainement-sec:variation-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le sens de variation dépend du coefficient de x.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quelle fonction est strictement décroissante ?</legend>
+      <label><input type="radio" name="entrainement-sec:variation-4" value="0" required> <span>\(x\mapsto 4x-1\)</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-4" value="1" required> <span>\(x\mapsto -4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-4" value="2" required> <span>\(x\mapsto x+4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-4" value="3" required> <span>\(x\mapsto -4x+1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le coefficient de \(x\) doit être négatif.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une fonction affine de pente positive est croissante.</legend>
+      <label><input type="radio" name="entrainement-sec:variation-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:variation-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fonction affine de pente positive est croissante.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
 </section>
 <section class="partie " id="sec:signe">
 <h2><span class="numero-section">4</span>Signe d'une fonction</h2>
@@ -335,6 +468,49 @@ et au-dessus sur \(\Intof{3}{3{,}5}\).</p>
 <section class="encadre attention" id="attention-2"><h3>Attention <span>— ne pas confondre les deux tableaux</span></h3>
 <p>Le tableau de signes ne dit <strong>pas</strong> si la courbe monte ou descend : il dit si elle est au-dessus ou en dessous de
 l'axe des abscisses. Dans un tableau de signes, on écrit des \(+\), des \(-\) et des \(0\) ; jamais de flèches.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:signe" aria-labelledby="entrainement-sec:signe-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:signe-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une courbe sous l’axe des abscisses correspond à des images négatives.</legend>
+      <label><input type="radio" name="entrainement-sec:signe-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une courbe sous l’axe des abscisses correspond à des images négatives.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Un point de la courbe est \((-3;3)\). Que sait-on ?</legend>
+      <label><input type="radio" name="entrainement-sec:signe-2" value="0" required> <span>\(f(-3)&gt;0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-2" value="1" required> <span>\(f(-3)&lt;0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-2" value="2" required> <span>\(f(3)=-3\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-2" value="3" required> <span>\(f(-3)=0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le signe de l’image se lit sur l’ordonnée.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Le signe d’une fonction en un point dépend du signe de son abscisse.</legend>
+      <label><input type="radio" name="entrainement-sec:signe-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut regarder le signe de l’image, donc celui de l’ordonnée sur le graphique.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Un point de la courbe est \((-4;3)\). Que sait-on ?</legend>
+      <label><input type="radio" name="entrainement-sec:signe-4" value="0" required> <span>\(f(3)=-4\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-4" value="1" required> <span>\(f(-4)=0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-4" value="2" required> <span>\(f(-4)&gt;0\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-4" value="3" required> <span>\(f(-4)&lt;0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le signe de l’image se lit sur l’ordonnée.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une intersection avec l’axe horizontal donne une image nulle.</legend>
+      <label><input type="radio" name="entrainement-sec:signe-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:signe-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une intersection avec l’axe horizontal donne une image nulle.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="sec:signeaffine">
@@ -393,6 +569,49 @@ tableau de signes.</p>
 <section class="encadre attention" id="attention-3"><h3>Attention <span>— ne pas confondre \(-\dfrac{p}{m}\) et \(-\dfrac{m}{p}\)</span></h3>
 <p>La valeur qui annule \(mx+p\) s'obtient en résolvant l'équation \(mx+p=0\) : mieux vaut résoudre cette équation à
 chaque fois plutôt qu'appliquer une formule apprise par cœur. Pour \(2x+6\), c'est \(-3\), pas \(-\dfrac13\).</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-sec:signeaffine" aria-labelledby="entrainement-sec:signeaffine-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec:signeaffine-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour déterminer le signe d’une fonction affine non constante, on cherche d’abord son zéro.</legend>
+      <label><input type="radio" name="entrainement-sec:signeaffine-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour déterminer le signe d’une fonction affine non constante, on cherche d’abord son zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Où \(f(x)=x-3\) est-elle strictement positive ?</legend>
+      <label><input type="radio" name="entrainement-sec:signeaffine-2" value="0" required> <span>\(]-\infty;3[\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-2" value="1" required> <span>\([3;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-2" value="2" required> <span>\(\mathbb R\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-2" value="3" required> <span>\(]3;+\infty[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La pente est positive et la fonction s’annule en \(3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Une fonction affine de pente positive est positive partout.</legend>
+      <label><input type="radio" name="entrainement-sec:signeaffine-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À gauche de son zéro, une fonction affine de pente positive a des images négatives.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Où \(f(x)=x-4\) est-elle strictement positive ?</legend>
+      <label><input type="radio" name="entrainement-sec:signeaffine-4" value="0" required> <span>\(\mathbb R\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-4" value="1" required> <span>\(]4;+\infty[\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-4" value="2" required> <span>\(]-\infty;4[\)</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-4" value="3" required> <span>\([4;+\infty[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La pente est positive et la fonction s’annule en \(4\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Une fonction constante non nulle garde le même signe.</legend>
+      <label><input type="radio" name="entrainement-sec:signeaffine-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec:signeaffine-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fonction constante non nulle garde le même signe.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
 </section>
 </section>
 <section class="partie " id="memo">

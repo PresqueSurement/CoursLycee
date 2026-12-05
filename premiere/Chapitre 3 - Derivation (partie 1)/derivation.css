@@ -1,0 +1,64 @@
+.bandeau .titre > img {
+  flex: 0 1 auto;
+  width: clamp(4.5rem, 17vw, 9.5rem);
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+[data-page="cours"] .bandeau .titre > img {
+  mix-blend-mode: screen;
+}
+
+#objectifs .liste-objectifs {
+  --lignes-objectifs: 3;
+}
+
+.liste-objectifs p {
+  margin: 0;
+}
+
+.math-display {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.legende,
+.graphique figcaption {
+  font-size: .9em;
+}
+
+.reference-manuel {
+  font-size: .86em;
+  font-weight: normal;
+}
+
+.items-lettres > li::marker {
+  content: counter(list-item, lower-alpha) ") ";
+}
+
+.lien-reponse {
+  font-size: .9em;
+  font-weight: 700;
+}
+
+.reponses .lien-reponse {
+  display: inline-block;
+  margin-inline: .4em;
+}
+
+.reponses strong[id]:target,
+.exercice:target {
+  outline: 2px solid var(--bleu);
+  outline-offset: .2rem;
+}
+
+:is(.reponses strong[id], .exercice, .graphique) {
+  scroll-margin-top: calc(var(--hauteur-sommaire, 0px) + 1rem);
+}
+
+@media (min-width: 60.01rem) {
+  :is(.reponses strong[id], .exercice, .graphique) {
+    scroll-margin-top: 1rem;
+  }
+}

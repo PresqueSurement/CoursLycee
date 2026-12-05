@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Information chiffrée</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="information-chiffree.css">
+<script src="../../commun/theme.js"></script>
+<script>
+    window.MathJax = {
+      tex: {macros: {
+        Vd: 'V_{d}', Va: 'V_{a}', CM: '\\mathit{CM}', R: '\\mathbb{R}',
+        vecteur: ['\\overrightarrow{#1}', 1],
+        Intff: ['\\left[#1\\:;\\,#2\\right]', 2],
+        Intfo: ['\\left[#1\\:;\\,#2\\right[', 2],
+        Intoo: ['\\left]#1\\:;\\,#2\\right[', 2]
+      }},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Information chiffrée</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:proportion"><section class="encadre definition" id="def:proportion"><h3>Définition 1 <span>(proportion)</span></h3>
+<p>On considère un ensemble \(E\) (appelé <strong>population</strong>) et une partie \(A\) de \(E\) (une <strong>sous-population</strong>).
+On note \(n_E\) et \(n_A\) les nombres d'éléments (les <strong>effectifs</strong>) de \(E\) et de \(A\).</p>
+<p>La <strong>proportion</strong> (ou <strong>fréquence</strong>) de \(A\) dans \(E\) est le nombre</p>
+<div class="formule">\[p=\frac{n_A}{n_E}.\]</div>
+</section></template>
+<template data-extrait="ex:proportion"><section class="encadre exemple" id="ex:proportion"><h3>Exemple 1 : calculer une proportion</h3>
+<p>Dans une classe de \(30\) élèves, il y a \(12\) filles. Quelle est la proportion de filles dans la classe ?</p>
+</section></template>
+<template data-extrait="prop:propprop"><section class="encadre proposition" id="prop:propprop"><h3>Proposition 2 <span>(pourcentage de pourcentage)</span></h3>
+<p>On considère un ensemble \(E\), une partie \(A\) de \(E\), et une partie \(B\) de \(A\) (non vide).<br>
+Si \(p\) est la proportion de \(A\) dans \(E\), et \(p'\) la proportion de \(B\) dans \(A\), alors la proportion de \(B\) dans \(E\)
+est</p>
+<div class="formule">\[p\times p'.\]</div>
+</section></template>
+<template data-extrait="ex:propprop"><section class="encadre exemple" id="ex:propprop"><h3>Exemple 3 : un pourcentage de pourcentage</h3>
+<p>Dans une classe, \(60\,\%\) des élèves sont des filles, et \(80\,\%\) d'entre elles étudient l'espagnol.</p>
+<ol>
+<li><p>Quelle est la proportion de filles étudiant l'espagnol dans la classe ?</p></li>
+<li><p>La classe compte \(25\) élèves. Combien de filles étudient l'espagnol ?</p></li>
+</ol>
+</section></template>
+<template data-extrait="def:evolution"><section class="encadre definition" id="def:evolution"><h3>Définition 3 <span>(variation absolue, coefficient multiplicateur, taux d'évolution)</span></h3>
+<p>Lorsqu'une grandeur passe de la valeur \(\Vd\) à la valeur \(\Va\) :</p>
+<ul>
+<li><p>la <strong>variation absolue</strong> (ou variation additive) est la différence \(\Va-\Vd\) ;</p></li>
+<li><p>le <strong>coefficient multiplicateur</strong> (ou variation multiplicative) est le quotient
+        \(\CM=\dfrac{\Va}{\Vd}\) ;</p></li>
+<li><p>le <strong>taux d'évolution</strong> (ou variation relative) est le nombre \(t=\dfrac{\Va-\Vd}{\Vd}\).</p></li>
+</ul>
+</section></template>
+<template data-extrait="ex:avantbaisse"><section class="encadre exemple" id="ex:avantbaisse"><h3>Exemple 6 : retrouver un prix avant une baisse</h3>
+<p>Après une baisse de \(20\,\%\), un article coûte \(41{,}60\) €. Quel était son prix avant la baisse ?</p>
+</section></template>
+<template data-extrait="prop:successives"><section class="encadre proposition" id="prop:successives"><h3>Proposition 5 <span>(évolutions successives)</span></h3>
+<p>Une grandeur passe de \(\Vd\) à \(V_1\) avec un coefficient multiplicateur \(\CM_1\), puis de \(V_1\) à \(\Va\) avec un
+coefficient multiplicateur \(\CM_2\). Alors le <strong>coefficient multiplicateur global</strong>, de \(\Vd\) à \(\Va\), est le
+<strong>produit</strong></p>
+<div class="formule">\[\CM_g=\CM_1\times\CM_2,\]</div>
+<p>et le <strong>taux d'évolution global</strong> est \(t_g=\CM_g-1\).</p>
+<figure><img src="figures-cours/figure-09.svg" alt="De V_d à V_1 : × CM_1 ; de V_1 à V_a : × CM_2 ; de V_d à V_a : × CM_1 × CM_2." width="247" height="103"></figure>
+<p>Il en va de même pour trois évolutions successives ou plus : on multiplie tous les coefficients.</p>
+</section></template>
+<template data-extrait="ex:successives"><section class="encadre exemple" id="ex:successives"><h3>Exemple 7 : deux hausses successives</h3>
+<p>Le nombre d'abonnés d'un journal augmente de \(10\,\%\), puis de \(20\,\%\). Quelle est l'évolution globale ?</p>
+</section></template>
+<template data-extrait="prop:reciproque"><section class="encadre proposition" id="prop:reciproque"><h3>Proposition 7 <span>(coefficient multiplicateur réciproque)</span></h3>
+<p>Si \(\CM\) est le coefficient multiplicateur de \(\Vd\) à \(\Va\), alors le coefficient multiplicateur réciproque, de \(\Va\)
+à \(\Vd\), est son <strong>inverse</strong> :</p>
+<div class="formule">\[\CM'=\frac{1}{\CM}\qquad\text{et}\qquad t'=\frac{1}{\CM}-1,\]</div>
+<p>où \(t'\) est le taux réciproque.</p>
+<figure><img src="figures-cours/figure-10.svg" alt="De V_d à V_a : × CM. De V_a à V_d : × 1/CM." width="172" height="112"></figure>
+</section></template>
+<template data-extrait="ex:reciproque"><section class="encadre exemple" id="ex:reciproque"><h3>Exemple 8 : retrouver un prix</h3>
+<ol>
+<li><p>Un prix baisse de \(50\,\%\). Quelle évolution permet de retrouver le prix initial ?</p></li>
+<li><p>Un prix augmente de \(10\,\%\). Quelle évolution permet de retrouver le prix initial ?</p></li>
+</ol>
+</section></template>
+</body></html>

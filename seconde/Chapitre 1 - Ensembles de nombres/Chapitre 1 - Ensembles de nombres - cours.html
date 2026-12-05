@@ -42,6 +42,8 @@ window.MathJax = {
 };
 </script>
 <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -55,6 +57,8 @@ window.MathJax = {
   </div>
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <a class="pdf" href="cours_ensembles_nombres.pdf">PDF original</a>
+
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -74,7 +78,8 @@ window.MathJax = {
 <li><a href="#intervalles"><span class="sommaire-numero">4</span><span>Intervalles de \(\mathbb{R}\)</span></a></li>
 <li><a href="#valeur-absolue"><span class="sommaire-numero">5</span><span>Valeur absolue</span></a></li>
 <li><a href="#memo"><span class="sommaire-numero">6</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -217,6 +222,49 @@ voir que \(\dfrac13\) n'est pas décimal, mais ce n'est pas une démonstration (
 de chiffres pour le vérifier).</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-ensembles" aria-labelledby="entrainement-ensembles-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-ensembles-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Tout entier naturel est un entier relatif.</legend>
+      <label><input type="radio" name="entrainement-ensembles-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-ensembles-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’ensemble des naturels est inclus dans celui des entiers relatifs.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Tout nombre rationnel possède une écriture décimale finie.</legend>
+      <label><input type="radio" name="entrainement-ensembles-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-ensembles-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Par exemple, \(\frac13\) est rationnel et son écriture décimale n’est pas finie.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Quel est le plus petit ensemble usuel qui contient \(-7\) ?</legend>
+      <label><input type="radio" name="entrainement-ensembles-3" value="0" required> <span>\(\mathbb D\)</span></label>
+      <label><input type="radio" name="entrainement-ensembles-3" value="1" required> <span>\(\mathbb R\)</span></label>
+      <label><input type="radio" name="entrainement-ensembles-3" value="2" required> <span>\(\mathbb Z\)</span></label>
+      <label><input type="radio" name="entrainement-ensembles-3" value="3" required> <span>\(\mathbb N\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est un entier négatif, donc il appartient à \(\mathbb Z\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Le nombre \(2{,}75\) est décimal.</legend>
+      <label><input type="radio" name="entrainement-ensembles-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-ensembles-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Son écriture décimale est finie.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quel nombre est rationnel et non décimal ?</legend>
+      <label><input type="radio" name="entrainement-ensembles-5" value="0" required> <span>\(\frac23\)</span></label>
+      <label><input type="radio" name="entrainement-ensembles-5" value="1" required> <span>\(\frac34\)</span></label>
+      <label><input type="radio" name="entrainement-ensembles-5" value="2" required> <span>\(1{,}7\)</span></label>
+      <label><input type="radio" name="entrainement-ensembles-5" value="3" required> <span>\(-2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La division de \(2\) par \(3\) donne une écriture décimale infinie périodique.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie" id="encadrement">
 <h2><span>2</span> Encadrement décimal d'un nombre réel</h2>
@@ -273,6 +321,49 @@ Donner huit décimales n'aurait aucun sens pour une longueur mesurée à la règ
 et \(0{,}0072\) en a deux (\(7\) et \(2\)). Ici, on donne le résultat avec trois chiffres significatifs.</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-encadrement" aria-labelledby="entrainement-encadrement-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-encadrement-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. On a \(-4&lt;-3{,}7&lt;-3\).</legend>
+      <label><input type="radio" name="entrainement-encadrement-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-encadrement-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Sur la droite graduée, \(-4\) est à gauche de \(-3{,}7\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. L’arrondi au dixième de \(2{,}37\) est \(2{,}3\).</legend>
+      <label><input type="radio" name="entrainement-encadrement-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-encadrement-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le chiffre des centièmes est \(7\), donc l’arrondi est \(2{,}4\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Quel encadrement au centième convient à \(1{,}236\) ?</legend>
+      <label><input type="radio" name="entrainement-encadrement-3" value="0" required> <span>\(1{,}2&lt;1{,}236&lt;1{,}3\)</span></label>
+      <label><input type="radio" name="entrainement-encadrement-3" value="1" required> <span>\(1{,}23&lt;1{,}236&lt;1{,}24\)</span></label>
+      <label><input type="radio" name="entrainement-encadrement-3" value="2" required> <span>\(1{,}22&lt;1{,}236&lt;1{,}23\)</span></label>
+      <label><input type="radio" name="entrainement-encadrement-3" value="3" required> <span>\(1{,}24&lt;1{,}236&lt;1{,}25\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les bornes cherchées sont deux centièmes consécutifs.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Arrondir \(4{,}08\) à l’unité donne \(4\).</legend>
+      <label><input type="radio" name="entrainement-encadrement-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-encadrement-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le nombre est plus proche de \(4\) que de \(5\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Quel est l’arrondi au dixième de \(-3{,}68\) ?</legend>
+      <label><input type="radio" name="entrainement-encadrement-5" value="0" required> <span>\(-3{,}6\)</span></label>
+      <label><input type="radio" name="entrainement-encadrement-5" value="1" required> <span>\(-3{,}8\)</span></label>
+      <label><input type="radio" name="entrainement-encadrement-5" value="2" required> <span>\(-4\)</span></label>
+      <label><input type="radio" name="entrainement-encadrement-5" value="3" required> <span>\(-3{,}7\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La distance à \(-3{,}7\) est \(0{,}02\), contre \(0{,}08\) à \(-3{,}6\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie" id="irrationalite">
 <h2><span>3</span> Un nombre irrationnel : \(\sqrt{2}\)</h2>
@@ -349,6 +440,49 @@ le fait qu'elle est irréductible. Donc \(\sqrt{2}\) n'est pas rationnel : il es
 </ul>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-irrationalite" aria-labelledby="entrainement-irrationalite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-irrationalite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le carré d’un entier impair est impair.</legend>
+      <label><input type="radio" name="entrainement-irrationalite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Si \(n=2k+1\), alors \(n^2=2(2k^2+2k)+1\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Le nombre \(\sqrt2\) est rationnel puisqu’il existe sur la droite des réels.</legend>
+      <label><input type="radio" name="entrainement-irrationalite-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il est réel et irrationnel. La droite représente aussi les irrationnels.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Quelle hypothèse lance la preuve par l’absurde de l’irrationalité de \(\sqrt2\) ?</legend>
+      <label><input type="radio" name="entrainement-irrationalite-3" value="0" required> <span>\(\sqrt2=\frac pq\) avec \(\frac pq\) irréductible.</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-3" value="1" required> <span>\(\sqrt2=2\).</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-3" value="2" required> <span>\(\sqrt2\) est négatif.</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-3" value="3" required> <span>\(\sqrt2\) est un entier pair.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On suppose que \(\sqrt2\) est rationnel et on choisit une fraction irréductible.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si le carré d’un entier est pair, cet entier est pair.</legend>
+      <label><input type="radio" name="entrainement-irrationalite-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un entier impair a un carré impair.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Quelle contradiction termine la preuve ?</legend>
+      <label><input type="radio" name="entrainement-irrationalite-5" value="0" required> <span>\(q\) est plus grand que \(p\).</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-5" value="1" required> <span>\(p^2=2q^2\) n’a aucun sens.</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-5" value="2" required> <span>\(p\) et \(q\) sont tous deux pairs alors que la fraction est irréductible.</span></label>
+      <label><input type="radio" name="entrainement-irrationalite-5" value="3" required> <span>\(p\) est négatif.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Deux entiers pairs ont un diviseur commun égal à \(2\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie" id="intervalles">
 <h2><span>4</span> Intervalles de \(\mathbb{R}\)</h2>
@@ -442,6 +576,49 @@ strictement supérieurs à \(2\). Aucun réel n'est dans les deux intervalles :
 </p><div class="math-display">\[ I\cap J=\varnothing\quad(\text{l'ensemble vide})\qquad\text{et}\qquad I\cup J=\Intff{-5}{8}. \]</div>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-intervalles" aria-labelledby="entrainement-intervalles-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-intervalles-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Le nombre \(2\) appartient à \(]0\,;2]\).</legend>
+      <label><input type="radio" name="entrainement-intervalles-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-intervalles-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le crochet de droite inclut la borne \(2\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Le nombre \(0\) appartient à \(]0\,;2]\).</legend>
+      <label><input type="radio" name="entrainement-intervalles-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-intervalles-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le crochet de gauche exclut \(0\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>3. Quel intervalle décrit \(-2\le x&lt;3\) ?</legend>
+      <label><input type="radio" name="entrainement-intervalles-3" value="0" required> <span>\(]-2\,;3[\)</span></label>
+      <label><input type="radio" name="entrainement-intervalles-3" value="1" required> <span>\([-2\,;3]\)</span></label>
+      <label><input type="radio" name="entrainement-intervalles-3" value="2" required> <span>\(]-2\,;3]\)</span></label>
+      <label><input type="radio" name="entrainement-intervalles-3" value="3" required> <span>\([-2\,;3[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On inclut \(-2\) et on exclut \(3\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. L’intersection de \([0\,;3]\) et \([2\,;5]\) est \([2\,;3]\).</legend>
+      <label><input type="radio" name="entrainement-intervalles-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-intervalles-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un nombre de l’intersection appartient aux deux intervalles.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>5. Quelle est la réunion de \([0\,;3]\) et \([2\,;5]\) ?</legend>
+      <label><input type="radio" name="entrainement-intervalles-5" value="0" required> <span>\([3\,;5]\)</span></label>
+      <label><input type="radio" name="entrainement-intervalles-5" value="1" required> <span>\([0\,;5]\)</span></label>
+      <label><input type="radio" name="entrainement-intervalles-5" value="2" required> <span>\([2\,;3]\)</span></label>
+      <label><input type="radio" name="entrainement-intervalles-5" value="3" required> <span>\([0\,;2]\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux intervalles se recouvrent, donc la réunion va de \(0\) à \(5\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie" id="valeur-absolue">
 <h2><span>5</span> Valeur absolue</h2>
@@ -549,6 +726,49 @@ On fait de même avec un intervalle ouvert et \(&lt;\).</p>
 Vérification : \(1-4=-3\) et \(1+4=5\).</p>
 </section>
 
+
+<section class="entrainement-cours" id="entrainement-valeur-absolue" aria-labelledby="entrainement-valeur-absolue-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-valeur-absolue-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. On a \(\lvert-4\rvert=4\).</legend>
+      <label><input type="radio" name="entrainement-valeur-absolue-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur absolue est la distance à zéro.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. La distance entre \(-2\) et \(3\) vaut \(1\).</legend>
+      <label><input type="radio" name="entrainement-valeur-absolue-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le calcul donne \(\lvert3-(-2)\rvert=5\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Quel intervalle décrit \(\lvert x-2\rvert\le1\) ?</legend>
+      <label><input type="radio" name="entrainement-valeur-absolue-3" value="0" required> <span>\([-1\,;1]\)</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-3" value="1" required> <span>\([2\,;3]\)</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-3" value="2" required> <span>\([1\,;3]\)</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-3" value="3" required> <span>\(]1\,;3[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On garde les points à une distance d’au plus \(1\) du centre \(2\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Le centre de \([2\,;8]\) est \(5\).</legend>
+      <label><input type="radio" name="entrainement-valeur-absolue-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le milieu des bornes est \(\frac{2+8}{2}=5\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quelle condition décrit \(]-1\,;5[\) ?</legend>
+      <label><input type="radio" name="entrainement-valeur-absolue-5" value="0" required> <span>\(\lvert x-2\rvert&lt;3\)</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-5" value="1" required> <span>\(\lvert x-2\rvert\le3\)</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-5" value="2" required> <span>\(\lvert x+2\rvert&lt;3\)</span></label>
+      <label><input type="radio" name="entrainement-valeur-absolue-5" value="3" required> <span>\(\lvert x-3\rvert&lt;2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le centre est \(2\), le rayon est \(3\), et les bornes sont exclues.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie" id="memo">
 <h2><span>6</span> Mémo</h2>

@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dérivation (partie 2) · Fiche d’exercices</title>
+<link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="derivation.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Intff": ["[#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intoo": ["]#1\\,;\\,#2[", 2], "R": "\\mathbb{R}", "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Pb": "\\mathbb{P}", "pv": "\\,;\\,"}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script></head>
+<body><main id="haut">
+<header class="bandeau"><div class="titre"><div><p class="niveau">Première spécialité · Chapitre 5 · <strong>Fiche d’exercices</strong></p><h1>Dérivation (partie 2)</h1></div><img src="figures-exercices/figure-00.svg" alt="Courbe et tangentes horizontales"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_derivation_2.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header><div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li class="fil"><a href="#partie-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li class="autonomie"><a href="#partie-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li class="plus-loin"><a href="#partie-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  🚀</span></a></li><li class="reponses"><a href="#partie-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav><div class="contenu-chapitre">
+<section class="partie partie-1 fil" aria-labelledby="partie-1"><h2 id="partie-1"><span>1</span> Au fil du cours</h2>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Fonctions paires, fonctions impaires (déf. 1 et prop. 2)</p><div class="renvoi-liens"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> <span>Paire, impaire ?</span></h3>
+<p>Dans chaque cas, dire si la fonction est paire, impaire, ou ni l&#x27;une ni l&#x27;autre. Justifier.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Vérifie d’abord que chaque x du domaine a son opposé dans ce même domaine.</p><details><summary>Indice 2</summary><p>Remplace \(x\) par \((-x)\) dans la formule. Compare le résultat à \(f(x)\), puis à \(-f(x)\).</p><details><summary>Indice 3</summary><p>Pour écarter une égalité valable « pour tout \(x\) », un seul contre-exemple suffit. Pour une fonction impaire définie en 0, compare \(f(0)\) et \(-f(0)\).</p></details></details></details></div>
+<ol type="a">
+<li>
+<p>\(f_1 : x\mapsto 2x^4-x^2+3\) sur \(\R\) ;</p>
+</li>
+<li>
+<p>\(f_2 : x\mapsto -2x^3+5x\) sur \(\R\) ;</p>
+</li>
+<li>
+<p>\(f_3 : x\mapsto x^2-4x+1\) sur \(\R\) ;</p>
+</li>
+<li>
+<p>\(f_4 : x\mapsto \dfrac{3}{x^2+1}\) sur \(\R\) ;</p>
+</li>
+<li>
+<p>\(f_5 : x\mapsto x+\dfrac1x\) sur \(\R^*\) ;</p>
+</li>
+<li>
+<p>\(f_6 : x\mapsto x^3+1\) sur \(\R\) ;</p>
+</li>
+<li>
+<p>\(f_7 : x\mapsto x^2\) sur \(\Intff{-2}{3}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> <span>Compléter une courbe</span></h3>
+<p>On a tracé la courbe de la fonction \(f\) sur \(\Intff{0}{4}\) (à gauche), et celle de la fonction
+\(g\) sur \(\Intff{0}{4}\) (à droite). Compléter chaque courbe sur \(\Intff{-4}{4}\) sachant que \(f\)
+est paire et que \(g\) est impaire.</p>
+<figure><img src="figures-exercices/figure-01.svg" alt="Courbe de f à compléter"></figure>
+<figure><img src="figures-exercices/figure-02.svg" alt="Courbe de g à compléter"></figure>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> <span>Lire la parité</span></h3>
+<p>Chaque courbe représente une fonction définie sur \(\R\). La fonction semble-t-elle paire,
+impaire, ou ni l&#x27;une ni l&#x27;autre ? Justifier par une symétrie.</p>
+<figure><img src="figures-exercices/figure-03.svg" alt="Courbe a"></figure>
+<figure><img src="figures-exercices/figure-04.svg" alt="Courbe b"></figure>
+<figure><img src="figures-exercices/figure-05.svg" alt="Courbe c"></figure>
+<figure><img src="figures-exercices/figure-06.svg" alt="Courbe d"></figure>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> <span>Tableaux et parité</span></h3>
+<ol>
+<li>
+<p>La fonction \(f\) est paire et définie sur \(\Intff{-6}{6}\). Voici son tableau de
+  variations sur \(\Intff{0}{6}\).</p>
+<figure><img src="figures-exercices/figure-07.svg" alt="Tableau de variations de f"></figure>
+<p>Dresser le tableau de variations de \(f\) sur \(\Intff{-6}{6}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Utilise \(f(-x)=f(x)\) pour reporter les images connues aux abscisses opposées.</p><details><summary>Indice 2</summary><p>En lisant de gauche à droite sur la partie négative, les abscisses opposées à celles de la partie positive arrivent dans l’ordre inverse. Que deviennent les flèches ?</p></details></details></div>
+</li>
+<li>
+<p>La fonction \(g\) est impaire et définie sur \(\Intff{-5}{5}\). Voici son tableau de
+  variations sur \(\Intff{0}{5}\).</p>
+<figure><img src="figures-exercices/figure-08.svg" alt="Tableau de variations de g"></figure>
+<ol type="a">
+<li>
+<p>Dresser le tableau de variations de \(g\) sur \(\Intff{-5}{5}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Utilise \(g(-x)=-g(x)\) pour obtenir les images manquantes.</p><details><summary>Indice 2</summary><p>Si \(0\le u&lt;v\), alors \(-v&lt;-u\). Compare \(g(-v)=-g(v)\) à \(g(-u)=-g(u)\) sur chaque intervalle.</p></details></details></div>
+</li>
+<li>
+<p>Quel est le maximum de \(g\) sur \(\Intff{-5}{5}\) ? Son minimum ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> <span>Vrai ou faux ?</span></h3>
+<p>Dire si chaque affirmation est vraie ou fausse, puis justifier.</p>
+<ol type="a">
+<li>
+<p>Si \(f\) est impaire et définie en \(0\), alors \(f(0)=0\).</p>
+</li>
+<li>
+<p>Une fonction paire définie sur \(\R\) ne peut pas être strictement croissante sur \(\R\).</p>
+</li>
+<li>
+<p>La somme de deux fonctions impaires sur \(\R\) est impaire.</p>
+</li>
+<li>
+<p>Le produit de deux fonctions impaires sur \(\R\) est impair.</p>
+</li>
+<li>
+<p>Si \(f\) est définie sur \(\R\) et si \(f(-2)=f(2)\), alors \(f\) est paire.</p>
+</li>
+<li>
+<p>Une fonction peut être à la fois paire et impaire.</p>
+</li>
+</ol>
+</article>
+<article class="activite exercice" id="activite-1"><h3><span class="numero">Activité 1</span> <span>Du signe du nombre dérivé au sens de variation</span> <small>(1 p. 138)</small></h3>
+<p>La fonction \(f\) est définie sur l&#x27;intervalle \(\Intff{-3}{3}\) par
+\(f(x)=\dfrac13x^3-x+2\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>À l&#x27;aide de GeoGebra, tracer la courbe représentative \(\Cf\) de la fonction \(f\).</p>
+</li>
+<li>
+<p>Par lecture graphique, dresser le tableau de variations de \(f\) sur \(\Intff{-3}{3}\).</p>
+</li>
+</ol>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Créer un curseur \(a\) (compris entre \(-3\) et \(3\), avec un pas de \(0{,}1\)). Placer le
+    point \(A\big(a\pv f(a)\big)\) (saisir <code>A=(a,f(a))</code>), puis tracer la tangente à
+    \(\Cf\) au point \(A\) (outil «  Tangentes  ») et faire afficher son équation réduite.</p>
+</li>
+<li>
+<p>À partir de cette équation, lire le nombre dérivé \(f&#x27;(a)\) pour différentes valeurs
+    de \(a\) (faire varier le curseur).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Conjecturer un lien entre le sens de variation de la fonction \(f\) sur un intervalle et
+  le signe du nombre dérivé \(f&#x27;(x)\).</p>
+</li>
+</ol>
+</article>
+<article class="activite exercice" id="activite-2"><h3><span class="numero">Activité 2</span> <span>Courbes de \(f\) et de \(f&#x27;\)</span> <small>(2 p. 138)</small></h3>
+<ol>
+<li>
+<p>Dans le repère ci-contre, on a représenté :</p>
+<ul>
+<li>
+<p>en vert, la courbe \(\Cf\) d&#x27;une fonction \(f\) définie sur
+    \(\Intff{0}{4}\) ;</p>
+</li>
+<li>
+<p>en rouge (tirets), la courbe \(\mathscr{C}_{f&#x27;}\) de sa
+    fonction dérivée \(f&#x27;\).</p>
+</li>
+</ul>
+<ol type="a">
+<li>
+<p>Par lecture graphique, dresser le tableau de signes de \(f&#x27;(x)\) sur \(\Intff{0}{4}\).</p>
+</li>
+<li>
+<p>Par lecture graphique, dresser le tableau de variations de \(f\) sur \(\Intff{0}{4}\).</p>
+</li>
+<li>
+<p>Conjecturer un lien entre le signe de \(f&#x27;\) et le sens de variation de \(f\).</p>
+</li>
+</ol>
+</li>
+</ol>
+<figure><img src="figures-exercices/figure-09.svg" alt="Courbes de f et de sa dérivée"></figure>
+<ol>
+<li value="2">
+<p>On considère les fonctions \(g\) et \(h\) définies sur \(\R\) par \(g(x)=-x^2\) et
+  \(h(x)=-x^3+3x-2\).</p>
+<ol type="a">
+<li>
+<p>À l&#x27;aide de la calculatrice ou de GeoGebra, tracer les courbes représentatives des
+    fonctions \(g\) et \(h\), ainsi que celles de leurs fonctions dérivées.</p>
+</li>
+<li>
+<p>En observant ces courbes, la conjecture de la question 1.c semble-t-elle se
+    confirmer ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Sens de variation et signe de la dérivée (prop. 3 à cor. 5)</p><div class="renvoi-liens"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> <small>(8 p. 142)</small></h3>
+<p>Pour chacune des fonctions suivantes, définies sur \(\R\), étudier ses variations, puis tracer
+sa courbe représentative dans un repère.</p>
+<ol type="a">
+<li>
+<p>\(f(x)=5x^2-3x\)</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Calcule \(f&#x27;(x)\) et repère son zéro.</p><details><summary>Indice 2</summary><p>Détermine le signe de cette expression affine de part et d’autre du zéro, puis reporte ces signes dans le tableau de variations.</p><details><summary>Indice 3</summary><p>Le sommet se trouve à l’abscisse où le sens de variation change. Calcule son ordonnée et utilise l’axe de symétrie pour placer des points du tracé.</p></details></details></details></div>
+</li>
+<li>
+<p>\(g(x)=-x^2+5x+7\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> <span>QCM</span> <small>(12 p. 145)</small></h3>
+<p>Voici le tableau de signes de la fonction dérivée \(f&#x27;\) d&#x27;une fonction \(f\) définie et dérivable
+sur \(\Intff{0}{3{,}5}\).</p>
+<div class="tableau"><table><tr><td>\(x\)</td><td>\(0\)</td><td></td><td>\(1\)</td><td></td><td>\(3\)</td><td></td><td>\(3{,}5\)</td></tr><tr><td>\(f&#x27;(x)\)</td><td></td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td></td></tr></table></div>
+<p>Une courbe représentative possible de la fonction \(f\) est :</p>
+<figure><img src="figures-exercices/figure-10.svg" alt="Proposition a"></figure>
+<figure><img src="figures-exercices/figure-11.svg" alt="Proposition b"></figure>
+<figure><img src="figures-exercices/figure-12.svg" alt="Proposition c"></figure>
+<figure><img src="figures-exercices/figure-13.svg" alt="Proposition d"></figure>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> <span>QCM</span> <small>(13 p. 145)</small></h3>
+<p>Voici la courbe représentative \(\Cf\) d&#x27;une fonction \(f\) définie et dérivable sur
+\(\Intff{-3}{6{,}5}\). On note \(f&#x27;\) la fonction dérivée de \(f\).</p>
+<figure><img src="figures-exercices/figure-14.svg" alt="Courbe de f"></figure>
+<p>On a \(f&#x27;(x)\geqslant0\) si et seulement si \(x\) appartient à :</p>
+<p><strong>a)</strong> \(\Intff{-3}{-\frac23}\cup\Intff{4}{6{,}5}\)
+<strong>b)</strong> \(\Intff{-2}{1}\cup\Intff{6}{6{,}5}\)</p>
+<p><strong>c)</strong> \(\Intff{-\frac23}{4}\)
+<strong>d)</strong> \(\Intff{-3}{-2}\cup\Intff{1}{6}\)</p>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> <span>QCM de révision</span></h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Le discriminant du trinôme \(2x^2-3x+5\) est égal à :<br>
+  <strong>a)</strong> \(49\)  <strong>b)</strong> \(-31\)  <strong>c)</strong> \(31\)</p>
+</li>
+<li>
+<p>\(A\) et \(B\) sont deux événements tels que \(\Pb(A)=0{,}4\) et \(\Pb(A\cap B)=0{,}1\).
+  Alors \(\Pb_A(B)\) est égal à :<br>
+  <strong>a)</strong> \(0{,}25\)  <strong>b)</strong> \(0{,}04\)  <strong>c)</strong> \(0{,}4\)</p>
+</li>
+<li>
+<p>La dérivée de la fonction \(x\mapsto x^3-\dfrac2x\) sur \(\R^*\) est :<br>
+  <strong>a)</strong> \(x\mapsto 3x^2-\dfrac{2}{x^2}\)  <strong>b)</strong> \(x\mapsto 3x^2+\dfrac2x\)
+  <strong>c)</strong> \(x\mapsto 3x^2+\dfrac{2}{x^2}\)</p>
+</li>
+<li>
+<p>\(\cos\Big(\dfrac{2\pi}{3}\Big)\) est égal à :<br>
+  <strong>a)</strong> \(\dfrac12\)  <strong>b)</strong> \(-\dfrac12\)  <strong>c)</strong> \(-\dfrac{\sqrt3}{2}\)</p>
+</li>
+<li>
+<p>Le trinôme \(-x^2+4x-3\) est positif ou nul sur :<br>
+  <strong>a)</strong> \(\Intff{1}{3}\)  <strong>b)</strong> \(\Intof{-\infty}{1}\cup\Intfo{3}{+\infty}\)
+  <strong>c)</strong> \(\Intff{-3}{-1}\)</p>
+</li>
+<li>
+<p>\(A\) et \(B\) sont deux événements indépendants tels que \(\Pb(A)=0{,}5\) et
+  \(\Pb(B)=0{,}4\). Alors \(\Pb(A\cap B)\) est égal à :<br>
+  <strong>a)</strong> \(0{,}9\)  <strong>b)</strong> \(0{,}45\)  <strong>c)</strong> \(0{,}2\)</p>
+</li>
+<li>
+<p>Une équation de la tangente à la courbe de la fonction inverse au point d&#x27;abscisse
+  \(1\) est :<br>
+  <strong>a)</strong> \(y=-x+2\)  <strong>b)</strong> \(y=x\)  <strong>c)</strong> \(y=-x\)</p>
+</li>
+<li>
+<p>Sur le cercle trigonométrique, le réel \(\dfrac{17\pi}{6}\) a la même image que :<br>
+  <strong>a)</strong> \(-\dfrac{\pi}{6}\)  <strong>b)</strong> \(\dfrac{5\pi}{6}\)
+  <strong>c)</strong> \(\dfrac{7\pi}{6}\)</p>
+</li>
+<li>
+<p>Une forme factorisée de \(x^2-x-6\) est :<br>
+  <strong>a)</strong> \((x-3)(x+2)\)  <strong>b)</strong> \((x+3)(x-2)\)  <strong>c)</strong> \((x-3)(x-2)\)</p>
+</li>
+<li>
+<p>La fonction cube \(x\mapsto x^3\) est :<br>
+  <strong>a)</strong> impaire  <strong>b)</strong> paire  <strong>c)</strong> croissante sur \(\R\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> <small>(23 p. 147)</small></h3>
+<p>On a tracé ci-dessous la courbe représentative \(\Cf\) d&#x27;une fonction \(f\) définie et dérivable
+sur \(\Intff{-4}{4}\).</p>
+<figure><img src="figures-exercices/figure-15.svg" alt="Courbe de f"></figure>
+<ol type="a">
+<li>
+<p>Par lecture graphique, dresser le tableau de variations de \(f\) sur \(\Intff{-4}{4}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Dans le sens des abscisses croissantes, repère où la courbe monte, où elle descend et où elle change de sens. Lis aussi les ordonnées aux bornes et aux changements de sens.</p></details></div>
+</li>
+<li>
+<p>En déduire le tableau de signes de \(f&#x27;(x)\) sur \(\Intff{-4}{4}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Fais correspondre chaque flèche du tableau de variations au signe de la dérivée sur l’intervalle correspondant.</p><details><summary>Indice 2</summary><p>Aux deux changements de sens visibles, observe la direction de la tangente et déduis-en le nombre dérivé.</p></details></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> <span>En moins de quatre minutes !</span> <small>(21 p. 146)</small></h3>
+<p>Dresser le tableau de variations de chaque fonction sur son ensemble de définition.</p>
+<ol type="a">
+<li>
+<p>\(f_1 : x\mapsto x^3+7x+21\)</p>
+</li>
+<li>
+<p>\(f_2 : x\mapsto x-\dfrac1x\)</p>
+</li>
+<li>
+<p>\(f_3 : x\mapsto -4\sqrt x-3x+4\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> <small>(25 p. 147)</small></h3>
+<p>On a tracé ci-dessous la courbe représentative \(\mathscr{C}\) de la dérivée \(f&#x27;\) d&#x27;une
+fonction \(f\) définie et dérivable sur \(\Intff{-1}{4}\).</p>
+<figure><img src="figures-exercices/figure-16.svg" alt="Courbe de la dérivée"></figure>
+<ol type="a">
+<li>
+<p>Dresser le tableau de signes de \(f&#x27;(x)\) sur \(\Intff{-1}{4}\).</p>
+</li>
+<li>
+<p>On donne \(f(-1)=-\dfrac{11}{6}\), \(f(0)=0\), \(f(3)=-4{,}5\) et \(f(4)=-\dfrac83\).
+  Dresser le tableau de variations de \(f\) sur \(\Intff{-1}{4}\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> <small>(26 p. 147)</small></h3>
+<p>Étudier les variations de chacune des fonctions suivantes, définies sur \(\R\).</p>
+<ol type="a">
+<li>
+<p>\(f(x)=-4x^2+x-11\)</p>
+</li>
+<li>
+<p>\(g(x)=-x^3+2x^2-7\)</p>
+</li>
+<li>
+<p>\(h(x)=x(3x-1)(-2x+3)\)</p>
+</li>
+<li>
+<p>\(k(x)=-6x^2+30x+25\)</p>
+</li>
+<li>
+<p>\(\ell(x)=\dfrac13x^3-9x+20\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> <span>Vrai ou faux ?</span> <small>(37 p. 148)</small></h3>
+<p>\(f\) est une fonction définie et dérivable sur \(\R\). Voici son tableau de variations.</p>
+<figure><img src="figures-exercices/figure-17.svg" alt="Tableau de variations"></figure>
+<p>Les affirmations suivantes sont-elles vraies ou fausses ? Justifier.</p>
+<ol type="a">
+<li>
+<p>«  \(f(-2)&lt;f(-1)\)  »</p>
+</li>
+<li>
+<p>«  \(f(0)&lt;f(2)\)  »</p>
+</li>
+<li>
+<p>«  \(f(-3)&gt;f(4)\)  »</p>
+</li>
+<li>
+<p>«  Si \(-1\leqslant x\leqslant2\), alors \(-\frac32\leqslant f(x)\leqslant5\).  »</p>
+</li>
+<li>
+<p>«  La dérivée de \(f\) s&#x27;annule pour \(x=2\).  »</p>
+</li>
+<li>
+<p>«  \(f&#x27;(-1)=5\).  »</p>
+</li>
+<li>
+<p>«  \(f&#x27;(x)&gt;0\) sur \(\Intoo{-1}{2}\).  »</p>
+</li>
+<li>
+<p>«  \(f&#x27;(x)\leqslant0\) sur \(\Intff{-10}{-1}\).  »</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> <small>(38 p. 148)</small></h3>
+<p>À l&#x27;aide d&#x27;un logiciel de calcul formel, on a calculé la dérivée de la fonction \(f\) définie et
+dérivable sur \(\R\setminus\{2\}\) par \(f(x)=\dfrac{x^2-x+2}{x-2}\). Le logiciel affiche :
+\[f&#x27;(x)=\frac{x^2-4x}{x^2-4x+4}.\]</p>
+<ol type="a">
+<li>
+<p>Vérifier le résultat affiché.</p>
+</li>
+<li>
+<p>Dresser le tableau de signes de \(f&#x27;(x)\).</p>
+</li>
+<li>
+<p>En déduire le tableau de variations de \(f\). Justifier.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> <span>QCM</span> <small>(39 p. 149)</small></h3>
+<p>On donne ci-dessous la courbe représentative \(\Cf\) d&#x27;une fonction \(f\) définie et dérivable sur
+\(\Intff{-1}{3{,}5}\).</p>
+<figure><img src="figures-exercices/figure-18.svg" alt="Courbe de f"></figure>
+<p>Parmi les quatre courbes ci-dessous, laquelle pourrait représenter la fonction dérivée \(f&#x27;\) ?</p>
+<figure><img src="figures-exercices/figure-19.svg" alt="Courbe a"></figure>
+<figure><img src="figures-exercices/figure-20.svg" alt="Courbe b"></figure>
+<figure><img src="figures-exercices/figure-21.svg" alt="Courbe c"></figure>
+<figure><img src="figures-exercices/figure-22.svg" alt="Courbe d"></figure>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> <span>QCM de révision</span></h3>
+<p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol>
+<li>
+<p>Un prix augmente de \(20\,\%\), puis baisse de \(20\,\%\). Au total, il a :<br>
+  <strong>a)</strong> baissé de \(4\,\%\)  <strong>b)</strong> pas changé  <strong>c)</strong> augmenté de
+  \(4\,\%\)</p>
+</li>
+<li>
+<p>La somme des racines du trinôme \(3x^2-6x-1\) est égale à :<br>
+  <strong>a)</strong> \(-2\)  <strong>b)</strong> \(-\dfrac13\)  <strong>c)</strong> \(2\)</p>
+</li>
+<li>
+<p>\(\Pb(A)=0{,}3\), \(\Pb_A(B)=0{,}5\) et \(\Pb_{\overline{A}}(B)=0{,}2\). Alors \(\Pb(B)\) est égal
+  à :<br>
+  <strong>a)</strong> \(0{,}7\)  <strong>b)</strong> \(0{,}29\)  <strong>c)</strong> \(0{,}35\)</p>
+</li>
+<li>
+<p>La dérivée de la fonction \(x\mapsto x\sqrt x\) sur \(\Intoo{0}{+\infty}\) est :<br>
+  <strong>a)</strong> \(x\mapsto\dfrac{1}{2\sqrt x}\)
+  <strong>b)</strong> \(x\mapsto\dfrac32\sqrt x\)
+  <strong>c)</strong> \(x\mapsto\sqrt x+\dfrac{x}{2\sqrt x}\)</p>
+</li>
+<li>
+<p>\(\sin\Big(-\dfrac{\pi}{4}\Big)\) est égal à :<br>
+  <strong>a)</strong> \(-\dfrac{\sqrt2}{2}\)  <strong>b)</strong> \(\dfrac{\sqrt2}{2}\)
+  <strong>c)</strong> \(-\dfrac12\)</p>
+</li>
+<li>
+<p>La droite qui passe par \(A(1\pv2)\) et \(B(3\pv8)\) a pour équation réduite :<br>
+  <strong>a)</strong> \(y=3x+2\)  <strong>b)</strong> \(y=\dfrac13x+\dfrac53\)  <strong>c)</strong> \(y=3x-1\)</p>
+</li>
+<li>
+<p>Le nombre dérivé \(f&#x27;(a)\) est :<br>
+  <strong>a)</strong> le coefficient directeur de la tangente à \(\Cf\) au point d&#x27;abscisse \(a\)<br>
+  <strong>b)</strong> l&#x27;ordonnée à l&#x27;origine de cette tangente<br>
+  <strong>c)</strong> la limite, quand \(h\) tend vers \(0\), du taux de variation de \(f\) entre \(a\) et
+  \(a+h\)</p>
+</li>
+<li>
+<p>L&#x27;expression \((x+3)^2-9\) est égale à :<br>
+  <strong>a)</strong> \(x^2+6x\)  <strong>b)</strong> \(x(x+6)\)  <strong>c)</strong> \(x^2+9\)</p>
+</li>
+<li>
+<p>Sur un cercle de rayon \(2\), un arc associé à un angle de \(\dfrac{\pi}{3}\) radian a
+  pour longueur :<br>
+  <strong>a)</strong> \(\dfrac{\pi}{6}\)  <strong>b)</strong> \(\dfrac{2\pi}{3}\)
+  <strong>c)</strong> \(\dfrac{\pi}{3}\)</p>
+</li>
+<li>
+<p>On sait que \(f&#x27;(x)\leqslant0\) pour tout \(x\) de \(\Intff{1}{4}\). Alors :<br>
+  <strong>a)</strong> \(f(1)\geqslant f(4)\)  <strong>b)</strong> \(f\) est décroissante sur \(\Intff{1}{4}\)<br>
+  <strong>c)</strong> \(f(x)\leqslant0\) pour tout \(x\) de \(\Intff{1}{4}\)</p>
+</li>
+</ol>
+</article>
+<article class="activite exercice" id="activite-3"><h3><span class="numero">Activité 3</span> <span>L&#x27;enclos</span></h3>
+<p>Pour son élevage de poules en plein air, une agricultrice veut construire un enclos
+rectangulaire d&#x27;aire \(1\,250\) m\(^2\), de dimensions \(x\) et \(y\) (en mètres). Un côté de longueur
+\(y\) est un mur existant ; les trois autres côtés sont en grillage (schéma ci-contre).
+L&#x27;agricultrice cherche à utiliser le moins de grillage possible.</p>
+<figure><img src="figures-exercices/figure-23.svg" alt="Schéma de l’enclos"></figure>
+<ol>
+<li>
+<p><strong>Quelques essais.</strong> Recopier et compléter le tableau (longueurs en mètres,
+  arrondies au dixième).</p>
+<p></p>
+<div class="tableau"><table><tr><td>Largeur \(x\)</td><td>\(10\)</td><td>\(20\)</td><td>\(25\)</td><td>\(30\)</td><td>\(50\)</td></tr><tr><td>Longueur \(y\)</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Longueur de grillage</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<p></p>
+<p>Quelle dimension \(x\) semble la plus économique ?</p>
+</li>
+<li>
+<p>Exprimer \(y\) en fonction de \(x\), puis montrer que la longueur de grillage est
+  \(g(x)=2x+\dfrac{1\,250}{x}\), pour \(x\in\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>Montrer que, pour tout \(x&gt;0\), \(g&#x27;(x)=\dfrac{2(x-25)(x+25)}{x^2}\). En déduire le
+  tableau de variations de \(g\) sur \(\Intoo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>Quelles dimensions de l&#x27;enclos faut-il choisir ? Quelle longueur de grillage
+  faut-il alors acheter ?</p>
+</li>
+<li>
+<p>Calculer \(g&#x27;(25)\). Que peut-on dire de la tangente à la courbe de \(g\) au point
+  d&#x27;abscisse \(25\) ? Que se passe-t-il pour le signe de \(g&#x27;(x)\) quand \(x\) «  traverse  »
+  \(25\) ?</p>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Extremums, optimisation, position relative (déf. 6 à prop. 9)</p><div class="renvoi-liens"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> <small>(10 p. 143)</small></h3>
+<p>Déterminer les dimensions d&#x27;un rectangle dont le périmètre est égal à \(26\) cm pour que son aire
+soit maximale, puis calculer cette aire maximale.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Note \(x\) la longueur d’un côté et \(y\) celle du côté voisin. Écris l’égalité imposée par le périmètre.</p><details><summary>Indice 2</summary><p>Le demi-périmètre vaut \(13\) cm. Exprime \(y\) en fonction de \(x\), puis écris l’aire.</p><details><summary>Indice 3</summary><p>Les deux dimensions sont strictement positives. Traduis \(x&gt;0\) et \(y&gt;0\) en conditions sur \(x\).</p><details><summary>Indice 4</summary><p>Étudie le signe de la dérivée de l’aire sur cet intervalle. Cherche où l’aire passe de croissante à décroissante.</p></details></details></details></details></div>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> <small>(44 p. 150)</small></h3>
+<p>\(f\) est une fonction définie et dérivable sur \(\Intff{-2}{6}\), dont la courbe représentative
+\(\mathscr{C}\) est donnée ci-dessous.</p>
+<figure><img src="figures-exercices/figure-24.svg" alt="Courbe de f"></figure>
+<ol>
+<li>
+<p>Recopier et compléter le tableau ci-dessous. Justifier.</p>
+<figure><img src="figures-exercices/figure-25.svg" alt="Tableau de variations"></figure>
+</li>
+<li>
+<p><strong>QCM.</strong> La fonction \(f\) admet un extremum local en \(x=\ldots\)</p>
+<p><strong>a)</strong> \(-2\)  <strong>b)</strong> \(0\)  <strong>c)</strong> \(4\)  <strong>d)</strong> \(6\)</p>
+</li>
+<li>
+<p><strong>Vrai ou faux ?</strong></p>
+<ol type="a">
+<li>
+<p>«  \(30\) est le maximum de \(f\) sur \(\Intff{-2}{6}\).  »</p>
+</li>
+<li>
+<p>«  Si \(-2\leqslant x\leqslant6\), alors \(0\leqslant f(x)\leqslant30\).  »</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Parmi les courbes ci-dessous, indiquer celle(s) qui pourrai(en)t représenter la
+  dérivée de \(f\). Justifier.</p>
+</li>
+</ol>
+<figure><img src="figures-exercices/figure-26.svg" alt="Courbe C1"></figure>
+<figure><img src="figures-exercices/figure-27.svg" alt="Courbe C2"></figure>
+<figure><img src="figures-exercices/figure-28.svg" alt="Courbe C3"></figure>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> <small>(46 p. 150)</small></h3>
+<p>\(f\) est une fonction définie et dérivable sur \(\Intff{0}{80}\). Voici le tableau de signes de
+\(f&#x27;(x)\).</p>
+<div class="tableau"><table><tr><td>\(x\)</td><td>\(0\)</td><td></td><td>\(10\)</td><td></td><td>\(60\)</td><td></td><td>\(80\)</td></tr><tr><td>\(f&#x27;(x)\)</td><td></td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td></td></tr></table></div>
+<p>Pour quelle valeur de \(x\) la fonction \(f\) admet-elle un maximum local sur \(\Intff{0}{80}\) ?
+Et un minimum local ? Justifier.</p>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> <span>Conjecture et preuve</span> <small>(49 p. 150)</small></h3>
+<p>On considère la fonction \(f\) définie sur \(\R\) par :
+\[f(x)=\frac{x}{x^2+1}.\]</p>
+<ol>
+<li>
+<p>À l&#x27;aide de la calculatrice, tracer la courbe représentative de \(f\). Conjecturer le
+  minimum et le maximum de \(f\), ainsi que les valeurs de \(x\) pour lesquelles ils sont atteints.</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Calculer la dérivée \(f&#x27;\) de \(f\), puis dresser le tableau de signes de \(f&#x27;(x)\).</p>
+</li>
+<li>
+<p>Dresser le tableau de variations de \(f\).</p>
+</li>
+<li>
+<p>Confirmer ou infirmer la conjecture de la question 1.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> <small>(54 p. 151)</small></h3>
+<p>Dans un milieu de culture, une population bactérienne évolue en fonction du temps \(t\), exprimé
+en heures. À l&#x27;instant \(t=0\), il y a \(10\,000\) bactéries dans la culture. À l&#x27;instant \(t_0\), on
+y introduit un antibiotique. Le graphique ci-dessous donne l&#x27;évolution du nombre de bactéries
+(en dizaines de milliers) en fonction du temps \(t\) (en heures).</p>
+<figure><img src="figures-exercices/figure-29.svg" alt="Courbe de la population"></figure>
+<ol type="a">
+<li>
+<p>Déterminer graphiquement une estimation du nombre maximal de bactéries obtenu dans ce
+  milieu de culture.</p>
+</li>
+<li>
+<p>Entre \(3\) h et \(5\) h après le début de l&#x27;étude, le nombre de bactéries (en dizaines de
+  milliers) est donné en fonction de \(t\) (en heures) par \(f(t)=-0{,}9t^2+6t-5{,}95\).</p>
+<p>Déterminer le nombre maximal de bactéries obtenu dans ce milieu et préciser au bout de
+  combien de temps ce maximum est atteint.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> <span>Deux courbes</span> <small>(74 p. 156)</small></h3>
+<p>\(f\) et \(g\) sont deux fonctions définies sur \(\R\) par \(f(x)=(x-1)^3\) et \(g(x)=x-1\). On note
+\(\Cf\) et \(\Cg\) leurs courbes représentatives.</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>À l&#x27;aide de la calculatrice ou de GeoGebra, tracer les courbes \(\Cf\) et \(\Cg\).</p>
+</li>
+<li>
+<p>Quelles conjectures peut-on faire sur la position relative de ces deux courbes ?</p>
+</li>
+<li>
+<p>\(h\) est la fonction définie sur \(\R\) par \(h(x)=f(x)-g(x)\). Résoudre l&#x27;équation
+    \(h(x)=0\). En déduire les coordonnées des points communs aux courbes \(\Cf\) et \(\Cg\).</p>
+<p>   Aide : factoriser \(h(x)\) par \((x-1)\).</p>
+</li>
+<li>
+<p>Résoudre les inéquations \(h(x)\leqslant0\) et \(h(x)\geqslant0\) (on pourra construire
+    un tableau de signes). En déduire la position relative des courbes \(\Cf\) et \(\Cg\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Reprends l’expression factorisée en 1.c. Pour construire le tableau de signes, repère les zéros de tous les facteurs.</p><details><summary>Indice 2</summary><p>À une abscisse donnée, \(h(x)\) est l’ordonnée sur la courbe de \(f\) moins celle sur la courbe de \(g\). Traduis chaque signe par une position relative.</p></details></details></div>
+</li>
+</ol>
+</li>
+<li>
+<p>\(x\) est un nombre réel de l&#x27;intervalle \(\Intff{0}{1}\). On note \(M\) le point d&#x27;abscisse
+  \(x\) de la courbe \(\Cf\) et \(N\) le point d&#x27;abscisse \(x\) de la courbe \(\Cg\).</p>
+<ol type="a">
+<li>
+<p>Avec GeoGebra, placer les points \(M\) et \(N\), puis conjecturer les variations de la
+    distance \(MN\) en fonction de \(x\).</p>
+</li>
+<li>
+<p>Justifier que, pour tout \(x\) de \(\Intff{0}{1}\), \(MN=h(x)\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Les points ont la même abscisse. Leur distance est \(\lvert f(x)-g(x)\rvert\). Reporte-toi au signe obtenu sur \([0\,;\,1]\).</p></details></div>
+</li>
+<li>
+<p>Étudier les variations de la fonction \(h\) sur l&#x27;intervalle \(\Intff{0}{1}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Utilise \(h&#x27;(x)=3(x-1)^2-1\). Pour résoudre \(h&#x27;(x)=0\), tiens compte de \(x-1\leqslant0\) sur l&#x27;intervalle.</p></details></div>
+</li>
+<li>
+<p>Montrer que la fonction \(h\) admet un maximum sur \(\Intff{0}{1}\), que l&#x27;on
+    déterminera. La conjecture de la question 2.a est-elle confirmée ?</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-2 autonomie" aria-labelledby="partie-2"><h2 id="partie-2"><span>2</span> Autonomie</h2>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Fonctions paires, fonctions impaires (déf. 1 et prop. 2)</p><div class="renvoi-liens"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> <span>Questions flash</span></h3>
+<p>Sans justifier, dire si chaque fonction est paire, impaire, ou ni l&#x27;une ni l&#x27;autre.</p>
+<ol type="a">
+<li>
+<p>\(x\mapsto 5x^2-1\) sur \(\R\)</p>
+</li>
+<li>
+<p>\(x\mapsto x^5\) sur \(\R\)</p>
+</li>
+<li>
+<p>\(x\mapsto x^3-x^2\) sur \(\R\)</p>
+</li>
+<li>
+<p>\(x\mapsto \dfrac{1}{x^3}\) sur \(\R^*\)</p>
+</li>
+<li>
+<p>\(x\mapsto |x|+x^2\) sur \(\R\)</p>
+</li>
+<li>
+<p>\(x\mapsto (x-2)^2\) sur \(\R\)</p>
+</li>
+</ol>
+<p><a href="#correction-24">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> <span>Avec des calculs</span></h3>
+<p>Étudier la parité de chaque fonction, définie sur \(\R\).</p>
+<ol type="a">
+<li>
+<p>\(f(x)=\dfrac{x^3}{x^2+4}\)</p>
+</li>
+<li>
+<p>\(g(x)=\dfrac{x^4}{x^2+1}\)</p>
+</li>
+<li>
+<p>\(h(x)=x^2-2|x|\)</p>
+</li>
+</ol>
+<p><a href="#correction-25">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> <span>Symétries et images</span></h3>
+<p>Répondre sans calcul.</p>
+<ol>
+<li>
+<p>\(f\) est une fonction paire définie sur \(\R\) telle que \(f(3)=-2\) et \(f(-1)=4\).
+  Donner \(f(-3)\) et \(f(1)\).</p>
+</li>
+<li>
+<p>\(g\) est une fonction impaire définie sur \(\R\) telle que \(g(2)=5\). Donner \(g(-2)\) et
+  \(g(0)\).</p>
+</li>
+<li>
+<p>Le point \(A(-2\pv3)\) appartient à la courbe d&#x27;une fonction \(k\) définie sur \(\R\). Donner
+  un autre point de cette courbe lorsque \(k\) est paire, puis lorsque \(k\) est impaire.</p>
+</li>
+</ol>
+<p><a href="#correction-26">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> <span>Un tableau de valeurs</span></h3>
+<p>Recopier et compléter le tableau, sachant que \(f\) est paire et \(g\) impaire, toutes deux
+définies sur \(\R\).</p>
+<div class="tableau"><table><tr><td>\(x\)</td><td>\(-3\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td></tr><tr><td>\(f(x)\)</td><td>\(7\)</td><td></td><td>\(-1\)</td><td>\(2\)</td><td></td><td>\(0\)</td><td></td></tr><tr><td>\(g(x)\)</td><td></td><td>\(4\)</td><td></td><td></td><td>\(-3\)</td><td></td><td>\(6\)</td></tr></table></div>
+<p><a href="#correction-27">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> <span>Démontrer</span></h3>
+<p>Les fonctions \(f\) et \(g\) sont définies sur \(\R\).</p>
+<ol>
+<li>
+<p>Montrer que si \(f\) et \(g\) sont paires, alors \(f+g\) et \(f\times g\) sont paires.</p>
+</li>
+<li>
+<p>Montrer que si \(f\) est paire et \(g\) impaire, alors \(f\times g\) est impaire.</p>
+</li>
+<li>
+<p>En déduire, sans calcul, la parité de la fonction \(k\) définie sur \(\R\) par
+  \(k(x)=x^3(x^2+1)\).</p>
+</li>
+</ol>
+<p><a href="#correction-28">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> <span>Tester la parité en Python</span></h3>
+<p>On considère le programme suivant.</p>
+<pre><code>def f(x):
+    return x**4 - 3*x**2 + 1
+
+def semble_paire(f):
+    valeurs = [k/10 for k in range(1, 51)]
+    for x in valeurs:
+        if abs(f(-x) - f(x)) &gt; 1e-9:
+            return False
+    return True
+
+print(semble_paire(f))</code></pre>
+<ol>
+<li>
+<p>Quelles valeurs contient la liste <code>valeurs</code> ?</p>
+</li>
+<li>
+<p>Qu&#x27;affiche ce programme ? Pourquoi la fonction s&#x27;appelle-t-elle «  semble\_paire  »
+  et pas «  est\_paire  » ?</p>
+</li>
+<li>
+<p>Écrire une fonction <code>semble\_impaire(f)</code>, puis la tester avec
+  \(x\mapsto x^3-x\) et avec \(x\mapsto x^3+1\).</p>
+</li>
+</ol>
+<p><a href="#correction-29">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Sens de variation et signe de la dérivée (prop. 3 à cor. 5)</p><div class="renvoi-liens"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> <span>Vrai ou faux ?</span></h3>
+<p>On considère la fonction \(g\) définie sur \(\R\) par \(g(x)=x^3-12x+5\). Dire si chaque
+affirmation est vraie ou fausse, puis justifier.</p>
+<ol>
+<li>
+<p>Pour tout réel \(x\), \(g&#x27;(x)=3(x-2)(x+2)\).</p>
+</li>
+<li>
+<p>\(g\) est croissante sur \(\Intff{0}{1}\).</p>
+</li>
+<li>
+<p>Le maximum de \(g\) sur \(\Intff{-5}{3}\) est égal à \(21\).</p>
+</li>
+<li>
+<p>Si \(-3\leqslant x\leqslant-1\), alors \(14\leqslant g(x)\leqslant16\).</p>
+</li>
+<li>
+<p>Pour tout réel \(x\), \(g(x)\leqslant21\).</p>
+</li>
+<li>
+<p>\(g&#x27;(3)&lt;0\).</p>
+</li>
+</ol>
+<p><a href="#correction-30">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> <span>Étudier les variations</span></h3>
+<p>Étudier les variations de chaque fonction sur l&#x27;intervalle indiqué.</p>
+<ol type="a">
+<li>
+<p>\(f(x)=x^3-3x^2-9x+2\) sur \(\R\)</p>
+</li>
+<li>
+<p>\(g(x)=\dfrac{x^2}{x-1}\) sur \(\Intoo{1}{+\infty}\)</p>
+</li>
+<li>
+<p>\(h(x)=x+\dfrac9x\) sur \(\Intoo{0}{+\infty}\)</p>
+</li>
+<li>
+<p>\(k(x)=-x^3+3x\) sur \(\Intff{-2}{2}\)</p>
+</li>
+</ol>
+<p><a href="#correction-31">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> <span>Lire un tableau de signes</span></h3>
+<p>\(f\) est une fonction dérivable sur \(\Intff{-4}{5}\) telle que \(f(-4)=-2\), \(f(-1)=6\),
+\(f(3)=-5\) et \(f(5)=1\). Voici le tableau de signes de \(f&#x27;(x)\).</p>
+<div class="tableau"><table><tr><td>\(x\)</td><td>\(-4\)</td><td></td><td>\(-1\)</td><td></td><td>\(3\)</td><td></td><td>\(5\)</td></tr><tr><td>\(f&#x27;(x)\)</td><td></td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td></td></tr></table></div>
+<ol>
+<li>
+<p>Dresser le tableau de variations de \(f\).</p>
+</li>
+<li>
+<p>Comparer \(f(0)\) et \(f(2)\).</p>
+</li>
+<li>
+<p>Peut-on comparer \(f(-3)\) et \(f(4)\) ?</p>
+</li>
+</ol>
+<p><a href="#correction-32">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> <span>Une famille de paraboles</span></h3>
+<p>Pour tout réel \(k\), on considère la fonction \(f_k\) définie sur \(\R\) par \(f_k(x)=-4x^2+kx-2\).
+On note \(\mathscr{P}_k\) sa parabole et \(S_k\) le sommet de \(\mathscr{P}_k\).</p>
+<ol>
+<li>
+<p>À l&#x27;aide de la dérivée, étudier les variations de \(f_k\) et déterminer son extremum.
+  En déduire les coordonnées de \(S_k\) en fonction de \(k\).</p>
+</li>
+<li>
+<p>Montrer que, pour tout réel \(k\), le point \(S_k\) appartient à la parabole d&#x27;équation
+  \(y=4x^2-2\).</p>
+</li>
+<li>
+<p>Réciproquement, pour tout point \(M\) de cette parabole, existe-t-il un réel \(k\) tel que
+  \(M=S_k\) ?</p>
+</li>
+</ol>
+<p><a href="#correction-33">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> <span>Parité et variations</span></h3>
+<p>La fonction \(f\) est impaire et définie sur \(\Intff{-3}{3}\). Voici son tableau de variations sur
+\(\Intff{0}{3}\).</p>
+<figure><img src="figures-exercices/figure-30.svg" alt="Tableau de variations sur la partie positive du domaine"></figure>
+<ol>
+<li>
+<p>Dresser le tableau de variations de \(f\) sur \(\Intff{-3}{3}\).</p>
+</li>
+<li>
+<p>On suppose \(f\) dérivable. Dresser le tableau de signes de \(f&#x27;(x)\) sur \(\Intff{-3}{3}\).</p>
+</li>
+</ol>
+<p><a href="#correction-34">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Extremums, optimisation, position relative (déf. 6 à prop. 9)</p><div class="renvoi-liens"><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> <span>Optimiser un bénéfice</span></h3>
+<p>Une entreprise produit des tablettes tactiles, au plus \(30\,000\) par mois. On note \(x\) le nombre
+de milliers de tablettes produites. Le coût de production, en milliers d&#x27;euros, est modélisé
+par la fonction \(C\) définie sur \(\Intff{0}{30}\) par \(C(x)=-\dfrac13x^3+22x^2+96x\).
+Chaque tablette est vendue \(480\) € et toute la production est vendue.</p>
+<ol>
+<li>
+<p>On note \(R(x)\) la recette, en milliers d&#x27;euros, pour \(x\) milliers de tablettes. Exprimer
+  \(R(x)\) en fonction de \(x\).</p>
+</li>
+<li>
+<p>Montrer que le bénéfice est donné par \(B(x)=\dfrac13x^3-22x^2+384x\).</p>
+</li>
+<li>
+<p>Dresser le tableau de variations de \(B\) sur \(\Intff{0}{30}\).</p>
+</li>
+<li>
+<p>Quelle production donne le bénéfice maximal ? Quel est ce bénéfice ?</p>
+</li>
+</ol>
+<p><a href="#correction-35">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> <span>Optimiser un prix</span></h3>
+<p>Le gérant d&#x27;un magasin de sport veut construire une aire rectangulaire de \(200\) m\(^2\) contre le
+mur du magasin. Sur les trois côtés libres, il installe une clôture à \(12\) € le mètre ; le
+long du mur (côté de longueur \(x\)), il pose une rangée de dalles à \(15\) € le mètre. On
+note \(y\) la largeur et on suppose \(10\leqslant x\leqslant40\).</p>
+<ol>
+<li>
+<p>Montrer que \(y=\dfrac{200}{x}\), puis que le prix de l&#x27;entourage est
+  \(p(x)=27x+\dfrac{4\,800}{x}\).</p>
+</li>
+<li>
+<p>Étudier les variations de \(p\) sur \(\Intff{10}{40}\).</p>
+</li>
+<li>
+<p>Déterminer les dimensions de l&#x27;aire pour que le prix soit minimal. Combien le gérant
+  paiera-t-il ?</p>
+</li>
+</ol>
+<p><a href="#correction-36">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> <span>Une racine sous sa tangente</span></h3>
+<p>\(f\) est la fonction définie sur \(\Intoo{0}{+\infty}\) par \(f(x)=\sqrt x\) ; \(\mathscr{C}\) est sa
+courbe.</p>
+<ol>
+<li>
+<p>Déterminer l&#x27;équation réduite de la tangente \(\mathscr{T}\) à \(\mathscr{C}\) au point
+  d&#x27;abscisse \(1\).</p>
+</li>
+<li>
+<p>On pose \(d(x)=f(x)-\Big(\dfrac12x+\dfrac12\Big)\) pour \(x&gt;0\).</p>
+<ol type="a">
+<li>
+<p>Montrer que \(d&#x27;(x)=\dfrac{1-\sqrt x}{2\sqrt x}\).</p>
+</li>
+<li>
+<p>Étudier les variations de \(d\) et calculer \(d(1)\).</p>
+</li>
+<li>
+<p>En déduire le signe de \(d(x)\), puis la position de \(\mathscr{C}\) par rapport à
+    \(\mathscr{T}\).</p>
+</li>
+</ol>
+</li>
+</ol>
+<p><a href="#correction-37">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> <span>Au-dessus, en dessous</span></h3>
+<p>Sur \(I=\Intff{-2}{2}\), on considère \(f(x)=2x^3-x^2+x+1\) et \(g(x)=x+2\), de courbes \(\Cf\) et \(\Cg\).
+On pose \(d(x)=f(x)-g(x)\).</p>
+<ol>
+<li>
+<p>Exprimer \(d(x)\) en fonction de \(x\), puis calculer \(d&#x27;(x)\).</p>
+</li>
+<li>
+<p>Étudier les variations de \(d\) sur \(I\).</p>
+</li>
+<li>
+<p>Calculer \(d(1)\), puis déterminer le signe de \(d(x)\) sur \(I\).</p>
+</li>
+<li>
+<p>En déduire la position relative de \(\Cf\) et \(\Cg\).</p>
+</li>
+</ol>
+<p><a href="#correction-38">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> <span>La plus grande distance</span></h3>
+<p>On considère les fonctions \(f\) et \(g\) définies sur \(\R\) par \(f(x)=x^3+12\) et \(g(x)=x^2+8x\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Montrer que, pour tout réel \(x\), \(f(x)-g(x)=(x+3)(x-2)^2\).</p>
+</li>
+<li>
+<p>En déduire la position relative des courbes \(\Cf\) et \(\Cg\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Pour \(x\in\Intff{-3}{2}\), on note \(M\) et \(N\) les points d&#x27;abscisse \(x\) de \(\Cf\) et \(\Cg\).
+  Quelle est la distance \(MN\) maximale quand \(x\) décrit \(\Intff{-3}{2}\) ?</p>
+</li>
+</ol>
+<p><a href="#correction-39">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> <span>Consommation et vitesse</span></h3>
+<p>La consommation d&#x27;un véhicule, en litres pour \(100\) km, est modélisée en fonction de sa vitesse
+moyenne \(x\) (en km/h) par la fonction \(f\) définie sur \(\Intff{30}{130}\) par
+\(f(x)=\dfrac{8x^2-800x+30\,000}{x^2}\).</p>
+<ol>
+<li>
+<p>Quelle est la consommation à \(50\) km/h ?</p>
+</li>
+<li>
+<p>Calculer \(f&#x27;(x)\), étudier son signe et dresser le tableau de variations de \(f\).</p>
+</li>
+<li>
+<p>Pour quelle vitesse la consommation est-elle minimale ? Que vaut-elle (au centième) ?</p>
+</li>
+<li>
+<p>On considère le programme ci-dessous.</p>
+<pre><code>x = 30
+y = 44/3
+while y &gt;= 4:
+    x = x + 1
+    y = (8*x**2 - 800*x + 30000)/x**2
+print(x)</code></pre>
+<p>Qu&#x27;affiche-t-il ? Interpréter ce résultat dans le contexte.</p>
+</li>
+</ol>
+<p><a href="#correction-40">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> <span>La méthode de Newton</span></h3>
+<p>On cherche une valeur approchée d&#x27;une solution de l&#x27;équation \(x^3-2x-1=0\). On pose
+\(f(x)=x^3-2x-1\) pour tout réel \(x\).</p>
+<ol>
+<li>
+<p>Étudier les variations de \(f\), puis montrer que l&#x27;équation a une solution \(\alpha\)
+  comprise entre \(1\) et \(2\) (on admet qu&#x27;elle est unique sur \(\Intff{1}{2}\)).</p>
+</li>
+<li>
+<p>\(a\) est un réel tel que \(f&#x27;(a)\neq0\). Montrer que la tangente à \(\Cf\) au point
+  d&#x27;abscisse \(a\) coupe l&#x27;axe des abscisses au point d&#x27;abscisse \(a-\dfrac{f(a)}{f&#x27;(a)}\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Écris l&#x27;équation de la tangente au point d&#x27;abscisse \(a\) avec \(f(a)\) et \(f&#x27;(a)\).</p><details><summary>Indice 2</summary><p>Au point d&#x27;intersection avec l&#x27;axe des abscisses, impose \(y=0\), puis isole \(x\) en utilisant \(f&#x27;(a)\ne0\).</p></details></details></div>
+</li>
+<li>
+<p><strong>Méthode de Newton.</strong> On part de \(a=2\), on remplace \(a\) par
+  \(a-\dfrac{f(a)}{f&#x27;(a)}\), et on recommence. Compléter le programme suivant pour qu&#x27;il affiche
+  les cinq premières valeurs obtenues, puis l&#x27;exécuter.</p>
+<pre><code>def f(x):
+    return x**3 - 2*x - 1
+
+def fp(x):          # dérivée de f
+    return ...
+
+a = 2
+for k in range(5):
+    a = ...
+    print(a)</code></pre>
+<div class="aides"><details><summary>Indice 1</summary><p>La fonction Python <code>fp</code> doit renvoyer la valeur de \(f&#x27;(x)\). Dérive séparément les trois termes de \(f\).</p><details><summary>Indice 2</summary><p>Dans la boucle, calcule la nouvelle valeur de <code>a</code> avec les fonctions <code>f</code> et <code>fp</code>, toutes deux évaluées à l’ancienne valeur de <code>a</code>.</p></details></details></div>
+</li>
+<li>
+<p>Vérifier que \(f(x)=(x+1)(x^2-x-1)\), puis calculer la valeur exacte de \(\alpha\).
+  Comparer avec les valeurs affichées.</p>
+</li>
+</ol>
+<p><a href="#correction-41">Voir la correction</a></p>
+</article>
+</section>
+<section class="partie partie-3 plus-loin" aria-labelledby="partie-3"><h2 id="partie-3"><span>3</span> Pour aller plus loin  🚀</h2>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> <span>Réciproque fausse  🚀</span></h3>
+<p>On rappelle : si \(a\) n&#x27;est pas une borne de l&#x27;intervalle \(I\) et si \(f\) admet un extremum local
+en \(a\), alors \(f&#x27;(a)=0\). Démontrer que la réciproque de cette propriété est fausse, à l&#x27;aide
+d&#x27;un contre-exemple différent de la fonction cube.</p>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> <span>Le cube, strictement  🚀</span></h3>
+<p>\(a\) et \(b\) sont deux réels tels que \(a&lt;b\).</p>
+<ol>
+<li>
+<p>Développer \((b-a)(a^2+ab+b^2)\).</p>
+</li>
+<li>
+<p>Vérifier que \(a^2+ab+b^2=\Big(a+\dfrac b2\Big)^2+\dfrac34\,b^2\), puis en déduire que \(a^2+ab+b^2&gt;0\).</p>
+</li>
+<li>
+<p>En déduire que la fonction cube est strictement croissante sur \(\R\).</p>
+</li>
+<li>
+<p>Pourquoi ne pouvait-on pas le déduire directement du signe de la dérivée ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> <span>Parité et dérivée  🚀🚀</span></h3>
+<p>\(f\) est une fonction paire et dérivable sur \(\R\) ; \(a\) est un réel.</p>
+<ol>
+<li>
+<p>Pour \(h\neq0\), montrer que
+  \(\dfrac{f(-a+h)-f(-a)}{h}=-\dfrac{f\big(a+(-h)\big)-f(a)}{-h}\).</p>
+</li>
+<li>
+<p>En déduire que \(f&#x27;(-a)=-f&#x27;(a)\) : la fonction \(f&#x27;\) est impaire. Que vaut \(f&#x27;(0)\) ?
+  Interpréter graphiquement.</p>
+</li>
+<li>
+<p>Vérifier ce résultat avec \(f(x)=x^4-5x^2\).</p>
+</li>
+<li>
+<p>Énoncer et démontrer un résultat analogue pour une fonction impaire.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> <span>Max et min  🚀🚀</span></h3>
+<p>\(f\) est la fonction définie sur \(\R\) par \(f(x)=ax^3+bx^2+c\), où \(a\), \(b\), \(c\) sont des réels
+avec \(a\neq0\). Démontrer que \(f\) admet exactement un maximum local et un minimum local sur
+\(\R\) si et seulement si \(b\) est non nul.</p>
+</article>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> <span>Au plus près  🚀🚀</span></h3>
+<p>Dans un repère orthonormé, on considère la parabole \(\mathscr{P}\) d&#x27;équation \(y=x^2\) et le point
+\(A(3\pv0)\). Déterminer le point \(M\) de \(\mathscr{P}\) le plus proche de \(A\), ainsi que la
+distance \(AM\) minimale.</p>
+<p>   Indication : \(AM\) est minimale quand \(AM^2\) l&#x27;est.</p>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> <span>Sous le hangar  🚀🚀</span></h3>
+<p>Un sculpteur veut construire une pièce d&#x27;exposition parallélépipédique, de volume maximal,
+sous un hangar de \(10\) m de long. Dans un repère orthonormé (unité : le mètre), la coupe du
+hangar est modélisée par la parabole d&#x27;équation \(y=-\dfrac49x^2+4\) (au-dessus de l&#x27;axe des
+abscisses). La coupe de la pièce est un rectangle \(NMHI\) : \(M\) et \(N\) sont sur la parabole,
+symétriques par rapport à l&#x27;axe des ordonnées, \(H\) et \(I\) sur l&#x27;axe des abscisses ; on note
+\(x\in\Intff{0}{3}\) l&#x27;abscisse de \(M\).</p>
+<p>Déterminer les dimensions de la pièce de volume maximal, puis ce volume.</p>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> <span>Le flacon  🚀🚀🚀</span></h3>
+<p>Un parfumeur veut insérer un flacon cylindrique de volume maximal dans un cône en verre de
+hauteur \(10\) cm et de rayon de base \(6\) cm. Le cylindre a le même axe que le cône, sa base
+repose sur la base du cône et son cercle supérieur touche la surface du cône. On note \(x\) le
+rayon du cylindre (en cm).</p>
+<ol>
+<li>
+<p>Montrer que la hauteur du cylindre est \(10-\dfrac53x\).</p>
+</li>
+<li>
+<p>Déterminer le volume maximal du flacon (on rappelle que le volume d&#x27;un cylindre de
+  rayon \(r\) et de hauteur \(h\) est \(\pi r^2h\)).</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-4 reponses" aria-labelledby="partie-4"><h2 id="partie-4"><span>4</span> Réponses de l&#x27;Autonomie</h2>
+<article class="exercice" id="correction-24"><h3><span class="numero">Exercice 24</span></h3>
+<p>a) paire ; b) impaire ; c) ni l&#x27;une ni l&#x27;autre ; d) impaire ; e) paire ;
+f) ni l&#x27;une ni l&#x27;autre.</p>
+<a href="#exercice-24">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-25"><h3><span class="numero">Exercice 25</span></h3>
+<p>a) impaire ; b) paire ; c) paire.</p>
+<a href="#exercice-25">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-26"><h3><span class="numero">Exercice 26</span></h3>
+<p><strong>1.</strong> \(f(-3)=-2\) ; \(f(1)=4\).  <strong>2.</strong> \(g(-2)=-5\) ; \(g(0)=0\).
+<strong>3.</strong> \((2\pv3)\) si \(k\) est paire ; \((2\pv-3)\) si \(k\) est impaire.</p>
+<a href="#exercice-26">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-27"><h3><span class="numero">Exercice 27</span></h3>
+<p>\(f\) : \(7\) ; \(0\) ; \(-1\) ; \(2\) ; \(-1\) ; \(0\) ; \(7\).
+\(g\) : \(-6\) ; \(4\) ; \(3\) ; \(0\) ; \(-3\) ; \(-4\) ; \(6\).</p>
+<a href="#exercice-27">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-28"><h3><span class="numero">Exercice 28</span></h3>
+<p><strong>3.</strong> \(k\) est impaire (produit de \(x\mapsto x^3\), impaire, et de
+\(x\mapsto x^2+1\), paire).</p>
+<a href="#exercice-28">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-29"><h3><span class="numero">Exercice 29</span></h3>
+<p><strong>1.</strong> \(0{,}1\) ; \(0{,}2\) ; … ; \(5\).  <strong>2.</strong> <code>True</code> ; on
+ne teste que \(50\) valeurs.  <strong>3.</strong> <code>True</code>, puis <code>False</code>.</p>
+<a href="#exercice-29">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-30"><h3><span class="numero">Exercice 30</span></h3>
+<p><strong>1.</strong> Vrai.  <strong>2.</strong> Faux.  <strong>3.</strong> Vrai (\(g(-2)=21\)).
+<strong>4.</strong> Faux (\(g(-2)=21\)).  <strong>5.</strong> Faux (\(g(5)=70\)).
+<strong>6.</strong> Faux (\(g&#x27;(3)=15\)).</p>
+<a href="#exercice-30">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-31"><h3><span class="numero">Exercice 31</span></h3>
+<p>a) \(f&#x27;(x)=3(x+1)(x-3)\) ; croissante, puis décroissante sur \(\Intff{-1}{3}\),
+puis croissante ; \(f(-1)=7\), \(f(3)=-25\).
+b) \(g&#x27;(x)=\frac{x(x-2)}{(x-1)^2}\) ; décroissante sur \(\Intof{1}{2}\), croissante sur
+\(\Intfo{2}{+\infty}\) ; \(g(2)=4\).
+c) \(h&#x27;(x)=\frac{(x-3)(x+3)}{x^2}\) ; minimum \(h(3)=6\).
+d) \(k&#x27;(x)=-3(x-1)(x+1)\) ; \(k(-2)=2\), \(k(-1)=-2\), \(k(1)=2\), \(k(2)=-2\).</p>
+<a href="#exercice-31">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-32"><h3><span class="numero">Exercice 32</span></h3>
+<p><strong>1.</strong> Croissante sur \(\Intff{-4}{-1}\), décroissante sur \(\Intff{-1}{3}\),
+croissante sur \(\Intff{3}{5}\).  <strong>2.</strong> \(f(0)&gt;f(2)\).  <strong>3.</strong> Non.</p>
+<a href="#exercice-32">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-33"><h3><span class="numero">Exercice 33</span></h3>
+<p><strong>1.</strong> \(f_k&#x27;(x)=-8x+k\) ; croissante sur \(\Intof{-\infty}{\frac k8}\),
+décroissante sur \(\Intfo{\frac k8}{+\infty}\) ; maximum \(\frac{k^2}{16}-2\) ;
+\(S_k\Big(\frac k8\pv\frac{k^2}{16}-2\Big)\).  <strong>3.</strong> Oui : si \(M(m\pv4m^2-2)\), \(k=8m\).</p>
+<a href="#exercice-33">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-34"><h3><span class="numero">Exercice 34</span></h3>
+<p><strong>1.</strong> \(f(-3)=1\), \(f(-1)=-2\), \(f(0)=0\), \(f(1)=2\), \(f(3)=-1\) ; décroissante,
+croissante sur \(\Intff{-1}{1}\), décroissante.  <strong>2.</strong> \(-\) ; \(0\) en \(-1\) ; \(+\) ;
+\(0\) en \(1\) ; \(-\).</p>
+<a href="#exercice-34">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-35"><h3><span class="numero">Exercice 35</span></h3>
+<p><strong>1.</strong> \(R(x)=480x\).  <strong>3.</strong> \(B&#x27;(x)=(x-12)(x-32)\) ; croissante
+sur \(\Intff{0}{12}\), décroissante sur \(\Intff{12}{30}\).  <strong>4.</strong> \(12\,000\) tablettes ;
+\(2\,016\,000\) €.</p>
+<a href="#exercice-35">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-36"><h3><span class="numero">Exercice 36</span></h3>
+<p><strong>2.</strong> Décroissante sur \(\Intff{10}{\frac{40}3}\), croissante sur
+\(\Intff{\frac{40}{3}}{40}\).  <strong>3.</strong> \(x=\frac{40}3\approx13{,}3\) m, \(y=15\) m ;
+\(720\) €.</p>
+<a href="#exercice-36">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-37"><h3><span class="numero">Exercice 37</span></h3>
+<p><strong>1.</strong> \(y=\frac12x+\frac12\).  <strong>2.</strong> \(d\) croissante sur
+\(\Intof{0}{1}\), décroissante sur \(\Intfo{1}{+\infty}\), \(d(1)=0\), donc \(d(x)\leqslant0\) :
+\(\mathscr{C}\) est sous \(\mathscr{T}\).</p>
+<a href="#exercice-37">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-38"><h3><span class="numero">Exercice 38</span></h3>
+<p><strong>1.</strong> \(d(x)=2x^3-x^2-1\), \(d&#x27;(x)=2x(3x-1)\).  <strong>3.</strong> \(d(1)=0\) ;
+\(d(x)\leqslant0\) sur \(\Intff{-2}{1}\), \(d(x)\geqslant0\) sur \(\Intff{1}{2}\).  <strong>4.</strong> \(\Cf\)
+sous \(\Cg\) sur \(\Intff{-2}{1}\), au-dessus sur \(\Intff{1}{2}\).</p>
+<a href="#exercice-38">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-39"><h3><span class="numero">Exercice 39</span></h3>
+<p><strong>1.</strong> \(\Cf\) est au-dessus de \(\Cg\) sur \(\Intfo{-3}{+\infty}\), en dessous
+sur \(\Intof{-\infty}{-3}\).  <strong>2.</strong> \(\frac{500}{27}\approx18{,}5\), pour \(x=-\frac43\).</p>
+<a href="#exercice-39">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-40"><h3><span class="numero">Exercice 40</span></h3>
+<p><strong>1.</strong> \(4\) L.  <strong>2.</strong> \(f&#x27;(x)=\frac{800(x-75)}{x^3}\) ;
+décroissante sur \(\Intff{30}{75}\), croissante sur \(\Intff{75}{130}\).
+<strong>3.</strong> \(75\) km/h ; \(\frac83\approx2{,}67\) L.  <strong>4.</strong> \(51\) : la plus petite vitesse
+entière (à partir de \(30\) km/h) pour laquelle la consommation passe sous \(4\) L.</p>
+<a href="#exercice-40">Retour à l’exercice</a></article>
+<article class="exercice" id="correction-41"><h3><span class="numero">Exercice 41</span></h3>
+<p><strong>1.</strong> Croissante, décroissante sur
+\(\Intff{-\sqrt{2/3}}{\sqrt{2/3}}\), croissante ; \(f(1)=-2&lt;0&lt;f(2)=3\).
+<strong>3.</strong> \(1{,}7\) ; \(1{,}623\,1\) ; \(1{,}618\,06\) ; \(1{,}618\,034\) ; \(1{,}618\,034\).
+<strong>4.</strong> \(\alpha=\frac{1+\sqrt5}{2}\approx1{,}618\,034\).</p>
+<a href="#exercice-41">Retour à l’exercice</a></article>
+</section>
+</div></div><a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a></main></body></html>

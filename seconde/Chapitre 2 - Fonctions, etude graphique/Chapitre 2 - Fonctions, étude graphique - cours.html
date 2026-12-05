@@ -26,6 +26,8 @@
     };
   </script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body class="cours">
 <main id="haut">
@@ -40,6 +42,7 @@
     <nav class="actions" aria-label="Liens du chapitre">
       <a href="Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
       <a href="../index.html">Seconde</a>
+      <a href="cours_fonctions_graphique.pdf">PDF original</a>
       <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
     </nav>
   </header>
@@ -53,7 +56,8 @@
 <li class="partie-3"><a href="#equations"><span class="sommaire-numero">3</span><span>Résolution graphique d'équations</span></a></li>
 <li class="partie-4"><a href="#inequations"><span class="sommaire-numero">4</span><span>Résolution graphique d'inéquations</span></a></li>
 <li class="partie-5"><a href="#memo"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
-        </ol>
+        <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
       </details>
     </nav>
     <div class="contenu-chapitre">
@@ -128,7 +132,50 @@ on ne peut pas diviser par \(0\), ni prendre la racine carrée d'un nombre néga
 
 for x in range(-2, 3):
     print(x, f(x))</code></pre><p>La boucle donne à \(x\) les valeurs entières de \(-2\) à \(2\) (<code>range(-2, 3)</code> s'arrête <strong>avant</strong> \(3\)) et
-affiche chaque fois \(x\) et \(f(x)\) :</p><div class="centre"><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th></tr><tr><td>\(f(x)\)</td><td>\(7\)</td><td>\(4\)</td><td>\(3\)</td><td>\(4\)</td><td>\(7\)</td></tr></tbody></table></div></div><p>La calculatrice (menu « table ») fait de même.</p></section></section>
+affiche chaque fois \(x\) et \(f(x)\) :</p><div class="centre"><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th></tr><tr><td>\(f(x)\)</td><td>\(7\)</td><td>\(4\)</td><td>\(3\)</td><td>\(4\)</td><td>\(7\)</td></tr></tbody></table></div></div><p>La calculatrice (menu « table ») fait de même.</p></section>
+<section class="entrainement-cours" id="entrainement-notion-de-fonction" aria-labelledby="entrainement-notion-de-fonction-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-notion-de-fonction-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Dans \(f(2)=7\), \(7\) est l’image de \(2\).</legend>
+      <label><input type="radio" name="entrainement-notion-de-fonction-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On applique la fonction à \(2\) et on obtient \(7\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Un nombre ne peut avoir qu’un seul antécédent par une fonction.</legend>
+      <label><input type="radio" name="entrainement-notion-de-fonction-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Avec \(f(x)=x^2\), \(4\) a deux antécédents : \(-2\) et \(2\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Si \(f(x)=2x-1\), quelle est l’image de \(3\) ?</legend>
+      <label><input type="radio" name="entrainement-notion-de-fonction-3" value="0" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-3" value="1" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-3" value="2" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-3" value="3" required> <span>\(7\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(f(3)=2\times3-1=5\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Chercher les antécédents de \(9\) revient à résoudre \(f(x)=9\).</legend>
+      <label><input type="radio" name="entrainement-notion-de-fonction-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les solutions sont les nombres dont l’image est \(9\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Quelle valeur est interdite dans \(f(x)=\frac1{x-2}\) ?</legend>
+      <label><input type="radio" name="entrainement-notion-de-fonction-5" value="0" required> <span>\(2\)</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-5" value="1" required> <span>\(-2\)</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-5" value="2" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-notion-de-fonction-5" value="3" required> <span>\(1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le dénominateur s’annule en \(2\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
 <section class="partie partie-2" id="courbe-representative">
 <h2><span class="pastille">2</span> Courbe représentative d'une fonction</h2>
 <section class="encadre definition" id="definition-3">
@@ -152,7 +199,7 @@ en dessous. <strong>Seul le calcul permet de conclure.</strong></p>
 <h3>Méthode <span>· lire une image et des antécédents sur une courbe</span></h3><ul><li><strong>Image de \(a\)</strong> : on part de \(a\) sur l'axe des abscisses, on monte (ou on descend) <strong>verticalement</strong>
         jusqu'à la courbe, puis on lit l'ordonnée du point obtenu.</li><li><strong>Antécédents de \(b\)</strong> : on part de \(b\) sur l'axe des ordonnées, on trace la droite <strong>horizontale</strong>
         passant par ce point, puis on lit les abscisses de <strong>tous</strong> les points où elle coupe la courbe.</li></ul></section>
-<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-08.svg" width="279" height="232" alt="Figure du cours" loading="lazy"> 
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-08.svg" width="279" height="232" alt="Figure du cours" loading="lazy">
 <img class="figure-source" src="figures-cours/figure-09.svg" width="280" height="232" alt="Figure du cours" loading="lazy"><figcaption id="figure-7"><strong>Figure 7 :</strong> À gauche : \(f(2)=-1\) et \(f(-1)=2\).  À droite : les antécédents de \(1\) par \(f\) sont \(-2\), \(0\) et \(3\).</figcaption></figure>
 <section class="encadre attention" id="attention-2">
 <h3>Attention <span>· une lecture graphique est approchée</span></h3><p>Une lecture graphique dépend de la précision du dessin : elle donne en général des <strong>valeurs approchées</strong>.
@@ -174,7 +221,50 @@ Plus on calcule de points, plus le tracé est précis.</p></section>
 <h3>Exemple 4 <span>· tracer la courbe de \(q:x\longmapsto x^2-2x-3\) sur \(\Intff{-2}{4}\)</span></h3><div class="centre"><div class="table-defilante"><table><tbody><tr><th>\(x\)</th><th>\(-2\)</th><th>\(-1\)</th><th>\(0\)</th><th>\(1\)</th><th>\(2\)</th><th>\(3\)</th><th>\(4\)</th></tr><tr><td>\(q(x)\)</td><td>\(5\)</td><td>\(0\)</td><td>\(-3\)</td><td>\(-4\)</td><td>\(-3\)</td><td>\(0\)</td><td>\(5\)</td></tr></tbody></table></div></div></section>
 <figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-11.svg" width="185" height="227" alt="Figure du cours" loading="lazy">
 <img class="figure-source" src="figures-cours/figure-12.svg" width="215" height="227" alt="Figure du cours" loading="lazy">
-<img class="figure-source" src="figures-cours/figure-13.svg" width="185" height="225" alt="Figure du cours" loading="lazy"><figcaption id="figure-9"><strong>Figure 9 :</strong> La courbe d'une fonction qui n'est pas affine « s'arrondit » entre les points : on ne la trace pas à la règle.</figcaption></figure></section>
+<img class="figure-source" src="figures-cours/figure-13.svg" width="185" height="225" alt="Figure du cours" loading="lazy"><figcaption id="figure-9"><strong>Figure 9 :</strong> La courbe d'une fonction qui n'est pas affine « s'arrondit » entre les points : on ne la trace pas à la règle.</figcaption></figure>
+<section class="entrainement-cours" id="entrainement-courbe-representative" aria-labelledby="entrainement-courbe-representative-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-courbe-representative-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si \(f(2)=4\), le point \((2\,;4)\) appartient à la courbe.</legend>
+      <label><input type="radio" name="entrainement-courbe-representative-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les coordonnées d’un point de la courbe sont \((x\,;f(x))\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Pour lire l’image de \(3\), on part de \(3\) sur l’axe des ordonnées.</legend>
+      <label><input type="radio" name="entrainement-courbe-representative-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On part de l’abscisse \(3\), puis on lit l’ordonnée.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Quel point appartient à la courbe de \(f(x)=x^2+1\) ?</legend>
+      <label><input type="radio" name="entrainement-courbe-representative-3" value="0" required> <span>\((-2\,;-5)\)</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-3" value="1" required> <span>\((2\,;5)\)</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-3" value="2" required> <span>\((2\,;4)\)</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-3" value="3" required> <span>\((0\,;0)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(f(2)=5\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Un point sur l’axe des abscisses a pour ordonnée \(0\).</legend>
+      <label><input type="radio" name="entrainement-courbe-representative-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les points d’intersection avec cet axe correspondent aux zéros de la fonction.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Si \(f(0)=3\), où sa courbe coupe-t-elle l’axe des ordonnées ?</legend>
+      <label><input type="radio" name="entrainement-courbe-representative-5" value="0" required> <span>\((3\,;0)\)</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-5" value="1" required> <span>\((3\,;3)\)</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-5" value="2" required> <span>\((0\,;0)\)</span></label>
+      <label><input type="radio" name="entrainement-courbe-representative-5" value="3" required> <span>\((0\,;3)\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Sur l’axe des ordonnées, l’abscisse est \(0\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
 <section class="partie partie-3" id="equations">
 <h2><span class="pastille">3</span> Résolution graphique d'équations</h2>
 <section class="encadre definition" id="definition-4">
@@ -212,7 +302,50 @@ Résoudre graphiquement l'équation \(u(x)=v(x)\), puis vérifier par le calcul.
 <h3>Rédaction</h3><p>Les courbes \(\mathscr{C}_u\) et \(\mathscr{C}_v\) se coupent en deux points, d'abscisses \(-1\) et \(2\) (figure <a href="#figure-11">11</a>).
 Donc</p><div class="formule">\[S=\{-1\pv 2\}.\]</div><p><strong>Vérification.</strong> \(u(-1)=(-1)^2-1=0\) et \(v(-1)=-1+1=0\) : on a bien \(u(-1)=v(-1)\).<br>
 \(u(2)=2^2-1=3\) et \(v(2)=2+1=3\) : on a bien \(u(2)=v(2)\).</p>
-<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-15.svg" width="219" height="220" alt="Figure du cours" loading="lazy"><figcaption id="figure-11"><strong>Figure 11 :</strong> Deux points d'intersection.</figcaption></figure></section></section>
+<figure class="figure-tex"><img class="figure-source" src="figures-cours/figure-15.svg" width="219" height="220" alt="Figure du cours" loading="lazy"><figcaption id="figure-11"><strong>Figure 11 :</strong> Deux points d'intersection.</figcaption></figure></section>
+<section class="entrainement-cours" id="entrainement-equations" aria-labelledby="entrainement-equations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-equations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour résoudre graphiquement \(f(x)=2\), on trace \(y=2\).</legend>
+      <label><input type="radio" name="entrainement-equations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-equations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les abscisses des intersections avec la courbe donnent les solutions.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Les solutions de \(f(x)=g(x)\) sont les ordonnées des intersections.</legend>
+      <label><input type="radio" name="entrainement-equations-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-equations-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Puisqu’on cherche les valeurs de \(x\), on lit les abscisses.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. La courbe coupe \(y=3\) aux points \((-1\,;3)\) et \((4\,;3)\) seulement. Quelles sont les solutions ?</legend>
+      <label><input type="radio" name="entrainement-equations-3" value="0" required> <span>\(-1\) et \(4\)</span></label>
+      <label><input type="radio" name="entrainement-equations-3" value="1" required> <span>\(3\) seulement</span></label>
+      <label><input type="radio" name="entrainement-equations-3" value="2" required> <span>\(-1\) et \(3\)</span></label>
+      <label><input type="radio" name="entrainement-equations-3" value="3" required> <span>\(3\) et \(4\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les solutions sont les abscisses des deux points.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si deux courbes ne se rencontrent jamais sur leur domaine commun, \(f(x)=g(x)\) n’y a aucune solution.</legend>
+      <label><input type="radio" name="entrainement-equations-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-equations-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’égalité correspond à une intersection.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Quelle droite utilise-t-on pour lire les solutions de \(f(x)=0\) ?</legend>
+      <label><input type="radio" name="entrainement-equations-5" value="0" required> <span>La droite \(y=1\).</span></label>
+      <label><input type="radio" name="entrainement-equations-5" value="1" required> <span>La droite \(x=1\).</span></label>
+      <label><input type="radio" name="entrainement-equations-5" value="2" required> <span>L’axe des abscisses.</span></label>
+      <label><input type="radio" name="entrainement-equations-5" value="3" required> <span>L’axe des ordonnées.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’axe des abscisses est la droite \(y=0\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
 <section class="partie partie-4" id="inequations">
 <h2><span class="pastille">4</span> Résolution graphique d'inéquations</h2>
 <section class="encadre proposition" id="proposition-4">
@@ -260,7 +393,50 @@ d'été, en fonction de l'heure \(t\) (en heures, \(t\in\Intff{0}{24}\)).</p><ol
 <section class="encadre redaction" id="redaction-7">
 <h3>Rédaction</h3><p><strong>1.</strong>  On lit \(T(16)=28\) : à \(16\) h, il fait \(28\) °C (c'est la température la plus élevée de la journée).</p><p><strong>2.</strong>  La droite d'équation \(T=20\) coupe la courbe en deux points, d'abscisses environ \(10\) et \(22\) :
 \(S\approx\{10\pv 22\}\). Il fait \(20\) °C vers \(10\) h et vers \(22\) h.</p><p>Les points de la courbe situés sur ou au-dessus de la droite d'équation \(T=25\) ont pour abscisses les réels de
-\(\Intff{12}{19}\) : \(S=\Intff{12}{19}\). Il fait au moins \(25\) °C de \(12\) h à \(19\) h, soit pendant \(7\) heures.</p></section></section>
+\(\Intff{12}{19}\) : \(S=\Intff{12}{19}\). Il fait au moins \(25\) °C de \(12\) h à \(19\) h, soit pendant \(7\) heures.</p></section>
+<section class="entrainement-cours" id="entrainement-inequations" aria-labelledby="entrainement-inequations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-inequations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour \(f(x)&lt;2\), on cherche la courbe strictement sous \(y=2\).</legend>
+      <label><input type="radio" name="entrainement-inequations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inequations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’image doit être inférieure à \(2\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Une abscisse où \(f(x)=g(x)\) est solution de \(f(x)&gt;g(x)\).</legend>
+      <label><input type="radio" name="entrainement-inequations-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inequations-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’inégalité stricte exclut l’égalité.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>3. Sur \([0\,;5]\), la courbe est strictement sous \(y=1\) entre \(2\) et \(4\), et la coupe aux bornes. Quel est l’ensemble solution de \(f(x)\le1\) ?</legend>
+      <label><input type="radio" name="entrainement-inequations-3" value="0" required> <span>\(]2\,;4[\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-3" value="1" required> <span>\([0\,;2]\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-3" value="2" required> <span>\([4\,;5]\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-3" value="3" required> <span>\([2\,;4]\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’inégalité large inclut les intersections.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Pour \(f(x)\ge g(x)\), on garde les endroits où la courbe de \(f\) est au-dessus de celle de \(g\) ou la rejoint.</legend>
+      <label><input type="radio" name="entrainement-inequations-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-inequations-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le symbole \(\ge\) inclut l’égalité.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>5. Quel ensemble correspond à \(f(x)&gt;0\) si la courbe est au-dessus de l’axe des abscisses seulement entre \(-1\) et \(3\), où elle vaut zéro ?</legend>
+      <label><input type="radio" name="entrainement-inequations-5" value="0" required> <span>\(\{-1\,;3\}\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-5" value="1" required> <span>\(]-1\,;3[\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-5" value="2" required> <span>\([-1\,;3]\)</span></label>
+      <label><input type="radio" name="entrainement-inequations-5" value="3" required> <span>\([-1\,;3[\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux zéros sont exclus.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
 <section class="partie partie-5" id="memo">
 <h2><span class="pastille">5</span> Mémo</h2>
 <div class="grille-memo">

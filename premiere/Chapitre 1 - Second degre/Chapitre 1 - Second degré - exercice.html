@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Luc Pierrejean">
+  <title>Second degré · Fiche d’exercices de première spécialité</title>
+  <link rel="stylesheet" href="../../commun/charte.css">
+  <link rel="stylesheet" href="../../commun/typographie.css">
+  <link rel="stylesheet" href="../../commun/cours.css">
+  <link rel="stylesheet" href="../../commun/sommaire.css">
+  <link rel="stylesheet" href="../../commun/renvois.css">
+  <link rel="stylesheet" href="../../commun/supports-chapitres.css">
+  <link rel="stylesheet" href="second-degre.css">
+  <script src="../../commun/theme.js"></script>
+  <script src="second-degre-mathjax.js"></script>
+  <script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+  <header class="bandeau">
+    <div class="titre">
+      <div>
+        <p class="niveau">Première spécialité · Chapitre 1 · <strong>Fiche d’exercices</strong></p>
+        <h1>Second degré</h1>
+      </div>
+      <svg class="illustration-bandeau" viewBox="0 0 130 58" role="img" aria-label="Parabole, sommet et deux racines">
+        <path d="M4 35h121m-5-3 5 3-5 3M65 5v51" fill="none" stroke="currentColor" stroke-dasharray="0"/>
+        <path d="M13 9q52 88 104 0" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <g fill="currentColor"><circle cx="33" cy="35" r="2"/><circle cx="97" cy="35" r="2"/><circle cx="65" cy="53" r="2"/>
+        <text x="20" y="46" font-size="12">x₁</text><text x="102" y="46" font-size="12">x₂</text></g>
+      </svg>
+    </div>
+    <nav class="actions" aria-label="Liens du chapitre">
+      <a class="lien-cours" href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+      <a href="exercices_second_degre.pdf">PDF original</a>
+      <a href="../">Première spécialité</a>
+      <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+    </nav>
+  </header>
+  <div class="disposition-chapitre">
+    <nav class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span>Sommaire</span></summary>
+        <ol>
+<li class="partie-1"><a href="#au-fil-du-cours"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="partie-2"><a href="#autonomie"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="partie-3"><a href="#pour-aller-plus-loin"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li>
+<li class="partie-4"><a href="#reponses"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+        </ol>
+      </details>
+    </nav>
+    <div class="contenu-chapitre">
+<section class="partie partie-1 fil"><h2 id="au-fil-du-cours"><span>1</span> Au fil du cours</h2>
+
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Du second degré, d'hier à aujourd'hui</h3>
+<strong>Partie A. Reconnaître une forme développée réduite.</strong>
+<ol class="">
+<li> Un jardin carré de côté \(x\) mètres est bordé, sur deux côtés consécutifs,
+  par une allée de \(1\) m de large. Montrer que l'aire totale (jardin et allée), en m\(^2\),
+  est \(A(x)=(x+1)^2\), puis la développer.
+  </li>
+<li> Développer et réduire chacune des expressions suivantes.
+  <ol class="lettres">
+<li> \(f(x)=(2x-1)(x+3)\)
+    </li>
+<li> \(g(x)=3(x-2)^2+1\)
+    </li>
+<li> \(h(x)=x(x+5)-x^2\)
+    </li>
+<li> \(k(x)=(x+1)^2-(x-1)^2\)
+    </li>
+<li> \(\ell(x)=-(x-4)(x+4)\)
+    </li>
+<li> \(m(x)=x^2(x+1)\)
+  </li>
+</ol>
+  </li>
+<li> Parmi les expressions obtenues aux questions 1 et 2, lesquelles peuvent s'écrire sous
+  la forme \(ax^2+bx+c\), où \(a\), \(b\) et \(c\) sont des nombres réels avec \(a\neq0\) ? Pour
+  chacune d'elles, donner \(a\), \(b\) et \(c\).
+</li>
+</ol>
+ Une fonction \(f\) définie sur \(\R\) qui peut s'écrire \(f : x\mapsto ax^2+bx+c\), où
+\(a\), \(b\) et \(c\) sont des nombres réels avec \(a\neq0\), s'appelle une <strong>fonction polynôme
+du second degré</strong> ; l'écriture \(ax^2+bx+c\) est sa <strong>forme développée réduite</strong>.
+
+<strong>Partie B. La méthode d'Al-Khwarizmi.</strong>
+
+<div class="bloc-source">
+Au IX<sup>e</sup>siècle, à Bagdad, le savant Al-Khwarizmi rédige un traité où il résout le
+problème suivant : « Un carré et dix de ses racines égalent trente-neuf dirhams  »,
+c'est-à-dire, en langage actuel : trouver un nombre \(x\) positif tel que \(x^2+10x=39\). Il
+propose le procédé suivant.
+
+<em>Prends la moitié du nombre de racines, cela fera \(5\). Tu la multiplies par
+elle-même, cela fera \(25\). Additionne-les à \(39\), cela fera \(64\). Tu prends la racine qui est
+\(8\), dont tu retranches la moitié des racines qui est \(5\). Il restera \(3\), qui est la racine du
+carré que tu cherches.</em>
+</div> 
+<div class="bloc-source">
+<figure class="figure-source"><img src="figures/exercices-01.svg" width="132" height="155" alt="Carré de côté x + 5 décomposé en x², 5x, 5x et 25." loading="lazy"></figure>
+</div>
+<ol class="">
+<li> Vérifier que \(3\) est bien solution de l'équation.
+  </li>
+<li> Pour justifier son procédé, Al-Khwarizmi complète un carré de côté \(x\) par deux
+  rectangles de côtés \(x\) et \(5\), puis par un petit carré de côté \(5\) (figure ci-contre).
+  Expliquer, à l'aide de la figure, pourquoi \(x^2+10x+25=(x+5)^2\), puis retrouver le procédé
+  d'Al-Khwarizmi.
+  </li>
+<li> L'équation \(x^2+10x=39\) a-t-elle d'autres solutions réelles ? Pourquoi Al-Khwarizmi ne
+  les donne-t-il pas ?
+  </li>
+<li> Résoudre l'équation \(x^2+8x=20\) à la façon d'Al-Khwarizmi.
+</li>
+</ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions polynômes du second degré, forme canonique (déf. 1 à prop. 3)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#canonique" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> QCM</h3>
+Pour chaque question, plusieurs réponses peuvent être correctes.
+<ol class="">
+<li> Dans la forme canonique \(p_1(x)=4(x+3)^2+1\) de la fonction polynôme \(p_1\) du second
+  degré définie sur \(\R\), on a :<br>
+
+  <strong>a)</strong> \(\alpha=-3\) et \(\beta=-1\)  <strong>b)</strong> \(\alpha=-3\) et \(\beta=1\)<br>
+
+  <strong>c)</strong> \(\alpha=3\) et \(\beta=-1\)  <strong>d)</strong> \(\alpha=3\) et \(\beta=1\)
+  </li>
+<li> La fonction \(p_2\) définie sur \(\R\) par \(p_2(x)=2x^2+12x+25\) a pour forme
+  canonique :<br>
+
+  <strong>a)</strong> \(2(x-3)^2-43\)  <strong>b)</strong> \(2(x-3)^2+7\)<br>
+
+  <strong>c)</strong> \(2(x+3)^2+7\)  <strong>d)</strong> \(-2(x+3)^2+79\)
+  </li>
+<li> \(4(x-3)^2+3\) est la forme canonique de la fonction \(h\) définie sur \(\R\) par :<br>
+
+  <strong>a)</strong> \(h(x)=4x^2-12x-33\)  <strong>b)</strong> \(h(x)=4x^2-24x-33\)<br>
+
+  <strong>c)</strong> \(h(x)=4x^2-24x+39\)  <strong>d)</strong> \(h(x)=4x^2-12x+39\)
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> </h3>
+Recopier et compléter pour écrire chaque expression sous forme canonique.
+<ol class="">
+<li> \(2x^2+12x-6=2(x+\dots)^2-\dots\)
+  </li>
+<li> \(-3x^2+6x+9=-3(x-\dots)^2+\dots\)
+</li>
+</ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Parabole et variations (déf. 4 et prop. 5)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#variations" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> </h3>
+Écrire chaque fonction polynôme du second degré sous forme canonique. En déduire son tableau
+de variations.
+<ol class="">
+<li> \(f : x\mapsto x^2-8x+9\) ;
+  </li>
+<li> \(g : x\mapsto -2x^2+6x+1\) ;
+  <div class="indices"><details><summary>Indice 1 · question 2</summary><div class="indice-contenu"><p>Dans \(g(x)=-2x^2+6x+1\), repère les coefficients \(a\), \(b\) et \(c\). Quel coefficient indique si le sommet est un maximum ou un minimum ?</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Calcule \(\alpha=-\dfrac{b}{2a}\), puis \(\beta=g(\alpha)\). Dans la forme canonique, garde le coefficient \(-2\) devant le carré.</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Place \(\alpha\) au milieu de la ligne des \(x\) et \(\beta\) à l’extrémité commune des deux flèches. Puisque \(-2<0\), la première flèche monte et la seconde descend.</p></div></details></div></details></div></details></div></li>
+<li> \(h : x\mapsto 16x^2-1\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> QCM</h3>
+Pour chaque question, plusieurs réponses peuvent être correctes.
+<ol class="">
+<li> La fonction \(g\) est définie sur \(\R\) par \(g(x)=2x^2+9x+4\). On peut dire que \(g\)
+  est :<br>
+
+  <strong>a)</strong> strictement décroissante, puis strictement croissante<br>
+
+  <strong>b)</strong> strictement croissante, puis strictement décroissante<br>
+
+  <strong>c)</strong> strictement croissante sur \(\R\)  <strong>d)</strong> strictement décroissante sur
+  \(\R\)
+  </li>
+<li> Ce tableau de variations peut être associé à la fonction :
+
+  <figure class="figure-source"><img src="figures/exercices-02.svg" width="314" height="107" alt="Tableau de variations : de −27 à 9 entre −4 et −1, puis de 9 à −55 entre −1 et 3." loading="lazy"></figure>
+
+  <strong>a)</strong> \(f : x\mapsto -4(x-9)^2-1\)  <strong>b)</strong> \(f : x\mapsto 4(x+1)^2+9\)<br>
+
+  <strong>c)</strong> \(f : x\mapsto -4(x+1)^2+9\)  <strong>d)</strong> \(f : x\mapsto -3(x+1)^2+9\)
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> </h3>
+Écrire chaque fonction, définie sur \(\R\), sous sa forme canonique, puis dresser son tableau de
+variations.
+<ol class="">
+<li> \(f_1(x)=x^2+4x+1\) ;
+  </li>
+<li> \(f_2(x)=-x^2+2x+2\) ;
+  </li>
+<li> \(f_3(x)=0{,}5x^2+x-4\) ;
+  </li>
+<li> \(f_4(x)=2{,}5x^2+20x+35\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> </h3>
+Une fonction polynôme du second degré \(f\) est représentée graphiquement ci-dessous sur
+l'intervalle \(\Intff{0}{5}\). Déduire de cette représentation graphique la forme canonique de
+la fonction \(f\).
+
+<figure class="figure-source"><img src="figures/exercices-03.svg" width="219" height="194" alt="Courbe de f sur [0 ; 5] avec sommet et point sur l’axe des ordonnées marqués." loading="lazy"></figure>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Lis les coordonnées du sommet. Quelle coordonnée correspond à \(\alpha\), et laquelle correspond à \(\beta\) ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris \(f(x)=a(x-\alpha)^2+\beta\) en remplaçant seulement \(\alpha\) et \(\beta\) par les valeurs lues.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Lis l’ordonnée du point marqué sur l’axe vertical. Remplace \(x\) par \(0\) dans ton expression et utilise cette ordonnée pour trouver \(a\).</p></div></details></div></details></div></details></div></article>
+
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> </h3>
+Un rectangle \(ABCD\) tel que \(AB=x\) cm a pour périmètre \(10\) cm.
+<ol class="">
+<li> Exprimer \(BC\) en fonction de \(x\).
+  </li>
+<li> Montrer que l'aire du rectangle \(ABCD\) (en cm\(^2\)) est \(S(x)=-(x-2{,}5)^2+6{,}25\) pour
+  tout \(x\in\Intff{0}{5}\).
+  <div class="indices"><details><summary>Indice 1 · question 2</summary><div class="indice-contenu"><p>Le demi-périmètre est la somme \(AB+BC\). Multiplie \(AB\) et \(BC\) pour obtenir l’aire sous forme développée.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Dans \(x(5-x)\), mets \(-1\) en facteur. Pour compléter le carré dans \(x^2-5x\), quelle est la moitié de \(-5\) et quel carré faut-il ajouter puis retrancher ?</p></div></details></div></details></div></li>
+<li> Dresser le tableau de variations de \(S\) sur \(\Intff{0}{5}\). Que peut-on remarquer
+  lorsque l'aire de \(ABCD\) est maximale ?
+<div class="indices"><details><summary>Indice 1 · question 3</summary><div class="indice-contenu"><p>Le coefficient devant le carré est négatif. Repère où le carré s’annule, puis vérifie que cette valeur de \(x\) appartient à \([0\,;5]\).</p><details><summary>Indice 2 · question 3</summary><div class="indice-contenu"><p>À cette valeur de \(x\), compare \(AB=x\) et \(BC=5-x\). Quelle est alors la nature du rectangle ?</p></div></details></div></details></div></li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol class="">
+<li> \((x-3)^2\) est égal à :<br>
+
+  <strong>a)</strong> \(x^2-6x+9\)  <strong>b)</strong> \(x^2-9\)  <strong>c)</strong> \(9-6x+x^2\)
+  </li>
+<li> L'équation \((2x-1)(x+3)=0\) a pour ensemble de solutions :<br>
+
+  <strong>a)</strong> \(\left\{\frac12\pv-3\right\}\)  <strong>b)</strong> \(\left\{-\frac12\pv3\right\}\) 
+  <strong>c)</strong> \(\{2\pv-3\}\)
+  </li>
+<li> Sur \(\Intof{-\infty}{0}\), la fonction carré est :<br>
+
+  <strong>a)</strong> décroissante  <strong>b)</strong> croissante  <strong>c)</strong> positive
+  </li>
+<li> La droite passant par \(A(1\pv2)\) et \(B(3\pv6)\) a pour équation réduite :<br>
+
+  <strong>a)</strong> \(y=2x\)  <strong>b)</strong> \(y=2x+2\)  <strong>c)</strong> \(y=x+1\)
+  </li>
+<li> L'expression \(-2x+6\) :<br>
+
+  <strong>a)</strong> est positive sur \(\Intof{-\infty}{3}\)  <strong>b)</strong> est négative sur
+  \(\Intof{-\infty}{3}\)  <strong>c)</strong> s'annule en \(3\)
+  </li>
+<li> La fonction \(f\) définie sur \(\R\) par \(f(x)=-3x+2\) :<br>
+
+  <strong>a)</strong> est décroissante sur \(\R\)  <strong>b)</strong> est croissante sur \(\R\) 
+  <strong>c)</strong> vérifie \(f(1)=-1\)
+  </li>
+<li> \(x^2-6x+5\) est égal à :<br>
+
+  <strong>a)</strong> \((x-3)^2-4\)  <strong>b)</strong> \((x-3)^2+5\)  <strong>c)</strong> \((x-6)^2-31\)
+  </li>
+<li> Un prix augmente de \(20\,\%\), puis baisse de \(20\,\%\). Au total, le prix :<br>
+
+  <strong>a)</strong> n'a pas changé  <strong>b)</strong> a baissé de \(4\,\%\)  <strong>c)</strong> a été
+  multiplié par \(0{,}96\)
+  </li>
+<li> On lance un dé équilibré à six faces. La probabilité d'obtenir un multiple de \(3\)
+  est :<br>
+
+  <strong>a)</strong> \(\frac13\)  <strong>b)</strong> \(\frac26\)  <strong>c)</strong> \(\frac12\)
+  </li>
+<li> L'image de \(-3\) par la fonction \(x\mapsto x^2-2x+1\) est :<br>
+
+  <strong>a)</strong> \(16\)  <strong>b)</strong> \(4\)  <strong>c)</strong> \(-2\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-8">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> Vol parabolique</h3>
+En février 2018, l'astronaute Thomas Pesquet a rejoint l'équipe de pilotes de l'Airbus
+ZERO-G. Cet avion permet de recréer les conditions de l'apesanteur en décrivant des
+paraboles, grâce à l'alternance de phases de montée et de descente. Durant un vol parabolique
+de \(22\) s, l'altitude \(f(t)\) de cet avion (en m) en fonction du temps \(t\) (en s) est donnée
+par :
+<div class="formule">\[f(t)=-\frac{900}{121}t^2+\frac{1\,800}{11}t+7\,600\quad\text{sur } I=\Intff{0}{22}.\]</div>
+<ol class="">
+<li> Déterminer par le calcul la forme canonique de \(f\).
+  </li>
+<li> Au bout de combien de temps l'avion atteindra-t-il son altitude maximale ? Que vaut
+  cette altitude maximale ?
+</li>
+</ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Racines, discriminant, factorisation (déf. 6 à prop. 12)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#racines" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> </h3>
+<ol class="">
+<li> Résoudre dans \(\R\) les équations suivantes.
+  <ol class="lettres">
+<li> \(-x^2+x+6=0\)
+    </li>
+<li> \(-3x^2+8x-\dfrac{16}3=0\)
+  </li>
+</ol>
+  <div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Pour la première équation, repère \(a=-1\), \(b=1\) et \(c=6\). Pour la seconde, garde \(c=-\dfrac{16}{3}\) sous forme de fraction dans \(b^2-4ac\).</p><details><summary>Indice 2 · question 1</summary><div class="indice-contenu"><p>Si \(\Delta>0\), calcule les deux valeurs \(\dfrac{-b-\sqrt{\Delta}}{2a}\) et \(\dfrac{-b+\sqrt{\Delta}}{2a}\). Si \(\Delta=0\), la seule valeur à calculer est \(-\dfrac{b}{2a}\).</p></div></details></div></details></div></li>
+<li> En déduire une forme factorisée des expressions suivantes.
+  <ol class="lettres">
+<li> \(-x^2+x+6\)
+    </li>
+<li> \(-3x^2+8x-\dfrac{16}3\)
+  </li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 2</summary><div class="indice-contenu"><p>Reprends les racines obtenues à la question 1. Deux racines distinctes \(u\) et \(v\) donnent deux facteurs \(x-u\) et \(x-v\). Une racine double \(u\) donne le carré \((x-u)^2\).</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Dans chaque produit, quel coefficient doit précéder les facteurs pour retrouver le terme en \(x^2\) de l’expression de départ ?</p></div></details></div></details></div></li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> </h3>
+<ol class="">
+<li> Résoudre dans \(\R\) les équations suivantes.
+  <ol class="lettres">
+<li> \(2x^2-5x+7=0\)
+    </li>
+<li> \(-5x^2-x+7=0\)
+    </li>
+<li> \(x^2+3x-5=0\)
+    </li>
+<li> \(-25x^2+10x-1=0\)
+  </li>
+</ol>
+  </li>
+<li> Déterminer une forme factorisée des expressions suivantes.
+  <ol class="lettres">
+<li> \(3x^2+5x-2\)
+    </li>
+<li> \(9x^2-2x+\frac19\)
+  </li>
+</ol>
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> </h3>
+Factoriser les fonctions polynômes du second degré suivantes, définies sur \(\R\), sans calculer leur
+discriminant.
+
+<div class="tableau"><table><tbody><tr><td>a) \(f(x)=x^2-8x+7\)</td><td>b) \(g(x)=10x^2-15x-10\)</td></tr><tr><td>c) \(h(x)=-x^2+8x-12\)</td><td>d) \(k(x)=-5x^2-18x+23\)</td></tr></tbody></table></div>
+
+<div class="indices"><details><summary>Indice 1 · a)</summary><div class="indice-contenu"><p>Pour a), essaie \(x=1\). Quelle valeur prend \(f(1)\) ?</p><details><summary>Indice 2 · a)</summary><div class="indice-contenu"><p>Si \(1\) est une racine de \(f\), utilise \(x-1\) comme premier facteur et cherche le second sous la forme \(ux+v\).</p><details><summary>Indice 3 · a)</summary><div class="indice-contenu"><p>Dans \((x-1)(ux+v)\), le coefficient de \(x^2\) est \(u\) et le terme constant est \(-v\). Compare-les avec ceux de \(x^2-8x+7\), puis vérifie le coefficient de \(x\).</p></div></details></div></details></div></details></div></article>
+
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> </h3>
+Pour chaque équation, déterminer une solution évidente.
+
+a) \(2x^2-10x+8=0\)  b) \(3x^2-9x-12=0\)
+
+c) \(-2x^2+16x-24=0\)  d) \(2x^2-8x+8=0\)
+
+e) \(x^2+4x+3=0\)  f) \(20x^2-1\,980x-2\,000=0\)
+
+</article>
+
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> </h3>
+Factoriser les fonctions polynômes du second degré suivantes, définies sur \(\R\), sans calculer leur
+discriminant.
+
+a) \(f(x)=-6x^2+10x-4\)  b) \(g(x)=6x^2+2x-20\)
+
+c) \(h(x)=4x^2-14x+12\)  d) \(k(x)=2x^2-8x+8\)
+
+</article>
+
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> </h3>
+Associer à chaque équation du second degré son ensemble de solutions dans \(\R\).
+
+<div class="tableau"><table><tbody><tr><td><strong>Équations</strong></td></tr><tr><td>1. \(4(x+2)^2=0\)</td></tr><tr><td>2. \(-3(x+2)(x+3)=0\)</td></tr><tr><td>3. \(-7(x-2)^2=0\)</td></tr><tr><td>4. \((5x-10)(2x-6)=0\)</td></tr></tbody></table></div>
+<div class="tableau"><table><tbody><tr><td><strong>Ensembles</strong></td></tr><tr><td>a. \(\mathscr{S}=\{2\pv3\}\)</td></tr><tr><td>b. \(\mathscr{S}=\{-2\}\)</td></tr><tr><td>c. \(\mathscr{S}=\{-2\pv-3\}\)</td></tr><tr><td>d. \(\mathscr{S}=\{2\}\)</td></tr></tbody></table></div>
+</article>
+
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span> QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol class="">
+<li> La forme canonique de \(x^2+4x+1\) est :<br>
+
+  <strong>a)</strong> \((x+2)^2-3\)  <strong>b)</strong> \((x+2)^2+1\)  <strong>c)</strong> \((x-2)^2-3\)
+  </li>
+<li> L'inéquation \(3x-4\leqslant2x+1\) a pour ensemble de solutions :<br>
+
+  <strong>a)</strong> \(\Intfo{5}{+\infty}\)  <strong>b)</strong> \(\Intof{-\infty}{5}\) 
+  <strong>c)</strong> \(\Intof{-\infty}{-3}\)
+  </li>
+<li> Si \(f\) est décroissante sur \(\Intff{0}{5}\), alors :<br>
+
+  <strong>a)</strong> \(f(1)\leqslant f(3)\)  <strong>b)</strong> \(f(1)\geqslant f(3)\) 
+  <strong>c)</strong> \(f(0)\) est le minimum de \(f\) sur \(\Intff{0}{5}\)
+  </li>
+<li> L'équation \(x^2=5\) a pour ensemble de solutions :<br>
+
+  <strong>a)</strong> \(\big\{\sqrt5\big\}\)  <strong>b)</strong> \(\big\{-\sqrt5\pv\sqrt5\big\}\) 
+  <strong>c)</strong> \(\{25\}\)
+  </li>
+<li> Sur \(\Intoo{0}{+\infty}\), la fonction inverse est :<br>
+
+  <strong>a)</strong> décroissante  <strong>b)</strong> croissante  <strong>c)</strong> positive
+  </li>
+<li> Les vecteurs \(\vec u\left(\begin{smallmatrix}2\\-3\end{smallmatrix}\right)\) et
+  \(\vec v\left(\begin{smallmatrix}-4\\6\end{smallmatrix}\right)\) :<br>
+
+  <strong>a)</strong> sont colinéaires  <strong>b)</strong> ont un déterminant nul 
+  <strong>c)</strong> sont égaux
+  </li>
+<li> La moyenne de la série \(4\) ; \(8\) ; \(9\) ; \(11\) est :<br>
+
+  <strong>a)</strong> \(8\)  <strong>b)</strong> \(8{,}5\)  <strong>c)</strong> \(32\)
+  </li>
+<li> Une forme factorisée de \(x^2-9\) est :<br>
+
+  <strong>a)</strong> \((x-3)^2\)  <strong>b)</strong> \((x-9)(x+1)\)  <strong>c)</strong> \((x-3)(x+3)\)
+  </li>
+<li> L'inéquation \(x^2&lt;4\) a pour ensemble de solutions :<br>
+
+  <strong>a)</strong> \(\Intoo{-\infty}{2}\)  <strong>b)</strong> \(\Intoo{-2}{2}\) 
+  <strong>c)</strong> \(\Intoo{-\infty}{-2}\cup\Intoo{2}{+\infty}\)
+  </li>
+<li> Le milieu du segment \([AB]\), avec \(A(-1\pv4)\) et \(B(3\pv-2)\), a pour coordonnées :<br>
+
+  <strong>a)</strong> \((1\pv1)\)  <strong>b)</strong> \((2\pv2)\)  <strong>c)</strong> \((1\pv3)\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-16">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> </h3>
+<ol class="">
+<li> La fonction \(f\) est définie sur \(\R\) par \(f(x)=x^2+3x-5\).
+  <ol class="lettres">
+<li> Tracer la courbe représentative de \(f\) avec la calculatrice.
+    </li>
+<li> Donner des valeurs approchées des éventuelles solutions dans \(\R\) de l'équation
+    \(f(x)=0\).
+    </li>
+<li> Résoudre dans \(\R\) l'équation \(f(x)=0\).
+  </li>
+</ol>
+  </li>
+<li> La fonction \(g\) est définie sur \(\R\) par \(g(x)=2x^2+3\).
+  <ol class="lettres">
+<li> Résoudre dans \(\R\) l'équation \(f(x)=g(x)\).
+    </li>
+<li> Que peut-on en déduire pour les courbes représentatives de \(f\) et de \(g\) ?
+    Vérifier à l'aide de la calculatrice.
+  </li>
+</ol>
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> </h3>
+On a tracé ci-dessous la courbe représentative d'une fonction polynôme du second degré \(f\)
+sur l'intervalle \([-4\,;3]\).
+<ol class="">
+<li> Lire graphiquement :
+  <ul class="">
+<li> la valeur de \(f(0)\) ;
+    </li>
+<li> les valeurs de \(x\) pour lesquelles \(f(x)=0\).
+  </li>
+</ul>
+  </li>
+<li> En déduire, ou déterminer par une autre méthode, l'expression de \(f(x)\).
+<div class="indices"><details><summary>Indice 1 · question 2</summary><div class="indice-contenu"><p>Les deux abscisses relevées à la question 1 sont les racines. Quel facteur peux-tu associer à chacune ?</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Appelle \(u\) et \(v\) les racines lues et écris \(f(x)=a(x-u)(x-v)\). Le graphique permet aussi de trouver \(a\).</p><details><summary>Indice 3 · question 2</summary><div class="indice-contenu"><p>Évalue ce produit pour \(x=0\) et égale le résultat à l’ordonnée lue à la question 1. Tu obtiens une équation en \(a\).</p></div></details></div></details></div></details></div></li>
+</ol>
+
+<figure class="figure-source"><img src="figures/exercices-04.svg" width="235" height="217" alt="Courbe de f sur [−4 ; 3] dans un repère gradué." loading="lazy"></figure>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Signe d'une fonction polynôme du second degré (prop. 13 et th. 14)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#signe" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> </h3>
+<ol class="">
+<li> Dresser le tableau de signes des fonctions polynômes du second degré définies sur
+  \(\R\) par :
+  <ol class="lettres">
+<li> \(f(x)=-3x^2-6x+21\) ;
+    </li>
+<li> \(g(x)=2x^2+2x+5\).
+  </li>
+</ol>
+  <div class="indices"><details><summary>Indice 1 · question 1</summary><div class="indice-contenu"><p>Calcule le discriminant de chaque trinôme. Pour lequel faut-il inscrire des racines dans le tableau de signes ?</p><details><summary>Indice 2 · question 1</summary><div class="indice-contenu"><p>Repère le signe de \(a\) pour chaque fonction. Avec deux racines, ce signe apparaît à l’extérieur des racines. Si \(\Delta<0\), il vaut sur tout \(\mathbb R\).</p></div></details></div></details></div></li>
+<li> En déduire l'ensemble des solutions dans \(\R\) des inéquations suivantes.
+  <ol class="lettres">
+<li> \(f(x)&lt;0\)
+    </li>
+<li> \(g(x)\geqslant0\)
+  </li>
+</ol>
+<div class="indices"><details><summary>Indice 1 · question 2</summary><div class="indice-contenu"><p>Dans chaque tableau, surligne mentalement les intervalles où le signe répond à l’inéquation. Pour \(g(x)\geqslant0\), le signe « + » suffit aussi.</p><details><summary>Indice 2 · question 2</summary><div class="indice-contenu"><p>Aux racines de \(f\), on a \(f(x)=0\). Vérifie si le symbole \(<\) autorise leur inclusion dans l’ensemble solution.</p></div></details></div></details></div></li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> QCM</h3>
+Pour chaque question, plusieurs réponses peuvent être correctes.
+<ol class="">
+<li> Le tableau de signes ci-dessous peut être associé à la fonction :
+
+  <figure class="figure-source"><img src="figures/exercices-05.svg" width="289" height="68" alt="Signe positif de part et d’autre de 1/2, où la fonction s’annule." loading="lazy"></figure>
+
+  <strong>a)</strong> \(x\mapsto -4x^2+4x-1\)  <strong>b)</strong> \(x\mapsto 4x^2-4x+1\)<br>
+
+  <strong>c)</strong> \(x\mapsto -4\left(x+\frac12\right)^2\) 
+  <strong>d)</strong> \(x\mapsto 4\left(x-\frac12\right)^2\)
+  </li>
+<li> Même question avec ce tableau de signes :
+
+  <figure class="figure-source"><img src="figures/exercices-06.svg" width="328" height="76" alt="Signe négatif avant −1, positif entre −1 et 2, négatif après 2, nul aux bornes." loading="lazy"></figure>
+
+  <strong>a)</strong> \(x\mapsto (x+1)(2-x)\)  <strong>b)</strong> \(x\mapsto x^2-x-2\)<br>
+
+  <strong>c)</strong> \(x\mapsto -x^2+x+2\)  <strong>d)</strong> \(x\mapsto x^2-3x+2\)
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Avec un paramètre</h3>
+On considère l'équation
+<div class="formule">\[(m-2)x^2+2mx-1=0,\]</div>
+où \(m\) est un nombre réel.
+<ol class="">
+<li> Résoudre dans \(\R\) l'équation lorsque \(m=2\).
+  </li>
+<li> En supposant que \(m\neq2\), déterminer les éventuelles valeurs de \(m\) pour
+  lesquelles :
+  <ol class="lettres">
+<li> l'équation admet une unique solution réelle ;
+    </li>
+<li> l'équation admet deux solutions réelles.
+  </li>
+</ol>
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Le plus grand rectangle</h3>
+\(ABC\) est un triangle tel que \(AC=12\). On note \(H\) le pied de la hauteur issue de \(B\) ; on a
+\(AH=8\) et \(BH=6\). On place les points \(D\), \(E\), \(F\) et \(G\) comme sur la figure ci-dessous
+pour que \(DEFG\) soit un rectangle. On pose \(x=AE\).
+
+<figure class="figure-source"><img src="figures/exercices-07.svg" width="270" height="161" alt="Triangle ABC, hauteur BH et rectangle DEFG, avec les points A, E, H, D et C dans cet ordre sur la base." loading="lazy"></figure>
+
+L'objectif de cet exercice est de déterminer les éventuelles valeurs de \(x\) qui rendent
+l'aire du rectangle \(DEFG\) maximale.
+<ol class="">
+<li> Émettre une conjecture à l'aide d'un logiciel de géométrie dynamique.
+  </li>
+<li> <ol class="lettres">
+<li> À quel intervalle appartient le nombre réel \(x\) ?
+    </li>
+<li> Exprimer les longueurs \(EF\) et \(DC\) en fonction de \(x\), puis en déduire l'aire du
+    rectangle \(DEFG\), notée \(S(x)\).
+    </li>
+<li> Dresser le tableau de variations de la fonction \(S\) et répondre au problème posé.
+  </li>
+</ol>
+</li>
+</ol>
+</article>
+
+</section>
+<section class="partie partie-2"><h2 id="autonomie"><span>2</span> Autonomie</h2>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions polynômes du second degré, forme canonique (déf. 1 à prop. 3)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#canonique" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Second degré ou pas ?</h3>
+Dans chacun des cas suivants, dire si la fonction \(f\) définie sur \(\R\) par l'expression
+\(f(x)\) donnée est une fonction polynôme du second degré.
+<ol class="lettres">
+<li> \((2x+1)(x-3)\)
+  </li>
+<li> \((x+1)^2-(x-3)^2\)
+  </li>
+<li> \(2(x-3)^2+1\)
+  </li>
+<li> \(\dfrac{x^4-1}{x^2+1}\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-23">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Compléter le carré</h3>
+Recopier et compléter les transformations d'écriture suivantes, qui donnent la forme
+canonique de la fonction \(f\).
+<ol class="">
+<li> \(f(x)=x^2-4x\)<br>
+
+  \(\phantom{f(x)}=x^2-4x+\dots-\dots\)<br>
+
+  \(\phantom{f(x)}=(x-\dots)^2-\dots\)
+  </li>
+<li> \(f(x)=x^2+2x-3\)<br>
+
+  \(\phantom{f(x)}=x^2+2x+\dots-\dots-3\)<br>
+
+  \(\phantom{f(x)}=(x+\dots)^2-\dots\)
+  </li>
+<li> \(f(x)=3x^2-6x+5\)<br>
+
+  \(\phantom{f(x)}=3\big(x^2-\dots\big)+5\)<br>
+
+  \(\phantom{f(x)}=3\Big((x-\dots)^2-\dots\Big)+5\)<br>
+
+  \(\phantom{f(x)}=3(x-\dots)^2-\dots+5\)<br>
+
+  \(\phantom{f(x)}=3(x-\dots)^2+\dots\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-24">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Formes canoniques à compléter</h3>
+Recopier et compléter.
+<ol class="">
+<li> \(x^2+2x+7=(x+\dots)^2+\dots\)
+  </li>
+<li> \(x^2-4x+9=(x-\dots)^2+\dots\)
+  </li>
+<li> \(x^2+6x+1=(x+\dots)^2-\dots\)
+  </li>
+<li> \(2x^2+8x+3=\dots(x+\dots)^2-\dots\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-25">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Formes canoniques</h3>
+Déterminer la forme canonique de la fonction \(f\) définie sur \(\R\) par l'expression \(f(x)\)
+donnée.
+<ol class="lettres">
+<li> \(x^2-6x+5\)
+  </li>
+<li> \(x^2+8x-4\)
+  </li>
+<li> \(x^2+5x-2\)
+  </li>
+<li> \(4x^2-64x-40\)
+  </li>
+<li> \(3x^2-3x-31\)
+  </li>
+<li> \(2x^2+4x-3\)
+  </li>
+<li> \(3x^2+6x-5\)
+  </li>
+<li> \(x^2+2\sqrt2x-3\)
+  </li>
+<li> \(2x^2+3x-4\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-26">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Parabole et variations (déf. 4 et prop. 5)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#variations" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Tableaux de variations</h3>
+Dresser le tableau de variations de la fonction \(f\) définie sur \(\R\) par l'expression \(f(x)\)
+donnée.
+<ol class="lettres">
+<li> \((x-7)^2-3\)
+  </li>
+<li> \(-2(x+4)^2+5\)
+  </li>
+<li> \(-5(x+2)^2\)
+  </li>
+<li> \(4x^2-7\)
+  </li>
+<li> \(x^2-8x+8\)
+  </li>
+<li> \(-2x^2-4x+7\)
+  </li>
+<li> \(-3x^2+6x-1\)
+  </li>
+<li> \((x+2)(-x+3)\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-27">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Conjecture</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=-x^2+4x+3\).
+<ol class="">
+<li> Tracer la courbe représentative de \(f\) sur la calculatrice.
+  </li>
+<li> Quelle semble être la plus grande valeur prise par \(f(x)\) ? Pour quelle valeur de
+  \(x\) ?
+  </li>
+<li> Déterminer la forme canonique de \(f\). Justifier la conjecture faite à la question 2.
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-28">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Un sommet connu</h3>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=-2x^2+bx+c\), où \(b\) et \(c\) sont des
+nombres réels. La parabole \(\mathscr{P}\) représentant \(f\) admet le point \(S(-5\pv7)\) pour
+sommet.
+<ol class="">
+<li> Dresser le tableau de variations de \(f\).
+  </li>
+<li> Déterminer la forme canonique de \(f\).
+  </li>
+<li> En déduire les valeurs de \(b\) et \(c\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-29">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Retrouver la fonction</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=ax^2+bx+c\), où \(a\), \(b\) et \(c\) sont des
+nombres réels. On suppose que \(f\) admet le tableau de variations ci-dessous et que
+\(f(0)=-10\).
+
+<figure class="figure-source"><img src="figures/exercices-08.svg" width="287" height="107" alt="Variations de f : croissance jusqu’à −3, décroissance ensuite, maximum −5." loading="lazy"></figure>
+
+<ol class="">
+<li> Déterminer sans calcul le signe de \(a\) et la valeur de \(c\).
+  </li>
+<li> Donner la forme canonique de \(f\) en fonction de \(a\).
+  </li>
+<li> Calculer \(a\), puis en déduire la valeur de \(b\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-30">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Deux expressions possibles</h3>
+On donne ci-dessous les tableaux de variations de deux fonctions polynômes du second degré
+\(f\) et \(g\). Proposer deux expressions possibles pour chacune des fonctions \(f\) et
+\(g\).
+
+<figure class="figure-source"><img src="figures/exercices-09.svg" width="200" height="91" alt="Variations de f : croissance jusqu’à 2, décroissance ensuite, maximum −3." loading="lazy"></figure> 
+<figure class="figure-source"><img src="figures/exercices-10.svg" width="200" height="91" alt="Variations de g : décroissance jusqu’à −5, croissance ensuite, minimum 2." loading="lazy"></figure>
+<p class="navigation-correction"><a href="#reponse-31">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Le meilleur prix</h3>
+Une entreprise fabrique des composants électroniques. Chaque composant est vendu \(30\) € et
+l'entreprise en vend \(1\,000\) par semaine. Une étude de marché a montré que pour chaque baisse
+de un euro du prix de vente unitaire, l'entreprise vendrait \(100\) composants de plus par
+semaine. Pour \(x\in\Intff{0}{30}\), on note \(R(x)\) le revenu réalisé par l'entreprise sur une
+semaine pour une baisse de \(x\) euros du prix unitaire de vente.
+<ol class="">
+<li> Montrer que \(R(x)=100(10+x)(30-x)\).
+  </li>
+<li> Développer \(R(x)\), puis écrire \(R(x)\) sous forme canonique.
+  </li>
+<li> Déterminer le prix de vente unitaire que doit fixer l'entreprise pour que le revenu
+  soit maximal. Quel est ce revenu maximal ?
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-32">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> La gouttière</h3>
+Un bricoleur veut réaliser une gouttière de \(6\) m de long pour sa cabane de jardin. Il
+dispose d'une feuille de métal rectangulaire de \(6\) m de long et de \(14\) cm de large. Il
+compte plier chaque côté de la feuille en le relevant perpendiculairement à la feuille. On note
+\(x\) la longueur (en cm) d'un côté relevé et \(L\) la largeur du fond de la gouttière.
+Le bricoleur cherche la valeur de \(x\) qui rend maximale la contenance de la
+gouttière.
+
+<figure class="figure-source"><img src="figures/exercices-11.svg" width="188" height="89" alt="Section de la gouttière : fond de largeur L et deux côtés relevés de hauteur x." loading="lazy"></figure>
+<ol class="">
+<li> <ol class="lettres">
+<li> Quelles sont les valeurs possibles pour \(x\) ?
+    </li>
+<li> Exprimer \(L\) en fonction de \(x\).
+    </li>
+<li> Montrer que le volume de la gouttière, en cm\(^3\), est \(V(x)=600x(14-2x)\).
+  </li>
+</ol>
+  </li>
+<li> Montrer que \(V(x)=-1\,200(x-3{,}5)^2+14\,700\).
+  </li>
+<li> Dresser le tableau de variations de la fonction \(V\), puis en déduire la valeur de \(x\)
+  pour laquelle la contenance de la gouttière est maximale.
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-33">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Le sommet en Python</h3>
+On considère la fonction polynôme du second degré \(f\) définie sur \(\R\) par
+\(f(x)=ax^2+bx+c\), avec \(a\neq0\). On veut une fonction Python <code>sommet(a, b, c)</code> qui
+renvoie les coordonnées du sommet de la parabole représentant \(f\).
+
+<div class="bloc-source">
+<pre><code>def sommet(a, b, c):
+    x = ...
+    y = ...
+    return (x, y)</code></pre>
+</div>
+<ol class="">
+<li> Compléter les lignes 2 et 3 (on pourra calculer \(y\) à partir de \(x\)).
+  </li>
+<li> Que renvoie <code>sommet(-3, 5, 1)</code> ? Vérifier par le calcul.
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-34">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Racines, discriminant, factorisation (déf. 6 à prop. 12)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#racines" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Deux racines données</h3>
+Déterminer, sous forme factorisée, toutes les fonctions polynômes du second degré qui
+admettent pour racines les réels \(x_1\) et \(x_2\) donnés, puis développer l'une
+d'elles.
+<ol class="lettres">
+<li> \(x_1=3\) et \(x_2=4\)
+  </li>
+<li> \(x_1=-2\) et \(x_2=1\)
+  </li>
+<li> \(x_1=0\) et \(x_2=-5\)
+  </li>
+<li> \(x_1=-\sqrt3\) et \(x_2=\sqrt3\)
+  </li>
+<li> \(x_1=-\frac14\) et \(x_2=\frac23\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-35">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Avec une condition de plus</h3>
+<ol class="">
+<li> Soit \(f\) la fonction polynôme du second degré qui admet \(-1\) et \(3\) pour racines et
+  telle que \(f(0)=-3\). Déterminer l'expression de \(f(x)\) sous forme factorisée, puis sous
+  forme développée.
+  </li>
+<li> Même question pour la fonction \(g\) qui admet \(1\) et \(5\) pour racines et telle que
+  \(g(2)=6\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-36">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Racine évidente</h3>
+<ol class="">
+<li> Vérifier que le réel \(x_1\) est racine de la fonction \(f\), puis factoriser \(f(x)\).
+  <ol class="lettres">
+<li> \(f(x)=-5x^2+2x+3\) et \(x_1=1\).
+    </li>
+<li> \(f(x)=4x^2-3x-7\) et \(x_1=-1\).
+    </li>
+<li> \(f(x)=2x^2-5x-3\) et \(x_1=3\).
+  </li>
+</ol>
+  </li>
+<li> Factoriser \(f(x)\) en commençant par chercher une racine parmi les nombres \(1\) ; \(-1\) ;
+  \(2\) et \(-2\).
+  <ol class="lettres">
+<li> \(f(x)=3x^2-10x+7\).
+    </li>
+<li> \(f(x)=2x^2+5x+2\).
+    </li>
+<li> \(f(x)=-x^2+4x+5\).
+  </li>
+</ol>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-37">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Factoriser sans discriminant</h3>
+Factoriser, lorsque c'est possible, la fonction polynôme du second degré \(f\).
+<ol class="lettres">
+<li> \(f(x)=16x^2-25\)
+  </li>
+<li> \(f(x)=-2x^2+3x\)
+  </li>
+<li> \(f(x)=4x^2-4x+1\)
+  </li>
+<li> \(f(x)=2x^2+12x+18\)
+  </li>
+<li> \(f(x)=4x^2-5\)
+  </li>
+<li> \(f(x)=3x^2+2\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-38">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Avec le discriminant</h3>
+Résoudre dans \(\R\) les équations suivantes en utilisant le discriminant.
+<ol class="lettres">
+<li> \(x^2-x-1=0\)
+  </li>
+<li> \(5x^2+8x+1=0\)
+  </li>
+<li> \(2x^2+x+1=0\)
+  </li>
+<li> \(-3x^2+6x-2=0\)
+  </li>
+<li> \(x^2-2x-2=0\)
+  </li>
+<li> \(\frac13x^2-6x+27=0\)
+  </li>
+<li> \(10x^2-17x+3=0\)
+  </li>
+<li> \(2x^2-3x+10=0\)
+  </li>
+<li> \(x^2-\sqrt2x+\frac12=0\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-39">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Un membre nul</h3>
+Résoudre dans \(\R\) les équations suivantes.
+<ol class="lettres">
+<li> \(5x^2-3x+2=-3x+7\)
+  </li>
+<li> \(-x^2+x+1=3x-7\)
+  </li>
+<li> \(3x^2+x+2=2\)
+  </li>
+<li> \(x^2-x-9=x+2\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-40">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Somme et produit</h3>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=x^2-5x+6\).
+<ol class="">
+<li> Trouver deux nombres entiers dont la somme est égale à \(5\) et le produit égal à \(6\).
+  </li>
+<li> En déduire les racines de \(f\), puis factoriser \(f(x)\).
+  </li>
+<li> Avec la même méthode, factoriser \(g(x)=x^2-11x+30\) et \(h(x)=x^2+2x-15\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-41">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Vrai ou faux ?</h3>
+Pour chacune des affirmations suivantes, dire si elle est vraie ou fausse, en justifiant la
+réponse.
+<ol class="">
+<li> \(3x^2+x-4\) se factorise par \(x-1\).
+  </li>
+<li> \(x^2+1\) peut se factoriser.
+  </li>
+<li> Si \(1\) et \(2\) sont les racines d'une fonction polynôme \(f\) du second degré, alors
+  \(f(x)=(x-1)(x-2)\).
+  </li>
+<li> Le discriminant de l'équation \(-x^2+3x-1=0\) est \(13\).
+  </li>
+<li> L'équation \(x^2+2x+6=0\) admet deux solutions dont la somme est \(-2\) et le produit \(6\).
+  </li>
+<li> Si deux nombres ont pour somme \(1\) et pour produit \(-6\), alors ce sont les racines de
+  \(f(x)=x^2-x-6\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-42">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Sans discriminant</h3>
+Résoudre dans \(\R\) les équations suivantes en évitant de calculer le
+discriminant.
+<ol class="lettres">
+<li> \(x^2=9\)
+  </li>
+<li> \(x^2=-3\)
+  </li>
+<li> \((x-5)^2=3\)
+  </li>
+<li> \((5x-4)^2-(3x+7)^2=0\)
+  </li>
+<li> \((3x+5)^2=(x+1)^2\)
+  </li>
+<li>*(2) \((2x-1)^2+x(1-2x)=4x^2-1\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-43">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Signe d'une fonction polynôme du second degré (prop. 13 et th. 14)</div><div class="renvoi-liens"><a href="Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html#signe" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Résoudre, factoriser, signe</h3>
+On note \(P(x)=-2x^2-x+1\).
+<ol class="">
+<li> Résoudre \(P(x)=0\).
+  </li>
+<li> Factoriser \(P(x)\).
+  </li>
+<li> Résoudre \(P(x)\leqslant0\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-44">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Tableaux de signes</h3>
+Dresser le tableau de signes des fonctions \(f\) et \(g\) définies sur \(\R\).
+<ol class="">
+<li> \(f(x)=(2x+3)(-x+1)\) et \(g(x)=x^2-3x+2\).
+  </li>
+<li> \(f(x)=-5x^2-3x+2\) et \(g(x)=x^2-4x-4\).
+  </li>
+<li> \(f(x)=-x^2+2x-5\) et \(g(x)=3x^2+6x+3\).
+  </li>
+<li> \(f(x)=-x^2+4x\) et \(g(x)=-x^2+2\sqrt5x-5\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-45">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Inéquations</h3>
+Résoudre dans \(\R\) les inéquations suivantes.
+<ol class="lettres">
+<li> \(3x^2+2x-1&gt;0\)
+  </li>
+<li> \(-5x^2+2x-2\geqslant0\)
+  </li>
+<li> \(-x^2-4x+5\geqslant0\)
+  </li>
+<li> \(-x^2+4x-4\geqslant0\)
+  </li>
+<li> \(5x^2-4x+12&gt;0\)
+  </li>
+<li> \(-2x^2+5x-3\leqslant0\)
+  </li>
+<li> \(2x+3x^2\leqslant1\)
+  </li>
+<li> \(-5x^2+2x-1&gt;x-5\)
+</li>
+</ol>
+<ol class="lettres" start="9">
+<li> \(8x^2+5x-2&lt;2x^2+8x+7\)
+  </li>
+<li> \((x+1)(2x-3)\geqslant(x+1)(3x+5)\)
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-46">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Vrai ou faux ?</h3>
+Pour chacune des affirmations suivantes, dire si elle est vraie ou fausse, en justifiant la
+réponse.
+<ol class="">
+<li> \(2x^2-3x+7\) est positif pour tout réel \(x\).
+  </li>
+<li> \(x^2+x-3\) change deux fois de signe.
+  </li>
+<li> \((-x+3)(2x-4)\geqslant0\) pour tout \(x\in\Intff{2}{3}\).
+  </li>
+<li> \(-3x^2-6x-3\) est négatif pour tout réel \(x\).
+  </li>
+<li> \(-x^2+2\sqrt3x-3&lt;0\) pour tout réel \(x\).
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-47">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Bénéfice</h3>
+Une entreprise fabrique et vend des jouets pour enfants. Le bénéfice, en milliers d'euros,
+réalisé par la vente de \(x\) centaines de jouets est donné par la fonction \(B\) définie sur
+l'intervalle \(\Intff{0}{5{,}5}\) par \(B(x)=-6x^2+36x-30\). Déterminer les quantités de jouets à
+produire et à vendre afin que le bénéfice soit strictement positif.
+<p class="navigation-correction"><a href="#reponse-48">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Trajectoire d'une balle</h3>
+La hauteur, exprimée en mètres, d'une balle lancée par un enfant est donnée au bout de \(t\)
+secondes par \(h(t)=-1{,}8t^2+4{,}9t+1{,}6\).
+<ol class="">
+<li> La balle passera-t-elle au-dessus de \(3\) m ? Si oui, pendant combien de temps ?
+  </li>
+<li> La balle passera-t-elle au-dessus de \(5\) m ?
+  </li>
+<li> Combien de temps la balle restera-t-elle en l'air ?
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-49">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Le parc</h3>
+Un parc rectangulaire a pour dimensions \(30\) m sur \(20\) m. On souhaite aménager une allée
+de largeur \(x\) (en m) qui fait le tour du parc à l'intérieur, comme sur la figure. Comment
+faut-il choisir \(x\) pour que l'aire de l'allée soit inférieure ou égale au cinquième de
+l'aire totale du parc ?
+
+<figure class="figure-source"><img src="figures/exercices-12.svg" width="239" height="161" alt="Parc de 30 m sur 20 m et allée intérieure de largeur x sur les quatre côtés." loading="lazy"></figure>
+<p class="navigation-correction"><a href="#reponse-50">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Une inéquation en Python</h3>
+On considère le programme ci-dessous écrit en Python.
+
+<div class="bloc-source">
+<pre><code>def inequation(a, b, c, x):
+    if a*x**2 + b*x + c &lt; 0:
+        solution = True
+    else:
+        solution = False
+    return solution</code></pre>
+</div>
+<ol class="">
+<li> Que renvoie le programme dans chacun des cas suivants ?
+  <ol class="lettres">
+<li> <code>inequation(1, 1, 1, -2)</code>
+    </li>
+<li> <code>inequation(-2, 3, -1, 2)</code>
+  </li>
+</ol>
+  </li>
+<li> Quel est le rôle de ce programme ?
+  </li>
+<li> <ol class="lettres">
+<li> Dans le cas où \(a=-2\), \(b=3\) et \(c=-1\), déterminer toutes les valeurs de \(x\) pour
+    lesquelles le programme renvoie <code>True</code>.
+    </li>
+<li> Même question dans le cas où \(a=1\), \(b=1\) et \(c=1\).
+  </li>
+</ol>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#reponse-51">Voir la correction</a></p></article>
+
+</section>
+<section class="partie partie-3"><h2 id="pour-aller-plus-loin"><span>3</span> Pour aller plus loin <span class="niveau-recherche" role="img" aria-label="1 fusée"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h2>
+
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Le nombre d'or <span class="niveau-recherche" role="img" aria-label="1 fusée"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Un rectangle de longueur \(x\) et de largeur \(1\) (avec \(x&gt;1\)) est dit <em>d'or</em> lorsqu'on
+obtient un rectangle de mêmes proportions en lui retirant un carré de côté \(1\), autrement dit
+lorsque \(\dfrac x1=\dfrac1{x-1}\).
+
+<figure class="figure-source"><img src="figures/exercices-13.svg" width="126" height="93" alt="Rectangle d’or de dimensions x par 1, partagé en un carré et un rectangle." loading="lazy"></figure>
+<ol class="">
+<li> Montrer que \(x\) est solution de l'équation \(x^2-x-1=0\).
+  </li>
+<li> En déduire la valeur exacte de \(x\), notée \(\varphi\) (on l'appelle le
+  <em>nombre d'or</em>), et une valeur approchée au centième.
+  </li>
+<li> Démontrer que \(\varphi^2=\varphi+1\) et que \(\dfrac1\varphi=\varphi-1\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Changement d'inconnue <span class="niveau-recherche" role="img" aria-label="1 fusée"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+On cherche à résoudre l'équation \(x-\sqrt x-2=0\), d'inconnue \(x\in\Intfo{0}{+\infty}\).
+<ol class="">
+<li> Pour tout réel positif \(x\), on pose \(t=\sqrt x\). Réécrire l'équation précédente avec
+  l'inconnue \(t\in\Intfo{0}{+\infty}\).
+  </li>
+<li> Résoudre l'équation ainsi obtenue.
+  </li>
+<li> En déduire les solutions de l'équation de départ.
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Somme et produit <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soient \(s\) et \(p\) deux nombres réels.
+<ol class="">
+<li> Démontrer que deux nombres réels \(u\) et \(v\) ont pour somme \(s\) et pour produit \(p\)
+  si, et seulement si, ce sont les racines de la fonction \(x\mapsto x^2-sx+p\) (dans le cas où
+  \(u=v\), il s'agit d'une racine double).
+  </li>
+<li> Trouver deux nombres réels ayant pour somme \(5\) et pour produit \(2\).
+  </li>
+<li> Existe-t-il deux nombres réels de somme \(2\) et de produit \(5\) ?
+  </li>
+<li> Quelles sont les dimensions d'un rectangle de périmètre \(50\) cm et d'aire
+  \(114\) cm\(^2\) ?
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Toujours positif ? <span class="niveau-recherche" role="img" aria-label="1 fusée"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Pour quelles valeurs du nombre réel \(m\) l'expression \(x^2+mx+4\) est-elle strictement
+positive pour tout réel \(x\) ?
+</article>
+
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Avec un paramètre <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soit l'équation \((E)\) d'inconnue \(x\in\R\) :
+<div class="formule">\[(m+1)x^2+4mx+m+1=0,\]</div>
+où \(m\) désigne un réel quelconque.
+<ol class="">
+<li> Que se passe-t-il si \(m=-1\) ? Résoudre alors l'équation \((E)\).
+  </li>
+<li> Peut-on trouver \(m\) pour que \(-2\) soit solution de l'équation \((E)\) ?
+  </li>
+<li> On suppose désormais que \(m\neq-1\).
+  <ol class="lettres">
+<li> Calculer le discriminant de l'équation \((E)\) en fonction de \(m\).
+    </li>
+<li> Pour quelle(s) valeur(s) de \(m\) l'équation \((E)\) admet-elle une seule racine ? La
+    calculer.
+    </li>
+<li> Pour quelle(s) valeur(s) de \(m\) l'équation \((E)\) admet-elle deux racines
+    distinctes ? Dans ce cas, écrire la somme et le produit de ces racines.
+    </li>
+<li> Pour quelle(s) valeur(s) de \(m\) a-t-on \((m+1)x^2+4mx+m+1&gt;0\) pour tout
+    \(x\in\R\) ?
+  </li>
+</ol>
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> La moyenne <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Les quatre notes d'Inès sont \(8\), \(12\), \(13\) et \(15\). On cherche un nombre réel \(x\) qui
+« résume  » au mieux ces notes, au sens où la somme
+<div class="formule">\[f(x)=(x-8)^2+(x-12)^2+(x-13)^2+(x-15)^2\]</div>
+des carrés des écarts est la plus petite possible.
+<ol class="">
+<li> Développer et réduire \(f(x)\).
+  </li>
+<li> Pour quelle valeur de \(x\) la fonction \(f\) atteint-elle son minimum ? Que
+  représente ce nombre pour les notes d'Inès ?
+  </li>
+<li> Plus généralement, on considère \(n\) nombres réels \(x_1\), \(x_2\), …, \(x_n\) et la
+  fonction \(g\) définie sur \(\R\) par
+  <div class="formule">\[g(x)=(x-x_1)^2+(x-x_2)^2+\dots+(x-x_n)^2.\]</div>
+  Démontrer que \(g\) atteint son minimum en la moyenne \(\bar x\) de ces nombres.
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Une équation bicarrée <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+On veut résoudre dans \(\R\) l'équation \((E) : 4x^4-13x^2+3=0\).
+<ol class="">
+<li> On pose \(X=x^2\). Montrer que \(X\) est solution de l'équation \(4X^2-13X+3=0\).
+  </li>
+<li> Résoudre cette équation, puis en déduire les solutions de l'équation \((E)\).
+  </li>
+<li> Sur le même modèle, résoudre \(x^4-5x^2-36=0\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Coefficients <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soient \(a\), \(b\), \(c\), \(a'\), \(b'\), \(c'\) six nombres réels et \(I\) un intervalle de \(\R\) non
+réduit à un point. Démontrer que pour que l'on ait, pour tout \(x\in I\),
+\(ax^2+bx+c=a'x^2+b'x+c'\), il faut et il suffit que \(a=a'\), \(b=b'\) et \(c=c'\).
+</article>
+
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Trois solutions <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+On se donne trois nombres réels \(a\), \(b\) et \(c\) deux à deux distincts. Démontrer que \(a\), \(b\)
+et \(c\) sont trois solutions de l'équation d'inconnue \(x\in\R\) :
+<div class="formule">\[\begin{aligned}&amp;\frac{(x-a)(x-b)}{(c-a)(c-b)}+\frac{(x-b)(x-c)}{(a-b)(a-c)}\\
+&amp;\qquad+\frac{(x-a)(x-c)}{(b-a)(b-c)}=1.\end{aligned}\]</div>
+Commentaire ?
+</article>
+
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Un carré caché <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soient \(a\) et \(b\) deux réels et \(P(a,b)=(a+1)^2-4a(1-b)(1+ab)\). Écrire \(P(a,b)\) comme le carré
+d'un réel qu'on déterminera en fonction de \(a\) et \(b\).
+</article>
+
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Degré trois <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=-x^3-3x^2+13x+15\).
+<ol class="">
+<li> Montrer que \(f(-1)=0\).
+  </li>
+<li> Déterminer trois réels \(a\), \(b\) et \(c\) tels que, pour tout réel \(x\),
+  \(f(x)=(x+1)\big(ax^2+bx+c\big)\).
+  </li>
+<li> Résoudre dans \(\R\) l'équation \(f(x)=0\), puis l'inéquation \(f(x)\geqslant0\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Factoriser \(x^3-a^3\) <span class="niveau-recherche" role="img" aria-label="2 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soit \(a\) un nombre réel non nul.
+<ol class="">
+<li> Démontrer que, pour tout réel \(x\), \(x^3-a^3=(x-a)\big(x^2+ax+a^2\big)\).
+  </li>
+<li> Démontrer que la fonction \(x\mapsto x^2+ax+a^2\) n'a pas de racine.
+  </li>
+<li> En déduire que l'équation \(x^3=a^3\) a pour unique solution \(a\).
+  </li>
+<li> Vérifier que, pour tout réel \(x\), \(x^4-1=(x-1)\big(x^3+x^2+x+1\big)\), puis factoriser
+  de même \(x^5-1\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Racines entières <span class="niveau-recherche" role="img" aria-label="3 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+On cherche les racines <em>entières</em> d'une fonction \(x\mapsto x^2-sx+p\), où \(s\) et \(p\) sont
+des entiers, \(p\) étant non nul.
+<ol class="">
+<li> Expliquer pourquoi, si \(x_1\) et \(x_2\) sont deux racines entières, \(x_1\) est un
+  diviseur de \(p\) et \(x_2=s-x_1\).
+  </li>
+<li> Écrire une fonction Python <code>racines(s, p)</code> qui renvoie la liste des
+  couples d'entiers \((x_1\pv x_2)\), avec \(x_1\leqslant x_2\), dont la somme est \(s\) et le
+  produit \(p\).
+  </li>
+<li> L'utiliser pour factoriser \(x^2-13x+42\), \(x^2+3x-180\) et \(x^2-50x+589\).
+</li>
+</ol>
+</article>
+
+<article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> En cascade <span class="niveau-recherche" role="img" aria-label="3 fusées"><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg><svg class="fusee" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2c-5.8-.4-10.4 1.8-13 6l-4 .2L2 13l5 .6 3.4 3.4.6 5 4.8-3 .2-4c4.2-2.6 6.4-7.2 6-13Zm-6 7.5a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2ZM6.5 16c-2.7.5-4 2.4-4.5 6 3.6-.5 5.5-1.8 6-4.5Z"/></svg></span></h3>
+Soient des réels \(a&gt;0\) et \(b&gt;0\). Résoudre l'équation d'inconnue \(x\in\R\) :
+<div class="formule">\[a+\cfrac{b}{a+\cfrac{b}{\ddots\,+\cfrac{b}{a+\cfrac{b}{x}}}}=x\]</div>
+où le membre de gauche comporte \(2\,017\) traits de fraction.
+</article>
+
+</section>
+<section class="partie partie-4"><h2 id="reponses"><span>4</span> Réponses de l'Autonomie</h2>
+<article class="reponse" id="reponse-23"><h3>Exercice 23.</h3> a) Oui.  b) Non : \(f(x)=8x-8\).  c) Oui.  d) Oui :
+\(f(x)=x^2-1\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-23">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-24"><h3>Exercice 24.</h3> <strong>1.</strong> \(x^2-4x+4-4=(x-2)^2-4\).  <strong>2.</strong>
+\(x^2+2x+1-1-3=(x+1)^2-4\).  <strong>3.</strong> \(3\big(x^2-2x\big)+5=3\big((x-1)^2-1\big)+5
+=3(x-1)^2-3+5=3(x-1)^2+2\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-24">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-25"><h3>Exercice 25.</h3> <strong>1.</strong> \((x+1)^2+6\).  <strong>2.</strong> \((x-2)^2+5\). 
+<strong>3.</strong> \((x+3)^2-8\).  <strong>4.</strong> \(2(x+2)^2-5\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-25">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-26"><h3>Exercice 26.</h3> a) \((x-3)^2-4\) ;  b) \((x+4)^2-20\) ; 
+c) \(\left(x+\frac52\right)^2-\frac{33}4\) ;  d) \(4(x-8)^2-296\) ; 
+e) \(3\left(x-\frac12\right)^2-\frac{127}4\) ;  f) \(2(x+1)^2-5\) ; 
+g) \(3(x+1)^2-8\) ;  h) \(\big(x+\sqrt2\big)^2-5\) ; 
+i) \(2\left(x+\frac34\right)^2-\frac{41}8\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-26">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-27"><h3>Exercice 27.</h3> a) Minimum \(-3\) en \(7\).  b) Maximum \(5\) en \(-4\).  c) Maximum
+\(0\) en \(-2\).  d) Minimum \(-7\) en \(0\).  e) \((x-4)^2-8\) : minimum \(-8\) en
+\(4\).  f) \(-2(x+1)^2+9\) : maximum \(9\) en \(-1\).  g) \(-3(x-1)^2+2\) : maximum \(2\) en
+\(1\).  h) \(-\left(x-\frac12\right)^2+\frac{25}4\) : maximum \(\frac{25}4\) en
+\(\frac12\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-27">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-28"><h3>Exercice 28.</h3> <strong>2.</strong> \(7\), pour \(x=2\).  <strong>3.</strong> \(f(x)=-(x-2)^2+7\leqslant7\)
+et \(f(2)=7\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-28">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-29"><h3>Exercice 29.</h3> <strong>1.</strong> \(f\) croissante sur \(\Intof{-\infty}{-5}\), décroissante sur
+\(\Intfo{-5}{+\infty}\), maximum \(7\).  <strong>2.</strong> \(f(x)=-2(x+5)^2+7\). 
+<strong>3.</strong> \(b=-20\) et \(c=-43\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-29">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-30"><h3>Exercice 30.</h3> <strong>1.</strong> \(a&lt;0\) ; \(c=-10\).  <strong>2.</strong> \(f(x)=a(x+3)^2-5\). 
+<strong>3.</strong> \(a=-\frac59\) ; \(b=-\frac{10}3\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-30">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-31"><h3>Exercice 31.</h3> Par exemple \(f(x)=-(x-2)^2-3\) ou \(f(x)=-2(x-2)^2-3\) ; \(g(x)=(x+5)^2+2\) ou
+\(g(x)=3(x+5)^2+2\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-31">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-32"><h3>Exercice 32.</h3> <strong>2.</strong> \(R(x)=-100x^2+2\,000x+30\,000=-100(x-10)^2+40\,000\). 
+<strong>3.</strong> Prix \(20\) € ; revenu maximal \(40\,000\) €.
+
+<p class="navigation-correction retour-correction"><a href="#exercice-32">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-33"><h3>Exercice 33.</h3> <strong>1.</strong> a) \(0&lt;x&lt;7\) ; b) \(L=14-2x\) ; c) \(V(x)=600\times x\times
+L\).  <strong>3.</strong> \(V\) croissante sur \(\Intof{0}{3{,}5}\), décroissante sur
+\(\Intfo{3{,}5}{7}\) : \(x=3{,}5\) cm (volume \(14\,700\) cm\(^3\)).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-33">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-34"><h3>Exercice 34.</h3> <strong>1.</strong> <code>x = -b/(2*a)</code> et <code>y = a*x**2 + b*x + c</code>. 
+<strong>2.</strong> \(\left(\frac56\pv\frac{37}{12}\right)\), soit environ \((0{,}83\pv3{,}08)\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-34">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-35"><h3>Exercice 35.</h3> \(f(x)=a(x-x_1)(x-x_2)\) avec \(a\neq0\) ; pour \(a=1\) : a) \(x^2-7x+12\) ;
+b) \(x^2+x-2\) ; c) \(x^2+5x\) ; d) \(x^2-3\) ; e) \(x^2-\frac5{12}x-\frac16\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-35">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-36"><h3>Exercice 36.</h3> <strong>1.</strong> \(f(x)=(x+1)(x-3)=x^2-2x-3\).  <strong>2.</strong>
+\(g(x)=-2(x-1)(x-5)=-2x^2+12x-10\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-36">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-37"><h3>Exercice 37.</h3> <strong>1.</strong> a) \((x-1)(-5x-3)\) ; b) \((x+1)(4x-7)\) ;
+c) \((x-3)(2x+1)\).  <strong>2.</strong> a) \((x-1)(3x-7)\) ; b) \((x+2)(2x+1)\) ;
+c) \(-(x+1)(x-5)\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-37">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-38"><h3>Exercice 38.</h3> a) \((4x-5)(4x+5)\) ; b) \(x(-2x+3)\) ; c) \((2x-1)^2\) ; d) \(2(x+3)^2\) ;
+e) \(\big(2x-\sqrt5\big)\big(2x+\sqrt5\big)\) ; f) impossible (\(3x^2+2&gt;0\) pour tout \(x\)).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-38">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-39"><h3>Exercice 39.</h3> a) \(\frac{1-\sqrt5}2\) et \(\frac{1+\sqrt5}2\) ; b) \(\frac{-4-\sqrt{11}}5\) et
+\(\frac{-4+\sqrt{11}}5\) ; c) \(\mathscr{S}=\varnothing\) ; d) \(1-\frac{\sqrt3}3\) et
+\(1+\frac{\sqrt3}3\) ; e) \(1-\sqrt3\) et \(1+\sqrt3\) ; f) \(9\) ; g) \(\frac15\) et \(\frac32\) ;
+h) \(\mathscr{S}=\varnothing\) ; i) \(\frac{\sqrt2}2\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-40"><h3>Exercice 40.</h3> a) \(\{-1\pv1\}\) ; b) \(\{-4\pv2\}\) ; c) \(\left\{-\frac13\pv0\right\}\) ;
+d) \(\big\{1-2\sqrt3\pv1+2\sqrt3\big\}\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-41"><h3>Exercice 41.</h3> <strong>1.</strong> \(2\) et \(3\).  <strong>2.</strong> \(f(x)=(x-2)(x-3)\). 
+<strong>3.</strong> \(g(x)=(x-5)(x-6)\) ; \(h(x)=(x+5)(x-3)\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-42"><h3>Exercice 42.</h3> <strong>1.</strong> Vrai (\(1\) est racine).  <strong>2.</strong> Faux (\(x^2+1&gt;0\)). 
+<strong>3.</strong> Faux : \(f(x)=a(x-1)(x-2)\), \(a\neq0\).  <strong>4.</strong> Faux : \(\Delta=5\). 
+<strong>5.</strong> Faux : \(\Delta=-20&lt;0\), pas de solution.  <strong>6.</strong> Vrai.
+
+<p class="navigation-correction retour-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-43"><h3>Exercice 43.</h3> a) \(\{-3\pv3\}\) ; b) \(\varnothing\) ; c) \(\big\{5-\sqrt3\pv5+\sqrt3\big\}\) ;
+d) \(\left\{-\frac38\pv\frac{11}2\right\}\) ; e) \(\left\{-2\pv-\frac32\right\}\) ;
+f) \(\left\{-2\pv\frac12\right\}\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-44"><h3>Exercice 44.</h3> <strong>1.</strong> \(\left\{-1\pv\frac12\right\}\).  <strong>2.</strong>
+\(P(x)=-(x+1)(2x-1)=-2(x+1)\left(x-\frac12\right)\).  <strong>3.</strong>
+\(\Intof{-\infty}{-1}\cup\Intfo{\frac12}{+\infty}\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-45"><h3>Exercice 45.</h3> <strong>1.</strong> \(f\) : \(-\), \(0\) en \(-\frac32\), \(+\), \(0\) en \(1\), \(-\) ; \(g\) :
+\(+\), \(0\) en \(1\), \(-\), \(0\) en \(2\), \(+\).  <strong>2.</strong> \(f\) : \(-\), \(0\) en \(-1\), \(+\), \(0\) en
+\(\frac25\), \(-\) ; \(g\) : \(+\), \(0\) en \(2-2\sqrt2\), \(-\), \(0\) en \(2+2\sqrt2\), \(+\). 
+<strong>3.</strong> \(f\) : toujours \(-\) ; \(g=3(x+1)^2\) : \(+\), \(0\) en \(-1\), \(+\).  <strong>4.</strong> \(f\) :
+\(-\), \(0\) en \(0\), \(+\), \(0\) en \(4\), \(-\) ; \(g=-\big(x-\sqrt5\big)^2\) : \(-\), \(0\) en \(\sqrt5\), \(-\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-46"><h3>Exercice 46.</h3> a) \(\Intoo{-\infty}{-1}\cup\Intoo{\frac13}{+\infty}\) ;
+b) \(\varnothing\) ; c) \(\Intff{-5}{1}\) ; d) \(\{2\}\) ; e) \(\R\) ;
+f) \(\Intof{-\infty}{1}\cup\Intfo{\frac32}{+\infty}\) ; g) \(\Intff{-1}{\frac13}\) ;
+h) \(\Intoo{-\frac45}{1}\) ; i) \(\Intoo{-1}{\frac32}\) ; j) \(\Intff{-8}{-1}\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-47"><h3>Exercice 47.</h3> <strong>1.</strong> Vrai (\(\Delta=-47\), \(a&gt;0\)).  <strong>2.</strong> Vrai
+(\(\Delta=13&gt;0\)).  <strong>3.</strong> Vrai.  <strong>4.</strong> Vrai : c'est
+\(-3(x+1)^2\).  <strong>5.</strong> Faux : l'expression vaut \(0\) pour \(x=\sqrt3\).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-48"><h3>Exercice 48.</h3> \(B(x)&gt;0\) pour \(x\in\Intoo{1}{5}\) : entre \(100\) et \(500\) jouets (bornes
+exclues).
+
+<p class="navigation-correction retour-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-49"><h3>Exercice 49.</h3> <strong>1.</strong> Oui, pour \(t\) entre \(\frac{49-\sqrt{1\,393}}{36}\approx0{,}32\) s et
+\(\frac{49+\sqrt{1\,393}}{36}\approx2{,}40\) s, soit environ \(2{,}08\) s.  <strong>2.</strong> Non
+(\(\Delta&lt;0\)).  <strong>3.</strong> Jusqu'à \(t=\frac{49+\sqrt{3\,553}}{36}\approx3{,}02\) s.
+
+<p class="navigation-correction retour-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-50"><h3>Exercice 50.</h3> Aire de l'allée : \(100x-4x^2\leqslant120\) ; \(0&lt;x\leqslant
+\frac{25-\sqrt{505}}2\approx1{,}26\) m.
+
+<p class="navigation-correction retour-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="reponse-51"><h3>Exercice 51.</h3> <strong>1.</strong> a) <code>False</code> (\(f(-2)=3\)) ; b) <code>True</code>
+(\(f(2)=-3\)).  <strong>2.</strong> Il indique si \(x\) est solution de l'inéquation
+\(ax^2+bx+c&lt;0\).  <strong>3.</strong> a) \(x&lt;\frac12\) ou \(x&gt;1\) ; b) aucune valeur.
+<p class="navigation-correction retour-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article></section>
+    </div>
+  </div>
+  <footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</body>
+</html>

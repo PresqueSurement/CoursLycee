@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Probabilités conditionnelles · Cours de première spécialité</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="probabilites.css">
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {
+  tex: {macros: {
+    Card: '\\text{Card}', pv: '\\,;\\,',
+    Intff: ['\\left[#1\\pv #2\\right]', 2],
+    Intof: ['\\left]#1\\pv #2\\right]', 2],
+    Intoo: ['\\left]#1\\pv #2\\right[', 2]
+  }},
+  svg: {fontCache: 'global'}
+};
+</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre">
+<div><p class="niveau">Première spécialité mathématiques · Chapitre 2 · <strong>Cours</strong></p>
+<h1>Probabilités conditionnelles<br><span class="sous-titre">et indépendance</span></h1></div>
+<img class="illustration-bandeau" src="figures/cours-00.svg" alt="" width="90">
+</div>
+<nav class="actions" aria-label="Liens du chapitre">
+<a href="Chapitre 2 - Probabilités conditionnelles - exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+<a href="cours_probabilites_conditionnelles.pdf">PDF original</a>
+<button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+</nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire">
+<details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary>
+<ol><li class="conditionnelle"><a href="#conditionnelle"><span class="sommaire-numero">1</span><span>Probabilité conditionnelle</span></a></li><li class="totales"><a href="#totales"><span class="sommaire-numero">2</span><span>Arbre pondéré, formule des probabilités totales</span></a></li><li class="independance"><a href="#independance"><span class="sommaire-numero">3</span><span>Indépendance de deux évènements</span></a></li><li class="memo"><a href="#memo"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol></details>
+</nav>
+<div class="contenu-chapitre">
+
+<section class="encadre histoire"><h3>Note historique : des probabilités « sachant que »</h3><figure class="graphique" style="--largeur-figure:128"><img src="figures/cours-01.svg" alt="Règle du produit sur l’arbre de De Moivre"><figcaption>La règle du produit de De Moivre, sur un arbre.</figcaption></figure>
+<p>En 1718, <strong>Abraham de Moivre</strong>, réfugié huguenot à Londres, écrit dans <em>The Doctrine of Chances</em> que « the probability of the happening of two events dependent is the product of the probability of the happening of one of them, by the probability which the other will have of happening, when the first shall have been considered as having happened » : c&#x27;est notre formule du produit. Vers 1760, le pasteur anglais <strong>Thomas Bayes</strong> cherche à remonter d&#x27;un effet observé à sa cause ; son essai est publié en 1763, après sa mort. C&#x27;est <strong>Pierre-Simon Laplace</strong> qui fait de ces calculs une méthode générale (1774, puis 1812). Aujourd&#x27;hui, on les retrouve partout : tests médicaux, filtres anti-spam, justice…</p>
+<p class="source">Source : Wikipédia, articles « Abraham de Moivre », « Thomas Bayes » et « Probabilité conditionnelle ».</p></section>
+
+<section class="encadre vert" id="objectifs"><h3>Objectifs du chapitre</h3><ul class="liste-objectifs" role="list"><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Calculer une probabilité conditionnelle.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Distinguer \(\mathbb{P}(A\cap B)\), \(\mathbb{P}_A(B)\) et \(\mathbb{P}_B(A)\).</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Construire et utiliser un arbre pondéré.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Formule des probabilités totales.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Utiliser ou justifier l&#x27;indépendance.</div></li><li><span class="coche-objectif" aria-hidden="true">✓</span><div>Simuler en Python (Monte-Carlo).</div></li></ul></section>
+<p id="rappels"><strong>Rappels de 2de.</strong> Une expérience aléatoire a un <strong>univers</strong> \(\Omega\) (ensemble des issues) ; un <strong>évènement</strong> est une partie de \(\Omega\). \(\overline{A}\) est l&#x27;évènement contraire de \(A\) ; \(A\cap B\) (« \(A\) et \(B\) ») et \(A\cup B\) (« \(A\) ou \(B\) ») ; \(A\) et \(B\) sont <strong>disjoints</strong> si \(A\cap B=\varnothing\). La probabilité d&#x27;un évènement est la somme des probabilités des issues qui le composent ; \(\mathbb{P}(\Omega)=1\) et \(\mathbb{P}\big(\overline{A}\big)=1-\mathbb{P}(A)\). En situation d&#x27;<strong>équiprobabilité</strong>, \(\mathbb{P}(A)=\dfrac{\Card(A)}{\Card(\Omega)}\), où \(\Card(A)\) est le nombre d&#x27;éléments de \(A\).</p>
+<p>Dans tout le chapitre, \(\mathbb{P}\) est une probabilité sur un univers fini \(\Omega\), et \(A\), \(B\) sont deux évènements.</p>
+<section class="partie partie-1 conditionnelle" id="conditionnelle"><h2><span>1</span> Probabilité conditionnelle</h2>
+
+<section class="encadre definition" id="def:conditionnelle"><h3>Définition 1 <span>(probabilité conditionnelle)</span></h3><p>On suppose \(\mathbb{P}(A)\neq0\). La <strong>probabilité de \(B\) sachant \(A\)</strong> est le nombre</p>
+<div class="formule">\[\mathbb{P}_A(B)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(A)}.\]</div>
+<p>C&#x27;est la probabilité que \(B\) soit réalisé, <strong>quand on sait</strong> que \(A\) est réalisé.</p></section>
+
+<section class="encadre proposition" id="prop:tableau"><h3>Proposition 2 <span>(avec un tableau d&#x27;effectifs)</span></h3><p>On choisit au hasard (équiprobabilité) un individu dans une population finie. Si \(A\) n&#x27;est pas vide,</p>
+<div class="formule">\[\mathbb{P}_A(B)=\frac{\Card(A\cap B)}{\Card(A)} :\]</div>
+<p>c&#x27;est la <strong>proportion</strong> des individus de \(A\) qui sont dans \(B\).</p></section>
+
+<section class="encadre preuvep"><h3>Preuve</h3><p>Par équiprobabilité, \(\mathbb{P}(A\cap B)=\dfrac{\Card(A\cap B)}{\Card(\Omega)}\) et \(\mathbb{P}(A)=\dfrac{\Card(A)}{\Card(\Omega)}\). On divise :</p>
+<div class="formule">\[\mathbb{P}_A(B)=\frac{\Card(A\cap B)}{\Card(\Omega)}\times\frac{\Card(\Omega)}{\Card(A)}=\frac{\Card(A\cap B)}{\Card(A)}.\]</div></section>
+
+<section class="encadre exemple" id="ex:tableau"><h3>Exemple 1 : lire un tableau croisé</h3><p>Dans un lycée, on a interrogé les \(400\) élèves de 1re. On choisit l&#x27;un d&#x27;eux au hasard et on note \(M\) : « l&#x27;élève suit la spécialité mathématiques » et \(D\) : « l&#x27;élève est demi-pensionnaire ».</p>
+<div class="tableau tableau-trace" tabindex="0" role="region" aria-label="Tableau"><table><thead><tr><th scope="col"></th><th scope="col">\(D\)</th><th scope="col">\(\overline{D}\)</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">\(M\)</th><td>\(150\)</td><td>\(90\)</td><td>\(240\)</td></tr><tr><th scope="row">\(\overline{M}\)</th><td>\(70\)</td><td>\(90\)</td><td>\(160\)</td></tr><tr><th scope="row">Total</th><td>\(220\)</td><td>\(180\)</td><td>\(400\)</td></tr></tbody></table></div>
+<ul><li><p>\(\mathbb{P}(M\cap D)=\dfrac{150}{400}=0{,}375\) : l&#x27;élève fait des maths <strong>et</strong> il est demi-pensionnaire (on divise par l&#x27;effectif total).</p></li><li><p>\(\mathbb{P}_M(D)=\dfrac{150}{240}=0{,}625\) : <strong>parmi</strong> les élèves de spécialité maths, \(62{,}5\) % sont demi-pensionnaires (on divise par l&#x27;effectif de \(M\)).</p></li><li><p>\(\mathbb{P}_D(M)=\dfrac{150}{220}=\dfrac{15}{22}\approx0{,}682\) : <strong>parmi</strong> les demi-pensionnaires, environ \(68{,}2\) % font des maths (on divise par l&#x27;effectif de \(D\)).</p></li></ul></section>
+
+<section class="encadre attention"><h3>Attention : \(\mathbb{P}(A\cap B)\), \(\mathbb{P}_A(B)\) et \(\mathbb{P}_B(A)\) sont trois nombres différents !</h3><ul><li><p>« \(A\) et \(B\) » : \(\mathbb{P}(A\cap B)\), on compare à <strong>toute</strong> la population.</p></li><li><p>« \(B\) sachant \(A\) », « parmi les \(A\) », « si \(A\) » : \(\mathbb{P}_A(B)\), on compare à \(A\) seulement.</p></li><li><p>L&#x27;évènement <strong>connu</strong> (la condition) est toujours <strong>en indice</strong>.</p></li></ul></section>
+
+<section class="encadre proposition" id="prop:produit"><h3>Proposition 3 <span>(formule du produit)</span></h3><p>Si \(\mathbb{P}(A)\neq0\), alors \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}_A(B)\).</p></section>
+
+<section class="encadre preuvep"><h3>Preuve</h3><p>On multiplie par \(\mathbb{P}(A)\) les deux membres de l&#x27;égalité de la définition <a href="#def:conditionnelle">1</a>.</p></section>
+
+
+<section class="entrainement-cours" id="entrainement-conditionnelle" aria-labelledby="entrainement-conditionnelle-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-conditionnelle-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Pour calculer la probabilité de \(B\) sachant \(A\), l’ensemble de référence est \(A\).</legend>
+      <label><input type="radio" name="entrainement-conditionnelle-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le conditionnement restreint l’univers aux issues dans \(A\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(\mathbb P_A(B)\) et \(\mathbb P_B(A)\) sont toujours égales.</legend>
+      <label><input type="radio" name="entrainement-conditionnelle-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ne divise pas par la même probabilité : \(\mathbb P(A)\) ou \(\mathbb P(B)\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Sur 30 personnes, 12 sont dans \(A\) et 3 sont dans \(A\cap B\). Quelle est \(\mathbb P_A(B)\) ?</legend>
+      <label><input type="radio" name="entrainement-conditionnelle-3" value="0" required> <span>\(\frac25\)</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-3" value="1" required> <span>\(\frac34\)</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-3" value="2" required> <span>\(\frac14\)</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-3" value="3" required> <span>\(\frac1{10}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On considère 3 personnes sur les 12 de \(A\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si \(\mathbb P(A)&gt;0\), alors \(\mathbb P(A\cap B)=\mathbb P(A)\mathbb P_A(B)\).</legend>
+      <label><input type="radio" name="entrainement-conditionnelle-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est la formule du produit.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Si \(\mathbb P(A)=0{,}4\) et \(\mathbb P_A(B)=0{,}25\), combien vaut \(\mathbb P(A\cap B)\) ?</legend>
+      <label><input type="radio" name="entrainement-conditionnelle-5" value="0" required> <span>\(0{,}10\)</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-5" value="1" required> <span>\(0{,}65\)</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-5" value="2" required> <span>\(0{,}15\)</span></label>
+      <label><input type="radio" name="entrainement-conditionnelle-5" value="3" required> <span>\(0{,}25\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(0{,}4\times0{,}25=0{,}10\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-2 totales" id="totales"><h2><span>2</span> Arbre pondéré, formule des probabilités totales</h2>
+
+<section class="encadre definition" id="def:arbre"><h3>Définition 4 <span>(arbre pondéré)</span></h3><p>Un <strong>arbre pondéré</strong> représente une expérience en plusieurs étapes. Chaque branche porte une probabilité :</p>
+<ul><li><p>au premier niveau, les probabilités \(\mathbb{P}(A)\) et \(\mathbb{P}\big(\overline{A}\big)\) ;</p></li><li><p>au second niveau, des probabilités <strong>conditionnelles</strong> : la branche de \(A\) vers \(B\) porte \(\mathbb{P}_A(B)\).</p></li></ul>
+<p>Un <strong>chemin</strong> est une suite de branches : le chemin \(A\) puis \(B\) représente \(A\cap B\).</p>
+<figure class="graphique" style="--largeur-figure:148"><img src="figures/cours-02.svg" alt="Arbre pondéré générique à deux niveaux"></figure></section>
+
+<section class="encadre proposition" id="prop:regles"><h3>Proposition 5 <span>(règles de l&#x27;arbre pondéré)</span></h3><p>On suppose \(\mathbb{P}(A)\neq0\) et \(\mathbb{P}\big(\overline{A}\big)\neq0\).</p>
+<ul><li><p><strong>Règle des nœuds</strong> : la somme des probabilités des branches issues d&#x27;un même nœud est égale à \(1\). En particulier, \(\mathbb{P}_A\big(\overline{B}\big)=1-\mathbb{P}_A(B)\).</p></li><li><p><strong>Règle du produit</strong> : la probabilité d&#x27;un chemin est le produit des probabilités de ses branches.</p></li></ul></section>
+
+<section class="encadre preuvep"><h3>Preuve</h3><ul><li><p>Au premier nœud : \(\mathbb{P}(A)+\mathbb{P}\big(\overline{A}\big)=1\) (rappel de 2de). Au nœud \(A\) : les évènements \(A\cap B\) et \(A\cap\overline{B}\) sont disjoints et leurs issues sont exactement celles de \(A\), donc \(\mathbb{P}(A\cap B)+\mathbb{P}\big(A\cap\overline{B}\big)=\mathbb{P}(A)\). On divise par \(\mathbb{P}(A)\) : \(\mathbb{P}_A(B)+\mathbb{P}_A\big(\overline{B}\big)=1\). Même chose au nœud \(\overline{A}\).</p></li><li><p>Le chemin \(A\) puis \(B\) a pour probabilité \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}_A(B)\) (proposition <a href="#prop:produit">3</a>) : c&#x27;est le produit des probabilités de ses deux branches.</p></li></ul></section>
+
+<section class="encadre methode" id="methode-1"><h3>Méthode : construire un arbre pondéré</h3><ol><li><p>On nomme les évènements de chaque étape et on repère, dans l&#x27;énoncé, les probabilités « simples » et les probabilités « sachant que » (mots « parmi », « si », « sachant »).</p></li><li><p>On place au premier niveau les probabilités simples, au second les probabilités conditionnelles.</p></li><li><p>On complète chaque nœud avec la règle des nœuds (somme égale à \(1\)).</p></li></ol></section>
+
+<section class="encadre exemple" id="ex:sansremise"><h3>Exemple 2 : deux tirages sans remise</h3><p>Un sac contient \(5\) jetons indiscernables au toucher : \(2\) rouges et \(3\) bleus. On tire au hasard un jeton, on le garde, puis on en tire un second. On note \(R_1\) : « le premier jeton est rouge » et \(R_2\) : « le second jeton est rouge ».</p>
+<p>Si le premier est rouge, il reste \(1\) rouge sur \(4\) jetons : \(\mathbb{P}_{R_1}(R_2)=\dfrac14\). S&#x27;il est bleu, il reste \(2\) rouges sur \(4\) : \(\mathbb{P}_{\overline{R_1}}(R_2)=\dfrac24=\dfrac12\).</p>
+<p>Règle du produit : \(\mathbb{P}(R_1\cap R_2)=\dfrac25\times\dfrac14=\dfrac{2}{20}=\dfrac{1}{10}\).</p>
+<figure class="graphique" style="--largeur-figure:148"><img src="figures/cours-03.svg" alt="Arbre des deux tirages sans remise"></figure></section>
+
+<section class="encadre definition" id="def:partition"><h3>Définition 6 <span>(partition de l&#x27;univers)</span></h3><p>Les évènements \(A_1\), \(A_2\), …, \(A_k\) forment une <strong>partition</strong> de l&#x27;univers \(\Omega\) (on dit aussi un <strong>système complet d&#x27;évènements</strong>) si :</p>
+<ul><li><p>aucun d&#x27;eux n&#x27;est vide ;</p></li><li><p>ils sont deux à deux disjoints ;</p></li><li><p>leur réunion \(A_1\cup A_2\cup\dots\cup A_k\) est \(\Omega\).</p></li></ul>
+<p>Autrement dit, chaque issue de \(\Omega\) appartient à <strong>un et un seul</strong> des évènements \(A_i\).</p></section>
+
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3><p>Si \(A\) n&#x27;est ni vide ni égal à \(\Omega\), les évènements \(A\) et \(\overline{A}\) forment une partition de \(\Omega\) : c&#x27;est le cas le plus fréquent (les deux branches du premier niveau d&#x27;un arbre).</p></section>
+
+<section class="encadre theoreme" id="th:totales"><h3>Théorème 7 <span>(formule des probabilités totales)</span></h3><p>Si \(A_1\), …, \(A_k\) forment une partition de \(\Omega\), alors pour tout évènement \(B\) :</p>
+<div class="formule">\[\mathbb{P}(B)=\mathbb{P}(B\cap A_1)+\mathbb{P}(B\cap A_2)+\dots+\mathbb{P}(B\cap A_k).\]</div>
+<p>En particulier, si \(0&lt;\mathbb{P}(A)&lt;1\) :</p>
+<div class="formule">\[\mathbb{P}(B)=\mathbb{P}(A)\times\mathbb{P}_A(B)+\mathbb{P}\big(\overline{A}\big)\times\mathbb{P}_{\overline{A}}(B).\]</div>
+<figure class="graphique" style="--largeur-figure:149"><img src="figures/cours-04.svg" alt="Partition de l’univers en trois évènements et intersections avec B"></figure>
+<p><br></p>
+<p id="fig:partition" class="centre legende">Figure 1&nbsp;: Une partition en trois évènements.</p></section>
+
+<section class="encadre preuvep"><h3>Preuve</h3><p>Chaque issue de \(B\) appartient à un et un seul des \(A_i\), donc à un et un seul des évènements \(B\cap A_i\) (figure <a href="#fig:partition">1</a>). La probabilité de \(B\) est la somme des probabilités de ses issues : en regroupant ces issues selon l&#x27;évènement \(B\cap A_i\) qui les contient, on obtient \(\mathbb{P}(B)=\mathbb{P}(B\cap A_1)+\dots+\mathbb{P}(B\cap A_k)\).<br>
+ Avec la partition \(A\), \(\overline{A}\) et la proposition <a href="#prop:produit">3</a> : \(\mathbb{P}(B)=\mathbb{P}(B\cap A)+\mathbb{P}\big(B\cap\overline{A}\big)=\mathbb{P}(A)\times\mathbb{P}_A(B)+\mathbb{P}\big(\overline{A}\big)\times\mathbb{P}_{\overline{A}}(B)\).</p></section>
+
+<section class="encadre methode" id="methode-2"><h3>Méthode : calculer \(\mathbb{P}(B)\) avec un arbre</h3><p>On repère <strong>tous</strong> les chemins qui mènent à \(B\). On calcule la probabilité de chacun (règle du produit), puis on les <strong>additionne</strong> (formule des probabilités totales).</p></section>
+
+<section class="encadre exemple" id="ex:totales"><h3>Exemple 3 : le second jeton est rouge</h3><p>On reprend l&#x27;exemple <a href="#ex:sansremise">2</a>. Calculer la probabilité que le second jeton soit rouge.</p></section>
+
+<section class="encadre redaction"><h3>Rédaction</h3><p>\(R_1\) et \(\overline{R_1}\) forment une partition de l&#x27;univers. D&#x27;après la formule des probabilités totales :</p>
+<div class="formule">\[\mathbb{P}(R_2)=\mathbb{P}(R_1)\times\mathbb{P}_{R_1}(R_2)+\mathbb{P}\big(\overline{R_1}\big)\times\mathbb{P}_{\overline{R_1}}(R_2) =\frac25\times\frac14+\frac35\times\frac12=\frac{1}{10}+\frac{3}{10}=\frac{4}{10}=\frac25.\]</div>
+<p>Le second jeton a donc autant de chances d&#x27;être rouge que le premier.</p></section>
+
+<section class="encadre exemple" id="ex:depistage"><h3>Exemple 4 : un test de dépistage : retourner le conditionnement</h3><p>Une maladie touche \(2\) % d&#x27;une population. Un test est positif chez \(95\) % des malades, mais aussi chez \(3\) % des personnes non malades. On choisit une personne au hasard ; on note \(M\) : « elle est malade » et \(T\) : « son test est positif ».</p>
+<ol><li><p>Calculer \(\mathbb{P}(T)\).</p></li><li><p>Le test d&#x27;une personne est positif. Quelle est la probabilité qu&#x27;elle soit malade ?</p></li></ol>
+<figure class="graphique" style="--largeur-figure:145"><img src="figures/cours-05.svg" alt="Arbre du test de dépistage"></figure></section>
+
+<section class="encadre redaction"><h3>Rédaction</h3><p><strong>1.</strong>  D&#x27;après l&#x27;énoncé, \(\mathbb{P}(M)=0{,}02\), \(\mathbb{P}_M(T)=0{,}95\) et \(\mathbb{P}_{\overline{M}}(T)=0{,}03\) ; on complète l&#x27;arbre avec la règle des nœuds. \(M\) et \(\overline{M}\) forment une partition de l&#x27;univers ; d&#x27;après la formule des probabilités totales :</p>
+<div class="formule">\[\mathbb{P}(T)=0{,}02\times0{,}95+0{,}98\times0{,}03=0{,}019+0{,}0294=0{,}0484.\]</div>
+<p><strong>2.</strong>  On cherche \(\mathbb{P}_T(M)\) (on <strong>sait</strong> que le test est positif) :</p>
+<div class="formule">\[\mathbb{P}_T(M)=\frac{\mathbb{P}(M\cap T)}{\mathbb{P}(T)}=\frac{0{,}019}{0{,}0484}\approx0{,}39.\]</div>
+<p>Moins de \(40\) % des personnes testées positives sont malades, alors que \(\mathbb{P}_M(T)=0{,}95\) !</p></section>
+
+<section class="encadre attention"><h3>Attention : ne pas confondre \(\mathbb{P}_M(T)\) et \(\mathbb{P}_T(M)\) !</h3><p>Dans l&#x27;exemple <a href="#ex:depistage">4</a>, \(\mathbb{P}_M(T)=0{,}95\) mais \(\mathbb{P}_T(M)\approx0{,}39\). Lire « \(95\) % de chances d&#x27;être malade quand le test est positif » est une erreur grave : la maladie est rare, et la plupart des tests positifs viennent des \(98\) % de personnes non malades.</p></section>
+
+
+<section class="entrainement-cours" id="entrainement-totales" aria-labelledby="entrainement-totales-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-totales-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les probabilités sur les branches issues d’un même nœud ont pour somme \(1\).</legend>
+      <label><input type="radio" name="entrainement-totales-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-totales-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les issues proposées à cet embranchement couvrent tous les cas possibles.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Pour trouver la probabilité d’un chemin, on additionne les probabilités écrites sur ses branches.</legend>
+      <label><input type="radio" name="entrainement-totales-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-totales-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut multiplier les probabilités le long du chemin.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Si \(\mathbb P_A(B)=0{,}3\), que vaut \(\mathbb P_A(\overline B)\) ?</legend>
+      <label><input type="radio" name="entrainement-totales-3" value="0" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-totales-3" value="1" required> <span>\(0{,}7\)</span></label>
+      <label><input type="radio" name="entrainement-totales-3" value="2" required> <span>\(0{,}3\)</span></label>
+      <label><input type="radio" name="entrainement-totales-3" value="3" required> <span>\(1\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(1-0{,}3\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Un événement et son contraire forment une partition de l’univers.</legend>
+      <label><input type="radio" name="entrainement-totales-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-totales-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ils sont disjoints et couvrent toutes les issues.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Si \(\mathbb P(A\cap B)=0{,}12\) et \(\mathbb P(\overline A\cap B)=0{,}18\), combien vaut \(\mathbb P(B)\) ?</legend>
+      <label><input type="radio" name="entrainement-totales-5" value="0" required> <span>\(0{,}06\)</span></label>
+      <label><input type="radio" name="entrainement-totales-5" value="1" required> <span>\(0{,}12\)</span></label>
+      <label><input type="radio" name="entrainement-totales-5" value="2" required> <span>\(0{,}18\)</span></label>
+      <label><input type="radio" name="entrainement-totales-5" value="3" required> <span>\(0{,}30\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux chemins qui mènent à \(B\) sont distincts et leurs probabilités s’ajoutent.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-3 independance" id="independance"><h2><span>3</span> Indépendance de deux évènements</h2>
+
+<section class="encadre definition" id="def:independance"><h3>Définition 8 <span>(évènements indépendants)</span></h3><p>Les évènements \(A\) et \(B\) sont <strong>indépendants</strong> si \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}(B)\).</p></section>
+
+<section class="encadre proposition" id="prop:independance"><h3>Proposition 9 <span>(indépendance et probabilité conditionnelle)</span></h3><p>Si \(\mathbb{P}(A)\neq0\) :   \(A\) et \(B\) sont indépendants   si et seulement si   \(\mathbb{P}_A(B)=\mathbb{P}(B)\).<br>
+ Savoir que \(A\) est réalisé ne change pas la probabilité de \(B\).</p></section>
+
+<section class="encadre preuvep"><h3>Preuve</h3><p>Comme \(\mathbb{P}(A)\neq0\), on peut diviser par \(\mathbb{P}(A)\) et multiplier par \(\mathbb{P}(A)\) : \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}(B)\) équivaut à \(\dfrac{\mathbb{P}(A\cap B)}{\mathbb{P}(A)}=\mathbb{P}(B)\), c&#x27;est-à-dire à \(\mathbb{P}_A(B)=\mathbb{P}(B)\).</p></section>
+
+<section class="encadre exemple" id="ex:independance"><h3>Exemple 5 : justifier l&#x27;indépendance</h3><p>On lance un dé équilibré. On note \(D\) : « le nombre est pair » et \(T\) : « le nombre est un multiple de \(3\) ».</p>
+<ul><li><p><strong>Dé à six faces.</strong> \(D=\{2\pv 4\pv 6\}\), \(T=\{3\pv 6\}\) et \(D\cap T=\{6\}\). Donc \(\mathbb{P}(D)=\dfrac12\), \(\mathbb{P}(T)=\dfrac26=\dfrac13\) et \(\mathbb{P}(D\cap T)=\dfrac16\). Comme \(\mathbb{P}(D)\times\mathbb{P}(T)=\dfrac12\times\dfrac13=\dfrac16=\mathbb{P}(D\cap T)\), les évènements \(D\) et \(T\) sont <strong>indépendants</strong>.</p></li><li><p><strong>Dé à quatre faces.</strong> \(D=\{2\pv 4\}\), \(T=\{3\}\) et \(D\cap T=\varnothing\). Donc \(\mathbb{P}(D\cap T)=0\), alors que \(\mathbb{P}(D)\times\mathbb{P}(T)=\dfrac12\times\dfrac14=\dfrac18\) : \(D\) et \(T\) ne sont <strong>pas indépendants</strong>.</p></li></ul></section>
+
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3><p>Dans l&#x27;exemple <a href="#ex:tableau">1</a>, \(\mathbb{P}_M(D)=0{,}625\) alors que \(\mathbb{P}(D)=\dfrac{220}{400}=0{,}55\) : d&#x27;après la proposition <a href="#prop:independance">9</a>, \(M\) et \(D\) ne sont pas indépendants. La demi-pension est plus fréquente parmi les élèves de spécialité maths que dans l&#x27;ensemble des élèves de 1re.</p></section>
+
+<section class="encadre attention"><h3>Attention : indépendants n&#x27;est pas disjoints !</h3><p>Deux évènements disjoints de probabilités non nulles ne sont <strong>jamais</strong> indépendants : \(\mathbb{P}(A\cap B)=0\) alors que \(\mathbb{P}(A)\times\mathbb{P}(B)\neq0\) (dé à quatre faces de l&#x27;exemple <a href="#ex:independance">5</a>). L&#x27;indépendance se vérifie par un <strong>calcul</strong>, pas sur un dessin.</p></section>
+
+<section class="encadre methode" id="methode-3"><h3>Méthode : estimer \(\pi\) par la méthode de Monte-Carlo en Python</h3><pre><code>from random import random
+<p>def monte_carlo(n):
+    compteur = 0
+    for k in range(n):
+        x = random()
+        y = random()
+        if x**2 + y**2 &lt;= 1:
+            compteur = compteur + 1
+    return 4 * compteur / n</p>
+<p>print(monte_carlo(100000))</code></pre></p>
+<p>Sur la figure <a href="#fig:montecarlo">2</a>, \(79\) points sur \(100\) sont dans le quart de disque : on obtient \(4\times0{,}79=3{,}16\). Avec \(n=100\,000\), on trouve en général une valeur entre \(3{,}13\) et \(3{,}15\). Plus \(n\) est grand, meilleure est l&#x27;estimation, mais elle reste une valeur approchée qui change à chaque exécution.</p>
+<p><code>random()</code> renvoie un nombre au hasard entre \(0\) et \(1\). Deux tirages successifs \(x\) et \(y\) donnent un point au hasard dans le carré de côté \(1\). Il tombe dans le quart de disque (\(x^2+y^2\leqslant1\)) avec une probabilité égale au rapport des aires, \(\dfrac{\pi}{4}\). Sur \(n\) points, la fréquence \(\dfrac{\texttt{compteur}}{n}\) est proche de \(\dfrac{\pi}{4}\) : on renvoie \(4\times\) la fréquence.</p>
+<figure class="graphique" style="--largeur-figure:92"><img src="figures/cours-06.svg" alt="Cent points dans un carré, dont 79 dans le quart de disque"></figure>
+<p><br></p>
+<p id="fig:montecarlo" class="centre legende">Figure 2&nbsp;: \(100\) points au hasard.</p></section>
+
+
+<section class="entrainement-cours" id="entrainement-independance" aria-labelledby="entrainement-independance-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-independance-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(A\) et \(B\) sont indépendants si \(\mathbb P(A\cap B)=\mathbb P(A)\mathbb P(B)\).</legend>
+      <label><input type="radio" name="entrainement-independance-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-independance-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est la relation qui définit l’indépendance.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Deux événements incompatibles de probabilités positives sont indépendants.</legend>
+      <label><input type="radio" name="entrainement-independance-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-independance-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Leur intersection vaut zéro, mais le produit de leurs probabilités est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Si \(A\) et \(B\) sont indépendants, avec \(\mathbb P(A)=0{,}5\) et \(\mathbb P(B)=0{,}2\), combien vaut \(\mathbb P(A\cap B)\) ?</legend>
+      <label><input type="radio" name="entrainement-independance-3" value="0" required> <span>\(0{,}1\)</span></label>
+      <label><input type="radio" name="entrainement-independance-3" value="1" required> <span>\(0{,}7\)</span></label>
+      <label><input type="radio" name="entrainement-independance-3" value="2" required> <span>\(0{,}3\)</span></label>
+      <label><input type="radio" name="entrainement-independance-3" value="3" required> <span>\(0{,}2\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On multiplie les probabilités.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si \(\mathbb P(A)&gt;0\) et \(\mathbb P_A(B)=\mathbb P(B)\), alors \(A\) et \(B\) sont indépendants.</legend>
+      <label><input type="radio" name="entrainement-independance-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-independance-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le conditionnement par \(A\) ne change pas la probabilité de \(B\).</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. On a \(\mathbb P(A)=0{,}5\), \(\mathbb P(B)=0{,}4\) et \(\mathbb P(A\cap B)=0{,}3\). Quelle conclusion tirer ?</legend>
+      <label><input type="radio" name="entrainement-independance-5" value="0" required> <span>Ils sont incompatibles.</span></label>
+      <label><input type="radio" name="entrainement-independance-5" value="1" required> <span>\(A\) et \(B\) sont contraires.</span></label>
+      <label><input type="radio" name="entrainement-independance-5" value="2" required> <span>Ils ne sont pas indépendants.</span></label>
+      <label><input type="radio" name="entrainement-independance-5" value="3" required> <span>Ils sont indépendants.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le produit vaut \(0{,}2\), différent de \(0{,}3\) ; l’intersection est non vide.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
+</section>
+<section class="partie partie-4 memo" id="memo"><h2><span>4</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre"><h3>À retenir</h3><ul class="memo-retenir"><li><p>\(\mathbb{P}_A(B)=\dfrac{\mathbb{P}(A\cap B)}{\mathbb{P}(A)}\), avec \(\mathbb{P}(A)\neq0\).</p></li><li><p>Tableau : \(\mathbb{P}_A(B)=\dfrac{\Card(A\cap B)}{\Card(A)}\) (on divise par l&#x27;effectif de \(A\)).</p></li><li><p>\(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}_A(B)\).</p></li><li><p>Arbre : somme \(1\) à chaque nœud ; chemin = produit des branches.</p></li><li><p>Probabilités totales : \(\mathbb{P}(B)=\mathbb{P}(A)\,\mathbb{P}_A(B)+\mathbb{P}\big(\overline{A}\big)\,\mathbb{P}_{\overline{A}}(B)\) ; on additionne les chemins qui mènent à \(B\).</p></li><li><p>Indépendance : \(\mathbb{P}(A\cap B)=\mathbb{P}(A)\times\mathbb{P}(B)\), ou \(\mathbb{P}_A(B)=\mathbb{P}(B)\).</p></li></ul></section>
+<section class="encadre"><h3>Erreurs à éviter</h3><ul class="memo-erreurs"><li><p><strong>Confondre \(\mathbb{P}_A(B)\) et \(\mathbb{P}_B(A)\)</strong> : la condition est en indice.</p></li><li><p><strong>Confondre \(\mathbb{P}(A\cap B)\) et \(\mathbb{P}_A(B)\)</strong> : « et » ou « parmi » ?</p></li><li><p><strong>Mettre \(\mathbb{P}(B)\) sur une branche du second niveau</strong> au lieu de \(\mathbb{P}_A(B)\).</p></li><li><p><strong>Oublier un chemin</strong> dans la formule des probabilités totales.</p></li><li><p><strong>Confondre indépendants et disjoints</strong>.</p></li><li><p><strong>Multiplier \(\mathbb{P}(A)\times\mathbb{P}(B)\)</strong> sans indépendance (tirages sans remise).</p></li></ul></section>
+</div>
+
+</section>
+<footer class="credits"><span>Luc Pierrejean</span><span>Lycée Sainte-Anne, Strasbourg</span><a href="../">Dossier de première</a></footer>
+</div>
+</div>
+</main>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut de page" hidden><span aria-hidden="true">↑</span></a>
+</body>
+</html>

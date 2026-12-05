@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Fonctions de référence (partie 2)</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Fonctions de référence (partie 2)</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2013%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%202%29%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def-inverse"><section class="encadre definition" id="def-inverse"><h3>Définition 1 <span>(fonction inverse)</span></h3>
+<p>La <strong>fonction inverse</strong> est la fonction définie sur \(\R^*=\Intoo{-\infty}{0}\cup\Intoo{0}{+\infty}\) par
+<div class="formule">\[x\longmapsto \frac1x.\]</div>
+Sa courbe représentative dans un repère orthonormé s'appelle une <strong>hyperbole</strong> ; on la note \(\Hy\).</p>
+</section></template>
+<template data-extrait="ex-ineqinverse"><section class="encadre exemple" id="ex-ineqinverse"><h3>Exemple 1<span> : inéquations avec un inverse</span></h3>
+<p>Résoudre dans \(\R^*\) :  <strong>a.</strong> \(\dfrac1x&gt;1\)  <strong>b.</strong> \(\dfrac1x\geqslant-2\).</p>
+</section></template>
+<template data-extrait="def-cube"><section class="encadre definition" id="def-cube"><h3>Définition 3 <span>(fonction cube)</span></h3>
+<p>La <strong>fonction cube</strong> est la fonction définie sur \(\R\) par
+<div class="formule">\[x\longmapsto x^3.\]</div>
+On note \(\Cu\) sa courbe représentative.</p>
+</section></template>
+<template data-extrait="ex-cube"><section class="encadre exemple" id="ex-cube"><h3>Exemple 2<span> : équation et inéquations avec un cube</span></h3>
+<p>Résoudre dans \(\R\) :  <strong>a.</strong> \(x^3=-8\)  <strong>b.</strong> \(x^3&gt;27\)  <strong>c.</strong> \(2x^3+1\leqslant17\).</p>
+</section></template>
+<template data-extrait="prop-signe"><section class="encadre proposition" id="prop-signe"><h3>Proposition 5 <span>(signe du cube et de l'inverse)</span></h3>
+<p>Pour tout réel \(x\), \(x^3\) a le <strong>même signe</strong> que \(x\) ; pour tout réel \(x\) non nul, \(\dfrac1x\) a le <strong>même
+signe</strong> que \(x\) :</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-08.svg" alt="Tableau de signes du cube" width="201" height="48" style="--largeur-figure:201" loading="lazy"></figure>
+<figure class="graphique"><img src="figures/cours-09.svg" alt="Tableau de signes de l’inverse" width="200" height="58" style="--largeur-figure:200" loading="lazy"></figure>
+</div>
+</section></template>
+<template data-extrait="ex-signe"><section class="encadre exemple" id="ex-signe"><h3>Exemple 3<span> : étudier un signe</span></h3>
+<p>Étudier le signe de :  <strong>a.</strong> \(f(x)=x^3(2x+5)\) sur \(\R\) ;  <strong>b.</strong> \(g(x)=\dfrac{2-x}{x}\) sur \(\R^*\).</p>
+</section></template>
+<template data-extrait="th-inverse"><section class="encadre theoreme" id="th-inverse"><h3>Théorème 6 <span>(variations de la fonction inverse)</span></h3>
+<p>La fonction inverse est <strong>strictement décroissante</strong> sur \(\Intoo{-\infty}{0}\) et <strong>strictement
+décroissante</strong> sur \(\Intoo{0}{+\infty}\).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-12.svg" alt="Tableau de variations de la fonction inverse" width="205" height="75" style="--largeur-figure:205" loading="lazy"></figure>
+</div>
+</section></template>
+<template data-extrait="methode-3"><section class="encadre methode" id="methode-3"><h3>Méthode<span> : comparer des inverses, encadrer un inverse</span></h3>
+<ul>
+<li>
+<p>Pour comparer \(\dfrac1a\) et \(\dfrac1b\) sans calculatrice, on vérifie que \(a\) et \(b\) sont <strong>de même
+        signe</strong>, puis on renverse l'ordre.</p>
+</li>
+<li>
+<p>Pour encadrer \(\dfrac1x\) quand \(x\) est dans un intervalle qui ne contient pas \(0\), on inverse les bornes et on
+        renverse l'ordre.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex-variations"><section class="encadre exemple" id="ex-variations"><h3>Exemple 6<span> : variations de \(f:x\longmapsto 2+\dfrac3{x-1}\)</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\Intoo{1}{+\infty}\) par
+<div class="formule">\[f(x)=2+\frac3{x-1}.\]</div>
+Étudier les variations de \(f\) sur \(\Intoo{1}{+\infty}\).</p>
+</section></template>
+</body></html>

@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Luc Pierrejean">
+<title>Chapitre 3 · Dérivation (partie 1) · Fiche d’exercices</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="derivation.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Cf": "\\mathscr{C}_f", "Tg": "\\mathscr T", "Pb": "\\mathbb P", "R": "\\mathbb R", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2], "vecteur": ["\\overrightarrow{#1}", 1], "wideparen": ["\\overset{\\frown}{#1}", 1]}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre"><div><p class="niveau">Première spécialité mathématiques · Chapitre 3 · <strong>Fiche d’exercices</strong></p><h1>Dérivation (partie 1)</h1></div><img src="figures-exercice/figure-00.svg" alt="Courbe, tangente et sécante passant par A et M" width="162" height="77"></div>
+<nav class="actions" aria-label="Liens du chapitre">
+<a class="lien-cours" href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+<a href="exercices_derivation_1.pdf">PDF original</a>
+
+<button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
+</nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><span aria-hidden="true">☰</span> Sommaire</summary><ol><li class="fil"><a href="#partie-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li class="autonomie"><a href="#partie-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li class="plus-loin"><a href="#partie-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li class="reponses"><a href="#partie-4"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<!-- SECTION partie-1 -->
+<section class="partie fil" id="partie-1">
+<h2><span>1</span> Au fil du cours</h2>
+<article class="activite" id="activite-1">
+<h3><span class="numero">Activité 1</span> Vitesse instantanée</h3><p>Arthur vient d'obtenir son permis de conduire ; il s'intéresse au moyen de calculer la vitesse
+de sa voiture à tout instant de la phase de démarrage. Pour son modèle de voiture, la distance
+parcourue, en mètres, après \(t\) secondes est donnée par \(d(t)=1{,}265t^2\) pour tout
+\(t\in\Intff{0}{5}\). On donne ci-contre la représentation graphique de la fonction \(d\) ; \(A\) et
+\(B\) sont les points de la courbe d'abscisses respectives \(3\) et \(5\).</p>
+<figure class="graphique" style="--largeur-figure:163"><img src="figures-exercice/figure-01.svg" alt="Distance parcourue en fonction du temps, avec A et B" width="261" height="192">
+</figure>
+<ol><li><p>Calculer la vitesse moyenne de la voiture entre les instants \(t=3\) et \(t=5\). Comment
+  interpréter graphiquement cette vitesse ?</p>
+<p><em> Aide : la vitesse moyenne est égale au quotient de la distance parcourue par
+  le temps mis pour la parcourir.</em></p>
+</li><li>
+<ol type="a" class="items-lettres"><li><p>Pour tout \(h\in\Intof{0}{2}\), montrer que la vitesse moyenne \(V(h)\) entre les
+    instants \(t=3\) et \(t=3+h\) vaut :</p>
+<div class="math-display">\[V(h)=\frac{d(3+h)-d(3)}{h}=1{,}265h+7{,}59.\]</div></li><li><p>Recopier et compléter le tableau ci-dessous.</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><td>\(h\)</td><td>\(0{,}5\)</td><td>\(0{,}1\)</td><td>\(0{,}01\)</td><td>\(0{,}001\)</td><td>\(0{,}000\,1\)</td></tr><tr><td>\(V(h)\)</td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table></div></li><li><p>Quand \(h\) prend des valeurs de plus en plus proches de \(0\), de quelle valeur se
+    rapproche la vitesse moyenne \(V(h)\) ? Cette valeur s'appelle la <strong>vitesse
+    instantanée</strong> de la voiture à l'instant \(t=3\) ; on l'appelle aussi le <strong>nombre
+    dérivé</strong> de la fonction \(d\) en \(3\).</p>
+<p>Quelle est la vitesse instantanée, en km\(\cdot\)h\(^{-1}\), du véhicule après \(3\) secondes ?</p>
+</li>
+</ol></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:taux" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Taux de variation, nombre dérivé (déf.&nbsp;1 et déf.&nbsp;2)</span></div>
+</aside>
+<article class="exercice" id="exercice-1">
+<h3><span class="numero">Exercice 1</span> QCM</h3><p>Pour chaque question, plusieurs réponses peuvent être correctes.</p>
+<ol><li><p>La fonction \(f\) est définie sur \(\R\) par \(f(x)=-2x+1\). Pour \(h\neq0\), le taux de
+  variation de \(f\) entre \(1\) et \(1+h\) vaut :<br>
+  <strong>a)</strong>&nbsp;\(-2\)  <strong>b)</strong>&nbsp;\(\dfrac{-2h-2}{h}\)  <strong>c)</strong>&nbsp;\(\dfrac{-2h}{h}\)
+  <strong>d)</strong>&nbsp;\(-2h-1\)</p>
+</li><li><p>La fonction \(f\) est définie sur \(\R\) par \(f(x)=x^2\). Pour \(h\neq0\), le taux de
+  variation de \(f\) entre \(1\) et \(1+h\) vaut :<br>
+  <strong>a)</strong>&nbsp;\(2\)  <strong>b)</strong>&nbsp;\(2+h\)  <strong>c)</strong>&nbsp;\(\dfrac{2h+h^2}{h}\)
+  <strong>d)</strong>&nbsp;\(2+h^2\)</p>
+</li><li><p>Lorsque \(h\) tend vers \(0\), le nombre \(t(h)=\dfrac{h^2-3h}{h}\) tend vers :<br>
+  <strong>a)</strong>&nbsp;\(-2\)  <strong>b)</strong>&nbsp;\(-3\)  <strong>c)</strong>&nbsp;\(0\)
+  <strong>d)</strong>&nbsp;il ne tend vers aucun nombre.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2">
+<h3><span class="numero">Exercice 2</span> </h3><p>Dans chaque cas, déterminer si la fonction est dérivable en \(a\) et, si oui, donner la valeur
+du nombre dérivé en \(a\).</p>
+<ol><li><p>\(f : x\mapsto -2x+3\) en \(a=2\) ;</p>
+</li><li><p>\(g : x\mapsto 2x-5\) en \(a=-1\) ;</p>
+</li><li><p>\(k : x\mapsto 2x^2-3\) en \(a=2\) ;</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris le taux de variation entre \(2\) et \(2+h\) pour la fonction \(k\). Calcule séparément \(k(2+h)\) et \(k(2)\).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Développe \((2+h)^2\) et regroupe le numérateur pour faire apparaître un facteur \(h\).</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Simplifie pour \(h\ne0\), puis cherche la limite de l’expression simplifiée quand \(h\) tend vers zéro.</p></div></details></div></details></div></details></div></li><li><p>\(\ell : x\mapsto 2x^2+5x-2\) en \(a=2\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-3">
+<h3><span class="numero">Exercice 3</span> </h3><p>Même consigne qu'à l'exercice précédent.</p>
+<ol><li><p>\(f : x\mapsto \sqrt{x-5}\) en \(a=5\) (pour \(h&gt;0\)) ;</p>
+</li><li><p>\(g : x\mapsto 3x^2+2x-1\) en \(a=0\) ;</p>
+</li><li><p>\(k : x\mapsto \dfrac1x\) en \(a=2\) ;</p>
+</li><li><p>\(\ell : x\mapsto \dfrac{1}{x-1}\) en \(a=0\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-4">
+<h3><span class="numero">Exercice 4</span> </h3><p>Dans chaque cas, déterminer si la fonction est dérivable en \(a\) et, si oui, donner la valeur
+du nombre dérivé en \(a\).</p>
+<ol type="a" class="items-lettres"><li><p>\(x\mapsto -3x+1\), en \(a=1\)</p>
+</li><li><p>\(x\mapsto 3x^2-4\), en \(a=2\)</p>
+</li><li><p>\(x\mapsto x^2+7x-3\), en \(a=3\)</p>
+</li><li><p>\(x\mapsto \sqrt{x-2}\), en \(a=2\)</p>
+</li><li><p>\(x\mapsto -2x^2+3x-1\), en \(a=0\)</p>
+</li><li><p>\(x\mapsto 2x^2-5\), en \(a=0\)</p>
+</li><li><p>\(x\mapsto (x-3)^2\), en \(a=3\)</p>
+</li><li><p>\(x\mapsto \dfrac{x}{x+1}\), en \(a=0\)</p>
+</li>
+</ol>
+</article>
+<article class="activite" id="activite-2">
+<h3><span class="numero">Activité 2</span> Des sécantes à la tangente</h3><p>On considère la fonction carré \(f : x\mapsto x^2\), sa courbe \(\Cf\) (une parabole) et le point
+\(A(1\pv1)\) de \(\Cf\). Pour un nombre réel \(h\) non nul, on note \(M\) le point de \(\Cf\) d'abscisse
+\(1+h\). La droite \((AM)\) est une <strong>sécante</strong> à la courbe \(\Cf\).</p>
+<ol><li><p>Sur la figure, on a tracé la sécante \((AM)\) pour \(h=1\). Placer le point \(M\) et tracer
+  la sécante \((AM)\) pour \(h=0{,}5\), puis pour \(h=-1\).</p>
+</li><li><p>Calculer la pente de la droite \((AM)\) pour \(h=1\), \(h=0{,}5\), \(h=-1\) et \(h=-0{,}5\).</p>
+</li><li><p>Montrer que, pour tout \(h\neq0\), la pente de \((AM)\) est égale à \(2+h\).</p>
+</li>
+</ol>
+<figure class="graphique" style="--largeur-figure:154"><img src="figures-exercice/figure-02.svg" alt="Parabole et sécante passant par A et M" width="246" height="264">
+</figure>
+<ol start="4"><li><p>Quand \(h\) prend des valeurs de plus en plus proches de \(0\), le point \(M\) se rapproche
+  du point \(A\). Vers quel nombre la pente de \((AM)\) se rapproche-t-elle ?</p>
+</li><li><p>On note \(\Tg\) la droite qui passe par \(A\) et dont la pente est le nombre trouvé à la
+  question&nbsp;4. Déterminer son équation réduite, puis la tracer sur la figure. Que
+  remarque-t-on ?</p>
+<p>La droite \(\Tg\), «&nbsp;limite des sécantes \((AM)\) &nbsp;» quand \(M\) se rapproche de \(A\), s'appelle
+  la <strong>tangente</strong> à la courbe \(\Cf\) au point \(A\).</p>
+</li><li><p><strong>Un coup de loupe.</strong> On compare, pour \(h\) proche de \(0\), l'ordonnée \(f(1+h)\) du
+  point \(M\) et l'ordonnée du point de \(\Tg\) de même abscisse \(1+h\).</p>
+<ol type="a" class="items-lettres"><li><p>Montrer que leur différence est égale à \(h^2\).</p>
+</li><li><p>Calculer cette différence pour \(h=0{,}1\), puis pour \(h=0{,}01\). Pourquoi dit-on
+    qu'au voisinage de \(A\), la courbe et sa tangente se confondent presque ?</p>
+</li>
+</ol></li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:tangente" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Tangente à une courbe (déf.&nbsp;3 et prop.&nbsp;4)</span></div>
+</aside>
+<article class="exercice" id="exercice-5">
+<h3><span class="numero">Exercice 5</span> QCM</h3><p>Plusieurs réponses peuvent être correctes. La tangente à la parabole d'équation \(y=x^2\) au
+point d'abscisse \(-2\) a pour pente :</p>
+<p><strong>a)</strong>&nbsp;\(4\)  <strong>b)</strong>&nbsp;\(f&#x27;(-2)\), où \(f\) est la fonction carré
+<strong>c)</strong>&nbsp;\(-2\)  <strong>d)</strong>&nbsp;\(-4\)</p>
+</article>
+<article class="exercice" id="exercice-6">
+<h3><span class="numero">Exercice 6</span> </h3><p>On a tracé ci-dessous la courbe représentative \(\Cf\) d'une fonction \(f\) définie sur \(\R\), ainsi
+que les tangentes à \(\Cf\) aux points \(A\), \(B\), \(C\) et \(D\).</p>
+<figure class="graphique" style="--largeur-figure:204"><img src="figures-exercice/figure-03.svg" alt="Courbe et quatre tangentes aux points A, B, C et D" width="326" height="298">
+</figure>
+<ol><li><p>Déterminer graphiquement \(f&#x27;(-5)\), \(f&#x27;(-3)\), \(f&#x27;(0)\) et \(f&#x27;(3)\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour chaque abscisse, repère la tangente au point correspondant. Le nombre dérivé est sa pente.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Choisis deux points lisibles sur cette droite. Calcule la variation d’ordonnée divisée par la variation d’abscisse. Si la droite est horizontale, que vaut la variation d’ordonnée ?</p></div></details></div></details></div></li><li><p>Déterminer une équation de chacune des tangentes tracées.</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour le point de contact \((a;f(a))\), réutilise la pente lue à la question 1 dans \(y=f(a)+f\prime(a)(x-a)\).</p></div></details></div></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7">
+<h3><span class="numero">Exercice 7</span> </h3><p>On a tracé ci-dessous la courbe représentative \(\Cf\) d'une fonction \(f\) définie sur \(\R\), ainsi
+que les tangentes à \(\Cf\) aux points \(M\), \(N\) et \(P\). Déterminer graphiquement \(f&#x27;(-3)\),
+\(f&#x27;(-1)\) et \(f&#x27;(2)\), ainsi qu'une équation de chacune des tangentes tracées.</p>
+<figure class="graphique" style="--largeur-figure:178"><img src="figures-exercice/figure-04.svg" alt="Courbe et trois tangentes aux points M, N et P" width="285" height="277">
+</figure>
+</article>
+<article class="exercice" id="exercice-8">
+<h3><span class="numero">Exercice 8</span> Construction commentée</h3><p>\(f\) est une fonction définie et dérivable sur \(\R\). On donne ci-dessous un tableau de valeurs
+avec les valeurs de \(f(a)\) et de \(f&#x27;(a)\) pour quatre valeurs du nombre réel \(a\).</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><td>\(a\)</td><td>\(-4\)</td><td>\(-2\)</td><td>\(0\)</td><td>\(2\)</td></tr><tr><td>\(f(a)\)</td><td>\(2\)</td><td>\(-1\)</td><td>\(3{,}5\)</td><td>\(5\)</td></tr><tr><td>\(f&#x27;(a)\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(0{,}5\)</td></tr></tbody>
+</table></div><p>Dans un repère :</p>
+<ol><li><p>placer les points de la courbe représentative \(\Cf\) ainsi connus ;</p>
+</li><li><p>tracer les tangentes à \(\Cf\) en ces points ;</p>
+</li><li><p>tracer une allure possible de la courbe \(\Cf\).</p>
+</li>
+</ol><p>Expliquer chaque étape de la construction en s'appuyant sur le cours.</p>
+</article>
+<article class="exercice" id="exercice-9">
+<h3><span class="numero">Exercice 9</span> QCM de révision</h3><p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol><li><p>Le coefficient directeur de la droite \((AB)\), avec \(A(1\pv2)\) et \(B(3\pv8)\), est :<br>
+  <strong>a)</strong>&nbsp;\(3\)  <strong>b)</strong>&nbsp;\(\frac13\)  <strong>c)</strong>&nbsp;\(\frac62\)</p>
+</li><li><p>La droite d'équation \(y=-2x+5\) :<br>
+  <strong>a)</strong>&nbsp;passe par le point \((0\pv5)\)  <strong>b)</strong>&nbsp;a pour coefficient directeur \(5\)<br>
+  <strong>c)</strong>&nbsp;est parallèle à la droite d'équation \(y=-2x\)</p>
+</li><li><p>\((x+h)^2-x^2\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(h^2\)  <strong>b)</strong>&nbsp;\(2xh+h^2\)  <strong>c)</strong>&nbsp;\(h(2x+h)\)</p>
+</li><li><p>La forme canonique de \(x^2-4x+1\) est :<br>
+  <strong>a)</strong>&nbsp;\((x-2)^2-3\)  <strong>b)</strong>&nbsp;\((x-2)^2+1\)  <strong>c)</strong>&nbsp;\((x+2)^2-3\)</p>
+</li><li><p>Le discriminant de \(2x^2-3x-2\) est :<br>
+  <strong>a)</strong>&nbsp;\(25\)  <strong>b)</strong>&nbsp;\(-7\)  <strong>c)</strong>&nbsp;\(7\)</p>
+</li><li><p>L'équation \(x^2+x+1=0\) :<br>
+  <strong>a)</strong>&nbsp;n'a pas de solution réelle  <strong>b)</strong>&nbsp;a deux solutions
+  <strong>c)</strong>&nbsp;a \(-1\) pour solution</p>
+</li><li><p>\(\Pb(A)=0{,}4\) et \(\Pb_A(B)=0{,}5\). Alors \(\Pb(A\cap B)\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(0{,}2\)  <strong>b)</strong>&nbsp;\(0{,}9\)  <strong>c)</strong>&nbsp;\(0{,}5\times0{,}4\)</p>
+</li><li><p>\(A\) et \(B\) sont indépendants, \(\Pb(A)=0{,}3\) et \(\Pb(B)=0{,}5\). Alors \(\Pb(A\cap B)\)
+  vaut :<br>
+  <strong>a)</strong>&nbsp;\(0{,}15\)  <strong>b)</strong>&nbsp;\(0{,}8\)  <strong>c)</strong>&nbsp;\(0{,}2\)</p>
+</li><li><p>Le taux de variation de la fonction carré entre \(1\) et \(3\) est :<br>
+  <strong>a)</strong>&nbsp;\(4\)  <strong>b)</strong>&nbsp;\(8\)  <strong>c)</strong>&nbsp;\(2\)</p>
+</li><li><p>Une équation de la droite de coefficient directeur \(2\) passant par \(A(1\pv3)\) est :<br>
+  <strong>a)</strong>&nbsp;\(y=2x+1\)  <strong>b)</strong>&nbsp;\(y=2(x-1)+3\)  <strong>c)</strong>&nbsp;\(y=2x+3\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10">
+<h3><span class="numero">Exercice 10</span> QCM</h3><p>Une équation de la tangente à la parabole d'équation \(y=x^2\) au point d'abscisse \(a\)
+(\(a\in\R\)) est :</p>
+<p><strong>a)</strong>&nbsp;\(y=-a^2+2ax\)  <strong>b)</strong>&nbsp;\(y=a^2+2ax\)<br>
+<strong>c)</strong>&nbsp;\(y=-a^2+2a(x-a)\)  <strong>d)</strong>&nbsp;\(y=2a+a^2(x-a)\)</p>
+</article>
+<article class="exercice" id="exercice-11">
+<h3><span class="numero">Exercice 11</span> </h3><p>On a tracé ci-contre la parabole \(\mathscr{P}\) représentant la fonction \(f\) définie sur \(\R\)
+par \(f(x)=2x^2+4x-3\), ainsi que la tangente \(\Tg\) à \(\mathscr{P}\) au point \(A\) d'abscisse
+\(-1\).</p>
+<figure class="graphique" style="--largeur-figure:97"><img src="figures-exercice/figure-05.svg" alt="Parabole et tangente horizontale en A" width="155" height="181">
+</figure>
+<ol><li><p>Par lecture graphique, déterminer \(f&#x27;(-1)\).</p>
+</li><li><p>Justifier que la parabole \(\mathscr{P}\) admet une tangente au point d'abscisse \(-2\).
+  Donner une équation de cette droite.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12">
+<h3><span class="numero">Exercice 12</span> En moins de 30 secondes !</h3><p>Dans le repère ci-dessous, on a tracé la courbe représentative d'une fonction \(f\) définie sur
+\(\R\), ainsi que trois de ses tangentes aux points \(A\), \(B\) et \(C\).</p>
+<p>Déterminer les valeurs des nombres dérivés \(f&#x27;(0)\), \(f&#x27;(-2)\) et \(f&#x27;(1)\).</p>
+<figure class="graphique" style="--largeur-figure:180"><img src="figures-exercice/figure-06.svg" alt="Courbe et trois tangentes aux points A, B et C" width="288" height="352">
+</figure>
+</article>
+<article class="exercice" id="exercice-13">
+<h3><span class="numero">Exercice 13</span> </h3><p>On a tracé ci-contre la courbe représentative \(\mathscr{C}\) d'une fonction \(f\) définie sur \(\R\),
+ainsi que la tangente à \(\mathscr{C}\) au point d'abscisse \(1\), notée \(\Tg\).</p>
+<figure class="graphique" style="--largeur-figure:89"><img src="figures-exercice/figure-07.svg" alt="Courbe et tangente au point d’abscisse 1" width="142" height="144">
+</figure>
+<ol><li><p>Déterminer par lecture graphique une équation de la droite \(\Tg\). En déduire \(f&#x27;(1)\).</p>
+</li><li><p>Déterminer par lecture graphique les valeurs de \(a\) pour lesquelles \(f&#x27;(a)=0\).</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:approximation" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Approximation affine (déf.&nbsp;5)</span></div>
+</aside>
+<article class="exercice" id="exercice-14">
+<h3><span class="numero">Exercice 14</span> Deux approximations</h3><p><strong>Partie A. Le carré de \(1+h\).</strong></p>
+<ol><li><p>On note \(f\) la fonction carré. Rappeler \(f(1)\) et \(f&#x27;(1)\), puis écrire
+  l'approximation affine de \(f(1+h)\) pour \(h\) proche de \(0\).</p>
+</li><li><p>Développer \((1+h)^2\). Quel terme néglige-t-on dans l'approximation ?</p>
+</li><li><p>Sans calculatrice, donner une valeur approchée de \(1{,}02^2\), de \(0{,}99^2\) et de
+  \(1{,}05^2\). Comparer avec les valeurs exactes.</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour chaque carré demandé, écris la base sous la forme \(1+h\). Pour \(0{,}99\), le déplacement \(h\) est négatif.</p></div></details></div></li>
+</ol><p><strong>Partie B. La racine carrée de \(1+h\).</strong> On note \(g\) la fonction racine carrée.</p>
+<ol><li><p>Soit \(h\) un réel non nul tel que \(h&gt;-1\). Écrire le taux de variation de \(g\) entre \(1\)
+  et \(1+h\).</p>
+</li><li><p>En multipliant le numérateur et le dénominateur par la <strong>quantité conjuguée</strong>
+  \(\sqrt{1+h}+1\), montrer que ce taux est égal à \(\dfrac{1}{\sqrt{1+h}+1}\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie une différence de deux carrés dans le numérateur après multiplication par la quantité conjuguée. Que peux-tu alors simplifier ?</p></div></details></div></li><li><p>En déduire que \(g\) est dérivable en \(1\) et calculer \(g&#x27;(1)\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Dans le quotient simplifié de B.2, observe séparément le numérateur et le dénominateur quand \(h\) tend vers zéro.</p></div></details></div></li><li><p>Écrire l'approximation affine de \(\sqrt{1+h}\) pour \(h\) proche de \(0\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Applique \(g(1+h)\approx g(1)+g\prime(1)h\) en réutilisant le nombre dérivé obtenu en B.3.</p></div></details></div></li><li><p>En déduire, sans calculatrice, des valeurs approchées de \(\sqrt{1{,}02}\), \(\sqrt{0{,}98}\)
+  et \(\sqrt{1{,}1}\). Vérifier à la calculatrice. Laquelle est la moins bonne ? Pourquoi ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15">
+<h3><span class="numero">Exercice 15</span> La meilleure droite</h3><p>On reprend la fonction carré \(f\) et le point \(A(1\pv1)\) de sa courbe. Pour un nombre réel \(m\),
+on note \(d_m\) la droite passant par \(A\) de pente \(m\) : son équation est \(y=1+m(x-1)\).
+Au point d'abscisse \(1+h\), on appelle <strong>erreur</strong> commise en remplaçant la courbe par la
+droite \(d_m\) le nombre \(E_m(h)=f(1+h)-\big(1+mh\big)\).</p>
+<ol><li><p>Recopier et compléter le tableau (valeurs exactes).</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><td></td><td>\(E_1(h)\)</td><td>\(E_2(h)\)</td><td>\(E_3(h)\)</td></tr><tr><td>\(h=0{,}1\)</td><td></td><td></td><td></td></tr><tr><td>\(h=0{,}01\)</td><td></td><td></td><td></td></tr></tbody>
+</table></div></li><li><p>Montrer que, pour tout \(h\neq0\), \(\dfrac{E_m(h)}{h}=2-m+h\).</p>
+</li><li><p>Vers quoi tend \(\dfrac{E_m(h)}{h}\) quand \(h\) tend vers \(0\) ? Pour quelle valeur de \(m\)
+  l'erreur devient-elle négligeable devant \(h\) ?</p>
+</li><li><p>Quelle droite est donc la meilleure approximation de la courbe au voisinage de \(A\) ?</p>
+</li>
+</ol>
+</article>
+<article class="activite" id="activite-3">
+<h3><span class="numero">Activité 3</span> Du nombre dérivé à la fonction dérivée</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=x^2\).</p>
+<p><strong>1. Conjecturer.</strong></p>
+<ol type="a" class="items-lettres"><li><p>À l'aide d'un logiciel de géométrie dynamique : tracer la courbe représentative \(\Cf\)
+  de la fonction \(f\) ; créer un curseur \(a\) variant de \(-4\) à \(4\) avec un pas de \(1\) ;
+  construire la tangente \(\Tg\) à la courbe \(\Cf\) au point d'abscisse \(a\), puis faire afficher sa
+  pente.</p>
+</li><li><p>Recopier et compléter le tableau suivant à l'aide des données relevées avec le logiciel.</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><td>\(a\)</td><td>\(-4\)</td><td>\(-3\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(4\)</td></tr><tr><td>\(f&#x27;(a)\)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table></div></li><li><p>Conjecturer une expression de \(f&#x27;(a)\) en fonction de \(a\).</p>
+</li>
+</ol><p><strong>2. Démontrer.</strong></p>
+<ol type="a" class="items-lettres"><li><p>Pour tous \(a\in\R\) et \(h\neq0\), calculer le taux de variation de \(f\) entre \(a\) et \(a+h\).</p>
+</li><li><p>Justifier que la fonction \(f\) est dérivable en \(a\) et déterminer l'expression de
+  \(f&#x27;(a)\) en fonction de \(a\).</p>
+</li>
+</ol><p>La fonction \(a\mapsto f&#x27;(a)\) est appelée la <strong>fonction dérivée</strong> de \(f\).</p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:fonctionderivee" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Fonction dérivée, fonctions usuelles, somme (déf.&nbsp;6 à prop.&nbsp;16)</span></div>
+</aside>
+<article class="exercice" id="exercice-16">
+<h3><span class="numero">Exercice 16</span> </h3><p>Dans chaque cas, déterminer l'ensemble de dérivabilité de la fonction, puis calculer sa dérivée.</p>
+<ol type="a" class="items-lettres"><li><p>\(f : x\mapsto 6x^5\)</p>
+</li><li><p>\(g : x\mapsto -8x^2+4x-21\)</p>
+</li><li><p>\(h : x\mapsto 4x^3-\dfrac{x^2}3-7x+2\)</p>
+</li><li><p>\(k : x\mapsto -3x^2+8x-\dfrac{16}3\)</p>
+</li><li><p>\(\ell : x\mapsto \dfrac{-5x^2-x+7}5\)</p>
+</li><li><p>\(m : x\mapsto (x-3)^2\)</p>
+</li>
+</ol><p><em> Aide pour \(m\) : développer \((x-3)^2\).</em></p>
+</article>
+<article class="exercice" id="exercice-17">
+<h3><span class="numero">Exercice 17</span> </h3><p>Dans chaque cas, déterminer l'ensemble de dérivabilité de la fonction, puis calculer sa dérivée.</p>
+<ol type="a" class="items-lettres"><li><p>\(f : x\mapsto -6x^3\)</p>
+</li><li><p>\(g : x\mapsto -4x^2+8{,}2\)</p>
+</li><li><p>\(h : x\mapsto -3x^2+2x-18\)</p>
+</li><li><p>\(k : x\mapsto -2x^3+7x^2-\dfrac x3+12\)</p>
+</li><li><p>\(\ell : x\mapsto \dfrac{5x^2-2x+9}3\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18">
+<h3><span class="numero">Exercice 18</span> </h3><p>Associer à chacune des fonctions dérivables sur \(\R\) ci-dessous l'expression de sa fonction
+dérivée.</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><th><strong>Fonctions</strong></th></tr><tr><td>1.&nbsp;\(f : x\mapsto 2x^2+x-3\)</td></tr><tr><td>2.&nbsp;\(f : x\mapsto x^2+x+28\)</td></tr><tr><td>3.&nbsp;\(f : x\mapsto -x^2+28x-3\)</td></tr><tr><td>4.&nbsp;\(f : x\mapsto 4x+3\)</td></tr><tr><td>5.&nbsp;\(f : x\mapsto 14x^2+4x+1\)</td></tr></tbody>
+</table></div><div class="tableau tableau-trace">
+<table><tbody><tr><th><strong>Fonctions dérivées</strong></th></tr><tr><td>a.&nbsp;\(f&#x27; : x\mapsto 4\)</td></tr><tr><td>b.&nbsp;\(f&#x27; : x\mapsto -2x+28\)</td></tr><tr><td>c.&nbsp;\(f&#x27; : x\mapsto 28x+4\)</td></tr><tr><td>d.&nbsp;\(f&#x27; : x\mapsto 4x+1\)</td></tr><tr><td>e.&nbsp;\(f&#x27; : x\mapsto 2x+1\)</td></tr></tbody>
+</table></div>
+</article>
+<article class="exercice" id="exercice-19">
+<h3><span class="numero">Exercice 19</span> </h3><p>Dans chaque cas, déterminer l'ensemble de dérivabilité de la fonction, puis calculer sa dérivée.</p>
+<ol type="a" class="items-lettres"><li><p>\(f : x\mapsto x^5\)</p>
+</li><li><p>\(g : x\mapsto -4x+17{,}2\)</p>
+</li><li><p>\(h : x\mapsto -7\)</p>
+</li><li><p>\(k : x\mapsto 4x^2-3x+2\)</p>
+</li><li><p>\(p : x\mapsto 7{,}5x-18\)</p>
+</li><li><p>\(q : x\mapsto 3x^3-5x\)</p>
+</li><li><p>\(r : x\mapsto -9x-\dfrac1x\)</p>
+</li><li><p>\(s : x\mapsto -2\sqrt x-5\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20">
+<h3><span class="numero">Exercice 20</span> </h3><p>La fonction \(f\) est la fonction cube.</p>
+<ol><li><p>Déterminer une équation de la tangente \(\Tg\) à la courbe \(\Cf\) au point \(A\) d'abscisse
+  \(a=-3\).</p>
+</li><li><p>Existe-t-il une tangente à \(\Cf\) parallèle à la droite d'équation \(y=-3x+1\) ?
+  Justifier.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-21">
+<h3><span class="numero">Exercice 21</span> </h3><p>La fonction \(f\) est la fonction racine carrée.</p>
+<ol><li><p>Déterminer une équation de la tangente \(\Tg\) à la courbe \(\Cf\) au point \(A\) d'abscisse
+  \(a=4\).</p>
+</li><li><p>Existe-t-il une tangente à \(\Cf\) parallèle à la droite d'équation \(y=-2x\) ? Justifier.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22">
+<h3><span class="numero">Exercice 22</span> </h3><p>La fonction \(f\) est définie sur \(\R\) par \(f(x)=x^2-2x+5\).</p>
+<ol><li><p>Déterminer l'ensemble de dérivabilité de la fonction \(f\), puis calculer sa dérivée.</p>
+</li><li><p>Déterminer une équation de la tangente \(\Tg\) à la courbe \(\Cf\) au point \(A\)
+  d'abscisse \(2\).</p>
+</li><li><p>Étudier le signe de la différence \(f(x)-(2x+1)\).</p>
+</li><li><p>En déduire la position relative de la courbe \(\Cf\) par rapport à la droite \(\Tg\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-23">
+<h3><span class="numero">Exercice 23</span> QCM de révision</h3><p>Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).</p>
+<ol><li><p>Les solutions de l'équation \(x^2-5x+6=0\) sont :<br>
+  <strong>a)</strong>&nbsp;\(2\) et \(3\)  <strong>b)</strong>&nbsp;\(-2\) et \(-3\)  <strong>c)</strong>&nbsp;\(6\) et \(-1\)</p>
+</li><li><p>Le sommet de la parabole d'équation \(y=2(x-1)^2+3\) a pour coordonnées :<br>
+  <strong>a)</strong>&nbsp;\((1\pv3)\)  <strong>b)</strong>&nbsp;\((-1\pv3)\)  <strong>c)</strong>&nbsp;\((3\pv1)\)</p>
+</li><li><p>La tangente à la parabole \(y=x^2\) au point d'abscisse \(2\) a pour équation :<br>
+  <strong>a)</strong>&nbsp;\(y=4x-4\)  <strong>b)</strong>&nbsp;\(y=4x+4\)  <strong>c)</strong>&nbsp;\(y=4(x-2)+4\)</p>
+</li><li><p>\((2x-1)^2-(x+3)^2\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\((x-4)(3x+2)\)  <strong>b)</strong>&nbsp;\((x+2)(3x-4)\)  <strong>c)</strong>&nbsp;\(3x^2-10x-8\)</p>
+</li><li><p>L'expression \(-x^2+4\) :<br>
+  <strong>a)</strong>&nbsp;est positive sur \(\Intff{-2}{2}\)  <strong>b)</strong>&nbsp;est négative sur \(\R\)<br>
+  <strong>c)</strong>&nbsp;s'annule en \(-2\) et en \(2\)</p>
+</li><li><p>On lance deux fois une pièce équilibrée. La probabilité d'obtenir deux fois Pile est :<br>
+  <strong>a)</strong>&nbsp;\(\frac14\)  <strong>b)</strong>&nbsp;\(\frac12\)  <strong>c)</strong>&nbsp;\(0{,}25\)</p>
+</li><li><p>\(\Pb(A)=0{,}6\), \(\Pb_A(B)=0{,}5\) et \(\Pb_{\overline A}(B)=0{,}2\). Alors \(\Pb(B)\) vaut :<br>
+  <strong>a)</strong>&nbsp;\(0{,}38\)  <strong>b)</strong>&nbsp;\(0{,}7\)  <strong>c)</strong>&nbsp;\(0{,}62\)</p>
+</li><li><p>La fonction inverse est :<br>
+  <strong>a)</strong>&nbsp;décroissante sur \(\Intoo{0}{+\infty}\)  <strong>b)</strong>&nbsp;décroissante sur \(\R^*\)<br>
+  <strong>c)</strong>&nbsp;croissante sur \(\Intoo{-\infty}{0}\)</p>
+</li><li><p>Les droites d'équations \(y=2x+1\) et \(y=2x-3\) sont :<br>
+  <strong>a)</strong>&nbsp;parallèles  <strong>b)</strong>&nbsp;sécantes  <strong>c)</strong>&nbsp;confondues</p>
+</li><li><p>Augmenter un prix de \(20\,\%\), puis le baisser de \(20\,\%\), revient à :<br>
+  <strong>a)</strong>&nbsp;ne pas le changer  <strong>b)</strong>&nbsp;le baisser de \(4\,\%\)<br>
+  <strong>c)</strong>&nbsp;le multiplier par \(0{,}96\)</p>
+</li>
+</ol>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#prop:produit" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Produit, inverse, quotient (prop.&nbsp;17 à prop.&nbsp;19)</span></div>
+</aside>
+<article class="exercice" id="exercice-24">
+<h3><span class="numero">Exercice 24</span> </h3><p>Déterminer l'ensemble de dérivabilité de la fonction, puis calculer sa dérivée.</p>
+<ol type="a" class="items-lettres"><li><p>\(f : x\mapsto 3x(2x^2+x-1)\)</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie les deux facteurs \(3x\) et \(2x^2+x-1\). Dérive-les séparément pour former \(u\prime v+uv\prime\).</p></div></details></div></li><li><p>\(g : x\mapsto (-4x+7)(-x^2+1)\)</p>
+</li><li><p>\(h : x\mapsto \dfrac{1}{x^2-3}\)</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Résous \(x^2-3=0\) pour repérer les valeurs exclues. Sur les intervalles restants, applique la formule de la dérivée de \(1/v\).</p></div></details></div></li><li><p>\(k : x\mapsto \dfrac{3x+6}{x^2+2}\)</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pose \(u(x)=3x+6\) et \(v(x)=x^2+2\). Vérifie que \(v\) ne s’annule pas, puis utilise \(u\prime v-uv\prime\) au numérateur de la dérivée.</p></div></details></div></li>
+</ol>
+</article>
+<article class="exercice" id="exercice-25">
+<h3><span class="numero">Exercice 25</span> </h3><p>Déterminer l'ensemble de dérivabilité de la fonction, puis calculer sa dérivée sans développer.</p>
+<ol type="a" class="items-lettres"><li><p>\(f : x\mapsto 5\sqrt x\times(3x+1)\)</p>
+</li><li><p>\(g : x\mapsto 10x\sqrt x\)</p>
+</li><li><p>\(h : x\mapsto \big(3\sqrt x-1\big)(2x+1)\)</p>
+</li><li><p>\(k : x\mapsto (5x+1)^2\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26">
+<h3><span class="numero">Exercice 26</span> </h3><p>Déterminer l'ensemble de dérivabilité de la fonction, puis calculer sa dérivée.</p>
+<ol type="a" class="items-lettres"><li><p>\(f : x\mapsto \dfrac{1}{-2x+4}\)</p>
+</li><li><p>\(g : x\mapsto \dfrac{3x-1}{2x+6}\)</p>
+</li><li><p>\(h : x\mapsto \dfrac{3x}{x^2+1}\)</p>
+</li><li><p>\(k : x\mapsto \dfrac{x^3}{x+4}\)</p>
+</li><li><p>\(p : x\mapsto \dfrac1{x^2}\)</p>
+</li><li><p>\(q : x\mapsto \dfrac{2x}{-3x+1}\)</p>
+</li><li><p>\(r : x\mapsto \dfrac{-2x+1}{x^2+5x-1}\)</p>
+</li><li><p>\(s : x\mapsto \dfrac3{\sqrt x}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27">
+<h3><span class="numero">Exercice 27</span> </h3><p>Associer à chacune des fonctions dérivables sur \(\R\) l'expression de sa fonction dérivée.</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><th><strong>Fonctions</strong></th></tr><tr><td>1.&nbsp;\(f : x\mapsto \frac{1}{x^2+1}\)</td></tr><tr><td>2.&nbsp;\(f : x\mapsto (2x+3)^2\)</td></tr><tr><td>3.&nbsp;\(f : x\mapsto \frac{1}{2x^2+1}\)</td></tr><tr><td>4.&nbsp;\(f : x\mapsto (-2x+3)^2\)</td></tr><tr><td>5.&nbsp;\(f : x\mapsto x(x^2+x+1)\)</td></tr></tbody>
+</table></div><div class="tableau tableau-trace">
+<table><tbody><tr><th><strong>Fonctions dérivées</strong></th></tr><tr><td>a.&nbsp;\(f&#x27; : x\mapsto 3x^2+2x+1\)</td></tr><tr><td>b.&nbsp;\(f&#x27; : x\mapsto -4(-2x+3)\)</td></tr><tr><td>c.&nbsp;\(f&#x27; : x\mapsto \frac{-2x}{(x^2+1)^2}\)</td></tr><tr><td>d.&nbsp;\(f&#x27; : x\mapsto \frac{-4x}{(2x^2+1)^2}\)</td></tr><tr><td>e.&nbsp;\(f&#x27; : x\mapsto 4(2x+3)\)</td></tr></tbody>
+</table></div>
+</article>
+<article class="exercice" id="exercice-28">
+<h3><span class="numero">Exercice 28</span> </h3><p>Pour chacune des fonctions \(f\) et \(g\), déterminer son ensemble de dérivabilité, puis calculer sa
+dérivée.</p>
+<p>\(f : x\mapsto (5x+3)(-2x+1)\)  \(g : x\mapsto -4x\sqrt x\) *1em</p>
+</article>
+<article class="exercice" id="exercice-29">
+<h3><span class="numero">Exercice 29</span> Vers le bac</h3><p>On considère la fonction \(f\) définie sur \(I=\R\setminus\left\{\frac32\right\}\) par
+\(f(x)=\dfrac{1}{2x-3}\).</p>
+<ol><li>
+<ol type="a" class="items-lettres"><li><p>À l'aide de la calculatrice, tracer la courbe représentative \(\Cf\) de la fonction
+    \(f\) et la droite \(\Tg\), tangente à \(\Cf\) au point d'abscisse \(1\).</p>
+</li><li><p>Conjecturer la position relative de la courbe \(\Cf\) par rapport à la droite \(\Tg\) et
+    s'il existe une tangente à la courbe \(\Cf\) strictement parallèle à la droite \(\Tg\).</p>
+</li>
+</ol></li><li>
+<ol type="a" class="items-lettres"><li><p>Déterminer l'ensemble de dérivabilité de \(f\) et calculer sa dérivée.</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris \(f=1/v\) avec \(v(x)=2x-3\). Sur quels intervalles \(v\) est-elle non nulle ? Utilise ensuite \((1/v)\prime=-v\prime/v^2\).</p></div></details></div></li><li><p>Déterminer une équation de la droite \(\Tg\).</p>
+</li><li><p>Vérifier que, pour tout \(x\in I\), \(f(x)-(-2x+1)=\dfrac{4(x-1)^2}{2x-3}\).</p>
+</li><li><p>Étudier le signe de la différence \(f(x)-(-2x+1)\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère le zéro du carré au numérateur et la valeur interdite au dénominateur. Entre ces valeurs, quel facteur peut changer de signe ?</p></div></details></div></li><li><p>Confirmer ou infirmer la première conjecture de la question 1.b.</p>
+</li>
+</ol></li><li><p>Montrer que la droite \(\Tg\) est parallèle à une autre tangente à la courbe \(\Cf\) en un
+  point dont on déterminera l'abscisse. Confirmer ou infirmer la seconde conjecture de la
+  question 1.b.</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Une tangente au point d’abscisse \(a\) a pour pente \(f\prime(a)\). Quelle égalité faut-il résoudre pour obtenir la pente de \(\mathscr T\) ?</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Après avoir simplifié l’égalité, compare les carrés des dénominateurs. Deux réels qui ont le même carré peuvent être opposés. Écarte l’abscisse du premier point de contact.</p></div></details></div></details></div></li>
+</ol>
+</article>
+</section><!-- SECTION partie-2 -->
+<section class="partie autonomie" id="partie-2">
+<h2><span>2</span> Autonomie</h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:taux" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Taux de variation, nombre dérivé (déf.&nbsp;1 et déf.&nbsp;2)</span></div>
+</aside>
+<article class="exercice" id="exercice-30">
+<h3><span class="numero">Exercice 30</span> Taux de variation</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=2x^2-x\).</p>
+<ol><li><p>Calculer le taux de variation de \(f\) entre \(3\) et \(5\), puis entre \(-2\) et \(1\).</p>
+</li><li><p>Déterminer le taux de variation de \(f\) entre \(1\) et \(1+h\), où \(h\) est un réel non nul.
+  En déduire \(f&#x27;(1)\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-30">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-31">
+<h3><span class="numero">Exercice 31</span> Pas à pas</h3><p>On considère la fonction \(g\) définie sur \(\R\) par \(g(x)=2x^2-3\) et un réel \(h\) non
+nul.</p>
+<ol><li><p>Vérifier que \(g(2+h)=2h^2+8h+5\).</p>
+</li><li><p>En déduire que le taux de variation de \(g\) entre \(2\) et \(2+h\) est égal à \(2h+8\).</p>
+</li><li><p>La fonction \(g\) est-elle dérivable en \(2\) ? Si oui, préciser \(g&#x27;(2)\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-31">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-32">
+<h3><span class="numero">Exercice 32</span> Avec la calculatrice</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=3x^2-2x+1\) et un réel \(h\) non
+nul.</p>
+<ol><li><p>Vérifier que \(f(-3+h)=3h^2-20h+34\).</p>
+</li><li><p>En déduire le taux de variation de \(f\) entre \(-3\) et \(-3+h\).</p>
+</li><li><p>La fonction \(f\) est-elle dérivable en \(-3\) ? Si oui, préciser \(f&#x27;(-3)\). Vérifier à
+  l'aide de la calculatrice.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-32">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-33">
+<h3><span class="numero">Exercice 33</span> Un quotient</h3><p>Soit \(g\) la fonction définie sur \(\Intoo{-\infty}{3}\) par \(g(x)=\dfrac{5}{6-2x}\). On considère
+un réel \(h\) non nul, avec \(h&lt;1\).</p>
+<ol><li><p>Vérifier que \(g(2+h)=\dfrac{5}{2-2h}\).</p>
+</li><li><p>Montrer que le taux de variation de \(g\) entre \(2\) et \(2+h\) est égal à
+  \(\dfrac{5}{2-2h}\).</p>
+</li><li><p>En déduire que \(g\) est dérivable en \(2\) et préciser \(g&#x27;(2)\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-33">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-34">
+<h3><span class="numero">Exercice 34</span> Encore un quotient</h3><p>On considère la fonction \(k\) définie sur \(\R^*\) par \(k(x)=\dfrac{5}{x^2}\).</p>
+<ol><li><p>Soit \(h\) un réel non nul, distinct de \(-1\). Montrer que le taux de variation de \(k\)
+  entre \(1\) et \(1+h\) est égal à \(\dfrac{-5h-10}{(1+h)^2}\).</p>
+</li><li><p>Montrer que \(k\) est dérivable en \(1\) et déterminer \(k&#x27;(1)\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-34">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-35">
+<h3><span class="numero">Exercice 35</span> En tout réel \(a\)</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=2x^2-5x+1\), un réel \(a\) quelconque et
+un réel \(h\) non nul.</p>
+<ol><li><p>Montrer que le taux de variation de \(f\) entre \(a\) et \(a+h\) est égal à \(4a-5+2h\).</p>
+</li><li><p>En déduire que \(f\) est dérivable en \(a\) et préciser \(f&#x27;(a)\).</p>
+</li><li><p>Calculer \(f&#x27;(3)\) et \(f&#x27;(-1)\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-35">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-36">
+<h3><span class="numero">Exercice 36</span> Dérivable ou pas ?</h3><p>Étudier la dérivabilité de la fonction en \(a\) à l'aide d'un taux de variation et préciser,
+le cas échéant, \(f&#x27;(a)\).</p>
+<ol type="a" class="items-lettres"><li><p>\(f(x)=-4x+2\), \(a=3\)</p>
+</li><li><p>\(f(x)=5x^2-3x+2\), \(a=-1\)</p>
+</li><li><p>\(f(x)=\dfrac3x\), \(a=1\)</p>
+</li><li><p>\(f(x)=x+\dfrac1x\), \(a=-1\)</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-36">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-37">
+<h3><span class="numero">Exercice 37</span> Avec une racine carrée</h3><p>On considère la fonction \(r\) définie sur \(\Intfo{1}{+\infty}\) par \(r(x)=\sqrt{x-1}\). On souhaite
+étudier la dérivabilité de la fonction \(r\) en \(5\), à l'aide du programme Python
+ci-dessous.</p>
+<pre><code>from math import sqrt
+
+def r(x):
+    return sqrt(x - 1)
+
+def tau(h):
+    return (r(5 + h) - r(5)) / h</code></pre>
+<ol><li><p>Que calcule la fonction <code>tau</code> ? Calculer <code>tau(h)</code> pour \(h=0{,}1\) ;
+  \(0{,}01\) ; \(0{,}001\) ; \(10^{-5}\). Quelle conjecture peut-on émettre ?</p>
+</li><li><p>Soit \(h\) un réel non nul tel que \(h\geqslant-4\). Montrer que le taux de variation de
+  \(r\) entre \(5\) et \(5+h\) est égal à \(\dfrac{1}{\sqrt{h+4}+2}\) (on pourra multiplier le
+  numérateur et le dénominateur par \(\sqrt{4+h}+2\)). Valider la conjecture.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-37">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-38">
+<h3><span class="numero">Exercice 38</span> Liste de pentes en Python</h3><p>Emma écrit en Python la fonction suivante.</p>
+<pre><code>def nombre_derive(g, a, n):
+    taux_variation = []
+    for k in range(1, n + 1):
+        h = 10**(-k)
+        t = (g(a + h) - g(a)) / h
+        taux_variation.append(t)
+    return taux_variation</code></pre>
+<ol><li><p>Que renvoie cette fonction ?</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Suis la première itération avec \(k=1\). Quel \(h\) est utilisé, entre quelles abscisses le quotient est-il calculé et où est-il stocké ?</p></div></details></div></li><li><p>Emma définit en Python la fonction <code>f</code> ci-dessous.</p>
+<pre><code>def f(x):
+    return x**2 + 3*x - 6</code></pre><p>En appelant <code>nombre_derive(f, 2, 5)</code>, elle obtient l'affichage ci-dessous.</p>
+<pre><code>[7.1000000000000085, 7.0099999999998275,
+ 7.000999999998925, 7.000100000027487,
+ 7.000010000091094]</code></pre><p>Que peut-on conjecturer ?</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Lis la liste dans l’ordre où \(h\) devient de plus en plus petit. À quelle notion du cours correspond la limite éventuelle des quotients ?</p></div></details></div></li><li><p>Étudier la dérivabilité de \(f : x\mapsto x^2+3x-6\) en \(a=2\). Confirmer ou infirmer la
+  conjecture.</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris \(\dfrac{f(2+h)-f(2)}h\), puis développe le numérateur pour simplifier par \(h\) avant de passer à la limite.</p></div></details></div></li>
+</ol><p><a class="lien-reponse" href="#reponse-38">Voir la correction</a></p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:tangente" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Tangente à une courbe (déf.&nbsp;3 et prop.&nbsp;4)</span></div>
+</aside>
+<article class="exercice" id="exercice-39">
+<h3><span class="numero">Exercice 39</span> Lire des tangentes</h3><p>On a tracé la courbe \(\Cf\) d'une fonction \(f\) et ses tangentes aux points \(A\), \(B\) et \(C\). Pour
+chaque point, lire son abscisse \(a\), la valeur de \(f(a)\), celle de \(f&#x27;(a)\), puis donner
+l'équation réduite de la tangente.</p>
+<figure class="graphique" style="--largeur-figure:173"><img src="figures-exercice/figure-08.svg" alt="Courbe et trois tangentes aux points A, B et C" width="277" height="267">
+</figure><p><a class="lien-reponse" href="#reponse-39">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-40">
+<h3><span class="numero">Exercice 40</span> Équations de tangentes</h3><p>Dans chaque cas, déterminer l'équation réduite de la tangente \(\Tg\) à la courbe \(\Cf\) au point
+d'abscisse \(a\).</p>
+<ol><li><p>\(a=2\), \(f(2)=3\), \(f&#x27;(2)=-1\).</p>
+</li><li><p>\(a=-4\), \(f(-4)=1\), \(f&#x27;(-4)=2\).</p>
+</li><li><p>\(a=1\), \(f&#x27;(1)=4\) et la tangente \(\Tg\) passe par le point de coordonnées \((4\pv-1)\).</p>
+</li><li><p>\(a=4\), \(f(4)=-3\) et la tangente \(\Tg\) est parallèle à l'axe des abscisses.</p>
+</li><li><p>\(a=0\), \(f(0)=-2\) et la tangente \(\Tg\) est parallèle à la droite d'équation \(y=x+3\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-40">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-41">
+<h3><span class="numero">Exercice 41</span> Retrouver \(f&#x27;(a)\) et le point</h3>
+<ol><li><p>La droite d'équation \(y=-2x+3\) est tangente à la courbe représentative d'une fonction
+  \(f\) au point \(A\) d'abscisse \(3\). Déterminer \(f&#x27;(3)\) et les coordonnées du point
+  \(A\).</p>
+</li><li><p>La droite d'équation \(y=5x-2\) est tangente à la courbe représentative d'une fonction \(g\)
+  au point \(B\) d'abscisse \(-1\). Déterminer \(g&#x27;(-1)\) et les coordonnées du point \(B\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-41">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-42">
+<h3><span class="numero">Exercice 42</span> QCM</h3><p>Donner la (ou les) bonne(s) réponse(s).</p>
+<ol><li><p>Si la courbe représentant \(f\) admet au point d'abscisse \(2\) la droite d'équation
+  \(y=-3x+1\) comme tangente, alors :<br>
+  <strong>a)</strong>&nbsp;\(f&#x27;(2)=1\)  <strong>b)</strong>&nbsp;\(f&#x27;(2)=-3\)  <strong>c)</strong>&nbsp;\(f&#x27;(2)=-5\)</p>
+</li><li><p>Si la courbe représentant \(f\) admet au point d'abscisse \(3\) la droite d'équation
+  \(y=5x-2\) comme tangente, alors :<br>
+  <strong>a)</strong>&nbsp;\(f(3)=-2\)  <strong>b)</strong>&nbsp;\(f(3)=5\)  <strong>c)</strong>&nbsp;\(f(3)=13\)</p>
+</li><li><p>Une fonction \(g\) dérivable en \(3\) vérifie \(g(3)=2\) et \(g&#x27;(3)=-5\). La tangente à sa
+  courbe au point d'abscisse \(3\) a pour équation :<br>
+  <strong>a)</strong>&nbsp;\(y=2(x+3)-5\)  <strong>b)</strong>&nbsp;\(y=2(x-3)-5\)<br>
+  <strong>c)</strong>&nbsp;\(y=-5(x+3)+2\)  <strong>d)</strong>&nbsp;\(y=-5(x-3)+2\)</p>
+</li><li><p>Une fonction \(k\) dérivable en \(-1\) vérifie \(k(-1)=1\) et \(k&#x27;(-1)=2\). La tangente à sa
+  courbe au point d'abscisse \(-1\) passe par le point :<br>
+  <strong>a)</strong>&nbsp;\((-1\pv2)\)  <strong>b)</strong>&nbsp;\((-1\pv1)\)  <strong>c)</strong>&nbsp;\((0\pv1)\)
+  <strong>d)</strong>&nbsp;\((1\pv5)\)</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-42">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-43">
+<h3><span class="numero">Exercice 43</span> Calculer, puis tracer</h3><p>On considère la fonction \(g\) définie sur \(\R\) par \(g(x)=0{,}5x^2-1\).</p>
+<ol><li><p>Déterminer \(g(2)\), puis \(g&#x27;(2)\) à l'aide d'un taux de variation.</p>
+</li><li><p>Déterminer l'équation réduite de la tangente à la courbe de \(g\) au point d'abscisse \(2\).</p>
+</li><li><p>Construire, dans un repère, cette tangente ainsi que la courbe de la fonction \(g\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-43">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-44">
+<h3><span class="numero">Exercice 44</span> Une courbe à inventer</h3><p>Soit \(f\) une fonction définie sur l'intervalle \(\Intff{-3}{5}\) vérifiant \(f(-2)=1\), \(f(0)=1\),
+\(f(3)=2\), \(f&#x27;(-2)=1\), \(f&#x27;(0)=-2\) et \(f&#x27;(3)=\frac12\). Sa courbe représentative \(\Cf\) passe par
+le point \(A(1\pv-1)\) et admet en ce point une tangente horizontale.</p>
+<ol><li><p>Dans un repère, placer les points connus de \(\Cf\) puis tracer les tangentes en ces points.</p>
+</li><li><p>En déduire un tracé possible de \(\Cf\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-44">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-45">
+<h3><span class="numero">Exercice 45</span> Traduire</h3><p>Recopier et compléter le tableau suivant (\(\Cf\) est la courbe de \(f\), \(\Tg_a\) sa tangente au
+point d'abscisse \(a\)).</p>
+<div class="tableau tableau-trace">
+<table><tbody><tr><th><strong>Sur la fonction \(f\)</strong></th><th><strong>Sur la courbe \(\Cf\)</strong></th></tr><tr><td>\(f(-2)=3\)</td><td></td></tr><tr><td></td><td>\(\Tg_{-2}\) a pour coefficient directeur \(4\).</td></tr><tr><td>\(f&#x27;(1)=0\)</td><td></td></tr><tr><td></td><td>\(\Tg_{-1}\) a pour équation \(y=-2x+5\).</td></tr><tr><td>\(f&#x27;(4)=0{,}5\) et \(f(4)=1\)</td><td>\(\Cf\) admet la droite d'équation … au point …</td></tr><tr><td></td><td>\(\Cf\) coupe l'axe des abscisses au point d'abscisse \(2\).</td></tr></tbody>
+</table></div><p><a class="lien-reponse" href="#reponse-45">Voir la correction</a></p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:approximation" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Approximation affine (déf.&nbsp;5)</span></div>
+</aside>
+<article class="exercice" id="exercice-46">
+<h3><span class="numero">Exercice 46</span> Calcul mental</h3><p>On rappelle que, pour la fonction carré, \(f&#x27;(1)=2\), et que, pour la fonction inverse,
+\(g&#x27;(1)=-1\).</p>
+<ol><li><p>Écrire l'approximation affine de \((1+h)^2\), puis de \(\dfrac1{1+h}\), pour \(h\) proche
+  de \(0\).</p>
+</li><li><p>Sans calculatrice, donner une valeur approchée de \(1{,}002^2\), \(0{,}998^2\),
+  \(\dfrac1{1{,}02}\) et \(\dfrac1{0{,}99}\). Comparer avec la calculatrice.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-46">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-47">
+<h3><span class="numero">Exercice 47</span> Approximation affine</h3>
+<ol><li><p>Soit \(f\) une fonction dérivable en \(a\). Rappeler l'approximation affine de \(f(a+h)\)
+  pour \(h\) proche de \(0\). Pourquoi l'appelle-t-on «&nbsp;affine &nbsp;» ?</p>
+</li><li><p>On admet que, pour la fonction racine carrée, le nombre dérivé en \(1\) vaut
+  \(\frac12\). Sans calculatrice, trouver une valeur approchée de \(\sqrt{1{,}02}\) et de
+  \(\sqrt{0{,}996}\).</p>
+</li><li><p>On considère la fonction inverse \(g\).</p>
+<ol type="a" class="items-lettres"><li><p>À l'aide d'un taux de variation, montrer que \(g&#x27;(2)=-\frac14\).</p>
+</li><li><p>Sans calculatrice, trouver une valeur approchée de \(\dfrac1{2{,}004}\) et de
+    \(\dfrac1{1{,}992}\).</p>
+</li>
+</ol></li>
+</ol><p><a class="lien-reponse" href="#reponse-47">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-48">
+<h3><span class="numero">Exercice 48</span> Le cube de \(1+h\)</h3><p>On note \(c\) la fonction cube : \(c(x)=x^3\).</p>
+<ol><li><p>Développer \((1+h)^3\).</p>
+</li><li><p>En déduire le taux de variation de \(c\) entre \(1\) et \(1+h\) (\(h\neq0\)), puis \(c&#x27;(1)\).</p>
+</li><li><p>Écrire l'approximation affine de \((1+h)^3\) pour \(h\) proche de \(0\). En déduire une
+  valeur approchée de \(1{,}01^3\) et de \(0{,}98^3\). Quelle est l'erreur commise dans chaque cas ?</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-48">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-49">
+<h3><span class="numero">Exercice 49</span> Coût marginal</h3><p>Une entreprise fabrique \(q\) objets, avec \(q\in\Intff{0}{120}\). Le coût total de fabrication, en
+milliers d'euros, est donné par \(C(q)=2q^2+7q+12\).</p>
+<ol><li><p>Le coût marginal \(C_m(q)\) est le coût de fabrication d'un objet supplémentaire :
+  \(C_m(q)=C(q+1)-C(q)\). Exprimer \(C_m(q)\) en fonction de \(q\), puis calculer le coût marginal
+  du \(101\)<sup>e</sup> objet, \(C_m(100)\).</p>
+</li><li>
+<ol type="a" class="items-lettres"><li><p>Pour \(h\neq0\), exprimer le taux de variation de la fonction \(C\) entre \(100\) et
+    \(100+h\).</p>
+</li><li><p>Montrer que la fonction \(C\) est dérivable en \(100\) et que \(C&#x27;(100)\) est proche de
+    \(C_m(100)\). Expliquer ce résultat à l'aide de l'approximation affine.</p>
+</li>
+</ol></li>
+</ol><p><a class="lien-reponse" href="#reponse-49">Voir la correction</a></p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#def:fonctionderivee" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Fonction dérivée, fonctions usuelles, somme (déf.&nbsp;6 à prop.&nbsp;16)</span></div>
+</aside>
+<article class="exercice" id="exercice-50">
+<h3><span class="numero">Exercice 50</span> Fonctions usuelles</h3><p>Pour chacune des fonctions suivantes, déterminer les valeurs de \(a\) en lesquelles \(f\) est
+dérivable, puis l'expression du nombre dérivé \(f&#x27;(a)\).</p>
+<ol type="a" class="items-lettres"><li><p>\(f(x)=x^3\)</p>
+</li><li><p>\(f(x)=\dfrac1x\)</p>
+</li><li><p>\(f(x)=3x-2\)</p>
+</li><li><p>\(f(x)=-2x\)</p>
+</li><li><p>\(f(x)=5\)</p>
+</li><li><p>\(f(x)=x^2\)</p>
+</li><li><p>\(f(x)=\sqrt x\)</p>
+</li><li><p>\(f(x)=-2x+4\)</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-50">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-51">
+<h3><span class="numero">Exercice 51</span> Dérivées</h3><p>Déterminer l'expression de la fonction dérivée \(f&#x27;\) sur l'intervalle \(I\)
+indiqué.</p>
+<ol><li><p>\(f(x)=3x^2-2x+7\), \(I=\R\).</p>
+</li><li><p>\(f(t)=-5t^3+t+\sqrt2\), \(I=\R\).</p>
+</li><li><p>\(f(a)=\dfrac{2a^5-5a^2+10}{2}\), \(I=\R\).</p>
+</li><li><p>\(f(t)=2t-\dfrac1t\), \(I=\Intoo{-\infty}{0}\).</p>
+</li><li><p>\(f(x)=5\sqrt x-3x+2\), \(I=\Intoo{0}{+\infty}\).</p>
+</li><li><p>\(f(x)=\dfrac12x^4+\dfrac1{8x^4}\), \(I=\Intoo{0}{+\infty}\) (on pourra écrire
+  \(\frac1{x^4}=x^{-4}\)).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-51">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-52">
+<h3><span class="numero">Exercice 52</span> Tangentes aux courbes usuelles</h3><p>Dans chaque cas, déterminer l'équation réduite de la tangente \(\Tg\) à la courbe \(\Cf\) au point
+d'abscisse \(a\).</p>
+<ol><li><p>\(f\) est la fonction inverse, \(a=-2\).</p>
+</li><li><p>\(f\) est la fonction cube, \(a=1\).</p>
+</li><li><p>\(f\) est la fonction racine carrée, \(a=9\).</p>
+</li><li><p>\(f\) est définie par \(f(x)=-2x+3\), \(a=3\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-52">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-53">
+<h3><span class="numero">Exercice 53</span> Une valeur absolue</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=|x-2|\).</p>
+<ol><li><p>Écrire \(f(x)\) sans valeur absolue, suivant que \(x\geqslant2\) ou \(x&lt;2\), puis tracer la
+  courbe de \(f\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche le signe de \(x-2\) de chaque côté de \(2\), puis applique la définition de la valeur absolue.</p></div></details></div></li><li><p>Justifier que, pour tout réel \(a\neq2\), \(f\) est dérivable en \(a\) et préciser \(f&#x27;(a)\)
+  selon les valeurs de \(a\).</p>
+</li><li>
+<ol type="a" class="items-lettres"><li><p>Montrer que, pour tout réel \(h\) non nul, le taux de variation de \(f\) entre \(2\) et
+    \(2+h\) est \(\dfrac{|h|}{h}\). Le simplifier selon le signe de \(h\).</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Si \(h>0\), remplace \(|h|\) par \(h\). Si \(h<0\), quelle expression faut-il utiliser ?</p></div></details></div></li><li><p>La fonction \(f\) est-elle dérivable en \(2\) ? Comment cela se voit-il sur sa courbe ?</p>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Compare les valeurs obtenues pour \(h<0\) et \(h>0\). Pour avoir un nombre dérivé, le taux doit tendre vers un même réel des deux côtés.</p></div></details></div></li>
+</ol></li>
+</ol><p><a class="lien-reponse" href="#reponse-53">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-54">
+<h3><span class="numero">Exercice 54</span> La bille</h3><p>Une bille est lancée verticalement vers le haut. Sa hauteur \(f(t)\), en mètres, est donnée par
+\(f(t)=-5t^2+4t+1\), où \(t\) s'exprime en secondes. La vitesse instantanée de la bille à
+l'instant \(t\) est égale à \(\big|f&#x27;(t)\big|\), en m\(\cdot\)s\(^{-1}\).</p>
+<ol><li><p>Calculer \(f(0)\). Interpréter ce nombre.</p>
+</li><li><p>À quel instant la bille retombe-t-elle au sol ?</p>
+</li><li><p>Déterminer la vitesse instantanée à l'instant initial, puis lorsque la bille retombe
+  au sol.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-54">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-55">
+<h3><span class="numero">Exercice 55</span> Deux mobiles</h3><p>Deux mobiles \(M_1\) et \(M_2\) se déplacent sur un axe gradué. Leurs abscisses respectives après
+\(t\) secondes sont \(x_1(t)=2t^2+t+4\) et \(x_2(t)=-t^2+5t+8\) ; leurs vitesses instantanées sont
+\(x_1&#x27;(t)\) et \(x_2&#x27;(t)\).</p>
+<ol><li><p>Déterminer l'instant auquel les deux mobiles se rencontrent.</p>
+</li><li><p>Calculer les vitesses instantanées de chacun des deux mobiles à cet instant.</p>
+</li><li><p>En déduire si, lors de la rencontre, les deux mobiles se croisent ou si l'un dépasse
+  l'autre.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-55">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-56">
+<h3><span class="numero">Exercice 56</span> Tangentes horizontales</h3><p>On considère la courbe \(\Cf\) de la fonction \(f\) définie sur \(\R\) par
+\(f(x)=2x^3+3x^2-12x-2\).</p>
+<ol><li><p>Calculer \(f&#x27;(x)\), puis déterminer les points en lesquels la courbe \(\Cf\) admet une
+  tangente horizontale.</p>
+</li><li>
+<ol type="a" class="items-lettres"><li><p>Déterminer l'équation réduite de la tangente \(\Tg\) à \(\Cf\) au point d'abscisse \(2\).</p>
+</li><li><p>Déterminer l'abscisse des points de \(\Cf\) en lesquels la tangente est parallèle à \(\Tg\).</p>
+</li>
+</ol></li>
+</ol><p><a class="lien-reponse" href="#reponse-56">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-57">
+<h3><span class="numero">Exercice 57</span> Position relative</h3><p>On considère la courbe \(\Cf\) de la fonction \(f\) définie sur \(\R\) par
+\(f(x)=x^3+3x^2+1\).</p>
+<ol><li><p>Montrer que la tangente \(\Tg\) à \(\Cf\) au point d'abscisse \(-1\) a pour équation
+  \(y=-3x\).</p>
+</li><li><p>Justifier que, pour tout réel \(x\), \(f(x)-(-3x)=(x+1)^3\).</p>
+</li><li><p>En déduire la position relative de la courbe \(\Cf\) et de la tangente \(\Tg\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-57">Voir la correction</a></p>
+</article>
+<aside class="renvoi"><strong>Cours à lire</strong><div><a href="Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html#prop:produit" target="_blank" rel="noopener">Partie 5 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <span>Produit, inverse, quotient (prop.&nbsp;17 à prop.&nbsp;19)</span></div>
+</aside>
+<article class="exercice" id="exercice-58">
+<h3><span class="numero">Exercice 58</span> Produits et quotients</h3><p>Déterminer l'expression de la fonction dérivée \(f&#x27;\) sur l'intervalle \(I\)
+indiqué.</p>
+<ol><li><p>\(f(x)=\big(x^2+2\big)\sqrt x\), \(I=\Intoo{0}{+\infty}\).</p>
+</li><li><p>\(f(t)=\dfrac{1}{2t^2+4}\), \(I=\R\).</p>
+</li><li><p>\(f(x)=\dfrac{4}{2x^3-x^2}\), \(I=\Intoo{1}{+\infty}\).</p>
+</li><li><p>\(f(x)=(x-1)\big(x^2+3x-1\big)\), \(I=\R\).</p>
+</li><li><p>\(f(x)=\dfrac{2x+3}{x-3}\), \(I=\Intoo{-\infty}{3}\).</p>
+</li><li><p>\(f(t)=\dfrac{3t^2-1}{\sqrt t}\), \(I=\Intoo{0}{+\infty}\).</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-58">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-59">
+<h3><span class="numero">Exercice 59</span> La copie de Justin</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\dfrac{x-1}{3x^2+2}\). On peut lire sur
+la copie de Justin :</p>
+<p><em> On pose \(u(x)=x-1\) et \(v(x)=3x^2+2\), or \(u&#x27;(x)=1\) et \(v&#x27;(x)=6x\), donc
+\(f&#x27;(x)=\dfrac{1}{6x}\).</em></p>
+<p>Identifier et corriger l'erreur de Justin.</p>
+<p><a class="lien-reponse" href="#reponse-59">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-60">
+<h3><span class="numero">Exercice 60</span> La tangente de Charline</h3><p>Soit \(f\) la fonction définie sur \(\Intfo{0}{+\infty}\) par \(f(x)=2x\sqrt x-2\). On a demandé à
+Charline la tangente à \(\Cf\) au point d'abscisse \(4\). Elle a écrit :</p>
+<p><em> \(f(4)=8\times\sqrt4-2=14\) et \(f&#x27;(x)=2\times\dfrac{1}{2\sqrt x}=\dfrac1{\sqrt x}\), donc
+\(f&#x27;(4)=\frac12\) ; la tangente a pour équation \(y=\frac12(x-4)+14\).</em></p>
+<p>Identifier et corriger l'erreur de Charline, puis vérifier à la calculatrice.</p>
+<p><a class="lien-reponse" href="#reponse-60">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-61">
+<h3><span class="numero">Exercice 61</span> Courbe et tangente</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\dfrac{x^2+x-1}{x^2+1}\) et sa courbe
+\(\Cf\).</p>
+<ol><li><p>Calculer \(f&#x27;(x)\), puis montrer que la tangente \(\Tg\) à \(\Cf\) au point d'abscisse \(-1\) a
+  pour équation \(y=-x-\frac32\).</p>
+</li><li><p>Justifier que, pour tout réel \(x\),
+  \(f(x)-\left(-x-\dfrac32\right)=\dfrac{(x+1)^2(2x+1)}{2x^2+2}\).</p>
+</li><li><p>Étudier le signe de ce quotient, puis interpréter en termes de positions relatives.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-61">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-62">
+<h3><span class="numero">Exercice 62</span> Dérivée en Python</h3><p>On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\dfrac{x}{x^2+1}\) et le programme
+ci-dessous.</p>
+<pre><code>def f(x):
+    return x / (x**2 + 1)
+
+def taux(f, a, h):
+    return (f(a + h) - f(a)) / h</code></pre>
+<ol><li><p>Calculer \(f&#x27;(x)\), puis \(f&#x27;(2)\).</p>
+</li><li><p>Que renvoie <code>taux(f, 2, 0.001)</code> ? Pourquoi ce nombre doit-il être proche de
+  \(f&#x27;(2)\) ? Vérifier.</p>
+</li>
+</ol><p><a class="lien-reponse" href="#reponse-62">Voir la correction</a></p>
+</article>
+</section><!-- SECTION partie-3 -->
+<section class="partie plus-loin" id="partie-3">
+<h2><span>3</span> Pour aller plus loin <span class="fusees" aria-label="Recherche, niveau 1">🚀</span>
+</h2>
+<article class="exercice" id="exercice-63">
+<h3><span class="numero">Exercice 63</span> L'hyperbole <span class="fusees" aria-label="Recherche, niveau 1">🚀</span>
+</h3><p>Dans un repère, on considère l'hyperbole \(\mathscr{H}\) d'équation \(y=\dfrac1x\).</p>
+<ol><li>
+<ol type="a" class="items-lettres"><li><p>Déterminer une équation de la tangente \(\Tg\) à \(\mathscr{H}\) au point \(A\) d'abscisse
+    \(\frac32\).</p>
+</li><li><p>Démontrer que la droite \(\Tg\) coupe chacun des axes du repère en un point, que l'on
+    nomme \(B\) et \(C\).</p>
+</li><li><p>Montrer que le point \(A\) est le milieu du segment \([BC]\).</p>
+</li>
+</ol></li><li><p>Le résultat de la question 1.c est-il encore vrai pour la tangente \(\Tg_a\) en un point
+  \(M\) d'abscisse \(a\) quelconque (\(a\neq0\)) ? Le démontrer.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-64">
+<h3><span class="numero">Exercice 64</span> Par un point donné <span class="fusees" aria-label="Recherche, niveau 1">🚀</span>
+</h3><p>On note \(\mathscr{C}\) la courbe de la fonction carré et \(a\) un nombre réel.</p>
+<ol><li><p>Déterminer une équation de la tangente à \(\mathscr{C}\) au point d'abscisse \(a\).</p>
+</li><li><p>Déterminer le nombre de tangentes à \(\mathscr{C}\) qui passent par le point \(B(2\pv3)\).
+  Donner une équation de chacune d'elles.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-65">
+<h3><span class="numero">Exercice 65</span> En menuiserie <span class="fusees" aria-label="Recherche, niveau 2">🚀🚀</span>
+</h3><p>Un architecte d'intérieur commande une rampe d'escalier, dont la forme est représentée
+ci-contre. Elle est formée, aux deux extrémités, d'un arc \(\wideparen{AB}\) et d'un arc
+\(\wideparen{CD}\).</p>
+<figure class="graphique" style="--largeur-figure:78"><img src="figures-exercice/figure-09.svg" alt="Rampe composée des arcs AB et CD et du segment BC" width="125" height="120">
+</figure><p>L'arc \(\wideparen{AB}\) représente la fonction \(f\) définie sur \(\Intff01\) par
+\(f(x)=-0{,}5x^2+4\) ; l'arc \(\wideparen{CD}\) représente la fonction \(g\) définie sur \(\Intff34\) par
+\(g(x)=0{,}5x^2-4x+9\). Un segment \([BC]\) doit raccorder les deux extrémités de la rampe.
+Pourquoi le segment \([BC]\) rend-il le raccordement des deux arcs le plus «&nbsp;lisse &nbsp;» ?</p>
+</article>
+<article class="exercice" id="exercice-66">
+<h3><span class="numero">Exercice 66</span> Racine d'une affine <span class="fusees" aria-label="Recherche, niveau 2">🚀🚀</span>
+</h3><p>On considère la fonction \(f\) définie sur \(\Intfo{3}{+\infty}\) par \(f(x)=\sqrt{2x-6}\). On
+admet que \(f\) est dérivable sur \(\Intoo{3}{+\infty}\).</p>
+<ol><li><p>Pour tout \(x&gt;3\), que vaut \(\big(f(x)\big)^2\) ? En dérivant les deux membres de cette
+  égalité (on pourra écrire \(f^2=f\times f\)), montrer que \(f&#x27;(x)=\dfrac{1}{\sqrt{2x-6}}\).</p>
+</li><li><p>Par la même méthode, calculer la dérivée de la fonction \(g\) définie sur
+  \(\Intoo{-\infty}{\frac13}\) par \(g(x)=\sqrt{-3x+1}\) (on admet que \(g\) y est dérivable).</p>
+</li><li><p>La fonction \(f\) est-elle dérivable en \(3\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-67">
+<h3><span class="numero">Exercice 67</span> Torricelli <span class="fusees" aria-label="Recherche, niveau 2">🚀🚀</span>
+</h3><p>Au <span class="petites-capitales">xvii</span><sup>e</sup> siècle, le mathématicien italien Torricelli construit géométriquement
+la tangente à la courbe \(\mathscr{C}\) d'une fonction \(f : x\mapsto x^n\) en un point \(A\)
+d'abscisse \(a\neq0\) :</p>
+<ul><li><p>on place le point \(H\) de l'axe des ordonnées qui a la même ordonnée que \(A\) ;</p>
+</li><li><p>on construit le point \(I\) tel que \(\vecteur{HI}=n\,\vecteur{HO}\) ;</p>
+</li><li><p>la droite \((IA)\) est la tangente à \(\mathscr{C}\) au point \(A\).</p>
+</li>
+</ul>
+<ol><li><p><strong>Cas de la fonction carré</strong> (\(n=2\)). Exprimer en fonction de \(a\) les coordonnées
+  de \(A\), \(H\) et \(I\), puis le coefficient directeur de \((IA)\). Conclure.</p>
+</li><li><p><strong>Cas de la fonction cube</strong> (\(n=3\)). Même question.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-68">
+<h3><span class="numero">Exercice 68</span> Les puissances <span class="fusees" aria-label="Recherche, niveau 2">🚀🚀</span>
+</h3>
+<ol><li><p>En écrivant \(x^2=x\times x\), retrouver la dérivée de la fonction carré à l'aide de la
+  formule du produit. Faire de même pour \(x^3=x^2\times x\), puis pour \(x^4=x^3\times x\).</p>
+</li><li><p>On suppose que la dérivée de \(x\mapsto x^n\) est \(x\mapsto nx^{n-1}\) pour un certain
+  entier \(n\geqslant1\). Montrer que la dérivée de \(x\mapsto x^{n+1}\) est
+  \(x\mapsto(n+1)x^n\).</p>
+</li><li><p>Soit \(n\geqslant1\). À l'aide de la dérivée de l'inverse, montrer que la fonction
+  \(x\mapsto\dfrac1{x^n}=x^{-n}\) a pour dérivée sur \(\R^*\) la fonction \(x\mapsto-nx^{-n-1}\).
+  Que remarque-t-on ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-69">
+<h3><span class="numero">Exercice 69</span> Cube et tangentes <span class="fusees" aria-label="Recherche, niveau 2">🚀🚀</span>
+</h3><p>On considère la fonction cube \(f : x\mapsto x^3\) et sa courbe \(\mathscr{C}\).</p>
+<ol><li><p>Déterminer l'équation réduite de la tangente \(\Tg_a\) à \(\mathscr{C}\) au point
+  d'abscisse \(a\).</p>
+</li><li><p>Justifier que, pour tous réels \(a\) et \(x\), \(x^3-3a^2x+2a^3=(x-a)\big(x^2+ax-2a^2\big)\),
+  puis factoriser \(x^2+ax-2a^2\).</p>
+</li><li><p>Étudier, suivant les valeurs de \(a\), la position relative de \(\mathscr{C}\) et de
+  \(\Tg_a\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-70">
+<h3><span class="numero">Exercice 70</span> Un contre-exemple <span class="fusees" aria-label="Recherche, niveau 2">🚀🚀</span>
+</h3><p>Soit \(f\) la fonction définie sur \(\Intfo{0}{+\infty}\) par \(f(x)=x\sqrt x\). Léa affirme :
+«&nbsp;la fonction racine carrée n'est pas dérivable en \(0\), donc \(f\) non plus &nbsp;».</p>
+<ol><li><p>Justifier que \(f\) est dérivable sur \(\Intoo{0}{+\infty}\) et calculer \(f&#x27;(x)\).</p>
+</li><li><p>Calculer le taux de variation de \(f\) entre \(0\) et \(h\) (\(h&gt;0\)). La fonction \(f\) est-elle
+  dérivable en \(0\) ? Que penser de l'affirmation de Léa ?</p>
+</li><li><p>On sait que si \(u\) et \(v\) sont dérivables en \(a\), alors \(uv\) est dérivable en \(a\).
+  Énoncer la réciproque. Est-elle vraie ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-71">
+<h3><span class="numero">Exercice 71</span> Deux paraboles <span class="fusees" aria-label="Recherche, niveau 3">🚀🚀🚀</span>
+</h3><p>Montrer que les paraboles \(\mathscr{P}_1 : y=2x^2+2x-3\) et \(\mathscr{P}_2 : y=-x^2+6x-7\)
+admettent deux tangentes communes bien qu'elles n'aient aucun point commun. Déterminer
+l'équation réduite de chacune de ces tangentes.</p>
+</article>
+<article class="exercice" id="exercice-72">
+<h3><span class="numero">Exercice 72</span> Carré et inverse <span class="fusees" aria-label="Recherche, niveau 3">🚀🚀🚀</span>
+</h3><p>On considère la fonction carré \(f\) et la fonction inverse \(g\), de courbes \(\Cf\) et
+\(\mathscr{C}_g\). Existe-t-il des droites tangentes à la fois à \(\Cf\) et à \(\mathscr{C}_g\) ?</p>
+</article>
+<article class="exercice" id="exercice-73">
+<h3><span class="numero">Exercice 73</span> Un lieu de points <span class="fusees" aria-label="Recherche, niveau 3">🚀🚀🚀</span>
+</h3><p>Dans un repère \((O\pv I, J)\), on considère la parabole \(\mathscr{P}\) d'équation \(y=x^2\) et une
+droite \(\mathscr{D}\) passant par le point \(J(0\pv1)\), non parallèle à l'axe des ordonnées. La
+droite \(\mathscr{D}\) coupe \(\mathscr{P}\) en deux points \(A\) et \(B\). Les tangentes \(\Tg_A\) et
+\(\Tg_B\) à \(\mathscr{P}\) en \(A\) et \(B\) se coupent en un point \(P\).</p>
+<ol><li><p>À l'aide d'un logiciel de géométrie dynamique, conjecturer l'ensemble des points \(P\)
+  lorsque \(\mathscr{D}\) pivote autour de \(J\).</p>
+</li><li><p>Démontrer la conjecture.</p>
+</li>
+</ol>
+</article>
+</section><!-- SECTION partie-4 -->
+<section class="partie reponses" id="partie-4">
+<h2><span>4</span> Réponses de l'Autonomie</h2><p><strong id="reponse-30">Exercice 30.</strong> <a class="lien-reponse" href="#exercice-30">Retour à l’exercice</a>  <strong>1.</strong> \(15\) ; \(-3\).  <strong>2.</strong> \(3+2h\) ; \(f&#x27;(1)=3\).</p>
+<p><strong id="reponse-31">Exercice 31.</strong> <a class="lien-reponse" href="#exercice-31">Retour à l’exercice</a>  <strong>3.</strong> Oui, \(g&#x27;(2)=8\).</p>
+<p><strong id="reponse-32">Exercice 32.</strong> <a class="lien-reponse" href="#exercice-32">Retour à l’exercice</a>  <strong>2.</strong> \(3h-20\).  <strong>3.</strong> Oui, \(f&#x27;(-3)=-20\).</p>
+<p><strong id="reponse-33">Exercice 33.</strong> <a class="lien-reponse" href="#exercice-33">Retour à l’exercice</a>  <strong>3.</strong> \(g&#x27;(2)=\frac52\).</p>
+<p><strong id="reponse-34">Exercice 34.</strong> <a class="lien-reponse" href="#exercice-34">Retour à l’exercice</a>  <strong>2.</strong> \(k&#x27;(1)=-10\).</p>
+<p><strong id="reponse-35">Exercice 35.</strong> <a class="lien-reponse" href="#exercice-35">Retour à l’exercice</a>  <strong>2.</strong> \(f&#x27;(a)=4a-5\).  <strong>3.</strong> \(f&#x27;(3)=7\) ; \(f&#x27;(-1)=-9\).</p>
+<p><strong id="reponse-36">Exercice 36.</strong> <a class="lien-reponse" href="#exercice-36">Retour à l’exercice</a>  a)&nbsp;\(-4\) ; b)&nbsp;\(-13\) ; c)&nbsp;\(-3\) ; d)&nbsp;\(0\).</p>
+<p><strong id="reponse-37">Exercice 37.</strong> <a class="lien-reponse" href="#exercice-37">Retour à l’exercice</a>  <strong>1.</strong> Le taux de variation de \(r\) entre \(5\) et \(5+h\) ; environ \(0{,}248\,46\) ;
+\(0{,}249\,84\) ; \(0{,}249\,98\) ; \(0{,}249\,999\) : on conjecture \(r&#x27;(5)=\frac14\).
+<strong>2.</strong> Le taux tend vers \(\frac1{2+2}=\frac14\).</p>
+<p><strong id="reponse-38">Exercice 38.</strong> <a class="lien-reponse" href="#exercice-38">Retour à l’exercice</a>  <strong>1.</strong> La liste des taux de variation de \(g\) entre \(a\) et \(a+10^{-k}\),
+pour \(k\) de \(1\) à \(n\) (pentes des sécantes).  <strong>2.</strong> \(f&#x27;(2)=7\).
+<strong>3.</strong> Taux : \(h+7\), donc \(f&#x27;(2)=7\) : conjecture confirmée.</p>
+<p><strong id="reponse-39">Exercice 39.</strong> <a class="lien-reponse" href="#exercice-39">Retour à l’exercice</a>  \(A\) : \(a=-2\), \(f(a)=-1\), \(f&#x27;(a)=4\), \(y=4x+7\).  \(B\) : \(a=0\), \(f(a)=1\),
+\(f&#x27;(a)=-1\), \(y=-x+1\).  \(C\) : \(a=2\), \(f(a)=-1\), \(f&#x27;(a)=0\), \(y=-1\).</p>
+<p><strong id="reponse-40">Exercice 40.</strong> <a class="lien-reponse" href="#exercice-40">Retour à l’exercice</a>  <strong>1.</strong> \(y=-x+5\).  <strong>2.</strong> \(y=2x+9\).
+<strong>3.</strong> \(y=4x-17\).  <strong>4.</strong> \(y=-3\).  <strong>5.</strong> \(y=x-2\).</p>
+<p><strong id="reponse-41">Exercice 41.</strong> <a class="lien-reponse" href="#exercice-41">Retour à l’exercice</a>  <strong>1.</strong> \(f&#x27;(3)=-2\) ; \(A(3\pv-3)\).  <strong>2.</strong> \(g&#x27;(-1)=5\) ;
+\(B(-1\pv-7)\).</p>
+<p><strong id="reponse-42">Exercice 42.</strong> <a class="lien-reponse" href="#exercice-42">Retour à l’exercice</a>  <strong>1.</strong> b.  <strong>2.</strong> c.  <strong>3.</strong> d.
+<strong>4.</strong> b et d.</p>
+<p><strong id="reponse-43">Exercice 43.</strong> <a class="lien-reponse" href="#exercice-43">Retour à l’exercice</a>  <strong>1.</strong> \(g(2)=1\) ; taux \(2+0{,}5h\), \(g&#x27;(2)=2\).  <strong>2.</strong> \(y=2x-3\).</p>
+<p><strong id="reponse-44">Exercice 44.</strong> <a class="lien-reponse" href="#exercice-44">Retour à l’exercice</a>  Réponse graphique : tangentes de pentes \(1\) en \((-2\pv1)\), \(-2\) en \((0\pv1)\),
+\(0\) en \((1\pv-1)\), \(\frac12\) en \((3\pv2)\).</p>
+<p><strong id="reponse-45">Exercice 45.</strong> <a class="lien-reponse" href="#exercice-45">Retour à l’exercice</a>  Le point \((-2\pv3)\) est sur \(\Cf\) ; \(f&#x27;(-2)=4\) ; \(\Tg_1\) est horizontale ;
+\(f&#x27;(-1)=-2\) et \(f(-1)=7\) ; tangente \(y=0{,}5x-1\) au point \((4\pv1)\) ; \(f(2)=0\).</p>
+<p><strong id="reponse-46">Exercice 46.</strong> <a class="lien-reponse" href="#exercice-46">Retour à l’exercice</a>  <strong>1.</strong> \((1+h)^2\approx1+2h\) ; \(\frac1{1+h}\approx1-h\).
+<strong>2.</strong> \(1{,}004\) (\(1{,}004\,004\)) ; \(0{,}996\) (\(0{,}996\,004\)) ; \(0{,}98\) (\(0{,}980\,4\) environ) ;
+\(1{,}01\) (\(1{,}010\,1\) environ).</p>
+<p><strong id="reponse-47">Exercice 47.</strong> <a class="lien-reponse" href="#exercice-47">Retour à l’exercice</a>  <strong>1.</strong> \(f(a+h)\approx f(a)+f&#x27;(a)h\) : c'est une fonction affine de
+\(h\).  <strong>2.</strong> \(\sqrt{1{,}02}\approx1{,}01\) ; \(\sqrt{0{,}996}\approx0{,}998\).
+<strong>3.</strong> b)&nbsp;\(\frac1{2{,}004}\approx0{,}499\) ; \(\frac1{1{,}992}\approx0{,}502\).</p>
+<p><strong id="reponse-48">Exercice 48.</strong> <a class="lien-reponse" href="#exercice-48">Retour à l’exercice</a>  <strong>1.</strong> \(1+3h+3h^2+h^3\).  <strong>2.</strong> \(3+3h+h^2\) ;
+\(c&#x27;(1)=3\).  <strong>3.</strong> \((1+h)^3\approx1+3h\) ; \(1{,}01^3\approx1{,}03\) (erreur
+\(0{,}000\,301\)) ; \(0{,}98^3\approx0{,}94\) (erreur \(0{,}001\,192\), valeur exacte \(0{,}941\,192\)).</p>
+<p><strong id="reponse-49">Exercice 49.</strong> <a class="lien-reponse" href="#exercice-49">Retour à l’exercice</a>  <strong>1.</strong> \(C_m(q)=4q+9\) ; \(C_m(100)=409\).  <strong>2.</strong> a)&nbsp;\(407+2h\) ;
+b)&nbsp;\(C&#x27;(100)=407\), proche de \(409\) : \(C(101)-C(100)\approx C&#x27;(100)\times1\).</p>
+<p><strong id="reponse-50">Exercice 50.</strong> <a class="lien-reponse" href="#exercice-50">Retour à l’exercice</a>  a)&nbsp;\(a\in\R\), \(3a^2\) ; b)&nbsp;\(a\neq0\), \(-\frac1{a^2}\) ; c)&nbsp;\(3\) ; d)&nbsp;\(-2\) ;
+e)&nbsp;\(0\) ; f)&nbsp;\(2a\) ; g)&nbsp;\(a&gt;0\), \(\frac1{2\sqrt a}\) ; h)&nbsp;\(-2\) (c, d, e, f, h : \(a\in\R\)).</p>
+<p><strong id="reponse-51">Exercice 51.</strong> <a class="lien-reponse" href="#exercice-51">Retour à l’exercice</a>  <strong>1.</strong> \(6x-2\).  <strong>2.</strong> \(-15t^2+1\).
+<strong>3.</strong> \(5a^4-5a\).  <strong>4.</strong> \(2+\frac1{t^2}\).
+<strong>5.</strong> \(\frac5{2\sqrt x}-3\).  <strong>6.</strong> \(2x^3-\frac1{2x^5}\).</p>
+<p><strong id="reponse-52">Exercice 52.</strong> <a class="lien-reponse" href="#exercice-52">Retour à l’exercice</a>  <strong>1.</strong> \(y=-\frac14x-1\).  <strong>2.</strong> \(y=3x-2\).
+<strong>3.</strong> \(y=\frac16x+\frac32\).  <strong>4.</strong> \(y=-2x+3\).</p>
+<p><strong id="reponse-53">Exercice 53.</strong> <a class="lien-reponse" href="#exercice-53">Retour à l’exercice</a>  <strong>1.</strong> \(f(x)=x-2\) si \(x\geqslant2\) ; \(f(x)=-x+2\) si \(x&lt;2\).
+<strong>2.</strong> \(f&#x27;(a)=1\) si \(a&gt;2\) ; \(f&#x27;(a)=-1\) si \(a&lt;2\).  <strong>3.</strong> a)&nbsp;\(1\) si \(h&gt;0\),
+\(-1\) si \(h&lt;0\) ; b)&nbsp;non : le taux ne se rapproche pas d'un seul nombre ; la courbe a un
+«&nbsp;coin &nbsp;» (point anguleux) au point \((2\pv0)\).</p>
+<p><strong id="reponse-54">Exercice 54.</strong> <a class="lien-reponse" href="#exercice-54">Retour à l’exercice</a>  <strong>1.</strong> \(1\) : la bille est lancée d'une hauteur de \(1\) m.
+<strong>2.</strong> \(t=1\) s.  <strong>3.</strong> \(f&#x27;(t)=-10t+4\) : \(4\) m\(\cdot\)s\(^{-1}\), puis
+\(6\) m\(\cdot\)s\(^{-1}\).</p>
+<p><strong id="reponse-55">Exercice 55.</strong> <a class="lien-reponse" href="#exercice-55">Retour à l’exercice</a>  <strong>1.</strong> \(t=2\) s (abscisse \(14\)).  <strong>2.</strong> \(x_1&#x27;(2)=9\) ;
+\(x_2&#x27;(2)=1\).  <strong>3.</strong> Ils vont dans le même sens et \(M_1\) va plus vite : \(M_1\) dépasse
+\(M_2\).</p>
+<p><strong id="reponse-56">Exercice 56.</strong> <a class="lien-reponse" href="#exercice-56">Retour à l’exercice</a>  <strong>1.</strong> \(f&#x27;(x)=6x^2+6x-12\) ; points \((1\pv-9)\) et \((-2\pv18)\).
+<strong>2.</strong> a)&nbsp;\(y=24x-46\) ; b)&nbsp;\(a=-3\) (et \(a=2\)).</p>
+<p><strong id="reponse-57">Exercice 57.</strong> <a class="lien-reponse" href="#exercice-57">Retour à l’exercice</a>  <strong>3.</strong> \(\Cf\) est au-dessus de \(\Tg\) pour \(x&gt;-1\), en dessous pour \(x&lt;-1\) ;
+elles se coupent au point d'abscisse \(-1\).</p>
+<p><strong id="reponse-58">Exercice 58.</strong> <a class="lien-reponse" href="#exercice-58">Retour à l’exercice</a>  <strong>1.</strong> \(\frac{5x^2+2}{2\sqrt x}\).
+<strong>2.</strong> \(\frac{-4t}{(2t^2+4)^2}\).  <strong>3.</strong> \(\frac{-4(6x^2-2x)}{(2x^3-x^2)^2}\).
+<strong>4.</strong> \(3x^2+4x-4\).  <strong>5.</strong> \(\frac{-9}{(x-3)^2}\).
+<strong>6.</strong> \(\frac{9t^2+1}{2t\sqrt t}\).</p>
+<p><strong id="reponse-59">Exercice 59.</strong> <a class="lien-reponse" href="#exercice-59">Retour à l’exercice</a>  \(\left(\frac uv\right)&#x27;\neq\frac{u&#x27;}{v&#x27;}\) :
+\(f&#x27;(x)=\frac{-3x^2+6x+2}{(3x^2+2)^2}\).</p>
+<p><strong id="reponse-60">Exercice 60.</strong> <a class="lien-reponse" href="#exercice-60">Retour à l’exercice</a>  \(f\) est un produit : \(f&#x27;(x)=3\sqrt x\), \(f&#x27;(4)=6\) ; \(y=6x-10\).</p>
+<p><strong id="reponse-61">Exercice 61.</strong> <a class="lien-reponse" href="#exercice-61">Retour à l’exercice</a>  <strong>1.</strong> \(f&#x27;(x)=\frac{-x^2+4x+1}{(x^2+1)^2}\) ; \(f&#x27;(-1)=-1\).
+<strong>3.</strong> Négatif sur \(\Intoo{-\infty}{-\frac12}\) (nul en \(-1\)), positif sur
+\(\Intoo{-\frac12}{+\infty}\) : \(\Cf\) est sous \(\Tg\) puis au-dessus.</p>
+<p><strong id="reponse-62">Exercice 62.</strong> <a class="lien-reponse" href="#exercice-62">Retour à l’exercice</a>  <strong>1.</strong> \(f&#x27;(x)=\frac{1-x^2}{(x^2+1)^2}\) ; \(f&#x27;(2)=-0{,}12\).
+<strong>2.</strong> Le taux de variation entre \(2\) et \(2{,}001\) : environ \(-0{,}119\,9\).</p>
+</section>
+</div></div>
+<footer class="credits">Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body></html>

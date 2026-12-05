@@ -1,0 +1,66 @@
+[data-page="exercices"] {
+  --couleur-bandeau-fiche: #173861;
+  --liens: #194781;
+  --violet-partie: #65478a;
+}
+[data-page="exercices"][data-theme="sombre"] {
+  --liens: #a9cefb;
+  --violet-partie: #c8b1ee;
+}
+[data-page="exercices"] .bandeau { background: var(--couleur-bandeau-fiche); }
+[data-page="exercices"] .niveau { color: #d7e9ff; }
+[data-page="exercices"] .actions .lien-cours { background: #f2e0f7; color: var(--couleur-cours); }
+:is([data-page="cours"], [data-page="exercices"]) .partie-1 { --accent: var(--bleu); }
+[data-page="exercices"] .partie-2 { --accent: var(--sarcelle); }
+[data-page="exercices"] .partie-3 { --accent: var(--ambre); }
+[data-page="exercices"] .partie-4 { --accent: var(--violet-partie); }
+[data-page="cours"] .partie, [data-page="cours"] .sommaire li { --accent: var(--bleu); }
+.partie > h2 { color: var(--accent, var(--bleu)); border-color: currentColor; }
+.partie > h2 > span:first-child, .sommaire .sommaire-numero {
+  color: var(--page);
+  background: var(--accent, var(--bleu));
+  border-radius: .33rem;
+}
+.partie > h2:target { outline: none; }
+.partie h2, .reponse, .exercice, figcaption { scroll-margin-block-start: .7rem; }
+.exercice, .activite, .reponse { padding: .8rem 0 1rem; border-bottom: 1px solid var(--ligne); }
+:is(.exercice, .activite, .reponse) h3 { margin: 0 0 .65rem; color: var(--bleu); font-size: 1.12rem; }
+.activite h3 { color: var(--ambre); }
+.numero { display: inline-block; padding: .16rem .45rem; border-radius: .28rem; color: var(--page); background: var(--bleu); }
+.activite .numero { background: var(--ambre); }
+.renvoi {
+  margin: 1rem 0 .4rem;
+  padding: .55rem .82rem;
+  border: 1px solid color-mix(in srgb, var(--accent-cours) 35%, var(--page));
+  border-left: .25rem solid var(--accent-cours);
+  border-radius: .42rem;
+  background: color-mix(in srgb, var(--accent-cours) 8%, var(--page));
+}
+.renvoi > strong, .actions .lien-cours { color: var(--accent-cours); }
+.indices { margin: .55rem 0; font-size: .98rem; }
+.indices details {
+  border: 1px solid var(--ligne);
+  border-radius: .48rem;
+  background: color-mix(in srgb, var(--bleu) 6%, var(--page));
+}
+.indices summary { cursor: pointer; min-height: 2.75rem; padding: .45rem .7rem; color: var(--bleu); font-weight: 700; }
+.indice-contenu { padding: 0 .55rem .5rem; }
+.indice-contenu > p { margin: .15rem .15rem .4rem; }
+.indice-contenu details { background: var(--page); }
+.fusee { display: inline-block; width: .9em; height: .9em; color: var(--ambre); vertical-align: middle; }
+.niveau-recherche { display: inline-flex; gap: .12em; white-space: nowrap; }
+ol.lettres { list-style-type: lower-alpha; }
+ol.lettres > li::marker { content: counter(list-item, lower-alpha) ") "; }
+ol ol:not(.lettres) { list-style-type: lower-roman; }
+.tableau :is(th, td) { border: 1px solid var(--ligne); }
+.figure-source img { display: block; margin-inline: auto; padding: 0; background: transparent; }
+[data-theme="sombre"] .figure-source img { background: #fff; }
+.figure-source figcaption { margin-top: .35rem; }
+.formule { max-width: 100%; }
+.bloc-source + .bloc-source { margin-top: .55rem; }
+.credits { margin-top: 1.4rem; padding-top: .8rem; border-top: 1px solid var(--ligne); font-size: .9rem; }
+[data-page="exercices"] .exercice:target { outline: 2px solid var(--bleu); outline-offset: .25rem; }
+@media (max-width: 36rem) {
+  .figure-source img { max-width: 100%; }
+  .formule mjx-container[display] { margin-inline: 0; }
+}

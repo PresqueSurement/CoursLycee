@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Probabilités</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "displayMath": [
+      [
+        "\\[",
+        "\\]"
+      ]
+    ],
+    "macros": {
+      "R": "\\mathbb{R}",
+      "p": "\\mathbb{P}",
+      "Pb": "\\mathbb{P}",
+      "nA": "\\overline{A}",
+      "nB": "\\overline{B}",
+      "non": [
+        "\\overline{#1}",
+        1
+      ],
+      "Pc": [
+        "\\mathbb{P}_{#1}(#2)",
+        2
+      ],
+      "Card": "\\operatorname{Card}",
+      "Pa": "\\mathscr{P}",
+      "Cf": "\\mathscr{C}_f",
+      "Cg": "\\mathscr{C}_g",
+      "Ch": "\\mathscr{C}_h",
+      "Cu": "\\mathscr{C}",
+      "Hy": "\\mathscr{H}",
+      "degres": "{}^\\circ",
+      "pv": "\\,;\\,",
+      "Intff": [
+        "\\left[#1\\pv #2\\right]",
+        2
+      ],
+      "Intfo": [
+        "\\left[#1\\pv #2\\right[",
+        2
+      ],
+      "Intof": [
+        "\\left]#1\\pv #2\\right]",
+        2
+      ],
+      "Intoo": [
+        "\\left]#1\\pv #2\\right[",
+        2
+      ],
+      "vecteur": [
+        "\\overrightarrow{#1}",
+        1
+      ],
+      "coordp": [
+        "\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)",
+        2
+      ]
+    }
+  },
+  "svg": {
+    "fontCache": "global"
+  }
+};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Probabilités</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2012%20-%20Probabilit%C3%A9s%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="ex-de"><section class="encadre exemple" id="ex-de"><h3>Exemple 1<span> : un lancer de dé</span></h3>
+<p>On lance un dé à six faces et on note le nombre obtenu. L'univers est \(\Omega=\{1\pv2\pv3\pv4\pv5\pv6\}\).</p>
+<p>L'événement \(A\) : « obtenir un nombre pair » s'écrit \(A=\{2\pv4\pv6\}\). Si on obtient \(4\), \(A\) est réalisé ;
+si on obtient \(1\), \(A\) n'est pas réalisé. L'événement « obtenir \(7\) » est impossible.</p>
+</section></template>
+<template data-extrait="def-contraire"><section class="encadre definition" id="def-contraire"><h3>Définition 3 <span>(événement contraire)</span></h3>
+<p>Soit \(A\) un événement. L'<strong>événement contraire</strong> de \(A\), noté \(\nA\) (on lit « \(A\) barre »), est formé de
+toutes les issues de l'univers qui ne sont <strong>pas</strong> dans \(A\). C'est le complémentaire de \(A\) dans \(\Omega\).</p>
+<figure class="graphique"><img src="figures/cours-02.svg" alt="Complémentaire du disque A dans l’univers" width="121" height="67" style="--largeur-figure:121" loading="lazy"></figure>
+</section></template>
+<template data-extrait="def-echantillon"><section class="encadre definition" id="def-echantillon"><h3>Définition 5 <span>(échantillon, fréquence observée, fluctuation)</span></h3>
+<ul>
+<li>
+<p>Répéter \(n\) fois une même expérience aléatoire, dans les mêmes conditions et de façon indépendante, c'est
+        constituer un <strong>échantillon de taille \(n\)</strong>.</p>
+</li>
+<li>
+<p>La <strong>fréquence observée</strong> d'un événement dans cet échantillon est le quotient du nombre de fois où
+        l'événement est réalisé par la taille \(n\) de l'échantillon.</p>
+</li>
+<li>
+<p>D'un échantillon à l'autre, la fréquence observée varie : c'est la <strong>fluctuation d'échantillonnage</strong>.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex-fluctuation"><section class="encadre exemple" id="ex-fluctuation"><h3>Exemple 3<span> : lancer 100 fois ou 1 000 fois un dé</span></h3>
+<p>On lance un dé équilibré et on s'intéresse à l'événement « obtenir \(6\) ». On a simulé avec Python
+\(50\) échantillons de taille \(n=100\), puis \(50\) échantillons de taille \(n=1\,000\), et on a placé la fréquence de \(6\)
+observée dans chacun (figure <a href="#fig-fluctuation">1</a>).</p>
+<div class="centre">
+<figure class="graphique"><img src="figures/cours-06.svg" alt="Fréquences observées dans des échantillons de 100 et 1 000 lancers" width="368" height="146" style="--largeur-figure:368" loading="lazy"><figcaption id="fig-fluctuation">Figure 1 : Fréquences de 6 observées dans 50 échantillons ; en pointillés, \(\frac16\approx0{,}167\).</figcaption></figure>
+</div>
+<p>Les fréquences fluctuent autour de \(\frac16\approx0{,}167\). Avec \(n=100\), elles vont de \(0{,}10\) à \(0{,}28\) ; avec
+\(n=1\,000\), seulement de \(0{,}136\) à \(0{,}192\) : plus l'échantillon est grand, moins elles s'écartent de \(\frac16\).</p>
+</section></template>
+<template data-extrait="def-loi"><section class="encadre definition" id="def-loi"><h3>Définition 7 <span>(loi de probabilité, probabilité d'un événement)</span></h3>
+<p>Soit une expérience aléatoire d'univers fini \(\Omega=\{e_1\pv e_2\pv\dots\pv e_n\}\).</p>
+<ul>
+<li>
+<p>Définir une <strong>loi de probabilité</strong> sur \(\Omega\), c'est associer à chaque issue \(e_i\) un nombre \(p_i\),
+        sa <strong>probabilité</strong>, de sorte que :
+        <div class="formule">\[\text{chaque } p_i \text{ est positif ou nul} \qquad\text{et}\qquad p_1+p_2+\dots+p_n=1.\]</div></p>
+</li>
+<li>
+<p>La <strong>probabilité d'un événement</strong> \(A\), notée \(\p(A)\), est la <strong>somme des probabilités des issues
+        qui le composent</strong>. Par convention, \(\p(\varnothing)=0\).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="exemple-4"><section class="encadre exemple" id="exemple-4"><h3>Exemple 4<span> : des jetons dans un sac</span></h3>
+<p>Un sac contient dix jetons indiscernables au toucher : trois portent le numéro \(1\), deux le numéro \(2\) et cinq le
+numéro \(3\). On tire un jeton au hasard et on note son numéro : \(\Omega=\{1\pv2\pv3\}\), avec la loi ci-contre.</p>
+<div class="tableau" tabindex="0" role="region" aria-label="Tableau"><table class="tableau-trace"><thead><tr><th scope="col">Issue</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr></thead><tbody><tr><th scope="row">Probabilité</th><td>\(\frac{3}{10}\)</td><td>\(\frac{2}{10}\)</td><td>\(\frac{5}{10}\)</td></tr></tbody></table></div>
+<p>On vérifie que \(\frac{3}{10}+\frac{2}{10}+\frac{5}{10}=1\). Pour \(A\) : « le numéro est impair »,
+\(A=\{1\pv3\}\), donc \(\p(A)=\frac{3}{10}+\frac{5}{10}=\frac{8}{10}=0{,}8\).</p>
+</section></template>
+<template data-extrait="def-conditionnelle"><section class="encadre definition" id="def-conditionnelle"><h3>Définition 11 <span>(probabilité conditionnelle)</span></h3>
+<p>Soit \(A\) un événement de probabilité non nulle. La <strong>probabilité de \(B\) sachant \(A\)</strong>, notée \(\p_A(B)\), est la
+probabilité que \(B\) soit réalisé quand on sait que \(A\) est réalisé. Elle est définie par
+<div class="formule">\[\p_A(B)=\dfrac{\p(A\cap B)}{\p(A)}.\]</div></p>
+</section></template>
+<template data-extrait="exemple-7"><section class="encadre exemple" id="exemple-7"><h3>Exemple 7<span> : probabilité d'une intersection</span></h3>
+<p>Dans un lycée, \(60\,\%\) des élèves sont demi-pensionnaires (\(D\)) et, parmi eux, \(25\,\%\) prennent un dessert (\(S\)).
+On choisit un élève au hasard : \(\p(D)=0{,}6\) et \(\p_D(S)=0{,}25\), donc la probabilité qu'il soit demi-pensionnaire et
+prenne un dessert est \(\p(D\cap S)=\p(D)\times\p_D(S)=0{,}6\times0{,}25=0{,}15\).</p>
+</section></template>
+<template data-extrait="def-arbre"><section class="encadre definition" id="def-arbre"><h3>Définition 14 <span>(arbre pondéré)</span></h3>
+<p>Un <strong>arbre pondéré</strong> (ou arbre de probabilités) représente une expérience où l'on s'intéresse à deux événements
+\(A\) et \(B\), de probabilités non nulles :</p>
+<ul>
+<li>
+<p>le premier niveau sépare \(A\) et \(\nA\) ;</p>
+</li>
+<li>
+<p>le second niveau sépare \(B\) et \(\nB\) ;</p>
+</li>
+<li>
+<p>chaque branche porte une probabilité.</p>
+</li>
+</ul>
+<p>Un <strong>nœud</strong> est un point d'où partent plusieurs branches. Un <strong>chemin</strong> est une suite de branches de
+la racine à une extrémité : il représente l'intersection des événements rencontrés.</p>
+<figure class="graphique"><img src="figures/cours-07.svg" alt="Arbre pondéré de A puis B, avec les branches complémentaires" width="147" height="127" style="--largeur-figure:147" loading="lazy"></figure>
+<p> Chemin du haut : \(A\cap B\).</p>
+<p>Sur les branches du second niveau, on lit des <strong>probabilités conditionnelles</strong> : la branche qui va de \(A\) à \(B\)
+porte \(\p_A(B)\), la probabilité de l'événement d'arrivée sachant l'événement de départ.</p>
+</section></template>
+<template data-extrait="def-tests"><section class="encadre definition" id="def-tests"><h3>Définition 16 <span>(vocabulaire des tests de dépistage)</span></h3>
+<ul>
+<li>
+<p>Un <strong>faux positif</strong> est une personne non malade dont le test est positif ; un <strong>faux négatif</strong> est
+        une personne malade dont le test est négatif.</p>
+</li>
+<li>
+<p>La <strong>sensibilité</strong> du test est \(\p_M(T)\) : la probabilité que le test soit positif sachant que la personne
+        est malade.</p>
+</li>
+<li>
+<p>La <strong>spécificité</strong> du test est \(\p_{\overline{M}}(\overline{T})\) : la probabilité que le test soit négatif
+        sachant que la personne n'est pas malade.</p>
+</li>
+</ul>
+</section></template>
+</body></html>

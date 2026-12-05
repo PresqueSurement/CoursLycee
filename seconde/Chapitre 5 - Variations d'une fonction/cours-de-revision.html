@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Variations d&#x27;une fonction</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="variations.css">
+<script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]], "macros": {"Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "pv": "\\,;\\,", "R": "\\mathbb{R}", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "Q": "\\mathbb{Q}", "vecteur": ["\\overrightarrow{#1}", 1], "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Variations d&#x27;une fonction</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="definition-1"><section class="encadre definition" id="definition-1"><h3>Définition 1 <span>(fonction croissante, décroissante)</span></h3>
+<p>Soit \(f\) une fonction définie sur un intervalle \(I\). Pour tous réels \(a\) et \(b\) de \(I\) tels que \(a&lt;b\) :</p>
+<ul>
+<li>
+<p>\(f\) est <strong>croissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)\leqslant f(b)\), et <strong>strictement croissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)&lt;f(b)\) ;</p>
+</li>
+<li>
+<p>\(f\) est <strong>décroissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)\geqslant f(b)\), et <strong>strictement décroissante</strong> sur \(I\) si l&#x27;on a toujours \(f(a)&gt;f(b)\).</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="exemple-1"><section class="encadre exemple" id="exemple-1"><h3>Exemple 1 : <span>lire des variations sur une courbe</span></h3>
+<p>On a tracé ci-contre la courbe \(\Cf\) d&#x27;une fonction \(f\) définie sur \(\Intff{-3}{5}\). Cette fonction nous servira de «&nbsp;fil rouge &nbsp;» dans tout le chapitre.</p>
+<p>Décrire les variations de \(f\).</p>
+<figure id="figure-2"><img src="figures/cours-04.svg" alt="Courbe du fil rouge" width="205" height="122"><figcaption>Figure 2 : La courbe du fil rouge.</figcaption></figure>
+</section></template>
+<template data-extrait="definition-3"><section class="encadre definition" id="definition-3"><h3>Définition 3 <span>(tableau de variations)</span></h3>
+<p>Le <strong>tableau de variations</strong> de \(f\) résume ses variations. Il a deux lignes :</p>
+<ul>
+<li>
+<p>la première ligne donne les bornes de l&#x27;ensemble de définition et, dans l&#x27;ordre croissant, les valeurs de \(x\) où \(f\) change de sens de variation ;</p>
+</li>
+<li>
+<p>la seconde ligne donne le sens de variation par des <strong>flèches</strong> (qui montent : \(f\) strictement croissante ; qui descendent : \(f\) strictement décroissante ; horizontales : \(f\) constante), et, au bout des flèches, les <strong>images</strong> des réels de la première ligne.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="exemple-2"><section class="encadre exemple" id="exemple-2"><h3>Exemple 2 : <span>le tableau de variations du fil rouge</span></h3>
+<p>Dresser le tableau de variations de la fonction \(f\) du fil rouge (figure&nbsp;<a href="#figure-2">2</a>).</p>
+</section></template>
+<template data-extrait="methode-2"><section class="encadre methode" id="methode-2"><h3>Méthode : <span>comparer deux images avec le tableau de variations</span></h3>
+<p>Si \(a\) et \(b\) sont dans un <strong>même intervalle</strong> où \(f\) est strictement monotone, on peut comparer \(f(a)\) et \(f(b)\) sans les connaître :</p>
+<ul>
+<li>
+<p>si \(f\) est strictement croissante sur cet intervalle, \(f(a)\) et \(f(b)\) sont rangés <strong>dans le même ordre</strong> que \(a\) et \(b\) ;</p>
+</li>
+<li>
+<p>si \(f\) est strictement décroissante sur cet intervalle, ils sont rangés <strong>dans l&#x27;ordre contraire</strong>.</p>
+</li>
+</ul>
+<p>Sinon, le tableau seul ne permet pas toujours de conclure.</p>
+</section></template>
+<template data-extrait="definition-4"><section class="encadre definition" id="definition-4"><h3>Définition 4 <span>(maximum, minimum)</span></h3>
+<p>Soit \(f\) une fonction définie sur un intervalle \(I\), et \(a\) un réel de \(I\).</p>
+<ul>
+<li>
+<p>\(f(a)\) est le <strong>maximum</strong> de \(f\) sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\leqslant f(a)\) : c&#x27;est la <strong>plus grande image</strong>. On dit que ce maximum est <strong>atteint en</strong> \(a\).</p>
+</li>
+<li>
+<p>\(f(a)\) est le <strong>minimum</strong> de \(f\) sur \(I\) si, pour tout réel \(x\) de \(I\), \(f(x)\geqslant f(a)\) : c&#x27;est la <strong>plus petite image</strong>. On dit que ce minimum est <strong>atteint en</strong> \(a\).</p>
+</li>
+<li>
+<p>Un <strong>extremum</strong> est un maximum ou un minimum.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="exemple-5"><section class="encadre exemple" id="exemple-5"><h3>Exemple 5 : <span>un maximum démontré</span></h3>
+<p>Soit \(g\) la fonction définie sur \(\R\) par \(g(x)=4-(x+1)^2\). Montrer que \(g\) admet un maximum sur \(\R\), que l&#x27;on précisera.</p>
+</section></template>
+<template data-extrait="methode-6"><section class="encadre methode" id="methode-6"><h3>Méthode : <span>comparer \(f(a)\) et \(f(b)\) par le calcul</span></h3>
+<p>Pour comparer deux nombres, on étudie le <strong>signe de leur différence</strong> :</p>
+<ul>
+<li>
+<p>si \(f(b)-f(a)&gt;0\), alors \(f(a)&lt;f(b)\) ;</p>
+</li>
+<li>
+<p>si \(f(b)-f(a)&lt;0\), alors \(f(a)&gt;f(b)\).</p>
+</li>
+</ul>
+<p>Pour trouver ce signe, on <strong>factorise</strong> souvent \(f(b)-f(a)\), puis on applique la règle des signes.</p>
+</section></template>
+<template data-extrait="exemple-6"><section class="encadre exemple" id="exemple-6"><h3>Exemple 6 : <span>étude de la fonction \(f:x\longmapsto x^2-2x\)</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\R\) par</p>
+<div class="formule">\[f(x)=x^2-2x.\]</div>
+<ol>
+<li>
+<p>Montrer que, pour tout réel \(x\), \(f(x)=(x-1)^2-1\).</p>
+</li>
+<li>
+<p>En déduire que \(f\) admet un minimum sur \(\R\), que l&#x27;on précisera.</p>
+</li>
+<li>
+<p>Soit \(a\) et \(b\) deux réels. Montrer que \(f(b)-f(a)=(b-a)(a+b-2)\).</p>
+</li>
+<li>
+<p>En déduire les variations de \(f\) sur \(\Intof{-\infty}{1}\) et sur \(\Intfo{1}{+\infty}\), puis dresser son tableau de variations.</p>
+</li>
+</ol>
+</section></template>
+</body></html>

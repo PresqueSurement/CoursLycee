@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Trigonométrie</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="trigonometrie.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"pv": "\\mathpunct{;}", "arcc": ["\\overset{\\frown}{#1}", 1], "angd": ["\\widehat{#1}", 1], "Ce": "\\mathscr{C}", "Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "Z": "\\mathbb{Z}", "Intfo": ["\\left[#1\\,;#2\\right[", 2], "Intof": ["\\left]#1\\,;#2\\right]", 2], "Intff": ["\\left[#1\\,;#2\\right]", 2], "Intoo": ["\\left]#1\\,;#2\\right[", 2]}}, svg: {fontCache: 'global'}};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Trigonométrie</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%204%20-%20Trigonom%C3%A9trie%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:enroulement"><section class="encadre vert" id="def:enroulement"><h3>Définition 2 : enroulement, image d'un réel</h3><p>On trace la droite \(d\) tangente au cercle en \(I\), graduée comme l'axe des ordonnées : son origine est \(I\) et
+le point de \(d\) d'abscisse \(x\) est à la distance \(|x|\) de \(I\), vers le haut si \(x&gt;0\), vers le bas si \(x&lt;0\).</p>
+<p>On <strong>enroule</strong> la droite \(d\) autour du cercle : la partie positive dans le sens direct, la partie négative
+dans l'autre sens. Le point de \(d\) d'abscisse \(x\) vient se poser sur un point \(M\) du cercle :
+\(M\) est l'<strong>image</strong> du réel \(x\) sur le cercle (on dit aussi que \(M\) est <strong>associé</strong> à \(x\)).</p>
+<p>Pour \(x&gt;0\), l'arc \(\arcc{IM}\) parcouru dans le sens direct a pour longueur \(x\) : c'est le segment de \(d\) entre
+\(0\) et \(x\) qui s'est « couché » sur le cercle (voir activité 1).</p>
+<figure id="fig:enroulement"><img src="figures-cours/figure-03.svg" width="206" alt="Enroulement dans les deux sens"><figcaption><strong>Figure 2</strong> : \(M\) est l'image de \(x=1{,}2\) et \(M'\) celle de \(-2\).</figcaption></figure></section></template>
+<template data-extrait="prop:2kpi"><section class="encadre proposition" id="prop:2kpi"><h3>Proposition 3 : réels associés au même point</h3><p>Si \(M\) est l'image du réel \(x\), alors \(M\) est aussi l'image de tous les réels \(x+2k\pi\), où \(k\) est un entier
+relatif. Réciproquement, deux réels \(x\) et \(y\) ont la même image si et seulement si leur différence \(y-x\) est un
+multiple entier de \(2\pi\).</p></section></template>
+<template data-extrait="ex:images"><section class="encadre exemple" id="ex:images"><h3>Exemple 1 : images de quelques réels</h3><p>Un quart de tour a pour longueur \(\dfrac{2\pi}{4}=\dfrac{\pi}{2}\), un demi-tour \(\pi\). Donc :</p>
+<ul><li><p>\(0\) a pour image \(I\) ; \(\dfrac{\pi}{2}\) a pour image \(J\) ; \(\pi\) a pour image \(I'\) ;
+        \(\dfrac{3\pi}{2}\) a pour image \(J'\) ;</p></li><li><p>\(-\dfrac{\pi}{2}\) a pour image \(J'\) (un quart de tour dans le sens indirect), comme \(\dfrac{3\pi}{2}\)
+        (leur différence vaut \(\frac{3\pi}{2}+\frac{\pi}{2}=2\pi\)) ;</p></li><li><p>\(2\pi\), \(4\pi\), \(-2\pi\) ont pour image \(I\), comme \(0\).</p></li></ul></section></template>
+<template data-extrait="methode-1"><section class="encadre vert" id="methode-1"><h3>Méthode : placer l'image d'un réel sur le cercle</h3><p>Pour placer l'image d'un réel de la forme \(\dfrac{a\pi}{b}\) :</p>
+<ol><li><p>on enlève (ou on ajoute) des tours complets \(2\pi=\dfrac{2b\pi}{b}\) pour se ramener à un réel de
+        \(\Intfo{0}{2\pi}\) (ou de \(\Intof{-\pi}{\pi}\)), qui a la même image d'après la proposition <a href="#prop:2kpi">3</a> ;</p></li><li><p>on place ce réel en comptant des fractions de demi-tour : \(\dfrac{\pi}{2}\) est un quart de tour,
+        \(\dfrac{\pi}{4}\) un huitième de tour, \(\dfrac{\pi}{3}\) un sixième de tour, \(\dfrac{\pi}{6}\) un douzième.</p></li></ol>
+<p>Pour enlever le plus de tours d'un coup, on fait la division euclidienne du numérateur par \(2b\).</p></section></template>
+<template data-extrait="ex:placer"><section class="encadre exemple" id="ex:placer"><h3>Exemple 2 : réel de \(\Intfo{0}{2\pi}\) associé au même point</h3><p>Quel réel de \(\Intfo{0}{2\pi}\) a la même image que \(\dfrac{23\pi}{4}\) ? Placer cette image.</p></section></template>
+<template data-extrait="def:radian"><section class="encadre vert" id="def:radian"><h3>Définition 4 : radian</h3><p>Soit \(x\) un réel de \(\Intff{0}{\pi}\) et \(M\) son image sur le cercle trigonométrique. L'arc \(\arcc{IM}\) a pour
+longueur \(x\).</p>
+<p>On dit que l'angle géométrique \(\widehat{IOM}\) mesure <strong>\(x\) radians</strong> (en abrégé : \(x\) rad).</p>
+<p>Ainsi, un angle de \(1\) radian intercepte, sur un cercle de rayon \(1\), un arc de longueur \(1\) : l'arc a la même
+longueur que le rayon.</p>
+<figure id="fig:radian"><img src="figures-cours/figure-04.svg" width="219" alt="Angle au centre et arc de longueur x"><figcaption><strong>Figure 3</strong> : L'angle \(\widehat{IOM}\) mesure \(x\) radians.</figcaption></figure></section></template>
+<template data-extrait="prop:conversion"><section class="encadre proposition" id="prop:conversion"><h3>Proposition 5 : degrés et radians, longueur d'arc</h3><ul><li><p>\(\pi\) radians \(=180^\circ\) : les mesures en degrés et en radians d'un même angle sont proportionnelles, et
+        un angle de \(\alpha\) radians mesure \(\dfrac{180\,\alpha}{\pi}\) degrés.</p></li><li><p>Sur un cercle de rayon \(r\), un arc intercepté par un angle au centre de \(\alpha\) radians a pour
+        <strong>longueur</strong> \(\ell=r\,\alpha\).</p></li></ul></section></template>
+<template data-extrait="ex:conversion"><section class="encadre exemple" id="ex:conversion"><h3>Exemple 3 : conversion et longueur d'arc</h3><ul><li><p>\(75^\circ=\dfrac{75\pi}{180}\) rad \(=\dfrac{5\pi}{12}\) rad ; 
+        \(\dfrac{3\pi}{5}\) rad \(=\left(\dfrac{180\times3\pi}{5\pi}\right)^\circ=108^\circ\) ; 
+        \(1\) rad \(=\left(\dfrac{180}{\pi}\right)^\circ\approx57{,}3^\circ\).</p></li><li><p>Sur un cercle de rayon \(5\) cm, un angle au centre de \(\dfrac{\pi}{5}\) rad intercepte un arc de longueur
+        \(5\times\dfrac{\pi}{5}=\pi\approx3{,}14\) cm.</p></li></ul></section></template>
+<template data-extrait="methode-3"><section class="encadre vert" id="methode-3"><h3>Méthode : images de \(-x\), \(\pi-x\) et \(\pi+x\)</h3><p>Soit \(M\) l'image du réel \(x\) sur le cercle trigonométrique.</p>
+<ul><li><p>L'image de \(-x\) est le symétrique de \(M\) par rapport à l'<strong>axe des abscisses</strong> : on parcourt la même
+        longueur, dans l'autre sens.</p></li><li><p>L'image de \(\pi-x\) est le symétrique de \(M\) par rapport à l'<strong>axe des ordonnées</strong> : on part de \(I'\)
+        (image de \(\pi\)) et on recule de \(x\).</p></li><li><p>L'image de \(\pi+x\) est le symétrique de \(M\) par rapport à l'<strong>origine \(O\)</strong> : on ajoute un
+        demi-tour.</p></li></ul>
+<p>On le constate sur la figure ; on l'admet.</p>
+<figure id="fig:symetries"><img src="figures-cours/figure-06.svg" width="234" alt="Les trois symétriques du point M"><figcaption><strong>Figure 4</strong> : Les symétriques de \(M\).</figcaption></figure></section></template>
+<template data-extrait="ex:symetries"><section class="encadre exemple" id="ex:symetries"><h3>Exemple 4 : les symétriques de l'image de \(\frac{\pi}{6}\)</h3><p>\(M\) est l'image de \(\dfrac{\pi}{6}\). Son symétrique par rapport à l'axe des ordonnées est l'image de
+\(\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}\) ; son symétrique par rapport à \(O\) est l'image de
+\(\pi+\dfrac{\pi}{6}=\dfrac{7\pi}{6}\) ; son symétrique par rapport à l'axe des abscisses est l'image de
+\(-\dfrac{\pi}{6}\), et aussi de \(2\pi-\dfrac{\pi}{6}=\dfrac{11\pi}{6}\).</p></section></template>
+<template data-extrait="def:cossin"><section class="encadre vert" id="def:cossin"><h3>Définition 6 : cosinus et sinus d'un réel</h3><p>Soit \(x\) un réel et \(M\) son image sur le cercle trigonométrique.</p>
+<ul><li><p>Le <strong>cosinus</strong> de \(x\), noté \(\cos x\) ou \(\cos(x)\), est l'<strong>abscisse</strong> de \(M\).</p></li><li><p>Le <strong>sinus</strong> de \(x\), noté \(\sin x\) ou \(\sin(x)\), est l'<strong>ordonnée</strong> de \(M\).</p></li></ul>
+<p>Autrement dit : \(M\big(\cos x\pv\sin x\big)\).</p>
+<figure id="fig:cossin"><img src="figures-cours/figure-07.svg" width="196" alt="Projections de M sur les axes"><figcaption><strong>Figure 5</strong> : Cosinus et sinus de \(x\).</figcaption></figure></section></template>
+<template data-extrait="prop:cos2sin2"><section class="encadre proposition" id="prop:cos2sin2"><h3>Proposition 7 : relation entre cosinus et sinus</h3><p>Pour tout réel \(x\),</p>
+<div class="math-display">\[(\cos x)^2+(\sin x)^2=1, \qquad\text{que l'on écrit aussi}\qquad \cos^2x+\sin^2x=1.\]</div></section></template>
+<template data-extrait="ex:cos2sin2"><section class="encadre exemple" id="ex:cos2sin2"><h3>Exemple 6 : calculer un sinus à partir d'un cosinus</h3><p>On sait que \(\cos x=-\dfrac{5}{13}\) et que l'image de \(x\) est au-dessous de l'axe des abscisses. D'après la
+proposition <a href="#prop:cos2sin2">7</a>, \((\sin x)^2=1-\dfrac{25}{169}=\dfrac{144}{169}\), donc \(\sin x=\dfrac{12}{13}\) ou
+\(\sin x=-\dfrac{12}{13}\). Comme l'image de \(x\) a une ordonnée négative, \(\sin x=-\dfrac{12}{13}\).</p></section></template>
+<template data-extrait="prop:pisur4"><section class="encadre proposition" id="prop:pisur4"><h3>Proposition 9 : cosinus et sinus de \(\frac{\pi}{4}\)</h3><div class="math-display">\[\cos\frac{\pi}{4}=\frac{\sqrt2}{2}\qquad\text{et}\qquad\sin\frac{\pi}{4}=\frac{\sqrt2}{2}.\]</div></section></template>
+<template data-extrait="prop:pisur6"><section class="encadre proposition" id="prop:pisur6"><h3>Proposition 11 : cosinus et sinus de \(\frac{\pi}{6}\)</h3><div class="math-display">\[\cos\frac{\pi}{6}=\frac{\sqrt3}{2}\qquad\text{et}\qquad\sin\frac{\pi}{6}=\frac{1}{2}.\]</div></section></template>
+<template data-extrait="methode-4"><section class="encadre vert" id="methode-4"><h3>Méthode : cosinus et sinus d'un angle associé, par lecture du cercle</h3><p>Pour calculer le cosinus ou le sinus d'un réel comme \(\dfrac{5\pi}{6}\), \(\dfrac{7\pi}{6}\), \(-\dfrac{\pi}{6}\) :</p>
+<ol><li><p>on se ramène si besoin à \(\Intof{-\pi}{\pi}\) en enlevant des tours (méthode de la partie <a href="#sec:cercle">1</a>) ;</p></li><li><p>on place son image : c'est le symétrique de l'image d'une valeur remarquable du premier quart
+        (partie <a href="#sec:symetries">3</a>) ;</p></li><li><p>on lit ses coordonnées sur le cercle : <strong>mêmes valeurs absolues</strong>, et les <strong>signes</strong> sont ceux
+        du quart de cercle où se trouve le point.</p></li></ol>
+<figure id="fig:lecture"><img src="figures-cours/figure-12.svg" width="259" alt="Angles associés sur le cercle"><figcaption><strong>Figure 8</strong> : Les images de \(\frac{\pi}{6}\), \(\frac{5\pi}{6}\), \(-\frac{5\pi}{6}\) et \(-\frac{\pi}{6}\).</figcaption></figure></section></template>
+<template data-extrait="ex:equation"><section class="encadre exemple" id="ex:equation"><h3>Exemple 8 : une équation lue sur le cercle</h3><p>Résoudre l'équation \(\cos x=\dfrac12\) sur l'intervalle \(\Intfo{0}{2\pi}\).</p>
+<p>Les points du cercle d'abscisse \(\dfrac12\) sont sur la droite verticale d'équation \(x=\frac12\) : il y en a deux,
+l'image de \(\dfrac{\pi}{3}\) et son symétrique par rapport à l'axe des abscisses, image de \(-\dfrac{\pi}{3}\).</p>
+<p>Dans \(\Intfo{0}{2\pi}\), \(-\dfrac{\pi}{3}\) est remplacé par \(-\dfrac{\pi}{3}+2\pi=\dfrac{5\pi}{3}\).
+Les solutions sont \(\dfrac{\pi}{3}\) et \(\dfrac{5\pi}{3}\) (voir exercices 21 et 22).</p>
+<figure id="fig:equation"><img src="figures-cours/figure-13.svg" width="203" alt="Intersections du cercle avec la droite d’abscisse 1/2"><figcaption><strong>Figure 9</strong> : \(\cos x=\frac12\) sur \(\Intfo{0}{2\pi}\).</figcaption></figure></section></template>
+</body></html>

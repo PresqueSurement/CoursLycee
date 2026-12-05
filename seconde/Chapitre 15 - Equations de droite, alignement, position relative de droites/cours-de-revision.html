@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Équations de droite, alignement, position relative de droites</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="chapitre-15.css">
+<script src="../../commun/theme.js"></script>
+<script src="mathjax-chapitre-15.js"></script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Équations de droite, alignement, position relative de droites</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="prop-pointvecteur"><section class="encadre proposition" id="prop-pointvecteur"><h3>Proposition 2 <span>(droite définie par un point et un vecteur directeur)</span></h3>
+<p>Soit \(d\) une droite passant par un point \(A\), de vecteur directeur \(\vec{u}\). Pour tout point \(M\) du plan,</p>
+<div class="formule">\[M\in d \iff \text{les vecteurs } \vecteur{AM} \text{ et } \vec{u} \text{ sont colinéaires.}\]</div>
+<p>Une droite est donc entièrement déterminée par un de ses points et un vecteur directeur.</p>
+</section></template>
+<template data-extrait="ex-verifdirecteur"><section class="encadre exemple" id="ex-verifdirecteur"><h3>Exemple 1: avec la droite \(d\) de la figure <a href="#fig-directeur">1</a></h3>
+<p>Les vecteurs \(\vec{w}_1\coordp{-4}{-2}\) et \(\vec{w}_2\coordp{3}{2}\) sont-ils des vecteurs directeurs de \(d\) ? Le point \(M(5\pv 3)\) est-il sur \(d\) ?</p>
+</section></template>
+<template data-extrait="methode-4"><section class="encadre methode" id="methode-4"><h3>Méthode: déterminer une équation cartésienne d'une droite</h3>
+<ul>
+<li><strong>Un point \(A\) et un vecteur directeur \(\vec{u}\)</strong> : on écrit \(M(x\pv y)\in d\iff\dt{\vecteur{AM}}{\vec{u}}=0\), puis on développe (c'est la démarche de la preuve du théorème <a href="#th-cartesienne">3</a>).</li>
+<li><strong>Deux points \(A\) et \(B\)</strong> : \(\vecteur{AB}\) est un vecteur directeur ; on est ramené au cas précédent.</li>
+</ul>
+<p>On vérifie à la fin que les coordonnées des points donnés vérifient l'équation trouvée.</p>
+</section></template>
+<template data-extrait="ex-equationAB"><section class="encadre exemple" id="ex-equationAB"><h3>Exemple 2: équation de la droite \((AB)\)</h3>
+<p>Déterminer une équation cartésienne de la droite \((AB)\), avec \(A(-1\pv 2)\) et \(B(3\pv 4)\).</p>
+</section></template>
+<template data-extrait="methode-7"><section class="encadre methode" id="methode-7"><h3>Méthode: déterminer l'équation réduite d'une droite</h3>
+<ul>
+<li><strong>À partir d'une équation cartésienne</strong> (avec \(b\neq0\)) : on exprime \(y\) en fonction de \(x\).</li>
+<li><strong>À partir de deux points \(A\) et \(B\)</strong> : si \(x_A=x_B\), l'équation est \(x=x_A\). Sinon, on calcule \(m=\dfrac{y_B-y_A}{x_B-x_A}\), puis on trouve \(p\) en écrivant que \(A\) est sur la droite : \(y_A=mx_A+p\).</li>
+<li><strong>À partir d'un point et de la pente</strong> : on trouve directement \(p\) comme ci-dessus.</li>
+</ul>
+</section></template>
+<template data-extrait="ex-reduite"><section class="encadre exemple" id="ex-reduite"><h3>Exemple 5: équation réduite par deux points</h3>
+<p>Déterminer l'équation réduite de la droite \((EF)\), avec \(E(-2\pv 5)\) et \(F(4\pv 2)\).</p>
+</section></template>
+<template data-extrait="ex-paralleles"><section class="encadre exemple" id="ex-paralleles"><h3>Exemple 7: parallèles ? (équations cartésiennes)</h3>
+<p>Les droites \(d : -3x+2y+1=0\) et \(d' : 6x-4y+5=0\) sont-elles parallèles ? Si oui, sont-elles confondues ?</p>
+</section></template>
+<template data-extrait="methode-9"><section class="encadre methode" id="methode-9"><h3>Méthode: déterminer le point d'intersection de deux droites sécantes</h3>
+<p>Les droites \(d : y=mx+p\) et \(d' : y=m'x+p'\) (avec \(m\neq m'\)) ont un unique point commun \(I(x_I\pv y_I)\). Ses coordonnées vérifient les deux équations : \(y_I=mx_I+p\) et \(y_I=m'x_I+p'\).</p>
+<ol>
+<li>On résout l'équation \(mx+p=m'x+p'\), d'inconnue \(x\) : on trouve \(x_I\).</li>
+<li>On calcule \(y_I\) avec l'une des équations, et on vérifie avec l'autre.</li>
+</ol>
+<p>Si une droite est donnée par une équation cartésienne, on commence par chercher son équation réduite.</p>
+</section></template>
+<template data-extrait="methode-2"><section class="encadre methode" id="methode-2"><h3>Méthode: la parallèle à une droite passant par un point</h3>
+<p>Une parallèle à \(d : y=mx+p\) a la même pente \(m\) : son équation est \(y=mx+p'\), et l'on trouve \(p'\) en écrivant que le point donné est sur la droite. Par exemple, la parallèle à \(d : y=0{,}5x+1\) passant par \(C(4\pv -1)\) a pour équation \(y=0{,}5x+p'\) avec \(-1=0{,}5\times4+p'\), donc \(p'=-3\) : c'est la droite \(y=0{,}5x-3\).</p>
+</section></template>
+</body></html>

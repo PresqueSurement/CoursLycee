@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Application du produit scalaire</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="chapitre-8.css">
+<script src="../../commun/theme.js"></script>
+<script>
+window.MathJax = {tex:{macros:{
+vecteur:['\\overrightarrow{#1}',1],coordp:['\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)',2],
+coord:['\\begin{pmatrix}#1\\\\#2\\end{pmatrix}',2], norme:['\\left\\lVert #1\\right\\rVert',1],
+pv:'\\,;\\,', oij:'(O;\\vec\\imath,\\vec\\jmath)', Cer:'\\mathscr{C}', Cercle:'\\mathscr{C}', R:'\\mathbb{R}',
+Pb:'\\mathbb{P}', Intoo:['\\left]#1\\,;\\,#2\\right[',2]}},svg:{fontCache:'global'}};
+</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Application du produit scalaire</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%208%20-%20Application%20du%20produit%20scalaire%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="prop:normal"><section class="encadre proposition" id="prop:normal"><h3>Proposition 1 <span>(vecteur normal et équation cartésienne)</span></h3>Soit \(a\) et \(b\) deux réels tels que \((a\pv b)\neq(0\pv0)\), et \(\vec n\coordp{a}{b}\).
+<ol type="1" start="1">
+  <li> Une droite \(d\) de vecteur normal \(\vec n\) a une équation de la forme \(ax+by+c=0\), où \(c\) est un réel.
+  </li><li> Réciproquement, si \(d\) a pour équation \(ax+by+c=0\), alors \(\vec n\coordp{a}{b}\) est un vecteur normal
+        à \(d\).
+</li></ol></section></template>
+<template data-extrait="ex:normal"><section class="encadre exemple" id="ex:normal"><h3>Exemple 1 <span>(une droite par un point et un vecteur normal)</span></h3>Déterminer une équation de la droite \(d\) passant par \(A(2\pv1)\) et de vecteur normal \(\vec n\coordp{3}{-4}\).
+D&#x27;après la proposition <a href="#prop:normal">1</a>, \(d\) a une équation de la forme \(3x-4y+c=0\). Comme \(A\in d\),
+\(3\times2-4\times1+c=0\), donc \(c=-2\).
+Une équation de \(d\) est \(3x-4y-2=0\).
+On vérifie sur la figure : \(\vec u\coordp{4}{3}\) dirige \(d\), et \(\vec u\cdot\vec n=12-12=0\).
+<figure><img src="figures-cours/figure-02.svg" width="278" alt="Vecteurs directeur et normal à d"></figure>
+<br>
+<p class="legende">\(\vec n\) est normal à \(d\), \(\vec u\) la dirige.</p></section></template>
+<template data-extrait="ex:projete"><section class="encadre exemple" id="ex:projete"><h3>Exemple 4 <span>(un projeté orthogonal)</span></h3>Déterminer les coordonnées du projeté orthogonal \(H\) du point \(A(6\pv-2)\) sur la droite \(d\) d&#x27;équation
+\(2x-y+1=0\), puis la longueur \(AH\).
+<figure><img src="figures-cours/figure-03.svg" width="261" alt="Projeté orthogonal H sur d"></figure>
+<br>
+<p class="legende">Le projeté \(H\) de \(A\) sur \(d\).</p></section></template>
+<template data-extrait="prop:plusproche"><section class="encadre proposition" id="prop:plusproche"><h3>Proposition 3 <span>(le point le plus proche)</span></h3>Soit \(H\) le projeté orthogonal d&#x27;un point \(A\) sur une droite \(d\). Pour tout point \(M\) de \(d\) distinct de \(H\),
+\(AM&gt;AH\) : \(H\) est le point de \(d\) le plus proche de \(A\).</section></template>
+<template data-extrait="prop:equationcercle"><section class="encadre proposition" id="prop:equationcercle"><h3>Proposition 5 <span>(équation d&#x27;un cercle)</span></h3>Le cercle \(\Cercle\) de centre \(\Omega(a\pv b)\) et de rayon \(r\) a pour équation
+\[(x-a)^2+(y-b)^2=r^2.\]
+Autrement dit, un point \(M(x\pv y)\) appartient à \(\Cercle\) si et seulement si \((x-a)^2+(y-b)^2=r^2\).
+<figure><img src="figures-cours/figure-04.svg" width="160" alt="Cercle de centre Ω et de rayon r"></figure>
+<br>
+<p class="legende">\(M\in\Cercle\iff\Omega M=r\).</p></section></template>
+<template data-extrait="ex:equationcercle"><section class="encadre exemple" id="ex:equationcercle"><h3>Exemple 5 <span>(écrire une équation de cercle)</span></h3>Le cercle de centre \(\Omega(2\pv-1)\) et de rayon \(3\) a pour équation \((x-2)^2+(y+1)^2=9\). En développant :
+\(x^2-4x+4+y^2+2y+1=9\), soit \(x^2+y^2-4x+2y-4=0\) (autre équation du même cercle).</section></template>
+<template data-extrait="th:diametre"><section class="encadre theoreme" id="th:diametre"><h3>Théorème 8 <span>(cercle de diamètre \(\lbrack AB\rbrack\))</span></h3>Soit \(A\) et \(B\) deux points distincts. L&#x27;ensemble des points \(M\) tels que
+\[\vecteur{MA}\cdot\vecteur{MB}=0\]
+est le <strong>cercle de diamètre \([AB]\)</strong>.
+<figure><img src="figures-cours/figure-06.svg" width="141" alt="Triangle rectangle inscrit dans le cercle de diamètre AB"></figure>
+<br>
+<p class="legende">\(\vecteur{MA}\cdot\vecteur{MB}=0\).</p></section></template>
+<template data-extrait="ex:diametre"><section class="encadre exemple" id="ex:diametre"><h3>Exemple 8 <span>(le cercle de diamètre \(\lbrack AB\rbrack\), avec \(A(1\pv-2)\) et \(B(5\pv4)\))</span></h3>D&#x27;après le corollaire <a href="#cor:diametre">9</a>, une équation est \((x-1)(x-5)+(y+2)(y-4)=0\), soit
+\(x^2+y^2-6x-2y-3=0\). On vérifie avec la méthode de la partie <a href="#sec:cercle">3</a> : elle équivaut à
+\((x-3)^2+(y-1)^2=13\), cercle de centre \((3\pv1)\), le milieu de \([AB]\), et de rayon \(\sqrt{13}=\dfrac{AB}{2}\), car
+\(AB=\sqrt{16+36}=\sqrt{52}=2\sqrt{13}\).</section></template>
+</body></html>

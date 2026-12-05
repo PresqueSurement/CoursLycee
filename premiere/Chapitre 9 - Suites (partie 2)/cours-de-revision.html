@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Suites (partie 2)</title>
+<style>
+.math-display,.tableau,pre { overflow-x:auto; }
+table { border-collapse:collapse; margin:.6rem auto; }
+td,th { border:1px solid currentColor; padding:.25rem .55rem; text-align:center; }
+pre { padding:.65rem; border:1px solid var(--ligne,#a7aab2); border-radius:.4rem; }
+figcaption { font-size:.9em; }
+[data-page="cours"] .bandeau .titre-chapitre img { background:#204a83; }
+[data-page="exercices"] .bandeau .titre-chapitre img { background:#204a83; }
+[data-page="exercices"] .sommaire li:nth-child(2) { --accent:#13676a; }
+[data-page="exercices"] .sommaire li:nth-child(3) { --accent:var(--orange); }
+[data-page="exercices"] .sommaire li:nth-child(4) { --accent:#65478a; }
+.titre-chapitre { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+.bandeau .titre-chapitre img { width:160px; max-width:100%; border-radius:.25rem; }
+.figure { max-width:min(var(--figure-width),100%); }
+figure img { max-width:100%; height:auto; }
+.reponse:target,.exercice:target { outline:2px solid currentColor; outline-offset:.2rem; }
+ol[type="a"] { list-style-type:lower-alpha; }
+</style>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"N": "\\mathbb{N}", "R": "\\mathbb{R}", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "Intoo": ["\\left]#1\\pv #2\\right[", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2]}}, svg: {fontCache: 'global'}};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Suites (partie 2)</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%209%20-%20Suites%20%28partie%202%29%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:arithmetique"><section class="encadre definition" id="def:arithmetique"><h3>Définition 1 <span>(suite arithmétique)</span></h3><p>Une suite \((u_n)\) est <strong>arithmétique</strong> s'il existe un réel \(r\) tel que, pour tout entier naturel \(n\),</p>
+<div class="math-display">\[u_{n+1}=u_n+r.\]</div>
+<p>Le réel \(r\) s'appelle la <strong>raison</strong> de la suite. On passe d'un terme au suivant en <strong>ajoutant</strong> toujours le même nombre \(r\).</p></section></template>
+<template data-extrait="ex:reconnaitre-arith"><section class="encadre exemple" id="ex:reconnaitre-arith"><h3>Exemple 2 : arithmétique ou non ?</h3><p>Pour tout entier naturel \(n\), \(u_n=3n-2\) et \(v_n=n^2\).</p></section></template>
+<template data-extrait="def:geometrique"><section class="encadre definition" id="def:geometrique"><h3>Définition 6 <span>(suite géométrique)</span></h3><p>Une suite \((u_n)\) est <strong>géométrique</strong> s'il existe un réel \(q\) tel que, pour tout entier naturel \(n\),</p>
+<div class="math-display">\[u_{n+1}=q\times u_n.\]</div>
+<p>Le réel \(q\) s'appelle la <strong>raison</strong> de la suite. On passe d'un terme au suivant en <strong>multipliant</strong> toujours par le même nombre \(q\).</p></section></template>
+<template data-extrait="ex:reconnaitre-geo"><section class="encadre exemple" id="ex:reconnaitre-geo"><h3>Exemple 6 : géométrique ou non ?</h3><p>Pour tout entier naturel \(n\), \(w_n=3\times2^n\) et \(z_n=n^2+1\).</p></section></template>
+<template data-extrait="prop:somme-arith"><section class="encadre proposition" id="prop:somme-arith"><h3>Proposition 13 <span>(somme de termes consécutifs d'une suite arithmétique)</span></h3><p>Si \((u_n)\) est arithmétique, alors, pour tous entiers naturels \(p\leqslant n\),</p>
+<div class="math-display">\[\sum_{k=p}^{n}u_k=u_p+u_{p+1}+\dots+u_n=(n-p+1)\times\frac{u_p+u_n}{2}.\]</div>
+<p>Autrement dit : <strong>nombre de termes</strong> \(\times\) \(\dfrac{\text{premier terme}+\text{dernier terme}}{2}\).</p></section></template>
+<template data-extrait="ex:somme-arith"><section class="encadre exemple" id="ex:somme-arith"><h3>Exemple 11 : somme arithmétique</h3><ul><li><p>\((u_n)\) est arithmétique de premier terme \(u_0=3\) et de raison \(4\) : \(u_n=3+4n\), donc \(u_{19}=79\). La somme \(\displaystyle S=\sum_{k=0}^{19}u_k\) compte \(20\) termes : \(S=20\times\dfrac{3+79}{2}=820\).</p></li><li><p>La suite \((w_n)\) de l'exemple <a href="#ex:terme-arith">3</a> vérifie \(w_3=3\) et \(w_9=15\) : \(\displaystyle\sum_{k=3}^{9}w_k=7\times\frac{3+15}{2}=63\).</p></li></ul></section></template>
+</body></html>

@@ -125,4 +125,3 @@ mjx-container[jax="SVG"] > mjx-assistive-mml {
 @media (min-width: 38.01rem) {
   .liste-objectifs { grid-auto-flow: column; grid-template-rows: repeat(4, auto); }
 }
-

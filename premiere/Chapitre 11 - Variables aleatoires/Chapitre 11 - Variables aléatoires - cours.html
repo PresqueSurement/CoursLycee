@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables aléatoires · Cours</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="chapitre-11.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {"tex": {"macros": {"Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "e": "\\mathrm{e}", "pv": "\\,;\\,", "Intoo": ["\\left]#1\\pv #2\\right[", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intff": ["\\left[#1\\pv #2\\right]", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre"><div><p class="niveau">Première spécialité · Chapitre 11 · Cours</p><h1>Variables aléatoires</h1></div><img src="figures/cours-00.svg" width="165" alt="Diagramme du bandeau, avec le repère E(X)"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20exercice.html">Voir les exercices</a><a href="../">Première spécialité</a><a href="cours_variables_aleatoires.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><span aria-hidden="true">☰</span> Sommaire</summary><ol>
+<li class=""><a href="#partie-1"><span class="sommaire-numero">1</span><span>Variable aléatoire et loi de probabilité</span></a></li>
+<li class=""><a href="#partie-2"><span class="sommaire-numero">2</span><span>Espérance, variance, écart type</span></a></li>
+<li class=""><a href="#partie-3"><span class="sommaire-numero">3</span><span>Calculs sur les variables aléatoires</span></a></li>
+<li class=""><a href="#partie-4"><span class="sommaire-numero">4</span><span>Simulation d'échantillons</span></a></li>
+<li class=""><a href="#partie-5"><span class="sommaire-numero">5</span><span>Mémo</span></a></li>
+<li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol></details></nav>
+<div class="contenu-chapitre">
+
+<section class="encadre histoire" id="histoire-1"><h3>Note historique<span> · la valeur de l'espérance</span></h3>
+
+
+  <figure id="figure-1-dessin-1"><img src="figures/cours-01.svg" width="131" alt="Deux dés"></figure><br>
+  <p class="legende" id="legend-1">Figure 1 : Combien miser pour que le jeu soit équitable ?</p>
+
+
+
+En 1654, Blaise <strong>Pascal</strong> et Pierre de <strong>Fermat</strong> s'écrivent pour résoudre le «  problème des partis  » :
+comment partager équitablement les mises d'un jeu de hasard interrompu avant la fin ? En 1657, le Néerlandais
+Christiaan <strong>Huygens</strong> publie le premier traité de probabilités, <em>Du raisonnement dans les jeux de hasard</em>. Il y
+calcule ce que vaut un jeu pour un joueur, la «  valeur de son espérance  » : c'est l'origine du mot
+<strong>espérance</strong>, que nous utilisons encore.
+<br class="paragraphe">
+
+ Source : Wikipédia, articles «  Espérance mathématique  » et «  Problème des partis  ».
+
+</section>
+
+<section class="encadre objectifs" id="objectifs"><h3>Objectifs du chapitre</h3>
+
+<ul>
+  <li> Modéliser par une variable aléatoire.
+  </li>
+<li> Traduire une phrase par \(\{X\leqslant a\}\), \(\{X=a\}\)…
+  </li>
+<li> Déterminer une loi de probabilité.
+</li></ul>
+
+
+<ul>
+  <li> Calculer \(E(X)\), \(V(X)\), \(\sigma(X)\).
+  </li>
+<li> Linéarité, formule de König-Huygens.
+  </li>
+<li> Simuler, estimer \(E(X)\) par une moyenne.
+</li></ul>
+
+</section>
+
+<br class="paragraphe">
+
+<strong>Rappels.</strong> Chapitre&nbsp;2 : univers \(\Omega\), arbre pondéré (proposition&nbsp;5), partition (définition&nbsp;6). Une probabilité
+\(\Pb\) sur un univers fini \(\Omega\) associe à chaque issue un nombre de \(\Intff{0}{1}\), la somme de ces nombres valant \(1\) ;
+\(\Pb(A)\) est la somme des probabilités des issues qui composent \(A\). Chapitre&nbsp;9 : notation \(\Sigma\) (définition&nbsp;10).
+Statistiques (2de) : moyenne pondérée, écart type. Dans tout le chapitre, \(\Omega\) est un univers <strong>fini</strong>.
+<section class="partie "><h2 id="partie-1"><span>1</span> Variable aléatoire et loi de probabilité</h2>
+
+
+<br class="paragraphe">
+
+Un nombre qui dépend du hasard, comme le gain à un jeu (voir activité&nbsp;2), se modélise par une variable aléatoire.
+<section class="encadre definition" id="definition-1"><h3>Définition 1<span> · variable aléatoire</span></h3>
+
+Une <strong>variable aléatoire</strong> \(X\) est une <strong>fonction</strong> définie sur l'univers \(\Omega\) et à valeurs réelles : à chaque
+issue \(\omega\), elle associe un nombre réel \(X(\omega)\). Pour tout réel \(a\), on note :
+<ul>
+  <li> \(\{X=a\}\) l'évènement «  \(X\) prend la valeur \(a\)  », formé des issues \(\omega\) telles que \(X(\omega)=a\) ;
+  </li>
+<li> \(\{X\leqslant a\}\) l'évènement «  \(X\) prend une valeur inférieure ou égale à \(a\)  » ; de même
+        \(\{X&lt;a\}\), \(\{X\geqslant a\}\), \(\{X&gt;a\}\).
+</li></ul>
+Leurs probabilités se notent \(\Pb(X=a)\), \(\Pb(X\leqslant a)\), etc.
+</section>
+
+<section class="encadre exemple" id="exemple-1"><h3>Exemple 1<span> · une variable aléatoire est une fonction</span></h3>
+
+
+On lance deux fois une pièce équilibrée (\(P\) : pile, \(F\) : face). L'univers est
+\(\Omega=\{PP\pv PF\pv FP\pv FF\}\), formé de quatre issues équiprobables. On note \(X\) le <strong>nombre de piles</strong> obtenus. \(X\) est la fonction définie par le tableau ci-contre.
+<br class="paragraphe">
+
+
+
+\(X\) prend les valeurs \(0\), \(1\) et \(2\). L'évènement \(\{X=1\}\) est \(\{PF\pv FP\}\), donc \(\Pb(X=1)=\dfrac24=\dfrac12\).
+L'évènement «  obtenir au moins un pile  » s'écrit \(\{X\geqslant1\}=\{PP\pv PF\pv FP\}\) : \(\Pb(X\geqslant1)=\dfrac34\).
+
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(\omega\)</th><th scope="col">\(PP\)</th><th scope="col">\(PF\)</th><th scope="col">\(FP\)</th><th scope="col">\(FF\)</th></tr><tr><th scope="row">\(X(\omega)\)</th><td>\(2\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td></tr></table></div>
+
+<figure id="figure-2-dessin-2"><img src="figures/cours-02.svg" width="135" alt="Correspondance entre les résultats des deux lancers et le nombre de piles"></figure>
+
+</section>
+
+<section class="encadre attention" id="attention-1"><h3>Attention<span> · traduire les phrases</span></h3>
+«  au moins \(3\)  » : \(\{X\geqslant3\}\) ; «  au plus \(3\)  » : \(\{X\leqslant3\}\) ; «  moins de \(3\)  » : \(\{X&lt;3\}\) ;
+«  plus de \(3\)  » : \(\{X&gt;3\}\). Le contraire de \(\{X\geqslant3\}\) est \(\{X&lt;3\}\) (et non \(\{X\leqslant3\}\)) :
+\(\Pb(X&lt;3)=1-\Pb(X\geqslant3)\).
+</section>
+
+<section class="encadre definition" id="definition-2"><h3>Définition 2<span> · loi de probabilité</span></h3>
+
+Soit \(X\) une variable aléatoire qui prend les valeurs \(x_1\), \(x_2\), …, \(x_r\) (distinctes). Donner la <strong>loi de
+probabilité</strong> de \(X\), c'est donner la probabilité \(p_i=\Pb(X=x_i)\) de chacune de ces valeurs. On la présente en
+général dans un tableau :
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(x_1\)</th><th scope="col">\(x_2\)</th><th scope="col">\(\dots\)</th><th scope="col">\(x_r\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(p_1\)</td><td>\(p_2\)</td><td>\(\dots\)</td><td>\(p_r\)</td></tr></table></div>
+
+
+</section>
+
+<section class="encadre proposition" id="proposition-3"><h3>Proposition 3<span> · somme des probabilités</span></h3>
+
+Avec les notations de la définition&nbsp;<a href="#definition-2">2</a>,   \(p_1+p_2+\dots+p_r=\displaystyle\sum_{i=1}^{r}p_i=1\).
+</section>
+
+<section class="encadre preuvep" id="preuvep-1"><h3>Preuve</h3>
+Chaque issue \(\omega\) appartient à un et un seul des évènements \(\{X=x_1\}\), …, \(\{X=x_r\}\) (celui pour lequel
+\(x_i=X(\omega)\)). Ces évènements forment donc une partition de \(\Omega\) (définition&nbsp;6 du chapitre&nbsp;2), et la somme de
+leurs probabilités est la somme des probabilités de toutes les issues, c'est-à-dire \(\Pb(\Omega)=1\).
+</section>
+
+<section class="encadre exemple" id="exemple-2"><h3>Exemple 2<span> · le jeu du dé</span></h3>
+
+On lance un dé équilibré à six faces. Si le dé donne \(1\), \(2\) ou \(3\), le joueur perd \(2\)€ ; s'il donne \(4\) ou \(5\),
+il gagne \(1\)€ ; s'il donne \(6\), il gagne \(4\)€. On note \(X\) le <strong>gain</strong> du joueur (un gain négatif est une
+perte). \(X\) prend les valeurs \(-2\), \(1\) et \(4\), et les six faces sont équiprobables :
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-2\)</th><th scope="col">\(1\)</th><th scope="col">\(4\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(\dfrac36=\dfrac12\)</td><td>\(\dfrac26=\dfrac13\)</td><td>\(\dfrac16\)</td></tr></table></div>
+
+
+On vérifie que \(\frac12+\frac13+\frac16=1\). La probabilité que le joueur gagne de l'argent est
+\(\Pb(X&gt;0)=\Pb(X=1)+\Pb(X=4)=\frac13+\frac16=\frac12\).
+</section>
+
+<section class="encadre methode" id="methode-1"><h3>Méthode<span> · déterminer la loi d'une variable aléatoire</span></h3>
+<ol>
+  <li> Décrire l'expérience (arbre pondéré, tableau…) et lister les <strong>valeurs</strong> prises par \(X\).
+  </li>
+<li> Pour chaque valeur \(x_i\), calculer \(\Pb(X=x_i)\) en regroupant les issues qui donnent cette valeur.
+  </li>
+<li> Présenter la loi dans un tableau et <strong>vérifier</strong> que la somme des probabilités vaut \(1\).
+</li></ol>
+</section>
+
+<section class="encadre exemple" id="exemple-3"><h3>Exemple 3<span> · une urne, deux tirages sans remise</span></h3>
+
+
+Une urne contient \(3\) boules rouges (\(R\)) et \(2\) boules vertes (\(V\)). On tire au hasard une boule, on ne la remet pas,
+puis on tire une seconde boule. On note \(X\) le nombre de boules rouges obtenues. Déterminer la loi de \(X\).
+
+
+<figure id="figure-2-dessin-3"><img src="figures/cours-03.svg" width="211" alt="Arbre pondéré des deux tirages"></figure>
+<p class="legende" id="legend-2">Figure 2 : Arbre pondéré des deux tirages.</p>
+
+
+<section class="encadre redaction" id="redaction-1"><h3>Rédaction</h3>
+<strong>Valeurs</strong> ·  On tire deux boules : \(X\) prend les valeurs \(0\), \(1\) et \(2\) (figure&nbsp;<a href="#legend-2">2</a>).
+<br class="paragraphe">
+
+<strong>Probabilités</strong> ·  Avec les règles de l'arbre pondéré (proposition&nbsp;5 du chapitre&nbsp;2) :
+\(\Pb(X=2)=\dfrac35\times\dfrac24=\dfrac{3}{10}\) ;   \(\Pb(X=0)=\dfrac25\times\dfrac14=\dfrac{1}{10}\) ;<br>
+\(\Pb(X=1)=\dfrac35\times\dfrac24+\dfrac25\times\dfrac34=\dfrac{3}{10}+\dfrac{3}{10}=\dfrac{6}{10}=\dfrac35\)
+(deux chemins : \(RV\) et \(VR\)).
+<br class="paragraphe">
+
+<strong>Loi</strong> ·  Vérification : \(0{,}1+0{,}6+0{,}3=1\).
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}1\)</td><td>\(0{,}6\)</td><td>\(0{,}3\)</td></tr></table></div>
+
+
+</section>
+
+</section>
+
+<section class="encadre remarque" id="remarque-1"><h3>Remarque</h3>
+
+On représente une loi par un <strong>diagramme en bâtons</strong> : la hauteur du bâton placé en \(x_i\) est \(\Pb(X=x_i)\)
+(figure&nbsp;<a href="#legend-3">3</a>, pour le jeu du dé de l'exemple&nbsp;<a href="#exemple-2">2</a>). On voit d'un coup d'◉ les valeurs
+les plus probables.
+
+
+<figure id="figure-3-dessin-4"><img src="figures/cours-04.svg" width="202" alt="Diagramme en bâtons de la loi du gain"></figure>
+<p class="legende" id="legend-3">Figure 3 : Loi du gain \(X\) du jeu du dé.</p>
+
+
+</section>
+
+<section class="encadre methode" id="methode-2"><h3>Méthode<span> · simuler une variable aléatoire en Python</span></h3>
+
+<code>random()</code> (module <code>random</code>) renvoie un nombre au hasard dans \(\Intfo{0}{1}\) : il est inférieur à \(0{,}5\)
+avec la probabilité \(0{,}5\), compris entre \(0{,}5\) et \(0{,}5+\frac13\) avec la probabilité \(\frac13\), etc. La fonction
+<code>simu_X</code> ci-contre renvoie donc \(-2\) avec la probabilité \(\frac12\), \(1\) avec la probabilité \(\frac13\) et \(4\) avec
+la probabilité \(1-\frac56=\frac16\) : elle <strong>simule</strong> le gain \(X\) du jeu du dé.
+<br class="paragraphe">
+
+
+
+On peut aussi simuler le dé lui-même avec <code>randint(1, 6)</code>, qui renvoie un entier au hasard entre \(1\) et \(6\).
+
+
+<pre><code>from random import random
+
+def simu_X():
+    a = random()
+    if a &lt; 1/2:
+        return -2
+    if a &lt; 5/6:     # 1/2 + 1/3
+        return 1
+    return 4</code></pre>
+
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-partie-1" aria-labelledby="entrainement-partie-1-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-partie-1-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La loi d’une variable aléatoire associe une probabilité à chaque valeur possible.</legend>
+      <label><input type="radio" name="entrainement-partie-1-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-1-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La loi d’une variable aléatoire associe une probabilité à chaque valeur possible.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Une variable prend \(0\) avec probabilité \(1/3\) et \(1\) sinon. Quelle est la probabilité de \(1\) ?</legend>
+      <label><input type="radio" name="entrainement-partie-1-2" value="0" required> <span>\(\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-partie-1-2" value="1" required> <span>\(1+\frac1{3}\)</span></label>
+      <label><input type="radio" name="entrainement-partie-1-2" value="2" required> <span>\(1-\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-partie-1-2" value="3" required> <span>\(1-\frac1{3}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On complète la somme des deux probabilités à 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Les valeurs d’une variable aléatoire sont forcément positives.</legend>
+      <label><input type="radio" name="entrainement-partie-1-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-1-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les valeurs peuvent être négatives, nulles ou positives selon la variable choisie.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Une variable prend \(0\) avec probabilité \(1/4\) et \(1\) sinon. Quelle est la probabilité de \(1\) ?</legend>
+      <label><input type="radio" name="entrainement-partie-1-4" value="0" required> <span>\(1-\frac1{5}\)</span></label>
+      <label><input type="radio" name="entrainement-partie-1-4" value="1" required> <span>\(1-\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-partie-1-4" value="2" required> <span>\(\frac1{4}\)</span></label>
+      <label><input type="radio" name="entrainement-partie-1-4" value="3" required> <span>\(1+\frac1{4}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On complète la somme des deux probabilités à 1.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. La somme des probabilités d’une loi vaut 1.</legend>
+      <label><input type="radio" name="entrainement-partie-1-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-1-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La somme des probabilités d’une loi vaut 1.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie "><h2 id="partie-2"><span>2</span> Espérance, variance, écart type</h2>
+
+
+<br class="paragraphe">
+
+Dans cette partie, \(X\) est une variable aléatoire de loi : 
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(x_1\)</th><th scope="col">\(\dots\)</th><th scope="col">\(x_r\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(p_1\)</td><td>\(\dots\)</td><td>\(p_r\)</td></tr></table></div>
+
+<section class="encadre definition" id="definition-4"><h3>Définition 4<span> · espérance</span></h3>
+
+L'<strong>espérance</strong> de \(X\) est le nombre réel
+<div class="math-display">\[E(X)=\sum_{i=1}^{r}p_i\,x_i=p_1x_1+p_2x_2+\dots+p_rx_r.\]</div>
+</section>
+
+<section class="encadre remarque" id="remarque-2"><h3>Remarque</h3>
+<ul>
+  <li> \(E(X)\) est la <strong>moyenne</strong> des valeurs \(x_i\) pondérées par leurs probabilités (en statistique,
+        \(\bar x=f_1x_1+\dots+f_rx_r\) avec les fréquences \(f_i\)). Elle s'exprime dans la même unité que \(X\).
+  </li>
+<li> Si l'on répète un grand nombre de fois l'expérience, la moyenne des valeurs obtenues est en général proche de
+        \(E(X)\) (on l'observe en partie&nbsp;<a href="#partie-4">4</a>) : \(E(X)\) est la valeur «  moyenne  » que l'on peut espérer.
+</li></ul>
+</section>
+
+<section class="encadre exemple" id="exemple-4"><h3>Exemple 4<span> · espérance du gain au jeu du dé</span></h3>
+
+Avec la loi de l'exemple&nbsp;<a href="#exemple-2">2</a> : 
+\(E(X)=\dfrac12\times(-2)+\dfrac13\times1+\dfrac16\times4=-1+\dfrac13+\dfrac23=0\).<br>
+Sur un grand nombre de parties, le joueur ne gagne rien et ne perd rien en moyenne.
+</section>
+
+<section class="encadre definition" id="definition-5"><h3>Définition 5<span> · jeu équitable</span></h3>
+
+Si \(X\) est le gain algébrique d'un joueur, on dit que le jeu est <strong>équitable</strong> lorsque \(E(X)=0\) ;
+il est <strong>favorable</strong> au joueur si \(E(X)&gt;0\), <strong>défavorable</strong> si \(E(X)&lt;0\).
+</section>
+
+<section class="encadre attention" id="attention-2"><h3>Attention<span> · l'espérance n'est pas toujours une valeur prise</span></h3>
+Au jeu du dé, \(E(X)=0\) alors que \(X\) ne prend jamais la valeur \(0\) : à chaque partie, le joueur gagne ou perd.
+L'espérance est une moyenne, pas un résultat possible.
+</section>
+
+<section class="encadre definition" id="definition-6"><h3>Définition 6<span> · variance, écart type</span></h3>
+
+La <strong>variance</strong> de \(X\) est le nombre réel
+<div class="math-display">\[V(X)=\sum_{i=1}^{r}p_i\big(x_i-E(X)\big)^2=p_1\big(x_1-E(X)\big)^2+\dots+p_r\big(x_r-E(X)\big)^2.\]</div>
+L'<strong>écart type</strong> de \(X\) est le nombre réel \(\sigma(X)=\sqrt{V(X)}\).
+</section>
+
+<section class="encadre remarque" id="remarque-3"><h3>Remarque</h3>
+<ul>
+  <li> \(V(X)\) est une somme de nombres positifs : \(V(X)\geqslant0\), donc \(\sigma(X)\) est bien défini.
+  </li>
+<li> \(V(X)\) est la moyenne (pondérée par les probabilités) des carrés des écarts à l'espérance. L'écart type
+        s'exprime dans la même unité que \(X\). Comme en statistique, il mesure la <strong>dispersion</strong> des valeurs de \(X\)
+        autour de \(E(X)\) : plus il est petit, plus les valeurs probables sont proches de l'espérance.
+</li></ul>
+</section>
+
+<section class="encadre exemple" id="exemple-5"><h3>Exemple 5<span> · deux jeux de même espérance</span></h3>
+
+
+<strong>Jeu A</strong> : le jeu du dé, \(E(X)=0\).
+<div class="math-display">\[V(X)=\tfrac12(-2-0)^2+\tfrac13(1-0)^2+\tfrac16(4-0)^2\]</div><div class="math-display">\[\phantom{V(X)}=2+\tfrac13+\tfrac83=5,\]</div>
+donc \(\sigma(X)=\sqrt5\approx2{,}24\)€.
+<br class="paragraphe">
+
+
+
+<strong>Jeu B</strong> : on lance une pièce ; pile, on gagne \(1\)€, face, on perd \(1\)€. Le gain \(Y\) vaut \(1\) ou \(-1\)
+avec la probabilité \(\frac12\) : \(E(Y)=0\), \(V(Y)=\frac12\times1+\frac12\times1=1\), \(\sigma(Y)=1\)€.
+<br class="paragraphe">
+
+
+
+Les deux jeux sont équitables, mais le jeu A est plus «  risqué  » : ses gains sont plus dispersés
+(figure&nbsp;<a href="#legend-4">4</a>).
+
+
+<figure id="figure-4-dessin-5"><img src="figures/cours-05.svg" width="156" alt="Diagrammes des deux jeux de même espérance"></figure>
+<p class="legende" id="legend-4">Figure 4 : Même espérance, dispersions différentes.</p>
+
+
+</section>
+
+<section class="encadre methode" id="methode-3"><h3>Méthode<span> · calculer \(E(X)\), \(V(X)\) et \(\sigma(X)\) en Python</span></h3>
+
+On range les valeurs \(x_i\) dans une liste <code>Lx</code> et les probabilités \(p_i\) dans une liste <code>Lp</code>,
+<strong>dans le même ordre</strong> : <code>Lp[i]</code> est la probabilité de <code>Lx[i]</code>. Chaque fonction parcourt les
+indices <code>i</code> de \(0\) à \(r-1\) et additionne les termes de la définition.
+<br class="paragraphe">
+
+
+
+Pour le jeu du dé : <code>esperance([-2, 1, 4], [1/2, 1/3, 1/6])</code> renvoie \(0\) (à un arrondi près) et
+<code>ecart_type</code> renvoie \(2{,}236\ldots\approx\sqrt5\).
+Autre algorithme avec des listes : la fréquence des lettres d'un texte (voir exercice&nbsp;51).
+
+
+<pre><code>from math import sqrt
+
+def esperance(Lx, Lp):
+    E = 0
+    for i in range(len(Lx)):
+        E = E + Lp[i] * Lx[i]
+    return E
+
+def variance(Lx, Lp):
+    m = esperance(Lx, Lp)
+    V = 0
+    for i in range(len(Lx)):
+        V = V + Lp[i] * (Lx[i] - m)**2
+    return V
+
+def ecart_type(Lx, Lp):
+    return sqrt(variance(Lx, Lp))</code></pre>
+
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-partie-2" aria-labelledby="entrainement-partie-2-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-partie-2-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. L’espérance est une moyenne pondérée par les probabilités.</legend>
+      <label><input type="radio" name="entrainement-partie-2-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-2-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’espérance est une moyenne pondérée par les probabilités.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. \(X\) prend \(0\) et \(6\) à probabilités égales. Quelle est son espérance ?</legend>
+      <label><input type="radio" name="entrainement-partie-2-2" value="0" required> <span>\(9\)</span></label>
+      <label><input type="radio" name="entrainement-partie-2-2" value="1" required> <span>\(0\)</span></label>
+      <label><input type="radio" name="entrainement-partie-2-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-partie-2-2" value="3" required> <span>\(6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend la moyenne des deux valeurs équiprobables.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La variance peut être négative.</legend>
+      <label><input type="radio" name="entrainement-partie-2-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-2-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La variance est une moyenne pondérée de carrés, donc elle est positive ou nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. \(X\) prend \(0\) et \(8\) à probabilités égales. Quelle est son espérance ?</legend>
+      <label><input type="radio" name="entrainement-partie-2-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-partie-2-4" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-partie-2-4" value="2" required> <span>\(16\)</span></label>
+      <label><input type="radio" name="entrainement-partie-2-4" value="3" required> <span>\(0\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On prend la moyenne des deux valeurs équiprobables.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. L’écart type est la racine carrée de la variance.</legend>
+      <label><input type="radio" name="entrainement-partie-2-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-2-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. L’écart type est la racine carrée de la variance.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie "><h2 id="partie-3"><span>3</span> Calculs sur les variables aléatoires</h2>
+
+
+<section class="encadre definition" id="definition-7"><h3>Définition 7<span> · opérations sur les variables aléatoires</span></h3>
+
+Soient \(X\) et \(Y\) deux variables aléatoires définies sur le même univers \(\Omega\), et \(a\), \(b\) deux réels. On définit
+les variables aléatoires \(aX+b\), \(X+Y\) et \(X^2\) par : pour toute issue \(\omega\),
+<div class="math-display">\[(aX+b)(\omega)=a\,X(\omega)+b\ ;\qquad(X+Y)(\omega)=X(\omega)+Y(\omega)\ ;\qquad X^2(\omega)=\big(X(\omega)\big)^2.\]</div>
+</section>
+
+<section class="encadre remarque" id="remarque-4"><h3>Remarque</h3>
+Si \(a\neq0\) et si \(X\) a la loi de la partie&nbsp;<a href="#partie-2">2</a>, \(aX+b\) prend les valeurs \(ax_1+b\), …, \(ax_r+b\)
+(distinctes), avec les <strong>mêmes</strong> probabilités \(p_1\), …, \(p_r\). Par exemple, si un casino double tous les gains du
+jeu du dé et offre \(1\)€ à chaque partie, le nouveau gain est \(2X+1\), qui vaut \(-3\), \(3\) ou \(9\) avec les probabilités
+\(\frac12\), \(\frac13\), \(\frac16\).
+</section>
+
+<section class="encadre proposition" id="proposition-8"><h3>Proposition 8<span> · espérance calculée sur les issues</span></h3>
+
+Si \(\Omega=\{\omega_1\pv\omega_2\pv\dots\pv\omega_N\}\), alors
+<div class="math-display">\[E(X)=\sum_{k=1}^{N}X(\omega_k)\,\Pb(\{\omega_k\})=X(\omega_1)\,\Pb(\{\omega_1\})+\dots+X(\omega_N)\,\Pb(\{\omega_N\}).\]</div>
+En particulier, \(E(X^2)=\displaystyle\sum_{i=1}^{r}p_i\,x_i^2\).
+</section>
+
+<section class="encadre preuvep" id="preuvep-2"><h3>Preuve</h3>
+On regroupe les termes de la somme selon la valeur de \(X(\omega_k)\). Les issues pour lesquelles \(X(\omega_k)=x_i\) forment
+l'évènement \(\{X=x_i\}\) : leurs termes valent \(x_i\,\Pb(\{\omega_k\})\), et leur somme est \(x_i\) multiplié par la somme
+de leurs probabilités, c'est-à-dire \(x_i\,\Pb(X=x_i)=p_i\,x_i\). En additionnant pour \(i\) allant de \(1\) à \(r\), on trouve
+\(\sum p_ix_i=E(X)\). <br>
+De même, pour les issues de \(\{X=x_i\}\), \(X^2(\omega_k)=x_i^2\) : en appliquant la formule à la variable \(X^2\) et en
+regroupant de la même façon, \(E(X^2)=\sum p_i\,x_i^2\).
+</section>
+
+<section class="encadre exemple" id="exemple-6"><h3>Exemple 6<span> · sur l'exemple des deux pièces</span></h3>
+
+Avec l'exemple&nbsp;<a href="#exemple-1">1</a> (quatre issues de probabilité \(\frac14\)) :
+\(E(X)=2\times\frac14+1\times\frac14+1\times\frac14+0\times\frac14=1\), comme avec la loi :
+\(E(X)=0\times\frac14+1\times\frac12+2\times\frac14=1\).
+</section>
+
+<section class="encadre proposition" id="proposition-9"><h3>Proposition 9<span> · linéarité de l'espérance</span></h3>
+
+Soient \(X\) et \(Y\) deux variables aléatoires définies sur le même univers, et \(a\), \(b\) deux réels.
+<div class="math-display">\[E(X+Y)=E(X)+E(Y)\qquad\text{et}\qquad E(aX+b)=a\,E(X)+b.\]</div>
+</section>
+
+<section class="encadre preuvep" id="preuvep-3"><h3>Preuve</h3>
+On utilise la proposition&nbsp;<a href="#proposition-8">8</a>, avec \(p_k=\Pb(\{\omega_k\})\) :
+<ul>
+  <li> \(E(X+Y)=\sum\big(X(\omega_k)+Y(\omega_k)\big)p_k=\sum X(\omega_k)\,p_k+\sum Y(\omega_k)\,p_k=E(X)+E(Y)\) ;
+  </li>
+<li> \(E(aX+b)=\sum\big(a\,X(\omega_k)+b\big)p_k=a\sum X(\omega_k)\,p_k+b\sum p_k=a\,E(X)+b\times1\),
+</li></ul>
+toutes les sommes portant sur \(k\) allant de \(1\) à \(N\) (la somme des probabilités des issues vaut \(1\)).
+</section>
+
+<section class="encadre exemple" id="exemple-7"><h3>Exemple 7<span> · somme de deux dés, mise d'un jeu équitable</span></h3>
+
+<ol>
+  <li> On lance deux dés équilibrés ; \(D_1\) et \(D_2\) sont les nombres obtenus, \(S=D_1+D_2\) leur somme.
+        \(E(D_1)=\frac16(1+2+3+4+5+6)=3{,}5\), de même \(E(D_2)=3{,}5\), donc \(E(S)=E(D_1)+E(D_2)=7\), sans calculer
+        la loi de \(S\) (qui a onze valeurs).
+  </li>
+<li> Une loterie propose \(10\) billets : \(1\) billet gagne \(20\)€, \(3\) billets gagnent \(5\)€, les autres rien.
+        Quelle mise \(m\) demander pour que le jeu soit équitable ?
+</li></ol>
+<section class="encadre redaction" id="redaction-2"><h3>Rédaction</h3>
+<strong>Modéliser</strong> ·  Soit \(X\) le montant gagné : \(\Pb(X=20)=0{,}1\), \(\Pb(X=5)=0{,}3\), \(\Pb(X=0)=0{,}6\).
+\(E(X)=0{,}1\times20+0{,}3\times5+0{,}6\times0=3{,}5\).
+<br class="paragraphe">
+
+<strong>Gain algébrique</strong> ·  Le gain du joueur est \(G=X-m\) ; par linéarité, \(E(G)=E(X)-m=3{,}5-m\).
+<br class="paragraphe">
+
+<strong>Conclure</strong> ·  Le jeu est équitable si \(E(G)=0\), soit \(m=3{,}5\) : il faut demander une mise de \(3{,}50\)€.
+</section>
+
+</section>
+
+<section class="encadre proposition" id="proposition-10"><h3>Proposition 10<span> · formule de König-Huygens</span></h3>
+
+Pour toute variable aléatoire \(X\),  \(V(X)=E(X^2)-\big(E(X)\big)^2\).
+</section>
+
+<section class="encadre preuvep" id="preuvep-4"><h3>Preuve</h3>
+On note \(\mu=E(X)\). En développant \((x_i-\mu)^2=x_i^2-2\mu x_i+\mu^2\) :
+<div class="math-display">\[V(X)=\sum p_i\,x_i^2-2\mu\sum p_i\,x_i+\mu^2\sum p_i=E(X^2)-2\mu\times\mu+\mu^2\times1=E(X^2)-\mu^2,\]</div>
+les sommes portant sur \(i\) allant de \(1\) à \(r\) (propositions&nbsp;<a href="#proposition-8">8</a> et&nbsp;<a href="#proposition-3">3</a>).
+</section>
+
+<section class="encadre remarque" id="remarque-5"><h3>Remarque</h3>
+«  La variance est la moyenne des carrés moins le carré de la moyenne.  » Cette formule évite de calculer les écarts
+\(x_i-E(X)\), souvent décimaux. Au jeu du dé : \(E(X^2)=\frac12\times4+\frac13\times1+\frac16\times16=5\), donc
+\(V(X)=5-0^2=5\). Pour aller plus loin : la fonction \(x\mapsto E\big((X-x)^2\big)\) est étudiée à l'exercice&nbsp;48.
+</section>
+
+<section class="encadre exemple" id="exemple-8"><h3>Exemple 8<span> · l'urne</span></h3>
+
+Avec la loi de l'exemple&nbsp;<a href="#exemple-3">3</a> : \(E(X)=0\times0{,}1+1\times0{,}6+2\times0{,}3=1{,}2\) ;<br>
+\(E(X^2)=0\times0{,}1+1\times0{,}6+4\times0{,}3=1{,}8\) ;<br>
+\(V(X)=1{,}8-1{,}2^2=1{,}8-1{,}44=0{,}36\)   et   \(\sigma(X)=\sqrt{0{,}36}=0{,}6\).
+</section>
+
+<section class="encadre attention" id="attention-3"><h3>Attention<span> · \(E(X^2)\) n'est pas \(\big(E(X)\big)^2\)</span></h3>
+Pour l'urne, \(E(X^2)=1{,}8\) alors que \(\big(E(X)\big)^2=1{,}44\). Leur différence est justement la variance.
+</section>
+
+<section class="encadre proposition" id="proposition-11"><h3>Proposition 11<span> · variance et écart type de \(aX+b\)</span></h3>
+
+Pour tous réels \(a\) et \(b\),  \(V(aX+b)=a^2\,V(X)\)  et  \(\sigma(aX+b)=|a|\,\sigma(X)\).
+</section>
+
+<section class="encadre preuvep" id="preuvep-5"><h3>Preuve</h3>
+On note \(\mu=E(X)\) et \(Y=aX+b\), donc \(E(Y)=a\mu+b\) (proposition&nbsp;<a href="#proposition-9">9</a>). Pour toute issue,
+\(Y^2(\omega)=\big(aX(\omega)+b\big)^2=a^2X^2(\omega)+2ab\,X(\omega)+b^2\), donc par linéarité
+\(E(Y^2)=a^2E(X^2)+2ab\mu+b^2\). D'après la formule de König-Huygens :
+<div class="math-display">\[\begin{aligned}V(Y)&amp;=a^2E(X^2)+2ab\mu+b^2-(a\mu+b)^2=a^2E(X^2)+2ab\mu+b^2-a^2\mu^2-2ab\mu-b^2\\
+&amp;=a^2\big(E(X^2)-\mu^2\big)=a^2V(X).\end{aligned}\]</div>
+Enfin \(\sigma(Y)=\sqrt{a^2V(X)}=\sqrt{a^2}\,\sqrt{V(X)}=|a|\,\sigma(X)\).
+</section>
+
+<section class="encadre exemple" id="exemple-9"><h3>Exemple 9<span> · le casino</span></h3>
+
+Au jeu du dé, \(E(X)=0\) et \(\sigma(X)=\sqrt5\). Avec le nouveau gain \(Y=2X+1\) (remarque de la définition&nbsp;<a href="#definition-7">7</a>) :
+\(E(Y)=2\times0+1=1\) ;  \(V(Y)=2^2\times5=20\) ;  \(\sigma(Y)=2\sqrt5\approx4{,}47\).<br>
+Ajouter \(1\) décale toutes les valeurs sans changer leur dispersion ; doubler les gains double l'écart type.
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-partie-3" aria-labelledby="entrainement-partie-3-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-partie-3-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. On a \(\mathbb E(aX+b)=a\mathbb E(X)+b\).</legend>
+      <label><input type="radio" name="entrainement-partie-3-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-3-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. On a \(\mathbb E(aX+b)=a\mathbb E(X)+b\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Si \(\mathbb E(X)=3\), que vaut \(\mathbb E(2X+1)\) ?</legend>
+      <label><input type="radio" name="entrainement-partie-3-2" value="0" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-partie-3-2" value="1" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-partie-3-2" value="2" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-partie-3-2" value="3" required> <span>\(6\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On double l’espérance puis on ajoute 1.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Ajouter une constante à une variable change sa variance.</legend>
+      <label><input type="radio" name="entrainement-partie-3-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-3-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ajouter une constante décale toutes les valeurs sans changer les écarts à la moyenne.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Si \(\mathbb E(X)=4\), que vaut \(\mathbb E(2X+1)\) ?</legend>
+      <label><input type="radio" name="entrainement-partie-3-4" value="0" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-partie-3-4" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-partie-3-4" value="2" required> <span>\(7\)</span></label>
+      <label><input type="radio" name="entrainement-partie-3-4" value="3" required> <span>\(9\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On double l’espérance puis on ajoute 1.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Pour \(aX\), la variance est multipliée par \(a^2\).</legend>
+      <label><input type="radio" name="entrainement-partie-3-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-3-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour \(aX\), la variance est multipliée par \(a^2\).</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie "><h2 id="partie-4"><span>4</span> Simulation d'échantillons</h2>
+
+
+<section class="encadre definition" id="definition-12"><h3>Définition 12<span> · échantillon, moyenne d'un échantillon</span></h3>
+
+Un <strong>échantillon de taille \(n\)</strong> d'une variable aléatoire \(X\) est la liste des \(n\) valeurs de \(X\) obtenues en
+répétant \(n\) fois, de façon indépendante, l'expérience aléatoire. Sa <strong>moyenne</strong> \(m\) est la moyenne de ces \(n\) valeurs.
+</section>
+
+<section class="encadre methode" id="methode-4"><h3>Méthode<span> · moyenne d'un échantillon en Python</span></h3>
+
+La fonction <code>moyenne</code> appelle \(n\) fois <code>simu_X</code> (partie&nbsp;<a href="#partie-1">1</a>), additionne les valeurs obtenues
+et divise par \(n\) : elle renvoie la moyenne d'un échantillon de taille \(n\) de \(X\). Chaque appel donne un nouvel
+échantillon, donc en général une autre moyenne.
+
+
+<pre><code>def moyenne(n):
+    s = 0
+    for k in range(n):
+        s = s + simu_X()
+    return s / n</code></pre>
+
+</section>
+
+<section class="encadre exemple" id="exemple-10"><h3>Exemple 10<span> · la moyenne se rapproche de l'espérance</span></h3>
+
+Pour le jeu du dé (\(E(X)=0\)), une simulation a donné les moyennes suivantes :
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">Taille \(n\)</th><th scope="col">\(10\)</th><th scope="col">\(100\)</th><th scope="col">\(1\,000\)</th><th scope="col">\(10\,000\)</th><th scope="col">\(100\,000\)</th></tr><tr><th scope="row">Moyenne \(m\)</th><td>\(0{,}4\)</td><td>\(0{,}19\)</td><td>\(-0{,}032\)</td><td>\(-0{,}069\,8\)</td><td>\(-0{,}005\,1\)</td></tr></table></div>
+
+
+Plus la taille \(n\) est grande, plus la moyenne observée est, en général, proche de l'espérance : on <strong>estime</strong>
+\(E(X)\) par la moyenne d'un grand échantillon (voir exercices&nbsp;19 et&nbsp;20).
+</section>
+
+<section class="encadre remarque" id="remarque-6"><h3>Remarque</h3>
+Ce rapprochement est une observation (il sera étudié en Terminale) : il n'est pas garanti pour chaque échantillon. Pour
+mesurer la distance entre \(m\) et \(E(X)\), on simule <strong>beaucoup</strong> d'échantillons de même taille et on regarde la
+proportion de ceux dont la moyenne est proche de l'espérance.
+</section>
+
+<section class="encadre methode" id="methode-5"><h3>Méthode<span> · simuler \(N\) échantillons de taille \(n\)</span></h3>
+
+Soit \(X\) une variable aléatoire d'espérance \(\mu\) et d'écart type \(\sigma\). La fonction <code>proportion</code> simule
+\(N\) échantillons de taille \(n\) et renvoie la proportion de ceux dont la moyenne \(m\) vérifie
+<div class="math-display">\[|m-\mu|\leqslant\frac{2\sigma}{\sqrt n},\]</div>
+c'est-à-dire  \(\mu-\dfrac{2\sigma}{\sqrt n}\leqslant m\leqslant\mu+\dfrac{2\sigma}{\sqrt n}\).
+
+
+<pre><code>from math import sqrt
+
+def proportion(N, n, mu, sigma):
+    c = 0
+    for j in range(N):
+        m = moyenne(n)
+        if abs(m - mu) &lt;= 2*sigma/sqrt(n):
+            c = c + 1
+    return c / N</code></pre>
+
+</section>
+
+<section class="encadre exemple" id="exemple-11"><h3>Exemple 11<span> · cent échantillons de taille 100</span></h3>
+
+Pour le jeu du dé, \(\mu=0\), \(\sigma=\sqrt5\) et, pour \(n=100\), \(\dfrac{2\sigma}{\sqrt n}=\dfrac{2\sqrt5}{10}\approx0{,}447\).
+On a simulé \(N=100\) échantillons de taille \(100\) : la figure&nbsp;<a href="#legend-5">5</a> montre leurs moyennes. \(94\) d'entre elles
+sont entre \(-0{,}447\) et \(0{,}447\) : <code>proportion(100, 100, 0, sqrt(5))</code> a renvoyé \(0{,}94\).
+<figure id="figure-5-dessin-6"><img src="figures/cours-06.svg" width="578" alt="Nuage des moyennes des cent échantillons et bornes de la bande"></figure>
+<p class="legende" id="legend-5">Figure 5 : Moyennes de \(100\) échantillons de taille \(100\) ; en orange, les \(6\) moyennes hors de la bande.</p>
+
+</section>
+
+<section class="encadre remarque" id="remarque-7"><h3>Remarque</h3>
+En recommençant avec d'autres valeurs de \(N\) et de \(n\) (et d'autres variables aléatoires), on observe que la proportion
+des échantillons dont la moyenne vérifie \(|m-\mu|\leqslant\frac{2\sigma}{\sqrt n}\) est presque toujours <strong>proche de
+\(95\,\%\)</strong> (ici, \(N=1\,000\) a donné \(96{,}9\,\%\)). Comme \(\sqrt n\) est au dénominateur, la bande se resserre quand
+\(n\) augmente : avec \(n=10\,000\), elle a une demi-largeur de \(\frac{2\sqrt5}{100}\approx0{,}045\) (voir exercice&nbsp;<a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20exercice.html#exercice-21">21</a>).
+</section>
+
+
+<section class="entrainement-cours" id="entrainement-partie-4" aria-labelledby="entrainement-partie-4-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-partie-4-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La simulation permet d’illustrer la fluctuation d’une moyenne d’échantillon.</legend>
+      <label><input type="radio" name="entrainement-partie-4-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-4-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. La simulation permet d’illustrer la fluctuation d’une moyenne d’échantillon.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>2. Un échantillon contient \(3\), \(5\) et \(7\). Quelle est sa moyenne ?</legend>
+      <label><input type="radio" name="entrainement-partie-4-2" value="0" required> <span>\(5\)</span></label>
+      <label><input type="radio" name="entrainement-partie-4-2" value="1" required> <span>\(15\)</span></label>
+      <label><input type="radio" name="entrainement-partie-4-2" value="2" required> <span>\(3\)</span></label>
+      <label><input type="radio" name="entrainement-partie-4-2" value="3" required> <span>\(7\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On additionne les observations puis on divise par leur nombre.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Deux échantillons indépendants ont nécessairement la même moyenne.</legend>
+      <label><input type="radio" name="entrainement-partie-4-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-4-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les moyennes de deux échantillons peuvent être différentes, même pour une même loi.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>4. Un échantillon contient \(4\), \(6\) et \(8\). Quelle est sa moyenne ?</legend>
+      <label><input type="radio" name="entrainement-partie-4-4" value="0" required> <span>\(4\)</span></label>
+      <label><input type="radio" name="entrainement-partie-4-4" value="1" required> <span>\(8\)</span></label>
+      <label><input type="radio" name="entrainement-partie-4-4" value="2" required> <span>\(6\)</span></label>
+      <label><input type="radio" name="entrainement-partie-4-4" value="3" required> <span>\(18\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On additionne les observations puis on divise par leur nombre.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Pour une même loi, une moyenne simulée peut changer d’un échantillon à l’autre.</legend>
+      <label><input type="radio" name="entrainement-partie-4-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-partie-4-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Pour une même loi, une moyenne simulée peut changer d’un échantillon à l’autre.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
+<section class="partie "><h2 id="partie-5"><span>5</span> Mémo</h2>
+<div class="grille-memo"><section class="encadre"><h3>À retenir</h3>
+
+<ul class=memo-retenir>
+  <li> \(X\) : fonction de \(\Omega\) dans \(\R\).
+  </li>
+<li> Loi : \(p_i=\Pb(X=x_i)\), avec \(\sum p_i=1\).
+  </li>
+<li> \(E(X)=\sum p_i\,x_i\) ; jeu équitable : \(E(X)=0\).
+  </li>
+<li> \(V(X)=\sum p_i\big(x_i-E(X)\big)^2\), \(\sigma(X)=\sqrt{V(X)}\).
+  </li>
+<li> \(V(X)=E(X^2)-\big(E(X)\big)^2\).
+  </li>
+<li> \(E(X+Y)=E(X)+E(Y)\) ; \(E(aX+b)=aE(X)+b\).
+  </li>
+<li> \(V(aX+b)=a^2V(X)\) ; \(\sigma(aX+b)=|a|\,\sigma(X)\).
+  </li>
+<li> Grand échantillon : moyenne \(m\approx E(X)\).
+</li></ul></section><section class="encadre"><h3>Erreurs à éviter</h3>
+
+<ul class=memo-erreurs>
+  <li> <strong>Oublier de vérifier</strong> que \(\sum p_i=1\).
+  </li>
+<li> <strong>Mal traduire</strong> : «  au moins \(3\)  » est \(\{X\geqslant3\}\) ; contraire \(\{X&lt;3\}\).
+  </li>
+<li> <strong>Confondre</strong> \(E(X^2)\) et \(\big(E(X)\big)^2\).
+  </li>
+<li> <strong>Ajouter \(b\) à la variance</strong> : \(V(X+b)=V(X)\).
+  </li>
+<li> <strong>Oublier le carré</strong> : \(V(aX)=a^2V(X)\), pas \(aV(X)\).
+  </li>
+<li> <strong>Prendre \(E(X)\) pour une valeur</strong> que \(X\) prend forcément.
+</li></ul></section></div>
+<br class="paragraphe">
+
+</section>
+<footer>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</div></div>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body></html>

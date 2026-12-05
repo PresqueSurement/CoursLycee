@@ -15,6 +15,8 @@
   <script src="../../commun/theme.js"></script>
   <script>window.MathJax = {"tex": {"macros": {"N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "R": "\\mathbb{R}", "pv": "\\,;\\,", "Intff": ["\\left[#1\\pv #2\\right]", 2], "Intof": ["\\left]#1\\pv #2\\right]", 2], "Intoo": ["\\left]#1\\pv #2\\right[", 2]}}, "svg": {"fontCache": "global"}};</script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -26,6 +28,7 @@
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
     <a href="../index.html">Seconde</a>
+    <a class="pdf" href="cours_arithmetique.pdf">PDF original</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -38,7 +41,8 @@
 <li class=""><a href="#sec-fractions"><span class="sommaire-numero">2</span><span>Fractions irréductibles</span></a></li>
 <li class=""><a href="#sec-parite"><span class="sommaire-numero">3</span><span>Nombres pairs, nombres impairs</span></a></li>
 <li class=""><a href="#memo"><span class="sommaire-numero">4</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -120,7 +124,50 @@ def plus_grand_multiple(a, b):
 print(est_multiple(147, 7))
 print(plus_grand_multiple(4, 27))</code></pre>
 <p><code>a % b</code> est le reste de la division euclidienne de <code>a</code> par <code>b</code> (et <code>a // b</code> le quotient). La fonction <code>est_multiple(a, b)</code> renvoie <code>True</code> si <code>a</code> est un multiple de <code>b</code>, <code>False</code> sinon (\(b\neq0\)).</p>
-<p><code>plus_grand_multiple(a, b)</code> part de \(0\) et ajoute <code>a</code> tant qu'on ne dépasse pas <code>b</code> (entiers naturels, \(a\neq0\)) : elle renvoie le plus grand multiple de <code>a</code> inférieur ou égal à <code>b</code>. Le programme affiche <code>True</code> puis <code>24</code>.</p></section></section>
+<p><code>plus_grand_multiple(a, b)</code> part de \(0\) et ajoute <code>a</code> tant qu'on ne dépasse pas <code>b</code> (entiers naturels, \(a\neq0\)) : elle renvoie le plus grand multiple de <code>a</code> inférieur ou égal à <code>b</code>. Le programme affiche <code>True</code> puis <code>24</code>.</p></section>
+<section class="entrainement-cours" id="entrainement-sec-multiples" aria-labelledby="entrainement-sec-multiples-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-multiples-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si \(a\) divise \(b\), il existe un entier \(k\) tel que \(b=ka\).</legend>
+      <label><input type="radio" name="entrainement-sec-multiples-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Si \(a\) divise \(b\), il existe un entier \(k\) tel que \(b=ka\).</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>2. Quel nombre est un multiple de \(7\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-multiples-2" value="0" required> <span>\(22\)</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-2" value="1" required> <span>\(20\)</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-2" value="2" required> <span>\(1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-2" value="3" required> <span>\(21\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier nombre est trois fois le diviseur proposé.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Un multiple d’un entier est nécessairement positif.</legend>
+      <label><input type="radio" name="entrainement-sec-multiples-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un entier peut avoir des multiples négatifs et zéro est aussi un multiple.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>4. Quel nombre est un multiple de \(8\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-multiples-4" value="0" required> <span>\(1\)</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-4" value="1" required> <span>\(24\)</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-4" value="2" required> <span>\(25\)</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-4" value="3" required> <span>\(23\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier nombre est trois fois le diviseur proposé.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Tout entier non nul est un diviseur de lui-même.</legend>
+      <label><input type="radio" name="entrainement-sec-multiples-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-multiples-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Tout entier non nul est un diviseur de lui-même.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
 <section class="partie " id="sec-fractions"><h2><span>2</span> <b>Fractions irréductibles</b></h2><p>On sait depuis le collège qu'on ne change pas une fraction en multipliant ou en divisant son numérateur et son dénominateur par un même nombre non nul : \(\dfrac{a\times k}{b\times k}=\dfrac ab\). Simplifier une fraction, c'est diviser son numérateur et son dénominateur par un <strong>diviseur commun</strong>.</p>
 <section class="encadre definition" id="definition-3"><h3>Définition 3 <span>(fraction irréductible)</span></h3><p>Soient \(a\) et \(b\) deux entiers, avec \(b\neq0\). La fraction \(\dfrac ab\) est <strong>irréductible</strong> si le seul diviseur positif commun à \(a\) et à \(b\) est \(1\) : on ne peut plus la simplifier.</p></section>
 <p><strong>Exemples.</strong> \(\dfrac23\) est irréductible : les diviseurs positifs de \(2\) sont \(1\) et \(2\), et \(2\) ne divise pas \(3\). En revanche, \(\dfrac{15}{21}\) n'est pas irréductible : \(3\) divise \(15\) et \(21\), et \(\dfrac{15}{21}=\dfrac{3\times5}{3\times7}=\dfrac57\).</p>
@@ -145,7 +192,50 @@ print(plus_grand_multiple(4, 27))</code></pre>
 <div class="formule">\[\frac5{12}+\frac7{18}=\frac{5\times3}{12\times3}+\frac{7\times2}{18\times2}=\frac{15}{36}+\frac{14}{36}
    =\frac{29}{36}.\]</div>
 <p>Les diviseurs positifs de \(29\) sont \(1\) et \(29\), et \(29\) ne divise pas \(36\) : \(\dfrac{29}{36}\) est irréductible.</p></section>
-<section class="encadre attention" id="simplifier-somme"><h3>Attention<span>: on ne simplifie pas une somme</span></h3><p>\(\dfrac{3+5}{3+7}\neq\dfrac57\) : on ne peut simplifier que par un <strong>facteur</strong> commun au numérateur et au dénominateur. Ici, \(\dfrac{3+5}{3+7}=\dfrac8{10}=\dfrac45\).</p></section></section>
+<section class="encadre attention" id="simplifier-somme"><h3>Attention<span>: on ne simplifie pas une somme</span></h3><p>\(\dfrac{3+5}{3+7}\neq\dfrac57\) : on ne peut simplifier que par un <strong>facteur</strong> commun au numérateur et au dénominateur. Ici, \(\dfrac{3+5}{3+7}=\dfrac8{10}=\dfrac45\).</p></section>
+<section class="entrainement-cours" id="entrainement-sec-fractions" aria-labelledby="entrainement-sec-fractions-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-fractions-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une fraction irréductible ne possède aucun facteur commun supérieur à 1 entre numérateur et dénominateur.</legend>
+      <label><input type="radio" name="entrainement-sec-fractions-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Une fraction irréductible ne possède aucun facteur commun supérieur à 1 entre numérateur et dénominateur.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>2. Quelle est la forme irréductible de \(\frac{6}{9}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-fractions-2" value="0" required> <span>\(\frac13\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-2" value="1" required> <span>\(\frac12\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-2" value="2" required> <span>\(\frac23\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-2" value="3" required> <span>\(\frac32\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise les deux termes par leur facteur commun \(3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. On rend une fraction irréductible en divisant seulement le numérateur.</legend>
+      <label><input type="radio" name="entrainement-sec-fractions-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour conserver la valeur, il faut diviser le numérateur et le dénominateur par le même facteur non nul.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Quelle est la forme irréductible de \(\frac{8}{12}\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-fractions-4" value="0" required> <span>\(\frac23\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-4" value="1" required> <span>\(\frac32\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-4" value="2" required> <span>\(\frac13\)</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-4" value="3" required> <span>\(\frac12\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise les deux termes par leur facteur commun \(4\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Réduire une fraction ne change pas sa valeur.</legend>
+      <label><input type="radio" name="entrainement-sec-fractions-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-fractions-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Réduire une fraction ne change pas sa valeur.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
 <section class="partie " id="sec-parite"><h2><span>3</span> <b>Nombres pairs, nombres impairs</b></h2><section class="encadre definition" id="definition-4"><h3>Définition 4 <span>(nombre pair, nombre impair)</span></h3><p>Soit \(n\) un entier relatif.</p>
 <ul>
 <li>
@@ -202,7 +292,50 @@ print(plus_grand_multiple(4, 27))</code></pre>
 <section class="encadre preuvep"><h3>Preuve<span></span></h3><p>Soit \(n\) un nombre impair : il existe un entier relatif \(k\) tel que \(n=2k+1\). Alors, avec l'identité remarquable \((a+b)^2=a^2+2ab+b^2\) :</p>
 <div class="formule">\[n^2=(2k+1)^2=4k^2+4k+1=2\left(2k^2+2k\right)+1.\]</div>
 <p>Comme \(2k^2+2k\) est un entier, \(n^2\) est impair.</p></section>
-<section class="encadre remarque" id="parite-carre"><h3>Remarque<span></span></h3><p>Cette proposition a déjà été démontrée au chapitre 1 (proposition 9). De même, le carré d'un nombre pair est pair : si \(n=2k\), alors \(n^2=4k^2=2\times\left(2k^2\right)\). Un entier et son carré ont donc toujours la même parité. C'est ce qui a permis, au chapitre 1, de montrer que si \(n^2\) est pair, alors \(n\) est pair (corollaire 10), puis que \(\sqrt2\) est irrationnel (théorème 11).</p></section></section>
+<section class="encadre remarque" id="parite-carre"><h3>Remarque<span></span></h3><p>Cette proposition a déjà été démontrée au chapitre 1 (proposition 9). De même, le carré d'un nombre pair est pair : si \(n=2k\), alors \(n^2=4k^2=2\times\left(2k^2\right)\). Un entier et son carré ont donc toujours la même parité. C'est ce qui a permis, au chapitre 1, de montrer que si \(n^2\) est pair, alors \(n\) est pair (corollaire 10), puis que \(\sqrt2\) est irrationnel (théorème 11).</p></section>
+<section class="entrainement-cours" id="entrainement-sec-parite" aria-labelledby="entrainement-sec-parite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-sec-parite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+    <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Tout entier pair s’écrit \(2k\) pour un entier \(k\).</legend>
+      <label><input type="radio" name="entrainement-sec-parite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Tout entier pair s’écrit \(2k\) pour un entier \(k\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Quelle est la parité de \(2\times3+1\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-parite-2" value="0" required> <span>Ce n’est pas un entier.</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-2" value="1" required> <span>Impair.</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-2" value="2" required> <span>Pair.</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-2" value="3" required> <span>Elle dépend de \(3\).</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’écriture est de la forme \(2k+1\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. La somme de deux entiers impairs est impaire.</legend>
+      <label><input type="radio" name="entrainement-sec-parite-3" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-3" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Deux nombres de la forme \(2p+1\) et \(2q+1\) ont pour somme \(2(p+q+1)\), qui est paire.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>4. Quelle est la parité de \(2\times4+1\) ?</legend>
+      <label><input type="radio" name="entrainement-sec-parite-4" value="0" required> <span>Pair.</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-4" value="1" required> <span>Elle dépend de \(4\).</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-4" value="2" required> <span>Ce n’est pas un entier.</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-4" value="3" required> <span>Impair.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’écriture est de la forme \(2k+1\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Le produit de deux entiers impairs est impair.</legend>
+      <label><input type="radio" name="entrainement-sec-parite-5" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-sec-parite-5" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> À retenir. Le produit de deux entiers impairs est impair.</p>
+    </fieldset>
+      <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+    </form>
+  </details>
+</section>
+</section>
 <section class="partie " id="memo"><h2><span>4</span> <b>Mémo</b></h2><div class="grille-memo"><section class="encadre vert"><h3>À retenir</h3><ul class="memo-retenir">
 <li>
 <p>\(a\) multiple de \(b\) : \(a=k\times b\), \(k\) <strong>entier</strong>.</p>

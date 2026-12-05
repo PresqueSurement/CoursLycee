@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Géométrie dans l’espace (vecteurs, droites et plans) · Cours</title>
+<link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="chapitre.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Intff": ["[#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intoo": ["]#1\\,;\\,#2[", 2], "R": "\\mathbb{R}", "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "e": "\\mathrm{e}", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "ijk": "(\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "oijk": "(O\\,;\\,\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "coordp": ["\\,(#1\\,;\\,#2\\,;\\,#3)", 3], "Pc": "\\mathscr{P}", "repar": ["\\left\\{\\begin{aligned}x&=#1\\\\y&=#2\\\\z&=#3\\end{aligned}\\right.", 3], "limn": "\\lim\\limits_{n\\to+\\infty}", "suiten": ["(#1_n)", 1], "FI": "\\text{F.\\,I.}", "np": ["#1", 1], "intff": ["[#1\\,;\\,#2]", 2], "intfo": ["[#1\\,;\\,#2[", 2], "intof": ["]#1\\,;\\,#2]", 2], "intoo": ["]#1\\,;\\,#2[", 2]}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script></head>
+<body><main id="haut">
+<header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 3 · <strong>Cours</strong></p><h1>Géométrie dans l’espace (vecteurs, droites et plans)</h1></div><img src="figures-cours/figure-00.svg" alt="Illustration du chapitre"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_geometrie_espace.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header><div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li class=""><a href="#partie-1"><span class="sommaire-numero">1</span><span>Vecteurs de l&#x27;espace</span></a></li><li class=""><a href="#partie-2"><span class="sommaire-numero">2</span><span>Droites et plans de l&#x27;espace</span></a></li><li class=""><a href="#partie-3"><span class="sommaire-numero">3</span><span>Positions relatives de droites et de plans</span></a></li><li class=""><a href="#partie-4"><span class="sommaire-numero">4</span><span>Bases et repères de l&#x27;espace</span></a></li><li class=""><a href="#partie-5"><span class="sommaire-numero">5</span><span>Représentation paramétrique d&#x27;une droite</span></a></li><li class=""><a href="#partie-6"><span class="sommaire-numero">6</span><span>Mémo</span></a></li></ol></details></nav><div class="contenu-chapitre">
+<section class="encadre histoire"><h3>Note historique <span>(un professeur de lycée en avance sur son temps)</span></h3>
+<figure><img class="portrait" src="grassmann.png" alt="Portrait d’Hermann Grassmann"><figcaption>Hermann Grassmann (1809–1877)</figcaption></figure>
+<p><strong>Hermann Grassmann</strong> enseigne toute sa vie au lycée de Stettin. En 1844, dans sa <em>Théorie de
+l&#x27;extension linéaire</em>, il calcule avec des «  grandeurs orientées  » dans un espace de dimension
+quelconque et introduit les notions de <strong>combinaison linéaire</strong>, d&#x27;<strong>indépendance linéaire</strong>
+et de <strong>base</strong>. Jugé illisible, l&#x27;ouvrage passe inaperçu : déçu, Grassmann devient un spécialiste
+reconnu du sanskrit. Ses idées ne sont comprises qu&#x27;après sa mort ; Peano s&#x27;en inspire en 1888 pour
+définir les espaces vectoriels, cadre de tout ce chapitre.</p>
+<p>   Source : Wikipédia, article «  Hermann Grassmann  ».</p>
+</section>
+<section id="objectifs" class="encadre vert objectifs-derivation"><h3>Objectifs du chapitre</h3>
+<ul>
+<li>
+<p>Représenter des combinaisons linéaires de vecteurs ; exprimer un vecteur comme combinaison
+        linéaire d&#x27;autres vecteurs à l&#x27;aide de la relation de Chasles.</p>
+</li>
+<li>
+<p>Démontrer qu&#x27;un vecteur, une droite ou des points sont colinéaires, parallèles, alignés ou coplanaires.</p>
+</li>
+<li>
+<p>Décrire la position relative de deux droites, d&#x27;une droite et d&#x27;un plan, de deux plans.</p>
+</li>
+</ul>
+<ul>
+<li>
+<p>Reconnaître une base de l&#x27;espace et décomposer un vecteur dans une base.</p>
+</li>
+<li>
+<p>Calculer dans un repère : coordonnées d&#x27;un vecteur, d&#x27;un milieu.</p>
+</li>
+<li>
+<p>Déterminer et utiliser une représentation paramétrique d&#x27;une droite.</p>
+</li>
+<li>
+<p>Résoudre un système linéaire par substitution.</p>
+</li>
+</ul>
+</section>
+<section class="partie partie-1 " aria-labelledby="partie-1"><h2 id="partie-1"><span>1</span> Vecteurs de l&#x27;espace</h2>
+<p>La notion de vecteur vue en géométrie plane se généralise à l&#x27;espace : les définitions et les règles
+de calcul sont les mêmes.</p>
+<h3 class="sous-partie">Vecteurs et translations</h3>
+<section class="encadre definition"><h3>Définition 1 <span>(vecteur de l&#x27;espace)</span></h3>
+<p>Soient \(A\) et \(B\) deux points distincts de l&#x27;espace. Le vecteur \(\vecteur{AB}\) est caractérisé par</p>
+<ul>
+<li>
+<p>sa <strong>direction</strong> : celle de la droite \((AB)\) ;</p>
+</li>
+<li>
+<p>son <strong>sens</strong> : de \(A\) vers \(B\) ;</p>
+</li>
+<li>
+<p>sa <strong>norme</strong>, notée \(\norme{\vecteur{AB}}\) : la longueur \(AB\).</p>
+</li>
+</ul>
+<p>Si \(A\) et \(B\) sont confondus, \(\vecteur{AA}\) est le <strong>vecteur nul</strong>, noté \(\vec{0}\).</p>
+</section>
+<section class="encadre proposition" id="prop:egalite"><h3>Proposition 2 <span>(égalité de vecteurs)</span></h3>
+<p>Soient \(A\), \(B\), \(C\) et \(D\) quatre points de l&#x27;espace.</p>
+<ol>
+<li>
+<p>\(\vecteur{AB}=\vecteur{CD}\) si et seulement si \(ABDC\) est un parallélogramme (éventuellement aplati).</p>
+</li>
+<li>
+<p>\(D\) est l&#x27;image de \(C\) par la translation de vecteur \(\vecteur{AB}\) si et seulement si \(\vecteur{CD}=\vecteur{AB}\).</p>
+</li>
+<li>
+<p>Pour tout vecteur \(\vec{u}\) et tout point \(O\), il existe un unique point \(M\) tel que \(\vecteur{OM}=\vec{u}\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<ol>
+<li>
+<p>Si \(A\), \(B\), \(C\), \(D\) sont dans un même plan, c&#x27;est le résultat connu de géométrie plane.
+        Sinon, aucune des deux propriétés n&#x27;est vraie : un parallélogramme est une figure plane, et si
+        \(\vecteur{AB}=\vecteur{CD}\neq\vec{0}\), les droites \((AB)\) et \((CD)\) ont la même direction, donc sont
+        parallèles et contenues dans un même plan (si \(\vecteur{AB}=\vecteur{CD}=\vec{0}\), on a \(A=B\), \(C=D\)
+        et les quatre points sont dans un plan).</p>
+</li>
+<li>
+<p>C&#x27;est la définition de la translation de vecteur \(\vecteur{AB}\).</p>
+</li>
+<li>
+<p>Si \(\vec{u}=\vecteur{AB}\), le point \(M\) cherché est l&#x27;image de \(O\) par la translation de vecteur
+        \(\vecteur{AB}\) : il existe et il est unique.</p>
+</li>
+</ol>
+</section>
+<figure><img src="figures-cours/figure-01.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 1.</strong> Dans le pavé droit \(ABCDEFGH\), \(\vecteur{AB}=\vecteur{DC}=\vecteur{EF}=\vecteur{HG}\) :
+\(ABCD\), \(ABFE\) et \(DCGH\) sont des parallélogrammes.</p></p>
+<h3 class="sous-partie">Somme de deux vecteurs</h3>
+<section class="encadre definition"><h3>Définition 3 <span>(somme)</span></h3>
+<p>La somme des vecteurs \(\vec{u}\) et \(\vec{v}\) est le vecteur \(\vec{u}+\vec{v}\) obtenu ainsi : on choisit
+un point \(A\), on place \(B\) tel que \(\vecteur{AB}=\vec{u}\), puis \(C\) tel que \(\vecteur{BC}=\vec{v}\) ;
+alors \(\vec{u}+\vec{v}=\vecteur{AC}\).</p>
+</section>
+<section class="encadre proposition" id="prop:chasles"><h3>Proposition 4 <span>(Chasles, règle du parallélogramme)</span></h3>
+<p>Soient \(A\), \(B\), \(C\) et \(D\) quatre points de l&#x27;espace.</p>
+<ol>
+<li>
+<p><strong>Relation de Chasles</strong> : \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\).</p>
+</li>
+<li>
+<p><strong>Règle du parallélogramme</strong> : \(\vecteur{AB}+\vecteur{AC}=\vecteur{AD}\) si et seulement si \(ABDC\)
+        est un parallélogramme.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(1) C&#x27;est la définition de la somme, avec \(\vec{u}=\vecteur{AB}\) et \(\vec{v}=\vecteur{BC}\).</p>
+<p>(2) D&#x27;après la relation de Chasles, \(\vecteur{AD}=\vecteur{AB}+\vecteur{BD}\). Donc
+\(\vecteur{AB}+\vecteur{AC}=\vecteur{AD}\) équivaut à \(\vecteur{AC}=\vecteur{BD}\), c&#x27;est-à-dire
+(proposition <a href="#prop:egalite">2</a>) à : \(ABDC\) est un parallélogramme.</p>
+</section>
+<h3 class="sous-partie">Produit d&#x27;un vecteur par un réel et colinéarité</h3>
+<section class="encadre definition"><h3>Définition 5 <span>(produit par un réel)</span></h3>
+<p>Soient \(k\) un réel non nul et \(\vec{u}\) un vecteur non nul. Le vecteur \(k\vec{u}\) est le vecteur tel que</p>
+<ul>
+<li>
+<p>\(k\vec{u}\) et \(\vec{u}\) ont la même direction ;</p>
+</li>
+<li>
+<p>si \(k&gt;0\), \(k\vec{u}\) et \(\vec{u}\) ont le même sens ; si \(k&lt;0\), ils sont de sens contraires ;</p>
+</li>
+<li>
+<p>\(\norme{k\vec{u}}=|k|\times\norme{\vec{u}}\).</p>
+</li>
+</ul>
+<p>Par convention, \(0\,\vec{u}=\vec{0}\) et \(k\,\vec{0}=\vec{0}\).</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Les règles de calcul sont celles du plan : pour tous vecteurs \(\vec{u}\), \(\vec{v}\) et tous réels \(k\), \(k&#x27;\),
+\[ k(\vec{u}+\vec{v})=k\vec{u}+k\vec{v},\qquad (k+k&#x27;)\vec{u}=k\vec{u}+k&#x27;\vec{u},\qquad k(k&#x27;\vec{u})=(kk&#x27;)\vec{u}. \]
+Elles se démontrent comme en géométrie plane, dans un plan contenant des représentants de \(\vec{u}\) et \(\vec{v}\).</p>
+</section>
+<section class="encadre definition"><h3>Définition 6 <span>(vecteurs colinéaires)</span></h3>
+<p>Deux vecteurs non nuls \(\vec{u}\) et \(\vec{v}\) sont <strong>colinéaires</strong> lorsqu&#x27;ils ont la même direction,
+c&#x27;est-à-dire lorsqu&#x27;il existe un réel \(k\) tel que \(\vec{u}=k\vec{v}\).
+Par convention, le vecteur nul est colinéaire à tout vecteur.</p>
+</section>
+<section class="encadre proposition" id="prop:alignement"><h3>Proposition 7 <span>(alignement, parallélisme)</span></h3>
+<p>Soient \(A\), \(B\), \(C\) et \(D\) quatre points de l&#x27;espace, avec \(A\neq B\) et \(C\neq D\).</p>
+<ol>
+<li>
+<p>Les points \(A\), \(B\) et \(C\) sont alignés si et seulement si \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires.</p>
+</li>
+<li>
+<p>Les droites \((AB)\) et \((CD)\) sont parallèles si et seulement si \(\vecteur{AB}\) et \(\vecteur{CD}\) sont colinéaires.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(1) Si \(C=A\), les points sont alignés et \(\vecteur{AC}=\vec{0}\) est colinéaire à \(\vecteur{AB}\).
+Sinon, \(A\), \(B\), \(C\) sont alignés si et seulement si les droites \((AB)\) et \((AC)\) sont confondues,
+c&#x27;est-à-dire ont la même direction, ce qui signifie que \(\vecteur{AB}\) et \(\vecteur{AC}\) sont colinéaires.</p>
+<p>(2) Deux droites sont parallèles si et seulement si elles ont la même direction ; or la direction de
+\((AB)\) est celle de \(\vecteur{AB}\) et celle de \((CD)\) est celle de \(\vecteur{CD}\).</p>
+</section>
+<h3 class="sous-partie">Combinaisons linéaires de vecteurs</h3>
+<section class="encadre definition"><h3>Définition 8 <span>(combinaison linéaire)</span></h3>
+<p>Soient \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) trois vecteurs. On dit que \(\vec{u}\) est une
+<strong>combinaison linéaire</strong> de \(\vec{v}\) et \(\vec{w}\) s&#x27;il existe deux réels \(a\) et \(b\) tels que
+\[ \vec{u}=a\,\vec{v}+b\,\vec{w}. \]
+Cette définition se généralise : une combinaison linéaire de \(\vec{v_1},\,\ldots,\,\vec{v_p}\) est un
+vecteur de la forme \(a_1\vec{v_1}+\cdots+a_p\vec{v_p}\), où \(a_1,\,\ldots,\,a_p\) sont des réels.</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 1 <span>(dans un pavé)</span></h3>
+<p>\(ABCDEFGH\) est un pavé droit. D&#x27;après la relation de Chasles,
+\[ \vecteur{AG}=\vecteur{AB}+\vecteur{BC}+\vecteur{CG}. \]
+Or \(ABCD\) et \(BCGF\) sont des parallélogrammes, donc \(\vecteur{BC}=\vecteur{AD}\) et
+\(\vecteur{CG}=\vecteur{BF}=\vecteur{AE}\). Ainsi
+\[ \vecteur{AG}=\vecteur{AB}+\vecteur{AD}+\vecteur{AE} : \]
+\(\vecteur{AG}\) est une combinaison linéaire de \(\vecteur{AB}\), \(\vecteur{AD}\) et \(\vecteur{AE}\).</p>
+<figure><img src="figures-cours/figure-02.svg" alt="Figure du document source"></figure>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(exprimer un vecteur comme combinaison linéaire)</span></h3>
+<p>On «  suit un chemin  » sur la figure grâce à la relation de Chasles, en passant par des points bien
+choisis (sommets, milieux, points définis dans l&#x27;énoncé), puis on remplace chaque vecteur obtenu par un
+vecteur égal ou colinéaire exprimé avec les vecteurs imposés.</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 2 <span>(dans un tétraèdre)</span></h3>
+<p>\(ABCD\) est un tétraèdre, \(I\) est le milieu de \([AB]\) et \(J\) le point défini par \(\vecteur{CJ}=\frac{1}{3}\vecteur{CD}\).
+Exprimer \(\vecteur{IJ}\) en fonction de \(\vecteur{AB}\), \(\vecteur{AC}\) et \(\vecteur{AD}\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>On passe par \(A\) puis par \(C\) :
+\(\vecteur{IJ}=\vecteur{IA}+\vecteur{AC}+\vecteur{CJ}=-\frac{1}{2}\vecteur{AB}+\vecteur{AC}+\frac{1}{3}\vecteur{CD}\).
+Or \(\vecteur{CD}=\vecteur{CA}+\vecteur{AD}=-\vecteur{AC}+\vecteur{AD}\), donc
+\[ \vecteur{IJ}=-\frac{1}{2}\vecteur{AB}+\vecteur{AC}-\frac{1}{3}\vecteur{AC}+\frac{1}{3}\vecteur{AD}
+=-\frac{1}{2}\vecteur{AB}+\frac{2}{3}\vecteur{AC}+\frac{1}{3}\vecteur{AD}. \]</p>
+</section>
+<section class="encadre definition"><h3>Définition 9 <span>(vecteurs linéairement indépendants)</span></h3>
+<p>Trois vecteurs \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) sont <strong>linéairement indépendants</strong> lorsqu&#x27;aucun
+d&#x27;eux n&#x27;est une combinaison linéaire des deux autres.</p>
+</section>
+<section class="encadre proposition" id="prop:independance"><h3>Proposition 10 <span>(caractérisation de l&#x27;indépendance)</span></h3>
+<p>Les vecteurs \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) sont linéairement indépendants si et seulement si
+\[ a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\quad\text{implique}\quad a=b=c=0. \]</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>On démontre la contraposée de chaque implication, c&#x27;est-à-dire l&#x27;équivalence entre
+«  l&#x27;un des vecteurs est combinaison linéaire des deux autres  » et «  il existe des réels
+\(a\), \(b\), \(c\) non tous nuls tels que \(a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\)  ».</p>
+<ul>
+<li>
+<p>Si, par exemple, \(\vec{u}=\beta\vec{v}+\gamma\vec{w}\), alors \(1\,\vec{u}-\beta\vec{v}-\gamma\vec{w}=\vec{0}\)
+        et le coefficient de \(\vec{u}\) vaut \(1\neq 0\) (de même si c&#x27;est \(\vec{v}\) ou \(\vec{w}\)).</p>
+</li>
+<li>
+<p>Réciproquement, si \(a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\) avec, par exemple, \(a\neq 0\), alors
+        \(\vec{u}=-\frac{b}{a}\vec{v}-\frac{c}{a}\vec{w}\) : \(\vec{u}\) est combinaison linéaire de \(\vec{v}\)
+        et \(\vec{w}\) (de même si \(b\neq 0\) ou \(c\neq 0\)).</p>
+</li>
+</ul>
+</section>
+</section>
+<section class="partie partie-2 " aria-labelledby="partie-2"><h2 id="partie-2"><span>2</span> Droites et plans de l&#x27;espace</h2>
+<h3 class="sous-partie">Règles d&#x27;incidence</h3>
+<p>Les propriétés suivantes sont les <strong>axiomes</strong> de la géométrie dans l&#x27;espace : elles ne se démontrent
+pas, toute la suite repose sur elles.</p>
+<section class="encadre proposition" id="prop:incidence"><h3>Proposition 11 <span>(règles d&#x27;incidence, admises)</span></h3>
+<ol>
+<li>
+<p>Par deux points distincts de l&#x27;espace passe une unique droite.</p>
+</li>
+<li>
+<p>Par trois points non alignés \(A\), \(B\) et \(C\) passe un unique plan, noté \((ABC)\).</p>
+</li>
+<li>
+<p>Si deux points distincts \(A\) et \(B\) appartiennent à un plan \(\Pc\), alors la droite \((AB)\) est
+        contenue dans \(\Pc\).</p>
+</li>
+<li>
+<p>Dans chaque plan de l&#x27;espace, tous les résultats de la géométrie plane s&#x27;appliquent.</p>
+</li>
+<li>
+<p>Si deux plans distincts ont un point commun, alors leur intersection est une droite.</p>
+</li>
+</ol>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<ul>
+<li>
+<p>Des points (ou des droites) situés dans un même plan sont dits <strong>coplanaires</strong>.</p>
+</li>
+<li>
+<p>Un plan est déterminé par trois points non alignés, mais aussi par une droite et un point
+        extérieur à cette droite, par deux droites sécantes ou par deux droites strictement parallèles.</p>
+</li>
+<li>
+<p>On représente usuellement un plan par un parallélogramme.</p>
+</li>
+</ul>
+</section>
+<h3 class="sous-partie">Caractérisation vectorielle d&#x27;une droite</h3>
+<section class="encadre definition"><h3>Définition 12 <span>(vecteur directeur)</span></h3>
+<p>On appelle <strong>vecteur directeur</strong> d&#x27;une droite \(d\) tout vecteur non nul dont la direction est celle
+de \(d\). Si \(A\) et \(B\) sont deux points distincts de \(d\), \(\vecteur{AB}\) est un vecteur directeur de \(d\).</p>
+</section>
+<section class="encadre proposition" id="prop:droite"><h3>Proposition 13 <span>(caractérisation d&#x27;une droite)</span></h3>
+<p>Soit \(d\) la droite passant par le point \(A\) et de vecteur directeur \(\vec{u}\). Un point \(M\) appartient à
+\(d\) si et seulement si \(\vecteur{AM}\) et \(\vec{u}\) sont colinéaires, c&#x27;est-à-dire s&#x27;il existe un réel \(t\) tel que
+\[ \vecteur{AM}=t\,\vec{u}. \]
+En particulier, si \(A\neq B\), la droite \((AB)\) est l&#x27;ensemble des points \(M\) tels que \(\vecteur{AM}=t\,\vecteur{AB}\), \(t\in\R\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Soit \(B\) le point tel que \(\vecteur{AB}=\vec{u}\) ; \(B\neq A\) car \(\vec{u}\neq\vec{0}\) et \(B\in d\), donc \(d=(AB)\).
+Un point \(M\) appartient à \((AB)\) si et seulement si \(A\), \(B\) et \(M\) sont alignés, c&#x27;est-à-dire,
+d&#x27;après la proposition <a href="#prop:alignement">7</a>, si et seulement si \(\vecteur{AM}\) et \(\vecteur{AB}=\vec{u}\)
+sont colinéaires. Comme \(\vec{u}\neq\vec{0}\), cela revient à l&#x27;existence d&#x27;un réel \(t\) tel que \(\vecteur{AM}=t\,\vec{u}\).</p>
+</section>
+<figure><img src="figures-cours/figure-03.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 2.</strong> La droite passant par \(A\) de vecteur directeur \(\vec{u}\) : ici \(t=\frac{8}{3}\).</p></p>
+<h3 class="sous-partie">Caractérisation vectorielle d&#x27;un plan</h3>
+<section class="encadre definition"><h3>Définition 14 <span>(direction d&#x27;un plan)</span></h3>
+<p>On appelle <strong>direction</strong> d&#x27;un plan \(\Pc\) l&#x27;ensemble des vecteurs \(\vecteur{AB}\), où \(A\) et \(B\) sont deux
+points quelconques de \(\Pc\).</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Si \(A\in\Pc\) et si \(\vec{w}\) est un vecteur de la direction de \(\Pc\), le point \(M\) tel que \(\vecteur{AM}=\vec{w}\)
+appartient à \(\Pc\). En effet, \(\vec{w}=\vecteur{BC}\) avec \(B,C\in\Pc\) ; dans le plan \(\Pc\) (géométrie plane),
+il existe un point \(M&#x27;\) tel que \(\vecteur{AM&#x27;}=\vecteur{BC}\), et \(M&#x27;=M\) par unicité (proposition <a href="#prop:egalite">2</a>).</p>
+</section>
+<section class="encadre theoreme" id="th:plan"><h3>Théorème 15 <span>(caractérisation d&#x27;un plan)</span></h3>
+<p>Soient \(\Pc\) un plan, \(A\) un point de \(\Pc\) et \(\vec{u}\), \(\vec{v}\) deux vecteurs <strong>non colinéaires</strong>
+de la direction de \(\Pc\).</p>
+<ol>
+<li>
+<p>Les vecteurs de la direction de \(\Pc\) sont exactement les combinaisons linéaires \(x\vec{u}+y\vec{v}\)
+        (\(x\), \(y\) réels) : on dit que \(\vec{u}\) et \(\vec{v}\) <strong>engendrent</strong> la direction de \(\Pc\)
+        et que \((\vec{u}\,,\vec{v})\) est une <strong>base</strong> de \(\Pc\).</p>
+</li>
+<li>
+<p>\(\Pc\) est l&#x27;ensemble des points \(M\) tels que \(\vecteur{AM}=x\vec{u}+y\vec{v}\), avec \(x\) et \(y\) réels.</p>
+</li>
+</ol>
+<p>Ainsi, un plan est entièrement déterminé par un point et deux vecteurs non colinéaires.</p>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>Plaçons \(B\) et \(C\) tels que \(\vecteur{AB}=\vec{u}\) et \(\vecteur{AC}=\vec{v}\) : d&#x27;après la remarque
+précédente, \(B\) et \(C\) sont dans \(\Pc\), et \(A\), \(B\), \(C\) ne sont pas alignés puisque \(\vec{u}\) et
+\(\vec{v}\) ne sont pas colinéaires. Tout ce qui suit se passe dans le plan \(\Pc=(ABC)\).</p>
+<p><strong>Un point \(M\) de \(\Pc\) vérifie \(\vecteur{AM}=x\vec{u}+y\vec{v}\)</strong> ·
+La parallèle à \((AC)\) passant par \(M\) n&#x27;est pas parallèle à \((AB)\) ; elle coupe donc \((AB)\) en un point \(P\).
+Comme \(P\in(AB)\), il existe un réel \(x\) tel que \(\vecteur{AP}=x\vec{u}\) ; comme \((PM)\) est parallèle à
+\((AC)\) (ou \(P=M\)), il existe un réel \(y\) tel que \(\vecteur{PM}=y\vec{v}\). D&#x27;après la relation de Chasles,
+\(\vecteur{AM}=\vecteur{AP}+\vecteur{PM}=x\vec{u}+y\vec{v}\).</p>
+<p><strong>Réciproquement</strong> ·  Soient \(x\) et \(y\) deux réels et \(M\) le point tel que \(\vecteur{AM}=x\vec{u}+y\vec{v}\).
+Soit \(P\) le point de \((AB)\) tel que \(\vecteur{AP}=x\vec{u}\) ; il appartient à \(\Pc\) (règle d&#x27;incidence (3)).
+Alors \(\vecteur{PM}=\vecteur{AM}-\vecteur{AP}=y\vec{v}\) : \(M\) appartient à la parallèle à \((AC)\) passant par \(P\),
+qui est contenue dans \(\Pc\). Donc \(M\in\Pc\). Le point (2) est démontré.</p>
+<p><strong>Direction</strong> ·  Si \(\vec{w}\) est dans la direction de \(\Pc\), le point \(M\) tel que \(\vecteur{AM}=\vec{w}\)
+est dans \(\Pc\), donc \(\vec{w}=x\vec{u}+y\vec{v}\). Inversement, si \(\vec{w}=x\vec{u}+y\vec{v}\), le point \(M\)
+tel que \(\vecteur{AM}=\vec{w}\) est dans \(\Pc\) d&#x27;après (2), donc \(\vec{w}=\vecteur{AM}\) est dans la direction
+de \(\Pc\). Le point (1) est démontré.</p>
+</section>
+<figure><img src="figures-cours/figure-04.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 3.</strong> Le point \(M\) du plan \(\Pc\) vérifie \(\vecteur{AM}=x\vec{u}+y\vec{v}\) (ici \(x=3\) et \(y=2\)).</p></p>
+<h3 class="sous-partie">Vecteurs coplanaires</h3>
+<section class="encadre definition"><h3>Définition 16 <span>(vecteurs coplanaires)</span></h3>
+<p>Des vecteurs sont dits <strong>coplanaires</strong> lorsque, si on les représente à partir d&#x27;une même origine \(A\),
+les extrémités de ces représentants et le point \(A\) sont dans un même plan.</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Deux vecteurs sont toujours coplanaires. Trois vecteurs dont deux sont colinéaires sont coplanaires.</p>
+</section>
+<section class="encadre proposition" id="prop:coplanaires_base"><h3>Proposition 17 <span>(coplanarité et combinaison linéaire)</span></h3>
+<p>Soient \(\vec{u}\) et \(\vec{v}\) deux vecteurs <strong>non colinéaires</strong> et \(\vec{w}\) un vecteur.
+Les vecteurs \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) sont coplanaires si et seulement si \(\vec{w}\) est une
+combinaison linéaire de \(\vec{u}\) et \(\vec{v}\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Soit \(A\) un point ; plaçons \(B\), \(C\), \(D\) tels que \(\vecteur{AB}=\vec{u}\), \(\vecteur{AC}=\vec{v}\) et
+\(\vecteur{AD}=\vec{w}\). Comme \(\vec{u}\) et \(\vec{v}\) ne sont pas colinéaires, \(A\), \(B\) et \(C\) ne sont
+pas alignés et définissent le plan \((ABC)\), de base \((\vec{u}\,,\vec{v})\).</p>
+<ul>
+<li>
+<p>Si les vecteurs sont coplanaires, \(A\), \(B\), \(C\), \(D\) sont dans un même plan, qui ne peut être
+        que \((ABC)\) (règle d&#x27;incidence (2)). D&#x27;après le théorème <a href="#th:plan">15</a>, \(\vec{w}=\vecteur{AD}=x\vec{u}+y\vec{v}\).</p>
+</li>
+<li>
+<p>Si \(\vec{w}=x\vec{u}+y\vec{v}\), alors \(\vecteur{AD}=x\vec{u}+y\vec{v}\), donc \(D\in(ABC)\)
+        (théorème <a href="#th:plan">15</a>) : \(A\), \(B\), \(C\), \(D\) sont coplanaires.</p>
+</li>
+</ul>
+</section>
+<section class="encadre theoreme" id="th:coplanaires"><h3>Théorème 18 <span>(caractérisation de la coplanarité)</span></h3>
+<ol>
+<li>
+<p>Trois vecteurs \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) sont <strong>coplanaires</strong> si et seulement s&#x27;il existe
+        trois réels \(a\), \(b\) et \(c\) <strong>non tous nuls</strong> tels que \(a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\).</p>
+</li>
+<li>
+<p>Trois vecteurs \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) <strong>ne sont pas coplanaires</strong> si et seulement si
+        l&#x27;égalité \(a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\) implique \(a=b=c=0\), c&#x27;est-à-dire si et seulement s&#x27;ils
+        sont linéairement indépendants.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>(1) <em>Premier cas : \(\vec{u}\) et \(\vec{v}\) sont colinéaires.</em> Les trois vecteurs sont coplanaires.
+Il existe aussi des réels \(a\), \(b\) non tous les deux nuls tels que \(a\vec{u}+b\vec{v}=\vec{0}\) : si
+\(\vec{v}\neq\vec{0}\), \(\vec{u}=k\vec{v}\) et on prend \(a=1\), \(b=-k\) ; si \(\vec{v}=\vec{0}\), on prend \(a=0\), \(b=1\).
+Avec \(c=0\), on a bien \(a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\) avec \(a\), \(b\), \(c\) non tous nuls.</p>
+<p><em>Second cas : \(\vec{u}\) et \(\vec{v}\) ne sont pas colinéaires.</em></p>
+<ul>
+<li>
+<p>Si les vecteurs sont coplanaires, d&#x27;après la proposition <a href="#prop:coplanaires_base">17</a>,
+        \(\vec{w}=x\vec{u}+y\vec{v}\), donc \(x\vec{u}+y\vec{v}-1\,\vec{w}=\vec{0}\) avec \(c=-1\neq 0\).</p>
+</li>
+<li>
+<p>Réciproquement, supposons \(a\vec{u}+b\vec{v}+c\vec{w}=\vec{0}\) avec \(a\), \(b\), \(c\) non tous nuls.
+        Si \(c=0\), on aurait \(a\vec{u}+b\vec{v}=\vec{0}\) avec \(a\) ou \(b\) non nul, donc \(\vec{u}\) et \(\vec{v}\)
+        colinéaires : c&#x27;est exclu. Donc \(c\neq 0\) et \(\vec{w}=-\frac{a}{c}\vec{u}-\frac{b}{c}\vec{v}\) :
+        les vecteurs sont coplanaires (proposition <a href="#prop:coplanaires_base">17</a>).</p>
+</li>
+</ul>
+<p>(2) C&#x27;est la négation de (1), et la proposition <a href="#prop:independance">10</a> donne la dernière équivalence.</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Quatre points \(A\), \(B\), \(C\), \(D\) sont coplanaires si et seulement si les vecteurs \(\vecteur{AB}\),
+\(\vecteur{AC}\) et \(\vecteur{AD}\) sont coplanaires : c&#x27;est la définition, avec l&#x27;origine \(A\).</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(démontrer un alignement, une coplanarité)</span></h3>
+<ul>
+<li>
+<p>Pour montrer que \(A\), \(B\), \(C\) sont <strong>alignés</strong>, on exprime \(\vecteur{AB}\) et \(\vecteur{AC}\) à l&#x27;aide
+        des mêmes vecteurs de référence et on trouve un réel \(k\) tel que \(\vecteur{AC}=k\vecteur{AB}\).</p>
+</li>
+<li>
+<p>Pour montrer que \(A\), \(B\), \(C\), \(D\) sont <strong>coplanaires</strong>, on exprime \(\vecteur{AB}\), \(\vecteur{AC}\)
+        et \(\vecteur{AD}\) à l&#x27;aide des mêmes vecteurs de référence et on écrit l&#x27;un d&#x27;eux comme
+        combinaison linéaire des deux autres.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple"><h3>Exemple 3 <span>(une diagonale du pavé)</span></h3>
+<p>\(ABCDEFGH\) est un pavé droit, \(I\) est le centre de la face \(ABCD\) (milieu de \([BD]\)) et \(K\) est le
+point défini par \(\vecteur{AK}=\frac{1}{3}\vecteur{AG}\).</p>
+<ol>
+<li>
+<p>Montrer que les points \(E\), \(K\) et \(I\) sont alignés.</p>
+</li>
+<li>
+<p>Montrer que les points \(B\), \(D\), \(E\) et \(K\) sont coplanaires.</p>
+</li>
+</ol>
+<p>On utilise \(\vecteur{AG}=\vecteur{AB}+\vecteur{AD}+\vecteur{AE}\) (exemple 1).</p>
+<figure><img src="figures-cours/figure-05.svg" alt="Figure du document source"></figure>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>1</strong> ·  \(\vecteur{EK}=\vecteur{EA}+\vecteur{AK}=-\vecteur{AE}+\frac{1}{3}\big(\vecteur{AB}+\vecteur{AD}+\vecteur{AE}\big)
+=\frac{1}{3}\vecteur{AB}+\frac{1}{3}\vecteur{AD}-\frac{2}{3}\vecteur{AE}\).<br>
+\(I\) est le milieu de \([BD]\), donc \(\vecteur{AI}=\frac{1}{2}\vecteur{AB}+\frac{1}{2}\vecteur{AD}\) et
+\(\vecteur{EI}=\vecteur{EA}+\vecteur{AI}=\frac{1}{2}\vecteur{AB}+\frac{1}{2}\vecteur{AD}-\vecteur{AE}\).<br>
+On constate que \(\vecteur{EK}=\frac{2}{3}\vecteur{EI}\) : les vecteurs \(\vecteur{EK}\) et \(\vecteur{EI}\) sont
+colinéaires, donc les points \(E\), \(K\) et \(I\) sont alignés.</p>
+<p><strong>2</strong> ·  \(\vecteur{BK}=\vecteur{BA}+\vecteur{AK}=-\frac{2}{3}\vecteur{AB}+\frac{1}{3}\vecteur{AD}+\frac{1}{3}\vecteur{AE}\),
+\(\vecteur{BD}=-\vecteur{AB}+\vecteur{AD}\) et \(\vecteur{BE}=-\vecteur{AB}+\vecteur{AE}\). On constate que
+\[ \frac{1}{3}\vecteur{BD}+\frac{1}{3}\vecteur{BE}=-\frac{2}{3}\vecteur{AB}+\frac{1}{3}\vecteur{AD}+\frac{1}{3}\vecteur{AE}=\vecteur{BK}. \]
+\(\vecteur{BK}\) est une combinaison linéaire de \(\vecteur{BD}\) et \(\vecteur{BE}\) : les vecteurs \(\vecteur{BD}\),
+\(\vecteur{BE}\), \(\vecteur{BK}\) sont coplanaires, donc \(B\), \(D\), \(E\), \(K\) sont coplanaires.
+La diagonale \((AG)\) coupe donc le plan \((BDE)\) en \(K\).</p>
+</section>
+</section>
+<section class="partie partie-3 " aria-labelledby="partie-3"><h2 id="partie-3"><span>3</span> Positions relatives de droites et de plans</h2>
+<h3 class="sous-partie">Deux droites</h3>
+<section class="encadre definition"><h3>Définition 19 <span>(droites parallèles)</span></h3>
+<p>Deux droites sont <strong>parallèles</strong> lorsque leurs vecteurs directeurs sont colinéaires.</p>
+</section>
+<section class="encadre proposition" id="prop:deux_droites"><h3>Proposition 20 <span>(positions relatives de deux droites)</span></h3>
+<p>Soient \(d\) une droite de vecteur directeur \(\vec{u}\) et \(d&#x27;\) une droite de vecteur directeur \(\vec{u&#x27;}\).</p>
+<ol>
+<li>
+<p>Si \(d\) et \(d&#x27;\) sont coplanaires, elles sont</p>
+<ul>
+<li>
+<p>soit <strong>sécantes</strong> en un point : \(\vec{u}\) et \(\vec{u&#x27;}\) ne sont pas colinéaires ;</p>
+</li>
+<li>
+<p>soit <strong>parallèles</strong> (confondues ou strictement parallèles) : \(\vec{u}\) et \(\vec{u&#x27;}\) sont colinéaires.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Si \(d\) et \(d&#x27;\) ne sont pas coplanaires, elles n&#x27;ont aucun point commun et ne sont pas parallèles.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(1) Si \(d\) et \(d&#x27;\) sont dans un même plan, la géométrie plane s&#x27;applique : deux droites d&#x27;un plan sont
+sécantes en un unique point ou parallèles, et elles sont parallèles si et seulement si elles ont la
+même direction, c&#x27;est-à-dire si \(\vec{u}\) et \(\vec{u&#x27;}\) sont colinéaires.</p>
+<p>(2) Si \(d\) et \(d&#x27;\) avaient un point commun \(I\), elles seraient contenues dans un même plan : si elles sont
+confondues, c&#x27;est évident ; sinon, avec \(J\in d\) et \(J&#x27;\in d&#x27;\) distincts de \(I\), \(I\), \(J\), \(J&#x27;\) ne sont pas
+alignés et le plan \((IJJ&#x27;)\) contient \(d=(IJ)\) et \(d&#x27;=(IJ&#x27;)\) (règle d&#x27;incidence (3)).
+Si elles étaient parallèles, soit \(A\in d\) et \(B\in d&#x27;\) avec \(B\notin d\) : le plan passant par \(A\) de base
+\(\big(\vec{u}\,,\vecteur{AB}\big)\) contient \(d\) (car \(\vecteur{AM}=t\vec{u}\) pour \(M\in d\)) et \(d&#x27;\) (car
+\(\vecteur{AM}=\vecteur{AB}+\vecteur{BM}=\vecteur{AB}+t&#x27;\vec{u&#x27;}\) et \(\vec{u&#x27;}\) est colinéaire à \(\vec{u}\)).
+Dans les deux cas, \(d\) et \(d&#x27;\) seraient coplanaires.</p>
+</section>
+<figure><img src="figures-cours/figure-06.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 4.</strong> Les quatre positions relatives de deux droites. À droite, \(d=(AB)\) et \(d&#x27;=(CG)\) dans un cube :
+elles ne sont ni sécantes, ni parallèles.</p></p>
+<section class="encadre attention"><h3>Attention</h3>
+<p>parallèles ou sécantes ? pas seulement
+Dans le plan, deux droites non parallèles sont sécantes. Dans l&#x27;espace, ce n&#x27;est plus vrai : deux droites
+sans point commun peuvent ne pas être parallèles (elles sont alors non coplanaires).</p>
+</section>
+<section class="encadre proposition" id="prop:parallele_droite"><h3>Proposition 21 <span>(parallèle à une droite)</span></h3>
+<p>Par tout point \(M\) de l&#x27;espace, il passe une unique droite parallèle à une droite \(d\) donnée.</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Soit \(\vec{u}\) un vecteur directeur de \(d\). La droite passant par \(M\) de vecteur directeur \(\vec{u}\) convient.
+Si \(d&#x27;\) est une droite passant par \(M\) et parallèle à \(d\), elle a pour vecteur directeur \(\vec{u}\) ; d&#x27;après la
+proposition <a href="#prop:droite">13</a>, \(d&#x27;\) est l&#x27;ensemble des points \(N\) tels que \(\vecteur{MN}=t\,\vec{u}\) : elle est
+donc unique.</p>
+</section>
+<h3 class="sous-partie">Une droite et un plan</h3>
+<section class="encadre definition"><h3>Définition 22 <span>(droite parallèle à un plan)</span></h3>
+<p>Une droite \(d\) est <strong>parallèle</strong> à un plan \(\Pc\) lorsqu&#x27;un vecteur directeur \(\vec{u}\) de \(d\) appartient
+à la direction de \(\Pc\), c&#x27;est-à-dire, si \((\vec{v}\,,\vec{w})\) est une base de \(\Pc\), lorsque \(\vec{u}\),
+\(\vec{v}\) et \(\vec{w}\) sont coplanaires (proposition <a href="#prop:coplanaires_base">17</a>).</p>
+</section>
+<section class="encadre theoreme" id="th:droite_plan"><h3>Théorème 23 <span>(positions relatives d&#x27;une droite et d&#x27;un plan)</span></h3>
+<p>Soient \(d\) une droite de vecteur directeur \(\vec{u}\) et \(\Pc\) un plan de base \((\vec{v}\,,\vec{w})\).</p>
+<ol>
+<li>
+<p>La droite \(d\) est <strong>parallèle</strong> au plan \(\Pc\) (les vecteurs \(\vec{u}\), \(\vec{v}\), \(\vec{w}\)
+        sont coplanaires) si et seulement si \(d\) est contenue dans \(\Pc\) ou n&#x27;a aucun point commun avec \(\Pc\).</p>
+</li>
+<li>
+<p>La droite \(d\) est <strong>sécante</strong> au plan \(\Pc\) en un unique point si et seulement si les vecteurs
+        \(\vec{u}\), \(\vec{v}\) et \(\vec{w}\) sont linéairement indépendants.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p><strong>Si \(d\) est parallèle à \(\Pc\)</strong> ·  Supposons que \(d\) et \(\Pc\) ont un point commun \(A\). Pour tout point \(M\) de \(d\),
+\(\vecteur{AM}=t\,\vec{u}\) (proposition <a href="#prop:droite">13</a>) ; comme \(\vec{u}\) est combinaison linéaire de \(\vec{v}\)
+et \(\vec{w}\), \(\vecteur{AM}\) l&#x27;est aussi, donc \(M\in\Pc\) (théorème <a href="#th:plan">15</a>). Ainsi \(d\) est contenue
+dans \(\Pc\), ou bien \(d\) et \(\Pc\) n&#x27;ont aucun point commun.</p>
+<p><strong>Si \(d\) n&#x27;est pas parallèle à \(\Pc\)</strong> ·  Montrons d&#x27;abord que \(d\) et \(\Pc\) ont un point commun.
+Soient \(B\in d\) et \(A\in\Pc\). Si \(A\in d\) ou \(B\in\Pc\), c&#x27;est terminé. Sinon, le plan \(\mathscr{Q}\) contenant
+\(d\) et \(A\) (déterminé par \(A\) et deux points de \(d\)) est distinct de \(\Pc\) (il contient \(B\notin\Pc\)) et a le point
+\(A\) en commun avec \(\Pc\) : d&#x27;après la règle d&#x27;incidence (5), \(\Pc\cap\mathscr{Q}\) est une droite \(\Delta\)
+passant par \(A\). Les droites \(d\) et \(\Delta\) sont dans le plan \(\mathscr{Q}\). Si elles étaient parallèles,
+\(\vec{u}\) serait colinéaire à un vecteur directeur de \(\Delta\), qui appartient à la direction de \(\Pc\) ;
+\(\vec{u}\) serait alors dans la direction de \(\Pc\), ce qui est exclu. Donc \(d\) et \(\Delta\) sont sécantes en un
+point \(I\) (géométrie plane dans \(\mathscr{Q}\)), et \(I\in\Delta\subset\Pc\).</p>
+<p>Ce point est unique : si \(I\) et \(J\) étaient deux points communs distincts, \(\vecteur{IJ}\) serait colinéaire
+à \(\vec{u}\) et dans la direction de \(\Pc\), donc \(\vec{u}\) aussi : c&#x27;est exclu.</p>
+<p><strong>Conclusion</strong> ·  Une droite parallèle à \(\Pc\) a zéro ou une infinité de points communs avec \(\Pc\), une droite non
+parallèle en a exactement un : cela démontre les deux équivalences, puisque d&#x27;après le
+théorème <a href="#th:coplanaires">18</a>, «  non coplanaires  » signifie «  linéairement indépendants  ».</p>
+</section>
+<figure><img src="figures-cours/figure-07.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 5.</strong> À gauche, \(\vec{u}\), \(\vec{v}\), \(\vec{w}\) sont coplanaires ; à droite, ils sont linéairement indépendants.</p></p>
+<h3 class="sous-partie">Deux plans</h3>
+<section class="encadre definition"><h3>Définition 24 <span>(plans parallèles)</span></h3>
+<p>Deux plans sont <strong>parallèles</strong> lorsqu&#x27;ils ont la même direction.</p>
+</section>
+<section class="encadre proposition" id="prop:plans_paralleles"><h3>Proposition 25 <span>(caractérisation du parallélisme de deux plans)</span></h3>
+<p>Soit \((\vec{u}\,,\vec{v})\) une base d&#x27;un plan \(\Pc\). Un plan \(\Pc&#x27;\) est parallèle à \(\Pc\) si et seulement si
+\(\vec{u}\) et \(\vec{v}\) appartiennent à la direction de \(\Pc&#x27;\).</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Si \(\Pc\) et \(\Pc&#x27;\) ont la même direction, \(\vec{u}\) et \(\vec{v}\) sont dans la direction de \(\Pc&#x27;\).
+Réciproquement, si \(\vec{u}\) et \(\vec{v}\) sont dans la direction de \(\Pc&#x27;\), ils forment une base de \(\Pc&#x27;\)
+(ils ne sont pas colinéaires). D&#x27;après le théorème <a href="#th:plan">15</a>, la direction de \(\Pc\) et celle de \(\Pc&#x27;\)
+sont toutes deux l&#x27;ensemble des combinaisons linéaires \(x\vec{u}+y\vec{v}\) : elles sont égales.</p>
+</section>
+<section class="encadre theoreme" id="th:deux_plans"><h3>Théorème 26 <span>(positions relatives de deux plans)</span></h3>
+<ol>
+<li>
+<p>Deux plans parallèles sont soit confondus, soit sans point commun (strictement parallèles).</p>
+</li>
+<li>
+<p>Deux plans non parallèles sont sécants : leur intersection est une droite.</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>(1) Soient \(\Pc\) et \(\Pc&#x27;\) parallèles, de base commune \((\vec{u}\,,\vec{v})\), ayant un point commun \(A\).
+D&#x27;après le théorème <a href="#th:plan">15</a>, \(\Pc\) et \(\Pc&#x27;\) sont tous les deux l&#x27;ensemble des points \(M\) tels que
+\(\vecteur{AM}=x\vec{u}+y\vec{v}\) : ils sont confondus.</p>
+<p>(2) Soient \(\Pc\) et \(\Pc&#x27;\) non parallèles et \((\vec{u&#x27;}\,,\vec{v&#x27;})\) une base de \(\Pc&#x27;\). D&#x27;après la
+proposition <a href="#prop:plans_paralleles">25</a>, \(\vec{u&#x27;}\) ou \(\vec{v&#x27;}\) n&#x27;appartient pas à la direction de \(\Pc\) ;
+disons \(\vec{u&#x27;}\). Soit \(B\in\Pc&#x27;\) et \(d\) la droite passant par \(B\) de vecteur directeur \(\vec{u&#x27;}\) :
+\(d\) est contenue dans \(\Pc&#x27;\) (théorème <a href="#th:plan">15</a>) et n&#x27;est pas parallèle à \(\Pc\), donc elle coupe \(\Pc\)
+en un point \(I\) (théorème <a href="#th:droite_plan">23</a>). Les plans \(\Pc\) et \(\Pc&#x27;\) sont distincts (ils n&#x27;ont pas
+la même direction) et ont le point \(I\) en commun : d&#x27;après la règle d&#x27;incidence (5), leur intersection est une droite.</p>
+</section>
+<figure><img src="figures-cours/figure-08.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 6.</strong> Deux plans parallèles ont une base commune ; deux plans non parallèles se coupent selon une droite.</p></p>
+<section class="encadre proposition" id="prop:parallele_plan"><h3>Proposition 27 <span>(plan parallèle à un plan)</span></h3>
+<p>Par tout point \(A\) de l&#x27;espace, il passe un unique plan parallèle à un plan \(\Pc\) donné.</p>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>Soit \((\vec{u}\,,\vec{v})\) une base de \(\Pc\). Le plan passant par \(A\) de base \((\vec{u}\,,\vec{v})\) a la même
+direction que \(\Pc\) (théorème <a href="#th:plan">15</a>) : il convient. Si \(\Pc&#x27;\) passe par \(A\) et est parallèle à \(\Pc\),
+\((\vec{u}\,,\vec{v})\) est une base de \(\Pc&#x27;\), et \(\Pc&#x27;\) est l&#x27;ensemble des points \(M\) tels que
+\(\vecteur{AM}=x\vec{u}+y\vec{v}\) : il est unique.</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(décrire une position relative)</span></h3>
+<ul>
+<li>
+<p><strong>Deux droites</strong> : on compare leurs vecteurs directeurs. S&#x27;ils sont colinéaires, les droites
+        sont parallèles (on teste un point pour savoir si elles sont confondues). Sinon, elles sont
+        sécantes ou non coplanaires : on cherche un point commun.</p>
+</li>
+<li>
+<p><strong>Deux plans</strong> : pour montrer qu&#x27;ils sont parallèles, on trouve deux vecteurs non colinéaires
+        de l&#x27;un qui sont dans la direction de l&#x27;autre (par exemple égaux à deux vecteurs de l&#x27;autre plan).</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple"><h3>Exemple 4 <span>(deux plans parallèles dans un pavé)</span></h3>
+<p>Dans le pavé droit \(ABCDEFGH\) de l&#x27;exemple 1, montrer que les plans \((BDE)\) et \((CFH)\) sont parallèles.</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>\(BDHF\) est un parallélogramme (\(\vecteur{BF}=\vecteur{DH}=\vecteur{AE}\)), donc \(\vecteur{BD}=\vecteur{FH}\).
+De même, \(BCHE\) est un parallélogramme (\(\vecteur{BC}=\vecteur{EH}=\vecteur{AD}\)), donc \(\vecteur{BE}=\vecteur{CH}\).
+Les vecteurs \(\vecteur{BD}\) et \(\vecteur{BE}\) ne sont pas colinéaires (les points \(B\), \(D\), \(E\) ne sont pas
+alignés) : ils forment une base du plan \((BDE)\). Ils sont égaux à \(\vecteur{FH}\) et \(\vecteur{CH}\), qui
+appartiennent à la direction de \((CFH)\). D&#x27;après la proposition <a href="#prop:plans_paralleles">25</a>, les plans
+\((BDE)\) et \((CFH)\) sont parallèles.</p>
+</section>
+</section>
+<section class="partie partie-4 " aria-labelledby="partie-4"><h2 id="partie-4"><span>4</span> Bases et repères de l&#x27;espace</h2>
+<h3 class="sous-partie">Décomposition d&#x27;un vecteur dans une base</h3>
+<section class="encadre definition"><h3>Définition 28 <span>(base de l&#x27;espace)</span></h3>
+<p>On appelle <strong>base</strong> de l&#x27;espace tout triplet \(\ijk\) de vecteurs <strong>non coplanaires</strong>.</p>
+</section>
+<section class="encadre theoreme" id="th:decomposition"><h3>Théorème 29 <span>(décomposition dans une base)</span></h3>
+<p>Soit \(\ijk\) une base de l&#x27;espace. Pour tout vecteur \(\vec{u}\), il existe un <strong>unique</strong> triplet
+\((x\pv y\pv z)\) de réels tel que
+\[ \vec{u}=x\,\vec{\imath}+y\,\vec{\jmath}+z\,\vec{k}. \]
+On dit que \(x\), \(y\), \(z\) sont les <strong>coordonnées</strong> de \(\vec{u}\) dans la base \(\ijk\) et on note
+\(\vec{u}\coordp{x}{y}{z}\).</p>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p><strong>Existence</strong> ·  Soient \(O\) un point et \(M\) le point tel que \(\vecteur{OM}=\vec{u}\). Soit \(\Pc\) le plan passant
+par \(O\) de base \((\vec{\imath}\,,\vec{\jmath}\,)\) (ces vecteurs ne sont pas colinéaires, sinon les trois vecteurs
+seraient coplanaires). Comme \(\vec{\imath}\), \(\vec{\jmath}\), \(\vec{k}\) ne sont pas coplanaires, la droite \(d\)
+passant par \(M\) de vecteur directeur \(\vec{k}\) n&#x27;est pas parallèle à \(\Pc\) : elle coupe \(\Pc\) en un point \(N\)
+(théorème <a href="#th:droite_plan">23</a>). Comme \(N\in\Pc\), il existe deux réels \(x\), \(y\) tels que
+\(\vecteur{ON}=x\vec{\imath}+y\vec{\jmath}\) (théorème <a href="#th:plan">15</a>) ; comme \(M\) et \(N\) sont deux points de
+\(d\), il existe un réel \(z\) tel que \(\vecteur{NM}=z\vec{k}\) (proposition <a href="#prop:droite">13</a>). Alors
+\[ \vec{u}=\vecteur{OM}=\vecteur{ON}+\vecteur{NM}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}. \]</p>
+<p><strong>Unicité</strong> ·  Si \(\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}=x&#x27;\vec{\imath}+y&#x27;\vec{\jmath}+z&#x27;\vec{k}\), alors
+\((x-x&#x27;)\vec{\imath}+(y-y&#x27;)\vec{\jmath}+(z-z&#x27;)\vec{k}=\vec{0}\). Les vecteurs \(\vec{\imath}\), \(\vec{\jmath}\),
+\(\vec{k}\) n&#x27;étant pas coplanaires, le théorème <a href="#th:coplanaires">18</a> donne \(x-x&#x27;=y-y&#x27;=z-z&#x27;=0\), c&#x27;est-à-dire
+\(x=x&#x27;\), \(y=y&#x27;\) et \(z=z&#x27;\).</p>
+</section>
+<figure><img src="figures-cours/figure-09.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 7.</strong> \(\vecteur{ON}=x\vec{\imath}+y\vec{\jmath}\) et \(\vecteur{NM}=z\vec{k}\), donc \(\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}\).</p></p>
+<section class="encadre proposition" id="prop:calculs_coord"><h3>Proposition 30 <span>(calculs sur les coordonnées)</span></h3>
+<p>Soient \(\vec{u}\coordp{x}{y}{z}\) et \(\vec{v}\coordp{x&#x27;}{y&#x27;}{z&#x27;}\) deux vecteurs dans une base de l&#x27;espace
+et \(\alpha\) un réel.</p>
+<ol>
+<li>
+<p>\(\vec{u}=\vec{v}\) si et seulement si \(x=x&#x27;\), \(y=y&#x27;\) et \(z=z&#x27;\).</p>
+</li>
+<li>
+<p>Le vecteur \(\vec{u}+\vec{v}\) a pour coordonnées \(\coordp{x+x&#x27;}{y+y&#x27;}{z+z&#x27;}\).</p>
+</li>
+<li>
+<p>Le vecteur \(\alpha\,\vec{u}\) a pour coordonnées \(\coordp{\alpha x}{\alpha y}{\alpha z}\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(1) C&#x27;est l&#x27;unicité de la décomposition (théorème <a href="#th:decomposition">29</a>).</p>
+<p>(2) \(\vec{u}+\vec{v}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}+x&#x27;\vec{\imath}+y&#x27;\vec{\jmath}+z&#x27;\vec{k}
+=(x+x&#x27;)\vec{\imath}+(y+y&#x27;)\vec{\jmath}+(z+z&#x27;)\vec{k}\), et on conclut par unicité.</p>
+<p>(3) \(\alpha\vec{u}=\alpha(x\vec{\imath}+y\vec{\jmath}+z\vec{k})=(\alpha x)\vec{\imath}+(\alpha y)\vec{\jmath}+(\alpha z)\vec{k}\).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 5 <span>(calculs de coordonnées)</span></h3>
+<p>Dans une base de l&#x27;espace, soient \(\vec{u}\coordp{2}{-1}{3}\) et \(\vec{v}\coordp{-1}{4}{0}\).</p>
+<ul>
+<li>
+<p>\(\vec{u}+\vec{v}\) a pour coordonnées \(\coordp{2+(-1)}{-1+4}{3+0}\), c&#x27;est-à-dire \(\coordp{1}{3}{3}\).</p>
+</li>
+<li>
+<p>\(2\vec{u}-3\vec{v}\) a pour coordonnées \(\coordp{4+3}{-2-12}{6-0}\), c&#x27;est-à-dire \(\coordp{7}{-14}{6}\).</p>
+</li>
+<li>
+<p>Les vecteurs \(\vec{a}\coordp{2}{-4}{6}\) et \(\vec{b}\coordp{-3}{6}{-9}\) sont colinéaires car
+        \(\vec{b}=-\frac{3}{2}\vec{a}\) : on vérifie \(-\frac{3}{2}\times 2=-3\), \(-\frac{3}{2}\times(-4)=6\) et
+        \(-\frac{3}{2}\times 6=-9\).</p>
+</li>
+</ul>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(reconnaître une base et décomposer un vecteur)</span></h3>
+<ul>
+<li>
+<p>Trois vecteurs forment une base de l&#x27;espace lorsqu&#x27;aucun n&#x27;est combinaison linéaire des deux autres.
+        Sur une figure : deux vecteurs non colinéaires d&#x27;un plan et un vecteur qui «  sort  » de ce plan.</p>
+</li>
+<li>
+<p>Pour décomposer un vecteur dans une base de vecteurs de la figure, on suit un chemin d&#x27;arêtes
+        de l&#x27;origine à l&#x27;extrémité du vecteur (relation de Chasles).</p>
+</li>
+</ul>
+</section>
+<h3 class="sous-partie">Repères de l&#x27;espace</h3>
+<section class="encadre definition"><h3>Définition 31 <span>(repère, coordonnées d&#x27;un point)</span></h3>
+<ol>
+<li>
+<p>Un <strong>repère de l&#x27;espace</strong> est un quadruplet \(\oijk\) où \(O\) est un point, appelé
+        <strong>origine</strong> du repère, et \(\ijk\) une base de l&#x27;espace.</p>
+</li>
+<li>
+<p>Les <strong>coordonnées</strong> d&#x27;un point \(M\) dans le repère \(\oijk\) sont les coordonnées \((x\pv y\pv z)\) du
+        vecteur \(\vecteur{OM}\) dans la base \(\ijk\) : \(x\) est l&#x27;<strong>abscisse</strong>, \(y\) l&#x27;<strong>ordonnée</strong>
+        et \(z\) la <strong>cote</strong> de \(M\). On note \(M(x\pv y\pv z)\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple"><h3>Exemple 6 <span>(placer un point)</span></h3>
+<p>Pour placer le point \(M(2\pv 4\pv 3)\), on place le point \(P(2\pv 4\pv 0)\) dans le plan
+\(\big(O\pv\vec{\imath}\,,\vec{\jmath}\,\big)\), puis le point \(H(0\pv 0\pv 3)\) sur l&#x27;axe des cotes.
+Le point \(M\) est tel que \(OPMH\) est un parallélogramme :
+\(\vecteur{OM}=\vecteur{OP}+\vecteur{OH}=2\vec{\imath}+4\vec{\jmath}+3\vec{k}\).</p>
+<figure><img src="figures-cours/figure-10.svg" alt="Figure du document source"></figure>
+</section>
+<section class="encadre proposition" id="prop:milieu"><h3>Proposition 32 <span>(coordonnées d&#x27;un vecteur, d&#x27;un milieu)</span></h3>
+<p>Soient \(A(x_A\pv y_A\pv z_A)\) et \(B(x_B\pv y_B\pv z_B)\) deux points dans un repère \(\oijk\).</p>
+<ol>
+<li>
+<p>Le vecteur \(\vecteur{AB}\) a pour coordonnées \(\coordp{x_B-x_A}{y_B-y_A}{z_B-z_A}\).</p>
+</li>
+<li>
+<p>Le milieu \(I\) de \([AB]\) a pour coordonnées
+        \(\left(\dfrac{x_A+x_B}{2}\pv\dfrac{y_A+y_B}{2}\pv\dfrac{z_A+z_B}{2}\right)\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre preuveP"><h3>Preuve</h3>
+<p>(1) D&#x27;après la relation de Chasles, \(\vecteur{AB}=\vecteur{AO}+\vecteur{OB}=\vecteur{OB}-\vecteur{OA}\), et
+on conclut avec la proposition <a href="#prop:calculs_coord">30</a>, puisque \(\vecteur{OA}\coordp{x_A}{y_A}{z_A}\) et
+\(\vecteur{OB}\coordp{x_B}{y_B}{z_B}\).</p>
+<p>(2) \(I\) est le milieu de \([AB]\), donc \(\vecteur{AI}=\frac{1}{2}\vecteur{AB}\) et
+\(\vecteur{OI}=\vecteur{OA}+\frac{1}{2}\vecteur{AB}=\vecteur{OA}+\frac{1}{2}\big(\vecteur{OB}-\vecteur{OA}\big)
+=\frac{1}{2}\big(\vecteur{OA}+\vecteur{OB}\big)\). Par exemple, l&#x27;abscisse de \(I\) est
+\(\frac{1}{2}(x_A+x_B)\), et de même pour l&#x27;ordonnée et la cote.</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 7 <span>(vecteur et milieu)</span></h3>
+<p>Soient \(A(1\pv -7\pv 4)\) et \(B(5\pv 3\pv -2)\). Alors \(\vecteur{AB}\coordp{5-1}{3-(-7)}{-2-4}\), soit
+\(\vecteur{AB}\coordp{4}{10}{-6}\), et le milieu de \([AB]\) est
+\(I\left(\frac{1+5}{2}\pv\frac{-7+3}{2}\pv\frac{4+(-2)}{2}\right)\), soit \(I(3\pv -2\pv 1)\).</p>
+</section>
+<section class="encadre remarque"><h3>Remarque</h3>
+<p>Les formules de la proposition <a href="#prop:milieu">32</a> sont valables dans <em>n&#x27;importe quel</em> repère.
+En revanche, la distance \(AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}\) n&#x27;est valable que dans un repère
+<em>orthonormé</em> : ce sera l&#x27;objet du chapitre sur l&#x27;orthogonalité dans l&#x27;espace.</p>
+</section>
+</section>
+<section class="partie partie-5 " aria-labelledby="partie-5"><h2 id="partie-5"><span>5</span> Représentation paramétrique d&#x27;une droite</h2>
+<p>Dans toute cette partie, l&#x27;espace est muni d&#x27;un repère \(\oijk\).</p>
+<section class="encadre theoreme" id="th:parametrique"><h3>Théorème 33 <span>(représentation paramétrique)</span></h3>
+<p>Soit \(d\) la droite passant par le point \(A(x_A\pv y_A\pv z_A)\) et de vecteur directeur \(\vec{u}\coordp{a}{b}{c}\).
+Un point \(M(x\pv y\pv z)\) appartient à \(d\) si et seulement s&#x27;il existe un réel \(t\) tel que
+\[ \begin{cases} x=x_A+a\,t\\ y=y_A+b\,t\\ z=z_A+c\,t. \end{cases} \]</p>
+</section>
+<section class="encadre preuveT"><h3>Preuve</h3>
+<p>D&#x27;après la proposition <a href="#prop:droite">13</a>, \(M\in d\) si et seulement s&#x27;il existe un réel \(t\) tel que
+\(\vecteur{AM}=t\,\vec{u}\). Or \(\vecteur{AM}\coordp{x-x_A}{y-y_A}{z-z_A}\) et \(t\vec{u}\coordp{ta}{tb}{tc}\)
+(propositions <a href="#prop:milieu">32</a> et <a href="#prop:calculs_coord">30</a>). Par unicité des coordonnées, l&#x27;égalité
+\(\vecteur{AM}=t\,\vec{u}\) équivaut à \(x-x_A=ta\), \(y-y_A=tb\) et \(z-z_A=tc\), c&#x27;est-à-dire au système annoncé.</p>
+</section>
+<section class="encadre definition"><h3>Définition 34 <span>(représentation paramétrique)</span></h3>
+<p>Soient \(x_0\), \(y_0\), \(z_0\), \(a\), \(b\), \(c\) des réels avec \((a\pv b\pv c)\neq(0\pv 0\pv 0)\). Le système
+\[ \begin{cases} x=x_0+a\,t\\ y=y_0+b\,t\\ z=z_0+c\,t \end{cases}\qquad t\in\R \]
+est une <strong>représentation paramétrique</strong> (ou un système d&#x27;équations paramétriques) de la droite \(d\)
+passant par \(A(x_0\pv y_0\pv z_0)\) et de vecteur directeur \(\vec{u}\coordp{a}{b}{c}\).
+Le réel \(t\) est le <strong>paramètre</strong> du point \(M\) de coordonnées \((x\pv y\pv z)\).</p>
+</section>
+<figure><img src="figures-cours/figure-11.svg" alt="Figure du document source"></figure>
+<p>[4pt]</p>
+<p><p class="legende"><strong>Figure 8.</strong> À chaque réel \(t\) correspond un unique point \(M\) de \(d\), et inversement.</p></p>
+<section class="encadre attention"><h3>Attention</h3>
+<p>une droite a une infinité de représentations
+Une représentation paramétrique n&#x27;est pas unique : on peut changer de point de départ (n&#x27;importe quel point
+de \(d\)) et de vecteur directeur (n&#x27;importe quel vecteur non nul colinéaire à \(\vec{u}\)).
+Deux systèmes d&#x27;apparence différente peuvent donc représenter la même droite.</p>
+</section>
+<section class="encadre methode"><h3>Méthode <span>(utiliser une représentation paramétrique)</span></h3>
+<ul>
+<li>
+<p><strong>Écrire</strong> une représentation de \((AB)\) : on prend le point \(A\) et le vecteur directeur \(\vecteur{AB}\).</p>
+</li>
+<li>
+<p><strong>Lire</strong> un point et un vecteur directeur : les termes constants donnent un point (pour \(t=0\)),
+        les coefficients de \(t\) donnent un vecteur directeur.</p>
+</li>
+<li>
+<p><strong>Tester</strong> si un point appartient à \(d\) : on cherche \(t\) dans une équation et on vérifie que la
+        même valeur convient dans les deux autres.</p>
+</li>
+<li>
+<p><strong>Intersection</strong> de deux droites : on utilise deux paramètres différents (\(t\) et \(k\)) et on
+        résout le système obtenu en égalant les coordonnées.</p>
+</li>
+</ul>
+</section>
+<section class="encadre exemple"><h3>Exemple 8 <span>(écrire et lire une représentation paramétrique)</span></h3>
+<ol>
+<li>
+<p>Soient \(A(1\pv -2\pv 3)\) et \(B(3\pv 1\pv 2)\). Alors \(\vecteur{AB}\coordp{2}{3}{-1}\) et une représentation
+        paramétrique de \((AB)\) est
+        \[ \begin{cases} x=1+2t\\ y=-2+3t\\ z=3-t \end{cases}\qquad t\in\R. \]</p>
+</li>
+<li>
+<p>La droite \(d\) de représentation paramétrique
+        \[ \begin{cases} x=1+t\\ y=2-t\\ z=3t \end{cases}\qquad t\in\R \]
+        passe par le point \((1\pv 2\pv 0)\) (pour \(t=0\)) et a pour vecteur directeur \(\vec{u}\coordp{1}{-1}{3}\).</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple"><h3>Exemple 9 <span>(appartenance d&#x27;un point)</span></h3>
+<p>Avec la droite \(d\) de l&#x27;exemple précédent, le point \(C(3\pv 0\pv 6)\) appartient-il à \(d\) ? Et \(D(0\pv 3\pv -2)\) ?</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>Pour \(C\) : la première équation donne \(3=1+t\), donc \(t=2\). Pour \(t=2\), \(y=2-2=0\) et \(z=3\times 2=6\) :
+ce sont les coordonnées de \(C\), donc \(C\in d\) (paramètre \(t=2\)).</p>
+<p>Pour \(D\) : la première équation donne \(0=1+t\), donc \(t=-1\). Pour \(t=-1\), \(y=3\) mais \(z=-3\neq -2\) :
+aucun réel \(t\) ne convient, donc \(D\notin d\).</p>
+</section>
+<section class="encadre exemple"><h3>Exemple 10 <span>(position relative de deux droites)</span></h3>
+<p>Étudier la position relative des droites \(d\) et \(d&#x27;\) de représentations paramétriques
+\[ d:\begin{cases} x=1+t\\ y=2-t\\ z=3t \end{cases}\ t\in\R
+\qquad\text{et}\qquad
+d&#x27;:\begin{cases} x=1+k\\ y=-1+2k\\ z=4-k \end{cases}\ k\in\R. \]</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p>Les vecteurs directeurs \(\vec{u}\coordp{1}{-1}{3}\) et \(\vec{u&#x27;}\coordp{1}{2}{-1}\) ne sont pas colinéaires
+(leurs premières coordonnées sont égales, mais pas les deuxièmes) : les droites ne sont pas parallèles.
+Elles ont un point commun si et seulement s&#x27;il existe deux réels \(t\) et \(k\) tels que
+\[ \begin{cases} 1+t=1+k\\ 2-t=-1+2k\\ 3t=4-k \end{cases}
+\iff \begin{cases} t=k\\ 2-k=-1+2k\\ 3k=4-k \end{cases}
+\iff \begin{cases} t=k\\ k=1\\ k=1. \end{cases} \]
+Le système a pour solution \(t=k=1\) : les droites sont sécantes au point de paramètre \(t=1\) sur \(d\),
+c&#x27;est-à-dire au point \((2\pv 1\pv 3)\).</p>
+<p>Avec la droite \(d&#x27;&#x27;\) de représentation \(\begin{cases} x=1+k\\ y=-1+2k\\ z=5-k \end{cases}\) (\(k\in\R\)), on trouverait \(k=1\) par les deux premières
+équations, puis \(3=4\) dans la troisième : pas de point commun. Les droites \(d\) et \(d&#x27;&#x27;\) ne sont ni sécantes,
+ni parallèles : elles sont non coplanaires.</p>
+</section>
+<h3 class="sous-partie">Géométrie repérée et systèmes linéaires</h3>
+<p>En géométrie repérée, on est souvent amené à résoudre des systèmes de trois équations à trois inconnues.
+On utilise la <strong>méthode de substitution</strong>.</p>
+<section class="encadre methode"><h3>Méthode <span>(résoudre un système par substitution)</span></h3>
+<ol>
+<li>
+<p>Dans une équation où une inconnue a un coefficient simple (idéalement \(1\) ou \(-1\)), on exprime
+        cette inconnue en fonction des deux autres.</p>
+</li>
+<li>
+<p>On remplace (on «  substitue  ») cette expression dans les deux autres équations : on obtient un
+        système de deux équations à deux inconnues.</p>
+</li>
+<li>
+<p>On recommence sur ce système, puis on remonte les calculs pour trouver les trois inconnues.</p>
+</li>
+<li>
+<p>On vérifie la solution dans les trois équations de départ.</p>
+</li>
+</ol>
+</section>
+<section class="encadre exemple"><h3>Exemple 11 <span>(un système de trois équations)</span></h3>
+<p>Résoudre le système \((S):\ \begin{cases} x+y+z=6 &amp; (E_1)\\ 2x-y+z=3 &amp; (E_2)\\ x+2y-z=2 &amp; (E_3) \end{cases}\)
+d&#x27;inconnues \(x\), \(y\) et \(z\).</p>
+</section>
+<section class="encadre redaction"><h3>Rédaction</h3>
+<p><strong>Substitution de \(x\)</strong> ·  D&#x27;après \((E_1)\), \(x=6-y-z\). En remplaçant dans \((E_2)\) et \((E_3)\) :
+\[ (S)\iff\begin{cases} x=6-y-z\\ 2(6-y-z)-y+z=3\\ (6-y-z)+2y-z=2 \end{cases}
+\iff\begin{cases} x=6-y-z\\ 3y+z=9\\ y-2z=-4. \end{cases} \]
+<strong>Substitution de \(z\)</strong> ·  La deuxième équation donne \(z=9-3y\), que l&#x27;on remplace dans la troisième :
+\(y-2(9-3y)=-4\), soit \(7y-18=-4\), donc \(y=2\).</p>
+<p><strong>Remontée</strong> ·  \(z=9-3\times 2=3\) puis \(x=6-2-3=1\).</p>
+<p><strong>Vérification</strong> ·  \(1+2+3=6\), \(2-2+3=3\) et \(1+4-3=2\). Le système a pour unique solution le triplet \((1\pv 2\pv 3)\).</p>
+</section>
+</section>
+<section class="partie partie-6 " aria-labelledby="partie-6"><h2 id="partie-6"><span>6</span> Mémo</h2>
+<div class="grille-memo">
+<section class="encadre memoa"><h3>À retenir</h3>
+<ul>
+<li>
+<p>\(\vec{u}\), \(\vec{v}\) colinéaires : \(\vec{u}=k\vec{v}\).</p>
+</li>
+<li>
+<p>\(A\), \(B\), \(C\) alignés \(\iff\) \(\vecteur{AB}\), \(\vecteur{AC}\) colinéaires.</p>
+</li>
+<li>
+<p>\(\vec{u}\), \(\vec{v}\) non colinéaires : \(\vec{u}\), \(\vec{v}\), \(\vec{w}\) coplanaires \(\iff\) \(\vec{w}=x\vec{u}+y\vec{v}\).</p>
+</li>
+<li>
+<p>Base : \(3\) vecteurs non coplanaires ;<br> décomposition unique :<br>
+        \(\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}\).</p>
+</li>
+<li>
+<p>\(\vecteur{AB}\coordp{x_B-x_A}{y_B-y_A}{z_B-z_A}\) ; milieu : moyenne des coordonnées.</p>
+</li>
+<li>
+<p>Droite passant par \(A\),<br> dirigée par \(\vec{u}\coordp{a}{b}{c}\) :<br> \(\begin{cases} x=x_A+at\\ y=y_A+bt\\ z=z_A+ct \end{cases}\)</p>
+</li>
+</ul>
+</section>
+<section class="encadre memob"><h3>Erreurs à éviter</h3>
+<ul>
+<li>
+<p><strong>Croire que deux droites sans point commun sont parallèles</strong> : elles peuvent être non coplanaires.</p>
+</li>
+<li>
+<p><strong>Conclure trop vite qu&#x27;un point est sur une droite</strong> : le même \(t\) doit convenir dans les <em>trois</em> équations.</p>
+</li>
+<li>
+<p><strong>Utiliser le même paramètre</strong> pour deux droites différentes : prendre \(t\) et \(k\).</p>
+</li>
+<li>
+<p><strong>Oublier qu&#x27;une représentation paramétrique n&#x27;est pas unique.</strong></p>
+</li>
+<li>
+<p><strong>Calculer une distance</strong> avec les coordonnées dans un repère non orthonormé.</p>
+</li>
+</ul>
+</section>
+</div>
+</section>
+</div></div><a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a></main></body></html>

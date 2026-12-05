@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variables aléatoires · Fiche d’exercices</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="chapitre-11.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {"tex": {"macros": {"Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "e": "\\mathrm{e}", "pv": "\\,;\\,", "Intoo": ["\\left]#1\\pv #2\\right[", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intff": ["\\left[#1\\pv #2\\right]", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<main id="haut">
+<header class="bandeau">
+<div class="titre"><div><p class="niveau">Première spécialité · Chapitre 11 · Fiche d’exercices</p><h1>Variables aléatoires</h1></div><img src="figures/exercices-00.svg" width="135" alt="Diagramme du bandeau, avec le repère E(X)"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a class="lien-cours" href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="../">Première spécialité</a><a href="exercices_variables_aleatoires.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header>
+<div class="disposition-chapitre">
+<nav class="sommaire" aria-label="Sommaire"><details open><summary><span aria-hidden="true">☰</span> Sommaire</summary><ol>
+<li class=""><a href="#partie-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li>
+<li class="autonomie"><a href="#partie-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li>
+<li class="plus-loin"><a href="#partie-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin <span class="rocket" aria-label="Approfondissement">◆</span></span></a></li>
+<li class="reponses"><a href="#partie-4"><span class="sommaire-numero">4</span><span>Réponses de l'Autonomie</span></a></li>
+</ol></details></nav>
+<div class="contenu-chapitre">
+
+<section class="partie "><h2 id="partie-1"><span>1</span> Au fil du cours</h2>
+
+<article class="activite" id="activite-1"><h3>Activite 1 · Prendre un bon départ</h3>
+<strong>Partie A : fréquence et probabilité.</strong> On simule \(100\) fois le tirage d'un entier
+au hasard entre \(1\) et \(10\), avec le programme Python ci-dessous.
+
+
+
+
+<pre><code>from random import randint
+
+tirages = []
+for k in range(100):
+    tirages.append(randint(1, 10))
+effectif = tirages.count(7)
+print(effectif / 100)</code></pre>
+
+
+<ol type="a">
+  <li> Que contient la liste <code>tirages</code> à la fin de la boucle ?
+  </li>
+<li> Que contient la variable <code>effectif</code> ? Que représente le nombre affiché ?
+  </li>
+<li> On remplace \(100\) par \(10\,000\) (aux lignes 4 et 7). Le nombre affiché sera-t-il
+  toujours le même ? De quel nombre devrait-il être proche ? Pourquoi ?
+</li></ol>
+
+<br class="paragraphe">
+
+
+
+<strong>Partie B : calculs de probabilités.</strong>
+<ol>
+  <li> On lance un dé truqué à six faces. La probabilité d'apparition de chaque face
+  est donnée dans le tableau ci-dessous. On note \(A\) l'évènement «  la face porte le
+  numéro&nbsp;\(1\) » et \(B\) l'évènement «  la face porte un numéro supérieur ou égal
+  à&nbsp;\(4\) ».
+
+
+
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">Face</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th></tr><tr><th scope="row">Probabilité</th><td>\(a\)</td><td>\(0{,}3\)</td><td>\(0{,}15\)</td><td>\(0{,}16\)</td><td>\(0{,}19\)</td><td>\(0{,}17\)</td></tr></table></div>
+
+
+
+  <ol type="a">
+    <li> Calculer \(a\), puis \(\Pb(A)\), \(\Pb(B)\), \(\Pb(A\cap B)\) et \(\Pb(A\cup B)\). Que
+    peut-on dire des évènements \(A\) et \(B\) ?
+    </li>
+<li> Calculer la probabilité d'obtenir un nombre premier.
+  </li></ol>
+  </li>
+<li> Une étude sur la répartition des pointures de chaussures des membres d'un club de
+  bowling est présentée dans le tableau ci-dessous (en pourcentage de l'ensemble des membres).
+
+
+
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">Pointure</th><th scope="col">moins de \(36\)</th><th scope="col">\(36\) à \(39\)</th><th scope="col">\(40\) à \(42\)</th><th scope="col">\(43\) à \(45\)</th><th scope="col">\(46\) et plus</th></tr><tr><th scope="row">Femmes</th><td>\(0{,}73\)&nbsp;%</td><td>\(4{,}50\)&nbsp;%</td><td>\(1{,}70\)&nbsp;%</td><td>\(0{,}07\)&nbsp;%</td><td>\(0\)&nbsp;%</td></tr><tr><th scope="row">Hommes</th><td>\(0\)&nbsp;%</td><td>\(4{,}02\)&nbsp;%</td><td>\(47{,}50\)&nbsp;%</td><td>\(33{,}48\)&nbsp;%</td><td>\(8\)&nbsp;%</td></tr></table></div>
+
+
+
+  On choisit un membre du club au hasard. Quelle est la probabilité :
+  <ol type="a">
+    <li> que ce soit un homme dont la pointure est supérieure à \(45\) ?
+    </li>
+<li> que sa pointure soit comprise entre \(40\) et \(42\) ?
+    </li>
+<li> que ce soit une femme ?
+  </li></ol>
+</li></ol>
+<br class="paragraphe">
+
+<strong>Partie C : arbres et tableaux.</strong>
+<ol start="3">
+  <li> D'après une étude, \(20\)&nbsp;% des habitants du Vaucluse habitent en zone inondable.
+  Parmi ces personnes, \(74\)&nbsp;% vivent en appartement. Parmi les habitants vivant en zone
+  non inondable, \(56\)&nbsp;% vivent en appartement. On rencontre un habitant du Vaucluse au
+  hasard. On note \(I\) l'évènement «  la personne vit en zone inondable » et \(A\)
+  l'évènement «  la personne vit en appartement ».
+  <ol type="a">
+    <li> Recopier et compléter les deux arbres ci-dessous.
+
+
+
+      <figure id="figure-1-dessin-1"><img src="figures/exercices-01.svg" width="186" alt="Premier arbre à compléter, du lieu d’habitation au type de logement"></figure>
+      <figure id="figure-1-dessin-2"><img src="figures/exercices-02.svg" width="186" alt="Second arbre à compléter, du type de logement au lieu d’habitation"></figure>
+    </li>
+<li> Présenter la situation à l'aide d'un tableau croisé de probabilités.
+  </li></ol>
+  </li>
+<li> Le tableau ci-dessous donne la répartition des groupes sanguins en France.
+
+
+
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col"></th><th scope="col">O</th><th scope="col">A</th><th scope="col">B</th><th scope="col">AB</th></tr><tr><th scope="row">Rhésus \(-\)</th><td>\(6\)&nbsp;%</td><td>\(7\)&nbsp;%</td><td>\(1\)&nbsp;%</td><td>\(1\)&nbsp;%</td></tr><tr><th scope="row">Rhésus \(+\)</th><td>\(36\)&nbsp;%</td><td>\(38\)&nbsp;%</td><td>\(8\)&nbsp;%</td><td>\(3\)&nbsp;%</td></tr></table></div>
+
+
+
+  On choisit une personne au hasard en France.
+  <ol type="a">
+    <li> Déterminer la probabilité que la personne soit de rhésus négatif.
+    </li>
+<li> Déterminer la probabilité que la personne soit du groupe AB.
+    </li>
+<li> Représenter la situation par un arbre pondéré : au premier niveau le rhésus, au
+    second le groupe sanguin.
+  </li></ol>
+</li></ol>
+</article>
+
+<article class="activite" id="activite-2"><h3>Activite 2 · Gains au jeu de dé</h3>
+Pour un jeu, on dispose d'un dé équilibré à douze faces numérotées de \(1\) à \(12\). On lance
+le dé une fois. On définit les évènements suivants :
+<ul>
+  <li> \(A\) : «  le résultat est pair » ;
+  </li>
+<li> \(B\) : «  le résultat est impair et inférieur à \(6\) » ;
+  </li>
+<li> \(C\) : «  le résultat est \(7\) ou \(11\) » ;
+  </li>
+<li> \(D\) : «  le résultat est \(9\) ».
+</li></ul>
+<ol>
+  <li> Décrire l'univers \(\Omega\) et donner l'ensemble des issues qui réalisent chaque
+  évènement.
+  </li>
+<li> Donner la probabilité de chacun des évènements \(A\), \(B\), \(C\) et \(D\).
+  </li>
+<li> Le jeu a les règles suivantes : si \(A\) est réalisé, le joueur ne gagne rien ; si
+  \(B\) est réalisé, il gagne \(1\)€ ; si \(C\) est réalisé, il gagne \(3\)€ ; si \(D\)
+  est réalisé, il gagne \(9\)€. On note \(G\) le gain après un lancer. Comme ce gain
+  dépend du hasard, on dit que \(G\) est une <em>variable aléatoire</em>.
+  <ol type="a">
+    <li> Quelles valeurs le gain \(G\) peut-il prendre ?
+    </li>
+<li> On note \(\{G=0\}\) l'évènement «  le gain du joueur vaut \(0\)€ ». Quelles
+    issues réalisent cet évènement ? Quelle est sa probabilité ?
+    </li>
+<li> Définir de même les évènements \(\{G=1\}\), \(\{G=3\}\) et \(\{G=9\}\), puis résumer
+    les résultats dans un tableau comme celui-ci :
+
+
+
+    <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">Gain \(g\)</th><th scope="col">\(0\)</th><th scope="col">…</th><th scope="col">…</th><th scope="col">…</th></tr><tr><th scope="row">Probabilité \(\Pb(G=g)\)</th><td>…</td><td>…</td><td>…</td><td>…</td></tr></table></div>
+
+
+
+    </li>
+<li> Calculer la probabilité de l'évènement \(\{G&gt;0\}\), puis traduire ce résultat par
+    une phrase.
+  </li></ol>
+</li></ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Variable aléatoire et loi de probabilité (déf.&nbsp;1 à prop.&nbsp;3)</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3>Exercice 1 · Lire une loi</h3>
+<ol type="a">
+  <li> Déterminer la loi de probabilité de la variable aléatoire \(X\) représentée par le
+  diagramme en bâtons ci-dessous.
+  <figure id="figure-1-dessin-3"><img src="figures/exercices-03.svg" width="312" alt="Diagramme en bâtons à lire"></figure>
+  <div class="aides"><details><summary>Indice 1 · Question a</summary><p>Sur le diagramme, l’abscisse de chaque bâton donne une valeur de \(X\). Que représente sa hauteur ?</p><details><summary>Indice 2 · Question a</summary><p>Relève aussi les abscisses des bâtons situés entre deux graduations chiffrées. Inscris les hauteurs sur la seconde ligne du tableau et vérifie que leur somme vaut \(1\).</p><details><summary>Indice 3 · Question b</summary><p>Pour chaque événement, entoure les colonnes dont les valeurs vérifient la condition, puis additionne les probabilités. Pour le contraire, écris d’abord la négation de \(X>10\).</p><details><summary>Indice 4 · Question c</summary><p>Découpe \([0;1[\) en intervalles successifs dont les longueurs sont les probabilités du tableau. Utilise les sommes cumulées comme seuils de comparaison avec <code>random()</code>.</p></details>
+</details>
+</details>
+</details>
+</div></li>
+<li> Calculer \(\Pb(X\geqslant12)\), \(\Pb\big(\overline{X&gt;10}\big)\) et
+  \(\Pb(12\leqslant X\leqslant24)\).
+  </li>
+<li> Écrire une fonction Python <code>simu_X()</code> qui simule \(X\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-2"><h3>Exercice 2 · Un dé à vingt faces</h3>
+Un dé équilibré à vingt faces a \(4\) faces rouges, autant de faces noires que de faces
+rouges, et trois fois plus de faces bleues que de faces vertes. On lance ce dé une fois.
+Si la face obtenue est verte, on gagne \(10\)€ ; si elle est rouge, on gagne \(5\)€ ;
+si elle est noire, on perd \(5\)€ ; si elle est bleue, on perd \(10\)€.
+<br class="paragraphe">
+
+Déterminer la loi de probabilité de la variable aléatoire \(G\) égale au gain (positif ou
+négatif) du joueur.
+<div class="aides"><details><summary>Indice 1</summary><p>Choisis une inconnue pour le nombre de faces vertes. Exprime le nombre de faces bleues en fonction de cette inconnue.</p><details><summary>Indice 2</summary><p>Le total des quatre couleurs vaut \(20\). Dans l’équation, compte séparément les faces rouges et les faces noires.</p><details><summary>Indice 3</summary><p>Pour chaque couleur, divise son effectif par \(20\). Associe cette probabilité à la valeur du gain correspondante, en mettant un signe négatif pour une perte.</p></details>
+</details>
+</details>
+</div></article>
+
+<article class="exercice" id="exercice-3"><h3>Exercice 3 · QCM</h3>
+Un sac contient dix jetons indiscernables au toucher, numérotés de \(0\) à \(3\) : un jeton
+porte le numéro \(0\), deux le numéro \(1\), trois le numéro \(2\) et quatre le numéro \(3\). On
+tire un jeton au hasard. \(X\) est la variable aléatoire égale au numéro du jeton.
+
+Pour chaque question, plusieurs réponses peuvent être correctes.
+<ol>
+  <li> L'ensemble des valeurs prises par \(X\) est :<br>
+  <strong>a)</strong>&nbsp;\(\Intff{0}{3}\)  <strong>b)</strong>&nbsp;\(\{0\pv1\pv1\pv2\pv2\pv2\pv3\pv3\pv3\pv3\}\)<br>
+  <strong>c)</strong>&nbsp;\(\{0\pv1\pv2\pv3\}\)  <strong>d)</strong>&nbsp;\(\{10\}\)
+  </li>
+<li> \(\Pb(X=3)\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(\dfrac{1}{10}\)  <strong>b)</strong>&nbsp;\(0{,}4\)  <strong>c)</strong>&nbsp;\(\dfrac25\) 
+  <strong>d)</strong>&nbsp;\(\dfrac{3}{10}\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-4"><h3>Exercice 4</h3>
+La loi de probabilité d'une variable aléatoire \(X\) est donnée par le tableau suivant.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-1\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}20\)</td><td>\(2p\)</td><td>\(3p\)</td><td>\(0{,}09\)</td><td>\(0{,}16\)</td><td>\(0{,}30\)</td></tr></table></div>
+
+<ol type="a">
+  <li> Déterminer la valeur de \(p\).
+  </li>
+<li> Calculer la probabilité des évènements \(\{X\geqslant3\}\), \(\{X&lt;1\}\) et
+  \(\{1&lt;X&lt;4\}\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-5"><h3>Exercice 5 · Quatre lancers</h3>
+On lance quatre fois de suite une pièce de monnaie bien équilibrée. On note \(X\) la
+variable aléatoire égale au nombre de «  face » obtenus.
+<ol type="a">
+  <li> À l'aide d'un arbre, déterminer la loi de probabilité de \(X\).
+  <div class="aides"><details><summary>Indice 1 · Question a</summary><p>Sur l’arbre, ajoute un niveau par lancer et deux branches de même probabilité à chaque nœud.</p><details><summary>Indice 2 · Question a</summary><p>Au bout de chaque chemin, inscris le nombre de « face ». Les chemins ont tous la même probabilité. Pour remplir le tableau, compte les chemins qui donnent chaque valeur.</p><details><summary>Indice 3 · Question b à d</summary><p>Traduis chaque formulation en inégalité, puis additionne les probabilités des valeurs retenues. Fais attention à la borne dans « au plus ».</p></details>
+</details>
+</details>
+</div></li>
+<li> Calculer \(\Pb(X&lt;2)\).
+  </li>
+<li> Calculer la probabilité que \(X\) soit au moins égale à \(3\).
+  </li>
+<li> Calculer la probabilité que \(X\) soit au plus égale à \(1\).
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-6"><h3>Exercice 6 · QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol>
+  <li> Le discriminant du polynôme \(2x^2-3x+5\) est :<br>
+  <strong>a)</strong>&nbsp;\(-31\)  <strong>b)</strong>&nbsp;\(49\)  <strong>c)</strong>&nbsp;\(31\)
+  </li>
+<li> Pour tout réel \(x\), \(x^2+6x+11\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\((x+3)^2+2\)  <strong>b)</strong>&nbsp;\((x-3)^2+2\)  <strong>c)</strong>&nbsp;\((x+6)^2-25\)
+  </li>
+<li> \(A\) et \(B\) sont deux évènements indépendants tels que \(\Pb(A)=0{,}4\) et
+  \(\Pb(B)=0{,}5\). Alors \(\Pb(A\cap B)\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(0{,}2\)  <strong>b)</strong>&nbsp;\(0{,}4\times0{,}5\)  <strong>c)</strong>&nbsp;\(0{,}9\)
+  </li>
+<li> La dérivée de la fonction \(x\mapsto x^3-3x\) est la fonction :<br>
+  <strong>a)</strong>&nbsp;\(x\mapsto3x^2-3\)  <strong>b)</strong>&nbsp;\(x\mapsto3(x-1)(x+1)\) 
+  <strong>c)</strong>&nbsp;\(x\mapsto3x^2\)
+  </li>
+<li> La tangente à la parabole d'équation \(y=x^2\) au point d'abscisse \(1\) a pour
+  équation :<br>
+  <strong>a)</strong>&nbsp;\(y=2x-1\)  <strong>b)</strong>&nbsp;\(y=2x+1\)  <strong>c)</strong>&nbsp;\(y=x\)
+  </li>
+<li> \(\cos\Big(\dfrac{2\pi}{3}\Big)\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(\dfrac12\)  <strong>b)</strong>&nbsp;\(-\dfrac12\)  <strong>c)</strong>&nbsp;\(-\dfrac{\sqrt3}{2}\)
+  </li>
+<li> \((u_n)\) est la suite arithmétique de premier terme \(u_0=5\) et de raison \(-2\).
+  Alors \(u_{10}\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(-15\)  <strong>b)</strong>&nbsp;\(-17\)  <strong>c)</strong>&nbsp;\(25\)
+  </li>
+<li> Dans un repère orthonormé, \(\vec u\coordp{2}{-3}\) et \(\vec v\coordp{6}{4}\). Alors :<br>
+  <strong>a)</strong>&nbsp;\(\vec u\cdot\vec v=0\)  <strong>b)</strong>&nbsp;\(\vec u\cdot\vec v=24\) 
+  <strong>c)</strong>&nbsp;\(\vec u\) et \(\vec v\) sont orthogonaux
+  </li>
+<li> L'équation \(\e^{2x}=\e^6\) est équivalente à :<br>
+  <strong>a)</strong>&nbsp;\(x=3\)  <strong>b)</strong>&nbsp;\(2x=6\)  <strong>c)</strong>&nbsp;\(x=\e^3\)
+  </li>
+<li> La loi d'une variable aléatoire \(X\) est donnée par :
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-1\)</th><th scope="col">\(2\)</th><th scope="col">\(5\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}3\)</td><td>\(0{,}5\)</td><td>\(p\)</td></tr></table></div>
+
+  Alors \(p\) est égal à : 
+  <strong>a)</strong>&nbsp;\(0{,}2\)  <strong>b)</strong>&nbsp;\(0{,}8\)  <strong>c)</strong>&nbsp;\(5\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-7"><h3>Exercice 7 · Le minimum de deux dés</h3>
+On lance deux dés tétraédriques équilibrés dont les faces sont numérotées de \(1\) à \(4\). Le
+minimum des deux faces obtenues définit la variable aléatoire \(M\).
+<ol type="a">
+  <li> Après avoir recopié et complété le tableau suivant, donner la loi de probabilité
+  de \(M\).
+
+
+
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col"><span class="diagonale"><span>Dé 1</span><span>Dé 2</span></span></th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th></tr><tr><th scope="row">\(1\)</th><td></td><td>\(1\)</td><td></td><td></td></tr><tr><th scope="row">\(2\)</th><td></td><td>\(2\)</td><td></td><td></td></tr><tr><th scope="row">\(3\)</th><td></td><td>\(2\)</td><td></td><td></td></tr><tr><th scope="row">\(4\)</th><td></td><td>\(2\)</td><td></td><td></td></tr></table></div>
+
+
+
+  </li>
+<li> Calculer et interpréter \(\Pb(M\leqslant2)\) et \(\Pb(M\geqslant3)\).
+  </li>
+<li> Écrire une fonction Python <code>simu_M()</code> qui simule cette variable
+  aléatoire.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-8"><h3>Exercice 8 · Deux répétitions</h3>
+\(A\) et \(B\) sont les deux issues d'une expérience aléatoire, répétée deux fois dans des
+conditions identiques et indépendantes.
+<ol>
+  <li> Sachant que la probabilité de \(B\) est \(0{,}2\), recopier et compléter l'arbre
+  pondéré ci-dessous.
+  <figure id="figure-1-dessin-4"><img src="figures/exercices-04.svg" width="194" alt="Arbre pondéré à compléter pour deux répétitions"></figure>
+  </li>
+<li> \(X\) est la variable aléatoire qui compte le nombre de fois où l'issue \(A\) est
+  réalisée.
+  <ol type="a">
+    <li> Déterminer l'ensemble des valeurs prises par \(X\).
+    </li>
+<li> Calculer \(\Pb(X=0)\) et \(\Pb(X=2)\).
+    </li>
+<li> En déduire \(\Pb(X\geqslant1)\) et \(\Pb(X\leqslant1)\).
+  </li></ol>
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-9"><h3>Exercice 9 · Quotient de deux scores</h3>
+Un dé équilibré à quatre faces, numérotées \(1\), \(2\), \(3\) et \(4\), est lancé deux fois. Le
+«  score » est le numéro de la face sur laquelle il retombe. \(X\) est la variable
+aléatoire égale au quotient du premier score par le second.
+<br class="paragraphe">
+
+Calculer la probabilité que \(X\) soit :
+<ol type="a">
+  <li> un nombre entier ;
+  </li>
+<li> un nombre décimal.
+</li></ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Espérance, variance, écart type ; calculs (déf.&nbsp;4 à prop.&nbsp;11)</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-10"><h3>Exercice 10 · Comparer trois variables</h3>
+La loi de probabilité de la variable aléatoire \(X\) est donnée par le tableau ci-dessous.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(0\)</th><th scope="col">\(10\)</th><th scope="col">\(20\)</th><th scope="col">\(30\)</th><th scope="col">\(40\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}25\)</td><td>\(0{,}4\)</td><td>\(0{,}15\)</td><td>\(0{,}1\)</td><td>\(0{,}1\)</td></tr></table></div>
+
+On pose \(Y=0{,}8X+5\) et \(Z=X-15\). Comparer les espérances et les écarts types des trois
+variables aléatoires \(X\), \(Y\) et \(Z\).
+<div class="aides"><details><summary>Indice 1</summary><p>Pour comparer les trois variables, commence par tirer du tableau les deux indicateurs de \(X\).</p><details><summary>Indice 2</summary><p>Fais deux sommes pondérées, l’une avec les valeurs de \(X\), l’autre avec leurs carrés. Utilise-les pour obtenir \(V(X)\), puis prends sa racine carrée.</p><details><summary>Indice 3</summary><p>Écris \(Y\) et \(Z\) sous la forme \(aX+b\). Dans l’espérance, applique \(a\) à \(E(X)\), puis ajoute \(b\).</p><details><summary>Indice 4</summary><p>Pour l’écart type, multiplie celui de \(X\) par \(|a|\). Regarde séparément ce que fait la translation de \(15\) à l’espérance et à la dispersion.</p></details>
+</details>
+</details>
+</details>
+</div></article>
+
+<article class="exercice" id="exercice-11"><h3>Exercice 11 · QCM</h3>
+On reprend le sac de l'exercice&nbsp;<a href="#exercice-3">3</a> et la variable aléatoire \(X\) égale au numéro
+du jeton tiré. Pour chaque question, plusieurs réponses peuvent être correctes.
+<ol>
+  <li> L'espérance \(E(X)\) vaut :<br>
+  <strong>a)</strong>&nbsp;\(10\)  <strong>b)</strong>&nbsp;\(\dfrac{20}{10}\)  <strong>c)</strong>&nbsp;\(20\) 
+  <strong>d)</strong>&nbsp;\(2\)
+  </li>
+<li> L'écart type \(\sigma(X)\) est :<br>
+  <strong>a)</strong>&nbsp;\(5\)  <strong>b)</strong>&nbsp;\(1\)  <strong>c)</strong>&nbsp;\(-1\)  <strong>d)</strong>&nbsp;\(3\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-12"><h3>Exercice 12</h3>
+La loi de probabilité d'une variable aléatoire \(X\) est donnée par le tableau suivant.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}10\)</td><td>\(0{,}15\)</td><td>\(0{,}11\)</td><td>\(0{,}14\)</td><td>\(0{,}21\)</td><td>\(0{,}29\)</td></tr></table></div>
+
+<ol>
+  <li> Calculer l'espérance et l'écart type de \(X\).
+  </li>
+<li> On pose \(Y=X+4\), \(Z=2{,}3X\) et \(T=-X+1\). Pour chacune de ces variables aléatoires :
+  <ol type="a">
+    <li> dresser sa loi de probabilité ;
+    </li>
+<li> calculer son espérance et son écart type.
+  </li></ol>
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-13"><h3>Exercice 13</h3>
+La loi de probabilité de la variable aléatoire \(X\) est donnée par le tableau suivant.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(5\)</th><th scope="col">\(6\)</th><th scope="col">\(7\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}05\)</td><td>\(0{,}12\)</td><td>\(0{,}18\)</td><td>\(0{,}3\)</td><td>\(0{,}23\)</td><td>\(0{,}12\)</td></tr></table></div>
+
+<ol>
+  <li> Calculer l'espérance et l'écart type de \(X\).
+  </li>
+<li> On pose \(Y=X-2\), \(Z=1{,}2X\) et \(T=0{,}9X+1\). Pour chacune de ces variables aléatoires :
+  <ol type="a">
+    <li> donner sa loi de probabilité ;
+    </li>
+<li> calculer son espérance et son écart type.
+  </li></ol>
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-14"><h3>Exercice 14 · Jeu de grattage</h3>
+Les gains pour un ticket d'un nouveau jeu de grattage sont modélisés par la variable
+aléatoire \(G\) (en euros).
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(g_i\)</th><th scope="col">\(0\)</th><th scope="col">\(2\)</th><th scope="col">\(5\)</th><th scope="col">\(10\)</th><th scope="col">\(30\)</th><th scope="col">\(100\)</th></tr><tr><th scope="row">\(\Pb(G=g_i)\)</th><td>\(0{,}5\)</td><td>\(0{,}20\)</td><td>\(0{,}15\)</td><td>\(0{,}05\)</td><td>\(0{,}08\)</td><td>\(0{,}02\)</td></tr></table></div>
+
+Un revendeur de ces tickets souhaite réaliser une marge moyenne de \(45\) centimes par
+ticket. Pour réaliser cet objectif, quel prix doit-il fixer pour un ticket ?
+<div class="aides"><details><summary>Indice 1</summary><p>Place-toi du côté du revendeur. Sur chaque ticket, il encaisse le prix de vente et la somme gagnée par le joueur représente un coût.</p><details><summary>Indice 2</summary><p>Calcule le coût moyen des gains par ticket en pondérant chaque montant du tableau par sa probabilité.</p><details><summary>Indice 3</summary><p>Écris la marge moyenne comme une différence entre le prix inconnu et ce coût moyen, puis impose une marge de \(0{,}45\) €.</p></details>
+</details>
+</details>
+</div></article>
+
+<article class="exercice" id="exercice-15"><h3>Exercice 15 · QCM de révision</h3>
+Pour chacune des questions, indiquer la (ou les) bonne(s) réponse(s).
+
+<ol>
+  <li> La moyenne de la série \(2\) ; \(4\) ; \(4\) ; \(10\) est :<br>
+  <strong>a)</strong>&nbsp;\(5\)  <strong>b)</strong>&nbsp;\(4\)  <strong>c)</strong>&nbsp;\(20\)
+  </li>
+<li> On ajoute \(3\) à toutes les valeurs d'une série statistique. Son écart type :<br>
+  <strong>a)</strong>&nbsp;augmente de \(3\)  <strong>b)</strong>&nbsp;ne change pas 
+  <strong>c)</strong>&nbsp;est multiplié par \(3\)
+  </li>
+<li> La somme \(1+2+3+\ldots+20\) est égale à :<br>
+  <strong>a)</strong>&nbsp;\(210\)  <strong>b)</strong>&nbsp;\(\dfrac{20\times21}{2}\)  <strong>c)</strong>&nbsp;\(400\)
+  </li>
+<li> \((u_n)\) est définie par \(u_0=200\) et, pour tout entier naturel \(n\),
+  \(u_{n+1}=1{,}05\,u_n\). Alors :<br>
+  <strong>a)</strong>&nbsp;\(u_n=200\times1{,}05^n\)  <strong>b)</strong>&nbsp;\(u_n=200+1{,}05n\) 
+  <strong>c)</strong>&nbsp;\(u_1=210\)
+  </li>
+<li> Le cercle d'équation \(x^2+y^2-4x+2y=4\) a pour centre et pour rayon :<br>
+  <strong>a)</strong>&nbsp;\(\Omega(2\pv-1)\) et \(3\)  <strong>b)</strong>&nbsp;\(\Omega(-2\pv1)\) et \(3\)<br>
+  <strong>c)</strong>&nbsp;\(\Omega(2\pv-1)\) et \(9\)
+  </li>
+<li> La droite de vecteur normal \(\vec n\coordp{2}{-1}\) passant par l'origine a pour
+  équation :<br>
+  <strong>a)</strong>&nbsp;\(2x-y=0\)  <strong>b)</strong>&nbsp;\(x+2y=0\)  <strong>c)</strong>&nbsp;\(y=2x\)
+  </li>
+<li> \(ABC\) est un triangle tel que \(AB=3\), \(AC=4\) et \(\widehat{BAC}=60^\circ\). Alors
+  \(BC^2\) est égal à :<br>
+  <strong>a)</strong>&nbsp;\(13\)  <strong>b)</strong>&nbsp;\(25\)  <strong>c)</strong>&nbsp;\(37\)
+  </li>
+<li> La dérivée de la fonction \(x\mapsto x\e^x\) est la fonction :<br>
+  <strong>a)</strong>&nbsp;\(x\mapsto\e^x\)  <strong>b)</strong>&nbsp;\(x\mapsto(x+1)\e^x\) 
+  <strong>c)</strong>&nbsp;\(x\mapsto\e^x+x\e^x\)
+  </li>
+<li> Le polynôme \(-x^2+4x-3\) est strictement positif exactement sur :<br>
+  <strong>a)</strong>&nbsp;\(\Intff{1}{3}\)  <strong>b)</strong>&nbsp;\(\Intoo{-\infty}{1}\cup\Intoo{3}{+\infty}\) 
+  <strong>c)</strong>&nbsp;\(\Intoo{1}{3}\)
+  </li>
+<li> \(X\) est une variable aléatoire telle que \(E(X)=4\). Alors \(E(2X-1)\) est égal
+  à :<br>
+  <strong>a)</strong>&nbsp;\(7\)  <strong>b)</strong>&nbsp;\(8\)  <strong>c)</strong>&nbsp;\(3\)
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-16"><h3>Exercice 16 · Tomates séchées</h3>
+Un chef cuisinier évalue la qualité de tomates séchées dans trois lots provenant de
+fournisseurs différents. La répartition des masses, en grammes, est décrite par les
+variables aléatoires \(X\), \(Y\) et \(Z\).
+
+
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(m_i\)</th><th scope="col">\(2{,}0\)</th><th scope="col">\(2{,}5\)</th><th scope="col">\(3{,}0\)</th><th scope="col">\(3{,}5\)</th><th scope="col">\(4{,}0\)</th><th scope="col">\(4{,}5\)</th></tr><tr><th scope="row">\(\Pb(X=m_i)\)</th><td>\(0{,}12\)</td><td>\(0{,}23\)</td><td>\(0{,}25\)</td><td>\(0{,}19\)</td><td>\(0{,}14\)</td><td>\(0{,}07\)</td></tr><tr><th scope="row">\(\Pb(Y=m_i)\)</th><td>\(0{,}09\)</td><td>\(0{,}21\)</td><td>\(0{,}43\)</td><td>\(0{,}11\)</td><td>\(0{,}11\)</td><td>\(0{,}05\)</td></tr><tr><th scope="row">\(\Pb(Z=m_i)\)</th><td>\(0{,}14\)</td><td>\(0{,}16\)</td><td>\(0{,}19\)</td><td>\(0{,}17\)</td><td>\(0{,}19\)</td><td>\(0{,}15\)</td></tr></table></div>
+
+
+
+Après avoir calculé l'espérance et l'écart type de chaque variable aléatoire, déterminer
+la production :
+<ol type="a">
+  <li> la plus dispersée ;
+  </li>
+<li> dont la masse moyenne est la plus importante ;
+  </li>
+<li> la plus régulière.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-17"><h3>Exercice 17 · Des boules cyan</h3>
+Une urne contient sept boules cyan et une boule magenta.
+<ol>
+  <li> On prélève trois boules avec remise.
+  <ol type="a">
+    <li> Représenter la situation à l'aide d'un arbre pondéré. En déduire la loi de la
+    variable aléatoire \(B\) comptant le nombre de boules cyan tirées lors des trois
+    tirages.
+    </li>
+<li> Calculer l'espérance et l'écart type de \(B\).
+  </li></ol>
+  </li>
+<li> On prélève maintenant vingt boules avec remise.
+  <ol type="a">
+    <li> Recopier et compléter la fonction Python ci-dessous afin qu'elle simule la
+    variable aléatoire \(S\) comptant le nombre de boules cyan à l'issue des \(20\) tirages
+    (on imagine les boules numérotées de \(1\) à \(8\), la boule \(8\) étant la boule magenta).
+
+
+
+
+<pre><code>from random import randint
+
+def simu():
+    s = 0
+    for tirage in range(...):
+        if randint(...) &lt;= 7:
+            s = s + 1
+    return s</code></pre>
+
+    </li>
+<li> Utiliser cette fonction pour estimer \(\Pb(S=16)\), \(\Pb(S&lt;10)\) et \(E(S)\).
+  </li></ol>
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-18"><h3>Exercice 18 · Un caractère récessif</h3>
+<ol>
+  <li> On s'intéresse à deux allèles d'un gène, notés A et a. L'allèle A est dominant et
+  l'allèle a récessif : les individus de génotype «  AA » et «  Aa » présentent
+  l'expression dominante, et seul un individu de génotype «  aa » présente
+  l'expression récessive. Au moment de la gamétogenèse, chaque gamète a la même
+  probabilité de recevoir l'un ou l'autre de ces deux allèles. Deux individus de génotype
+  «  Aa » se reproduisent.
+  <ol type="a">
+    <li> Quelle est la probabilité que leur descendant ait au moins un allèle «  a » ?
+    </li>
+<li> Quelle est la probabilité que leur descendant présente l'expression récessive ?
+  </li></ol>
+  </li>
+<li> Ces deux individus ont quatre descendants. On note \(R\) la variable aléatoire
+  comptant le nombre de leurs descendants présentant l'expression récessive.
+  <ol type="a">
+    <li> Représenter la situation à l'aide d'un arbre pondéré.
+    </li>
+<li> Est-il vrai qu'il y a plus d'une chance sur deux qu'au moins un de leurs enfants
+    présente l'expression récessive ?
+    </li>
+<li> Calculer et interpréter l'espérance de la variable aléatoire \(R\).
+  </li></ol>
+</li></ol>
+</article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Simulation d'échantillons (déf.&nbsp;12)</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-19"><h3>Exercice 19 · Estimer une espérance</h3>
+Une variable aléatoire \(Z\) est simulée par une fonction Python. On exécute \(N\) fois cette
+fonction et on calcule, pour chaque valeur de \(N\), la moyenne \(m\) des valeurs obtenues.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(N\)</th><th scope="col">\(100\)</th><th scope="col">\(500\)</th><th scope="col">\(1\,000\)</th></tr><tr><th scope="row">\(m\)</th><td>\(1{,}79\)</td><td>\(1{,}766\)</td><td>\(1{,}803\)</td></tr></table></div>
+
+Proposer une estimation de \(E(Z)\).
+</article>
+
+<article class="exercice" id="exercice-20"><h3>Exercice 20 · Moyenne d'un échantillon</h3>
+Une roue de loterie est partagée en dix secteurs de même taille : cinq rouges, trois verts
+et deux jaunes. Le joueur fait tourner la roue : sur un secteur rouge, il perd \(2\)€ ;
+sur un vert, il gagne \(1\)€ ; sur un jaune, il gagne \(5\)€. On note \(G\) son gain
+algébrique.
+
+
+
+
+<pre><code>from random import random
+
+def simu_G():
+    alea = random()
+    if alea &lt; 0.5:
+        return -2
+    if alea &lt; 0.8:
+        return 1
+    return 5
+
+def moyenne(n):
+    L = []
+    for k in range(n):
+        L.append(simu_G())
+    return sum(L) / n</code></pre>
+
+<ol>
+  <li> Donner la loi de \(G\). Expliquer pourquoi la fonction <code>simu_G()</code> simule
+  la variable aléatoire \(G\).
+  <div class="aides"><details><summary>Indice 1 · Question 1</summary><p>Pour chaque valeur renvoyée par <code>simu_G()</code>, repère l’intervalle de valeurs de <code>alea</code> correspondant. Sa longueur doit coïncider avec la proportion de secteurs de la couleur associée.</p><details><summary>Indice 2 · Question 2 et 3</summary><p>Le tableau donne les indicateurs théoriques. Dans le programme, chaque appel à <code>simu_G()</code> ajoute un gain simulé à <code>L</code>. Repère combien de fois l’appel est répété et ce que divise le <code>return</code>.</p><details><summary>Indice 3 · Question 4</summary><p>Pour chaque taille, compare plusieurs écarts absolus entre la moyenne simulée et \(E(G)\). Cherche une tendance sur l’ensemble des essais.</p><details><summary>Indice 4 · Question 5</summary><p>Interprète le signe de \(E(G)\) comme celui du gain moyen par partie sur un grand nombre de parties.</p></details>
+</details>
+</details>
+</details>
+</div></li>
+<li> Calculer \(E(G)\) et \(\sigma(G)\).
+  </li>
+<li> Que contient la liste <code>L</code> ? Que renvoie <code>moyenne(n)</code> ?
+  </li>
+<li> Exécuter plusieurs fois <code>moyenne(10)</code>, puis <code>moyenne(100)</code>,
+  <code>moyenne(1000)</code> et <code>moyenne(10000)</code>. Que remarque-t-on sur la distance
+  entre la moyenne obtenue et \(E(G)\) ?
+  </li>
+<li> Le jeu est-il favorable au joueur ?
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-21"><h3>Exercice 21 · Des échantillons proches de l'espérance</h3>
+On lance un dé équilibré à six faces et on note \(X\) le numéro obtenu. On note
+\(\mu=E(X)\) et \(\sigma=\sigma(X)\).
+<ol>
+  <li> Calculer \(\mu\) et \(\sigma\).
+  </li>
+<li> On lance le dé \(100\) fois et on calcule la moyenne \(m\) des numéros obtenus. Entre
+  quelles valeurs \(m\) doit-elle se trouver pour que \(|m-\mu|\leqslant\dfrac{2\sigma}{\sqrt{100}}\) ?
+  <div class="aides"><details><summary>Indice 1 · Question 2</summary><p>Pose \(d=2\sigma/\sqrt{100}\). L’inégalité dit que la distance entre \(m\) et \(\mu\) est au plus \(d\). Place sur une droite les deux bornes à distance \(d\) de \(\mu\).</p><details><summary>Indice 2 · Question 3</summary><p>Suis un passage dans la boucle en <code>j</code>. Dans quel cas le compteur <code>c</code> augmente-t-il ?</p><details><summary>Indice 3 · Question 3</summary><p>Quel argument fixe le nombre de lancers utilisés pour une moyenne ? Quel argument fixe le nombre de moyennes calculées ? Interprète ensuite le quotient <code>c / N</code>.</p><details><summary>Indice 4 · Question 4</summary><p>Compare les proportions obtenues après plusieurs exécutions. Quand \(n\) change, calcule aussi la demi-largeur de la zone testée pour interpréter la comparaison.</p></details>
+</details>
+</details>
+</details>
+</div></li>
+<li> On considère le programme ci-dessous. Que renvoie <code>moyenne(n)</code> ? Que renvoie
+  <code>proportion(N, n, mu, sigma)</code> ?
+
+
+
+
+<pre><code>from random import randint
+import math
+
+def moyenne(n):
+    s = 0
+    for k in range(n):
+        s = s + randint(1, 6)
+    return s / n
+
+def proportion(N, n, mu, sigma):
+    c = 0
+    for j in range(N):
+        m = moyenne(n)
+        if abs(m - mu) &lt;= 2 * sigma / math.sqrt(n):
+            c = c + 1
+    return c / N</code></pre>
+
+  </li>
+<li> Exécuter <code>proportion(1000, 100, mu, sigma)</code> plusieurs fois (avec les valeurs
+  de \(\mu\) et \(\sigma\) trouvées à la question 1), puis avec \(n=25\) et \(n=400\). Que
+  constate-t-on ?
+</li></ol>
+</article>
+
+</section>
+<section class="partie autonomie"><h2 id="partie-2"><span>2</span> Autonomie</h2>
+
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Variable aléatoire et loi de probabilité (déf.&nbsp;1 à prop.&nbsp;3)</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-22"><h3>Exercice 22 · Est-ce une loi ?</h3>
+Parmi les tableaux suivants, lesquels peuvent définir la loi de probabilité d'une variable
+aléatoire \(X\) ? Justifier.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(0{,}2\)</td><td>\(0{,}34\)</td><td>\(0{,}12\)</td><td>\(0{,}33\)</td></tr></table></div>
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(5\)</th><th scope="col">\(10\)</th><th scope="col">\(15\)</th><th scope="col">\(20\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(-0{,}2\)</td><td>\(0{,}3\)</td><td>\(0{,}6\)</td><td>\(0{,}3\)</td></tr></table></div>
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">vert</th><th scope="col">orange</th><th scope="col">rouge</th></tr><tr><th scope="row">\(p_i\)</th><td>\(0{,}2\)</td><td>\(0{,}5\)</td><td>\(0{,}3\)</td></tr></table></div>
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-0{,}5\)</th><th scope="col">\(0\)</th><th scope="col">\(0{,}5\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(\frac13\)</td><td>\(\frac13\)</td><td>\(\frac13\)</td></tr></table></div>
+
+<p class="navigation-correction"><a href="#reponse-22">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-23"><h3>Exercice 23 · Valeurs manquantes</h3>
+Dans chaque cas, retrouver les probabilités manquantes.
+<ol>
+  <li> La loi de \(X\) est donnée ci-dessous.
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-5\)</th><th scope="col">\(-1\)</th><th scope="col">\(0\)</th><th scope="col">\(2\)</th><th scope="col">\(7\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(0{,}2\)</td><td>\(0{,}15\)</td><td>\(p\)</td><td>\(0{,}5\)</td><td>\(0{,}1\)</td></tr></table></div>
+
+  Calculer \(p\), puis \(\Pb(X\geqslant2)\). Montrer que \(\Pb(X\leqslant0)=0{,}4\).
+  </li>
+<li> La loi de \(Y\) est donnée ci-dessous, où les évènements \(\{Y=1\}\) et \(\{Y=4\}\)
+  ont la même probabilité.
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(y_i\)</th><th scope="col">\(-7\)</th><th scope="col">\(-2\)</th><th scope="col">\(1\)</th><th scope="col">\(4\)</th><th scope="col">\(12\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(0{,}14\)</td><td>\(0{,}05\)</td><td>\(p_1\)</td><td>\(p_4\)</td><td>\(0{,}47\)</td></tr></table></div>
+
+  Déterminer \(p_1\) et \(p_4\), puis \(\Pb(Y&gt;1)\).
+  </li>
+<li> La loi de \(Z\) est donnée ci-dessous, où \(p\) est un réel positif.
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(z_i\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(0{,}61\)</td><td>\(p\)</td><td>\(p^2\)</td></tr></table></div>
+
+  Déterminer \(p\).
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-23">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-24"><h3>Exercice 24 · Un dé truqué</h3>
+On lance un dé cubique truqué. On note \(X\) le numéro obtenu. Les faces \(1\) à \(5\) ont la
+même probabilité d'apparaître, et la face \(6\) a deux fois plus de chances d'apparaître que
+chacune des autres. Déterminer la loi de probabilité de \(X\).
+<p class="navigation-correction"><a href="#reponse-24">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-25"><h3>Exercice 25 · Une tombola</h3>
+Une association organise une tombola et met en vente \(200\) tickets, à \(5\)€ chacun.
+Parmi eux, \(30\) font gagner \(10\)€ et \(5\) font gagner \(40\)€ ; les autres sont
+perdants. Une personne achète un ticket au hasard. On note \(X\) son gain algébrique, en euros
+(gain du ticket moins le prix du ticket). Déterminer la loi de \(X\).
+<p class="navigation-correction"><a href="#reponse-25">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-26"><h3>Exercice 26 · Trois enfants</h3>
+On suppose qu'à la naissance d'un enfant, la probabilité d'avoir une fille est égale à
+celle d'avoir un garçon. On choisit au hasard une famille de trois enfants (sans naissance
+multiple). On note \(G\) le nombre de garçons de la famille. Déterminer la loi de \(G\).
+
+<p class="navigation-correction"><a href="#reponse-26">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-27"><h3>Exercice 27 · Des recettes aux œufs</h3>
+Dans son livre de cuisine, Claudine a classé ses recettes de desserts selon le nombre
+d'œufs nécessaires.
+
+
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">Nombre d'œufs</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th><th scope="col">\(4\)</th><th scope="col">\(6\)</th></tr><tr><th scope="row">Nombre de recettes</th><td>\(2\)</td><td>\(5\)</td><td>\(8\)</td><td>\(3\)</td><td>\(4\)</td><td>\(1\)</td></tr></table></div>
+
+
+
+Elle choisit une recette au hasard. \(X\) est le nombre d'œufs nécessaires.
+<ol>
+  <li> Déterminer la loi de \(X\).
+  </li>
+<li> Son dessert préféré, un clafoutis, demande six œufs. Quelle est la probabilité
+  qu'elle puisse le cuisiner ?
+  </li>
+<li> Il ne lui reste que deux œufs. Quelle est la probabilité qu'elle choisisse une
+  recette qu'elle ne pourra pas faire ?
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-27">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-28"><h3>Exercice 28 · Rouge, as ou figure</h3>
+Un joueur mise \(1\)€ et tire une carte dans un jeu de \(52\) cartes. S'il obtient une
+carte rouge, il ne gagne rien et le jeu s'arrête. Sinon, il remet la carte dans le jeu et
+tire de nouveau une carte : s'il obtient un as, il reçoit \(5\)€ ; une figure (valet,
+dame ou roi), il reçoit \(2\)€ ; dans tous les autres cas, il perd encore \(1\)€.
+On note \(G\) le gain algébrique du joueur, en euros.
+<ol>
+  <li> Montrer que la loi de \(G\) est donnée par le tableau suivant.
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(g_i\)</th><th scope="col">\(-2\)</th><th scope="col">\(-1\)</th><th scope="col">\(1\)</th><th scope="col">\(4\)</th></tr><tr><th scope="row">\(p_i\)</th><td>\(\frac{9}{26}\)</td><td>\(\frac12\)</td><td>\(\frac{3}{26}\)</td><td>\(\frac{1}{26}\)</td></tr></table></div>
+
+  </li>
+<li> Le joueur a-t-il autant de chances d'avoir un gain positif qu'un gain négatif ?
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-28">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-29"><h3>Exercice 29 · Jetons et stationnement</h3>
+Marion a cinq jetons indiscernables au toucher dans sa poche : un jeton de \(2\)€, deux
+jetons de \(1\)€ et deux jetons de \(0{,}50\)€.
+<ol>
+  <li> Elle prend au hasard, successivement et sans remise, deux jetons. \(S\) est la somme,
+  en euros, des valeurs des deux jetons.
+  <ol type="a">
+    <li> Construire un arbre pondéré décrivant l'expérience. En déduire les valeurs
+    possibles de \(S\).
+    </li>
+<li> Vérifier que \(\Pb(S=1{,}5)=0{,}4\), puis établir la loi de \(S\).
+    </li>
+<li> Calculer la probabilité que \(S\) soit inférieure ou égale à \(2\).
+  </li></ol>
+  </li>
+<li> Elle introduit les deux jetons dans un horodateur ; une heure de stationnement
+  coûte \(0{,}50\)€. \(X\) est la durée maximale de stationnement autorisée, en heures.
+  <ol type="a">
+    <li> Déterminer la loi de \(X\).
+    </li>
+<li> Marion doit stationner pendant quatre heures. Quelle est la probabilité qu'elle
+    puisse payer son stationnement ?
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-29">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-30"><h3>Exercice 30 · Sport et simulation</h3>
+D'après un sondage, \(76\)&nbsp;% des jeunes de \(18\) à \(24\) ans pratiquent une activité sportive
+toutes les semaines.
+<ol>
+  <li> On choisit au hasard deux personnes de cet âge. On note \(X\) le nombre de personnes,
+  parmi les deux, qui pratiquent un sport chaque semaine. Quelles sont les valeurs prises
+  par \(X\) ?
+  </li>
+<li> On simule \(10\,000\) fois l'expérience avec le programme ci-dessous.
+
+
+
+
+<pre><code>from random import random
+
+def simul(p):
+    if random() &lt; p:
+        return 1
+    else:
+        return 0
+
+def simul2(p):
+    compt = 0
+    for i in range(2):
+        compt = compt + simul(p)
+    return compt
+
+L = [0, 0, 0]
+for i in range(10000):
+    j = simul2(0.76)
+    L[j] = L[j] + 1
+print(L)</code></pre>
+
+  <ol type="a">
+    <li> Expliquer pourquoi <code>simul2(0.76)</code> simule la variable aléatoire \(X\). Que
+    contient la liste <code>L</code> à la fin ?
+    </li>
+<li> On a obtenu l'affichage <code>[556, 3695, 5749]</code>. Conjecturer la loi de \(X\).
+  </li></ol>
+  </li>
+<li> À l'aide d'un arbre pondéré, déterminer la loi de \(X\) et la comparer à la
+  conjecture.
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-30">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Espérance, variance, écart type ; calculs (déf.&nbsp;4 à prop.&nbsp;11)</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-31"><h3>Exercice 31 · Du français aux symboles</h3>
+Un lycée compte \(660\) élèves. On choisit un élève au hasard et on note \(X\) le nombre de ses
+visites au CDI dans le mois (de \(0\) à \(3\)). Associer chaque phrase à sa traduction
+symbolique.
+<ol type="a">
+  <li> Les élèves vont \(0\), \(1\), \(2\) ou \(3\) fois par mois au CDI.
+  </li>
+<li> L'élève est allé au moins une fois au CDI dans le mois.
+  </li>
+<li> Probabilité que l'élève soit allé au plus une fois au CDI dans le mois.
+  </li>
+<li> L'élève n'est jamais allé au CDI dans le mois.
+  </li>
+<li> Probabilité que l'élève soit allé trois fois au CDI dans le mois.
+  </li>
+<li> Nombre moyen de visites attendu par élève dans le mois.
+</li></ol>
+
+
+
+<strong>1.</strong>&nbsp;\(\{X=0\}\)  <strong>2.</strong>&nbsp;\(\Pb(X=3)\)  <strong>3.</strong>&nbsp;\(E(X)\) 
+<strong>4.</strong>&nbsp;\(\{X\geqslant1\}\)  <strong>5.</strong>&nbsp;\(\Pb(X&lt;2)\)  <strong>6.</strong>&nbsp;Les valeurs
+prises par \(X\) sont \(0\) ; \(1\) ; \(2\) et \(3\).
+<p class="navigation-correction"><a href="#reponse-31">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-32"><h3>Exercice 32 · Calculs</h3>
+Calculer l'espérance, la variance et l'écart type de chacune des variables aléatoires
+suivantes.
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-2\)</th><th scope="col">\(3\)</th><th scope="col">\(10\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}4\)</td><td>\(0{,}1\)</td><td>\(0{,}5\)</td></tr></table></div>
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(y_i\)</th><th scope="col">\(-1\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th></tr><tr><th scope="row">\(\Pb(Y=y_i)\)</th><td>\(0{,}3\)</td><td>\(0{,}25\)</td><td>\(0{,}4\)</td><td>\(0{,}05\)</td></tr></table></div>
+
+<p class="navigation-correction"><a href="#reponse-32">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-33"><h3>Exercice 33 · QCM</h3>
+La loi de \(Y\) est donnée ci-dessous. Pour chaque question, indiquer la bonne réponse.
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(y_i\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(5\)</th></tr><tr><th scope="row">\(\Pb(Y=y_i)\)</th><td>\(\frac{5}{12}\)</td><td>\(\frac14\)</td><td>\(\frac13\)</td></tr></table></div>
+
+
+<ol>
+  <li> \(E(Y)\) est égale à :  <strong>a)</strong>&nbsp;\(\dfrac{7}{12}\) 
+  <strong>b)</strong>&nbsp;\(\dfrac{31}{12}\)  <strong>c)</strong>&nbsp;\(2{,}58\)  <strong>d)</strong>&nbsp;\(0\)
+  </li>
+<li> \(V(Y)\) est égale à :  <strong>a)</strong>&nbsp;\(\dfrac{31}{12}\) 
+  <strong>b)</strong>&nbsp;\(\dfrac{39}{4}\)  <strong>c)</strong>&nbsp;\(3{,}076\)  <strong>d)</strong>&nbsp;\(\dfrac{443}{144}\)
+  </li>
+<li> \(\sigma(Y)\) est environ égal à :  <strong>a)</strong>&nbsp;\(3{,}076\)  <strong>b)</strong>&nbsp;\(1{,}754\) 
+  <strong>c)</strong>&nbsp;\(9{,}47\)  <strong>d)</strong>&nbsp;\(1{,}61\)
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-33">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-34"><h3>Exercice 34 · Retrouver une valeur</h3>
+Dans chaque cas, on connaît l'espérance de la variable aléatoire.
+<ol>
+  <li> On sait que \(E(X)=1{,}4\). Calculer le réel \(a\).
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-1\)</th><th scope="col">\(2\)</th><th scope="col">\(a\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}5\)</td><td>\(0{,}2\)</td><td>\(0{,}3\)</td></tr></table></div>
+
+  </li>
+<li> On sait que \(E(Y)=1{,}4\). Calculer les réels \(b\) et \(c\).
+  <div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(y_i\)</th><th scope="col">\(-5\)</th><th scope="col">\(-2\)</th><th scope="col">\(8\)</th></tr><tr><th scope="row">\(\Pb(Y=y_i)\)</th><td>\(0{,}2\)</td><td>\(b\)</td><td>\(c\)</td></tr></table></div>
+
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-34">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-35"><h3>Exercice 35 · Transformations</h3>
+\(X\) est une variable aléatoire telle que \(E(X)=3\) et \(\sigma(X)=0{,}1936\).
+<ol>
+  <li> Calculer \(E(-5X)\) et \(\sigma(-5X)\).
+  </li>
+<li> Calculer \(E(X+3)\) et \(\sigma(X+3)\).
+  </li>
+<li> Calculer \(E(-5X+3)\) et \(\sigma(-5X+3)\).
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-35">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-36"><h3>Exercice 36 · Vrai ou faux ?</h3>
+La loi de \(X\) est donnée ci-dessous. Les affirmations suivantes sont-elles vraies ou
+fausses ?
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(-3\)</th><th scope="col">\(-2\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}6\)</td><td>\(0{,}2\)</td><td>\(0{,}05\)</td><td>\(0{,}1\)</td><td>\(0{,}05\)</td></tr></table></div>
+
+<ol>
+  <li> L'espérance de \(X\) est \(-0{,}4\).
+  </li>
+<li> Si on multiplie par \(2\) toutes les valeurs de \(X\), l'espérance est multipliée
+  par&nbsp;\(2\).
+  </li>
+<li> Si on augmente toutes les valeurs de \(X\) de \(10\)&nbsp;%, l'espérance est multipliée
+  par&nbsp;\(0{,}1\).
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-36">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-37"><h3>Exercice 37 · Lavage auto</h3>
+Une station de lavage a constaté que, parmi ses clients, \(90\)&nbsp;% lavent la carrosserie de
+leur voiture, \(30\)&nbsp;% nettoient l'intérieur, et \(20\)&nbsp;% font les deux. Le lavage de la
+carrosserie coûte \(5\)€, le nettoyage de l'intérieur \(2\)€. On note \(X\) la dépense,
+en euros, d'un client choisi au hasard.
+<ol>
+  <li> Déterminer la loi de \(X\).
+  </li>
+<li> Calculer \(E(X)\) et interpréter le résultat.
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-37">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-38"><h3>Exercice 38 · Le vendeur de poêles</h3>
+Un commerçant vend entre \(0\) et \(3\) poêles à bois par jour. Le nombre de poêles vendus en
+une journée est une variable aléatoire \(X\) de loi :
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(x_i\)</th><th scope="col">\(0\)</th><th scope="col">\(1\)</th><th scope="col">\(2\)</th><th scope="col">\(3\)</th></tr><tr><th scope="row">\(\Pb(X=x_i)\)</th><td>\(0{,}45\)</td><td>\(0{,}4\)</td><td>\(0{,}1\)</td><td>\(0{,}05\)</td></tr></table></div>
+
+<ol>
+  <li> Calculer et interpréter \(E(X)\).
+  </li>
+<li> Le vendeur perçoit \(100\)€ par poêle vendu, mais il a des frais de \(20\)€
+  par jour. Quel salaire peut-il espérer sur un mois de \(24\) jours ouvrés ?
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-38">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-39"><h3>Exercice 39 · Un jeu équitable</h3>
+Un jeu d'argent coûte \(1\)€. Le joueur tire une boule dans une urne qui contient \(10\)&nbsp;%
+de boules rouges. S'il tire une boule rouge, il reçoit \(k\) euros ; sinon, il ne reçoit
+rien. Déterminer \(k\) pour que le jeu soit équitable.
+<p class="navigation-correction"><a href="#reponse-39">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-40"><h3>Exercice 40 · Une assurance</h3>
+Un homme de \(30\) ans veut souscrire une assurance de \(100\,000\)€, versés à sa famille
+s'il décède dans l'année. La probabilité qu'un homme de \(30\) ans meure dans l'année est
+estimée à \(0{,}001\,77\). Quelle somme la compagnie doit-elle demander au client si elle veut
+espérer un bénéfice de \(50\)€ ?
+<p class="navigation-correction"><a href="#reponse-40">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-41"><h3>Exercice 41 · Le jeu de la fête</h3>
+Lors d'une fête, on mise \(3\)€, puis on lance un dé cubique équilibré. Pour un six, on
+reçoit \(10\)€ ; pour un cinq, \(4\)€ ; pour un quatre, \(1\)€ ; sinon, rien.
+\(X\) est le gain algébrique du joueur sur une partie.
+<ol>
+  <li> Établir la loi de \(X\) et calculer \(E(X)\). Le comité prévoit \(150\) parties :
+  quel bénéfice peut-il espérer ?
+  </li>
+<li> Quelle mise rendrait le jeu équitable (les sommes reçues restant les mêmes) ?
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-41">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-42"><h3>Exercice 42 · Plein ou cheval ?</h3>
+Une roulette comporte \(37\) cases numérotées de \(0\) à \(36\), équiprobables.
+<ol>
+  <li> Un joueur mise \(10\)€ sur un numéro (un «  plein ») : si ce numéro sort, il
+  reçoit \(35\) fois sa mise et récupère sa mise ; sinon il perd sa mise. \(X\) est son gain
+  algébrique. Calculer \(E(X)\) et \(\sigma(X)\).
+  </li>
+<li> Il mise \(10\)€ sur deux numéros (un «  cheval ») : si l'un d'eux sort, il
+  reçoit \(17\) fois sa mise et récupère sa mise ; sinon il la perd. \(Y\) est son gain
+  algébrique. Calculer \(E(Y)\) et \(\sigma(Y)\).
+  </li>
+<li> Comparer et interpréter.
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-42">Voir la correction</a></p></article>
+
+<aside class="renvoi"><strong>Cours à lire</strong><div>Simulation d'échantillons (déf.&nbsp;12)</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-43"><h3>Exercice 43 · Moyenne observée</h3>
+Une roue de loterie a dix secteurs de même taille : un vert, deux rouges, trois bleus et
+quatre jaunes. Sur le vert, on gagne \(50\)€ ; sur un rouge, \(10\)€ ; sur un bleu,
+\(1\)€ ; sur un jaune, rien. \(G\) est le gain d'un joueur.
+<ol>
+  <li> Déterminer la loi de \(G\), puis \(E(G)\) et \(\sigma(G)\).
+  </li>
+<li> Justifier que la fonction <code>simul()</code> ci-dessous simule \(G\), puis expliquer ce
+  que renvoie <code>moyenne(N)</code>.
+
+
+
+
+<pre><code>from random import random
+import matplotlib.pyplot as plt
+
+def simul():
+    x = random()
+    if x &lt; 0.4:
+        return 0
+    elif x &lt; 0.7:
+        return 1
+    elif x &lt; 0.9:
+        return 10
+    else:
+        return 50
+
+def moyenne(N):
+    L = []
+    for i in range(N):
+        L.append(simul())
+    return sum(L) / N
+
+for i in range(1000):
+    plt.plot(i, moyenne(100), &quot;r+&quot;)
+plt.show()</code></pre>
+
+  </li>
+<li> Exécuter le programme (il représente les moyennes de \(1\,000\) échantillons de
+  taille \(100\)) et décrire la fluctuation des moyennes autour de \(E(G)\).
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-43">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-44"><h3>Exercice 44 · Deux tirages, une moyenne</h3>
+Une urne contient dix boules dont deux rouges. Un joueur mise \(3\)€, puis tire
+successivement, avec remise, deux boules ; chaque boule rouge lui rapporte \(4\)€. \(X\) est
+son gain algébrique.
+<ol>
+  <li> À l'aide d'un arbre, déterminer la loi de \(X\) et \(E(X)\). Le jeu est-il favorable
+  au joueur ?
+  </li>
+<li> Écrire une fonction <code>simul()</code> qui simule une partie et renvoie \(X\), puis une
+  fonction <code>moyenne(N)</code> qui renvoie la moyenne des gains sur \(N\) parties.
+  L'exécuter pour \(N=100\) puis \(N=1\,000\) et comparer à \(E(X)\).
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-44">Voir la correction</a></p></article>
+
+<article class="exercice" id="exercice-45"><h3>Exercice 45 · Pile ou face</h3>
+On lance une pièce équilibrée. \(X\) vaut \(1\) si on obtient pile, \(0\) sinon.
+<ol>
+  <li> Calculer \(E(X)\) et \(\sigma(X)\).
+  </li>
+<li> On lance la pièce \(n\) fois. Expliquer pourquoi la moyenne \(m\) des valeurs de \(X\)
+  obtenues est la fréquence de pile.
+  </li>
+<li> Montrer que \(\dfrac{2\sigma(X)}{\sqrt n}=\dfrac{1}{\sqrt n}\). Quel intervalle de la
+  classe de 2de retrouve-t-on ?
+  </li>
+<li> Pour \(n=400\), entre quelles valeurs la fréquence de pile se trouve-t-elle dans
+  environ \(95\)&nbsp;% des échantillons ?
+</li></ol>
+<p class="navigation-correction"><a href="#reponse-45">Voir la correction</a></p></article>
+
+</section>
+<section class="partie plus-loin"><h2 id="partie-3"><span>3</span> Pour aller plus loin <span class="rocket" aria-label="Approfondissement">◆</span></h2>
+
+
+<article class="exercice" id="exercice-46"><h3>Exercice 46 · Saint-Pétersbourg {<span class="rocket" aria-label="Approfondissement">◆◆</span>}</h3>
+Un joueur mise \(m\) euros pour jouer au jeu suivant. On lance une pièce équilibrée : si elle
+donne «  face », le joueur gagne \(1\)€ et le jeu s'arrête ; si elle donne
+«  pile », on relance la pièce. En cas de «  face », le joueur gagne alors \(2\)€ ;
+sinon on relance, et ainsi de suite en doublant la somme à chaque lancer. Pour que le jeu
+s'arrête, on fixe un nombre maximal \(n\) de lancers : si on n'a obtenu que des «  pile »
+après \(n\) lancers, le joueur ne gagne rien. On note \(G\) la somme reçue par le joueur.
+<ol>
+  <li> Dans cette question, \(n=3\). Déterminer la loi de \(G\), puis la mise \(m\) qui rend le
+  jeu équitable.
+  </li>
+<li> Même question pour un entier \(n\) quelconque.
+  </li>
+<li> Que se passe-t-il si on ne limite plus le nombre de lancers ?
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-47"><h3>Exercice 47 · Urne et parité {<span class="rocket" aria-label="Approfondissement">◆◆</span>}</h3>
+Une urne contient trois fois plus de jetons «  \(3\) » que de jetons «  \(1\) », trois fois
+plus de jetons «  \(2\) » que de jetons «  \(4\) », et deux fois plus de jetons
+«  \(2\) » que de jetons «  \(3\) ». Un joueur prélève un jeton au hasard ; il gagne \(g\)
+euros si le jeton porte un numéro impair, et il perd \(h\) euros si le jeton porte un numéro
+pair (\(g\) et \(h\) sont des réels strictement positifs).
+<br class="paragraphe">
+
+Quelles valeurs donner à \(g\) et \(h\) pour que l'espérance du gain vaille \(-1\) et sa variance
+\(1\) ?
+</article>
+
+<article class="exercice" id="exercice-48"><h3>Exercice 48 · Le réel le plus proche des valeurs {<span class="rocket" aria-label="Approfondissement">◆◆</span>}</h3>
+\(X\) est une variable aléatoire qui prend les valeurs \(x_1\), …, \(x_r\) avec les
+probabilités \(p_1\), …, \(p_r\). On note \(\mu=E(X)\). Pour tout réel \(x\), on pose
+<div class="math-display">\[f(x)=E\big((X-x)^2\big)=\sum_{i=1}^{r}p_i(x_i-x)^2.\]</div>
+<ol>
+  <li> Montrer que, pour tout réel \(x\), \(f(x)=x^2-2\mu x+\displaystyle\sum_{i=1}^{r}p_ix_i^2\).
+  </li>
+<li> En déduire que \(f\) admet un minimum, atteint en \(x=\mu\).
+  </li>
+<li> Quelle est la valeur de ce minimum ?
+  </li>
+<li> Interpréter ces résultats par une phrase.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-49"><h3>Exercice 49 · Marche aléatoire {<span class="rocket" aria-label="Approfondissement">◆◆</span>}</h3>
+Une particule est placée sur le \(0\) d'une droite graduée. Elle effectue quatre pas
+successifs : à chaque pas, elle avance d'une unité (vers la droite) avec la probabilité \(p\),
+et sinon recule d'une unité (vers la gauche). On note \(X\) le nombre sur lequel elle se
+trouve après les quatre pas.
+<ol>
+  <li> <ol type="a">
+    <li> Justifier que la particule ne peut s'arrêter que sur un nombre pair compris entre
+    \(-4\) et \(4\).
+    </li>
+<li> Déterminer la loi de probabilité de \(X\) (on pourra commencer par \(\Pb(X=4)\) et
+    \(\Pb(X=-4)\)).
+  </li></ol>
+  </li>
+<li> Calculer \(E(X)\) et \(\sigma(X)\) pour \(p\in\{0{,}1\pv0{,}25\pv0{,}4\pv0{,}5\pv0{,}6\pv0{,}75\pv0{,}9\}\).
+  Comment évoluent-elles quand \(p\) varie ?
+  </li>
+<li> Écrire un programme Python qui simule la marche et estime \(E(X)\) pour une valeur
+  de \(p\) donnée.
+</li></ol>
+</article>
+
+<article class="exercice" id="exercice-50"><h3>Exercice 50 · Le problème du collectionneur <span class="rocket" aria-label="Approfondissement">◆</span></h3>
+Une collection compte \(n\) cartes différentes. Un collectionneur commence sa collection ; il
+acquiert chaque jour une carte, chacune des \(n\) cartes ayant la même probabilité d'être
+obtenue. Recopier et compléter le programme ci-dessous afin qu'il simule la variable
+aléatoire donnant le nombre de jours nécessaires pour compléter la collection. Estimer
+l'espérance de cette variable aléatoire pour \(n=4\), puis pour \(n=10\).
+
+
+
+
+<pre><code>from random import randint
+
+def completer(n):
+    collection = []
+    jour = 0
+    for i in range(...):
+        collection.append(0)
+    while 0 in collection:
+        alea = randint(..., ...)
+        collection[alea] = ...
+        jour = ...
+    return jour</code></pre>
+
+</article>
+
+<article class="exercice" id="exercice-51"><h3>Exercice 51 · Les lettres d'un texte <span class="rocket" aria-label="Approfondissement">◆</span></h3>
+La fonction ci-dessous reçoit un texte (une chaîne de caractères).
+
+
+
+
+<pre><code>alphabet = &quot;abcdefghijklmnopqrstuvwxyz&quot;
+
+def frequences(texte):
+    effectifs = [0] * 26
+    total = 0
+    for c in texte.lower():
+        if c in alphabet:
+            k = alphabet.index(c)
+            effectifs[k] = effectifs[k] + 1
+            total = total + 1
+    L = []
+    for e in effectifs:
+        L.append(e / total)
+    return L</code></pre>
+
+<ol>
+  <li> Expliquer le rôle des listes <code>effectifs</code> et <code>L</code>, et de la variable
+  <code>total</code>.
+  </li>
+<li> Sans ordinateur, donner les fréquences des lettres e, s et a dans le texte
+  «  le hasard fait bien les choses ».
+  </li>
+<li> On choisit au hasard une lettre de ce texte ; \(X\) vaut \(1\) si c'est un e, \(0\)
+  sinon. Donner la loi de \(X\) et \(E(X)\).
+  </li>
+<li> Appliquer la fonction à un long texte en français, puis à un long texte en anglais
+  (sans accents). Quelles sont les lettres les plus fréquentes dans chaque langue ?
+</li></ol>
+</article>
+
+</section>
+<section class="partie reponses"><h2 id="partie-4"><span>4</span> Réponses de l'Autonomie</h2>
+
+
+
+<div class="reponse" id="reponse-22"><strong>Exercice 22.</strong>  Seul le tableau 4 (tableau 1 : somme \(0{,}99\) ; tableau 2 : une probabilité
+négative ; tableau 3 : les valeurs ne sont pas des nombres).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-22">Retour à l’exercice</a></div><div class="reponse" id="reponse-23"><strong>Exercice 23.</strong>  <strong>1.</strong>&nbsp;\(p=0{,}05\) ; \(\Pb(X\geqslant2)=0{,}6\). 
+<strong>2.</strong>&nbsp;\(p_1=p_4=0{,}17\) ; \(\Pb(Y&gt;1)=0{,}64\).  <strong>3.</strong>&nbsp;\(p=0{,}3\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-23">Retour à l’exercice</a></div><div class="reponse" id="reponse-24"><strong>Exercice 24.</strong>  \(\Pb(X=k)=\dfrac17\) pour \(k\) de \(1\) à \(5\) ; \(\Pb(X=6)=\dfrac27\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-24">Retour à l’exercice</a></div><div class="reponse" id="reponse-25"><strong>Exercice 25.</strong>  \(\Pb(X=-5)=0{,}825\) ; \(\Pb(X=5)=0{,}15\) ; \(\Pb(X=35)=0{,}025\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-25">Retour à l’exercice</a></div><div class="reponse" id="reponse-26"><strong>Exercice 26.</strong>  \(0\) : \(\dfrac18\) ; \(1\) : \(\dfrac38\) ; \(2\) : \(\dfrac38\) ; \(3\) : \(\dfrac18\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-26">Retour à l’exercice</a></div><div class="reponse" id="reponse-27"><strong>Exercice 27.</strong>  <strong>1.</strong>&nbsp;\(0\) : \(\frac{2}{23}\) ; \(1\) : \(\frac{5}{23}\) ; \(2\) :
+\(\frac{8}{23}\) ; \(3\) : \(\frac{3}{23}\) ; \(4\) : \(\frac{4}{23}\) ; \(6\) : \(\frac{1}{23}\). 
+<strong>2.</strong>&nbsp;\(\dfrac{1}{23}\).  <strong>3.</strong>&nbsp;\(\dfrac{8}{23}\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-27">Retour à l’exercice</a></div><div class="reponse" id="reponse-28"><strong>Exercice 28.</strong>  <strong>2.</strong>&nbsp;Non : \(\Pb(G&gt;0)=\dfrac{2}{13}\) et \(\Pb(G&lt;0)=\dfrac{11}{13}\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-28">Retour à l’exercice</a></div><div class="reponse" id="reponse-29"><strong>Exercice 29.</strong>  <strong>1.&nbsp;a)</strong>&nbsp;\(1\) ; \(1{,}5\) ; \(2\) ; \(2{,}5\) ; \(3\). 
+<strong>b)</strong>&nbsp;\(1\) : \(0{,}1\) ; \(1{,}5\) : \(0{,}4\) ; \(2\) : \(0{,}1\) ; \(2{,}5\) : \(0{,}2\) ; \(3\) :
+\(0{,}2\).  <strong>c)</strong>&nbsp;\(0{,}6\).  <strong>2.&nbsp;a)</strong>&nbsp;\(X=2S\) : \(2\) : \(0{,}1\) ; \(3\) :
+\(0{,}4\) ; \(4\) : \(0{,}1\) ; \(5\) : \(0{,}2\) ; \(6\) : \(0{,}2\).  <strong>b)</strong>&nbsp;\(0{,}5\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-29">Retour à l’exercice</a></div><div class="reponse" id="reponse-30"><strong>Exercice 30.</strong>  <strong>1.</strong>&nbsp;\(0\), \(1\), \(2\).  <strong>2.&nbsp;b)</strong>&nbsp;Environ \(0{,}056\) ;
+\(0{,}37\) ; \(0{,}575\).  <strong>3.</strong>&nbsp;\(0{,}0576\) ; \(0{,}3648\) ; \(0{,}5776\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-30">Retour à l’exercice</a></div><div class="reponse" id="reponse-31"><strong>Exercice 31.</strong>  a&nbsp;6 ; b&nbsp;4 ; c&nbsp;5 ; d&nbsp;1 ; e&nbsp;2 ; f&nbsp;3.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-31">Retour à l’exercice</a></div><div class="reponse" id="reponse-32"><strong>Exercice 32.</strong>  \(E(X)=4{,}5\) ; \(V(X)=32{,}25\) ; \(\sigma(X)\approx5{,}68\). 
+\(E(Y)=0{,}2\) ; \(V(Y)=0{,}86\) ; \(\sigma(Y)\approx0{,}93\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-32">Retour à l’exercice</a></div><div class="reponse" id="reponse-33"><strong>Exercice 33.</strong>  <strong>1.</strong>&nbsp;b.  <strong>2.</strong>&nbsp;d.  <strong>3.</strong>&nbsp;b.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-33">Retour à l’exercice</a></div><div class="reponse" id="reponse-34"><strong>Exercice 34.</strong>  <strong>1.</strong>&nbsp;\(a=5\).  <strong>2.</strong>&nbsp;\(b=c=0{,}4\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-34">Retour à l’exercice</a></div><div class="reponse" id="reponse-35"><strong>Exercice 35.</strong>  <strong>1.</strong>&nbsp;\(-15\) et \(0{,}968\).  <strong>2.</strong>&nbsp;\(6\) et
+\(0{,}1936\).  <strong>3.</strong>&nbsp;\(-12\) et \(0{,}968\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-35">Retour à l’exercice</a></div><div class="reponse" id="reponse-36"><strong>Exercice 36.</strong>  <strong>1.</strong>&nbsp;Faux (\(E(X)=-2\)).  <strong>2.</strong>&nbsp;Vrai. 
+<strong>3.</strong>&nbsp;Faux (elle est multipliée par \(1{,}1\)).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-36">Retour à l’exercice</a></div><div class="reponse" id="reponse-37"><strong>Exercice 37.</strong>  <strong>1.</strong>&nbsp;\(\Pb(X=5)=0{,}7\) ; \(\Pb(X=2)=0{,}1\) ; \(\Pb(X=7)=0{,}2\). 
+<strong>2.</strong>&nbsp;\(5{,}10\)€ : dépense moyenne par client.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-37">Retour à l’exercice</a></div><div class="reponse" id="reponse-38"><strong>Exercice 38.</strong>  <strong>1.</strong>&nbsp;\(0{,}75\) : en moyenne \(0{,}75\) poêle par jour. 
+<strong>2.</strong>&nbsp;\(24\times(75-20)=1\,320\)€.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-38">Retour à l’exercice</a></div><div class="reponse" id="reponse-39"><strong>Exercice 39.</strong>  \(k=10\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-39">Retour à l’exercice</a></div><div class="reponse" id="reponse-40"><strong>Exercice 40.</strong>  \(227\)€.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-40">Retour à l’exercice</a></div><div class="reponse" id="reponse-41"><strong>Exercice 41.</strong>  <strong>1.</strong>&nbsp;\(7\) : \(\frac16\) ; \(1\) : \(\frac16\) ; \(-2\) : \(\frac16\) ; \(-3\) :
+\(\frac12\) ; \(E(X)=-0{,}5\) ; \(75\)€.  <strong>2.</strong>&nbsp;\(2{,}50\)€.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-41">Retour à l’exercice</a></div><div class="reponse" id="reponse-42"><strong>Exercice 42.</strong>  <strong>1.</strong>&nbsp;\(E(X)=-\dfrac{10}{37}\approx-0{,}27\) ;
+\(\sigma(X)\approx58{,}4\).  <strong>2.</strong>&nbsp;\(E(Y)=-\dfrac{10}{37}\) ;
+\(\sigma(Y)\approx40{,}7\).  <strong>3.</strong>&nbsp;Même perte moyenne, gains moins dispersés pour
+le cheval.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-42">Retour à l’exercice</a></div><div class="reponse" id="reponse-43"><strong>Exercice 43.</strong>  <strong>1.</strong>&nbsp;\(0\) : \(0{,}4\) ; \(1\) : \(0{,}3\) ; \(10\) : \(0{,}2\) ; \(50\) : \(0{,}1\) ;
+\(E(G)=7{,}3\) ; \(\sigma(G)\approx14{,}7\).  <strong>3.</strong>&nbsp;Les moyennes fluctuent autour
+de \(7{,}3\), la plupart entre \(4{,}4\) et \(10{,}2\) environ.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-43">Retour à l’exercice</a></div><div class="reponse" id="reponse-44"><strong>Exercice 44.</strong>  <strong>1.</strong>&nbsp;\(-3\) : \(0{,}64\) ; \(1\) : \(0{,}32\) ; \(5\) : \(0{,}04\) ;
+\(E(X)=-1{,}4\) : défavorable.
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-44">Retour à l’exercice</a></div><div class="reponse" id="reponse-45"><strong>Exercice 45.</strong>  <strong>1.</strong>&nbsp;\(0{,}5\) et \(0{,}5\).  <strong>3.</strong>&nbsp;L'intervalle de
+fluctuation \(\Big[p-\frac{1}{\sqrt n}\pv p+\frac{1}{\sqrt n}\Big]\). 
+<strong>4.</strong>&nbsp;Entre \(0{,}45\) et \(0{,}55\).
+<br class="paragraphe">
+
+<a class="retour-correction" href="#exercice-45">Retour à l’exercice</a></div></section>
+<footer>Luc Pierrejean · Lycée Sainte-Anne, Strasbourg</footer>
+</div></div>
+<a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a>
+</main>
+</body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Variables aléatoires</title>
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="../../commun/supports-chapitres.css">
+<link rel="stylesheet" href="../../commun/renvois.css">
+<link rel="stylesheet" href="chapitre-11.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {"tex": {"macros": {"Pb": "\\mathbb{P}", "R": "\\mathbb{R}", "e": "\\mathrm{e}", "pv": "\\,;\\,", "Intoo": ["\\left]#1\\pv #2\\right[", 2], "Intfo": ["\\left[#1\\pv #2\\right[", 2], "Intff": ["\\left[#1\\pv #2\\right]", 2], "coordp": ["\\left(\\begin{smallmatrix}#1\\\\#2\\end{smallmatrix}\\right)", 2]}}, "svg": {"fontCache": "global"}};</script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Première spécialité · Variables aléatoires</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="definition-1"><section class="encadre definition" id="definition-1"><h3>Définition 1<span> · variable aléatoire</span></h3>
+
+Une <strong>variable aléatoire</strong> \(X\) est une <strong>fonction</strong> définie sur l'univers \(\Omega\) et à valeurs réelles : à chaque
+issue \(\omega\), elle associe un nombre réel \(X(\omega)\). Pour tout réel \(a\), on note :
+<ul>
+  <li> \(\{X=a\}\) l'évènement «  \(X\) prend la valeur \(a\)  », formé des issues \(\omega\) telles que \(X(\omega)=a\) ;
+  </li>
+<li> \(\{X\leqslant a\}\) l'évènement «  \(X\) prend une valeur inférieure ou égale à \(a\)  » ; de même
+        \(\{X&lt;a\}\), \(\{X\geqslant a\}\), \(\{X&gt;a\}\).
+</li></ul>
+Leurs probabilités se notent \(\Pb(X=a)\), \(\Pb(X\leqslant a)\), etc.
+</section></template>
+<template data-extrait="exemple-1"><section class="encadre exemple" id="exemple-1"><h3>Exemple 1<span> · une variable aléatoire est une fonction</span></h3>
+
+
+On lance deux fois une pièce équilibrée (\(P\) : pile, \(F\) : face). L'univers est
+\(\Omega=\{PP\pv PF\pv FP\pv FF\}\), formé de quatre issues équiprobables. On note \(X\) le <strong>nombre de piles</strong> obtenus. \(X\) est la fonction définie par le tableau ci-contre.
+<br class="paragraphe">
+
+
+
+\(X\) prend les valeurs \(0\), \(1\) et \(2\). L'évènement \(\{X=1\}\) est \(\{PF\pv FP\}\), donc \(\Pb(X=1)=\dfrac24=\dfrac12\).
+L'évènement «  obtenir au moins un pile  » s'écrit \(\{X\geqslant1\}=\{PP\pv PF\pv FP\}\) : \(\Pb(X\geqslant1)=\dfrac34\).
+
+
+
+<div class="tableau tableau-trace" tabindex="0"><table><tr><th scope="col">\(\omega\)</th><th scope="col">\(PP\)</th><th scope="col">\(PF\)</th><th scope="col">\(FP\)</th><th scope="col">\(FF\)</th></tr><tr><th scope="row">\(X(\omega)\)</th><td>\(2\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td></tr></table></div>
+
+<figure id="figure-2-dessin-2"><img src="figures/cours-02.svg" width="135" alt="Correspondance entre les résultats des deux lancers et le nombre de piles"></figure>
+
+</section></template>
+<template data-extrait="proposition-3"><section class="encadre proposition" id="proposition-3"><h3>Proposition 3<span> · somme des probabilités</span></h3>
+
+Avec les notations de la définition&nbsp;<a href="#definition-2">2</a>,   \(p_1+p_2+\dots+p_r=\displaystyle\sum_{i=1}^{r}p_i=1\).
+</section></template>
+<template data-extrait="definition-4"><section class="encadre definition" id="definition-4"><h3>Définition 4<span> · espérance</span></h3>
+
+L'<strong>espérance</strong> de \(X\) est le nombre réel
+<div class="math-display">\[E(X)=\sum_{i=1}^{r}p_i\,x_i=p_1x_1+p_2x_2+\dots+p_rx_r.\]</div>
+</section></template>
+<template data-extrait="exemple-4"><section class="encadre exemple" id="exemple-4"><h3>Exemple 4<span> · espérance du gain au jeu du dé</span></h3>
+
+Avec la loi de l'exemple&nbsp;<a href="#exemple-2">2</a> : 
+\(E(X)=\dfrac12\times(-2)+\dfrac13\times1+\dfrac16\times4=-1+\dfrac13+\dfrac23=0\).<br>
+Sur un grand nombre de parties, le joueur ne gagne rien et ne perd rien en moyenne.
+</section></template>
+<template data-extrait="definition-6"><section class="encadre definition" id="definition-6"><h3>Définition 6<span> · variance, écart type</span></h3>
+
+La <strong>variance</strong> de \(X\) est le nombre réel
+<div class="math-display">\[V(X)=\sum_{i=1}^{r}p_i\big(x_i-E(X)\big)^2=p_1\big(x_1-E(X)\big)^2+\dots+p_r\big(x_r-E(X)\big)^2.\]</div>
+L'<strong>écart type</strong> de \(X\) est le nombre réel \(\sigma(X)=\sqrt{V(X)}\).
+</section></template>
+<template data-extrait="definition-7"><section class="encadre definition" id="definition-7"><h3>Définition 7<span> · opérations sur les variables aléatoires</span></h3>
+
+Soient \(X\) et \(Y\) deux variables aléatoires définies sur le même univers \(\Omega\), et \(a\), \(b\) deux réels. On définit
+les variables aléatoires \(aX+b\), \(X+Y\) et \(X^2\) par : pour toute issue \(\omega\),
+<div class="math-display">\[(aX+b)(\omega)=a\,X(\omega)+b\ ;\qquad(X+Y)(\omega)=X(\omega)+Y(\omega)\ ;\qquad X^2(\omega)=\big(X(\omega)\big)^2.\]</div>
+</section></template>
+<template data-extrait="exemple-6"><section class="encadre exemple" id="exemple-6"><h3>Exemple 6<span> · sur l'exemple des deux pièces</span></h3>
+
+Avec l'exemple&nbsp;<a href="#exemple-1">1</a> (quatre issues de probabilité \(\frac14\)) :
+\(E(X)=2\times\frac14+1\times\frac14+1\times\frac14+0\times\frac14=1\), comme avec la loi :
+\(E(X)=0\times\frac14+1\times\frac12+2\times\frac14=1\).
+</section></template>
+<template data-extrait="definition-12"><section class="encadre definition" id="definition-12"><h3>Définition 12<span> · échantillon, moyenne d'un échantillon</span></h3>
+
+Un <strong>échantillon de taille \(n\)</strong> d'une variable aléatoire \(X\) est la liste des \(n\) valeurs de \(X\) obtenues en
+répétant \(n\) fois, de façon indépendante, l'expérience aléatoire. Sa <strong>moyenne</strong> \(m\) est la moyenne de ces \(n\) valeurs.
+</section></template>
+<template data-extrait="exemple-11"><section class="encadre exemple" id="exemple-11"><h3>Exemple 11<span> · cent échantillons de taille 100</span></h3>
+
+Pour le jeu du dé, \(\mu=0\), \(\sigma=\sqrt5\) et, pour \(n=100\), \(\dfrac{2\sigma}{\sqrt n}=\dfrac{2\sqrt5}{10}\approx0{,}447\).
+On a simulé \(N=100\) échantillons de taille \(100\) : la figure&nbsp;<a href="#legend-5">5</a> montre leurs moyennes. \(94\) d'entre elles
+sont entre \(-0{,}447\) et \(0{,}447\) : <code>proportion(100, 100, 0, sqrt(5))</code> a renvoyé \(0{,}94\).
+<figure id="figure-5-dessin-6"><img src="figures/cours-06.svg" width="578" alt="Nuage des moyennes des cent échantillons et bornes de la bande"></figure>
+<p class="legende" id="legend-5">Figure 5 : Moyennes de \(100\) échantillons de taille \(100\) ; en orange, les \(6\) moyennes hors de la bande.</p>
+
+</section></template>
+</body></html>

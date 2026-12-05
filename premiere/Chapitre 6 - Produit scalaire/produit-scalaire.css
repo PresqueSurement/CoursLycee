@@ -1,0 +1,20 @@
+/* Mise en page des figures et tableaux du chapitre 6. */
+.figure { width: min(var(--figure-width), 100%); margin: .8rem auto; }
+.figure img { display: block; width: 100%; height: auto; }
+.math-display, .table-wrap, pre { max-width: 100%; overflow-x: auto; }
+pre { padding: .8rem; border: 1px solid var(--ligne); border-radius: .4rem; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; vertical-align: top; padding: .35rem .55rem; border-bottom: 1px solid var(--ligne); }
+.legende { text-align: center; font-size: .9em; margin-top: -.4rem; }
+.reponse { padding: .4rem 0; border-bottom: 1px solid var(--ligne); }
+article:target { outline: 2px solid var(--bleu); outline-offset: 3px; }
+.renvoi a { text-decoration: none; }
+mjx-container[jax="SVG"]:not([display]) { display: inline-block; max-width: 100%; }
+mjx-container[jax="SVG"]:not([display]) > svg { max-width: 100%; height: auto; }
+mjx-assistive-mml { max-width: 100%; }
+:root[data-page="exercices"] h2 { --accent: var(--bleu); }
+:root[data-page="exercices"] h2.autonomie { --accent: #13676a; }
+:root[data-page="exercices"][data-theme="sombre"] h2.autonomie { --accent: #80cbd0; }
+:root[data-page="exercices"] h2.plus-loin { --accent: var(--orange); }
+:root[data-page="exercices"] h2.reponses { --accent: #65478a; }
+:root[data-page="exercices"][data-theme="sombre"] h2.reponses { --accent: #c8b1ee; }

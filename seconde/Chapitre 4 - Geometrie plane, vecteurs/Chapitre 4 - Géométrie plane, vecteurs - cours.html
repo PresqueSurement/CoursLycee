@@ -17,6 +17,8 @@
     };
   </script>
   <script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/entrainement-cours.css">
+<script defer src="../../commun/entrainement-cours.js"></script>
 </head>
 <body>
 <main id="haut">
@@ -30,6 +32,7 @@
   </div>
   <nav class="actions" aria-label="Liens du chapitre">
     <a href="Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a>
+    <a href="cours_geometrie_vecteurs.pdf">PDF original</a>
     <button id="basculer-theme" type="button" aria-pressed="false">Mode sombre</button>
   </nav>
 </header>
@@ -51,7 +54,8 @@
 <li><a href="#produit"><span class="sommaire-numero">6</span><span>Produit d'un vecteur par un réel</span></a></li>
 <li><a href="#colinearite"><span class="sommaire-numero">7</span><span>Vecteurs colinéaires, alignement et parallélisme</span></a></li>
 <li><a href="#memo"><span class="sommaire-numero">8</span><span>Mémo</span></a></li>
-    </ol>
+    <li><a href="reviser.html"><span class="sommaire-numero" aria-hidden="true">✓</span><span>QCM de révision</span></a></li>
+</ol>
   </details>
 </nav>
 <div class="contenu-chapitre">
@@ -185,6 +189,49 @@
 <h3>Attention : la calculatrice en degrés</h3>
 <p>Si la calculatrice est réglée en radians, elle donne \(\sin 40\approx 0{,}745\) au lieu de \(\sin 40\degres\approx 0{,}643\). Vérifie toujours le mode avant de calculer. Et le cosinus ne s'utilise que pour un angle aigu d'un <strong>triangle rectangle</strong>.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-triangles" aria-labelledby="entrainement-triangles-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-triangles-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. La médiane issue de \(A\) passe par le milieu de \([BC]\).</legend>
+      <label><input type="radio" name="entrainement-triangles-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-triangles-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La définition d’une médiane associe un sommet au milieu du côté opposé.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. L’orthocentre est le point de concours des médianes.</legend>
+      <label><input type="radio" name="entrainement-triangles-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-triangles-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il est le point de concours des hauteurs.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Dans un triangle rectangle, quel rapport donne le cosinus d’un angle aigu ?</legend>
+      <label><input type="radio" name="entrainement-triangles-3" value="0" required> <span>Côté opposé sur côté adjacent.</span></label>
+      <label><input type="radio" name="entrainement-triangles-3" value="1" required> <span>Hypoténuse sur côté adjacent.</span></label>
+      <label><input type="radio" name="entrainement-triangles-3" value="2" required> <span>Côté adjacent sur hypoténuse.</span></label>
+      <label><input type="radio" name="entrainement-triangles-3" value="3" required> <span>Côté opposé sur hypoténuse.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le cosinus utilise le côté adjacent et l’hypoténuse.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Le centre du cercle circonscrit est équidistant des trois sommets.</legend>
+      <label><input type="radio" name="entrainement-triangles-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-triangles-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il appartient aux trois médiatrices.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Dans \(ABC\) rectangle en \(A\), avec \(AB=3\) et \(AC=4\), que vaut \(\tan(\widehat B)\) ?</legend>
+      <label><input type="radio" name="entrainement-triangles-5" value="0" required> <span>\(\frac43\)</span></label>
+      <label><input type="radio" name="entrainement-triangles-5" value="1" required> <span>\(\frac34\)</span></label>
+      <label><input type="radio" name="entrainement-triangles-5" value="2" required> <span>\(\frac35\)</span></label>
+      <label><input type="radio" name="entrainement-triangles-5" value="3" required> <span>\(\frac45\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Par rapport à \(B\), le côté opposé est \(AC\), le côté adjacent est \(AB\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie partie-2" id="parallelogrammes">
 <h2><span>2</span> Parallélogrammes</h2>
@@ -229,6 +276,49 @@
 <p>Admis (vu au collège).</p>
 </section>
 <figure><img src="figures-cours/figure-06.svg" width="611" alt="Conditions pour obtenir un rectangle, un losange ou un carré"><figcaption><strong>Figure 4</strong> : Ce qu'il faut ajouter à un parallélogramme pour obtenir un rectangle, un losange ou un carré.</figcaption></figure>
+
+<section class="entrainement-cours" id="entrainement-parallelogrammes" aria-labelledby="entrainement-parallelogrammes-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-parallelogrammes-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Les diagonales d’un parallélogramme ont le même milieu.</legend>
+      <label><input type="radio" name="entrainement-parallelogrammes-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elles se coupent en leur milieu.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Un parallélogramme dont les diagonales sont égales est nécessairement un losange.</legend>
+      <label><input type="radio" name="entrainement-parallelogrammes-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’égalité des diagonales caractérise ici le rectangle.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Quel renseignement suffit à prouver qu’un parallélogramme est un losange ?</legend>
+      <label><input type="radio" name="entrainement-parallelogrammes-3" value="0" required> <span>Un angle droit.</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-3" value="1" required> <span>Deux côtés consécutifs de même longueur.</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-3" value="2" required> <span>Deux côtés opposés de même longueur.</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-3" value="3" required> <span>Deux diagonales de même longueur.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Deux côtés consécutifs égaux, avec les égalités des côtés opposés, donnent quatre côtés égaux.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Un carré est à la fois un rectangle et un losange.</legend>
+      <label><input type="radio" name="entrainement-parallelogrammes-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il possède quatre angles droits et quatre côtés de même longueur.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Quel codage suffit à prouver qu’un quadrilatère est un parallélogramme ?</legend>
+      <label><input type="radio" name="entrainement-parallelogrammes-5" value="0" required> <span>Ses diagonales ont la même longueur.</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-5" value="1" required> <span>Ses diagonales sont perpendiculaires.</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-5" value="2" required> <span>Ses diagonales se coupent hors de leur milieu.</span></label>
+      <label><input type="radio" name="entrainement-parallelogrammes-5" value="3" required> <span>Ses diagonales ont le même milieu.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le milieu commun des diagonales caractérise le parallélogramme.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie partie-3" id="translations">
 <h2><span>3</span> Translations et vecteurs</h2>
@@ -252,6 +342,49 @@
 <section class="encadre attention" id="attention-direction-sens">
 <h3>Attention : direction et sens</h3>
 <p>La direction est celle d'une droite : \(\vecteur{AB}\) et \(\vecteur{BA}\) ont la même direction, mais des <strong>sens contraires</strong>. « Vers le haut » ou « vers la gauche » sont des sens, pas des directions.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-translations" aria-labelledby="entrainement-translations-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-translations-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Une translation déplace tous les points suivant le même vecteur.</legend>
+      <label><input type="radio" name="entrainement-translations-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-translations-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le déplacement conserve direction, sens et longueur.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Un vecteur non nul décrit une direction et une longueur, mais aucun sens.</legend>
+      <label><input type="radio" name="entrainement-translations-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-translations-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le sens distingue les deux orientations possibles sur une même direction.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Si la translation de vecteur \(\overrightarrow{AB}\) envoie \(C\) sur \(D\), quel est le déplacement de \(C\) ?</legend>
+      <label><input type="radio" name="entrainement-translations-3" value="0" required> <span>\(\overrightarrow{CD}=\overrightarrow{AB}\)</span></label>
+      <label><input type="radio" name="entrainement-translations-3" value="1" required> <span>\(\overrightarrow{DC}=\overrightarrow{AB}\)</span></label>
+      <label><input type="radio" name="entrainement-translations-3" value="2" required> <span>\(\overrightarrow{CB}=\overrightarrow{AD}\)</span></label>
+      <label><input type="radio" name="entrainement-translations-3" value="3" required> <span>\(\overrightarrow{CA}=\overrightarrow{DB}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le déplacement est orienté du point initial \(C\) vers son image \(D\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Le vecteur \(\overrightarrow{AA}\) est nul.</legend>
+      <label><input type="radio" name="entrainement-translations-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-translations-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le point de départ et le point d’arrivée sont identiques.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Que devient la longueur d’un segment après une translation ?</legend>
+      <label><input type="radio" name="entrainement-translations-5" value="0" required> <span>Elle devient nulle.</span></label>
+      <label><input type="radio" name="entrainement-translations-5" value="1" required> <span>Elle dépend de la direction du déplacement.</span></label>
+      <label><input type="radio" name="entrainement-translations-5" value="2" required> <span>Elle est conservée.</span></label>
+      <label><input type="radio" name="entrainement-translations-5" value="3" required> <span>Elle est doublée.</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une translation conserve les longueurs.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-4" id="egalite">
@@ -308,6 +441,49 @@
 <h3>Rédaction</h3>
 <p>\(E\) est le symétrique de \(A\) par rapport à \(B\), donc \(B\) est le milieu de \([AE]\) : \(\vecteur{AB}=\vecteur{BE}\) (proposition <a href="#prop:milieu">15</a>). \(ABCD\) est un parallélogramme, donc \(\vecteur{AB}=\vecteur{DC}\). Ainsi \(\vecteur{BE}=\vecteur{DC}\). Comme les points \(B\), \(E\), \(C\), \(D\) ne sont pas alignés, \(BECD\) est un parallélogramme.</p>
 <figure><img src="figures-cours/figure-12.svg" width="172" alt="Parallélogrammes ABCD et BECD"></figure>
+</section>
+
+<section class="entrainement-cours" id="entrainement-egalite" aria-labelledby="entrainement-egalite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-egalite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Deux vecteurs non nuls de même direction, de même sens et de même norme sont égaux.</legend>
+      <label><input type="radio" name="entrainement-egalite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-egalite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les trois caractéristiques coïncident.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Même direction et même norme suffisent pour établir l’égalité de deux vecteurs non nuls.</legend>
+      <label><input type="radio" name="entrainement-egalite-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-egalite-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut aussi comparer les sens.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>3. Dans un parallélogramme \(ABCD\), quel vecteur est égal à \(\overrightarrow{AB}\) ?</legend>
+      <label><input type="radio" name="entrainement-egalite-3" value="0" required> <span>\(\overrightarrow{CD}\)</span></label>
+      <label><input type="radio" name="entrainement-egalite-3" value="1" required> <span>\(\overrightarrow{BA}\)</span></label>
+      <label><input type="radio" name="entrainement-egalite-3" value="2" required> <span>\(\overrightarrow{AD}\)</span></label>
+      <label><input type="radio" name="entrainement-egalite-3" value="3" required> <span>\(\overrightarrow{DC}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les côtés opposés ont même direction et même longueur ; on choisit le même sens.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si \(I\) est le milieu de \([AB]\), alors \(\overrightarrow{AI}=\overrightarrow{IB}\).</legend>
+      <label><input type="radio" name="entrainement-egalite-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-egalite-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux déplacements ont la même direction, le même sens et la même longueur.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>5. Si \(\overrightarrow{AM}=\overrightarrow{MB}\) avec \(A\ne B\), que sait-on ?</legend>
+      <label><input type="radio" name="entrainement-egalite-5" value="0" required> <span>\(M\) n’appartient pas à \([AB]\).</span></label>
+      <label><input type="radio" name="entrainement-egalite-5" value="1" required> <span>\(M\) est le milieu de \([AB]\).</span></label>
+      <label><input type="radio" name="entrainement-egalite-5" value="2" required> <span>\(M=A\).</span></label>
+      <label><input type="radio" name="entrainement-egalite-5" value="3" required> <span>\(M=B\).</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Cette égalité caractérise le milieu.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-5" id="somme">
@@ -370,6 +546,49 @@
 <h3>Attention : une somme de vecteurs n'est pas une somme de longueurs</h3>
 <p>En général, \(\norme{\vec{u}+\vec{v}}\neq\norme{\vec{u}}+\norme{\vec{v}}\) : avec la relation de Chasles, \(\vecteur{AB}+\vecteur{BC}=\vecteur{AC}\), mais \(AB+BC\neq AC\) sauf si \(B\) est sur le segment \([AC]\). Et on n'écrit jamais \(\vecteur{AB}=AB\) : un vecteur n'est pas un nombre.</p>
 </section>
+
+<section class="entrainement-cours" id="entrainement-somme" aria-labelledby="entrainement-somme-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-somme-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. \(\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}\).</legend>
+      <label><input type="radio" name="entrainement-somme-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-somme-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est la relation de Chasles.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. \(\overrightarrow{AB}+\overrightarrow{BA}=\overrightarrow{AB}\).</legend>
+      <label><input type="radio" name="entrainement-somme-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-somme-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux vecteurs sont opposés ; leur somme est nulle.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>3. Dans un parallélogramme \(ABCD\), que vaut \(\overrightarrow{AB}+\overrightarrow{AD}\) ?</legend>
+      <label><input type="radio" name="entrainement-somme-3" value="0" required> <span>\(\overrightarrow{BD}\)</span></label>
+      <label><input type="radio" name="entrainement-somme-3" value="1" required> <span>\(\overrightarrow{DB}\)</span></label>
+      <label><input type="radio" name="entrainement-somme-3" value="2" required> <span>\(\overrightarrow{AC}\)</span></label>
+      <label><input type="radio" name="entrainement-somme-3" value="3" required> <span>\(\overrightarrow{CA}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La diagonale issue de l’origine commune donne la somme.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. La somme de deux vecteurs est commutative.</legend>
+      <label><input type="radio" name="entrainement-somme-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-somme-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On peut échanger les deux vecteurs dans la somme.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>5. Que vaut \(\overrightarrow{AC}-\overrightarrow{AB}\) ?</legend>
+      <label><input type="radio" name="entrainement-somme-5" value="0" required> <span>\(\overrightarrow{BC}\)</span></label>
+      <label><input type="radio" name="entrainement-somme-5" value="1" required> <span>\(\overrightarrow{CB}\)</span></label>
+      <label><input type="radio" name="entrainement-somme-5" value="2" required> <span>\(\overrightarrow{AB}\)</span></label>
+      <label><input type="radio" name="entrainement-somme-5" value="3" required> <span>\(\overrightarrow{CA}\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On remplace \(\overrightarrow{AC}\) par \(\overrightarrow{AB}+\overrightarrow{BC}\).</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
+</section>
 </section>
 <section class="partie partie-6" id="produit">
 <h2><span>6</span> Produit d'un vecteur par un réel</h2>
@@ -416,6 +635,49 @@ I \text{ est le milieu de } [AB] &amp;\iff \vecteur{AB}=2\vecteur{AI} \iff \vect
 <li>\(\vecteur{AB}=2\vecteur{AI}\) équivaut à \(\vecteur{AI}=\frac12\vecteur{AB}\) (on multiplie par \(\frac12\) ou par \(2\)).</li>
 <li>Enfin, \(\vecteur{IA}+\vecteur{IB}=\vec{0}\) équivaut à \(\vecteur{IB}=-\vecteur{IA}=\vecteur{AI}\), c'est-à-dire à « \(I\) milieu de \([AB]\) ».</li>
 </ul>
+</section>
+
+<section class="entrainement-cours" id="entrainement-produit" aria-labelledby="entrainement-produit-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-produit-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si \(\vec u\ne\vec0\), les vecteurs \(2\vec u\) et \(\vec u\) ont le même sens.</legend>
+      <label><input type="radio" name="entrainement-produit-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-produit-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le multiplicateur \(2\) est positif.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. La norme de \(-3\vec u\) vaut \(-3\) fois celle de \(\vec u\).</legend>
+      <label><input type="radio" name="entrainement-produit-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-produit-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une norme est positive ou nulle. Le facteur de longueur vaut \(3\).</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>3. Que vaut \(3\vec u-5\vec u\) ?</legend>
+      <label><input type="radio" name="entrainement-produit-3" value="0" required> <span>\(-15\vec u\)</span></label>
+      <label><input type="radio" name="entrainement-produit-3" value="1" required> <span>\(-2\vec u\)</span></label>
+      <label><input type="radio" name="entrainement-produit-3" value="2" required> <span>\(2\vec u\)</span></label>
+      <label><input type="radio" name="entrainement-produit-3" value="3" required> <span>\(8\vec u\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On regroupe les coefficients : \(3-5=-2\).</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Si \(I\) est le milieu de \([AB]\), alors \(\overrightarrow{AI}=\frac12\overrightarrow{AB}\).</legend>
+      <label><input type="radio" name="entrainement-produit-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-produit-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On parcourt la moitié du segment dans le même sens.</p>
+    </fieldset>
+    <fieldset data-reponse="3">
+      <legend>5. Que vaut \(-2(\vec u+\vec v)\) ?</legend>
+      <label><input type="radio" name="entrainement-produit-5" value="0" required> <span>\(-2\vec u+2\vec v\)</span></label>
+      <label><input type="radio" name="entrainement-produit-5" value="1" required> <span>\(-2\vec u+\vec v\)</span></label>
+      <label><input type="radio" name="entrainement-produit-5" value="2" required> <span>\(2\vec u+2\vec v\)</span></label>
+      <label><input type="radio" name="entrainement-produit-5" value="3" required> <span>\(-2\vec u-2\vec v\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le facteur \(-2\) multiplie chaque vecteur de la somme.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-7" id="colinearite">
@@ -478,6 +740,49 @@ I \text{ est le milieu de } [AB] &amp;\iff \vecteur{AB}=2\vecteur{AI} \iff \vect
 <section class="encadre remarque" id="remarque-determinant">
 <h3>Remarque</h3>
 <p>Au chapitre 9, avec des coordonnées, on disposera d'un calcul direct (le <strong>déterminant</strong>) pour savoir si deux vecteurs sont colinéaires.</p>
+</section>
+
+<section class="entrainement-cours" id="entrainement-colinearite" aria-labelledby="entrainement-colinearite-titre">
+  <details class="entrainement-volet">
+    <summary id="entrainement-colinearite-titre">Vérifier que j’ai compris <span class="entrainement-nombre">Petit QCM et vrai-faux · 5 questions</span></summary>
+  <form class="entrainement-formulaire">
+    <fieldset data-reponse="0">
+      <legend>1. Si \(\vec v=-2\vec u\), les vecteurs sont colinéaires.</legend>
+      <label><input type="radio" name="entrainement-colinearite-1" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-colinearite-1" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’un est un multiple de l’autre.</p>
+    </fieldset>
+    <fieldset data-reponse="1">
+      <legend>2. Deux vecteurs colinéaires non nuls ont toujours le même sens.</legend>
+      <label><input type="radio" name="entrainement-colinearite-2" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-colinearite-2" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un coefficient négatif donne des sens opposés.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>3. Si \(\overrightarrow{AC}=3\overrightarrow{AB}\) avec \(A\ne B\), quelle conclusion est certaine ?</legend>
+      <label><input type="radio" name="entrainement-colinearite-3" value="0" required> <span>\(A,B,C\) sont alignés.</span></label>
+      <label><input type="radio" name="entrainement-colinearite-3" value="1" required> <span>\(A,B,C\) forment un triangle rectangle.</span></label>
+      <label><input type="radio" name="entrainement-colinearite-3" value="2" required> <span>\(A\) est le milieu de \([BC]\).</span></label>
+      <label><input type="radio" name="entrainement-colinearite-3" value="3" required> <span>\((AB)\) est perpendiculaire à \((AC)\).</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les vecteurs d’origine \(A\) sont colinéaires.</p>
+    </fieldset>
+    <fieldset data-reponse="0">
+      <legend>4. Deux droites dirigées par des vecteurs non nuls colinéaires ont la même direction.</legend>
+      <label><input type="radio" name="entrainement-colinearite-4" value="0" required> <span>Vrai</span></label>
+      <label><input type="radio" name="entrainement-colinearite-4" value="1" required> <span>Faux</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elles sont parallèles, éventuellement confondues.</p>
+    </fieldset>
+    <fieldset data-reponse="2">
+      <legend>5. Parmi ces égalités, laquelle garantit que \((AB)\) et \((CD)\) sont parallèles, si les vecteurs sont non nuls ?</legend>
+      <label><input type="radio" name="entrainement-colinearite-5" value="0" required> <span>\(AC=BD\)</span></label>
+      <label><input type="radio" name="entrainement-colinearite-5" value="1" required> <span>\(AB+CD=10\)</span></label>
+      <label><input type="radio" name="entrainement-colinearite-5" value="2" required> <span>\(\overrightarrow{AB}=-3\overrightarrow{CD}\)</span></label>
+      <label><input type="radio" name="entrainement-colinearite-5" value="3" required> <span>\(AB=CD\)</span></label>
+      <p class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le premier renseignement est une relation de colinéarité, les autres portent sur des longueurs.</p>
+    </fieldset>
+    <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button><button type="reset">Effacer mes réponses</button><p class="entrainement-score" role="status"></p></div>
+  </form>
+  </details>
 </section>
 </section>
 <section class="partie partie-8" id="memo">

@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="fr" data-page="exercices">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suites · Fiche d’exercices</title>
+<link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="chapitre.css">
+<script src="../../commun/theme.js"></script>
+<script>window.MathJax = {tex: {macros: {"Intff": ["[#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intoo": ["]#1\\,;\\,#2[", 2], "R": "\\mathbb{R}", "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "e": "\\mathrm{e}", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "ijk": "(\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "oijk": "(O\\,;\\,\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "coordp": ["\\,(#1\\,;\\,#2\\,;\\,#3)", 3], "Pc": "\\mathscr{P}", "repar": ["\\left\\{\\begin{aligned}x&=#1\\\\y&=#2\\\\z&=#3\\end{aligned}\\right.", 3], "limn": "\\lim\\limits_{n\\to+\\infty}", "suiten": ["(#1_n)", 1], "FI": "\\text{F.\\,I.}", "np": ["#1", 1], "intff": ["[#1\\,;\\,#2]", 2], "intfo": ["[#1\\,;\\,#2[", 2], "intof": ["]#1\\,;\\,#2]", 2], "intoo": ["]#1\\,;\\,#2[", 2]}}, svg: {fontCache: 'global'}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script></head>
+<body><main id="haut">
+<header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 4 · <strong>Fiche d’exercices</strong></p><h1>Suites</h1></div><img src="figures-exercices/figure-00.svg" alt="Illustration du chapitre"></div>
+<nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%204%20-%20Suites%20-%20cours.html" target="_blank" rel="noopener">Voir le cours <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_suites.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
+</header><div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open><summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li class="fil"><a href="#partie-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li class="autonomie"><a href="#partie-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li class="plus-loin"><a href="#partie-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  🚀</span></a></li><li class="reponses"><a href="#partie-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav><div class="contenu-chapitre">
+<section class="partie partie-1 fil" aria-labelledby="partie-1"><h2 id="partie-1"><span>1</span> Au fil du cours</h2>
+<article class="activite exercice" id="activite-1"><h3><span class="numero">Activité 1</span> <span>La chance s&#x27;en va !</span></h3>
+<p>Sophia tire une boule au hasard dans une urne qui contient au départ une boule bleue et une boule rouge.
+Puis, elle la remet dans l&#x27;urne. Après chaque tirage, elle rajoute une boule rouge supplémentaire.
+On appelle \(p_n\), pour tout entier naturel \(n\) non nul, la probabilité de tirer la boule bleue au \(n\)-ième tirage.</p>
+<figure><img src="figures-exercices/figure-01.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Déterminer la probabilité \(p_1\) d&#x27;obtenir une boule bleue au premier tirage.</p>
+</li>
+<li>
+<p>Déterminer la probabilité \(p_2\) d&#x27;obtenir une boule bleue au deuxième tirage.</p>
+</li>
+<li>
+<p>Justifier que \(p_3=\dfrac14\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Exprimer \(p_n\) en fonction de \(n\) pour tout entier naturel \(n\) non nul.</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Déterminer le nombre \(N\) de tirages à partir duquel la probabilité de tirer la boule bleue
+    est strictement inférieure à 0,1.</p>
+</li>
+<li>
+<p>Montrer que pour tout \(n\geqslant N\), \(p_n&lt;0{,}1\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Déterminer un nombre de tirages \(N&#x27;\) tel que \(p_n&lt;10^{-3}\) pour tout \(n\geqslant N&#x27;\).</p>
+</li>
+<li>
+<p>Soit \(a\) un nombre strictement positif donné.
+  Démontrer qu&#x27;à partir d&#x27;un certain nombre de tirages \(n\), \(-a&lt;p_n&lt;a\).</p>
+</li>
+</ol>
+<p><em>Ainsi, tout intervalle de la forme \(\left]-a\pv a\right[\) contient tous les termes de la suite
+à partir d&#x27;un certain rang. On dit que la suite \((p_n)\) a pour limite 0, ou converge vers 0.</em></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Limite finie ou infinie d&#x27;une suite (déf. 1 à prop. 6)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+<ol>
+<li>
+<p>Soit \((u_n)\) la suite définie par \(u_n=n^5\) pour tout entier naturel \(n\).
+  Préciser la limite de \((u_n)\).</p>
+</li>
+<li>
+<p>Soit \((v_n)\) la suite définie par \(v_n=\dfrac{1}{n^{10}}\) pour tout entier naturel \(n\) non nul.
+  Préciser la limite de \((v_n)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+<p>On considère la suite \((u_n)\) définie sur \(\N\) par \(u_n=\sqrt n\).
+Justifier sans calcul qu&#x27;il existe un entier naturel \(N\) tel que \(u_n&gt;100\) pour tout \(n\geqslant N\).</p>
+</article>
+<article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+<p>Soit \((v_n)\) la suite définie pour tout entier naturel \(n\) par \(v_n=-n^2\).
+Justifier sans calcul qu&#x27;il existe un entier naturel \(N\) tel que \(v_n&lt;-\np{10000}\) pour tout \(n\geqslant N\).</p>
+</article>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+<p>Soit \((w_n)\) la suite définie pour tout entier naturel \(n\) non nul par \(w_n=\dfrac{1}{n^7}\).
+Justifier sans calcul qu&#x27;il existe un entier naturel \(N\) tel que \(-0{,}001&lt;w_n&lt;0{,}001\) pour tout \(n\geqslant N\).</p>
+</article>
+<article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> <span>Python</span></h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=2\) et, pour tout entier naturel \(n\),
+\[u_{n+1}=\frac23u_n+\frac13n+1.\]
+Compléter la fonction Python ci-dessous pour qu&#x27;elle retourne le premier terme de la suite strictement supérieur à 4.
+<pre><code>def démarrer_1():
+    u=2;n=0
+    while ... :
+        u=(2/3)*u+(1/3)*n+1
+        n=n+1
+    return ...</code></pre></p>
+</article>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+<p>Soit \((u_n)\) la suite définie, pour tout entier naturel \(n\), par \(u_n=2-5n\).</p>
+<ol>
+<li>
+<p>À partir de quel rang a-t-on \(u_n&lt;-\np{1000}\) ?</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Isole \(n\) dans l’inéquation, en tenant compte du signe négatif du coefficient de \(n\).</p></details></div>
+</li>
+<li>
+<p>En utilisant la définition, montrer que \(\limn u_n=-\infty\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Reprends l’inéquation avec un seuil réel arbitraire \(A\) à la place de \(-1\,000\).</p><details><summary>Indice 2</summary><p>Choisis un entier strictement au-dessus du seuil trouvé, puis explique pourquoi tous les rangs suivants conviennent.</p></details></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> <span>Python</span></h3>
+<p>Soit la suite \((u_n)\) définie, pour tout entier naturel \(n\), par \(u_n=\dfrac{4n+1}{n+1}\).</p>
+<ol>
+<li>
+<p>Écrire une fonction Python, de paramètre \(a\), qui renvoie le rang à partir duquel les
+  termes \(u_n\) appartiennent à \(\left]4-a\pv4+a\right[\), où \(a\) est un réel strictement
+  positif.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Traduis l’appartenance à l’intervalle par un test sur la distance \(\lvert u_n-4\rvert\).</p><details><summary>Indice 2</summary><p>Calcule cette distance en mettant au même dénominateur. Vérifie comment elle évolue avec \(n\).</p><details><summary>Indice 3</summary><p>Pars du rang zéro, avance d’un rang tant que la distance est supérieure ou égale à la tolérance, puis renvoie le rang atteint.</p></details></details></details></div>
+</li>
+<li>
+<p>Que renvoie-t-elle pour \(a=0{,}1\) ? et pour \(a=10^{-6}\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> <span>Logique</span></h3>
+<p>Voici une proposition :
+«  Si la suite \((u_n)\) converge vers \(\ell\), alors à partir d&#x27;un certain rang,
+tous les termes \(u_n\) appartiennent à \(\left]\ell-0{,}2\pv\ell+0{,}2\right[\).  »</p>
+<ol>
+<li>
+<p>Cette proposition est-elle vraie ? Justifier.</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Énoncer la réciproque de cette proposition.</p>
+</li>
+<li>
+<p>Cette proposition réciproque est-elle vraie ? Justifier.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+<p>Soit \((v_n)\) la suite définie pour tout entier \(n\) supérieur ou égal à 1 par \(v_n=2-\dfrac{1}{\sqrt n}\).</p>
+<ol>
+<li>
+<p>Conjecturer la limite de \((v_n)\).</p>
+</li>
+<li>
+<p>Démontrer ce résultat à l&#x27;aide de la définition de la limite d&#x27;une suite.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> <span>Python</span></h3>
+<p>Soit \(A\) un réel et \((u_n)\) la suite définie par \(u_0=2\) et par la relation
+\(u_{n+1}=2u_n+2n^2-n\) pour tout entier naturel \(n\).
+Écrire une fonction Python, de paramètre \(A\), qui renvoie le plus petit entier naturel \(n\) tel que \(u_n\) est strictement supérieur à \(A\).</p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Opérations sur les limites (prop. 7 à 9)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> <span>Limites</span></h3>
+<p>Dans chacun des cas, déterminer la limite de la suite \((u_n)\)
+(définie pour tout entier naturel \(n\), non nul si nécessaire).</p>
+<ol type="a">
+<li>
+<p>\(u_n=n^2+5\)</p>
+</li>
+<li>
+<p>\(u_n=-2n^2\)</p>
+</li>
+<li>
+<p>\(u_n=n^2+3n\)</p>
+</li>
+<li>
+<p>\(u_n=-n^3+5\)</p>
+</li>
+<li>
+<p>* \(u_n=5n^2+2\sqrt n+1\)</p>
+</li>
+<li>
+<p>* \(u_n=-n^2-2n+150\)</p>
+</li>
+<li>
+<p>\(u_n=\sqrt n+\dfrac{1}{n^2}\)</p>
+</li>
+<li>
+<p>\(u_n=2n^2+\dfrac{5}{n^3}\)</p>
+</li>
+<li>
+<p>* \(u_n=\left(-n^3\right)\left(3n^2+4\right)\)</p>
+</li>
+<li>
+<p>* \(u_n=\left(-7+\dfrac{2}{\sqrt n}\right)(n+1)\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{1}{n^2+5}\)</p>
+</li>
+<li>
+<p>\(u_n=-\dfrac{6}{\sqrt n+1}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{3}{3-4n^2}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{7}{n^2+2n+3}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+<p>Dans chacun des cas, déterminer la limite de la suite \((u_n)\).</p>
+<ol>
+<li>
+<p>\(u_n=\dfrac{n^2}{-3+\dfrac{1}{\sqrt n}}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{\dfrac5n+9}{-3+\dfrac{2}{n^2}}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> <span>Indéterminations</span></h3>
+<p>Déterminer la limite de \((u_n)\), définie pour tout entier naturel \(n\) non nul,
+en levant éventuellement une indétermination et en utilisant les règles sur les opérations portant sur les limites.</p>
+<ol type="a">
+<li>
+<p>\(u_n=n^2-2n\)</p>
+</li>
+<li>
+<p>\(u_n=-3n^2+6n+7\)</p>
+</li>
+<li>
+<p>* \(u_n=n^3-3n^2+2n-5\)</p>
+</li>
+<li>
+<p>* pour \(n&gt;2\), \(u_n=\dfrac{3n+5}{n^2-4}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{-2n^2+3n+1}{3n^2+5n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{5+n+n^2}{n}\)</p>
+</li>
+<li>
+<p>\(u_n=-n^2+\sqrt n\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{6\sqrt n-n}{\sqrt n+n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n^2}{\sqrt n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{\sqrt n}{n^3}\)</p>
+</li>
+<li>
+<p>* \(u_n=5n^3-3n^2+2\sqrt n\)</p>
+</li>
+<li>
+<p>* \(u_n=\dfrac{1}{\sqrt n}(-3n+5)\)</p>
+</li>
+<li>
+<p>* \(u_n=\dfrac{5n^3-3n^2+2\sqrt n}{n}\)</p>
+</li>
+</ol>
+<div class="aides"><details><summary>Indice 1</summary><p>Repère les expressions où les limites des termes ne permettent pas d’appliquer directement une règle. Pour le quotient contenant deux polynômes, relève leurs degrés.</p><details><summary>Indice 2</summary><p>Dans chaque polynôme du quotient, mets en facteur la même puissance de \(n\), choisie pour faire apparaître les termes dominants.</p><details><summary>Indice 3</summary><p>Après simplification, détermine quelles fractions tendent vers zéro et vérifie que le dénominateur restant a une limite non nulle.</p><details><summary>Indice 4</summary><p>Pour les expressions contenant \(\sqrt n\), rappelle-toi que \(n=(\sqrt n)^2\). Compare ainsi les ordres de grandeur avant de conclure.</p></details></details></details></details></div>
+</article>
+<article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+<p>Déterminer la limite des suites \((u_n)\) suivantes définies pour tout entier naturel \(n\) non nul.</p>
+<ol type="a">
+<li>
+<p>* \(u_n=\left(1-n^2\right)\left(1+\sqrt n\right)\)</p>
+</li>
+<li>
+<p>* \(u_n=\left(n^3-1\right)\left(\dfrac1n-1\right)\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+On considère les suites \((u_n)\) suivantes définies pour tout entier naturel \(n\) par :</p>
+<ol>
+<li>
+<p>\(u_n=-3n^2+8n+1\). Alors la suite \((u_n)\) converge vers 1.</p>
+</li>
+<li>
+<p>\(u_n=3n^3-2n^2+3\). Alors la suite \((u_n)\) a pour limite \(+\infty\).</p>
+</li>
+</ol>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Autres théorèmes sur les limites (th. 10 à th. 14)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+<p>On rappelle que \(\limn n^3=+\infty\) et \(\limn\sqrt n=+\infty\).
+Dans chacun des cas, déterminer la limite de la suite \((u_n)\) où, pour tout entier naturel \(n\) :</p>
+<ol type="a">
+<li>
+<p>\(u_n\geqslant\sqrt n\)</p>
+</li>
+<li>
+<p>\(u_n&lt;-n^3\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+<p>Soit \((u_n)\) la suite définie pour tout entier naturel \(n\) par \(u_n=4n^2+(-1)^n\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Que vaut \((-1)^n\) suivant les valeurs de \(n\) ?</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Examine séparément le cas où \(n\) est pair et celui où il est impair.</p></details></div>
+</li>
+<li>
+<p>Démontrer que pour tout entier naturel \(n\), \(u_n\geqslant4n^2-1\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Des deux valeurs possibles de \((-1)^n\), retiens celle qui fournit une minoration valable pour tous les rangs.</p></details></div>
+</li>
+</ol>
+</li>
+<li>
+<p>En déduire la limite de la suite \((u_n)\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Quelle est la limite de \(4n^2-1\) ? Utilise dans le bon sens le théorème qui compare cette suite à \((u_n)\).</p></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+<p>Soit \((v_n)\) la suite définie pour tout entier naturel \(n\) par \(v_n=-3n-(-1)^n\).</p>
+<ol>
+<li>
+<p>Démontrer que pour tout entier naturel \(n\), \(v_n\leqslant-3n+1\).</p>
+</li>
+<li>
+<p>En déduire la limite de la suite \((v_n)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+<p>Déterminer la limite des suites suivantes définies pour tout entier naturel \(n\) en justifiant :</p>
+<ol>
+<li>
+<p>\(u_n=3^n\)</p>
+</li>
+<li>
+<p>\(v_n=0{,}99^n\)</p>
+</li>
+<li>
+<p>\(w_n=(-0{,}1)^n\)</p>
+</li>
+<li>
+<p>\(z_n=\e^n\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> <span>Python</span></h3>
+<p>Soit \(q\) un réel et \((u_n)\) la suite définie par \(u_n=q^n\) pour tout entier naturel \(n\) non nul.
+Compléter la fonction Python ci-dessous pour qu&#x27;elle retourne un message indiquant si \((u_n)\) est convergente ou divergente.
+<pre><code>def conv(q):
+    if -1&lt;q&lt;=1:
+        return (&quot;...&quot;)
+    else :
+        return (&quot;...&quot;)</code></pre></p>
+</article>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+<p>Déterminer la limite, si elle existe, de chaque suite \((u_n)\) définie par :</p>
+<ol type="a">
+<li>
+<p>\(u_n=-25\left(\dfrac56\right)^n\)</p>
+</li>
+<li>
+<p>\(u_n=-7\left(\sqrt3\right)^n\)</p>
+</li>
+<li>
+<p>\(u_n=-2\left(\dfrac{10}{7}\right)^n\)</p>
+</li>
+<li>
+<p>\(u_n=(-\pi)^n\)</p>
+</li>
+<li>
+<p>\(u_n=3^{n+1}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+<p>On considère la suite \((u_n)\) définie, pour tout entier naturel \(n\), par \(u_n=\dfrac{6^n}{7^n}\).
+En écrivant \(u_n\) sous la forme \(q^n\), avec \(q\) un réel à déterminer, étudier la convergence de la suite.</p>
+</article>
+<article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> <span>Logique</span></h3>
+<p>On considère la proposition :
+«  Si \(0&lt;q&lt;1\), alors la suite de terme général \(\left(q^n\right)\) a pour limite 0.  »</p>
+<ol>
+<li>
+<p>Cette proposition est-elle vraie ?</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Énoncer sa contraposée et sa réciproque.</p>
+</li>
+<li>
+<p>Dire si elles sont vraies ou fausses, en justifiant.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> <span>Comparaison</span></h3>
+<p>Déterminer la limite de la suite \((u_n)\) définie pour tout entier naturel \(n\) non nul,
+en utilisant les théorèmes de comparaison.</p>
+<ol>
+<li>
+<p>\(u_n=n-\sin n\)</p>
+</li>
+<li>
+<p>\(u_n=-n^2+\cos n\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n}{2+\cos n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n-\sin n}{n^2+1}\)</p>
+</li>
+</ol>
+<div class="aides"><details><summary>Indice 1</summary><p>Commence par encadrer \(\sin n\) et \(\cos n\), indépendamment de \(n\).</p><details><summary>Indice 2</summary><p>Pour une limite infinie, cherche une borne qui diverge dans le même sens. Pour le quotient avec un cosinus au dénominateur, vérifie que celui-ci reste positif avant d’inverser les bornes.</p><details><summary>Indice 3</summary><p>Dans le dernier quotient, encadre le numérateur par deux expressions simples, puis regarde si les deux quotients obtenus ont la même limite.</p></details></details></details></div>
+</article>
+<article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> <span>QCM</span></h3>
+<p>Choisir la ou les bonnes réponses. Soit \((u_n)\) une suite.</p>
+<ol>
+<li>
+<p>Si \(u_n\leqslant\dfrac{1}{n^2}\) pour tout entier naturel \(n\) non nul, alors :</p>
+<ol type="a">
+<li>
+<p>la suite \((u_n)\) converge vers 0.</p>
+</li>
+<li>
+<p>il existe un rang à partir duquel tous les termes sont positifs.</p>
+</li>
+<li>
+<p>on ne peut pas déterminer si la suite est convergente ou divergente.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Si pour tout entier naturel \(n\), \(u_n\leqslant2-3n\), alors :</p>
+<ol type="a">
+<li>
+<p>\(\limn u_n=-\infty\).</p>
+</li>
+<li>
+<p>la suite \((u_n)\) converge.</p>
+</li>
+<li>
+<p>il existe un rang à partir duquel tous les termes de la suite sont négatifs.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+<p>Déterminer la limite éventuelle de \((u_n)\) définie pour tout entier naturel \(n\)
+en utilisant la limite d&#x27;une suite géométrique.</p>
+<ol>
+<li>
+<p>\(u_n=\dfrac{2^n-3^n}{5^n+4^n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{2^n-3^n}{3^n-1}\)</p>
+</li>
+<li>
+<p>* \(u_n=\dfrac{5^n+(-3)^n}{2^n+3(-1)^n}\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> <span>Logique</span></h3>
+<p>Montrer que la suite \((u_n)\) définie pour tout entier naturel \(n\) par \(u_n=\dfrac{(-2)^n}{7}\) n&#x27;admet pas de limite.</p>
+<p><em>Piste : raisonner par l&#x27;absurde.</em></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Suites bornées, suites monotones (déf. 15 à prop. 18)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> <span>Vrai ou faux</span></h3>
+<p>Indiquer si les affirmations sont vraies ou fausses, puis justifier.</p>
+<ol>
+<li>
+<p>Si une suite est majorée par 6, alors tous les termes sont supérieurs ou égaux à 6.</p>
+</li>
+<li>
+<p>Si une suite est minorée par 2 alors elle est minorée par 1.</p>
+</li>
+<li>
+<p>Si pour tout \(n\in\N\), \(u_n&lt;4\) et si \((u_n)\) est croissante, alors \((u_n)\) converge.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+<p>Soit \((u_n)\) la suite définie pour tout entier naturel \(n\) par \(u_n=3n+1\).
+Justifier que \((u_n)\) est minorée.</p>
+</article>
+<article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+<p>On considère la suite de terme général \(u_n=1+\dfrac1n\).
+La suite \((u_n)\) est-elle majorée par 1 ? Par 2 ?</p>
+</article>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+<p>Démontrer que chacune des suites \((u_n)\) ci-dessous est bornée.</p>
+<ol>
+<li>
+<p>\(u_n=7+\sin n\)</p>
+</li>
+<li>
+<p>\(u_n=5\cos n\)</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span></h3>
+<p>Soit la suite \((u_n)\) définie pour tout entier naturel \(n\) par \(u_n=\dfrac{3n-1}{n+3}\).</p>
+<ol>
+<li>
+<p>La représentation graphique des premiers termes de la suite \((u_n)\) est donnée ci-dessous.</p>
+<figure><img src="figures-exercices/figure-02.svg" alt="Figure du document source"></figure>
+<p>Émettre une conjecture sur un majorant possible de cette suite.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Cherche sur le graphique une droite horizontale qui semble rester au-dessus des points.</p></details></div>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Montrer que, pour tout entier naturel \(n\), \[u_n-3=-\frac{10}{n+3}.\]</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Écris \(3\) avec le même dénominateur que \(u_n\), puis réduis la différence.</p></details></div>
+</li>
+<li>
+<p>En déduire le signe de \(u_n-3\). Conclure.</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Le dénominateur est positif à tous les rangs. Traduis le signe de la différence en une comparaison avec la droite conjecturée.</p></details></div>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> <span>Calculatrice</span></h3>
+<p>Soit \((u_n)\) la suite définie pour tout entier naturel \(n\) par \(u_n=n^2-6n+4\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>À l&#x27;aide d&#x27;une calculatrice, calculer les 10 premiers termes de la suite \((u_n)\).</p>
+</li>
+<li>
+<p>\(-1\) peut-il être un minorant de \((u_n)\) ?</p>
+</li>
+<li>
+<p>20 peut-il être un majorant de \((u_n)\) ?</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Montrer que pour tout entier naturel \(n\), \(u_n+5=(n-3)^2\).</p>
+</li>
+<li>
+<p>En déduire un minorant de \((u_n)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span></h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=0\) et, pour tout entier naturel \(n\), \(u_{n+1}=\sqrt{u_n+6}\).</p>
+<ol>
+<li>
+<p>Montrer par récurrence que pour tout entier naturel \(n\), \(u_n\leqslant3\).</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Vérifie la propriété au rang zéro, puis suppose que \(u_n\leqslant3\).</p><details><summary>Indice 2</summary><p>Ajoute \(6\) aux deux membres et utilise la croissance de la racine carrée.</p><details><summary>Indice 3</summary><p>Compare \(\sqrt{3+6}\) à \(3\), puis formule l’hérédité.</p></details></details></details></div>
+</li>
+<li>
+<p>On admet que la suite \((u_n)\) est croissante. Est-ce que la suite \((u_n)\) est convergente ?</p>
+<div class="aides"><details><summary>Indice 1</summary><p>Associe la croissance admise et la majoration démontrée. Quel théorème du cours utilise ces deux hypothèses ?</p></details></div>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span></h3>
+<p>Soit \((u_n)\) la suite définie pour tout entier naturel \(n\) par \(u_n=n^2-2n+3\).
+Démontrer que \((u_n)\) est minorée par 2.</p>
+</article>
+<article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span></h3>
+<p>Soit la suite \((u_n)\) définie par \(u_0=-2\) et, pour tout entier naturel \(n\), \(u_{n+1}=\dfrac12u_n+1\).</p>
+<ol>
+<li>
+<p>Démontrer par récurrence que cette suite est majorée par 2.</p>
+</li>
+<li>
+<p>En déduire que la suite \((u_n)\) est croissante.</p>
+</li>
+<li>
+<p>Conclure quant à la convergence de la suite \((u_n)\).</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> <span>Calculatrice</span></h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=\np{2020}\) et, pour tout entier naturel \(n\), \(u_{n+1}=\sqrt{u_n}\).</p>
+<ol>
+<li>
+<p>Démontrer par récurrence que cette suite est minorée par 1.</p>
+</li>
+<li>
+<p>Démontrer que la suite \((u_n)\) est décroissante.</p>
+</li>
+<li>
+<p>Conclure quant à la convergence de la suite \((u_n)\).</p>
+</li>
+<li>
+<p>Conjecturer avec une calculatrice la limite de la suite \((u_n)\).</p>
+</li>
+</ol>
+<p><em>Piste : utiliser le fait que la fonction racine carrée est croissante sur l&#x27;intervalle \(\left[0\pv+\infty\right[\).</em></p>
+</article>
+<article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> <span>Question ouverte</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=2\) et, pour tout entier naturel \(n\), \(u_{n+1}=u_n+\sqrt n\).
+Déterminer la limite de la suite \((u_n)\).</p>
+</article>
+<article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span></h3>
+<ol>
+<li>
+<p>Montrer que la suite \((u_n)\) définie pour tout entier naturel \(n\) par \(u_n=2n^2+4n-3\) est minorée par \(-5\).</p>
+</li>
+<li>
+<p>Montrer que la suite \((v_n)\) définie par \(v_0=0\) et, pour tout entier naturel \(n\),
+  \(v_{n+1}=\sqrt{\dfrac12v_n^2+8}\), est majorée par 8.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span></h3>
+<p>Soit \((u_n)\) la suite définie par \(u_0=5\) et, pour tout entier naturel \(n\), \(u_{n+1}=-2u_n+3\).
+On pose \(v_n=u_n-1\).</p>
+<ol>
+<li>
+<p>Montrer que la suite \((v_n)\) est géométrique.</p>
+</li>
+<li>
+<p>Déterminer le terme général de \((u_n)\).</p>
+</li>
+<li>
+<p>La suite \((u_n)\) converge-t-elle ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> <span>Vers le bac</span></h3>
+<p>Stream est une plateforme informatique qui propose deux types de jeux vidéo :
+un jeu de type A et un jeu de type B.
+Dès que le joueur achève une partie, Stream lui propose une nouvelle partie selon le modèle suivant :</p>
+<ul>
+<li>
+<p>s&#x27;il vient de terminer une partie de type A, elle lui propose une nouvelle partie de type A
+  avec une probabilité de 0,8 ;</p>
+</li>
+<li>
+<p>s&#x27;il vient de terminer une partie de type B, elle lui propose une nouvelle partie de type B
+  avec une probabilité de 0,7.</p>
+</li>
+</ul>
+<p>Pour tout entier naturel \(n\) supérieur ou égal à 1, on note \(A_n\) et \(B_n\) les événements
+«  la \(n\)-ième partie est de type A  » et «  la \(n\)-ième partie est de type B  ».
+On appelle \(a_n\) la probabilité de l&#x27;événement \(A_n\) et \(b_n\) la probabilité de l&#x27;événement \(B_n\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Recopier et compléter l&#x27;arbre pondéré ci-dessous.</p>
+<figure><img src="figures-exercices/figure-03.svg" alt="Figure du document source"></figure>
+</li>
+<li>
+<p>Montrer que pour tout entier naturel \(n\) supérieur ou égal à 1, \(a_{n+1}=0{,}5a_n+0{,}3\).</p>
+</li>
+</ol>
+</li>
+</ol>
+<p>On note \(a\) la probabilité que le joueur choisisse une partie de type A lors de la première partie,
+  où \(a\) est un réel appartenant à l&#x27;intervalle \([0\pv1]\).
+  La suite \((a_n)\) est donc définie par \(a_1=a\) et, pour tout entier naturel \(n\) supérieur ou égal à 1,
+\(a_{n+1}=0{,}5a_n+0{,}3\).</p>
+<ol>
+<li value="2">
+<p>Montrer que la suite \((u_n)\) définie pour tout entier naturel \(n\) supérieur ou égal à 1
+  par \(u_n=a_n-0{,}6\) est géométrique.</p>
+</li>
+<li value="3">
+<p>En déduire que pour tout entier naturel \(n\) supérieur ou égal à 1 :
+  \(a_n=(a-0{,}6)\,0{,}5^{n-1}+0{,}6\).</p>
+</li>
+<li value="4">
+<p>Déterminer la limite de la suite \((a_n)\). Cette limite dépend-elle de la valeur de \(a\) ?</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-2 autonomie" aria-labelledby="partie-2"><h2 id="partie-2"><span>2</span> Autonomie</h2>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Limite finie ou infinie d&#x27;une suite (déf. 1 à prop. 6)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> <span>Avec la définition</span></h3>
+<p>On considère la suite \((u_n)\) définie pour tout \(n\in\N\) par \(u_n=4-3n\).</p>
+<ol>
+<li>
+<p>Calculer \(u_{30}\), \(u_{70}\) et \(u_{1000}\). Quelle semble être la limite de la suite \((u_n)\) ?</p>
+</li>
+<li>
+<p>Soit \(A\) un réel. Résoudre l&#x27;inéquation \(u_n\leqslant A\), d&#x27;inconnue \(n\in\N\).</p>
+</li>
+<li>
+<p>Que peut-on en conclure sur la limite de la suite \((u_n)\) ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> <span>Avec la définition</span></h3>
+<p>On considère la suite \((u_n)\) définie pour tout \(n\in\N\) par \(u_n=\dfrac{3n+6}{n+1}\).</p>
+<ol>
+<li>
+<p>Donner des valeurs approchées au centième de \(u_{10}\), \(u_{100}\) et \(u_{1000}\).</p>
+</li>
+<li>
+<p>La suite \((u_n)\) semble-t-elle convergente ? Quelle serait sa limite ?</p>
+</li>
+<li>
+<p>Montrer que pour tout \(n\in\N\), \(u_n-3=\dfrac{3}{n+1}\). Quel est le signe de cette quantité ?</p>
+</li>
+<li>
+<p>Soit \(a&gt;0\). Résoudre l&#x27;inéquation \(|u_n-3|&lt;a\), d&#x27;inconnue \(n\in\N\). Conclure.</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> <span>Premiers ou pas</span></h3>
+<p>Pour tout \(n\in\N\), on pose \(u_n=1\) si \(n\) est un nombre premier et \(u_n=n^2\) sinon.
+A-t-on \(\limn u_n=+\infty\) ?</p>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> <span>Python</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=12\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac{u_n}{2}+2\).</p>
+<ol>
+<li>
+<p>Écrire une fonction Python <code>terme(n)</code> qui renvoie \(u_n\).</p>
+</li>
+<li>
+<p>Quelle semble être la limite de la suite \((u_n)\) ?</p>
+</li>
+<li>
+<p>Cette limite change-t-elle si \(u_0=3\) ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Opérations sur les limites (prop. 7 à 9)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> <span>Limites</span></h3>
+<p>Dans chacun des cas suivants, déterminer la limite, si elle existe, de la suite \((u_n)\) définie
+pour tout entier naturel \(n\) non nul.</p>
+<ol type="a">
+<li>
+<p>\(u_n=n^2+\sqrt n\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac1n-n^3\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac1n+\dfrac1{n^2}+n\)</p>
+</li>
+<li>
+<p>\(u_n=-6n^2+1+\dfrac1n\)</p>
+</li>
+<li>
+<p>\(u_n=(2n+1)\big(\frac1n+2\big)\)</p>
+</li>
+<li>
+<p>\(u_n=\big(3+\frac2n\big)\big(\frac5{n^2}-2\big)\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{\sqrt n-n}{2\sqrt n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{6+\frac3{n^2}}{\frac5n-1}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{-1+\frac3n}{\frac1{n^2}}\)</p>
+</li>
+<li>
+<p>\(u_n=n^2-n\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{3+\sqrt n}{1+\frac2n}\)</p>
+</li>
+<li>
+<p>\(u_n=(3n+1)\big(\frac1n-2\big)\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> <span>Formes indéterminées</span></h3>
+<ol>
+<li>
+<p>Donner deux suites \((u_n)\) et \((v_n)\) telles que
+  \[\limn u_n=+\infty,\quad\limn v_n=0\quad\text{et}\quad\limn u_nv_n=0.\]</p>
+</li>
+<li>
+<p>Donner deux suites \((u_n)\) et \((v_n)\) telles que
+  \[\limn u_n=+\infty\quad\text{et}\quad\limn v_n=-\infty,\]
+  mais \(\limn (u_n+v_n)=3\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> <span>Logique</span></h3>
+<p>Soit \((u_n)\) une suite convergente et \((v_n)\) une suite divergente. En raisonnant par l&#x27;absurde,
+montrer que la suite \((u_n+v_n)\) est divergente.</p>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> <span>Terme dominant</span></h3>
+<p>En factorisant par le terme dominant, déterminer la limite de la suite \((u_n)\) dans chacun des cas suivants (pour \(n&gt;0\)).</p>
+<ol type="a">
+<li>
+<p>\(u_n=\dfrac{3n^3+2n-5}{2-4n^3}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n^2+1}{n+3}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{1-2n^3}{n^2-3n^3}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{1-6n^4}{5n^6+2n^2+1}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{(n-1)(n^2+1)}{2-3n^2}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n^2-\frac1{n^4}}{n^3+3}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> <span>Limites</span></h3>
+<p>Déterminer les limites suivantes.</p>
+<ol type="a">
+<li>
+<p>\(\limn\left(4n^3+2n^2+5+\dfrac1{n^2}\right)\)</p>
+</li>
+<li>
+<p>\(\limn\left(-5n^3+2n^2+4n-\dfrac5n\right)\)</p>
+</li>
+<li>
+<p>\(\limn\dfrac{n^4+n^3+2n-\frac4n}{-n^3-5n+\frac6{n^4}}\)</p>
+</li>
+<li>
+<p>\(\limn\dfrac{n^7+2n^5-4n^3+2}{3n^7+4n^3-5n^2+\frac2{n^3}}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> <span>Suite auxiliaire</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=1\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac{9}{6-u_n}\).</p>
+<ol>
+<li>
+<p>Calculer \(u_1\) et \(u_2\).</p>
+</li>
+<li>
+<p>Montrer par récurrence que pour tout entier naturel \(n\), \(0&lt;u_n&lt;3\).</p>
+</li>
+<li>
+<p>Pour tout entier naturel \(n\), on pose \(a_n=\dfrac{1}{3-u_n}\).</p>
+<ol type="a">
+<li>
+<p>Justifier que pour tout entier naturel \(n\), \(u_n=\dfrac{3a_n-1}{a_n}\).</p>
+</li>
+<li>
+<p>Montrer que pour tout entier naturel \(n\), \(a_{n+1}=a_n+\dfrac13\). Pour cela, on exprimera
+    \(a_{n+1}\) en fonction de \(u_{n+1}\), puis en fonction de \(u_n\), puis en fonction de \(a_n\).</p>
+</li>
+<li>
+<p>En déduire que la suite \((a_n)\) est arithmétique. Préciser sa raison et son premier terme.</p>
+</li>
+<li>
+<p>Exprimer \(a_n\), puis \(u_n\), en fonction de \(n\).</p>
+</li>
+<li>
+<p>Quelle est la limite de la suite \((u_n)\) ?</p>
+</li>
+</ol>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Autres théorèmes sur les limites (th. 10 à th. 14)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> <span>Comparaison</span></h3>
+<ol>
+<li>
+<p>Pour tout \(n\in\N\), on pose \(u_n=\big((-1)^n-4\big)n^2\). Montrer que \(u_n\leqslant -3n^2\),
+  puis en déduire la limite de la suite \((u_n)\).</p>
+</li>
+<li>
+<p>Pour tout \(n\in\N\), on pose \(v_n=\sqrt{n^2+1}\). Montrer que \(v_n\geqslant n\),
+  puis en déduire la limite de la suite \((v_n)\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> <span>Comparaison</span></h3>
+<p>À l&#x27;aide d&#x27;une majoration ou d&#x27;une minoration par une autre suite, déterminer la limite de la suite
+\((u_n)\) dans chacun des cas suivants.</p>
+<ol type="a">
+<li>
+<p>\(u_n=n+3\times(-1)^n\)</p>
+</li>
+<li>
+<p>\(u_n=n(\sin n-3)\)</p>
+</li>
+<li>
+<p>\(u_n=n+\dfrac{\cos n}{n}\) (pour \(n&gt;0\))</p>
+</li>
+<li>
+<p>\(u_n=\sin(3n^2+1)-n^3\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> <span>Gendarmes</span></h3>
+<p>À l&#x27;aide d&#x27;un encadrement par deux suites convergentes, déterminer la limite de la suite \((u_n)\)
+définie pour tout entier \(n&gt;0\) dans chacun des cas suivants.</p>
+<ol type="a">
+<li>
+<p>\(u_n=\dfrac{3+\sin n}{n^3}\)</p>
+</li>
+<li>
+<p>\(u_n=2+\dfrac{(-1)^n}{\sqrt n}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> <span>Encadrer</span></h3>
+<p>À l&#x27;aide d&#x27;un encadrement, d&#x27;une majoration ou d&#x27;une minoration, déterminer la limite de la suite
+\((u_n)\) définie pour tout entier \(n&gt;0\) dans chacun des cas suivants.</p>
+<ol type="a">
+<li>
+<p>\(u_n=\dfrac{2+\cos(2n)+4\sin n}{n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{18n^3}{2\sin n+3\cos(2n)-9}\)</p>
+</li>
+<li>
+<p>\(u_n=n^2-2\cos n+3\sin(5n+1)\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n^2+2\cos n-5\sin n}{3n^2}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span></h3>
+<p>Pour tout entier \(n&gt;0\), on pose
+\[u_n=\dfrac{6n+2\times(-1)^n}{3n+4\times(-1)^{n+1}}.\]
+Déterminer, si elle existe, \(\limn u_n\).</p>
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> <span>Quantité conjuguée</span></h3>
+<p>Pour tous réels \(a\) et \(b\) positifs,
+\[\big(\sqrt a-\sqrt b\big)\big(\sqrt a+\sqrt b\big)=a-b.\]
+En utilisant cette égalité, déterminer la limite de la suite \((u_n)\) dans chacun des cas suivants
+(pour \(n\geqslant3\)).</p>
+<ol type="a">
+<li>
+<p>\(u_n=\sqrt{n-3}-\sqrt{n+8}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{1}{\sqrt{n+1}-\sqrt{n+2}}\)</p>
+</li>
+<li>
+<p>\(u_n=\sqrt{4n+3}-\sqrt{4n+2}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> <span>Vers le bac</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=1\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac34u_n+\dfrac14n+1\).</p>
+<ol>
+<li>
+<p>Calculer, en détaillant les calculs, \(u_1\) et \(u_2\) sous forme de fraction irréductible.</p>
+</li>
+<li>
+<p>Démontrer par récurrence que, pour tout entier naturel \(n\), \(n\leqslant u_n\leqslant n+1\).</p>
+</li>
+<li>
+<p>En déduire le sens de variation de la suite \((u_n)\) ainsi que sa limite.</p>
+</li>
+<li>
+<p>Montrer que \(\limn\dfrac{u_n}{n}=1\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> <span>Suites géométriques</span></h3>
+<p>Dans chacun des cas suivants, exprimer \(u_n\) en fonction de \(n\), puis déterminer, si elle existe,
+la limite de la suite \((u_n)\).</p>
+<ol>
+<li>
+<p>\((u_n)\) est la suite géométrique de raison \(1{,}01\) et de premier terme \(u_0=10^{-54}\).</p>
+</li>
+<li>
+<p>\((u_n)\) est la suite géométrique de raison \(-\sqrt2\) et de premier terme \(u_0=42\).</p>
+</li>
+<li>
+<p>\((u_n)\) est la suite géométrique de raison \(\pi-3\) et de premier terme \(u_0=-1235\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> <span>Puissances</span></h3>
+<p>Déterminer, si elle existe, la limite de la suite \((u_n)\) dans chacun des cas suivants.</p>
+<ol type="a">
+<li>
+<p>\(u_n=2\times\left(-\dfrac12\right)^n\)</p>
+</li>
+<li>
+<p>\(u_n=-2\times4^n\)</p>
+</li>
+<li>
+<p>\(u_n=3+40\times\left(-\dfrac{62}{63}\right)^n\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{3^n}{4^n}\)</p>
+</li>
+<li>
+<p>\(u_n=2^n\times6^{-n}\)</p>
+</li>
+<li>
+<p>\(u_n=3^n-2^n\)</p>
+</li>
+<li>
+<p>\(u_n=2^n+4^n+\dfrac1{2^n}\)</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{1-2^n}{1-\frac1{3^n}}\)\ \ (\(n&gt;0\))</p>
+</li>
+<li>
+<p>\(u_n=\dfrac{n^n}{18^n}\)\ \ (\(n&gt;0\))</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> <span>Sommes géométriques</span></h3>
+<p>On rappelle que pour tout réel \(q\neq1\) et tout entier naturel \(n\),
+\(1+q+q^2+\cdots+q^n=\dfrac{1-q^{n+1}}{1-q}\). Déterminer la limite de la suite \((u_n)\) dans chacun
+des cas suivants.</p>
+<ol>
+<li>
+<p>\(u_n=1+\dfrac12+\dfrac14+\cdots+\dfrac1{2^n}\)</p>
+</li>
+<li>
+<p>\(u_n=1+\dfrac13+\dfrac19+\cdots+\dfrac1{3^n}\)</p>
+</li>
+<li>
+<p>\(u_n=8+2+\dfrac12+\dfrac18+\cdots+\dfrac8{4^n}\)</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span></h3>
+<p>Soit \(a\) et \(b\) deux réels strictement supérieurs à \(1\). Déterminer la limite de la suite \((u_n)\)
+définie pour tout entier naturel \(n\) par \(u_n=a^n-b^n\). On distinguera les cas \(a&lt;b\), \(a=b\) et \(a&gt;b\).</p>
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p>
+</article>
+<aside class="cours-a-lire renvoi"><strong>Cours à lire</strong><p>Suites bornées, suites monotones (déf. 15 à prop. 18)</p><div class="renvoi-liens"><a href="Chapitre%204%20-%20Suites%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4 <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span></h3>
+<p>On considère la suite \((w_n)\) définie par \(w_0=1\) et, pour tout entier naturel \(n\),
+\(w_{n+1}=\dfrac13w_n+1\).</p>
+<ol>
+<li>
+<p>Montrer que pour tout entier naturel \(n\), \(w_n\leqslant\dfrac32\).</p>
+</li>
+<li>
+<p>Montrer que la suite \((w_n)\) est croissante.</p>
+</li>
+<li>
+<p>En déduire que la suite \((w_n)\) est convergente et déterminer sa limite.</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=14\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\sqrt{u_n+2}\).</p>
+<ol>
+<li>
+<p>Calculer \(u_1\).</p>
+</li>
+<li>
+<p>Montrer que la suite \((u_n)\) est décroissante et que pour tout entier naturel \(n\), \(u_n\geqslant2\).</p>
+</li>
+<li>
+<p>En déduire que la suite \((u_n)\) est convergente.</p>
+</li>
+<li>
+<p>On admet que sa limite \(\ell\) vérifie \(\sqrt{\ell+2}=\ell\). Déterminer \(\ell\).</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> <span>Vrai ou faux</span></h3>
+<p>Soit \((u_n)\) une suite telle que, pour tout entier naturel \(n\) non nul, \(u_n\leqslant u_{n+1}\leqslant\dfrac1n\).
+La suite \((u_n)\) est-elle convergente ?</p>
+<p class="navigation-correction"><a href="#correction-65">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> <span>Arithmético-géométrique</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=20\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=-\dfrac23u_n+6\). Pour tout entier naturel \(n\), on pose \(v_n=u_n-3{,}6\).</p>
+<ol>
+<li>
+<p>Exprimer \(v_{n+1}\) en fonction de \(v_n\).</p>
+</li>
+<li>
+<p>Quelle est la nature de la suite \((v_n)\) ? Préciser sa raison et son premier terme.</p>
+</li>
+<li>
+<p>Exprimer \(v_n\), puis \(u_n\), en fonction de \(n\).</p>
+</li>
+<li>
+<p>En déduire que la suite \((u_n)\) est convergente et déterminer sa limite.</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-66">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> <span>La réserve marine</span></h3>
+<p>Le directeur d&#x27;une réserve marine a recensé 3 000 cétacés dans cette réserve au 1<sup>er</sup> juin 2017.
+La zone ne restera classée en réserve marine que si le nombre de cétacés reste supérieur ou égal à
+2 000. Une étude lui permet d&#x27;élaborer un modèle selon lequel, chaque année :</p>
+<ul>
+<li>
+<p>entre le 1<sup>er</sup> juin et le 31 octobre, 80 cétacés arrivent dans la réserve ;</p>
+</li>
+<li>
+<p>entre le 1<sup>er</sup> novembre et le 31 mai, l&#x27;effectif baisse de 5 % par rapport à celui du 31 octobre.</p>
+</li>
+</ul>
+<p>On note \(u_n\) le nombre de cétacés au 1<sup>er</sup> juin de l&#x27;année \(2017+n\). Ainsi \(u_0=\np{3000}\).</p>
+<ol>
+<li>
+<p>Justifier que \(u_1=\np{2926}\) et que, pour tout entier naturel \(n\), \(u_{n+1}=0{,}95u_n+76\).</p>
+</li>
+<li>
+<ol type="a">
+<li>
+<p>Démontrer par récurrence que, pour tout entier naturel \(n\), \(u_n\geqslant\np{1520}\).</p>
+</li>
+<li>
+<p>Montrer que, pour tout entier naturel \(n\), \(u_{n+1}-u_n=-0{,}05(u_n-\np{1520})\).
+    En déduire que la suite \((u_n)\) est décroissante.</p>
+</li>
+<li>
+<p>Justifier que la suite \((u_n)\) est convergente.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On pose, pour tout entier naturel \(n\), \(a_n=u_n-\np{1520}\).</p>
+<ol type="a">
+<li>
+<p>Démontrer que la suite \((a_n)\) est géométrique de raison \(0{,}95\) ; préciser son premier terme.</p>
+</li>
+<li>
+<p>En déduire que, pour tout entier naturel \(n\), \(u_n=\np{1480}\times0{,}95^n+\np{1520}\),
+    puis déterminer la limite de la suite \((u_n)\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Recopier et compléter la fonction Python suivante pour qu&#x27;elle renvoie l&#x27;année à partir de
+  laquelle le nombre de cétacés sera strictement inférieur à 2 000.
+<pre><code>def seuil():
+    U = 3000
+    N = 0
+    while ... :
+        N = ...
+        U = ...
+    return ...</code></pre></p>
+</li>
+<li>
+<p>La réserve perdra-t-elle son classement ? Si oui, en quelle année ?</p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-67">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> <span>Vers le bac</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=\dfrac12\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac{3u_n}{1+2u_n}\).</p>
+<ol>
+<li>
+<ol type="a">
+<li>
+<p>Calculer \(u_1\) et \(u_2\).</p>
+</li>
+<li>
+<p>Montrer par récurrence que, pour tout entier naturel \(n\), \(u_n&gt;0\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On admet que pour tout entier naturel \(n\), \(u_n&lt;1\).</p>
+<ol type="a">
+<li>
+<p>Montrer que la suite \((u_n)\) est croissante.</p>
+</li>
+<li>
+<p>Montrer que la suite \((u_n)\) converge.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Soit \((v_n)\) la suite définie pour tout entier naturel \(n\) par \(v_n=\dfrac{u_n}{1-u_n}\).</p>
+<ol type="a">
+<li>
+<p>Montrer que la suite \((v_n)\) est géométrique de raison \(3\).</p>
+</li>
+<li>
+<p>Exprimer \(v_n\) en fonction de \(n\).</p>
+</li>
+<li>
+<p>En déduire que, pour tout entier naturel \(n\), \(u_n=\dfrac{3^n}{3^n+1}\).</p>
+</li>
+<li>
+<p>Déterminer la limite de la suite \((u_n)\).</p>
+</li>
+</ol>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-68">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> <span>Vers le bac</span></h3>
+<p>On considère la suite \((u_n)\) définie par \(u_0=8\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac{6u_n+2}{u_n+5}\).</p>
+<ol>
+<li>
+<p>Calculer \(u_1\).</p>
+</li>
+<li>
+<p>Soit \(f\) la fonction définie sur \(\intfo{0}{+\infty}\) par \(f(x)=\dfrac{6x+2}{x+5}\).
+  Ainsi, pour tout entier naturel \(n\), \(u_{n+1}=f(u_n)\).</p>
+<ol type="a">
+<li>
+<p>Montrer que la fonction \(f\) est strictement croissante sur \(\intfo{0}{+\infty}\).</p>
+</li>
+<li>
+<p>En déduire que pour tout réel \(x&gt;2\), \(f(x)&gt;2\).</p>
+</li>
+<li>
+<p>Démontrer par récurrence que, pour tout entier naturel \(n\), \(u_n&gt;2\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On admet que, pour tout entier naturel \(n\), \(u_{n+1}-u_n=\dfrac{(2-u_n)(u_n+1)}{u_n+5}\).</p>
+<ol type="a">
+<li>
+<p>Démontrer que la suite \((u_n)\) est décroissante.</p>
+</li>
+<li>
+<p>En déduire que la suite \((u_n)\) est convergente.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On définit la suite \((v_n)\) pour tout entier naturel \(n\) par \(v_n=\dfrac{u_n-2}{u_n+1}\).</p>
+<ol type="a">
+<li>
+<p>Calculer \(v_0\).</p>
+</li>
+<li>
+<p>Montrer que \((v_n)\) est une suite géométrique de raison \(\dfrac47\).</p>
+</li>
+<li>
+<p>Déterminer la limite de \((v_n)\). En déduire la limite de \((u_n)\).</p>
+</li>
+</ol>
+</li>
+<li>
+<p>On considère la fonction Python <code>seuil</code> ci-dessous, où <code>A</code> est un réel
+  strictement supérieur à \(2\). Donner la valeur renvoyée par <code>seuil(2.001)</code>, puis
+  interpréter cette valeur dans le contexte de l&#x27;exercice.
+<pre><code>def seuil(A):
+    n = 0
+    u = 8
+    while u &gt; A:
+        u = (6*u + 2)/(u + 5)
+        n = n + 1
+    return n</code></pre></p>
+</li>
+</ol>
+<p class="navigation-correction"><a href="#correction-69">Voir la correction</a></p>
+</article>
+<article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> <span>La méthode de Héron</span></h3>
+<p>Soit \(a\) un réel strictement positif. On définit la suite \((u_n)\) par \(u_0&gt;\sqrt a\) et, pour tout
+entier naturel \(n\), \(u_{n+1}=\dfrac12\left(u_n+\dfrac{a}{u_n}\right)\).</p>
+<ol>
+<li>
+<p>On considère la fonction \(f\) définie sur \(\intfo{\sqrt a}{+\infty}\) par
+  \(f(x)=\dfrac12\left(x+\dfrac ax\right)\). Montrer que \(f\) est croissante sur \(\intfo{\sqrt a}{+\infty}\).</p>
+</li>
+<li>
+<p>Que vaut \(f\big(\sqrt a\big)\) ?</p>
+</li>
+<li>
+<p>Montrer par récurrence que, pour tout entier naturel \(n\), \(u_n\geqslant\sqrt a\).</p>
+</li>
+<li>
+<p>Montrer que la suite \((u_n)\) est décroissante. Que peut-on en déduire ?</p>
+</li>
+<li>
+<p>On admet que la limite \(\ell\) de la suite \((u_n)\) vérifie \(f(\ell)=\ell\). Quelle est cette limite ?</p>
+</li>
+</ol>
+<p>Cette méthode, qui permet d&#x27;approcher la racine carrée d&#x27;un réel strictement positif, est connue
+depuis l&#x27;Antiquité.</p>
+<p class="navigation-correction"><a href="#correction-70">Voir la correction</a></p>
+</article>
+</section>
+<section class="partie partie-3 plus-loin" aria-labelledby="partie-3"><h2 id="partie-3"><span>3</span> Pour aller plus loin  🚀</h2>
+<article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> <span>Un paradoxe  🚀</span></h3>
+<p>On dispose côte à côte le long d&#x27;une droite 1 carré de côté 1, \(2\) carrés de côté \(\dfrac12\),
+\(2^2\) carrés de côté \(\dfrac1{2^2}\), …, \(2^n\) carrés de côté \(\dfrac1{2^n}\).
+Ces carrés forment un alignement dont la longueur est notée \(\ell_n\).
+On note \(a_n\) l&#x27;aire de l&#x27;ensemble de ces carrés.</p>
+<figure><img src="figures-exercices/figure-04.svg" alt="Figure du document source"></figure>
+<ol>
+<li>
+<p>Calculer \(\ell_n\). En déduire la limite de \((\ell_n)\).</p>
+</li>
+<li>
+<p>Calculer \(a_n\). En déduire la limite de \((a_n)\).</p>
+</li>
+<li>
+<p>Quel est l&#x27;apparent paradoxe de la figure de cet exercice lorsque \(n\) tend vers \(+\infty\) ?</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> <span>Une forêt  🚀</span></h3>
+<p>Une certaine forêt comporte initialement 4 000 arbres.
+On décide que dorénavant, chaque année, on prélèvera par abattage 20 % des arbres qu&#x27;elle contient
+et qu&#x27;on y plantera 1 000 nouveaux arbres.
+On suppose que ce processus décrit entièrement les variations du nombre d&#x27;arbres dans la forêt.</p>
+<p>On note \(u_n\) le nombre d&#x27;arbres non abattus, présents dans la forêt en début d&#x27;année numéro \(n\),
+c&#x27;est-à-dire avant la campagne annuelle d&#x27;abattage et de plantation de cette année-là.
+On numérote les années à partir de \(n=0\). On a donc \(u_0=\np{4000}\).</p>
+<ol>
+<li>
+<p>Calculer \(u_1\), puis calculer \(u_{n+1}\) en fonction de \(u_n\).</p>
+</li>
+<li>
+<p>Représenter graphiquement \(u_0\), \(u_1\), …, \(u_4\) en utilisant la représentation graphique \(d\)
+  de la fonction \(x\mapsto\dfrac45x+\np{1000}\), que l&#x27;on tracera dans un repère convenable,
+  en choisissant sur les axes des unités appropriées pour que la figure soit bien lisible.</p>
+</li>
+<li>
+<p>Conjecturer, par un calcul, la limite de \((u_n)\) quand \(n\) tend vers \(+\infty\).</p>
+</li>
+<li>
+<p>On note \(\ell=\np{5000}\).</p>
+<ol type="a">
+<li>
+<p>Montrer que pour tout \(n\in\N\), \(\ell-u_{n+1}=\dfrac45\times\left(\ell-u_n\right)\).</p>
+</li>
+<li>
+<p>En déduire, en raisonnant par récurrence, que pour tout \(n\in\N\),
+    \[\ell-u_n=\left(\frac45\right)^{\!n}\times\np{1000}.\]</p>
+</li>
+<li>
+<p>Conclure.</p>
+</li>
+</ol>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> <span>Racines successives  🚀</span></h3>
+<p>Soit \(a\) un réel strictement positif.
+On définit la suite \((u_n)\) par \(u_0=a\) et, pour tout \(n\in\N\), \(u_{n+1}=\sqrt{u_n}\).</p>
+<ol>
+<li>
+<p>On suppose \(a&gt;1\). Montrer que \((u_n)\) est strictement décroissante et minorée,
+  puis qu&#x27;elle converge vers 1.</p>
+</li>
+<li>
+<p>On suppose \(a&lt;1\). Énoncer des propriétés analogues aux précédentes et les démontrer.</p>
+</li>
+</ol>
+<p><em>Piste : pour trouver la limite, on pourra remarquer que \(u_{n+1}^2=u_n\).</em></p>
+</article>
+<article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> <span>Suite homographique  🚀</span></h3>
+<p>Soit \((u_n)\) la suite définie par :
+\[u_0=\frac12\quad\text{et}\quad\forall n\in\N,\ u_{n+1}=\frac{2u_n+1}{u_n+2}.\]</p>
+<ol>
+<li>
+<p>Étudier les variations, puis la convergence de la suite \((u_n)\).</p>
+</li>
+<li>
+<p>Calculer \(u_n\) en fonction de \(n\). Pour ce faire, on pourra démontrer que la suite \((v_n)\)
+  définie pour tout entier naturel \(n\) par \(v_n=\dfrac{u_n-1}{u_n+1}\) est une suite géométrique.</p>
+</li>
+</ol>
+<p> <em>D&#x27;après bac C, Liban, juin 1979.</em></p>
+</article>
+<article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span> <span>Retour au chapitre 1  🚀</span></h3>
+<p>Soit \(f\) la fonction définie sur \(\R\setminus\left\{-\frac12\right\}\) par \(f(x)=\dfrac1{1+2x}\).
+On considère la suite \((u_n)\) définie par \(u_0=1\) et, pour tout \(n\in\N\), \(u_{n+1}=f(u_n)\).</p>
+<p>On a démontré dans la fiche du chapitre 1 que :
+\[\forall n\in\N,\quad \left|u_n-\frac12\right|\leqslant\left(\frac35\right)^{\!n}.\]
+Montrer que la suite \((u_n)\) est convergente et déterminer sa limite.</p>
+</article>
+<article class="exercice" id="exercice-76"><h3><span class="numero">Exercice 76</span> <span>Le nombre \(\e\)  🚀🚀</span></h3>
+<p>On considère les suites \((a_n)\) et \((b_n)\) définies pour tout entier \(n\geqslant1\) par :
+\[a_n=\left(1+\frac1n\right)^{\!n}\quad\text{et}\quad b_n=\left(1+\frac1n\right)^{\!n+1}.\]</p>
+<ol>
+<li>
+<p>De la minoration (1) admise, déduire la majoration (2) :
+  \begin{align*}
+    &amp;\forall x\in\R,\quad \e^x\geqslant1+x \tag{1}\\
+    &amp;\forall t&lt;1,\quad \e^t\leqslant\frac{1}{1-t} \tag{2}
+  \end{align*}</p>
+</li>
+<li>
+<p>Déduire des relations (1) et (2) que :
+  \[\forall n\in\N\setminus\{0\},\quad a_n\leqslant\e\leqslant b_n.\]
+  <em>On pourra utiliser la relation \(\left(\e^{\frac1\alpha}\right)^{\alpha}=\e\), pour certaines valeurs entières de \(\alpha\).</em></p>
+</li>
+<li>
+<p>Démontrer que :
+  \[\forall n\in\N\setminus\{0\},\quad b_n-a_n\leqslant\frac{\e}{n}.\]</p>
+</li>
+<li>
+<p>En déduire que les suites \((a_n)\) et \((b_n)\) sont convergentes et déterminer leur limite.</p>
+</li>
+</ol>
+</article>
+<article class="exercice" id="exercice-77"><h3><span class="numero">Exercice 77</span> <span>\(u_{n+1}=u_n^2+u_n\)  🚀🚀</span></h3>
+<p>Soit \((u_n)_{n\in\N}\) la suite réelle définie par son premier terme \(u_0\) et par la condition :
+pour tout \(n\) de \(\N\), \(u_{n+1}=u_n^2+u_n\).</p>
+<ol>
+<li>
+<p>Démontrer que la suite \((u_n)_{n\in\N}\) est croissante.</p>
+</li>
+<li>
+<p>Démontrer que si \((u_n)_{n\in\N}\) converge alors \(\limn u_n=0\).</p>
+</li>
+<li>
+<p>Démontrer que si \((u_n)_{n\in\N}\) converge alors, quel que soit \(n\in\N\), \(u_n\leqslant0\).</p>
+</li>
+<li>
+<p>Démontrer que si \(u_0^2+u_0&gt;0\) alors la suite \((u_n)_{n\in\N}\) diverge.</p>
+</li>
+<li>
+<p>Démontrer que si \(u_0^2+u_0&lt;0\) alors, pour tout \(n\in\N\), \(-1&lt;u_n&lt;0\).
+  Conclure sur la convergence de la suite \((u_n)_{n\in\N}\).</p>
+</li>
+</ol>
+</article>
+</section>
+<section class="partie partie-4 reponses" aria-labelledby="partie-4"><h2 id="partie-4"><span>4</span> Réponses de l&#x27;Autonomie</h2>
+<article class="exercice" id="correction-42"><h3><span class="numero">Exercice 42</span></h3>
+<p><strong>1.</strong> \(u_{30}=-86\), \(u_{70}=-206\), \(u_{1000}=\np{-2996}\) : la limite semble être
+\(-\infty\).  <strong>2.</strong> \(u_n\leqslant A\iff n\geqslant\dfrac{4-A}{3}\).
+<strong>3.</strong> Pour tout réel \(A\), tous les termes sont dans \(\intof{-\infty}{A}\) à partir d&#x27;un certain rang :
+\(\limn u_n=-\infty\).</p>
+<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-43"><h3><span class="numero">Exercice 43</span></h3>
+<p><strong>1.</strong> \(u_{10}\approx3{,}27\), \(u_{100}\approx3{,}03\), \(u_{1000}\approx3{,}00\).
+<strong>2.</strong> Elle semble converger vers \(3\).  <strong>3.</strong> \(u_n-3=\dfrac{3n+6-3(n+1)}{n+1}=\dfrac3{n+1}&gt;0\).
+<strong>4.</strong> \(|u_n-3|&lt;a\iff\dfrac3{n+1}&lt;a\iff n&gt;\dfrac3a-1\) : à partir d&#x27;un certain rang, tous les termes
+sont dans \(\intoo{3-a}{3+a}\), donc \(\limn u_n=3\).</p>
+<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-44"><h3><span class="numero">Exercice 44</span></h3>
+<p>Non : il existe une infinité de nombres premiers, donc une infinité de termes égaux à \(1\).
+Avec \(A=2\), aucun rang \(N\) ne convient : il y a toujours un \(n\geqslant N\) tel que \(u_n&lt;2\).</p>
+<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-45"><h3><span class="numero">Exercice 45</span></h3>
+<p><strong>1.</strong> Par exemple : <code>u = 12</code>, puis <code>for k in range(n): u = u/2 + 2</code>,
+puis <code>return u</code>.  <strong>2.</strong> La limite semble être \(4\).  <strong>3.</strong> Non, elle semble
+toujours être \(4\).</p>
+<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-46"><h3><span class="numero">Exercice 46</span></h3>
+<p><strong>a.</strong> \(+\infty\)  <strong>b.</strong> \(-\infty\)  <strong>c.</strong> \(+\infty\)
+<strong>d.</strong> \(-\infty\)  <strong>e.</strong> \(+\infty\)  <strong>f.</strong> \(-6\)
+<strong>g.</strong> \(u_n=\dfrac12-\dfrac{\sqrt n}2\), donc \(-\infty\)  <strong>h.</strong> \(-6\)
+<strong>i.</strong> \(u_n=\left(-1+\dfrac3n\right)n^2\), donc \(-\infty\)  <strong>j.</strong> \(u_n=n(n-1)\), donc \(+\infty\)
+<strong>k.</strong> \(+\infty\)  <strong>l.</strong> \(-\infty\).</p>
+<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-47"><h3><span class="numero">Exercice 47</span></h3>
+<p>Par exemple : <strong>1.</strong> \(u_n=n\) et \(v_n=\dfrac1{n^2}\) (\(u_nv_n=\dfrac1n\)).
+<strong>2.</strong> \(u_n=n+3\) et \(v_n=-n\).</p>
+<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-48"><h3><span class="numero">Exercice 48</span></h3>
+<p>Si \((u_n+v_n)\) convergeait, alors \(v_n=(u_n+v_n)-u_n\) serait la différence de deux suites
+convergentes, donc \((v_n)\) convergerait : c&#x27;est absurde.</p>
+<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-49"><h3><span class="numero">Exercice 49</span></h3>
+<p><strong>a.</strong> \(-\dfrac34\)  <strong>b.</strong> \(+\infty\)  <strong>c.</strong> \(\dfrac23\)
+<strong>d.</strong> \(0\)  <strong>e.</strong> \(-\infty\)  <strong>f.</strong> \(0\).</p>
+<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-50"><h3><span class="numero">Exercice 50</span></h3>
+<p><strong>a.</strong> \(+\infty\)  <strong>b.</strong> \(-\infty\)  <strong>c.</strong> \(-\infty\)
+<strong>d.</strong> \(\dfrac13\).</p>
+<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-51"><h3><span class="numero">Exercice 51</span></h3>
+<p><strong>1.</strong> \(u_1=\dfrac95\), \(u_2=\dfrac{15}7\).
+<strong>3. a)</strong> \(3-u_n=\dfrac1{a_n}\), donc \(u_n=3-\dfrac1{a_n}=\dfrac{3a_n-1}{a_n}\).
+<strong>b)</strong> \(a_{n+1}=\dfrac1{3-\frac9{6-u_n}}=\dfrac{6-u_n}{3(3-u_n)}=\dfrac13+\dfrac1{3-u_n}=\dfrac13+a_n\).
+<strong>c)</strong> Raison \(\dfrac13\), \(a_0=\dfrac12\).
+<strong>d)</strong> \(a_n=\dfrac12+\dfrac n3=\dfrac{2n+3}6\) et \(u_n=3-\dfrac6{2n+3}=\dfrac{6n+3}{2n+3}\).
+<strong>e)</strong> \(\limn u_n=3\).</p>
+<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-52"><h3><span class="numero">Exercice 52</span></h3>
+<p><strong>1.</strong> \((-1)^n\leqslant1\) donc \((-1)^n-4\leqslant-3\), et \(n^2\geqslant0\) ;
+par comparaison, \(\limn u_n=-\infty\).
+<strong>2.</strong> \(n^2+1\geqslant n^2\) et la fonction racine carrée est croissante, donc \(v_n\geqslant\sqrt{n^2}=n\) ;
+\(\limn v_n=+\infty\).</p>
+<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-53"><h3><span class="numero">Exercice 53</span></h3>
+<p><strong>a.</strong> \(u_n\geqslant n-3\) : \(+\infty\).  <strong>b.</strong> \(u_n\leqslant-2n\) : \(-\infty\).
+<strong>c.</strong> \(u_n\geqslant n-1\) : \(+\infty\).  <strong>d.</strong> \(u_n\leqslant1-n^3\) : \(-\infty\).</p>
+<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-54"><h3><span class="numero">Exercice 54</span></h3>
+<p><strong>a.</strong> \(\dfrac2{n^3}\leqslant u_n\leqslant\dfrac4{n^3}\) : \(0\).
+<strong>b.</strong> \(2-\dfrac1{\sqrt n}\leqslant u_n\leqslant2+\dfrac1{\sqrt n}\) : \(2\).</p>
+<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-55"><h3><span class="numero">Exercice 55</span></h3>
+<p><strong>a.</strong> \(-\dfrac3n\leqslant u_n\leqslant\dfrac7n\) : \(0\).
+<strong>b.</strong> Le dénominateur est compris entre \(-14\) et \(-4\), donc \(u_n\leqslant-\dfrac{18n^3}{14}=-\dfrac{9n^3}7\) :
+\(-\infty\).  <strong>c.</strong> \(u_n\geqslant n^2-5\) : \(+\infty\).
+<strong>d.</strong> \(\dfrac{n^2-7}{3n^2}\leqslant u_n\leqslant\dfrac{n^2+7}{3n^2}\) : \(\dfrac13\).</p>
+<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-56"><h3><span class="numero">Exercice 56</span></h3>
+<p>\(u_n=\dfrac{6+2\frac{(-1)^n}{n}}{3-4\frac{(-1)^n}{n}}\) et \(\limn\dfrac{(-1)^n}{n}=0\)
+(gendarmes), donc \(\limn u_n=2\).</p>
+<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-57"><h3><span class="numero">Exercice 57</span></h3>
+<p><strong>a.</strong> \(u_n=\dfrac{-11}{\sqrt{n-3}+\sqrt{n+8}}\) ; le dénominateur est supérieur
+à \(\sqrt n\), donc il tend vers \(+\infty\) et \(\limn u_n=0\).
+<strong>b.</strong> \(u_n=-\big(\sqrt{n+1}+\sqrt{n+2}\big)\leqslant-\sqrt n\) : \(-\infty\).
+<strong>c.</strong> \(u_n=\dfrac1{\sqrt{4n+3}+\sqrt{4n+2}}\) : \(0\).</p>
+<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-58"><h3><span class="numero">Exercice 58</span></h3>
+<p><strong>1.</strong> \(u_1=\dfrac74\), \(u_2=\dfrac{41}{16}\).
+<strong>3.</strong> \(u_{n+1}-u_n=\dfrac{n-u_n}4+1\geqslant-\dfrac14+1&gt;0\) : \((u_n)\) est croissante ;
+\(u_n\geqslant n\) donc \(\limn u_n=+\infty\).
+<strong>4.</strong> Pour \(n\geqslant1\), \(1\leqslant\dfrac{u_n}n\leqslant1+\dfrac1n\) : gendarmes.</p>
+<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-59"><h3><span class="numero">Exercice 59</span></h3>
+<p><strong>a.</strong> \(u_n=10^{-54}\times1{,}01^n\) : \(+\infty\).
+<strong>b.</strong> \(u_n=42\times\big(-\sqrt2\big)^n\) : pas de limite (\(-\sqrt2\leqslant-1\)).
+<strong>c.</strong> \(u_n=-1235\times(\pi-3)^n\) : \(0\), car \(0&lt;\pi-3&lt;1\).</p>
+<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-60"><h3><span class="numero">Exercice 60</span></h3>
+<p><strong>a.</strong> \(0\)  <strong>b.</strong> \(-\infty\)  <strong>c.</strong> \(3\)
+<strong>d.</strong> \(u_n=\left(\dfrac34\right)^n\) : \(0\)  <strong>e.</strong> \(u_n=\left(\dfrac13\right)^n\) : \(0\)
+<strong>f.</strong> \(u_n=3^n\left(1-\left(\dfrac23\right)^n\right)\) : \(+\infty\)  <strong>g.</strong> \(+\infty\)
+<strong>h.</strong> \(-\infty\)  <strong>i.</strong> \(u_n=\left(\dfrac n{18}\right)^n\geqslant2^n\) pour \(n\geqslant36\) : \(+\infty\).</p>
+<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-61"><h3><span class="numero">Exercice 61</span></h3>
+<p><strong>1.</strong> \(u_n=2\left(1-\left(\dfrac12\right)^{n+1}\right)\) : \(2\).
+<strong>2.</strong> \(u_n=\dfrac32\left(1-\left(\dfrac13\right)^{n+1}\right)\) : \(\dfrac32\).
+<strong>3.</strong> \(u_n=\dfrac{32}3\left(1-\left(\dfrac14\right)^{n+1}\right)\) : \(\dfrac{32}3\).</p>
+<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-62"><h3><span class="numero">Exercice 62</span></h3>
+<p>Si \(a&lt;b\) : \(u_n=b^n\left(\left(\dfrac ab\right)^n-1\right)\) avec \(0&lt;\dfrac ab&lt;1\), donc
+\(-\infty\). Si \(a=b\) : \(u_n=0\), limite \(0\). Si \(a&gt;b\) : de même, \(+\infty\).</p>
+<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-63"><h3><span class="numero">Exercice 63</span></h3>
+<p><strong>1.</strong> Récurrence : si \(w_n\leqslant\dfrac32\), alors \(w_{n+1}\leqslant\dfrac12+1=\dfrac32\).
+<strong>2.</strong> \(w_{n+1}-w_n=1-\dfrac23w_n\geqslant0\).
+<strong>3.</strong> Croissante et majorée, donc convergente ; sa limite \(\ell\) vérifie \(\ell=\dfrac13\ell+1\)
+(la suite \((w_{n+1})\) a la même limite), donc \(\ell=\dfrac32\).</p>
+<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-64"><h3><span class="numero">Exercice 64</span></h3>
+<p><strong>1.</strong> \(u_1=4\).  <strong>2.</strong> Récurrence sur «  \(2\leqslant u_{n+1}\leqslant u_n\) »,
+en utilisant la croissance de la fonction racine carrée.
+<strong>3.</strong> Décroissante et minorée par \(2\).  <strong>4.</strong> \(\ell^2=\ell+2\) et \(\ell\geqslant0\), donc \(\ell=2\).</p>
+<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-65"><h3><span class="numero">Exercice 65</span></h3>
+<p>Oui : \((u_n)\) est croissante et majorée par \(1\) (car \(\dfrac1n\leqslant1\) pour \(n\geqslant1\)),
+donc elle converge.</p>
+<p class="navigation-correction"><a href="#exercice-65">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-66"><h3><span class="numero">Exercice 66</span></h3>
+<p><strong>1.</strong> \(v_{n+1}=-\dfrac23v_n\).  <strong>2.</strong> Géométrique de raison \(-\dfrac23\),
+\(v_0=16{,}4\).  <strong>3.</strong> \(v_n=16{,}4\times\left(-\dfrac23\right)^n\) et
+\(u_n=3{,}6+16{,}4\times\left(-\dfrac23\right)^n\).  <strong>4.</strong> \(\limn u_n=3{,}6\).</p>
+<p class="navigation-correction"><a href="#exercice-66">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-67"><h3><span class="numero">Exercice 67</span></h3>
+<p><strong>1.</strong> \(u_1=0{,}95\times(\np{3000}+80)=\np{2926}\) et \(u_{n+1}=0{,}95(u_n+80)\).
+<strong>2. c)</strong> Décroissante et minorée par \(\np{1520}\).
+<strong>3. a)</strong> \(a_{n+1}=0{,}95a_n\) et \(a_0=\np{1480}\).  <strong>b)</strong> \(\limn u_n=\np{1520}\).
+<strong>4.</strong> <code>while U &gt;= 2000:</code>, <code>N = N + 1</code>, <code>U = 0.95*U + 76</code>,
+<code>return 2017 + N</code>.
+<strong>5.</strong> Oui : \(u_{21}\approx\np{2024}\) et \(u_{22}\approx\np{1999}\), donc en 2039.</p>
+<p class="navigation-correction"><a href="#exercice-67">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-68"><h3><span class="numero">Exercice 68</span></h3>
+<p><strong>1. a)</strong> \(u_1=\dfrac34\), \(u_2=\dfrac9{10}\).
+<strong>2. a)</strong> \(u_{n+1}-u_n=\dfrac{2u_n(1-u_n)}{1+2u_n}&gt;0\).  <strong>b)</strong> Croissante et majorée par \(1\).
+<strong>3. a)</strong> \(v_{n+1}=\dfrac{3u_n}{1+2u_n-3u_n}=3v_n\).  <strong>b)</strong> \(v_0=1\), \(v_n=3^n\).
+<strong>c)</strong> \(u_n=\dfrac{v_n}{1+v_n}\).  <strong>d)</strong> \(u_n=\dfrac1{1+\left(\frac13\right)^n}\), donc \(\limn u_n=1\).</p>
+<p class="navigation-correction"><a href="#exercice-68">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-69"><h3><span class="numero">Exercice 69</span></h3>
+<p><strong>1.</strong> \(u_1=\dfrac{50}{13}\).  <strong>2. a)</strong> \(f&#x27;(x)=\dfrac{28}{(x+5)^2}&gt;0\).
+<strong>b)</strong> \(f(2)=2\).  <strong>3. a)</strong> \(u_n&gt;2\) donc \(2-u_n&lt;0\).
+<strong>b)</strong> Décroissante et minorée par \(2\).
+<strong>4. a)</strong> \(v_0=\dfrac23\).  <strong>b)</strong> \(u_{n+1}-2=\dfrac{4(u_n-2)}{u_n+5}\) et
+\(u_{n+1}+1=\dfrac{7(u_n+1)}{u_n+5}\).
+<strong>c)</strong> \(\limn v_n=0\) ; \(u_n=\dfrac{2+v_n}{1-v_n}\), donc \(\limn u_n=2\).
+<strong>5.</strong> <code>seuil(2.001)</code> renvoie \(14\) : \(u_{14}\) est le premier terme inférieur ou égal à \(2{,}001\).</p>
+<p class="navigation-correction"><a href="#exercice-69">Retour à l’exercice</a></p></article>
+<article class="exercice" id="correction-70"><h3><span class="numero">Exercice 70</span></h3>
+<p><strong>1.</strong> \(f&#x27;(x)=\dfrac12\left(1-\dfrac a{x^2}\right)\geqslant0\) sur \(\intfo{\sqrt a}{+\infty}\).
+<strong>2.</strong> \(f\big(\sqrt a\big)=\sqrt a\).
+<strong>4.</strong> \(u_{n+1}-u_n=\dfrac{a-u_n^2}{2u_n}\leqslant0\) ; décroissante et minorée par \(\sqrt a\), donc convergente.
+<strong>5.</strong> \(\ell=\dfrac12\left(\ell+\dfrac a\ell\right)\iff\ell^2=a\) ; \(\ell\geqslant\sqrt a&gt;0\) donc \(\ell=\sqrt a\).</p>
+<p class="navigation-correction"><a href="#exercice-70">Retour à l’exercice</a></p></article>
+</section>
+</div></div><a class="retour-haut" href="#haut" aria-label="Retour en haut" hidden>↑</a></main></body></html>

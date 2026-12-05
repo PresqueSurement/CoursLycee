@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr" data-page="cours">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon cours de révision · Calcul algébrique (partie 2)</title>
+<link rel="stylesheet" href="../../commun/cours.css">
+<link rel="stylesheet" href="../../commun/charte.css">
+<link rel="stylesheet" href="../../commun/typographie.css">
+<link rel="stylesheet" href="../../commun/sommaire.css">
+<link rel="stylesheet" href="chapitre-8.css">
+<script src="../../commun/theme.js"></script>
+<script>
+    window.MathJax = {
+      tex: {macros: {"N": "\\mathbb N", "D": "\\mathbb D", "R": "\\mathbb R", "pv": "\\,;\\,", "Intoo": ["]#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intff": ["[#1\\,;\\,#2]", 2]}},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+<script>window.MathJax.startup = {typeset:false};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script>
+<style>
+.revision-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.7rem}.revision-nav a{color:white;text-underline-offset:.2em}
+#extraits-cours{margin-top:1.2rem}.revision-contexte{margin:.85rem 0}.encadre,.figure-source{scroll-margin-top:1rem}
+</style>
+<script defer src="../../commun/cours-de-revision.js"></script>
+</head>
+<body><main>
+<header class="bandeau"><p class="niveau">Seconde · Calcul algébrique (partie 2)</p><h1>Mon cours de révision</h1>
+<nav class="revision-nav" aria-label="Retour et cours"><a href="reviser.html">Retour au QCM</a><a id="cours-complet" href="Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html">Cours complet</a></nav></header>
+<p id="synthese" class="revision-contexte"></p>
+<div id="extraits-cours"></div>
+</main>
+<template data-extrait="def:equation"><section class="encadre definition" id="def:equation">
+<h3>Définition 1 (équation, solution)</h3>
+<p>Une <strong>équation d'inconnue \(x\)</strong> est une égalité dans laquelle figure un nombre inconnu, noté \(x\).</p>
+<ul>
+<li><p>Une <strong>solution</strong> de l'équation est une valeur de \(x\) pour laquelle l'égalité est vraie.</p>
+</li>
+<li><p><strong>Résoudre</strong> l'équation dans un ensemble \(E\), c'est trouver <strong>toutes</strong> ses solutions qui appartiennent à \(E\). On note souvent \(S\) l'ensemble des solutions.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="methode-equations-resoudre-une-equation-du-premier-degre"><section class="encadre methode" id="methode-equations-resoudre-une-equation-du-premier-degre">
+<h3>Méthode : résoudre une équation du premier degré</h3>
+<p>Pour une équation comme \(ax+b=cx+d\) :</p>
+<ol>
+<li><p>on développe et on réduit chaque membre, si besoin ;</p>
+</li>
+<li><p>on regroupe les termes en \(x\) dans un membre et les nombres dans l'autre (on ajoute ou on soustrait) ;</p>
+</li>
+<li><p>on divise par le coefficient de \(x\) (s'il n'est pas nul) ;</p>
+</li>
+<li><p>on conclut en donnant l'ensemble \(S\) des solutions.</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="ex:premierdegre"><section class="encadre exemple" id="ex:premierdegre">
+<h3>Exemple 2 : équations du premier degré</h3>
+<p>Résoudre dans \(\R\) :  1. \(5x-7=2x+8\)  2. \(2(x+1)-(3x-4)=4x+1\).</p>
+</section></template>
+<template data-extrait="methode-produit-nul-quotient-resoudre-une-equation-en-se-ramenant-a-un-produit-nul"><section class="encadre methode" id="methode-produit-nul-quotient-resoudre-une-equation-en-se-ramenant-a-un-produit-nul">
+<h3>Méthode : résoudre une équation en se ramenant à un produit nul</h3>
+<ol>
+<li><p>On <strong>vide</strong> le second membre (on soustrait aux deux membres ce qu'il contient), pour avoir une équation de la forme \(\ldots=0\) ;</p>
+</li>
+<li><p>on factorise ce membre (chapitre 3, partie 5) : facteur commun, ou identité remarquable ;</p>
+</li>
+<li><p>on applique la règle du produit nul : \(A(x)\times B(x)=0\iff A(x)=0\) ou \(B(x)=0\) ;</p>
+</li>
+<li><p>on résout chaque équation obtenue et on réunit les solutions.</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="ex:produitnul"><section class="encadre exemple" id="ex:produitnul">
+<h3>Exemple 3 : équations produit nul</h3>
+<p>Résoudre dans \(\R\) :  1. \((2x-3)(x+5)=0\)  2. \(x^2=3x\)  3. \((x-1)^2=9\).</p>
+</section></template>
+<template data-extrait="prop:produit"><section class="encadre proposition" id="prop:produit">
+<h3>Proposition 10 (inégalités et multiplication)</h3>
+<p>Soit \(a\), \(b\) et \(k\) des réels.</p>
+<ul>
+<li><p>Si \(k&gt;0\), multiplier (ou diviser) les deux membres par \(k\) <strong>conserve</strong> le sens de l'inégalité : <span>\(a\leqslant b\iff ka\leqslant kb\)</span>.</p>
+</li>
+<li><p>Si \(k&lt;0\), multiplier (ou diviser) les deux membres par \(k\) <strong>change</strong> le sens de l'inégalité : <span>\(a\leqslant b\iff ka\geqslant kb\)</span>.</p>
+</li>
+</ul>
+</section></template>
+<template data-extrait="ex:comparer"><section class="encadre exemple" id="ex:comparer">
+<h3>Exemple 7 : comparer</h3>
+<ol>
+<li><p>Pour tout réel \(x\), comparer \(A=(x+3)^2\) et \(B=x(x+6)\).</p>
+</li>
+<li><p>Soit \(a\) un réel. Comparer \(C=(a+1)^2\) et \(D=a^2+1\).</p>
+</li>
+<li><p>Comparer \(E=2^{31}\) et \(F=3\times2^{29}\), puis, pour \(0&lt;t&lt;1\), comparer \(t^3\) et \(t^2\).</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="methode-inequations-premier-degre-resoudre-une-inequation-du-premier-degre"><section class="encadre methode" id="methode-inequations-premier-degre-resoudre-une-inequation-du-premier-degre">
+<h3>Méthode : résoudre une inéquation du premier degré</h3>
+<p>On transforme l'inéquation en inéquations équivalentes, avec les propositions <a href="#prop:somme">9</a> et <a href="#prop:produit">10</a> :</p>
+<ol>
+<li><p>on développe et on réduit chaque membre, si besoin ;</p>
+</li>
+<li><p>on regroupe les termes en \(x\) dans un membre et les nombres dans l'autre : le sens ne change pas ;</p>
+</li>
+<li><p>on divise par le coefficient de \(x\) : le sens <strong>ne change pas</strong> s'il est positif, il <strong>change</strong> s'il est négatif ;</p>
+</li>
+<li><p>on écrit l'ensemble \(S\) des solutions sous la forme d'un intervalle, et on peut le colorier sur une droite graduée.</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="ex:inequations"><section class="encadre exemple" id="ex:inequations">
+<h3>Exemple 8 : inéquations du premier degré</h3>
+<p>Résoudre dans \(\R\) :  1. \(2x+5\leqslant5x-4\)  2. \(3(x-1)&gt;5x+1\).</p>
+</section></template>
+<template data-extrait="methode-signes-inequations-dresser-le-tableau-de-signes-d-un-produit"><section class="encadre methode" id="methode-signes-inequations-dresser-le-tableau-de-signes-d-un-produit">
+<h3>Méthode : dresser le tableau de signes d'un produit</h3>
+<p>Pour étudier le signe de \(A(x)\times B(x)\) :</p>
+<ol>
+<li><p>on cherche les valeurs de \(x\) qui annulent chaque facteur, et on les range dans l'ordre croissant sur la première ligne ;</p>
+</li>
+<li><p>on fait une ligne par facteur, avec son signe (pour un facteur \(mx+p\) : chapitre 7, proposition 9) ;</p>
+</li>
+<li><p>la dernière ligne s'obtient, colonne par colonne, avec la règle des signes ; on y met un \(0\) sous chaque valeur qui annule un facteur.</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="methode-signes-inequations-resoudre-une-inequation-produit-ou-quotient"><section class="encadre methode" id="methode-signes-inequations-resoudre-une-inequation-produit-ou-quotient">
+<h3>Méthode : résoudre une inéquation produit ou quotient</h3>
+<ol>
+<li><p>On <strong>vide</strong> le second membre (on soustrait aux deux membres ce qu'il contient), pour comparer à \(0\) ;</p>
+</li>
+<li><p>on factorise, ou on réduit au même dénominateur, pour obtenir un produit ou un quotient ;</p>
+</li>
+<li><p>on dresse son tableau de signes ;</p>
+</li>
+<li><p>on lit \(S\) : les valeurs qui annulent sont solutions pour \(\leqslant\) et \(\geqslant\), pas pour \(&lt;\) et \(&gt;\) ; les valeurs interdites ne sont <strong>jamais</strong> solutions (crochets ouverts).</p>
+</li>
+</ol>
+</section></template>
+<template data-extrait="ex:inequationsproduit"><section class="encadre exemple" id="ex:inequationsproduit">
+<h3>Exemple 12 : inéquations produit et quotient</h3>
+<p>Résoudre dans \(\R\) :  1. \((x+1)(x-3)&gt;2(x+1)\)  2. \(\dfrac{x+1}{x-2}\leqslant2\).</p>
+</section></template>
+</body></html>
