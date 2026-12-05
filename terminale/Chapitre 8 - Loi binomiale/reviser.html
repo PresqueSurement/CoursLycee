@@ -1,0 +1,48 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réviser · Loi binomiale</title><link rel="stylesheet" href="../../commun/typographie.css">
+<script>window.MathJax={startup:{typeset:false},svg:{fontCache:"global"}};</script>
+<script defer src="../../commun/mathjax/tex-svg.js"></script><script defer src="../../commun/revision.js"></script>
+<style>
+:root{color-scheme:light dark;--fond:#eef3f0;--page:#fff;--texte:#192e27;--sapin:#194737;--trait:#cbd9ce;--tint:#e7f2e9;--erreur:#8d3c28;--errfond:#faebe5}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:1.04rem/1.53 var(--police-chapitre,system-ui,sans-serif)}
+main,header>div{width:min(52rem,calc(100% - 2rem));margin:auto}header{background:#123b2e;color:white;border-bottom:4px solid #90bd9a;padding:1.5rem 0 2rem}header a{color:#d2edda}header p{margin:1rem 0 .1rem}h1{margin:0;font-size:clamp(2rem,6vw,3rem);line-height:1.1}main{padding:1.45rem 0 3rem}
+a{color:var(--sapin);text-underline-offset:.18em}button{font:inherit;font-weight:700;cursor:pointer;padding:.52rem .9rem;border:1px solid var(--sapin);border-radius:.5rem;background:var(--sapin);color:var(--page)}button.secondaire{background:var(--page);color:var(--sapin)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #b66b22;outline-offset:3px}[hidden]{display:none!important}.barre{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1rem}.barre h2{flex:1;margin:0;font-size:1.55rem}
+.panneau{background:var(--page);padding:clamp(1rem,3vw,1.55rem);border:1px solid var(--trait);border-radius:.75rem}.panneau+.panneau{margin-top:1rem}.panneau h2{margin:.05rem 0 .55rem}.compteur{font-size:.92rem;color:var(--sapin);font-weight:700;margin:0 0 .3rem}
+fieldset{border:0;padding:0;margin:0 0 .9rem;min-width:0}legend{padding:0;margin-bottom:.75rem;font-size:1.15rem;font-weight:700}.option{display:flex;gap:.55rem;align-items:baseline;padding:.47rem .6rem;border:1px solid var(--trait);border-radius:.38rem;margin-bottom:.38rem}.option:has(:checked){background:var(--tint)}.option input{accent-color:var(--sapin)}.retour{margin:.85rem 0;padding:.6rem .75rem;border-radius:.38rem;background:var(--tint)}.retour.incorrect{background:var(--errfond);color:var(--erreur)}.retour p{margin:.1rem 0 .4rem}.suite{display:flex;flex-wrap:wrap;gap:.5rem}.panneau details{margin:.55rem 0}.panneau summary{cursor:pointer;color:var(--sapin);font-weight:700}
+@media(prefers-color-scheme:dark){:root{--fond:#151f1b;--page:#202e27;--texte:#edf5ee;--sapin:#a9d8b3;--trait:#41584b;--tint:#2b4233;--erreur:#ffd3c2;--errfond:#50352d}}
+#questions { display:grid; gap:.9rem; margin:.85rem 0 1rem; }
+#bilan { margin-top:1.2rem; }
+.question fieldset { margin:0; }
+.question legend { max-width:100%; }
+.question-titre { overflow-wrap:anywhere; }
+.option span { min-width:0; overflow-wrap:anywhere; }
+mjx-container[jax="SVG"] { max-width:100%; }
+mjx-container[jax="SVG"] > svg { max-width:100%; height:auto; }
+.proposition-cours{margin:1rem 0;padding:.85rem 1rem;background:var(--tint);border-inline-start:.26rem solid var(--sapin);border-radius:.45rem}
+.proposition-cours p{margin:.5rem 0 0}
+.bouton-cours{display:inline-block;padding:.56rem .9rem;border-radius:.5rem;background:var(--sapin);color:var(--page);font-weight:700;text-decoration:none}
+.bouton-cours:hover{text-decoration:underline}
+.bouton-cours:focus-visible{outline-offset:3px}
+</style></head><body><header><div><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html">Retour au cours</a><p>Terminale spécialité · Chapitre 8</p><h1>Loi binomiale</h1></div></header><script type="application/json" id="configuration-revision">{"banque": [{"notion": "Succession d’épreuves indépendantes · 1", "passages": ["relecture-1"], "variantes": [["Deux résultats indépendants ont pour probabilités \\(0{,}2\\) et \\(0{,}5\\). Quelle est la probabilité de leur réalisation conjointe ?", "\\(0{,}1\\)", "\\(0{,}7\\)", "\\(0{,}3\\)", "\\(0{,}25\\)", "Pour deux épreuves indépendantes, on multiplie les probabilités le long du chemin."], ["Deux tirages successifs avec remise dans une urne bien mélangée peuvent se modéliser par des épreuves indépendantes.", "Vrai", "Faux", "La remise rétablit les mêmes conditions au deuxième tirage."]]}, {"notion": "Succession d’épreuves indépendantes · 2", "passages": ["relecture-1"], "variantes": [["Sur un arbre pondéré, on additionne les probabilités de chemins distincts menant à un même événement.", "Vrai", "Faux", "Les issues correspondant à ces chemins sont disjointes."]]}, {"notion": "Succession d’épreuves indépendantes · 3", "passages": ["relecture-1"], "variantes": [["Sur un chemin d’un arbre pondéré, on additionne les probabilités des branches.", "Faux", "Vrai", "Les probabilités d’un chemin s’obtiennent en multipliant."]]}, {"notion": "Succession d’épreuves indépendantes · 4", "passages": ["relecture-1"], "variantes": [["Les probabilités des branches issues d’un même nœud ont pour somme \\(1\\).", "Vrai", "Faux", "Les branches représentent toutes les issues possibles à ce stade."]]}, {"notion": "Épreuve et loi de Bernoulli · 1", "passages": ["relecture-2"], "variantes": [["Pour une loi de Bernoulli de paramètre \\(0{,}3\\), quelle est la probabilité de l’échec ?", "\\(0{,}7\\)", "\\(0{,}3\\)", "\\(0{,}5\\)", "\\(1\\)", "Les probabilités de succès et d’échec ont pour somme \\(1\\)."], ["Pour une variable de Bernoulli de paramètre \\(p\\), la probabilité de la valeur \\(0\\) est \\(p\\).", "Faux", "Vrai", "La valeur \\(0\\) code l’échec, de probabilité \\(1-p\\)."]]}, {"notion": "Épreuve et loi de Bernoulli · 2", "passages": ["relecture-2"], "variantes": [["Une variable de Bernoulli prend usuellement les valeurs \\(0\\) et \\(1\\).", "Vrai", "Faux", "On code l’échec par \\(0\\) et le succès par \\(1\\)."], ["L’espérance d’une variable de Bernoulli de paramètre \\(p\\) vaut \\(p\\).", "Vrai", "Faux", "Le calcul donne \\(0(1-p)+1p\\)."]]}, {"notion": "Épreuve et loi de Bernoulli · 3", "passages": ["relecture-2"], "variantes": [["Une épreuve de Bernoulli comporte exactement deux issues regroupées en succès et échec.", "Vrai", "Faux", "Le modèle distingue le résultat recherché et son contraire."]]}, {"notion": "Schéma de Bernoulli et loi binomiale · 1", "passages": ["relecture-3"], "variantes": [["Combien de suites de quatre résultats contiennent exactement un succès ?", "\\(4\\)", "\\(1\\)", "\\(6\\)", "\\(8\\)", "On choisit une position parmi quatre pour le succès."], ["Le nombre de chemins de \\(n\\) épreuves comportant exactement \\(k\\) succès est \\(\\binom nk\\).", "Vrai", "Faux", "On choisit les positions des succès parmi les \\(n\\) positions."]]}, {"notion": "Schéma de Bernoulli et loi binomiale · 2", "passages": ["relecture-3"], "variantes": [["Pour \\(X\\sim\\mathcal B(5;0{,}3)\\), l’espérance de \\(X\\) vaut \\(1{,}5\\).", "Vrai", "Faux", "L’espérance est \\(np=5\\times0{,}3\\)."], ["Une variable de loi \\(\\mathcal B(5;p)\\) peut prendre la valeur \\(6\\).", "Faux", "Vrai", "Le total de succès ne peut pas dépasser le nombre d’essais."]]}, {"notion": "Schéma de Bernoulli et loi binomiale · 3", "passages": ["relecture-3"], "variantes": [["Une loi binomiale modélise le rang du premier succès.", "Faux", "Vrai", "Elle compte les succès dans un nombre fixé d’épreuves."]]}], "cours": "Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html", "cle": "courslycee-terminale-8-revision-v1"}</script><main>
+<div class="barre"><h2 tabindex="-1">QCM de révision</h2><button id="nouvelle" class="secondaire">Nouvelle série</button></div>
+<form id="questionnaire" aria-label="Questions de révision">
+  <p id="consigne"></p>
+  <div id="questions"></div>
+  <div class="suite" id="validation"><button type="submit">Valider mes réponses</button></div>
+</form>
+<section class="panneau" id="bilan" hidden>
+  <h2 tabindex="-1">Bilan de la série</h2>
+  <p id="score"></p>
+  <ul id="notions"></ul>
+  <div id="proposition-cours" class="proposition-cours" hidden>
+    <a id="cours-cible" class="bouton-cours">Ouvrir mon cours ciblé sur mes erreurs</a>
+    <p>Les passages du cours à revoir sont réunis sur une seule page, d’après tes réponses.</p>
+  </div>
+  <div class="suite">
+    <button id="nouvelle-bilan" type="button">Nouvelle série</button>
+    <button id="rejouer" type="button" class="secondaire">Retravailler mes erreurs</button>
+  </div>
+</section>
+</main></body></html>
