@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loi binomiale · Exercices</title>
+<title>Loi binomiale</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,783 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "non": ["\\overline{#1}", 1], "loiB": ["\\mathscr{B}(#1\\pv #2)", 2]}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 8 · Exercices</p>
 <h1>Loi binomiale</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_loi_binomiale.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1230" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1274" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-9"><h3>Exercice 9 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Note p la probabilité de Pile.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Exprime la probabilité de Face en fonction de p.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise le fait que les deux probabilités ont pour somme 1.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1263" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1272" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-16"><h3>Exercice 16 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie le succès et l’échec pour un lancer.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Un chemin comporte trois branches, une pour chaque lancer.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Multiplie sur un chemin, puis additionne les chemins de l’événement demandé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-20"><h3>Exercice 20 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Fixe le nombre de succès recherché parmi les cinq lancers.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compte les positions possibles des succès.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Chaque choix a la même probabilité. Multiplie-la par le nombre de choix.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-23"><h3>Exercice 23 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour chaque situation, repère les deux issues d’un essai.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Vérifie que le nombre d’essais est fixé et que la probabilité de succès reste la même.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie l’indépendance avant de conclure que le nombre de succès suit une loi binomiale.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1250" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-25"><h3>Exercice 25 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Définis le succès à partir d’une seule commande.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Identifie n et p avec les données de l’énoncé.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Traduis l’événement demandé par une égalité ou une inégalité sur X.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="991" alt="Au fil du cours · page 6 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-35"><h3>Exercice 35 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Avec remise, la probabilité de la couleur choisie reste constante.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour un événement extrême, écris la probabilité comme une puissance en n.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Compare cette expression au seuil demandé.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Cherche le premier entier qui satisfait la condition et vérifie l’entier précédent.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="1201" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="1272" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1268" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="830" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="362" alt="Pour aller plus loin · page 10 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="1043" alt="Pour aller plus loin · page 11 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="886" alt="Réponses de l’Autonomie · page 12 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Fort Louvois</h3>
+Dans le jeu télévisé Fort Louvois, le candidat participe d&#x27;abord à l&#x27;épreuve de l&#x27;araignée,
+au cours de laquelle il doit retrouver une clé, puis à l&#x27;épreuve de la momie où il résout
+une énigme, puis enfin à l&#x27;épreuve de la catapulte au cours de laquelle il doit trouver un
+code.<br><br>On note \(A\) l&#x27;événement « le candidat réussit l&#x27;épreuve de l&#x27;araignée », \(M\)
+l&#x27;événement « le candidat réussit l&#x27;épreuve de la momie »et \(C\) l&#x27;événement
+« le candidat réussit l&#x27;épreuve de la catapulte ».
+À la suite de nombreuses observations, on estime les probabilités de réussite respectives
+à chacune de ces épreuves à \(\dfrac34\), \(\dfrac13\) et \(\dfrac12\).
+On suppose que ces épreuves sont indépendantes.
+
+  <ol><li> Lors de la première épreuve, quel est l&#x27;ensemble \(\Omega_1\) de toutes les issues
+  possibles pour le candidat ?
+  </li><li> On se place dans cette question dans le cadre des deux premières épreuves.
+
+    <ol><li> Écrire l&#x27;ensemble décrivant toutes les issues possibles sur les deux premières
+    épreuves à l&#x27;aide du produit cartésien de deux ensembles.
+    </li><li> En déduire les couples représentant toutes les issues possibles, et réaliser un
+    arbre illustrant la situation.
+    </li><li> Calculer la probabilité de l&#x27;issue \((A\pv M)\).
+  </li></ol>
+  </li><li> On se place dans cette question dans le cadre des trois épreuves.
+
+    <ol><li> Écrire l&#x27;ensemble décrivant toutes les issues possibles sur les trois épreuves à
+    l&#x27;aide du produit cartésien de trois ensembles.
+    </li><li> En déduire les triplets représentant toutes les issues possibles, et réaliser un
+    arbre illustrant la situation.
+    </li><li> Calculer la probabilité de l&#x27;issue \((A\pv M\pv C)\), puis de l&#x27;issue
+    \((\non{A}\pv \non{M}\pv \non{C})\).
+  </li></ol>
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Succession d&#x27;épreuves indépendantes déf. 1 à prop. 3</div><div class="renvoi-liens"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span></h3>
+On lance un dé tétraédrique (à quatre faces) équilibré et on note le chiffre apparu sur la
+face supérieure. On lance ensuite une pièce de monnaie et on note le résultat obtenu.
+
+  <ol><li> Peut-on modéliser cette expérience aléatoire par une succession d&#x27;épreuves
+  indépendantes ?
+  </li><li> Réaliser un arbre pondéré illustrant la situation.
+</li></ol>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> À l&#x27;oral</h3>
+On lance une pièce de monnaie équilibrée et on note le résultat obtenu. On tire ensuite une
+carte au hasard dans un jeu de cartes et on note sa couleur (cœur, carreau, trèfle ou
+pique). Donner la liste des issues possibles de cette expérience.
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+
+On a représenté par un arbre pondéré ci-dessous une expérience aléatoire à deux épreuves
+indépendantes.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+
+  <ol><li>
+
+    <ol><li> Quelles sont les issues de la première épreuve ?
+    </li><li> Quelles sont les issues de la seconde épreuve ?
+  </li></ol>
+  </li><li> Reproduire et compléter l&#x27;arbre.
+  </li><li> On lance un dé tétraédrique et un dé cubique équilibrés. On s&#x27;intéresse à
+  l&#x27;apparition d&#x27;un nombre pair sur chacun des deux dés. Peut-on modéliser cette expérience
+  aléatoire par une succession d&#x27;épreuves indépendantes ?
+  </li><li> Réaliser un arbre pondéré illustrant la situation.
+  </li><li> Déterminer la probabilité d&#x27;obtenir un nombre pair sur chacun des deux dés.
+</li></ol>
+</article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+Une urne contient trois boules blanches et deux boules noires, numérotées de 1 à 5.
+On tire au hasard une première boule de cette urne, on note sa couleur et on remet la boule
+dans l&#x27;urne. On tire une seconde boule et on note son numéro.
+On note les événements suivants : \(N\) « la première boule tirée est noire »et \(P\)
+« le numéro indiqué sur la seconde boule est pair ».
+
+  <ol><li> Justifier que l&#x27;on peut modéliser cette expérience aléatoire par une succession
+  d&#x27;épreuves indépendantes.
+  </li><li> Réaliser un arbre pondéré illustrant la situation.
+</li></ol>
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> Vrai ou faux</h3>
+Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol><li> L&#x27;expérience aléatoire « tirer successivement et sans remise trois cartes d&#x27;un jeu
+  de 32 cartes »peut être modélisée par une succession d&#x27;épreuves indépendantes.
+  </li><li> On considère l&#x27;expérience aléatoire suivante : on lance un dé cubique non truqué et
+  on note le chiffre apparu, puis on lance deux pièces équilibrées et on note les résultats
+  obtenus. Alors le nombre d&#x27;issues totales de l&#x27;expérience vaut 10.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Épreuve et loi de Bernoulli déf. 4 et prop. 5</div><div class="renvoi-liens"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> À l&#x27;oral</h3>
+
+  <ol><li> Proposer une expérience aléatoire dans laquelle une variable aléatoire suit une loi
+  de Bernoulli de paramètre \(\dfrac14\).
+  </li><li> Soit \(Y\) une variable aléatoire suivant la loi de Bernoulli de paramètre \(0{,}35\).
+  Déterminer \(\mathbb{P}(Y=0)\).
+</li></ol>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+Soit \(X\) une variable aléatoire suivant la loi de Bernoulli de paramètre \(p=0{,}2\).
+Déterminer l&#x27;espérance et la variance de \(X\), puis son écart-type.
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+Une boîte contient quatre jetons rouges et sept jetons verts. On tire au hasard un jeton de
+cette boîte.
+
+  <ol><li> Quelle est la probabilité d&#x27;obtenir un jeton rouge ?
+  </li><li> Soit \(X\) la variable aléatoire qui, à chaque tirage, associe 1 lorsque le jeton tiré
+  est rouge, et 0 si le jeton tiré est vert. Expliquer pourquoi \(X\) suit une loi de
+  Bernoulli et préciser son paramètre.
+</li></ol>
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+Une pièce truquée a deux fois plus de chance de tomber sur « Pile »que sur
+« Face ». On lance une fois cette pièce et on définit la variable aléatoire \(X\) telle
+que l&#x27;événement \(\{X=1\}\) est l&#x27;événement « obtenir Face »et l&#x27;événement \(\{X=0\}\)
+est l&#x27;événement « obtenir Pile ».
+
+  <ol><li> Quelle est la probabilité de l&#x27;événement \(\{X=0\}\) ?
+  </li><li>
+
+    <ol><li> Quelle est la loi suivie par la variable \(X\) ?
+    </li><li> Quel est son paramètre ?
+  </li></ol>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Note p la probabilité de Pile.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Exprime la probabilité de Face en fonction de p.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise le fait que les deux probabilités ont pour somme 1.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+Dans chacun des cas suivants, déterminer si la variable aléatoire \(X\) proposée suit ou non
+une loi de Bernoulli. Si oui, préciser alors le paramètre de cette loi.
+
+  <ol><li> On tire au hasard une carte d&#x27;un jeu de 32 cartes. \(X\) prend la valeur 1 si la
+  carte tirée est un carreau, 2 si c&#x27;est un cœur, 3 si c&#x27;est un trèfle et 4 si c&#x27;est un
+  pique.
+  </li><li> Environ deux tiers de la population française est titulaire du permis de conduire.
+  On interroge au hasard un passant dans la rue. \(X\) prend la valeur 1 si le passant est
+  titulaire du permis de conduire, et 0 sinon.
+</li></ol>
+</article><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+Pendant le cours de chinois de madame Tchang, 12 élèves proviennent de la Terminale 1 et
+18 élèves proviennent de la Terminale 2. Au début de son cours, madame Tchang choisit un
+élève au hasard et note la classe de cet élève avant de l&#x27;interroger.
+
+  <ol><li> Montrer que cette expérience aléatoire peut être modélisée par une loi de Bernoulli,
+  et préciser son paramètre.
+  </li><li> Peut-on décider d&#x27;une autre modélisation par une loi de Bernoulli ?
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Schéma de Bernoulli et loi binomiale déf. 6 à th. 9</div><div class="renvoi-liens"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> À l&#x27;oral</h3>
+On lance trois fois de suite une pièce bien équilibrée. On considère qu&#x27;obtenir
+« Pile »est un succès.
+
+  <ol><li> Expliquer pourquoi on peut modéliser cette situation par un schéma de Bernoulli
+  dont on précisera les paramètres.
+  </li><li> Voici un arbre pondéré illustrant ce schéma de Bernoulli. Quel est le nombre de
+  chemins dans cet arbre pondéré permettant d&#x27;obtenir exactement deux fois « Pile »?
+  <div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>
+  </li><li> Quel est le coefficient binomial qui donne ce nombre de chemins ?
+</li></ol>
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span> QCM</h3>
+Choisir la ou les bonnes réponses.
+L&#x27;arbre pondéré ci-dessous représente un schéma de Bernoulli pour lequel le succès est
+noté \(S\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Les paramètres de ce schéma de Bernoulli sont :
+
+  <ol type="a"><li> \(n=4\) et \(p=0{,}8\)
+  </li><li> \(n=2\) et \(p=0{,}8\)
+  </li><li> \(n=2\) et \(p=0{,}2\)
+  </li><li> \(n=4\) et \(p=0{,}2\)
+</li></ol>
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+L&#x27;arbre pondéré ci-dessous représente un schéma de Bernoulli pour lequel le succès est
+noté \(S\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Donner les paramètres de ce schéma de Bernoulli.
+  </li><li> Reproduire et compléter cet arbre.
+</li></ol>
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Réaliser un arbre pondéré illustrant un schéma de Bernoulli de paramètres 3 et \(0{,}6\).
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+Un joueur de basket-ball réalise trois lancers de façon indépendante.
+La probabilité qu&#x27;il marque un panier à chaque lancer est \(0{,}85\).
+Expliquer pourquoi on peut modéliser cette situation par un schéma de Bernoulli.
+En préciser les paramètres.
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie le succès et l’échec pour un lancer.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Un chemin comporte trois branches, une pour chaque lancer.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Multiplie sur un chemin, puis additionne les chemins de l’événement demandé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+Sur un arbre pondéré modélisant un schéma de Bernoulli de paramètres \(n=4\) et \(p=0{,}3\),
+que représente le coefficient binomial \(\dbinom42\) ?
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+On considère une variable aléatoire \(X\) suivant la loi binomiale de paramètres \(n=2\) et
+\(p=0{,}3\).
+
+  <ol><li> Quelles sont les valeurs prises par \(X\) ?
+  </li><li> On considère l&#x27;arbre ci-dessous, illustrant un schéma de Bernoulli de paramètres
+  \(n=2\) et \(p=0{,}3\). Le succès pour chacune des épreuves de Bernoulli est noté \(S\).
+  Quel est le nombre de chemins dans cet arbre pondéré permettant d&#x27;obtenir exactement
+  deux succès ?
+  <div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>
+  Quelle est la probabilité de l&#x27;événement \(\{X=1\}\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+Soit \(X\) la variable aléatoire qui suit la loi binomiale de paramètres \(n=3\) et \(p=0{,}3\).
+En vous aidant d&#x27;un arbre pondéré, déterminer les probabilités \(\mathbb{P}(X=0)\), \(\mathbb{P}(X=1)\) et
+\(\mathbb{P}(X\leqslant 1)\).
+</article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+On lance une pièce de monnaie équilibrée cinq fois de suite et on appelle pour chaque lancer
+« succès »l&#x27;obtention d&#x27;un « Pile ». Soit \(Y\) la variable aléatoire qui, à chaque
+série de lancers, associe le nombre de succès obtenus.
+
+  <ol><li> Expliquer pourquoi \(Y\) suit une loi binomiale et en préciser les paramètres.
+  </li><li> Quelle est la formule permettant de déterminer \(\mathbb{P}(Y=2)\) ? Faire ce calcul.
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Fixe le nombre de succès recherché parmi les cinq lancers.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compte les positions possibles des succès.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Chaque choix a la même probabilité. Multiplie-la par le nombre de choix.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+Un sachet de bonbons contient 15 bonbons rouges et 20 bonbons verts. On tire successivement
+quatre bonbons du sachet, sans jamais en remettre aucun dans le sac.
+Soit \(Z\) la variable aléatoire qui, à chaque tirage de quatre bonbons, associe le nombre de
+bonbons rouges obtenus.
+Expliquer pourquoi \(Z\) ne suit pas une loi binomiale.
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Calculatrice</h3>
+Soit une variable aléatoire \(X\) qui suit la loi binomiale de paramètres \(n=20\) et
+\(p=0{,}2\).
+
+  <ol><li>
+
+    <ol><li> Donner les valeurs exactes de \(\mathbb{P}(X=5)\) et \(\mathbb{P}(X=10)\).
+    </li><li> Donner, à \(10^{-3}\) près, les valeurs approchées des probabilités de la
+    question 1.a.
+  </li></ol>
+  </li><li> Calculer, à \(10^{-3}\) près, \(\mathbb{P}(X\leqslant 8)\) et \(\mathbb{P}(X&gt;5)\).
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+Dans chacun des cas suivants, déterminer si la variable aléatoire \(X\) proposée suit ou non
+une loi de Bernoulli. Si oui, préciser alors le paramètre de cette loi.
+
+  <ol><li> On lance un dé équilibré. \(X\) prend la valeur 1 si le résultat est un multiple
+  de 3, et 0 sinon.
+  </li><li> On choisit au hasard un élève de Terminale d&#x27;un lycée comportant 53 % de filles.
+  \(X\) prend la valeur 1 si l&#x27;élève est une fille, et 0 sinon.
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour chaque situation, repère les deux issues d’un essai.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Vérifie que le nombre d’essais est fixé et que la probabilité de succès reste la même.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie l’indépendance avant de conclure que le nombre de succès suit une loi binomiale.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Maths et SVT</h3>
+Lors d&#x27;une épidémie de fièvre ovine, on s&#x27;est aperçu que si la maladie est diagnostiquée
+suffisamment tôt, on peut la guérir, sinon elle est mortelle.
+Un test est mis au point. La probabilité pour que le test soit positif est \(0{,}045\).
+On choisit trois animaux au hasard. La taille de cet élevage permet de considérer les
+épreuves comme indépendantes.
+On note \(M\) la variable aléatoire qui, aux trois animaux choisis, associe le nombre
+d&#x27;animaux ayant un test positif.
+
+  <ol><li> Identifier un schéma de Bernoulli et en préciser les paramètres.
+  </li><li> Réaliser un arbre pondéré illustrant ce schéma.
+  </li><li> Calculer la probabilité de l&#x27;événement \(\{M=0\}\).
+  </li><li> Calculer \(\mathbb{P}(M=1)\).
+  </li><li> Quelle est la probabilité pour qu&#x27;au moins deux des animaux aient un test positif ?
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+On sait que sur un site de vente en ligne, environ 5 % des commandes font l&#x27;objet d&#x27;un
+retour.
+Dans chacun des cas suivants, déterminer si la variable aléatoire \(X\) proposée suit ou non
+une loi binomiale. Si oui, préciser alors les paramètres de cette loi.
+
+  <ol><li> On examine des ventes dans la base de données jusqu&#x27;à ce qu&#x27;on trouve un retour.
+  On note alors \(X\) le nombre de ventes examinées.
+  </li><li> On examine 100 ventes dans la base de données et on note \(X\) le nombre de retours.
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Définis le succès à partir d’une seule commande.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Identifie n et p avec les données de l’énoncé.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Traduis l’événement demandé par une égalité ou une inégalité sur X.</p></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+On estime que 71 % de la population française possède des lunettes de vue. On interroge
+cinq personnes au hasard dans la rue. On considère que ces cinq personnes portent des
+lunettes de vue de façon indépendante.
+Soit \(X\) la variable aléatoire qui, à une série de cinq personnes interrogées, associe le
+nombre de personnes possédant des lunettes.
+La variable aléatoire \(X\) suit-elle une loi binomiale ? Si oui, donner ses paramètres.
+</article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+Un panier contient 15 fraises et 35 framboises. On tire au hasard et successivement trois
+fruits, que l&#x27;on mange après chaque tirage. Soit \(X\) la variable aléatoire qui compte le
+nombre de fraises mangées.
+La variable aléatoire \(X\) suit-elle une loi binomiale ? Si oui, donner ses paramètres.
+</article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+
+  <ol><li> Soit \(X\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=5\) et
+  \(p=\dfrac13\).
+  Déterminer la valeur exacte de \(\mathbb{P}(X=1)\), puis la valeur exacte de
+  \(\mathbb{P}(X\leqslant 2)\).
+  </li><li> Soit \(Y\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=20\) et
+  \(p=0{,}8\).
+  Déterminer une valeur approchée à \(10^{-4}\) près de \(\mathbb{P}(Y=17)\).
+</li></ol>
+</article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Calculatrice</h3>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=25\) et
+\(p=0{,}1\).
+
+  <ol><li> Déterminer les valeurs exactes de \(\mathbb{P}(X=0)\), \(\mathbb{P}(X=1)\) et
+  \(\mathbb{P}(X=2)\).
+  </li><li> Déterminer les valeurs approchées à \(10^{-4}\) près des probabilités de la
+  question 1.
+  </li><li> En déduire une valeur approchée à \(10^{-4}\) près de \(\mathbb{P}(X\geqslant 3)\).
+</li></ol>
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=8\) et \(p\), avec
+\(p\) réel de \(\Intff{0}{1}\).
+
+  <ol><li> Exprimer, en fonction de \(p\), la probabilité de l&#x27;événement \(\{X=1\}\).
+  </li><li> Exprimer, en fonction de \(p\), la probabilité de l&#x27;événement \(\{X=3\}\).
+</li></ol>
+</article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Calculatrice</h3>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=30\) et
+\(p=0{,}9\).
+
+  <ol><li> Calculer, à \(10^{-4}\) près, \(\mathbb{P}(X=27)\) et \(\mathbb{P}(X\geqslant 27)\).
+  </li><li> Calculer, à \(10^{-4}\) près, \(\mathbb{P}(21\leqslant X\leqslant 25)\).
+</li></ol>
+</article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Calculatrice</h3>
+Soit \(Y\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=200\) et
+\(p=0{,}55\).
+Calculer, à \(10^{-4}\) près, \(\mathbb{P}(90\leqslant Y\leqslant 100)\).
+</article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span></h3>
+Soit \(Z\) une variable aléatoire qui suit la loi binomiale de paramètres \(n=30\) et
+\(p=0{,}6\).
+On donne \(\mathbb{P}(Z\leqslant 15)\approx 0{,}175\) et
+\(\mathbb{P}(Z\leqslant 22)\approx 0{,}956\).
+Déterminer, à \(10^{-2}\) près, une valeur approchée de
+\(\mathbb{P}(16\leqslant Z\leqslant 22)\).
+</article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span></h3>
+Dans un jeu vidéo, la probabilité de réussir le lancement d&#x27;un sort spécial est \(0{,}7\).
+
+  <ol><li> Le sort est lancé quatre fois de suite. On suppose que la réussite d&#x27;un sort
+  n&#x27;influe pas sur les autres.
+
+    <ol><li> Montrer que la probabilité qu&#x27;aucun des quatre sorts ne soit réussi est
+    \(0{,}0081\).
+    </li><li> Calculer la probabilité qu&#x27;au moins un sort soit réussi.
+  </li></ol>
+  </li><li>
+
+    <ol><li> On lance le sort \(n\) fois de suite, et on note \(X\) la variable aléatoire qui,
+    aux \(n\) lancements de sorts, associe le nombre de lancements de sorts réussis.
+    Exprimer \(\mathbb{P}(X\geqslant 1)\) en fonction de \(n\).
+    </li><li> Déterminer la plus petite valeur de l&#x27;entier \(n\) pour que la probabilité qu&#x27;au
+    moins un sort soit lancé avec succès dépasse \(0{,}999\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span></h3>
+Une urne contient dix boules rouges et dix boules bleues. On tire \(n\) boules
+successivement et avec remise, avec \(n\) entier supérieur ou égal à 2.
+On considère les événements suivants :
+
+  <ul><li> \(A\) : « on obtient des boules des deux couleurs »;
+  </li><li> \(B\) : « on obtient au plus une boule rouge ».
+</li></ul>
+Quel est le plus probable des événements \(A\) et \(B\) ?
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Avec remise, la probabilité de la couleur choisie reste constante.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour un événement extrême, écris la probabilité comme une puissance en n.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Compare cette expression au seuil demandé.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Cherche le premier entier qui satisfait la condition et vérifie l’entier précédent.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Calculatrice</h3>
+Dans une population donnée, 30 % des personnes interrogées se disent sans religion.
+On appelle \(X\) la variable aléatoire qui, à chaque échantillon de 200 personnes choisies
+au hasard, associe le nombre de personnes se disant sans religion.
+
+  <ol><li> Quelle est la loi suivie par la variable \(X\) ?
+  </li><li> Déterminer le plus petit entier \(b\) tel que \(\mathbb{P}(X\leqslant b)\geqslant 0{,}9\).
+  </li><li> En déduire un intervalle \(\Intff{a}{b}\) tel que la probabilité
+  \(\mathbb{P}\big(X\in\Intff{a}{b}\big)\) soit supérieure à 90 %.
+  </li><li> Interpréter le résultat précédent.
+</li></ol>
+</article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Calculatrice</h3>
+Une enquête réalisée auprès des Français de plus de 18 ans révèle que 57 % d&#x27;entre eux
+disent jouer à des jeux vidéo.
+Soit \(X\) la variable aléatoire qui, à tout échantillon de 200 personnes de plus de 18 ans
+choisies au hasard, associe le nombre d&#x27;adeptes de jeux vidéo.
+
+  <ol><li> Quelle loi suit la variable \(X\) ?
+  </li><li> Déterminer le plus petit entier \(b\) tel que \(\mathbb{P}(X\leqslant b)\geqslant 0{,}95\).
+  </li><li> En déduire un intervalle \(\Intff{a}{b}\) tel que la probabilité
+  \(\mathbb{P}\big(X\in\Intff{a}{b}\big)\) soit supérieure à 95 %.
+  </li><li> Interpréter le résultat précédent.
+</li></ol>
+</article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span></h3>
+Dans un chenil, on vaccine 15 chiots de façon indépendante.
+Lors des vaccinations précédentes, 20 % des chiots ont présenté une forte réaction au
+vaccin.
+Soit \(X\) la variable aléatoire qui, à un groupe de 15 chiots, associe le nombre de chiots
+qui ont eu une réaction forte suite à cette vaccination.
+
+  <ol><li> Quelle est la loi suivie par \(X\) ? En préciser les paramètres.
+  </li><li> Calculer la probabilité de l&#x27;événement \(\{X=1\}\). Comment interpréter cet
+  événement ?
+  </li><li> Calculer la probabilité qu&#x27;au moins deux des chiots aient eu une forte réaction.
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Succession d&#x27;épreuves indépendantes déf. 1 à prop. 3</div><div class="renvoi-liens"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Trois lancers</h3><span id="au:1"></span>
+On lance trois fois un dé équilibré à 6 faces, numérotées de 1 à 6, et on regarde à chaque fois la face du dessus.
+
+  <ol><li> Quelle est la probabilité d&#x27;obtenir trois nombres pairs ?
+  </li><li> Quelle est la probabilité d&#x27;obtenir un 6 au premier lancer, mais de ne pas en obtenir au deuxième ni au
+  troisième lancer ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Dix cartes</h3><span id="au:2"></span>
+Dix cartes sont placées sur la table, faces cachées : 2 piques, 4 carreaux et 4 trèfles. On choisit une carte au
+hasard, on la retourne et on note sa couleur. Puis on la remet face cachée, on mélange les cartes, on tire une
+autre carte et on note sa couleur. On notera \(P\), \(C\) et \(T\) lorsque la carte choisie est respectivement un pique,
+un carreau ou un trèfle.
+
+  <ol><li> Construire l&#x27;arbre pondéré de cette expérience. Combien a-t-on d&#x27;issues ?
+  </li><li> Quelle est la probabilité de tirer deux trèfles ?
+  </li><li> Quelle est la probabilité de tirer un pique puis un carreau ?
+  </li><li> Quelle est la probabilité de ne tirer aucun trèfle ?
+  </li><li> Quelle est la probabilité de tirer deux cartes de la même couleur ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Trois couleurs</h3><span id="au:3"></span>
+Une urne contient deux boules rouges, trois boules bleues et cinq boules jaunes, indiscernables au toucher.
+On tire successivement et avec remise trois boules dans l&#x27;urne.
+
+  <ol><li> Qu&#x27;est-ce qui permet d&#x27;affirmer que les tirages sont indépendants ?
+  </li><li> Quelle est la probabilité de tirer trois boules jaunes ?
+  </li><li> Quelle est la probabilité de tirer une boule rouge, puis deux boules bleues ?
+  </li><li> Quelle est la probabilité de tirer trois boules de couleurs différentes ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Un examen en trois exercices</h3><span id="au:4"></span>
+À un examen composé de trois exercices, 70 % des étudiants ont réussi l&#x27;exercice 1, 50 % ont réussi
+l&#x27;exercice 2 et 25 % ont réussi l&#x27;exercice 3. On suppose que les réussites aux trois exercices sont
+indépendantes. On interroge un étudiant au hasard.
+
+  <ol><li> Quelle est la probabilité que cet étudiant ait réussi les trois exercices ?
+  </li><li> Quelle est la probabilité qu&#x27;il n&#x27;en ait réussi aucun ?
+  </li><li> Quelle est la probabilité qu&#x27;il ait réussi exactement un exercice ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Attendre un 6</h3><span id="au:5"></span>
+Soit \(n\) un entier naturel non nul. On lance \(n\) fois un dé équilibré à 6 faces, numérotées de 1 à 6.
+On note \(A_n\) l&#x27;événement « le 6 a été obtenu au moins une fois ».
+
+  <ol><li> Décrire l&#x27;événement \(\non{A_n}\) par une phrase, puis déterminer \(\mathbb{P}(\non{A_n})\) et
+  \(\mathbb{P}(A_n)\).
+  </li><li> Déterminer la limite de \(\mathbb{P}(A_n)\) quand \(n\) tend vers \(+\infty\). Interpréter.
+  </li><li> À l&#x27;aide de la calculatrice, déterminer combien de lancers il faut effectuer pour être sûr à au moins
+  95 % d&#x27;obtenir au moins une fois le 6.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Recrutement</h3><span id="au:6"></span>
+Un lycée présente \(n\) candidats au recrutement dans une école (\(n\) entier naturel non nul). On admet que la
+probabilité pour un candidat du lycée d&#x27;être admis est \(0{,}24\), et que les résultats des candidats sont
+indépendants les uns des autres.
+
+  <ol><li> Exprimer en fonction de \(n\) la probabilité qu&#x27;aucun candidat du lycée ne soit admis.
+  </li><li> À l&#x27;aide de la calculatrice, déterminer à partir de quelle valeur de \(n\) la probabilité qu&#x27;au moins un
+  candidat du lycée soit admis est supérieure ou égale à \(0{,}99\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Schéma de Bernoulli et loi binomiale déf. 6 à th. 9</div><div class="renvoi-liens"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Coefficients binomiaux</h3><span id="au:7"></span>
+
+  <ol><li> Calculer \(\dbinom53\), \(\dbinom75\), \(\dbinom{10}7\), \(\dbinom84\), \(\dbinom{10}4\) et \(\dbinom73\).
+  </li><li> Calculer, sans calculatrice :
+  <div class="formule">\[\dbinom{51}2,\quad \dbinom{1475}{1474},\quad \dbinom{1321}0\quad\text{et}\quad \dbinom{26}{24}.\]</div>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Valeurs exactes</h3><span id="au:8"></span>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale \(\loiB{5}{\frac13}\).
+Calculer les valeurs exactes de \(\mathbb{P}(X=1)\), \(\mathbb{P}(X\geqslant 4)\) et \(\mathbb{P}(X&lt;3)\).
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Retrouver le paramètre</h3><span id="au:9"></span>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale \(\loiB{3}{p}\). On sait que
+\(\mathbb{P}(X=0)=\dfrac1{125}\). Que vaut \(p\) ?
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Tableau de la loi</h3><span id="au:10"></span>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale \(\loiB{4}{0{,}25}\).
+
+  <ol><li> Donner la loi de \(X\) dans un tableau (valeurs exactes).
+  </li><li> Calculer l&#x27;espérance de \(X\). Nous verrons au chapitre 13 une formule bien commode pour l&#x27;obtenir.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Des 3</h3><span id="au:11"></span>
+On lance quatre fois un dé équilibré à 6 faces, numérotées de 1 à 6.
+
+  <ol><li> On note \(X\) la variable aléatoire qui compte le nombre de 3 obtenus. Quelle est la loi de \(X\) ?
+  </li><li> Calculer les valeurs exactes de \(\mathbb{P}(X=1)\) et \(\mathbb{P}(X\leqslant 3)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Composants défectueux</h3><span id="au:12"></span>
+Une entreprise produit des composants électroniques ; on estime que 5 % d&#x27;entre eux sont défectueux. On prélève
+10 composants dans le stock, assez grand pour assimiler ce prélèvement à un tirage avec remise. On note \(X\) le
+nombre de composants défectueux ainsi obtenus.
+
+  <ol><li> Quelle est la loi de \(X\) ?
+  </li><li> Quelle est la probabilité qu&#x27;aucun composant ne soit défectueux ?
+  </li><li> Que vaut \(\mathbb{P}(X\leqslant 2)\) ?
+  </li><li> À l&#x27;aide de la calculatrice, déterminer combien de composants il faut prélever pour être sûr à au moins
+  99 % d&#x27;obtenir au moins un composant défectueux.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p></article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Pile ou face</h3><span id="au:13"></span>
+On lance quatre fois une pièce équilibrée. On note \(X\) la variable aléatoire qui compte le nombre de « Pile »
+obtenus.
+
+  <ol><li> Quelle est la loi de \(X\) ?
+  </li><li> Quelle est la probabilité de n&#x27;obtenir aucun « Pile »?
+  </li><li> Quelle est la probabilité d&#x27;obtenir exactement deux « Pile »?
+  </li><li> Quelle est la probabilité d&#x27;obtenir au plus deux « Pile »?
+  </li><li> Calculer l&#x27;espérance de \(X\) à partir de sa loi. Interpréter.
+  </li><li> Reprendre les questions précédentes en lançant cinq fois une pièce truquée qui tombe sur « Pile »
+  avec la probabilité \(0{,}6\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p></article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Stylos</h3><span id="au:14"></span>
+Dans cet exercice, les probabilités seront arrondies à \(10^{-3}\) près.<br><br>Une entreprise produit des stylos en grande quantité. La probabilité qu&#x27;un stylo présente un défaut est \(0{,}1\).
+On prélève 10 stylos dans le stock ; on assimile ce prélèvement à des tirages indépendants avec remise. On note
+\(X\) le nombre de stylos défectueux obtenus.
+
+  <ol><li> Quelle est la loi de \(X\) ? Préciser ses paramètres.
+  </li><li> Calculer la probabilité qu&#x27;il y ait exactement un stylo défectueux.
+  </li><li> Calculer la probabilité qu&#x27;il y ait au moins un stylo défectueux.
+  </li><li> Calculer la probabilité qu&#x27;il y ait au plus deux stylos défectueux.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p></article><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Tir à l&#x27;arc</h3><span id="au:15"></span>
+Un concurrent participe à un concours de tir à l&#x27;arc. À chaque tir, la probabilité qu&#x27;il atteigne la cible est
+\(0{,}8\). Il tire quatre flèches ; les tirs sont indépendants.
+Déterminer la probabilité qu&#x27;il atteigne au moins trois fois la cible.
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p></article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Sujets d&#x27;oral</h3><span id="au:16"></span>
+Un examinateur fait passer des étudiants à l&#x27;oral. Il possède 40 sujets différents, dont 3 portent sur les
+probabilités. Pour chaque étudiant, il choisit un sujet au hasard parmi les 40, indépendamment des sujets
+tirés précédemment.
+
+  <ol><li> La matinée comporte 5 étudiants. Quelle est la probabilité qu&#x27;un sujet de probabilités tombe au moins
+  une fois dans la matinée ?
+  </li><li> À l&#x27;aide de la calculatrice, déterminer combien d&#x27;étudiants il doit faire passer pour avoir au moins
+  95 % de chances qu&#x27;un sujet de probabilités soit tiré au moins une fois.
+  </li><li> L&#x27;examinateur fait passer \(n\) étudiants (\(n\geqslant 2\)). On note \(A\) l&#x27;événement « au moins deux
+  étudiants sont tombés sur un sujet de probabilités ».
+
+    <ol><li> Justifier que
+    <div class="formule">\[\mathbb{P}(A)=1-\left(\dfrac{37}{40}\right)^n-\dfrac{3n}{40}\left(\dfrac{37}{40}\right)^{n-1}.\]</div>
+    </li><li> Écrire une fonction Python qui renvoie le plus petit nombre d&#x27;étudiants à interroger pour que
+    \(\mathbb{P}(A)\geqslant 0{,}7\), puis donner ce nombre.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p></article><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Matelas</h3><span id="au:17"></span>
+Un commerçant vend deux types de matelas : RESSORTS et MOUSSE. Chaque client achète un seul matelas.
+
+  <ul><li> 20 % des clients achètent un matelas RESSORTS ; parmi eux, 90 % sont satisfaits de leur achat.
+  </li><li> 82 % des clients sont satisfaits de leur achat.
+</li></ul>
+On choisit un client au hasard et on note \(R\) l&#x27;événement « le client achète un matelas RESSORTS »et \(S\)
+l&#x27;événement « le client est satisfait de son achat ». On note \(x=\mathbb{P}_{\non{R}}(S)\).
+
+  <ol><li> Reproduire et compléter l&#x27;arbre pondéré ci-dessous.
+  <div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>
+  </li><li> Démontrer que \(x=0{,}8\).
+  </li><li> On choisit un client satisfait de son achat. Quelle est la probabilité qu&#x27;il ait acheté un matelas
+  RESSORTS ? Arrondir à \(10^{-2}\).
+  </li><li> On choisit 5 clients au hasard et on note \(X\) le nombre de clients satisfaits parmi eux.
+
+    <ol><li> On admet que \(X\) suit une loi binomiale. Donner ses paramètres.
+    </li><li> Déterminer la probabilité qu&#x27;au plus trois clients soient satisfaits. Arrondir à \(10^{-3}\).
+  </li></ol>
+  </li><li> Soit \(n\) un entier naturel non nul. On choisit à présent \(n\) clients au hasard ; ce choix est assimilé à
+  un tirage avec remise.
+
+    <ol><li> On note \(p_n\) la probabilité que les \(n\) clients soient tous satisfaits. Démontrer que
+    \(p_n=0{,}82^n\).
+    </li><li> À l&#x27;aide de la calculatrice, déterminer les entiers \(n\) tels que \(p_n&lt;0{,}01\). Interpréter.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p></article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Ampoules</h3><span id="au:18"></span>
+Un fabricant d&#x27;ampoules possède deux machines A et B. La machine A fournit 65 % de la production, la
+machine B le reste. À la sortie de la machine A, 8 % des ampoules présentent un défaut ; à la sortie de la
+machine B, 5 %. On note \(A\) l&#x27;événement « l&#x27;ampoule provient de la machine A », \(B\) l&#x27;événement
+« l&#x27;ampoule provient de la machine B »et \(D\) l&#x27;événement « l&#x27;ampoule présente un défaut ».
+
+  <ol><li> On prélève une ampoule au hasard dans la production d&#x27;une journée.
+
+    <ol><li> Construire un arbre pondéré représentant la situation.
+    </li><li> Montrer que la probabilité de tirer une ampoule sans défaut est \(0{,}9305\).
+    </li><li> L&#x27;ampoule tirée est sans défaut. Calculer la probabilité qu&#x27;elle vienne de la machine A.
+  </li></ol>
+  </li><li> On prélève 10 ampoules au hasard à la sortie de la machine A ; on assimile ce prélèvement à des tirages
+  indépendants avec remise. On note \(X\) le nombre d&#x27;ampoules sans défaut obtenues.
+
+    <ol><li> Quelle est la loi de \(X\) ? Préciser ses paramètres.
+    </li><li> Quelle est la probabilité qu&#x27;exactement une ampoule présente un défaut ?
+    </li><li> Calculer la probabilité d&#x27;obtenir au moins 9 ampoules sans défaut.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p></article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Test antidopage</h3><span id="au:19"></span>
+Les probabilités seront arrondies à \(10^{-3}\).<br><br>Un laboratoire vient d&#x27;élaborer un nouveau test antidopage :
+
+  <ul><li> si un athlète est dopé, la probabilité que le test soit positif est \(0{,}98\) ;
+  </li><li> si un athlète n&#x27;est pas dopé, la probabilité que le test soit négatif est \(0{,}995\).
+</li></ul>
+On fait passer le test à un athlète choisi au hasard parmi les participants d&#x27;une compétition. On note \(D\)
+l&#x27;événement « l&#x27;athlète est dopé »et \(T\) l&#x27;événement « le test est positif ». On admet que
+\(\mathbb{P}(D)=0{,}08\).
+
+  <ol><li> Traduire la situation par un arbre pondéré.
+  </li><li> Démontrer que \(\mathbb{P}(T)=0{,}083\).
+  </li><li>
+
+    <ol><li> Un athlète a un test positif. Quelle est la probabilité qu&#x27;il soit dopé ?
+    </li><li> Le laboratoire commercialise le test si la probabilité qu&#x27;un athlète ayant un test positif soit dopé
+    est supérieure ou égale à \(0{,}95\). Le test sera-t-il commercialisé ?
+  </li></ol>
+</li></ol>
+Dans une autre compétition, on admet que la probabilité qu&#x27;un athlète ait un test positif est \(0{,}103\).
+
+
+  <ol start="4"><li> Les organisateurs contrôlent 5 athlètes au hasard. On note \(X\) le nombre d&#x27;athlètes ayant un test
+  positif parmi eux.
+
+    <ol><li> Donner la loi de \(X\) et ses paramètres.
+    </li><li> Quelle est la probabilité qu&#x27;au moins un des 5 athlètes contrôlés ait un test positif ?
+  </li></ol>
+  </li><li> Combien d&#x27;athlètes faut-il contrôler au minimum pour que la probabilité qu&#x27;au moins l&#x27;un d&#x27;eux ait un
+  test positif soit supérieure ou égale à \(0{,}75\) ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p></article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Un jeu télévisé</h3><span id="au:20"></span>
+Une société de production s&#x27;interroge sur l&#x27;opportunité de programmer un jeu télévisé. Ce jeu réunit quatre
+candidats et se déroule en deux phases.
+
+  <ul><li> La première phase est une qualification qui ne dépend que du hasard : chaque candidat se qualifie avec
+  la probabilité \(0{,}6\), indépendamment des autres.
+  </li><li> La deuxième phase est une compétition entre les candidats qualifiés. Elle n&#x27;a lieu que si au moins deux
+  candidats sont qualifiés. Sa durée dépend du nombre de qualifiés :
+</li></ul>
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>Nombre de qualifiés </td><td> 0 </td><td> 1 </td><td> 2 </td><td> 3 </td><td> 4</td></tr><tr><td>Durée (en min) </td><td> 0 </td><td> 0 </td><td> 5 </td><td> 9 </td><td> 11</td></tr></tbody></table></div>
+</div>
+La société retient le jeu si les deux conditions suivantes sont vérifiées :
+
+  <ul><li> condition 1 : la deuxième phase a lieu dans au moins 80 % des cas ;
+  </li><li> condition 2 : la durée moyenne de la deuxième phase ne dépasse pas 6 minutes.
+</li></ul>
+Le jeu peut-il être retenu ?
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Au moins un succès  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Dans un jeu de grattage, chaque ticket est gagnant avec la probabilité \(0{,}05\),
+indépendamment des autres. On achète \(n\) tickets (\(n\geqslant 1\)) et on note \(X\) le nombre de
+tickets gagnants.
+
+  <ol><li> Quelle est la loi de \(X\) ? Montrer que \(\mathbb{P}(X\geqslant 1)=1-0{,}95^n\).
+  </li><li> Montrer que \(\mathbb{P}(X\geqslant 1)\) augmente avec \(n\) et tend vers 1 quand \(n\)
+  tend vers \(+\infty\).
+  </li><li> En déduire qu&#x27;il existe un plus petit entier \(n\) tel que
+  \(\mathbb{P}(X\geqslant 1)\geqslant 0{,}9\). Le déterminer à la calculatrice.
+  </li><li> On considère la fonction Python ci-dessous, où \(0&lt;p&lt;1\) et \(0&lt;a&lt;1\).<pre><code>def seuil(p, a):
+    n = 1
+    while ............ :
+        n = n + 1
+    return n</code></pre>
+
+
+    <ol><li> Compléter la ligne 3 pour que <code>seuil(p, a)</code> renvoie le plus petit nombre
+    de tickets à acheter pour que la probabilité d&#x27;avoir au moins un ticket gagnant soit
+    supérieure ou égale à \(a\), lorsque chaque ticket est gagnant avec la probabilité \(p\).
+    </li><li> Que renvoie <code>seuil(0.05, 0.99)</code> ? Interpréter.
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Le mode  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale de paramètres \(n\) et \(p\), avec
+\(0&lt;p&lt;1\), et \(q=1-p\). Pour tout entier \(k\) compris entre \(0\) et \(n-1\), on pose
+<div class="formule">\[r_k=\frac{\mathbb{P}(X=k+1)}{\mathbb{P}(X=k)}.\]</div>
+
+  <ol><li> Montrer que \(r_k=\dfrac{n-k}{k+1}\times\dfrac{p}{q}\).
+  </li><li> On pose \(m=(n+1)p\). Montrer que \(r_k&gt;1\) si et seulement si \(k+1&lt;m\), et que
+  \(r_k=1\) si et seulement si \(k+1=m\).
+  </li><li> On note \(k_0\) le plus grand entier inférieur ou égal à \(m\).
+
+    <ol><li> On suppose que \(m\) n&#x27;est pas un entier. Montrer que les probabilités
+    \(\mathbb{P}(X=k)\) augmentent pour \(k\) allant de \(0\) à \(k_0\), puis diminuent.
+    En déduire que \(\mathbb{P}(X=k)\) est maximale pour \(k=k_0\), et pour cette seule
+    valeur.
+    </li><li> Que se passe-t-il lorsque \(m\) est un entier ?
+  </li></ol>
+  </li><li> Applications.
+
+    <ol><li> \(n=20\) et \(p=0{,}2\) : quelle est la valeur de \(k\) la plus probable ?
+    </li><li> \(n=9\) et \(p=0{,}5\) : vérifier le résultat de la question 3.b.
+  </li></ol>
+  </li><li> Montrer que \(np-1&lt;k_0\leqslant np+1\). Le maximum est donc atteint près de \(np\).
+</li></ol>
+</article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Parité  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+On répète \(n\) fois (\(n\geqslant 1\)), de façon indépendante, une épreuve de Bernoulli dont
+le succès a pour probabilité \(p\), avec \(0&lt;p&lt;1\), et on pose \(q=1-p\). On note \(X_n\) le
+nombre de succès obtenus et \(u_n\) la probabilité que \(X_n\) soit pair (\(0\) est pair).
+
+  <ol><li> Calculer \(u_1\) et \(u_2\).
+  </li><li> À l&#x27;aide d&#x27;un arbre dont le premier niveau porte sur la parité de \(X_n\) et le
+  second sur le résultat de la \((n+1)\)-ième épreuve, montrer que, pour tout \(n\geqslant 1\),
+  <div class="formule">\[u_{n+1}=(q-p)\,u_n+p.\]</div>
+  </li><li> Pour tout \(n\geqslant 1\), on pose \(v_n=u_n-\dfrac12\).
+
+    <ol><li> Montrer que la suite \((v_n)\) est géométrique ; préciser sa raison et son premier
+    terme.
+    </li><li> En déduire que, pour tout \(n\geqslant 1\),
+    <div class="formule">\[u_n=\dfrac{1+(q-p)^n}{2}.\]</div>
+  </li></ol>
+  </li><li> Déterminer la limite de \((u_n)\). Que remarque-t-on lorsque \(p=\dfrac12\) ?
+  Interpréter.
+</li></ol>
+</article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Fonctions génératrices  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soit \(X\) une variable aléatoire dont les valeurs sont les entiers \(0\), \(1\), …, \(n\),
+avec \(n\in\N^*\). La <em>fonction génératrice</em> de \(X\), notée \(G_X\), est le polynôme défini,
+pour tout réel \(t\), par
+<div class="formule">\[G_X(t)=\sum_{k=0}^{n}t^k\,\mathbb{P}(X=k).\]</div>
+<strong>Formule du binôme de Newton.</strong> Pour tous réels \(a\) et \(b\) et tout entier \(n\geqslant 1\),
+<div class="formule">\[(a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^k\,b^{n-k}.\]</div>
+On pourra l&#x27;utiliser quand cela sera nécessaire.
+
+  <ol><li> Calculer \(G_X(1)\).
+  </li><li> Que peut-on dire de la dérivée de la fonction \(G_X\) lorsque \(t=1\) ?
+  </li><li> Calculer \(G_X(t)\) lorsque :
+
+    <ol><li> \(X\) suit la loi de Bernoulli de paramètre \(p\) ;
+    </li><li> \(X\) suit la loi binomiale de paramètres \(n\) et \(p\).
+  </li></ol>
+  </li><li> Dans ce dernier cas, en déduire l&#x27;espérance \(E(X)\).
+</li></ol>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-39"><h3>Exercice 39</h3> <strong>1.</strong> \(\left(\frac12\right)^3=\frac18\). 
+<strong>2.</strong> \(\frac16\times\left(\frac56\right)^2=\frac{25}{216}\).<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> <strong>1.</strong> 9 issues ; à chaque tirage, \(\mathbb{P}(P)=0{,}2\), \(\mathbb{P}(C)=\mathbb{P}(T)=0{,}4\). 
+<strong>2.</strong> \(0{,}4^2=0{,}16\). 
+<strong>3.</strong> \(0{,}2\times0{,}4=0{,}08\). 
+<strong>4.</strong> \(0{,}6^2=0{,}36\). 
+<strong>5.</strong> \(0{,}2^2+0{,}4^2+0{,}4^2=0{,}36\).<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> <strong>1.</strong> La remise : l&#x27;urne est la même à chaque tirage. 
+<strong>2.</strong> \(\left(\frac12\right)^3=\frac18\). 
+<strong>3.</strong> \(\frac15\times\left(\frac3{10}\right)^2=\frac9{500}\). 
+<strong>4.</strong> 6 ordres possibles, chacun de probabilité \(\frac15\times\frac3{10}\times\frac12\) : \(\frac9{50}\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> <strong>1.</strong> \(0{,}7\times0{,}5\times0{,}25=0{,}0875\). 
+<strong>2.</strong> \(0{,}3\times0{,}5\times0{,}75=0{,}1125\). 
+<strong>3.</strong> \(0{,}2625+0{,}1125+0{,}0375=0{,}4125\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>1.</strong> \(\non{A_n}\) : « aucun 6 en \(n\) lancers »; \(\mathbb{P}(\non{A_n})=\left(\frac56\right)^n\),
+\(\mathbb{P}(A_n)=1-\left(\frac56\right)^n\). 
+<strong>2.</strong> \(-1&lt;\frac56&lt;1\) : limite 1 ; avec beaucoup de lancers, on est presque sûr d&#x27;obtenir un 6. 
+<strong>3.</strong> \(\left(\frac56\right)^n\leqslant0{,}05\) : \(n\geqslant17\) (\(\left(\frac56\right)^{16}\approx0{,}054\),
+\(\left(\frac56\right)^{17}\approx0{,}045\)).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> <strong>1.</strong> \(0{,}76^n\). 
+<strong>2.</strong> \(0{,}76^n\leqslant0{,}01\) : à partir de \(n=17\) (\(0{,}76^{16}\approx0{,}012\), \(0{,}76^{17}\approx0{,}009\)).<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> <strong>1.</strong> 10 ; 21 ; 120 ; 70 ; 210 ; 35. 
+<strong>2.</strong> Avec \(\binom nk=\binom n{n-k}\) : \(\frac{51\times50}2=1275\) ; \(1475\) ; \(1\) ; \(\binom{26}2=325\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> \(\mathbb{P}(X=1)=5\times\frac13\times\left(\frac23\right)^4=\frac{80}{243}\) ;
+\(\mathbb{P}(X\geqslant4)=\frac{10}{243}+\frac1{243}=\frac{11}{243}\) ;
+\(\mathbb{P}(X&lt;3)=\frac{32+80+80}{243}=\frac{64}{81}\).<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> \((1-p)^3=\frac1{125}\), donc \(1-p=\frac15\) et \(p=\frac45\).<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> <strong>1.</strong> Pour \(k=0,\dots,4\) : \(\frac{81}{256}\) ; \(\frac{27}{64}\) ; \(\frac{27}{128}\) ; \(\frac3{64}\) ;
+\(\frac1{256}\). 
+<strong>2.</strong> \(E(X)=1\).<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> <strong>1.</strong> \(\loiB{4}{\frac16}\). 
+<strong>2.</strong> \(\mathbb{P}(X=1)=4\times\frac16\times\left(\frac56\right)^3=\frac{125}{324}\) ;
+\(\mathbb{P}(X\leqslant3)=1-\mathbb{P}(X=4)=1-\frac1{1296}=\frac{1295}{1296}\).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="correction-50"><h3>Exercice 50</h3> <strong>1.</strong> \(\loiB{10}{0{,}05}\). 
+<strong>2.</strong> \(0{,}95^{10}\approx0{,}599\). 
+<strong>3.</strong> \(\approx0{,}988\). 
+<strong>4.</strong> \(1-0{,}95^n\geqslant0{,}99\) : \(n\geqslant90\) (\(0{,}95^{89}\approx0{,}0104\), \(0{,}95^{90}\approx0{,}0099\)).<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="correction-51"><h3>Exercice 51</h3> <strong>1.</strong> \(\loiB{4}{\frac12}\). 
+<strong>2.</strong> \(\frac1{16}\). 
+<strong>3.</strong> \(\frac6{16}=\frac38\). 
+<strong>4.</strong> \(\frac1{16}+\frac4{16}+\frac6{16}=\frac{11}{16}\). 
+<strong>5.</strong> \(E(X)=\frac{0+4+12+12+4}{16}=2\) : en moyenne, 2 « Pile »sur 4 lancers. 
+<strong>6.</strong> \(Y\sim\loiB{5}{0{,}6}\) : \(\mathbb{P}(Y=0)=0{,}01024\) ; \(\mathbb{P}(Y=2)=0{,}2304\) ;
+\(\mathbb{P}(Y\leqslant2)=0{,}31744\) ; \(E(Y)=3\).<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article><article class="reponse" id="correction-52"><h3>Exercice 52</h3> <strong>1.</strong> \(\loiB{10}{0{,}1}\). 
+<strong>2.</strong> \(10\times0{,}1\times0{,}9^9\approx0{,}387\). 
+<strong>3.</strong> \(1-0{,}9^{10}\approx0{,}651\). 
+<strong>4.</strong> \(\approx0{,}930\).<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article><article class="reponse" id="correction-53"><h3>Exercice 53</h3> \(X\sim\loiB{4}{0{,}8}\) : \(\mathbb{P}(X\geqslant3)=4\times0{,}8^3\times0{,}2+0{,}8^4=0{,}8192\).<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article><article class="reponse" id="correction-54"><h3>Exercice 54</h3> <strong>1.</strong> \(1-\left(\frac{37}{40}\right)^5\approx0{,}323\). 
+<strong>2.</strong> 39 étudiants (\(\left(\frac{37}{40}\right)^{38}\approx0{,}052\), \(\left(\frac{37}{40}\right)^{39}\approx0{,}048\)). 
+<strong>3.a.</strong> \(Y\sim\loiB{n}{\frac3{40}}\) et \(\mathbb{P}(A)=1-\mathbb{P}(Y=0)-\mathbb{P}(Y=1)\), avec
+\(\mathbb{P}(Y=1)=n\times\frac3{40}\times\left(\frac{37}{40}\right)^{n-1}\). 
+<strong>b.</strong> Une boucle <code>while</code> qui augmente \(n\) tant que \(\mathbb{P}(A)&lt;0{,}7\) : 32 étudiants.<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article><article class="reponse" id="correction-55"><h3>Exercice 55</h3> <strong>1.</strong> \(\mathbb{P}(R)=0{,}2\), \(\mathbb{P}_R(S)=0{,}9\), \(\mathbb{P}_R(\non S)=0{,}1\),
+\(\mathbb{P}(\non R)=0{,}8\), \(\mathbb{P}_{\non R}(\non S)=1-x\). 
+<strong>2.</strong> Probabilités totales : \(0{,}82=0{,}2\times0{,}9+0{,}8x\). 
+<strong>3.</strong> \(\mathbb{P}_S(R)=\frac{0{,}18}{0{,}82}\approx0{,}22\). 
+<strong>4.</strong> \(\loiB{5}{0{,}82}\) ; \(1-\mathbb{P}(X=4)-\mathbb{P}(X=5)\approx0{,}222\). 
+<strong>5.</strong> Indépendance. \(n\geqslant24\) (\(0{,}82^{23}\approx0{,}0104\), \(0{,}82^{24}\approx0{,}0085\)) : sur 24 clients
+ou plus, il y a moins de 1 % de chances qu&#x27;ils soient tous satisfaits.<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article><article class="reponse" id="correction-56"><h3>Exercice 56</h3> <strong>1.b.</strong> \(0{,}65\times0{,}92+0{,}35\times0{,}95=0{,}9305\). 
+<strong>c.</strong> \(\frac{0{,}598}{0{,}9305}\approx0{,}643\). 
+<strong>2.a.</strong> \(\loiB{10}{0{,}92}\). 
+<strong>b.</strong> \(\mathbb{P}(X=9)\approx0{,}378\). 
+<strong>c.</strong> \(\mathbb{P}(X=9)+\mathbb{P}(X=10)\approx0{,}812\).<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article><article class="reponse" id="correction-57"><h3>Exercice 57</h3> <strong>2.</strong> \(0{,}08\times0{,}98+0{,}92\times0{,}005=0{,}083\). 
+<strong>3.a.</strong> \(\frac{0{,}0784}{0{,}083}\approx0{,}945\). 
+<strong>b.</strong> Non : \(0{,}945&lt;0{,}95\). 
+<strong>4.a.</strong> \(\loiB{5}{0{,}103}\). 
+<strong>b.</strong> \(1-0{,}897^5\approx0{,}419\). 
+<strong>5.</strong> \(0{,}897^n\leqslant0{,}25\) : 13 athlètes (\(0{,}897^{12}\approx0{,}271\), \(0{,}897^{13}\approx0{,}243\)).<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article><article class="reponse" id="correction-58"><h3>Exercice 58</h3> \(X\sim\loiB{4}{0{,}6}\) : \(\mathbb{P}(X\geqslant2)=0{,}3456+0{,}3456+0{,}1296=0{,}8208\) : condition 1
+vérifiée. Durée moyenne : \(5\times0{,}3456+9\times0{,}3456+11\times0{,}1296=6{,}264&gt;6\) : condition 2 non
+vérifiée, le jeu n&#x27;est pas retenu.
+<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

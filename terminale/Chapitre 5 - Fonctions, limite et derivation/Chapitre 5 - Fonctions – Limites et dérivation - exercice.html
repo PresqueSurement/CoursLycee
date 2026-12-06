@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonctions – Limites et dérivation · Exercices</title>
+<title>Fonctions – Limites et dérivation</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,840 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "limx": ["\\lim\\limits_{x\\to#1}", 1], "limxx": ["\\lim\\limits_{\\substack{x\\to#1\\\\#2}}", 2], "Cc": "\\mathscr{C}", "Cf": "\\mathscr{C}_f"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 5 · Exercices</p>
 <h1>Fonctions – Limites et dérivation</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_limites_derivation.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1255" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1243" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1256" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-14"><h3>Exercice 14 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Étudie séparément le numérateur et le dénominateur près de 2.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère le signe de x−2 du côté imposé par le domaine.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Relie la limite obtenue à une droite verticale.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-19"><h3>Exercice 19 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Traite d’abord la limite de la fonction intérieure 6−x.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour la composée au carré, compare le comportement aux deux extrémités.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour l’exponentielle, utilise sa limite en chacun des deux infinis.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1271" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-23"><h3>Exercice 23 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Commence par une substitution directe, séparément aux deux infinis.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>En +∞, repère la quantité qui domine dans les deux membres du quotient.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Divise le numérateur et le dénominateur par cette même quantité.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-28"><h3>Exercice 28 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Encadre le sinus par deux constantes.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Multiplie l’encadrement par 2 et ajoute x membre à membre.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>À chaque infini, choisis la borne qui permet de conclure.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1267" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-30"><h3>Exercice 30 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la puissance de x et l’exponentielle qui se concurrencent.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>En −∞, pose t=−x pour travailler en +∞.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Fais apparaître une puissance divisée par une exponentielle en +∞.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="447" alt="Au fil du cours · page 6 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="723" alt="Autonomie · page 6 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="1273" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1251" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1272" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1271" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-65"><h3>Exercice 65 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Reconnais une fonction de la forme exponentielle de u.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour le signe de la dérivée, exploite la stricte positivité de l’exponentielle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Dérive ensuite le produit obtenu pour calculer la dérivée seconde.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Factorise cette dérivée par l’exponentielle avant d’étudier son signe.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-5" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-2-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="537" alt="Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="658" alt="Pour aller plus loin · page 11 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="1254" alt="Pour aller plus loin · page 12 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-13"><figure class="document-source "><img src="extraits-pdf/exercices-015.png" width="882" height="1195" alt="Réponses de l’Autonomie · page 13 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-016.png" width="882" height="673" alt="Réponses de l’Autonomie · page 14 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> QCM</h3>
+Choisir la ou les bonnes réponses.
+
+  <ol><li> Soit, pour tout réel \(x\) différent de \(-1\), <div class="formule">\[A(x)=\frac{x}{x+1}.\]</div>
+  Pour tout réel \(x\) différent de \(-1\) et de \(0\), \(A(x)\) est égal à :
+
+    <ol type="a"><li> \(1-\dfrac{1}{x+1}\)
+    </li><li> \(1+x\)
+    </li><li> \(\dfrac{1}{1+\dfrac1x}\)
+  </li></ol>
+  </li><li> Soit, pour tout réel \(x\), \(B(x)=\e^{2x}-\e^x\). Pour tout réel \(x\), \(B(x)\) est égal à :
+
+    <ol type="a"><li> \(\e^x\left(\e^2-1\right)\)
+    </li><li> \(\e^x\left(\e^x-1\right)\)
+    </li><li> \(\e^{2x}\left(1-\e^{-x}\right)\)
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> Vrai ou faux</h3>
+Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol><li> Il existe un réel \(x\) tel que \(x\leqslant x^2\).
+  </li><li> Pour tout réel \(x\), \(-1\leqslant\cos(x)\leqslant1\).
+  </li><li> Pour tout réel \(x\) positif, \(\dfrac{1}{x+1}\geqslant\dfrac{1}{x+2}\).
+  </li><li> Pour tout réel \(x\) négatif, \(3x\geqslant2x\).
+</li></ol>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> Dérivées</h3>
+Dans chaque cas, on donne l&#x27;expression d&#x27;une fonction \(f\) définie sur \(I\). Calculer \(f&#x27;(x)\).
+
+  <ol><li> \(f(x)=x^3-3x^2+2x-5\) et \(I=\R\)
+  </li><li> \(f(x)=3+\dfrac2x\) et \(I=\Intoo{0}{+\infty}\)
+  </li><li> \(f(x)=3+3\sqrt x\) et \(I=\Intfo{1}{+\infty}\)
+  </li><li> \(f(x)=2-5\e^x\) et \(I=\R\)
+  </li><li> \(f(x)=(5x+1)^2\) et \(I=\R\)
+  </li><li> \(f(x)=\e^{3x-1}\) et \(I=\R\)
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Limites d&#x27;une fonction et asymptotes déf. 1 à 4</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction telle que
+<div class="formule">\[\limx{+\infty}f(x)=5\quad\text{et}\quad\limxx{2}{x&gt;2}f(x)=-\infty.\]</div>
+Déduire de chacune de ces limites l&#x27;existence d&#x27;une asymptote à la courbe représentative de \(f\)
+et en donner une équation.
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction telle que \(\limx{+\infty}f(x)=2\).
+Parmi les courbes ci-dessous, laquelle peut représenter la fonction \(f\) ? Expliquer ce choix.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure>
+
+<figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction telle que \(\limxx{1}{x&gt;1}f(x)=+\infty\).
+Parmi les courbes ci-dessous, lesquelles peuvent représenter la fonction \(f\) ? Expliquer ce choix.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+Soit \(f\) une fonction définie sur \(\R\) et \(\Cf\) sa courbe représentative.
+On donne le tableau de variation de \(f\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Lire dans le tableau les limites de \(f\) en \(-\infty\) et en \(+\infty\).
+  </li><li> En déduire l&#x27;existence d&#x27;une asymptote à la courbe \(\Cf\).
+</li></ol>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+On donne le tableau de variation d&#x27;une fonction \(f\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-007.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Lire dans le tableau de variation les limites de \(f\) aux bornes de son ensemble de définition.
+  </li><li> En déduire l&#x27;existence d&#x27;une asymptote à la courbe représentative \(\Cc\) de la fonction \(f\).
+  </li><li> Pourquoi peut-on affirmer qu&#x27;il existe un réel \(x_0\) tel que \(f(x)&gt;\np{1000}\) pour tout réel \(x&lt;x_0\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+Soit \(f\) une fonction définie sur \(\R\setminus\{-1\pv1\}\) et \(\Cc\) sa courbe représentative.
+Les droites \(d_1\), \(d_2\) et \(d_3\) sont des asymptotes à \(\Cc\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-008.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Par lecture graphique, conjecturer les limites de la fonction \(f\) en \(-\infty\),
+  en \(-1\) (à gauche et à droite), en \(1\) (à gauche et à droite), et en \(+\infty\).
+  </li><li> Dresser le tableau de variation de la fonction \(f\).
+</li></ol>
+</article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> Vrai ou faux</h3>
+\(f\) est une fonction définie sur \(\R\) et \(\Cf\) est sa courbe représentative.
+Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol><li> Si \(\limx{+\infty}f(x)=-\infty\), alors il existe un réel \(x_0\) tel que \(f(x)&lt;-\np{1000}\)
+  pour tout réel \(x&gt;x_0\).
+  </li><li> Si \(f\) est décroissante sur \(\R\), alors \(\limx{+\infty}f(x)=-\infty\).
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Opérations sur les limites, fonction composée prop. 5 à prop. 16</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> Limites</h3>
+Dans chaque cas, \(f\) et \(g\) sont des fonctions dont on donne l&#x27;expression.
+Calculer les limites en \(-\infty\) et en \(+\infty\) des fonctions \(f\) et \(g\).
+
+  <ol><li> \(f(x)=-100\)   et  \(g(x)=0{,}1x\)
+  </li><li> \(f(x)=-7x\)   et  \(g(x)=5x^2\)
+  </li><li> \(f(x)=8+2x\)   et  \(g(x)=-2-0{,}1x^2\)
+  </li><li> \(f(x)=6-5x^3\)   et  \(g(x)=8+21x^5\)
+  </li><li> \(f(x)=2\e^x\)   et  \(g(x)=17-9\e^x\)
+  </li><li> \(f(x)=\dfrac1x-2\)   et  \(g(x)=3-\dfrac5x\)
+</li></ol>
+<em>Piste : pour tout réel \(x\) non nul, \(\dfrac5x=5\times\dfrac1x\).</em>
+</article><article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=2x^3-x^2+1\).
+
+  <ol><li> Calculer \(\limx{-\infty}\left(2x^3\right)\) et \(\limx{-\infty}\left(-x^2+1\right)\).
+  </li><li> En déduire la limite de \(f\) en \(-\infty\).
+</li></ol>
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Soit \(f\) et \(g\) les fonctions définies sur l&#x27;intervalle \(\Intoo{-\infty}{2}\) par :
+<div class="formule">\[f(x)=\frac{1}{x-2}\quad\text{et}\quad g(x)=\frac{-7x}{x-2}.\]</div>
+Calculer les limites des fonctions \(f\) et \(g\) en \(-\infty\) et en \(2\).
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{2}{+\infty}\) par <div class="formule">\[f(x)=\frac{5x+1}{x-2}.\]</div>
+
+  <ol><li> Calculer la limite de la fonction \(f\) en \(2\).
+  </li><li> Parmi les expressions de \(f\) ci-dessous, lesquelles permettent de calculer la limite de \(f\) en \(+\infty\) ?
+
+    <ol type="a"><li> \(\dfrac{5x}{x-2}+\dfrac{1}{x-2}\)
+    </li><li> \(5+\dfrac{11}{x-2}\)
+    </li><li> \(\dfrac{5+\dfrac1x}{1-\dfrac2x}\)
+  </li></ol>
+  </li><li> Calculer la limite de la fonction \(f\) en \(+\infty\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Étudie séparément le numérateur et le dénominateur près de 2.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère le signe de x−2 du côté imposé par le domaine.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Relie la limite obtenue à une droite verticale.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Soit \(u\) et \(v\) deux fonctions telles que \(\limx{+\infty}u(x)=2\) et \(\lim\limits_{X\to2}v(X)=-\infty\).
+Déterminer \(\limx{+\infty}v\big(u(x)\big)\).
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+Justifier les résultats donnés ci-dessous.
+
+  <ol><li> \(\limx{-\infty}\left(\e^x+1\right)\left(5-\e^x\right)=5\)
+  </li><li> \(\limx{+\infty}(1+2x)\sqrt x=+\infty\)
+</li></ol>
+</article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction définie sur \(\R\) telle que
+<div class="formule">\[\limx{-\infty}f(x)=+\infty\quad\text{et}\quad\limx{+\infty}f(x)=2.\]</div>
+Calculer \(\limx{-\infty}\dfrac{1}{f(x)}\) et \(\limx{+\infty}\dfrac{1}{f(x)}\).
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+Soit \(f\) et \(g\) les fonctions définies sur \(\R\) par :
+<div class="formule">\[f(x)=x^2+2\quad\text{et}\quad g(x)=\sqrt{x^2+2}.\]</div>
+
+  <ol><li> La fonction \(g\) est la composée de \(f\) suivie d&#x27;une fonction de référence.
+  Quelle est cette fonction de référence ?
+  </li><li> Calculer \(\limx{-\infty}f(x)\), puis \(\limx{-\infty}g(x)\).
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+Soit \(f\), \(g\) et \(h\) les fonctions définies sur \(\R\) par :
+<div class="formule">\[f(x)=6-x,\quad g(x)=(6-x)^2\quad\text{et}\quad h(x)=\e^{6-x}.\]</div>
+
+  <ol><li> Calculer \(\limx{-\infty}f(x)\) et en déduire \(\limx{-\infty}g(x)\) et \(\limx{-\infty}h(x)\).
+  </li><li> Calculer la limite des fonctions \(f\), \(g\) et \(h\) en \(+\infty\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Traite d’abord la limite de la fonction intérieure 6−x.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour la composée au carré, compare le comportement aux deux extrémités.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour l’exponentielle, utilise sa limite en chacun des deux infinis.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Suites et composition</h3>
+Déterminer la limite de chacune des suites définies pour tout entier \(n\geqslant1\) par :
+
+  <ol type="a"><li> \(u_n=\sqrt{4+\dfrac1n}\)
+  </li><li> \(v_n=\e^{1-n}\)
+  </li><li> \(w_n=\dfrac{1}{\left(2+\frac1n\right)^2}\)
+  </li><li> \(z_n=\dfrac{\sqrt{n^2+1}}{n}\)
+</li></ol>
+<em>Piste : utiliser la proposition sur la limite de \(f(u_n)\). Pour \(z_n\), montrer d&#x27;abord que
+\(\dfrac{\sqrt{n^2+1}}{n}=\sqrt{1+\dfrac1{n^2}}\).</em>
+</article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^3+2x^2+3\).
+Calculer les limites de la fonction \(f\) en \(+\infty\) et en \(-\infty\).
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+Reprendre l&#x27;exercice précédent avec les fonctions \(f\) suivantes.
+
+  <ol><li> \(f\) est définie sur \(\R\) par \(f(x)=-3x^2-8x+11\).
+  </li><li> \(f\) est définie sur \(\R\) par \(f(x)=x^3-7x^2+x-1\).
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=\dfrac{\e^x+3}{\e^x+1}\).
+Calculer les limites de la fonction \(f\) en \(-\infty\) et en \(+\infty\).<br><br><em>Piste : pour la limite en \(+\infty\), factoriser le numérateur et le dénominateur par \(\e^x\).</em>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Commence par une substitution directe, séparément aux deux infinis.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>En +∞, repère la quantité qui domine dans les deux membres du quotient.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Divise le numérateur et le dénominateur par cette même quantité.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Théorèmes de comparaison et croissances comparées th. 17 à th. 20</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> QCM</h3>
+Choisir la ou les bonnes réponses. Soit \(f\) une fonction définie sur \(\R\).
+
+  <ol><li> On sait que, pour tout réel \(x\), \(x+1\leqslant f(x)\). On peut déterminer :
+
+    <ol type="a"><li> \(\limx{-\infty}f(x)\)
+    </li><li> \(\limx{0}f(x)\)
+    </li><li> \(\limx{+\infty}f(x)\)
+  </li></ol>
+  </li><li> On sait que, pour tout réel \(x\), \(f(x)\leqslant x+2\). On peut déterminer :
+
+    <ol type="a"><li> \(\limx{-\infty}f(x)\)
+    </li><li> \(\limx{0}f(x)\)
+    </li><li> \(\limx{+\infty}f(x)\)
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+Soit \(f\) une fonction définie sur \(\R\) telle que, pour tout réel \(x\), on a : \(f(x)\leqslant x+3\).
+Calculer \(\limx{-\infty}(x+3)\). En déduire la limite de la fonction \(f\) en \(-\infty\).
+</article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Physique</h3>
+Un fil électrique est parcouru par un courant électrique d&#x27;intensité constante.
+La fonction \(f\) donnant la température du conducteur est définie sur l&#x27;intervalle
+\(\Intfo{0}{+\infty}\) par \(f(t)=-22\e^{-0{,}05t}+40\) où \(f(t)\) est la température,
+exprimée en degré Celsius, du conducteur à l&#x27;instant \(t\), exprimé en seconde.
+
+  <ol><li> Montrer que pour tout réel \(t\) de \(\Intfo{0}{+\infty}\), \(f&#x27;(t)=1{,}1\e^{-0{,}05t}\).
+  </li><li> Quel est le sens de variation de la fonction \(f\) ?
+  </li><li>
+    <ol><li> Justifier que \(\lim\limits_{t\to+\infty}\e^{-0{,}05t}=0\).
+    </li><li> En déduire la limite de \(f\) en \(+\infty\).
+  </li></ol>
+  </li><li> Interpréter ces résultats.
+</li></ol>
+</article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+Soit \(f\) une fonction définie sur \(\R\) telle que, pour tout réel \(x\),
+<div class="formule">\[\frac{1}{x^2+1}\leqslant f(x)\leqslant\frac{2}{x^2+1}.\]</div>
+
+  <ol><li>
+    <ol><li> Calculer \(\limx{+\infty}\dfrac{1}{x^2+1}\) et \(\limx{+\infty}\dfrac{2}{x^2+1}\).
+    </li><li> En déduire la limite de la fonction \(f\) en \(+\infty\).
+  </li></ol>
+  </li><li> Calculer la limite de la fonction \(f\) en \(-\infty\).
+</li></ol>
+</article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x+2\sin(x)\).
+
+  <ol><li> Montrer que pour tout réel \(x\), \(x-2\leqslant f(x)\leqslant x+2\).
+  </li><li> Calculer la limite de \(f\) en \(+\infty\).
+  </li><li> Calculer \(\limx{+\infty}\dfrac{f(x)}{x}\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Encadre le sinus par deux constantes.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Multiplie l’encadrement par 2 et ajoute x membre à membre.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>À chaque infini, choisis la borne qui permet de conclure.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+Soit \(u\) une fonction définie sur \(\R\) telle que, pour tout réel \(x\), on a :
+<div class="formule">\[\dfrac{x^3-1}{x^2+1}\leqslant u(x)\leqslant x+1.\]</div>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\e^{u(x)}\).
+
+  <ol><li> Montrer que pour tout réel \(x\),<div class="formule">\[\e^{\frac{x^3-1}{x^2+1}}\leqslant f(x)\leqslant\e^{x+1}.\]</div>
+  </li><li> Calculer \(\limx{-\infty}f(x)\) et \(\limx{+\infty}f(x)\).
+</li></ol>
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+Calculer les limites suivantes.
+
+  <ol type="a"><li> \(\limx{-\infty}(5x-1)\e^x\)
+  </li><li> \(\limx{-\infty}\left(x^2+x+3\right)\e^x\)
+  </li><li> \(\limx{+\infty}\left(x^2-x\e^x\right)\)
+  </li><li> \(\limx{-\infty}\left(\e^x-x\right)\e^x\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la puissance de x et l’exponentielle qui se concurrencent.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>En −∞, pose t=−x pour travailler en +∞.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Fais apparaître une puissance divisée par une exponentielle en +∞.</p></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Compléments de dérivation th. 21 à déf. 25</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=\sqrt{x^2+1}\).
+
+  <ol><li> \(f\) est de la forme \(\sqrt u\). Donner l&#x27;expression de la fonction \(u\).
+  </li><li>
+    <ol><li> Donner l&#x27;expression de \(\left(\sqrt u\right)&#x27;\) en fonction de \(u\) et de \(u&#x27;\).
+    </li><li> Calculer \(u&#x27;(x)\), puis \(f&#x27;(x)\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=\e^{x^2+1}\).
+
+  <ol><li> \(f\) est de la forme \(\e^u\). Donner l&#x27;expression de la fonction \(u\).
+  </li><li>
+    <ol><li> Donner l&#x27;expression de \(\left(\e^u\right)&#x27;\) en fonction de \(u\) et de \(u&#x27;\).
+    </li><li> Calculer \(u&#x27;(x)\), puis \(f&#x27;(x)\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=\left(\e^x+1\right)^2\).
+Montrer que pour tout réel \(x\), \(f&#x27;(x)=2\e^x\left(\e^x+1\right)\).
+</article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span></h3>
+Soit \(f\) la fonction définie sur l&#x27;intervalle \(\Intfo{-3}{+\infty}\) par \(f(x)=2x\sqrt{2x+6}\).
+
+  <ol><li> Déterminer la limite de la fonction \(f\) en \(+\infty\).
+  </li><li> Calculer \(f&#x27;(x)\) pour tout réel \(x\) de \(\Intoo{-3}{+\infty}\).
+  </li><li> Construire le tableau de variation de la fonction \(f\).
+</li></ol>
+</article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> À l&#x27;oral</h3>
+On considère les fonctions \(f\), \(g\) et \(h\) définies sur \(\Intoo{3}{+\infty}\) par
+<div class="formule">\[f(x)=\frac{2x+1}{x-3},\qquad g(x)=x+3\cos(x)\]</div>
+et \(h(x)=\e^{3-x}\).
+
+  <ol><li> Est-ce que les limites de ces fonctions en \(+\infty\) se calculent par la même méthode ?
+  Exposer oralement la méthode à suivre pour calculer chacune de ces limites.
+  </li><li> Expliquer comment on détermine la limite de la fonction \(f\) en \(3\).
+  </li><li> Pour la fonction \(h\), expliquer comment calculer sa fonction dérivée.
+</li></ol>
+</article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{2}{+\infty}\) par
+<div class="formule">\[f(x)=\frac{-2x^2+x+1}{x-2}\]</div>
+et \(\Cf\) sa courbe représentative.
+
+  <ol><li> Calculer les limites de \(f\) en \(2\) et en \(+\infty\).
+  </li><li> En déduire l&#x27;existence d&#x27;une asymptote à la courbe \(\Cf\).
+</li></ol>
+</article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span>  <span class="fusees" aria-label="Approfondissement">★</span></h3>
+Soit \(f\) et \(g\) les fonctions définies sur \(\Intoo{0}{+\infty}\) par :
+<div class="formule">\[f(x)=\sqrt{4+\frac{1}{x^2}}\quad\text{et}\quad g(x)=1-2\e^{1-\frac2x}.\]</div>
+Calculer les limites des fonctions \(f\) et \(g\) en \(0\) et en \(+\infty\).
+</article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span>  <span class="fusees" aria-label="Approfondissement">★</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par
+<div class="formule">\[f(x)=\frac{2\e^x+1}{\e^x-1}\]</div>
+et \(\Cf\) sa courbe représentative.
+
+  <ol><li> Calculer la limite de \(f\) en \(0\).
+  </li><li>
+    <ol><li> Montrer que pour tout réel \(x\) de \(\Intoo{0}{+\infty}\), \(f(x)=\dfrac{2+\e^{-x}}{1-\e^{-x}}\).
+    </li><li> Calculer la limite de \(f\) en \(+\infty\).
+  </li></ol>
+  </li><li> Justifier que la courbe \(\Cf\) admet deux asymptotes. En donner une équation.
+  </li><li>
+    <ol><li> Calculer \(f&#x27;(x)\) pour tout réel \(x\) de \(\Intoo{0}{+\infty}\).
+    </li><li> En déduire le sens de variation de \(f\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Vers le bac</h3>
+Dans une usine, un four cuit des céramiques à la température de \(\np{1000}\) \(^{\circ}\)C.
+À la fin de la cuisson, il est éteint. On s&#x27;intéresse à la phase de refroidissement du four,
+qui débute dès l&#x27;instant où il est éteint.<br><br>On note \(t\) le temps (en heure) écoulé depuis l&#x27;instant où le four a été éteint.
+La température du four (en degrés Celsius) à l&#x27;instant \(t\) est donnée par la fonction \(f\) définie,
+pour tout nombre réel \(t\) positif, par :
+<div class="formule">\[f(t)=980\e^{-\frac t5}+20.\]</div>
+
+  <ol><li>
+    <ol><li> Déterminer la limite de \(f\) lorsque \(t\) tend vers \(+\infty\).
+    </li><li> Étudier les variations de \(f\) sur \(\Intfo{0}{+\infty}\).
+    En déduire son tableau de variation complet.
+  </li></ol>
+  </li><li> Dans cette question, on s&#x27;intéresse à l&#x27;abaissement de température (en degrés Celsius)
+  du four au cours d&#x27;une heure, soit entre deux instants \(t\) et \((t+1)\).
+  Cet abaissement est donné par la fonction \(d\) définie, pour tout nombre réel \(t\) positif,
+  par \(d(t)=f(t)-f(t+1)\).
+
+    <ol><li> Vérifier que pour tout nombre réel \(t\) positif :
+    <div class="formule">\[d(t)=980\left(1-\e^{-\frac15}\right)\e^{-\frac t5}.\]</div>
+    </li><li> Déterminer la limite de \(d(t)\) lorsque \(t\) tend vers \(+\infty\).
+    </li><li> Quelle interprétation peut-on en donner ?
+  </li></ol>
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Limites d&#x27;une fonction et asymptotes déf. 1 à 4</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Lire un tableau</h3><span id="au:1"></span>
+On donne le tableau de variation d&#x27;une fonction \(f\) ; on note \(\Cf\) sa courbe représentative.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-009.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Donner les limites de \(f\) en \(-\infty\), en \(-4\) (à gauche et à droite), en \(5\) (à gauche et
+  à droite) et en \(+\infty\).
+  </li><li> Quelles sont les asymptotes horizontales et verticales à \(\Cf\) ?
+  </li><li> Tracer l&#x27;allure d&#x27;une courbe compatible avec ce tableau.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Opérations sur les limites, fonction composée prop. 5 à prop. 16</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a> <a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Limites</h3><span id="au:2"></span>
+Déterminer les limites suivantes.
+
+  <ol type="a"><li> \(\limx{+\infty}\left(x^3+x-3\right)\)
+  </li><li> \(\limx{-\infty}\left(x^3+x-3\right)\)
+  </li><li> \(\limx{+\infty}\left(x^3+x^2-3\right)\)
+  </li><li> \(\limx{+\infty}\dfrac{1}{1+\e^{-x}}\)
+  </li><li> \(\limx{-\infty}\dfrac{1}{1+\e^{-x}}\)
+  </li><li> \(\limx{+\infty}\dfrac{1}{\e^x+\e^{-x}}\)
+  </li><li> \(\limx{+\infty}\left(\dfrac1{x^3}+4\sqrt x\right)\)
+  </li><li> \(\limxx{0}{x&gt;0}\left(\dfrac1{x^3}+4\sqrt x\right)\)
+  </li><li> \(\limxx{1}{x&gt;1}\dfrac{2x}{1-x}\)
+  </li><li> \(\limxx{1}{x&lt;1}\dfrac{2x}{1-x}\)
+  </li><li> \(\limx{+\infty}\dfrac{2x}{1-x}\)
+  </li><li> \(\limx{-\infty}\dfrac{2x}{1-x}\)
+  </li><li> \(\limx{+\infty}(1-2x)\e^x\)
+  </li><li> \(\limx{+\infty}\sqrt{x^2-3x+1}\)
+  </li><li> \(\limx{-\infty}\sqrt{x^2-3x+1}\)
+  </li><li> \(\limx{-\infty}\e^{-x^2+7x-3}\)
+  </li><li> \(\limx{-\infty}\exp\left(\tfrac{1-x^4}{2+x+x^3}\right)\)
+  </li><li> \(\limx{+\infty}\exp\left(\tfrac{1-x^4}{2+x+x^3}\right)\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Composées</h3><span id="au:3"></span>
+Pour tout réel \(x\), on pose \(f(x)=x^2+1\), \(g(x)=3x+2\) et \(h(x)=2-x\).
+Donner une expression de \((f\circ g)(x)\), \((g\circ f)(x)\), \((h\circ g)(x)\) et \((f\circ g\circ h)(x)\).
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Involutions</h3><span id="au:4"></span>
+Soit \(f\) une fonction définie sur un ensemble \(E\), à valeurs dans \(E\). On dit que \(f\) est une
+<strong>involution</strong> de \(E\) si, pour tout \(x\in E\), \((f\circ f)(x)=x\).
+
+  <ol><li> Montrer que la fonction \(x\mapsto\dfrac1x\) est une involution de \(\R^*\).
+  </li><li> Soit \(a\) un réel. Montrer que la fonction \(x\mapsto a-x\) est une involution de \(\R\).
+  </li><li> Soit \(a\) et \(b\) deux réels, avec \(b\neq0\). Montrer que la fonction
+  \(x\mapsto\dfrac{b}{x-a}+a\) est une involution de \(\R\setminus\{a\}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Une fonction rationnelle</h3><span id="au:5"></span>
+On considère la fonction \(f:x\mapsto\dfrac{x^2-4x-12}{2x^2+x-3}\).
+
+  <ol><li> Déterminer l&#x27;ensemble de définition \(D\) de la fonction \(f\).
+  </li><li> Déterminer les limites de \(f\) en \(-\infty\), en \(-\frac32\) (à gauche et à droite),
+  en \(1\) (à gauche et à droite) et en \(+\infty\).
+  </li><li> Justifier que \(f\) est dérivable sur \(D\) et exprimer \(f&#x27;(x)\) pour tout réel \(x\) de \(D\).
+  </li><li> En déduire le tableau de variation de \(f\) sur \(D\).
+  </li><li> Tracer l&#x27;allure de la courbe de \(f\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Avec une racine</h3><span id="au:6"></span>
+On considère la fonction \(f:x\mapsto\dfrac{\sqrt{x^2-3x+2}}{x+1}\).
+
+  <ol><li> Donner l&#x27;ensemble de définition de \(f\).
+  </li><li> Déterminer les limites éventuelles de \(f\) en \(-\infty\), en \(+\infty\), et en \(-1\)
+  (à gauche et à droite).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Une forme « \(\frac00\)  »</h3><span id="au:7"></span>
+
+  <ol><li> Trouver trois réels \(a\), \(b\) et \(c\) tels que, pour tout réel \(x\),
+  <div class="formule">\[2x^3+6x^2-9x+1=(x-1)\left(ax^2+bx+c\right).\]</div>
+  </li><li> En déduire \(\limx{1}\dfrac{2x^3+6x^2-9x+1}{3x^2-x-2}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Avec un nombre dérivé</h3><span id="au:8"></span>
+On rappelle qu&#x27;une fonction \(f\) est dérivable en \(a\) si le taux de variation
+\(\dfrac{f(a+h)-f(a)}{h}\) admet une limite finie lorsque \(h\) tend vers \(0\).
+
+  <ol><li> Écrire le taux de variation de la fonction \(f:x\mapsto\e^x\) entre \(0\) et \(h\).
+  </li><li> Que vaut \(f&#x27;(0)\) ? En déduire \(\limx{0}\dfrac{\e^x-1}{x}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Théorèmes de comparaison et croissances comparées th. 17 à th. 20</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Comparaison</h3><span id="au:9"></span>
+Déterminer les limites suivantes.
+
+  <ol type="a"><li> \(\limx{+\infty}\left(\e^x+\sin(x)\right)\)
+  </li><li> \(\limx{+\infty}\left(x^2+\dfrac3x\right)\)
+  </li><li> \(\limx{+\infty}\sqrt{x^2+1}\)
+  </li><li>* \(\limx{-\infty}\left(\cos(4x)-3\right)x^3\)
+  </li><li>* \(\limx{+\infty}\left(\cos(4x)-3\right)x^3\)
+  </li><li> \(\limx{+\infty}\left(1+\dfrac{\sin(x)}{\sqrt x}\right)\)
+  </li><li> \(\limx{+\infty}\dfrac{x+2\sin(x)}{x}\)
+  </li><li> \(\limx{-\infty}\dfrac{x+2\sin(x)}{x}\)
+  </li><li> \(\limx{+\infty}\dfrac{x+\cos(x)}{x+\sin(x)}\)
+  </li><li>* \(\limx{+\infty}\dfrac{3\sin(x)+2\cos(x)}{x^3}\)
+  </li><li>* \(\limx{+\infty}\sqrt{x+\sin(x)+3}\)
+  </li><li>* \(\limx{+\infty}\left(2x^2-3x+\sin(4x)\right)\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Croissances comparées</h3><span id="au:10"></span>
+Déterminer les limites suivantes.
+
+  <ol type="a"><li> \(\limx{+\infty}x^5\e^{-x}\)
+  </li><li> \(\limx{-\infty}x^5\e^{-x}\)
+  </li><li> \(\limx{+\infty}\dfrac{\e^{4x}}{x^2}\)
+  </li><li> \(\limx{+\infty}\dfrac{\e^x-1}{\e^x+x}\)
+  </li><li> \(\limx{-\infty}\dfrac{\e^x-1}{\e^x+x}\)
+  </li><li> \(\limx{+\infty}\dfrac{\e^{3x}}{28x}\)
+  </li><li> \(\limx{-\infty}\dfrac{\e^{3x}}{28x}\)
+  </li><li> \(\limx{+\infty}\dfrac{\e^x+\e^{-x}}{x}\)
+  </li><li> \(\limx{-\infty}\dfrac{\e^x+\e^{-x}}{x}\)
+  </li><li> \(\limxx{0}{x&gt;0}\dfrac{\e^x+\e^{-x}}{x}\)
+  </li><li> \(\limxx{0}{x&lt;0}\dfrac{\e^x+\e^{-x}}{x}\)
+  </li><li> \(\limx{+\infty}\dfrac{\left(2+\cos(x)\right)\e^x}{x}\)
+  </li><li> \(\limx{-\infty}\dfrac{\left(2+\cos(x)\right)\e^x}{x}\)
+  </li><li> \(\limx{+\infty}\left(x^2\e^{-x}-x\right)\)
+  </li><li>* \(\limx{+\infty}\dfrac{3x\e^x+4\e^x+3x}{\e^{2x}+\e^x+1}\)
+  </li><li>* \(\limx{-\infty}\dfrac{3x\e^x+4\e^x+3x}{\e^{2x}+\e^x+1}\)
+  </li><li>* \(\limx{+\infty}\left(\e^x-3x^2+5x-1\right)\)
+  </li><li>* \(\limx{-\infty}\left(\e^x-3x^2+5x-1\right)\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Tangente hyperbolique</h3><span id="au:11"></span>
+La fonction <strong>tangente hyperbolique</strong>, notée \(\operatorname{th}\), est définie pour tout réel \(x\) par
+<div class="formule">\[\operatorname{th}(x)=\frac{\e^x-\e^{-x}}{\e^x+\e^{-x}}.\]</div>
+
+  <ol><li> Déterminer \(\limx{-\infty}\operatorname{th}(x)\) et \(\limx{+\infty}\operatorname{th}(x)\).
+  </li><li> Justifier que \(\operatorname{th}\) est dérivable sur \(\R\) et que, pour tout réel \(x\),
+  <div class="formule">\[\operatorname{th}&#x27;(x)=\frac{4}{\left(\e^x+\e^{-x}\right)^2}.\]</div>
+  </li><li> En déduire le tableau de variation de \(\operatorname{th}\).
+  </li><li> Déterminer une équation de la tangente à la courbe de \(\operatorname{th}\) au point d&#x27;abscisse \(0\).
+  </li><li> Tracer l&#x27;allure de la courbe de \(\operatorname{th}\) et de cette tangente.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p></article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Étude complète</h3><span id="au:12"></span>
+On considère la fonction \(f:x\mapsto\dfrac{\e^x}{x^2+1}\).
+Étudier la fonction \(f\) (ensemble de définition, variations, signe et limites),
+puis esquisser sa courbe représentative.
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p></article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Une asymptote oblique</h3><span id="au:13"></span>
+On considère la fonction \(f\) définie pour tout réel \(x\neq-1\) par
+<div class="formule">\[f(x)=\frac{x^2+3x-4}{2x+2}.\]</div>
+
+  <ol><li> Étudier la fonction \(f\) : variations, signe, limites.
+  </li><li> Pour tout réel \(x\neq-1\), on pose \(g(x)=f(x)-\left(\dfrac12x+1\right)\).
+
+    <ol><li> Montrer que, pour tout réel \(x\neq-1\), \(g(x)=-\dfrac{6}{2x+2}\).
+    </li><li> En déduire \(\limx{+\infty}g(x)\) et \(\limx{-\infty}g(x)\). Que peut-on en déduire pour la droite
+    d&#x27;équation \(y=\frac12x+1\) ? (Voir la définition d&#x27;une asymptote oblique dans
+    l&#x27;exercice <a href="#ex:asymptote-oblique">75</a>.)
+  </li></ol>
+  </li><li> Dans un même repère, tracer cette droite et la courbe représentative de \(f\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p></article><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Une autre asymptote oblique</h3><span id="au:14"></span>
+On considère la fonction \(f\) définie pour tout réel \(x\neq1\) par \(f(x)=\dfrac{x^2}{x-1}\).
+
+  <ol><li> Déterminer trois réels \(a\), \(b\) et \(c\) tels que, pour tout réel \(x\neq1\),
+  <div class="formule">\[f(x)=ax+b+\frac{c}{x-1}.\]</div>
+  </li><li> En déduire que la courbe de \(f\) admet une asymptote oblique en \(+\infty\) et en \(-\infty\),
+  dont on donnera une équation.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p></article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Deux asymptotes obliques</h3><span id="au:15"></span>
+On considère la fonction \(f:x\mapsto\sqrt{x^2-3x+2}\).
+
+  <ol><li> Donner l&#x27;ensemble de définition \(D\) de \(f\).
+  </li><li> Déterminer \(\limx{+\infty}f(x)\) et \(\limx{-\infty}f(x)\).
+  </li><li> Étudier les variations de \(f\) sur \(D\).
+  </li><li> Écrire le polynôme \(x^2-3x+2\) sous forme canonique.
+  </li><li> En déduire que la droite d&#x27;équation \(y=x-\frac32\) est asymptote à la courbe de \(f\) en \(+\infty\),
+  et que la droite d&#x27;équation \(y=\frac32-x\) est asymptote à la courbe de \(f\) en \(-\infty\).
+  </li><li> Tracer l&#x27;allure de la courbe de \(f\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Compléments de dérivation th. 21 à déf. 25</div><div class="renvoi-liens"><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Variations</h3><span id="au:16"></span>
+Dresser le tableau de variation, limites comprises, de la fonction \(f:x\mapsto\left(-x^2+x+1\right)\e^{1-3x}\)
+définie sur \(\R\).
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p></article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Dérivées de composées</h3><span id="au:17"></span>
+Dériver les fonctions suivantes, dérivables sur l&#x27;intervalle donné.
+
+  <ol><li> \(f_1:x\mapsto(3x+2)^2\) sur \(\R\)
+  </li><li> \(f_2:x\mapsto\left(6x^2+3x+4\right)^3\) sur \(\R\)
+  </li><li> \(f_3:x\mapsto\e^{\sqrt x}\) sur \(\Intoo{0}{+\infty}\)
+  </li><li> \(f_4:x\mapsto\sqrt{2x^2-5x+7}\) sur \(\R\)
+  </li><li> \(f_5:x\mapsto\dfrac1{(3x+6)^2}\) sur \(\Intoo{-2}{+\infty}\)
+  </li><li> \(f_6:x\mapsto\e^{x+\frac1x}\) sur \(\Intoo{-\infty}{0}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p></article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Exponentielle d&#x27;un polynôme</h3><span id="au:18"></span>
+On considère la fonction \(f:x\mapsto\e^{3x^2+2x-1}\), définie sur \(\R\).
+
+  <ol><li> Justifier que \(f\) est dérivable sur \(\R\) et calculer \(f&#x27;(x)\) pour tout réel \(x\).
+  </li><li> Dresser le tableau de variation de \(f\) (limites comprises).
+  </li><li> Déterminer une équation de la tangente à la courbe de \(f\) au point d&#x27;abscisse \(-1\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p></article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Racine d&#x27;un polynôme</h3><span id="au:19"></span>
+Dresser le tableau de variation de la fonction \(f:x\mapsto\sqrt{x^2-4x+5}\), définie et dérivable sur \(\R\),
+puis tracer l&#x27;allure de sa courbe représentative.
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p></article><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Un demi-cercle</h3><span id="au:20"></span>
+On considère la fonction \(f:x\mapsto\sqrt{1-x^2}\). On note \(D\) son ensemble de définition et \(D&#x27;\)
+l&#x27;ensemble des réels où elle est dérivable.
+
+  <ol><li> Déterminer \(D\) et \(D&#x27;\).
+  </li><li> Donner une expression de \(f&#x27;(x)\) pour tout \(x\in D&#x27;\).
+  </li><li> Pour tout réel \(x\in D\), on pose \(g(x)=\e^{\sqrt{1-x^2}}\).
+
+    <ol><li> Justifier que \(g\) est dérivable sur \(D&#x27;\) et calculer \(g&#x27;(x)\) pour tout \(x\in D&#x27;\).
+    </li><li> En déduire les variations de \(g\), puis tracer l&#x27;allure de sa courbe représentative.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p></article><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Sans dériver un quotient</h3><span id="au:21"></span>
+On considère la fonction \(f:x\mapsto\dfrac{\e^x}{\sqrt x}\), définie sur \(\Intoo{0}{+\infty}\).
+
+  <ol><li> Justifier que \(f\) est dérivable sur \(\Intoo{0}{+\infty}\) et que, pour tout réel \(x&gt;0\),
+  <div class="formule">\[f&#x27;(x)=\frac{(2x-1)\e^x}{2x\sqrt x}.\]</div>
+  </li><li> Dresser le tableau de variation de \(f\) sur \(\Intoo{0}{+\infty}\).
+</li></ol>
+On considère désormais la fonction \(g:x\mapsto\dfrac{\e^{x^2+x+1}}{\sqrt{x^2+x+1}}\).
+On remarque que, pour tout réel \(x\), \(g(x)=f\left(x^2+x+1\right)\).
+
+  <ol start="3"><li> Justifier que \(g\) est définie et dérivable sur \(\R\) et que, pour tout réel \(x\),
+  <div class="formule">\[g&#x27;(x)=\frac{(2x+1)\left(2x^2+2x+1\right)\e^{x^2+x+1}}{2\left(x^2+x+1\right)\sqrt{x^2+x+1}}.\]</div>
+  </li><li> Dresser le tableau de variation de \(g\) sur \(\R\).
+</li></ol>
+<em>Ne pas utiliser la dérivée d&#x27;un quotient vous épargnera de longs et pénibles calculs.</em>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p></article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Dérivées secondes</h3><span id="au:22"></span>
+Pour chacune des fonctions suivantes, deux fois dérivables sur l&#x27;intervalle indiqué, donner une expression
+de la dérivée seconde.
+
+  <ol><li> \(f_1:x\mapsto6x^2+2x-1\) sur \(\R\)
+  </li><li> \(f_2:x\mapsto3x^2+2x-\dfrac3x\) sur \(\Intoo{-\infty}{0}\)
+  </li><li> \(f_3:x\mapsto x^2\e^{3x+1}\) sur \(\R\)
+  </li><li> \(f_4:x\mapsto\dfrac{3x^2-1}{x}\) sur \(\Intoo{-\infty}{0}\)
+  </li><li> \(f_5:x\mapsto\left(1-6x^2\right)\e^{3x+2}\) sur \(\R\)
+  </li><li> \(f_6:x\mapsto\dfrac{\e^x}{x}\) sur \(\Intoo{0}{+\infty}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p></article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> De \(f&#x27;&#x27;\) à \(f\)</h3><span id="au:23"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=3x^4+16x^3-66x^2-360x+120\).
+
+  <ol><li> Soit \(x\) un réel. Que vaut \(f&#x27;(x)\) ? Que vaut \(f&#x27;&#x27;(x)\) ?
+  </li><li> Dresser le tableau de signes de \(f&#x27;&#x27;\), puis en déduire le tableau de variation de \(f&#x27;\).
+  </li><li> On indique de plus que \(f&#x27;(-5)=f&#x27;(-2)=f&#x27;(3)=0\). Dresser le tableau de signes de \(f&#x27;\)
+  et en déduire le tableau de variation de \(f\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p></article><article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Une relation</h3><span id="au:24"></span>
+Soit \(a\) et \(b\) deux réels. Pour tout réel \(x\), on pose \(f(x)=(ax+b)\e^x\).
+
+  <ol><li> Justifier que \(f\) est deux fois dérivable sur \(\R\), puis donner une expression de \(f&#x27;(x)\) et de \(f&#x27;&#x27;(x)\).
+  </li><li> Montrer que, pour tout réel \(x\), \(f&#x27;&#x27;(x)-2f&#x27;(x)+f(x)=0\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p></article><article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Dérivées successives</h3><span id="au:25"></span>
+(Notation \(f^{(n)}\) : voir l&#x27;exercice <a href="#ex:derivee-n">78</a>.)
+
+  <ol><li> On considère la fonction \(f:x\mapsto x\e^x\). Montrer par récurrence que, pour tout entier naturel \(n\),
+  \(f\) est \(n\) fois dérivable et, pour tout réel \(x\), \(f^{(n)}(x)=(x+n)\e^x\).
+  </li><li> On considère la fonction \(g:x\mapsto x\e^{-x}\). Montrer par récurrence que, pour tout entier
+  naturel \(n\), \(g\) est \(n\) fois dérivable et, pour tout réel \(x\), \(g^{(n)}(x)=(-1)^n(x-n)\e^{-x}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p></article><article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Variations et dérivée seconde</h3><span id="au:26"></span>
+On considère la fonction \(f:x\mapsto\e^{x^2+2x-5}\), définie et deux fois dérivable sur \(\R\).
+
+  <ol><li> Dresser le tableau de variation de \(f\).
+  </li><li> Déterminer une expression de \(f&#x27;&#x27;(x)\) pour tout réel \(x\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Reconnais une fonction de la forme exponentielle de u.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour le signe de la dérivée, exploite la stricte positivité de l’exponentielle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Dérive ensuite le produit obtenu pour calculer la dérivée seconde.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Factorise cette dérivée par l’exponentielle avant d’étudier son signe.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html#partie-5" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p><p class="navigation-correction"><a href="#correction-65">Voir la correction</a></p></article><article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Un carré</h3><span id="au:27"></span>
+Pour tout réel \(x\), on pose \(f(x)=\left(\dfrac{x^2-2x-3}{2}\right)^2\).
+
+  <ol><li> Justifier que \(f\) est dérivable sur \(\R\) et calculer \(f&#x27;(x)\) pour tout réel \(x\).
+  </li><li> En déduire les variations de \(f\) sur \(\R\) et tracer sa courbe représentative.
+  </li><li> Justifier que \(f\) est deux fois dérivable sur \(\R\). Donner une expression de \(f&#x27;&#x27;(x)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-66">Voir la correction</a></p></article><article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Exponentielle de l&#x27;inverse</h3><span id="au:28"></span>
+Donner une expression de la dérivée seconde de la fonction \(f:x\mapsto\e^{\frac1x}\) sur \(\Intoo{0}{+\infty}\).
+<p class="navigation-correction"><a href="#correction-67">Voir la correction</a></p></article><article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Bac : un modèle logistique</h3><span id="au:29"></span>
+<strong>Partie A.</strong> Soit \(a\) et \(b\) deux réels. On considère la fonction \(f\) définie sur
+\(\Intfo{0}{+\infty}\) par <div class="formule">\[f(x)=\frac{a}{1+\e^{-bx}}.\]</div>
+Sa courbe \(\Cf\), ci-dessous, passe par le point \(A(0\pv0{,}5)\). La tangente à \(\Cf\) au point \(A\) passe
+par le point \(B(10\pv1)\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-010.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Déterminer graphiquement \(f(0)\) et \(f&#x27;(0)\).
+  </li><li> Justifier que \(a=1\).
+  </li><li> On admet que \(f\) est dérivable sur \(\Intfo{0}{+\infty}\). Vérifier que, pour tout réel \(x\geqslant0\),
+  <div class="formule">\[f&#x27;(x)=\frac{b\,\e^{-bx}}{\left(1+\e^{-bx}\right)^2}.\]</div>
+  </li><li> En utilisant les données de l&#x27;énoncé, déterminer \(b\).
+</li></ol>
+<strong>Partie B.</strong> La proportion d&#x27;individus qui possèdent un certain équipement dans une population est
+modélisée par la fonction \(p\) définie sur \(\Intfo{0}{+\infty}\) par <div class="formule">\[p(x)=\frac{1}{1+\e^{-0{,}2x}},\]</div>
+où \(x\) est le temps écoulé, en années, depuis le 1<sup>er</sup>janvier 2020.
+
+  <ol><li> Quelle est, pour ce modèle, la proportion d&#x27;individus équipés au 1<sup>er</sup>janvier 2030 ?
+  (Valeur arrondie au centième.)
+  </li><li>
+    <ol><li> Déterminer le sens de variation de la fonction \(p\) sur \(\Intfo{0}{+\infty}\).
+    </li><li> Montrer que, pour tout réel \(x\geqslant0\), \(p(x)&lt;1\). Ce résultat est-il cohérent avec le contexte ?
+    </li><li> Déterminer \(\limx{+\infty}p(x)\) et interpréter ce résultat.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-68">Voir la correction</a></p></article><article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Bac : la queue du lézard</h3><span id="au:30"></span>
+Lorsque la queue d&#x27;un lézard des murailles casse, elle repousse toute seule en une soixantaine de jours.
+On modélise la longueur, en centimètres, de la queue du lézard en fonction du nombre \(x\) de jours de
+repousse par la fonction \(f\) définie sur \(\Intfo{0}{+\infty}\) par \(f(x)=10\,\e^{u(x)}\), où \(u\) est la
+fonction définie sur \(\Intfo{0}{+\infty}\) par <div class="formule">\[u(x)=-\e^{2-\frac{x}{10}}.\]</div>
+On admet que \(u\) et \(f\) sont dérivables sur \(\Intfo{0}{+\infty}\).
+
+  <ol><li>
+    <ol><li> Vérifier que, pour tout réel \(x\geqslant0\), \(u&#x27;(x)=-\dfrac1{10}u(x)\).
+    </li><li> En déduire que, pour tout réel \(x\geqslant0\), \(f&#x27;(x)=-u(x)\,\e^{u(x)}\).
+    </li><li> Quel est le sens de variation de \(f\) sur \(\Intfo{0}{+\infty}\) ?
+  </li></ol>
+  </li><li>
+    <ol><li> Calculer \(f(20)\). En déduire la longueur de la queue après vingt jours de repousse,
+    arrondie au millimètre.
+    </li><li> Déterminer \(\limx{+\infty}u(x)\) et en déduire \(\limx{+\infty}f(x)\).
+    </li><li> Selon ce modèle, la queue du lézard peut-elle mesurer \(11\) cm ?
+  </li></ol>
+  </li><li> On admet que la vitesse de croissance au bout de \(x\) jours est \(f&#x27;(x)\), que \(f&#x27;\) est dérivable
+  sur \(\Intfo{0}{+\infty}\) et que, pour tout réel \(x\geqslant0\),
+  <div class="formule">\[f&#x27;&#x27;(x)=\frac1{10}\,u(x)\,\e^{u(x)}\big(1+u(x)\big).\]</div>
+
+    <ol><li> Déterminer les variations de \(f&#x27;\) sur \(\Intfo{0}{+\infty}\).
+    </li><li> Au bout de combien de jours la vitesse de croissance est-elle maximale ?
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-69">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Limites en un point  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+
+Calculer les limites des fonctions suivantes au point \(a\) indiqué.
+
+  <ol><li> \(\dfrac{1}{x-1}-\dfrac{2}{x^2-1}\)   en \(a=1\)
+  </li><li> \(\dfrac{x^3-x-6}{x^2-4}\)   en \(a=2\)
+  </li><li> \(\dfrac1x-\sqrt{1+\dfrac{1}{x^2}}\)   en \(a=0\)
+</li></ol>
+
+</article><article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Limite en 1  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On considère la fonction \(f\) définie sur \(\R\setminus\{-1\pv1\}\) par
+<div class="formule">\[f(x)=\frac{2x^2-5x+3}{x^2-1}.\]</div>
+Calculer la limite de cette fonction en \(a=1\).
+</article><article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> Approcher \(\sqrt{1+x}\)  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+On considère les fonctions \(f\), \(g\) et \(h\) définies par les formules :
+<div class="formule">\[f(x)=\sqrt{1+x},\qquad g(x)=\frac1x\big(f(x)-1\big)\]</div>
+<div class="formule">\[\text{et}\quad h(x)=\frac1x\left(g(x)-\frac12\right).\]</div>
+
+  <ol><li> Déterminer leur limite en \(0\).
+  </li><li> En déduire qu&#x27;il existe une fonction \(x\mapsto\varepsilon(x)\), définie sur \(\Intfo{-1}{+\infty}\),
+  de limite nulle en \(0\), et telle que :
+  <div class="formule">\[\forall x\in\Intfo{-1}{+\infty},\quad f(x)=1+\frac x2-\frac{x^2}{8}+x^2\varepsilon(x).\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> Limite en 4  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit la fonction de \(\R\) dans \(\R\) définie par
+<div class="formule">\[f(x)=\frac{\sqrt x-2}{x-4}.\]</div>
+
+  <ol><li> Calculer son ensemble de définition.
+  </li><li> Calculer la limite de \(f\) en \(4\) (détailler et justifier toutes les étapes).
+</li></ol>
+</article><article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> Deux asymptotes  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Justifier que la fonction \(f:x\mapsto\dfrac{x}{\e^x-x}\) est définie sur \(\R\).<br><br>Montrer que la courbe représentative de cette fonction admet deux asymptotes que l&#x27;on précisera.
+</article><article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span> Asymptote oblique  <span class="fusees" aria-label="Approfondissement">🚀</span></h3><span id="ex:asymptote-oblique"></span>
+<em>Définition.</em> Soit \(f\) une fonction définie au voisinage de \(+\infty\), \(\Cf\) sa courbe
+représentative, et \(m\), \(p\) deux réels. On dit que la droite \((d)\) d&#x27;équation \(y=mx+p\) est
+<strong>asymptote</strong> à \(\Cf\) en \(+\infty\) si <div class="formule">\[\limx{+\infty}\big(f(x)-(mx+p)\big)=0.\]</div>
+Lorsque \(m\neq0\), on parle d&#x27;<strong>asymptote oblique</strong>. Définition analogue en \(-\infty\).<br><br>
+Pour chaque réel \(a\) non nul et différent de 1, on considère la fonction \(f_a\) définie
+sur \(\R\setminus\{2\}\) par <div class="formule">\[f_a(x)=\frac{ax^2-2x}{x-2}.\]</div>
+On note \(\Cc_a\) sa courbe représentative.
+
+  <ol><li> Selon les valeurs du réel \(a\in\R^*\setminus\{1\}\), quelle est la limite de \(f_a\) en \(+\infty\) ?
+  </li><li> En déterminant la limite de \(x\mapsto\dfrac{f_a(x)}{x}\), puis la limite de
+  \(x\mapsto f_a(x)-ax\), en \(+\infty\), justifier que la courbe \(\Cc_a\) admet une droite
+  asymptote \((d_a)\) en \(+\infty\) dont on donnera une équation.
+  </li><li> Lorsque \(x&gt;2\), étudier la position de la courbe \(\Cc_a\) par rapport à son asymptote \((d_a)\).
+  </li><li> Examiner le cas \(a=0\), puis le cas \(a=1\).
+</li></ol>
+</article><article class="exercice" id="exercice-76"><h3><span class="numero">Exercice 76</span> Asymptotes obliques  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Pour chaque réel \(k&gt;0\), on considère la fonction \(f_k\) définie sur \(\R\) par
+<div class="formule">\[f_k(x)=x+\frac{1-k\e^x}{1+k\e^x}.\]</div>
+
+  <ol><li> Déterminer la limite de \(f_k\) en \(+\infty\), puis en \(-\infty\).
+  </li><li> Justifier que, pour tout réel \(x\), <div class="formule">\[x-1&lt;f_k(x)&lt;x+1.\]</div>
+  En déduire une autre façon de déterminer la limite de \(f_k\) en \(+\infty\), puis en \(-\infty\).<br><br>  Contrôler graphiquement en choisissant une valeur pour le réel \(k&gt;0\).
+  </li><li> Que peut-on dire des droites \((d)\) et \((d&#x27;)\) d&#x27;équations respectives \(y=x-1\) et \(y=x+1\) ?
+  (Voir la définition d&#x27;une asymptote oblique dans l&#x27;exercice <a href="#ex:asymptote-oblique">75</a>.)
+  </li><li> Écrire une fonction Python qui renvoie un réel \(A&gt;0\) tel que, pour \(x&gt;A\),
+  \(f_k(x)-(x-1)&lt;10^{-P}\), l&#x27;entier \(P\) et le réel \(k&gt;0\) étant ses paramètres.
+</li></ol>
+</article><article class="exercice" id="exercice-77"><h3><span class="numero">Exercice 77</span> Parité, périodicité  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(f\) une fonction dérivable sur \(\R\).
+
+  <ol><li> Montrer que si \(f\) est paire, alors \(f&#x27;\) est impaire. Étudier la réciproque.
+  </li><li> Montrer que si \(f\) est impaire, alors \(f&#x27;\) est paire.
+  On suppose que \(f(0)=0\). La réciproque est-elle vraie ?
+  </li><li> Montrer que si \(f\) est périodique, alors il en est de même de \(f&#x27;\).
+  La réciproque est-elle vraie ?
+</li></ol>
+</article><article class="exercice" id="exercice-78"><h3><span class="numero">Exercice 78</span> Dérivée \(n\)-ième (1)  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3><span id="ex:derivee-n"></span>
+<em>Notation.</em> Si \(u\) est dérivable autant de fois que nécessaire, on note \(u^{(0)}=u\), et,
+pour tout entier naturel \(n\), \(u^{(n+1)}=\left(u^{(n)}\right)&#x27;\) : \(u^{(n)}\) est la
+<strong>dérivée \(n\)-ième</strong> de \(u\) (ainsi \(u^{(1)}=u&#x27;\) et \(u^{(2)}=u&#x27;&#x27;\)).
+
+  <ol><li> Soit \(a\) un réel donné. Déterminer les dérivées première, seconde et troisième de la
+  fonction \(u_a\) définie sur \(\R\setminus\{a\}\) par \(u_a(x)=\dfrac{1}{x-a}\).<br><br>  En déduire une conjecture donnant la dérivée \(n\)-ième de \(u_a\), avec \(n\in\N\).
+  Démontrer cette conjecture.
+  </li><li> Soit \(f\) la fonction définie sur \(\R\setminus\{-1\pv1\}\) par \(f(x)=\dfrac{2x}{x^2-1}\).
+  Déterminer deux réels \(\alpha\) et \(\beta\) tels que, pour tout \(x\in\R\setminus\{-1\pv1\}\),
+  <div class="formule">\[f(x)=\frac{\alpha}{x+1}+\frac{\beta}{x-1}.\]</div>
+  En déduire la dérivée \(n\)-ième de la fonction \(f\).
+</li></ol>
+</article><article class="exercice" id="exercice-79"><h3><span class="numero">Exercice 79</span> Dérivée \(n\)-ième (2)  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2\e^x\)
+(notation \(f^{(n)}\) : voir l&#x27;exercice <a href="#ex:derivee-n">78</a>).
+
+  <ol><li> Montrer que, pour tout entier \(n\geqslant1\), il existe deux réels \(a_n\) et \(b_n\) tels que
+  <div class="formule">\[\forall x\in\R,\quad f^{(n)}(x)=\left(x^2+a_nx+b_n\right)\e^x.\]</div>
+  </li><li> Expliciter \(f^{(n)}(x)\) en fonction de \(n\) et de \(x\).
+</li></ol>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-40"><h3>Exercice 40</h3> <strong>1.</strong> \(\limx{-\infty}f(x)=2\) ; \(\limxx{-4}{x&lt;-4}f(x)=-\infty\), \(\limxx{-4}{x&gt;-4}f(x)=+\infty\) ;
+\(\limxx{5}{x&lt;5}f(x)=\limxx{5}{x&gt;5}f(x)=+\infty\) ; \(\limx{+\infty}f(x)=1\). 
+<strong>2.</strong> Asymptotes verticales \(x=-4\) et \(x=5\) ; horizontales \(y=2\) en \(-\infty\) et \(y=1\) en \(+\infty\).<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> <strong>a.</strong> \(+\infty\)  <strong>b.</strong> \(-\infty\)  <strong>c.</strong> \(+\infty\) 
+<strong>d.</strong> \(1\)  <strong>e.</strong> \(0\)  <strong>f.</strong> \(0\)  <strong>g.</strong> \(+\infty\) 
+<strong>h.</strong> \(+\infty\)  <strong>i.</strong> \(-\infty\) (\(1-x\to0^-\))  <strong>j.</strong> \(+\infty\) 
+<strong>k.</strong> \(-2\)  <strong>l.</strong> \(-2\) (diviser par \(x\))  <strong>m.</strong> \(-\infty\) 
+<strong>n.</strong> \(+\infty\)  <strong>o.</strong> \(+\infty\)  <strong>p.</strong> \(0\) 
+<strong>q.</strong> \(+\infty\) (la fraction tend vers \(+\infty\))  <strong>r.</strong> \(0\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> \((f\circ g)(x)=9x^2+12x+5\) ; \((g\circ f)(x)=3x^2+5\) ; \((h\circ g)(x)=-3x\) ;
+\((f\circ g\circ h)(x)=(8-3x)^2+1=9x^2-48x+65\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>1.</strong> \(\dfrac1{1/x}=x\).  <strong>2.</strong> \(a-(a-x)=x\). 
+<strong>3.</strong> \(\dfrac b{x-a}+a\neq a\) car \(b\neq0\), et \(\dfrac{b}{\frac b{x-a}+a-a}+a=(x-a)+a=x\).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> <strong>1.</strong> \(2x^2+x-3=(2x+3)(x-1)\), donc \(D=\R\setminus\left\{-\frac32\pv1\right\}\). 
+<strong>2.</strong> \(\dfrac12\) en \(\pm\infty\) ; en \(-\frac32\) : \(-\infty\) à gauche, \(+\infty\) à droite ;
+en \(1\) : \(+\infty\) à gauche, \(-\infty\) à droite. 
+<strong>3.</strong> \(f&#x27;(x)=\dfrac{9x^2+42x+24}{\left(2x^2+x-3\right)^2}=\dfrac{3(x+4)(3x+2)}{\left(2x^2+x-3\right)^2}\). 
+<strong>4.</strong> \(f\) croissante sur \(\Intof{-\infty}{-4}\), décroissante sur \(\Intfo{-4}{-\frac32}\) et
+\(\Intof{-\frac32}{-\frac23}\), croissante sur \(\Intfo{-\frac23}{1}\) et \(\Intoo{1}{+\infty}\) ;
+\(f(-4)=\dfrac45\), \(f\left(-\dfrac23\right)=\dfrac{16}5\).<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> <strong>1.</strong> \(\Intoo{-\infty}{-1}\cup\Intof{-1}{1}\cup\Intfo{2}{+\infty}\). 
+<strong>2.</strong> Pour \(x&gt;0\), \(\sqrt{x^2-3x+2}=x\sqrt{1-\frac3x+\frac2{x^2}}\) (et \(-x\sqrt{\cdots}\) pour \(x&lt;0\)) :
+limite \(1\) en \(+\infty\), \(-1\) en \(-\infty\) ; en \(-1\) : \(-\infty\) à gauche, \(+\infty\) à droite (numérateur \(\to\sqrt6\)).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> <strong>1.</strong> \(a=2\), \(b=8\), \(c=-1\).  <strong>2.</strong> \(3x^2-x-2=(x-1)(3x+2)\), donc pour
+\(x\neq1\) la fraction vaut \(\dfrac{2x^2+8x-1}{3x+2}\) : limite \(\dfrac95\).<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> <strong>1.</strong> \(\dfrac{\e^h-1}{h}\).  <strong>2.</strong> \(f&#x27;(0)=\e^0=1\), donc
+\(\limx{0}\dfrac{\e^x-1}{x}=1\).<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> <strong>a.</strong> \(+\infty\) (\(\geqslant\e^x-1\))  <strong>b.</strong> \(+\infty\) 
+<strong>c.</strong> \(+\infty\)  <strong>d.</strong> \(+\infty\) (\(\geqslant-2x^3\) pour \(x&lt;0\)) 
+<strong>e.</strong> \(-\infty\) (\(\leqslant-2x^3\) pour \(x&gt;0\))  <strong>f.</strong> \(1\) 
+<strong>g.</strong> \(1\)  <strong>h.</strong> \(1\)  <strong>i.</strong> \(1\) (diviser par \(x\)) 
+<strong>j.</strong> \(0\) (gendarmes, \(\pm\frac5{x^3}\))  <strong>k.</strong> \(+\infty\) (\(\geqslant\sqrt{x+2}\)) 
+<strong>l.</strong> \(+\infty\) (\(\geqslant2x^2-3x-1\)).<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> <strong>a.</strong> \(0\)  <strong>b.</strong> \(-\infty\)  <strong>c.</strong> \(+\infty\) 
+<strong>d.</strong> \(1\)  <strong>e.</strong> \(0\)  <strong>f.</strong> \(+\infty\)  <strong>g.</strong> \(0\) 
+<strong>h.</strong> \(+\infty\)  <strong>i.</strong> \(-\infty\)  <strong>j.</strong> \(+\infty\)  <strong>k.</strong> \(-\infty\) 
+<strong>l.</strong> \(+\infty\) (\(\geqslant\frac{\e^x}x\))  <strong>m.</strong> \(0\)  <strong>n.</strong> \(-\infty\) 
+<strong>o.</strong> \(0\)  <strong>p.</strong> \(-\infty\)  <strong>q.</strong> \(+\infty\)  <strong>r.</strong> \(-\infty\).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="correction-50"><h3>Exercice 50</h3> <strong>1.</strong> \(-1\) et \(1\) (multiplier par \(\e^x\), ou diviser par \(\e^x\)). 
+<strong>3.</strong> \(\operatorname{th}&#x27;&gt;0\) : \(\operatorname{th}\) est strictement croissante de \(-1\) à \(1\). 
+<strong>4.</strong> \(y=x\).<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="correction-51"><h3>Exercice 51</h3> \(D=\R\) ; \(f(x)&gt;0\) ; \(f&#x27;(x)=\dfrac{(x-1)^2\e^x}{\left(x^2+1\right)^2}\geqslant0\) : \(f\) est croissante ;
+\(\limx{-\infty}f(x)=0\) ; \(\limx{+\infty}f(x)=+\infty\) (car \(f(x)=\dfrac{\e^x}{x^2}\times\dfrac{x^2}{x^2+1}\)).<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article><article class="reponse" id="correction-52"><h3>Exercice 52</h3> <strong>1.</strong> \(f&#x27;(x)=\dfrac{x^2+2x+7}{2(x+1)^2}&gt;0\) : \(f\) croissante sur \(\Intoo{-\infty}{-1}\) et sur
+\(\Intoo{-1}{+\infty}\) ; limites \(-\infty\) en \(-\infty\), \(+\infty\) en \(-1^-\), \(-\infty\) en \(-1^+\), \(+\infty\) en \(+\infty\) ;
+\(f(x)=\dfrac{(x-1)(x+4)}{2(x+1)}\) : \(f(x)\geqslant0\) sur \(\Intfo{-4}{-1}\) et sur \(\Intfo{1}{+\infty}\), \(f(x)&lt;0\) ailleurs. 
+<strong>2. b)</strong> \(0\) en \(\pm\infty\) : la droite est asymptote oblique à la courbe en \(+\infty\) et en \(-\infty\).<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article><article class="reponse" id="correction-53"><h3>Exercice 53</h3> <strong>1.</strong> \(a=b=c=1\).  <strong>2.</strong> \(f(x)-(x+1)=\dfrac1{x-1}\to0\) : asymptote \(y=x+1\).<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article><article class="reponse" id="correction-54"><h3>Exercice 54</h3> <strong>1.</strong> \(D=\Intof{-\infty}{1}\cup\Intfo{2}{+\infty}\).  <strong>2.</strong> \(+\infty\) et \(+\infty\). 
+<strong>3.</strong> \(f&#x27;(x)=\dfrac{2x-3}{2\sqrt{x^2-3x+2}}\) : décroissante sur \(\Intof{-\infty}{1}\), croissante sur
+\(\Intfo{2}{+\infty}\) ; \(f(1)=f(2)=0\).  <strong>4.</strong> \(\left(x-\frac32\right)^2-\frac14\). 
+<strong>5.</strong> Avec \(X=x-\frac32\) : \(f(x)-|X|=\sqrt{X^2-\frac14}-|X|=\dfrac{-\frac14}{\sqrt{X^2-\frac14}+|X|}\to0\)
+(quantité conjuguée).<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article><article class="reponse" id="correction-55"><h3>Exercice 55</h3> \(f&#x27;(x)=\left(3x^2-5x-2\right)\e^{1-3x}=(3x+1)(x-2)\e^{1-3x}\) : \(f\) croissante sur
+\(\Intof{-\infty}{-\frac13}\), décroissante sur \(\Intff{-\frac13}{2}\), croissante sur \(\Intfo{2}{+\infty}\) ;
+\(f\left(-\frac13\right)=\dfrac59\e^2\), \(f(2)=-\e^{-5}\) ; limite \(-\infty\) en \(-\infty\), \(0\) en \(+\infty\)
+(croissances comparées).<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article><article class="reponse" id="correction-56"><h3>Exercice 56</h3> <strong>a.</strong> \(6(3x+2)\)  <strong>b.</strong> \(9(4x+1)\left(6x^2+3x+4\right)^2\) 
+<strong>c.</strong> \(\dfrac{\e^{\sqrt x}}{2\sqrt x}\)  <strong>d.</strong> \(\dfrac{4x-5}{2\sqrt{2x^2-5x+7}}\) 
+<strong>e.</strong> \(-\dfrac{6}{(3x+6)^3}\)  <strong>f.</strong> \(\left(1-\dfrac1{x^2}\right)\e^{x+\frac1x}\).<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article><article class="reponse" id="correction-57"><h3>Exercice 57</h3> <strong>1.</strong> \(f&#x27;(x)=(6x+2)\e^{3x^2+2x-1}\).  <strong>2.</strong> Décroissante sur
+\(\Intof{-\infty}{-\frac13}\), croissante sur \(\Intfo{-\frac13}{+\infty}\), minimum \(\e^{-\frac43}\) ; limite \(+\infty\)
+en \(\pm\infty\).  <strong>3.</strong> \(y=-4x-3\).<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article><article class="reponse" id="correction-58"><h3>Exercice 58</h3> \(f&#x27;(x)=\dfrac{x-2}{\sqrt{x^2-4x+5}}\) : décroissante sur \(\Intof{-\infty}{2}\), croissante sur
+\(\Intfo{2}{+\infty}\), minimum \(f(2)=1\) ; limite \(+\infty\) en \(\pm\infty\).<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article><article class="reponse" id="correction-59"><h3>Exercice 59</h3> <strong>1.</strong> \(D=\Intff{-1}{1}\), \(D&#x27;=\Intoo{-1}{1}\).  <strong>2.</strong> \(f&#x27;(x)=\dfrac{-x}{\sqrt{1-x^2}}\). 
+<strong>3.</strong> \(g&#x27;(x)=\dfrac{-x}{\sqrt{1-x^2}}\e^{\sqrt{1-x^2}}\) : \(g\) croissante sur \(\Intff{-1}{0}\), décroissante sur
+\(\Intff{0}{1}\) ; \(g(\pm1)=1\), \(g(0)=\e\).<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article><article class="reponse" id="correction-60"><h3>Exercice 60</h3> <strong>2.</strong> Décroissante sur \(\Intof{0}{\frac12}\), croissante sur \(\Intfo{\frac12}{+\infty}\) ;
+minimum \(f\left(\frac12\right)=\sqrt{2\e}\) ; limite \(+\infty\) en \(0\) et en \(+\infty\). 
+<strong>3.</strong> \(x^2+x+1&gt;0\) (\(\Delta&lt;0\)) et \(g&#x27;(x)=(2x+1)\,f&#x27;\left(x^2+x+1\right)\). 
+<strong>4.</strong> \(2x^2+2x+1&gt;0\) : \(g&#x27;(x)\) a le signe de \(2x+1\) ; minimum \(g\left(-\frac12\right)=f\left(\frac34\right)
+=\dfrac{2\e^{3/4}}{\sqrt3}\) ; limite \(+\infty\) en \(\pm\infty\).<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article><article class="reponse" id="correction-61"><h3>Exercice 61</h3> <strong>a.</strong> \(12\)  <strong>b.</strong> \(f_2&#x27;(x)=6x+2+\dfrac3{x^2}\), \(f_2&#x27;&#x27;(x)=6-\dfrac6{x^3}\) 
+<strong>c.</strong> \(\left(9x^2+12x+2\right)\e^{3x+1}\)  <strong>d.</strong> \(f_4(x)=3x-\dfrac1x\), \(f_4&#x27;&#x27;(x)=-\dfrac2{x^3}\) 
+<strong>e.</strong> \(\left(-54x^2-72x-3\right)\e^{3x+2}\)  <strong>f.</strong> \(\dfrac{\left(x^2-2x+2\right)\e^x}{x^3}\).<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article><article class="reponse" id="correction-62"><h3>Exercice 62</h3> <strong>1.</strong> \(f&#x27;(x)=12x^3+48x^2-132x-360\), \(f&#x27;&#x27;(x)=36x^2+96x-132=12(3x+11)(x-1)\). 
+<strong>2.</strong> \(f&#x27;\) croissante sur \(\Intof{-\infty}{-\frac{11}3}\), décroissante sur \(\Intff{-\frac{11}3}{1}\),
+croissante sur \(\Intfo{1}{+\infty}\). 
+<strong>3.</strong> \(f&#x27;(x)\leqslant0\) sur \(\Intof{-\infty}{-5}\) et \(\Intff{-2}{3}\), \(\geqslant0\) sur \(\Intff{-5}{-2}\) et
+\(\Intfo{3}{+\infty}\) ; \(f(-5)=145\), \(f(-2)=496\), \(f(3)=-879\).<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article><article class="reponse" id="correction-63"><h3>Exercice 63</h3> <strong>1.</strong> \(f&#x27;(x)=(ax+a+b)\e^x\), \(f&#x27;&#x27;(x)=(ax+2a+b)\e^x\). 
+<strong>2.</strong> \((ax+2a+b)-2(ax+a+b)+(ax+b)=0\).<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article><article class="reponse" id="correction-64"><h3>Exercice 64</h3> Hérédité : \(\big((x+k)\e^x\big)&#x27;=(x+k+1)\e^x\) ; et
+\(\big((-1)^k(x-k)\e^{-x}\big)&#x27;=(-1)^k(1-x+k)\e^{-x}=(-1)^{k+1}\big(x-(k+1)\big)\e^{-x}\).<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article><article class="reponse" id="correction-65"><h3>Exercice 65</h3> <strong>1.</strong> \(f&#x27;(x)=(2x+2)\e^{x^2+2x-5}\) : décroissante sur \(\Intof{-\infty}{-1}\), croissante
+sur \(\Intfo{-1}{+\infty}\), minimum \(\e^{-6}\) ; limite \(+\infty\) en \(\pm\infty\). 
+<strong>2.</strong> \(f&#x27;&#x27;(x)=\left(4x^2+8x+6\right)\e^{x^2+2x-5}\).<p class="navigation-correction"><a href="#exercice-65">Retour à l’exercice</a></p></article><article class="reponse" id="correction-66"><h3>Exercice 66</h3> <strong>1.</strong> \(f&#x27;(x)=(x-1)\left(x^2-2x-3\right)=(x+1)(x-1)(x-3)\). 
+<strong>2.</strong> Décroissante sur \(\Intof{-\infty}{-1}\), croissante sur \(\Intff{-1}{1}\), décroissante sur \(\Intff{1}{3}\),
+croissante sur \(\Intfo{3}{+\infty}\) ; \(f(-1)=f(3)=0\), \(f(1)=4\).  <strong>3.</strong> \(f&#x27;&#x27;(x)=3x^2-6x-1\).<p class="navigation-correction"><a href="#exercice-66">Retour à l’exercice</a></p></article><article class="reponse" id="correction-67"><h3>Exercice 67</h3> \(f&#x27;(x)=-\dfrac1{x^2}\e^{\frac1x}\) et \(f&#x27;&#x27;(x)=\dfrac{2x+1}{x^4}\e^{\frac1x}\).<p class="navigation-correction"><a href="#exercice-67">Retour à l’exercice</a></p></article><article class="reponse" id="correction-68"><h3>Exercice 68</h3> <strong>A. 1.</strong> \(f(0)=0{,}5\) ; \(f&#x27;(0)=\dfrac{1-0{,}5}{10-0}=0{,}05\). 
+<strong>2.</strong> \(f(0)=\dfrac a2\).  <strong>4.</strong> \(f&#x27;(0)=\dfrac b4=0{,}05\), donc \(b=0{,}2\). 
+<strong>B. 1.</strong> \(p(10)=\dfrac1{1+\e^{-2}}\approx0{,}88\).  <strong>2. a)</strong> \(p&#x27;&gt;0\) : croissante. 
+<strong>b)</strong> \(1+\e^{-0{,}2x}&gt;1\).  <strong>c)</strong> \(1\) : à long terme, presque toute la population est équipée.<p class="navigation-correction"><a href="#exercice-68">Retour à l’exercice</a></p></article><article class="reponse" id="correction-69"><h3>Exercice 69</h3> <strong>1. c)</strong> \(-u(x)&gt;0\), donc \(f&#x27;&gt;0\) : \(f\) croissante. 
+<strong>2. a)</strong> \(f(20)=10\e^{-1}\approx3{,}7\) cm.  <strong>b)</strong> \(\limx{+\infty}u(x)=0\), donc
+\(\limx{+\infty}f(x)=10\).  <strong>c)</strong> Non : \(u(x)&lt;0\), donc \(f(x)&lt;10\). 
+<strong>3. a)</strong> \(u(x)\e^{u(x)}&lt;0\), donc \(f&#x27;&#x27;(x)\) a le signe de \(-\big(1+u(x)\big)\) ; \(1+u(x)\geqslant0\iff
+\e^{2-\frac x{10}}\leqslant1\iff x\geqslant20\) : \(f&#x27;\) croissante sur \(\Intff{0}{20}\), décroissante sur
+\(\Intfo{20}{+\infty}\).  <strong>b)</strong> Au bout de \(20\) jours.
+<p class="navigation-correction"><a href="#exercice-69">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

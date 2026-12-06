@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonctions trigonométriques · Exercices</title>
+<title>Fonctions trigonométriques</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,731 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "Cc": "\\mathscr{C}", "Cf": "\\mathscr{C}_f", "limn": "\\lim\\limits_{n\\to+\\infty}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 9 · Exercices</p>
 <h1>Fonctions trigonométriques</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_trigonometrie.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1270" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-3"><h3>Exercice 3 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie les occurrences de sinus et de cosinus.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère l’argument de chaque fonction trigonométrique.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Dans une composition, multiplie par la dérivée de cet argument.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1268" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-9"><h3>Exercice 9 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris l’expression de f(x+T).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Cherche T positif tel que 3T soit une période du cosinus.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie l’égalité pour tout x.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1275" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-18"><h3>Exercice 18 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la valeur remarquable sur le cercle trigonométrique.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour un cosinus, repère les points de même abscisse.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Reporte chaque angle dans l’intervalle imposé à l’aide de multiples de 2π.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1257" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-19"><h3>Exercice 19 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Isole d’abord le cosinus en faisant attention au signe du facteur.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Traduis la comparaison en une condition sur les abscisses du cercle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Reporte les arcs retenus dans l’intervalle demandé et vérifie les bornes.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-20"><h3>Exercice 20 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche d’abord les racines du polynôme en X.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris la factorisation obtenue en X.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Remplace ensuite X par cos(x).</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-22"><h3>Exercice 22 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère le produit x cos(x).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Dérive-le séparément avant de regrouper les termes.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Étudie le signe des facteurs trigonométriques sur l’intervalle imposé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="577" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="620" alt="Autonomie · page 5 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="1272" alt="Autonomie · page 6 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="1276" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="244" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="930" alt="Pour aller plus loin · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1260" alt="Pour aller plus loin · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="430" alt="Pour aller plus loin · page 10 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="770" alt="Réponses de l’Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="217" alt="Réponses de l’Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> La courbe du cosinus</h3>
+
+  <ol><li> Recopier et compléter le tableau suivant.
+  <div class="centre">
+
+  <div class="tableau"><table><tbody><tr><td>Réel \(a\) </td><td> \(0\) </td><td> \(\dfrac{\pi}{6}\) </td><td> \(\dfrac{\pi}{4}\) </td><td> \(\dfrac{\pi}{3}\) </td><td> \(\dfrac{\pi}{2}\)</td></tr><tr><td>\(\cos(a)\) </td><td> … </td><td> … </td><td> … </td><td> … </td><td> …</td></tr></tbody></table></div>
+  </div>
+  </li><li> À l&#x27;aide du tableau ci-dessus, placer les cinq points de coordonnées
+  \(\big(a\pv\cos(a)\big)\) dans un repère \(\oij\). On pourra prendre comme échelle 3 cm pour
+  \(\dfrac{\pi}{2}\) unités sur l&#x27;axe des abscisses, et 3 cm pour une unité sur l&#x27;axe des
+  ordonnées.
+  </li><li> À l&#x27;aide du cercle trigonométrique, compléter le tableau pour
+  \(a=\dfrac{2\pi}{3}\), \(\dfrac{3\pi}{4}\), \(\dfrac{5\pi}{6}\) et \(\pi\), puis pour les opposés
+  de toutes les valeurs de \(a\) déjà rencontrées. Placer les points correspondants.
+  </li><li> Tracer alors une courbe passant par tous ces points de la façon la plus régulière
+  possible. <em>Cette courbe est celle de la fonction <strong>cosinus</strong>.</em>
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions sinus et cosinus déf. 1 à prop. 10</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> Dérivées</h3>
+Déterminer la fonction dérivée de la fonction \(f\) définie sur \(\R\) par :<div class="tableau"><table><tbody><tr><td>a. \(f(x)=5+\cos x\) </td><td> b. \(f(x)=6-\sin x\)</td></tr><tr><td>c. \(f(x)=\cos x-\sin x\) </td><td> d. \(f(x)=5\sin x-3\cos x\)</td></tr><tr><td>e. \(f(x)=3x+4\cos x\) </td><td></td></tr></tbody></table></div>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=\cos(3x)\).
+
+  <ol><li> \(f\) est de la forme \(\cos(u)\) : donner l&#x27;expression de la fonction \(u\).
+  </li><li> Donner l&#x27;expression de \(\big(\cos(u)\big)&#x27;\) en fonction de \(u\) et \(u&#x27;\).
+  </li><li> Calculer \(u&#x27;(x)\), puis \(f&#x27;(x)\).
+</li></ol>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+Dans chacun des cas suivants, déterminer la fonction dérivée de la fonction \(f\) définie
+sur \(\R\).
+
+  <ol><li> \(f(x)=\cos(4x)-\sin(2x)\)
+  </li><li> \(f(x)=\cos(50-2020x)\)
+  </li><li> \(f(x)=10\cos(30x)+30\cos(10x)\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie les occurrences de sinus et de cosinus.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère l’argument de chaque fonction trigonométrique.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Dans une composition, multiplie par la dérivée de cet argument.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> À l&#x27;oral</h3>
+Indiquer ce que signifie la proposition donnée.
+
+  <ol><li> La fonction sinus est impaire.
+  </li><li> La fonction cosinus est périodique, de période \(2\pi\).
+</li></ol>
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+Parmi les courbes suivantes, indiquer celles qui peuvent représenter :
+
+  <ol><li> une fonction paire ou impaire ;
+  </li><li> une fonction périodique.
+</li></ol>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=-8\cos x\).
+
+  <ol><li>
+
+    <ol><li> Exprimer \(f(-x)\) en fonction de \(f(x)\).
+    </li><li> Que peut-on en déduire pour la courbe représentative \(\Cc\) de \(f\) dans un repère ?
+  </li></ol>
+  </li><li>
+
+    <ol><li> Exprimer \(f(x+2\pi)\) en fonction de \(f(x)\).
+    </li><li> Que peut-on en déduire pour \(\Cc\) ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+\(f\) est la fonction définie sur \(\R\) par \(f(x)=2\cos(x)\). Sa courbe représentative \(\Cf\) est
+tracée ci-dessous dans un repère orthogonal sur l&#x27;intervalle \(\Intff{0}{\pi}\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Reproduire \(\Cf\).
+  </li><li>
+
+    <ol><li> Exprimer \(f(-x)\) en fonction de \(f(x)\).
+    </li><li> Interpréter ce résultat.
+    </li><li> Compléter \(\Cf\) sur \(\Intff{-\pi}{0}\) en justifiant le tracé.
+  </li></ol>
+  </li><li>
+
+    <ol><li> Exprimer \(f(x+2\pi)\) en fonction de \(f(x)\).
+    </li><li> Compléter \(\Cf\) sur \(\Intff{\pi}{3\pi}\) en justifiant le tracé.
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> Dérivées</h3>
+\(f\) et \(g\) sont deux fonctions définies sur I. Déterminer l&#x27;expression de \(f&#x27;(x)\) et de
+\(g&#x27;(x)\) en fonction de \(x\).
+
+  <ol><li> \(f(x)=\e^x\cos(x)\) et \(g(x)=\e^x\sin(x)\), avec \(\mathrm{I}=\R\).
+  </li><li> \(f(x)=\sqrt{x}\,\cos(x)\) et \(g(x)=\sqrt{x}\,\sin(x)\), avec \(\mathrm{I}=\Intoo{0}{+\infty}\).
+  </li><li> \(f(x)=\dfrac{\sin(x)}{\cos(x)+2}\) et \(g(x)=\dfrac{\sin(x)+5}{\cos(x)+5}\), avec
+  \(\mathrm{I}=\R\).
+</li></ol>
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=2\cos(3x)\).
+Montrer qu&#x27;il existe un réel \(c\) tel que, pour tout réel \(x\), on a :
+<div class="formule">\[f&#x27;&#x27;(x)+c\,f(x)=0.\]</div>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris l’expression de f(x+T).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Cherche T positif tel que 3T soit une période du cosinus.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie l’égalité pour tout x.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+Montrer que la fonction \(f\) définie sur \(\R\) par \(f(x)=3\sin(x)+\cos(x)\) est périodique de
+période \(2\pi\), étudier l&#x27;éventuelle parité de \(f\) et interpréter graphiquement les
+résultats.
+</article><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> Maths et physique</h3>
+Le didgeridoo est un instrument de musique utilisé par les aborigènes d&#x27;Australie. Il
+s&#x27;agit d&#x27;une trompe en bois d&#x27;eucalyptus évidée. Un enregistrement du son de base d&#x27;un
+didgeridoo donne l&#x27;oscillogramme ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Déterminer par lecture graphique la valeur de la période \(T\) du son de base (en ms).
+  </li><li> On admet que l&#x27;oscillogramme représente la fonction \(f\) telle que
+  \(f(t)=20\sin\left(\dfrac{\pi}{6}t+\dfrac{\pi}{2}\right)\).
+  Vérifier par un calcul la valeur de \(T\) déterminée dans la question 1.
+  </li><li> Déterminer la valeur exacte des abscisses des points où l&#x27;oscillogramme coupe l&#x27;axe
+  des abscisses entre 0 et 20.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Équations et inéquations trigonométriques prop. 11 et 12</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> À l&#x27;oral</h3>
+
+  <ol><li> Résoudre dans \(\Intff{0}{2\pi}\) l&#x27;équation \(\cos x=1\).
+  </li><li> Résoudre dans \(\Intff{-\pi}{\pi}\), puis dans \(\Intff{0}{2\pi}\), l&#x27;équation
+  \(\sin x=0\).
+</li></ol>
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+
+  <ol><li> Sur le cercle ci-dessous à gauche, le point rouge est associé à un réel \(x\) tel que
+  \(\cos x=\dfrac{\sqrt3}{2}\). Résoudre dans \(\Intff{-\pi}{\pi}\) l&#x27;équation
+  \(\cos x=\dfrac{\sqrt3}{2}\).
+  </li><li> Sur le cercle ci-dessous à droite, l&#x27;arc de cercle rouge représente les points
+  associés aux réels \(x\) tels que \(\cos x\leqslant\dfrac12\). Déterminer dans
+  \(\Intff{0}{2\pi}\) l&#x27;ensemble des solutions de l&#x27;inéquation \(\cos x\leqslant\dfrac12\).
+</li></ol>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+
+<figure class="document-source illustration"><img src="figures-web/exercices-007.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+
+  <ol><li> Indiquer sur quel cercle ci-dessous l&#x27;ensemble des points rouges est bien associé
+  aux réels \(x\) tels que \(\cos(x)=-0{,}5\).
+  <div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-008.svg" alt="Figure du document source" loading="lazy"></figure>
+
+  <figure class="document-source illustration"><img src="figures-web/exercices-009.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>
+  </li><li> En déduire l&#x27;ensemble des solutions de l&#x27;inéquation \(\cos(x)\leqslant-0{,}5\) dans
+  l&#x27;intervalle \(\Intfo{0}{2\pi}\).
+</li></ol>
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+On a représenté ci-dessous la courbe représentative de la fonction cosinus dans un repère et
+la droite d&#x27;équation \(y=-\dfrac{\sqrt2}{2}\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-010.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Lire la solution de l&#x27;équation \(\cos x=-\dfrac{\sqrt2}{2}\) indiquée sur le graphique.
+  </li><li> Résoudre dans l&#x27;intervalle \(\Intfo{0}{2\pi}\) l&#x27;équation \(\cos x=-\dfrac{\sqrt2}{2}\).
+  </li><li> Résoudre dans l&#x27;intervalle \(\Intfo{-\pi}{\pi}\) l&#x27;équation \(\cos x=-\dfrac{\sqrt2}{2}\).
+</li></ol>
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+À l&#x27;aide des figures données, compléter les propositions.
+
+  <ol><li> Si \(\dfrac{\pi}{6}\leqslant x\leqslant\dfrac{\pi}{3}\) alors
+  \(\dots\leqslant\cos x\leqslant\dots\)
+  </li><li> Si \(\dfrac{\pi}{4}\leqslant x\leqslant\dfrac{3\pi}{4}\) alors
+  \(\dots\leqslant\cos x\leqslant\dots\)
+  </li><li> Si \(\dfrac{\pi}{3}\leqslant x\leqslant\dfrac{5\pi}{4}\) alors
+  \(\dots\leqslant\cos x\leqslant\dots\)
+</li></ol>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-011.svg" alt="Figure du document source" loading="lazy"></figure>
+
+<figure class="document-source illustration"><img src="figures-web/exercices-012.svg" alt="Figure du document source" loading="lazy"></figure>
+
+<figure class="document-source illustration"><img src="figures-web/exercices-013.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+On donne les inégalités suivantes. Laquelle est vérifiée par les réels \(x\) auxquels on a
+associé l&#x27;arc de cercle rouge sur le cercle trigonométrique ci-dessous ?
+<div class="centre">
+
+
+  <ol><li> \(\cos(x)\leqslant\dfrac{\sqrt2}{2}\)
+  </li><li> \(\cos(x)\geqslant\dfrac{\sqrt2}{2}\)
+  </li><li> \(\cos(x)\leqslant\dfrac{\pi}{4}\)
+  </li><li> \(\cos(x)\leqslant-\dfrac{\pi}{4}\)
+</li></ol>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/exercices-014.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div>
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+Résoudre les équations suivantes dans \(\Intff{-\pi}{\pi}\), puis dans \(\Intff{0}{2\pi}\).
+
+  <ol><li> \(\cos(x)=-\dfrac{\sqrt3}{2}\)
+  </li><li> \(\cos(x)=-\dfrac{\sqrt2}{2}\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la valeur remarquable sur le cercle trigonométrique.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour un cosinus, repère les points de même abscisse.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Reporte chaque angle dans l’intervalle imposé à l’aide de multiples de 2π.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+Résoudre les inéquations suivantes dans \(\Intof{-\pi}{\pi}\), puis dans \(\Intfo{0}{2\pi}\).
+
+  <ol><li> \(-2\cos(x)\leqslant\sqrt2\)
+  </li><li> \(-2\cos(x)\geqslant\sqrt3\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Isole d’abord le cosinus en faisant attention au signe du facteur.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Traduis la comparaison en une condition sur les abscisses du cercle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Reporte les arcs retenus dans l’intervalle demandé et vérifie les bornes.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+
+  <ol><li> Factoriser \(P(X)=X^2+2X-3\).
+  </li><li> En déduire la factorisation de \(f(x)=\cos^2(x)+2\cos(x)-3\).
+  </li><li> Étudier le signe de \(f(x)\) sur \(\R\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche d’abord les racines du polynôme en X.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris la factorisation obtenue en X.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Remplace ensuite X par cos(x).</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+La fonction \(f\) est définie sur \(\R\) par :
+<div class="formule">\[f(x)=\sqrt2\sin^2x+2\cos(x).\]</div>
+
+  <ol><li>
+
+    <ol><li> Étudier l&#x27;éventuelle parité de \(f\).
+    </li><li> Montrer que \(f\) est périodique, de période \(2\pi\).
+    </li><li> Justifier pourquoi il suffit d&#x27;étudier \(f\) sur l&#x27;intervalle
+    \(\mathrm{I}=\Intff{0}{\pi}\).
+  </li></ol>
+  </li><li> Étudier les variations de \(f\) sur I.
+  </li><li> Représenter la fonction \(f\) sur \(\Intff{-\pi}{3\pi}\).
+</li></ol>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+On considère la fonction \(f\) définie sur \(\mathrm{I}=\Intff{0}{\dfrac{\pi}{2}}\) par
+\(f(x)=2\sin(x)-x\cos(x)\) et on désigne par \(\Cc\) sa courbe représentative dans un repère du
+plan.
+
+  <ol><li> Donner l&#x27;équation réduite de la tangente à \(\Cc\) en 0.
+  </li><li> Montrer que \(f\) est convexe sur I.
+  </li><li> En déduire que, pour tout réel \(x\) de I, on a :
+  <div class="formule">\[2\sin(x)-x\cos(x)\geqslant x.\]</div>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère le produit x cos(x).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Dérive-le séparément avant de regrouper les termes.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Étudie le signe des facteurs trigonométriques sur l’intervalle imposé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+
+  <ol><li> Montrer que la courbe représentant dans le plan la fonction \(f\) définie sur
+  \(\Intff{0}{\pi}\) par \(f(x)=\e^x\sin(x)\) admet un point d&#x27;inflexion.
+  </li><li> Donner ses coordonnées.
+</li></ol>
+</article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span> Maths et physique</h3>
+
+
+Un pendule simple de longueur \(\ell\) et de masse \(m\) est écarté de sa position
+d&#x27;équilibre d&#x27;un angle \(\theta_0\) très petit. À l&#x27;instant \(t=0\), on l&#x27;abandonne sans
+vitesse initiale.
+
+
+
+
+<figure class="document-source illustration"><img src="figures-web/exercices-015.svg" alt="Figure du document source" loading="lazy"></figure>
+La masse est alors animée d&#x27;un mouvement périodique. On note \(\theta(t)\) l&#x27;élongation
+angulaire à l&#x27;instant \(t\).<br><br>\(\theta_0\) étant très petit, on peut estimer que l&#x27;élongation est donnée en fonction du temps
+par \(\theta(t)=\theta_0\sin(\omega t+\varphi)\), où \(\theta_0\) est exprimé en radians.
+
+  <ol><li> Déterminer l&#x27;expression de la vitesse angulaire \(\theta&#x27;(t)\) à l&#x27;instant \(t\).
+  </li><li> Sachant que la vitesse angulaire est nulle à l&#x27;instant \(t=0\), déterminer la valeur de
+  \(\varphi\) (\(0\leqslant\varphi\leqslant\pi\)).
+  </li><li> Montrer que \(T\) défini par \(T=\dfrac{2\pi}{\omega}\) est une période de la fonction
+  \(\theta\).
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Vers le bac</h3>
+
+
+Sur la figure ci-contre, M est un point du cercle de diamètre [AB], de centre O et de
+rayon 1 et H est son projeté orthogonal sur [AB].
+
+
+
+
+<figure class="document-source illustration"><img src="figures-web/exercices-016.svg" alt="Figure du document source" loading="lazy"></figure>
+On désigne par \(\alpha\) la mesure en radians de l&#x27;angle \(\widehat{\mathrm{BOM}}\) avec
+\(0&lt;\alpha\leqslant\dfrac{\pi}{2}\).
+
+  <ol><li> Montrer que l&#x27;aire \(\mathscr{A}\) du triangle AHM est donnée, en fonction de \(\alpha\),
+  par :
+  <div class="formule">\[\mathscr{A}(\alpha)=\frac12\sin(\alpha)\big(1+\cos(\alpha)\big).\]</div>
+  </li><li> Montrer que l&#x27;on a :
+  <div class="formule">\[\mathscr{A}&#x27;(\alpha)=\cos^2(\alpha)+\frac12\cos(\alpha)-\frac12.\]</div>
+  </li><li>
+
+    <ol><li> Factoriser le polynôme \(P(X)=X^2+\dfrac12X-\dfrac12\).
+    </li><li> En déduire une factorisation de \(\mathscr{A}&#x27;(\alpha)\).
+  </li></ol>
+  </li><li> Étudier le signe de \(\mathscr{A}&#x27;(\alpha)\) sur \(\Intof{0}{\dfrac{\pi}{2}}\).
+  </li><li> Dresser le tableau de variation de \(\mathscr{A}\) sur
+  \(\mathrm{I}=\Intof{0}{\dfrac{\pi}{2}}\).
+  </li><li> En déduire la position de M pour laquelle l&#x27;aire AHM est maximale et préciser sa
+  valeur.
+</li></ol>
+</article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span> Vers le bac</h3>
+Un lapin souhaite traverser une route de 4 mètres de largeur. Un camion, occupant toute la
+route, arrive à sa rencontre à la vitesse de 60 km/h.<br><br>Le lapin décide au dernier moment de traverser, alors que le camion n&#x27;est plus qu&#x27;à
+7 mètres de lui. Son démarrage est foudroyant et on suppose qu&#x27;il effectue la traversée en
+ligne droite au maximum de ses possibilités, c&#x27;est-à-dire à… 30 km/h.<br><br>L&#x27;avant du camion est représenté par le segment [CC&#x27;] sur le schéma ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-017.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Le lapin part de A en direction de D. Cette direction est repérée par l&#x27;angle
+\(\theta=\widehat{\mathrm{BDA}}\), avec \(0&lt;\theta\leqslant\dfrac{\pi}{2}\) (en radians).
+
+  <ol><li>
+
+    <ol><li> Déterminer les distances AD et CD en fonction de \(\theta\).
+    </li><li> Montrer que le temps \(t_1\), en minutes, mis par le lapin pour parcourir la
+    distance AD est égal à \(\dfrac{1}{125\sin(\theta)}\).
+    </li><li> Déterminer le temps \(t_2\), en minutes, mis par le camion pour parcourir la
+    distance CD.
+  </li></ol>
+  </li><li> Soit \(f\) la fonction définie sur l&#x27;intervalle \(\mathrm{I}=\Intof{0}{\dfrac{\pi}{2}}\)
+  par :
+  <div class="formule">\[f(\theta)=\frac72+2\,\frac{\cos(\theta)}{\sin(\theta)}-\frac{4}{\sin(\theta)}.\]</div>
+  Montrer que le lapin aura traversé la route avant le passage du camion si et seulement si
+  \(f(\theta)&gt;0\).
+  </li><li>
+
+    <ol><li> Montrer que \(f&#x27;(\theta)=\dfrac{4\cos(\theta)-2}{\big(\sin(\theta)\big)^2}\).
+    </li><li> En déduire les variations de \(f\) sur I.
+  </li></ol>
+  </li><li> Le lapin aura-t-il traversé la route avant le passage du camion ? Justifier.
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Fonctions sinus et cosinus déf. 1 à prop. 10</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> Enrouler la droite des réels</h3><span id="au:1"></span>
+On considère le cercle trigonométrique ci-dessous, sur lequel sont placés certains points.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-018.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Les points sont placés tous les \(\dfrac{\pi}{6}\) et tous les \(\dfrac{\pi}{4}\) à partir de I.
+Déterminer le point image, par l&#x27;enroulement de la droite des réels sur le cercle trigonométrique,
+de chacun des réels suivants.
+<div class="formule">\[\renewcommand{\arraystretch}{2}\begin{array}{cccc}
+\pi &amp; 2\pi &amp; -3\pi &amp; 18\pi\\
+\dfrac{\pi}{2} &amp; \dfrac{3\pi}{2} &amp; \dfrac{17\pi}{2} &amp; -\dfrac{7\pi}{2}\\
+\dfrac{\pi}{6} &amp; \dfrac{3\pi}{4} &amp; -\dfrac{5\pi}{3} &amp; \dfrac{8\pi}{3}\\
+-\dfrac{7\pi}{4} &amp; \dfrac{19\pi}{3} &amp; -\dfrac{37\pi}{6} &amp; \dfrac{23\pi}{4}
+\end{array}\]</div>
+<p class="navigation-correction"><a href="#correction-27">Voir la correction</a></p></article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> Valeurs remarquables</h3><span id="au:2"></span>
+À l&#x27;aide du cercle trigonométrique, déterminer les valeurs suivantes.
+
+  <ol type="a"><li> \(\cos\left(-\dfrac{\pi}{3}\right)\)
+  </li><li> \(\sin\left(-\dfrac{\pi}{3}\right)\)
+  </li><li> \(\cos\left(\dfrac{2\pi}{3}\right)\)
+  </li><li> \(\sin\left(\dfrac{2\pi}{3}\right)\)
+  </li><li> \(\cos\left(-\dfrac{\pi}{4}\right)\)
+  </li><li> \(\sin\left(\dfrac{5\pi}{4}\right)\)
+  </li><li> \(\cos\left(\dfrac{3\pi}{4}\right)\)
+  </li><li> \(\sin\left(\dfrac{3\pi}{4}\right)\)
+  </li><li> \(\cos\left(\dfrac{11\pi}{6}\right)\)
+  </li><li> \(\sin\left(-\dfrac{5\pi}{6}\right)\)
+  </li><li> \(\cos\left(\dfrac{5\pi}{6}\right)\)
+  </li><li> \(\sin\left(-\dfrac{\pi}{6}\right)\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-28">Voir la correction</a></p></article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Une somme de carrés</h3><span id="au:3"></span>
+Soit \(x\) un réel. Que vaut \((\cos x+\sin x)^2+(\cos x-\sin x)^2\) ?
+<p class="navigation-correction"><a href="#correction-29">Voir la correction</a></p></article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Retrouver \(\cos^2+\sin^2=1\)</h3><span id="au:4"></span>
+Le but de cet exercice est de prouver d&#x27;une nouvelle manière que, pour tout réel \(x\),
+\(\cos^2x+\sin^2x=1\). Pour tout réel \(x\), on pose \(f(x)=\cos^2x+\sin^2x\).
+
+  <ol><li> Que vaut \(f(0)\) ?
+  </li><li> Justifier que \(f\) est dérivable sur \(\R\) et calculer \(f&#x27;(x)\) pour tout réel \(x\). Conclure.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-30">Voir la correction</a></p></article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Un encadrement</h3><span id="au:5"></span>
+On considère la fonction \(f:x\longmapsto\dfrac{1}{2+\cos x}\).
+
+  <ol><li> Justifier que \(f\) est définie sur \(\R\).
+  </li><li> Calculer \(f\left(\dfrac{\pi}{3}\right)\) et \(f(-\pi)\).
+  </li><li> Trouver deux réels \(m\) et \(M\) tels que, pour tout réel \(x\), \(m\leqslant f(x)\leqslant M\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-31">Voir la correction</a></p></article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Une fonction qui oscille</h3><span id="au:6"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(0)=1\) et, pour tout réel \(x\) non nul,
+\(f(x)=\sin\left(\dfrac1x\right)\). Pour tout entier naturel \(n\) non nul, on pose \(u_n=\dfrac{1}{2n\pi}\).
+
+  <ol><li> Que vaut \(f(u_n)\) pour tout entier naturel \(n\) non nul ?
+  </li><li> Comparer \(\limn f(u_n)\) et \(f\big(\limn u_n\big)\). La fonction \(f\) est-elle continue en 0 ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-32">Voir la correction</a></p></article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Dérivées</h3><span id="au:7"></span>
+On admet que les fonctions suivantes sont dérivables sur \(\R\). Pour tout réel \(x\), donner une expression de leur dérivée.
+
+  <ol type="a"><li> \(f_1(x)=\cos(3x)+x\)
+  </li><li> \(f_2(x)=\sin x\cos x\)
+  </li><li> \(f_3(x)=\cos\left(\e^x\right)\)
+  </li><li> \(f_4(x)=\sin^3x\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-33">Voir la correction</a></p></article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> \(x+\cos x\)</h3><span id="au:8"></span>
+Pour tout réel \(x\), on pose \(f(x)=x+\cos x\).
+
+  <ol><li> Construire le tableau de variations de \(f\), en incluant ses limites en \(-\infty\) et en \(+\infty\).
+  </li><li> Donner une équation de la tangente à la courbe de \(f\) au point d&#x27;abscisse 0.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-34">Voir la correction</a></p></article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Comparer \(x\) et \(\sin x\)</h3><span id="au:9"></span>
+Montrer que, pour tout réel \(x\geqslant0\), on a \(x\geqslant\sin x\).
+<p class="navigation-correction"><a href="#correction-35">Voir la correction</a></p></article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Une composée</h3><span id="au:10"></span>
+Pour tout réel \(x\), on pose \(f(x)=\cos\left(\e^{-x^2}\right)\).
+
+  <ol><li> Déterminer, si elles existent, les limites de \(f\) en \(+\infty\) et en \(-\infty\).
+  </li><li> Justifier que \(f\) est dérivable sur \(\R\) et calculer sa dérivée.
+  </li><li> Montrer que, pour tout réel \(x\), \(0&lt;\e^{-x^2}\leqslant1\).
+  </li><li> En déduire que, pour tout réel \(x\), \(\sin\left(\e^{-x^2}\right)&gt;0\).
+  </li><li> En déduire le tableau de variations de \(f\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-36">Voir la correction</a></p></article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Une suite définie par le sinus</h3><span id="au:11"></span>
+Soit \(f\) la fonction définie sur \(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\) par \(f(x)=x-\sin x\).
+
+  <ol><li> Montrer que \(f\) est strictement croissante sur \(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\).
+  </li><li> En déduire que l&#x27;équation \(\sin x=x\) possède une unique solution dans l&#x27;intervalle
+  \(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\). Quelle est-elle ?
+</li></ol>
+On considère la suite \((u_n)\) définie par \(u_0=1\) et, pour tout entier naturel \(n\), \(u_{n+1}=\sin(u_n)\).
+
+  <ol start="3"><li> Montrer que, pour tout entier naturel \(n\), \(0\leqslant u_n\leqslant\dfrac{\pi}{2}\), et que la suite
+  \((u_n)\) est décroissante.
+  </li><li> En déduire que la suite \((u_n)\) converge. Quelle est sa limite ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-37">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Équations et inéquations trigonométriques prop. 11 et 12</div><div class="renvoi-liens"><a href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Équations sur \(\Intof{-\pi}{\pi}\)</h3><span id="au:12"></span>
+Résoudre les équations suivantes, d&#x27;inconnue \(x\in\Intof{-\pi}{\pi}\).
+
+  <ol type="a"><li> \(\cos x=\dfrac12\)
+  </li><li> \(\sin x=\dfrac{\sqrt2}{2}\)
+  </li><li> \(\cos x=0\)
+  </li><li> \(\sin x=-\dfrac{\sqrt3}{2}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-38">Voir la correction</a></p></article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Équations sur \(\Intfo{0}{2\pi}\)</h3><span id="au:13"></span>
+Résoudre les équations suivantes, d&#x27;inconnue \(x\in\Intfo{0}{2\pi}\).
+
+  <ol type="a"><li> \(\sin x=\dfrac12\)
+  </li><li> \(\cos x=-\dfrac{\sqrt2}{2}\)
+  </li><li> \(\cos x=0\)
+  </li><li> \(\sin x=\dfrac{\sqrt3}{2}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Un carré</h3><span id="au:14"></span>
+Résoudre l&#x27;équation \(\cos^2x-\dfrac12=0\) sur \(\Intff{0}{2\pi}\).
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Inéquations</h3><span id="au:15"></span>
+Résoudre les inéquations suivantes sur \(\Intff{-\pi}{\pi}\).
+
+  <ol type="a"><li> \(\cos x\leqslant\dfrac12\)
+  </li><li> \(\cos x\geqslant0\)
+  </li><li> \(\cos x\leqslant-\dfrac{\sqrt3}{2}\)
+  </li><li> \(\cos x&lt;\dfrac{\sqrt2}{2}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Encore des inéquations</h3><span id="au:16"></span>
+Résoudre les inéquations suivantes sur \(\Intff{-\pi}{\pi}\).
+
+  <ol type="a"><li> \(2\cos x+1&gt;2\)
+  </li><li> \(-\dfrac12\leqslant\cos x\leqslant\dfrac{\sqrt3}{2}\)
+  </li><li> \(1-\sqrt3\leqslant-2\cos x+1\leqslant0\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> La fonction arcsinus</h3><span id="au:17"></span>
+L&#x27;objectif de l&#x27;exercice est de présenter la réciproque de la fonction sinus sur l&#x27;intervalle
+\(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\).
+
+  <ol><li> Soit \(x\in\Intff{-1}{1}\). Justifier que l&#x27;équation \(\sin a=x\), d&#x27;inconnue réelle \(a\), possède
+  exactement une solution dans l&#x27;intervalle \(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\).
+</li></ol>
+Cette solution est notée \(\arcsin x\). On définit ainsi la fonction arcsinus, qui à un réel
+\(x\in\Intff{-1}{1}\) associe l&#x27;unique solution dans \(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\) de
+l&#x27;équation \(\sin a=x\), d&#x27;inconnue \(a\).
+
+  <ol start="2"><li> Soit \(x\in\Intff{-1}{1}\). Que vaut \(\sin(\arcsin x)\) ? Que vaut \(\arcsin(\sin\pi)\) ?
+  </li><li> Montrer que, pour tout \(x\in\Intff{-1}{1}\), \(\cos(\arcsin x)=\sqrt{1-x^2}\).
+  </li><li> On admet que la fonction arcsinus est dérivable sur \(\Intoo{-1}{1}\). En utilisant les deux
+  questions précédentes, montrer que, pour tout \(x\in\Intoo{-1}{1}\),
+  <div class="formule">\[\arcsin&#x27;(x)=\frac{1}{\sqrt{1-x^2}}.\]</div>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Un logo</h3><span id="au:18"></span>
+Un publicitaire dessine un logo à l&#x27;aide des courbes \(\Cc_f\) et \(\Cc_g\) de deux fonctions \(f\) et \(g\)
+définies sur \(\R\) par
+<div class="formule">\[f(x)=\e^{-x}\left(-\cos x+\sin x+1\right)\]</div>
+et
+<div class="formule">\[g(x)=-\e^{-x}\cos x.\]</div>
+On admet que les fonctions \(f\) et \(g\) sont dérivables sur \(\R\).<br><br>
+<strong>Partie A -- Étude de la fonction \(f\)</strong>
+
+  <ol><li> Justifier que, pour tout réel \(x\), \(-\e^{-x}\leqslant f(x)\leqslant3\e^{-x}\).
+  </li><li> En déduire la limite de \(f\) en \(+\infty\).
+  </li><li> Démontrer que, pour tout réel \(x\), \(f&#x27;(x)=\e^{-x}\left(2\cos x-1\right)\).
+  </li><li> Déterminer le signe de \(f&#x27;(x)\) pour \(x\) appartenant à l&#x27;intervalle \(\Intff{-\pi}{\pi}\) et en
+  déduire les variations de \(f\) sur cet intervalle.
+</li></ol>
+<strong>Partie B -- Position des deux courbes</strong>
+
+  <ol><li> Calculer \(f(x)-g(x)\) pour tout réel \(x\).
+  </li><li> En déduire que la courbe \(\Cc_f\) est toujours au-dessus de la courbe \(\Cc_g\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> La fonction tangente</h3><span id="au:19"></span>
+Pour tout réel \(x\) tel que \(\cos x\neq0\), on appelle <em>tangente</em> de \(x\), notée \(\tan x\), le réel
+<div class="formule">\[\tan x=\frac{\sin x}{\cos x}.\]</div>
+<strong>Partie A -- Quelques valeurs</strong>
+
+  <ol><li> Que valent \(\tan\left(\dfrac{\pi}{4}\right)\), \(\tan\left(\dfrac{2\pi}{3}\right)\) et
+  \(\tan\left(-\dfrac{3\pi}{4}\right)\) ?
+  </li><li> On considère un réel \(x\in\Intoo{-\pi}{-\frac{\pi}{2}}\) tel que \(\sin x=-\dfrac{11}{61}\).
+
+    <ol><li> Que vaut \(\cos x\) ?
+    </li><li> Que vaut \(\tan x\) ?
+  </li></ol>
+  </li><li> Résoudre l&#x27;inéquation \(\tan x\leqslant0\) sur \(\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\).
+</li></ol>
+<strong>Partie B -- Étude de la fonction tangente</strong><br><br>On considère la fonction \(\tan:x\longmapsto\tan x\), définie sur \(\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\).
+
+  <ol><li> Montrer que la fonction \(\tan\) est impaire.
+  </li><li> Montrer que, pour tout réel \(x\in\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\),
+  \(1+\tan^2x=\dfrac{1}{\cos^2x}\).
+  </li><li> Justifier que la fonction \(\tan\) est dérivable sur \(\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\) et que,
+  pour tout réel \(x\) de cet intervalle, \(\tan&#x27;(x)=1+\tan^2x\).
+  </li><li> En déduire le sens de variation de la fonction \(\tan\) sur \(\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\).
+  </li><li> Justifier que la fonction \(\tan\) est deux fois dérivable sur \(\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\)
+  et déterminer les intervalles sur lesquels elle est convexe.
+  </li><li> Tracer la courbe représentative de la fonction \(\tan\) sur \(\Intoo{-\frac{\pi}{2}}{\frac{\pi}{2}}\)
+  dans un repère orthogonal.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Formules d&#x27;addition  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+<span id="ex:formules-addition"></span>
+<em>Objectif :</em> établir les principales formules trigonométriques à l&#x27;aide du produit
+scalaire.<br><br>
+<strong>Partie A -- Formules d&#x27;addition</strong><br><br>Dans le plan muni d&#x27;un repère orthonormé \(\oij\), on considère les vecteurs
+<div class="formule">\[\vec u\begin{pmatrix}\cos a\\ \sin a\end{pmatrix}\quad\text{et}\quad
+\vec v\begin{pmatrix}\cos b\\ \sin b\end{pmatrix},\]</div>
+où \(a\) et \(b\) sont deux réels. La figure ci-dessous illustre une configuration
+particulière.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-019.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Calculer \(\vec u\cdot\vec v\) à l&#x27;aide des coordonnées des deux vecteurs.
+  </li><li> Déterminer les normes de \(\vec u\) et de \(\vec v\).
+  </li><li> En utilisant l&#x27;expression géométrique du produit scalaire, démontrer que
+  <div class="formule">\[\cos(a-b)=\cos a\cos b+\sin a\sin b.\]</div>
+  </li><li> On souhaite maintenant obtenir une expression de \(\cos(a+b)\).
+
+    <ol><li> Dans l&#x27;égalité précédente, remplacer \(b\) par \(-b\).
+    </li><li> Rappeler les expressions de \(\cos(-b)\) et de \(\sin(-b)\).
+    </li><li> En déduire que \(\cos(a+b)=\cos a\cos b-\sin a\sin b\).
+  </li></ol>
+  </li><li> On rappelle que, pour tout réel \(x\), \(\sin x=\cos\left(\dfrac{\pi}{2}-x\right)\).
+
+    <ol><li> Montrer que :
+    <div class="formule">\[\sin(a+b)=\cos\left(\left(\frac{\pi}{2}-a\right)-b\right).\]</div>
+    </li><li> Développer cette expression à l&#x27;aide de la formule de la question 3.
+    </li><li> En déduire que \(\sin(a+b)=\sin a\cos b+\cos a\sin b\).
+  </li></ol>
+  </li><li> En remplaçant \(b\) par \(-b\) dans la formule précédente, établir que
+  <div class="formule">\[\sin(a-b)=\sin a\cos b-\cos a\sin b.\]</div>
+</li></ol><strong>Partie B -- Formules de duplication</strong><br><br>On cherche maintenant à exprimer \(\cos(2x)\) et \(\sin(2x)\) en fonction de \(\cos x\) et de
+\(\sin x\).
+
+
+  <ol start="7"><li> En utilisant les formules d&#x27;addition établies dans la partie A, démontrer que, pour
+  tout réel \(x\),
+  <div class="formule">\[\cos(2x)=\cos^2x-\sin^2x\]</div>
+  et
+  <div class="formule">\[\sin(2x)=2\sin x\cos x.\]</div>
+  </li><li> En utilisant l&#x27;identité \(\cos^2x+\sin^2x=1\), montrer que
+  <div class="formule">\[\cos(2x)=2\cos^2x-1\]</div>
+  puis que
+  <div class="formule">\[\cos(2x)=1-2\sin^2x.\]</div>
+  </li><li> En déduire que, pour tout réel \(x\),
+  <div class="formule">\[\cos^2x=\frac{1+\cos(2x)}{2}\enspace\text{et}\enspace\sin^2x=\frac{1-\cos(2x)}{2}.\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> La dérivée du sinus  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+<span id="ex:derivee-sinus"></span>
+<em>Objectif :</em> montrer, à l&#x27;aide d&#x27;une méthode géométrique (les aires), que la fonction
+sinus est dérivable sur \(\R\) et que \(\sin&#x27;(x)=\cos x\) (résultat admis dans le cours), puis en
+déduire la dérivée du cosinus.<br><br>
+<strong>Partie A -- Une limite fondamentale</strong><br><br>On considère le cercle trigonométrique de centre O, les points \(\text{A}(1\pv0)\) et
+\(\text{M}(\cos h\pv\sin h)\) avec \(0&lt;h&lt;\dfrac{\pi}{2}\).
+La tangente au cercle en A (droite perpendiculaire à (OA)) coupe la demi-droite [OM) au
+point T. On note H le projeté orthogonal de M sur (OA).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-020.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li>
+
+    <ol><li> Démontrer que \(\text{AT}=\dfrac{\sin h}{\cos h}\). <em>On pourra utiliser le
+    théorème de Thalès dans deux triangles bien choisis.</em>
+    </li><li> En déduire que les aires des triangles OHM et OAT sont respectivement :
+    <div class="formule">\[\mathscr{A}_{\text{OHM}}=\frac{\sin h\cos h}{2}\quad\text{et}\quad
+    \mathscr{A}_{\text{OAT}}=\frac{\sin h}{2\cos h}.\]</div>
+  </li></ol>
+  </li><li> On admet que l&#x27;aire du secteur circulaire OAM (en bleu) est égale à \(\dfrac{h}{2}\)
+  lorsque l&#x27;angle \(h\) est exprimé en radians (elle est proportionnelle à l&#x27;angle, et vaut
+  \(\pi\) pour le disque entier, d&#x27;angle \(2\pi\)).
+  En comparant les trois aires, montrer que
+  <div class="formule">\[\sin h\cos h\leqslant h\leqslant\frac{\sin h}{\cos h}.\]</div>
+  </li><li> En déduire que, pour \(0&lt;h&lt;\dfrac{\pi}{2}\),
+  <div class="formule">\[\cos h\leqslant\frac{\sin h}{h}\leqslant\frac{1}{\cos h}.\]</div>
+  </li><li> On rappelle que la fonction cosinus est continue en 0. À l&#x27;aide du théorème des
+  gendarmes, déterminer \(\displaystyle\lim_{h\to0^+}\frac{\sin h}{h}\).
+  </li><li> En utilisant l&#x27;imparité du sinus, en déduire que
+  \(\displaystyle\lim_{h\to0}\frac{\sin h}{h}=1\).
+</li></ol><strong>Partie B -- Dérivée de la fonction sinus</strong>
+
+
+  <ol start="6"><li> À l&#x27;aide d&#x27;une formule d&#x27;addition (exercice <a href="#ex:formules-addition">46</a>), montrer que,
+  pour tous réels \(x\) et \(h\) avec \(h\neq0\),
+  <div class="formule">\[\frac{\sin(x+h)-\sin x}{h}=\sin x\times\frac{\cos h-1}{h}\]</div>
+  <div class="formule">\[\hspace{8em}+\cos x\times\frac{\sin h}{h}.\]</div>
+  </li><li> En utilisant l&#x27;identité \(\cos^2h+\sin^2h=1\), montrer que, pour \(h\neq0\) suffisamment
+  proche de 0,
+  <div class="formule">\[\frac{\cos h-1}{h}=-\frac{\sin h}{h}\times\frac{\sin h}{1+\cos h}.\]</div>
+  </li><li> En déduire que \(\displaystyle\lim_{h\to0}\frac{\cos h-1}{h}=0\).
+  </li><li> Déterminer alors \(\displaystyle\lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}\). Conclure que
+  la fonction sinus est dérivable sur \(\R\) et que \(\sin&#x27;(x)=\cos x\).
+</li></ol><strong>Partie C -- Dérivée de la fonction cosinus</strong>
+
+
+  <ol start="10"><li> À l&#x27;aide du cercle trigonométrique, justifier que, pour tout réel \(x\),
+  \(\cos x=\sin\left(\dfrac{\pi}{2}+x\right)\) et \(\cos\left(\dfrac{\pi}{2}+x\right)=-\sin x\).
+  </li><li> En déduire que la fonction cosinus est dérivable sur \(\R\) et que \(\cos&#x27;(x)=-\sin x\).
+</li></ol>
+</article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Un quotient  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On considère la fonction \(f\) définie sur \(\R\) par la formule
+<div class="formule">\[f(x)=\frac{\sin x}{2+\cos x}.\]</div>
+
+  <ol><li> Vérifier que \(f&#x27;(x)\) a le même signe que \(\cos x+\dfrac12\).
+  </li><li> Déterminer les variations de \(f\) sur l&#x27;intervalle \(\Intff{0}{\pi}\).
+  </li><li> Esquisser le graphe de \(f\) sur ce même intervalle. Marquer ses tangentes aux points
+  d&#x27;abscisses respectives \(x=0\) et \(x=\pi\).
+</li></ol>
+</article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Cosinus et carré  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit la fonction \(f\) définie sur \(\mathrm{I}=\Intff{0}{\pi}\) par
+<div class="formule">\[f(x)=\cos x-\cos^2x.\]</div>
+
+  <ol><li> Calculer la dérivée de \(f\). Déterminer le signe de cette dérivée sur I.
+  </li><li> En déduire le tableau de variations de \(f\) sur I. Calculer ses extrema.
+  </li><li> Esquisser le graphe de \(f\). On indiquera les tangentes horizontales.
+</li></ol>
+</article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Sinus et carré  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit la fonction \(f\) définie sur \(\mathrm{I}=\Intff{-\pi}{\pi}\) par
+<div class="formule">\[f(x)=\sin x+\cos^2x.\]</div>
+
+  <ol><li> Calculer la dérivée de \(f\). Déterminer le signe de la dérivée sur I. On sera amené
+  à étudier séparément les signes de \(\cos x\) et de \(1-2\sin x\).
+  </li><li> En déduire le tableau de variations de \(f\) sur I. Calculer ses extrema.
+  </li><li> Esquisser le graphe de \(f\) en prenant 1 cm comme unité sur les deux axes de
+  coordonnées. Indiquer les tangentes remarquables.
+</li></ol>
+</article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Un axe de symétrie  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+On considère la fonction \(f\) définie sur \(\R\) par la formule :
+<div class="formule">\[f(x)=\cos x-\cos 2x.\]</div>
+On note I l&#x27;intervalle \(\Intff{0}{\pi}\) et \(\alpha\) le nombre qui vérifie \(\alpha\in\mathrm{I}\)
+et \(\cos\alpha=\dfrac14\).
+
+  <ol><li> Montrer que \(f\) est paire et de période \(2\pi\).
+  </li><li> Calculer la dérivée \(f&#x27;\) de \(f\). Montrer que, pour tout \(x\in\mathrm{I}\), \(f&#x27;(x)\) a le
+  même signe que \(4\cos x-1\).
+  </li><li> Déterminer avec soin le signe de \(f&#x27;\) sur I. En déduire le tableau des variations de
+  \(f\) sur I. Calculer ses extrema (on donnera des expressions explicites).
+  </li><li> Résoudre sur I l&#x27;équation \(f(x)=0\).
+  </li><li> Esquisser le graphe de \(f\) sur I. Montrer que la droite \(d\) d&#x27;équation \(x=\pi\) est un
+  axe de symétrie de la courbe de \(f\) sur \(\R\).
+</li></ol>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-27"><h3>Exercice 27</h3> On retire des multiples de \(2\pi\).
+\(\pi\) : I&#x27; ; \(2\pi\) : I ; \(-3\pi\) : I&#x27; ; \(18\pi\) : I ;
+\(\frac{\pi}{2}\) : J ; \(\frac{3\pi}{2}\) : J&#x27; ; \(\frac{17\pi}{2}=\frac{\pi}{2}+8\pi\) : J ; \(-\frac{7\pi}{2}=\frac{\pi}{2}-4\pi\) : J ;
+\(\frac{\pi}{6}\) : A ; \(\frac{3\pi}{4}\) : E ; \(-\frac{5\pi}{3}=\frac{\pi}{3}-2\pi\) : C ; \(\frac{8\pi}{3}=\frac{2\pi}{3}+2\pi\) : D ;
+\(-\frac{7\pi}{4}=\frac{\pi}{4}-2\pi\) : B ; \(\frac{19\pi}{3}=\frac{\pi}{3}+6\pi\) : C ;
+\(-\frac{37\pi}{6}=-\frac{\pi}{6}-6\pi\) : P ; \(\frac{23\pi}{4}=-\frac{\pi}{4}+6\pi\) : N.<p class="navigation-correction"><a href="#exercice-27">Retour à l’exercice</a></p></article><article class="reponse" id="correction-28"><h3>Exercice 28</h3> <strong>a.</strong> \(\frac12\)  <strong>b.</strong> \(-\frac{\sqrt3}{2}\)  <strong>c.</strong> \(-\frac12\) 
+<strong>d.</strong> \(\frac{\sqrt3}{2}\)  <strong>e.</strong> \(\frac{\sqrt2}{2}\)  <strong>f.</strong> \(-\frac{\sqrt2}{2}\) 
+<strong>g.</strong> \(-\frac{\sqrt2}{2}\)  <strong>h.</strong> \(\frac{\sqrt2}{2}\)  <strong>i.</strong> \(\frac{\sqrt3}{2}\) 
+<strong>j.</strong> \(-\frac12\)  <strong>k.</strong> \(-\frac{\sqrt3}{2}\)  <strong>l.</strong> \(-\frac12\).<p class="navigation-correction"><a href="#exercice-28">Retour à l’exercice</a></p></article><article class="reponse" id="correction-29"><h3>Exercice 29</h3> En développant, les doubles produits s&#x27;annulent : \(2(\cos^2x+\sin^2x)=2\).<p class="navigation-correction"><a href="#exercice-29">Retour à l’exercice</a></p></article><article class="reponse" id="correction-30"><h3>Exercice 30</h3> <strong>1.</strong> \(f(0)=1\). 
+<strong>2.</strong> \(f&#x27;(x)=-2\sin x\cos x+2\cos x\sin x=0\) : \(f\) est constante sur \(\R\), égale à \(f(0)=1\).<p class="navigation-correction"><a href="#exercice-30">Retour à l’exercice</a></p></article><article class="reponse" id="correction-31"><h3>Exercice 31</h3> <strong>1.</strong> \(2+\cos x\geqslant1&gt;0\). 
+<strong>2.</strong> \(f\left(\frac{\pi}{3}\right)=\frac25\) ; \(f(-\pi)=1\). 
+<strong>3.</strong> \(1\leqslant2+\cos x\leqslant3\), donc \(m=\frac13\) et \(M=1\) (la fonction inverse est décroissante sur \(\Intoo{0}{+\infty}\)).<p class="navigation-correction"><a href="#exercice-31">Retour à l’exercice</a></p></article><article class="reponse" id="correction-32"><h3>Exercice 32</h3> <strong>1.</strong> \(f(u_n)=\sin(2n\pi)=0\). 
+<strong>2.</strong> \(\limn f(u_n)=0\) alors que \(\limn u_n=0\) et \(f(0)=1\) : \(f\) n&#x27;est pas continue en 0.<p class="navigation-correction"><a href="#exercice-32">Retour à l’exercice</a></p></article><article class="reponse" id="correction-33"><h3>Exercice 33</h3> <strong>a.</strong> \(-3\sin(3x)+1\)  <strong>b.</strong> \(\cos^2x-\sin^2x\) 
+<strong>c.</strong> \(-\e^x\sin\left(\e^x\right)\)  <strong>d.</strong> \(3\cos x\sin^2x\).<p class="navigation-correction"><a href="#exercice-33">Retour à l’exercice</a></p></article><article class="reponse" id="correction-34"><h3>Exercice 34</h3> <strong>1.</strong> \(x-1\leqslant f(x)\leqslant x+1\) : par comparaison, limites \(-\infty\) en \(-\infty\) et \(+\infty\) en \(+\infty\).
+\(f&#x27;(x)=1-\sin x\geqslant0\) (nul seulement en des points isolés) : \(f\) est strictement croissante sur \(\R\). 
+<strong>2.</strong> \(y=x+1\).<p class="navigation-correction"><a href="#exercice-34">Retour à l’exercice</a></p></article><article class="reponse" id="correction-35"><h3>Exercice 35</h3> \(g(x)=x-\sin x\) : \(g&#x27;(x)=1-\cos x\geqslant0\), \(g\) croissante sur \(\Intfo{0}{+\infty}\) et \(g(0)=0\), donc \(g(x)\geqslant0\).<p class="navigation-correction"><a href="#exercice-35">Retour à l’exercice</a></p></article><article class="reponse" id="correction-36"><h3>Exercice 36</h3> <strong>1.</strong> Par composition (\(-x^2\to-\infty\), \(\e^X\to0\), \(\cos\) continue en 0) : limite 1 en \(+\infty\) et en \(-\infty\). 
+<strong>2.</strong> \(f&#x27;(x)=2x\,\e^{-x^2}\sin\left(\e^{-x^2}\right)\). 
+<strong>3.</strong> \(-x^2\leqslant0\) et l&#x27;exponentielle est croissante. 
+<strong>4.</strong> \(\e^{-x^2}\in\Intof{0}{1}\subset\Intoo{0}{\pi}\), où le sinus est strictement positif. 
+<strong>5.</strong> \(f&#x27;(x)\) a le signe de \(x\) : \(f\) décroissante sur \(\Intof{-\infty}{0}\), croissante sur \(\Intfo{0}{+\infty}\),
+minimum \(f(0)=\cos1\).<p class="navigation-correction"><a href="#exercice-36">Retour à l’exercice</a></p></article><article class="reponse" id="correction-37"><h3>Exercice 37</h3> <strong>1.</strong> \(f&#x27;(x)=1-\cos x\geqslant0\), nul seulement en 0. 
+<strong>2.</strong> \(f\) est continue, strictement croissante, \(f\left(-\frac{\pi}{2}\right)&lt;0&lt;f\left(\frac{\pi}{2}\right)\) : solution unique, c&#x27;est 0. 
+<strong>3.</strong> Récurrence sur \(0\leqslant u_{n+1}\leqslant u_n\leqslant\frac{\pi}{2}\) (\(u_1=\sin1&lt;1\)),
+avec le sinus croissant sur \(\Intff{0}{\frac{\pi}{2}}\) et \(\sin\frac{\pi}{2}=1\leqslant\frac{\pi}{2}\). 
+<strong>4.</strong> Décroissante et minorée par 0 : elle converge vers \(\ell\in\Intff{0}{\frac{\pi}{2}}\) ;
+le sinus est continu, donc \(\sin\ell=\ell\), d&#x27;où \(\ell=0\) (question 2).<p class="navigation-correction"><a href="#exercice-37">Retour à l’exercice</a></p></article><article class="reponse" id="correction-38"><h3>Exercice 38</h3> <strong>a.</strong> \(-\frac{\pi}{3}\) et \(\frac{\pi}{3}\)  <strong>b.</strong> \(\frac{\pi}{4}\) et \(\frac{3\pi}{4}\) 
+<strong>c.</strong> \(-\frac{\pi}{2}\) et \(\frac{\pi}{2}\)  <strong>d.</strong> \(-\frac{2\pi}{3}\) et \(-\frac{\pi}{3}\).<p class="navigation-correction"><a href="#exercice-38">Retour à l’exercice</a></p></article><article class="reponse" id="correction-39"><h3>Exercice 39</h3> <strong>a.</strong> \(\frac{\pi}{6}\) et \(\frac{5\pi}{6}\)  <strong>b.</strong> \(\frac{3\pi}{4}\) et \(\frac{5\pi}{4}\) 
+<strong>c.</strong> \(\frac{\pi}{2}\) et \(\frac{3\pi}{2}\)  <strong>d.</strong> \(\frac{\pi}{3}\) et \(\frac{2\pi}{3}\).<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> \(\cos x=\frac{\sqrt2}{2}\) ou \(\cos x=-\frac{\sqrt2}{2}\) : \(\frac{\pi}{4}\), \(\frac{3\pi}{4}\), \(\frac{5\pi}{4}\), \(\frac{7\pi}{4}\).<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> <strong>a.</strong> \(\Intff{-\pi}{-\frac{\pi}{3}}\cup\Intff{\frac{\pi}{3}}{\pi}\) 
+<strong>b.</strong> \(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\) 
+<strong>c.</strong> \(\Intff{-\pi}{-\frac{5\pi}{6}}\cup\Intff{\frac{5\pi}{6}}{\pi}\) 
+<strong>d.</strong> \(\Intfo{-\pi}{-\frac{\pi}{4}}\cup\Intof{\frac{\pi}{4}}{\pi}\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> <strong>a.</strong> \(\cos x&gt;\frac12\) : \(\Intoo{-\frac{\pi}{3}}{\frac{\pi}{3}}\) 
+<strong>b.</strong> \(\Intff{-\frac{2\pi}{3}}{-\frac{\pi}{6}}\cup\Intff{\frac{\pi}{6}}{\frac{2\pi}{3}}\) 
+<strong>c.</strong> \(\frac12\leqslant\cos x\leqslant\frac{\sqrt3}{2}\) : \(\Intff{-\frac{\pi}{3}}{-\frac{\pi}{6}}\cup\Intff{\frac{\pi}{6}}{\frac{\pi}{3}}\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>1.</strong> Corollaire du TVI : \(\sin\) est continue et strictement croissante sur
+\(\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\), de \(-1\) à \(1\). 
+<strong>2.</strong> \(\sin(\arcsin x)=x\) ; \(\arcsin(\sin\pi)=\arcsin0=0\) (et non \(\pi\)). 
+<strong>3.</strong> \(\cos^2(\arcsin x)=1-x^2\) et \(\cos(\arcsin x)\geqslant0\) car \(\arcsin x\in\Intff{-\frac{\pi}{2}}{\frac{\pi}{2}}\). 
+<strong>4.</strong> On dérive \(\sin(\arcsin x)=x\) : \(\arcsin&#x27;(x)\cos(\arcsin x)=1\).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> <strong>A.1.</strong> \(-1\leqslant-\cos x+\sin x+1\leqslant3\), puis on multiplie par \(\e^{-x}&gt;0\). 
+<strong>2.</strong> Gendarmes : limite 0. 
+<strong>3.</strong> \(f&#x27;(x)=-\e^{-x}(-\cos x+\sin x+1)+\e^{-x}(\sin x+\cos x)\). 
+<strong>4.</strong> Signe de \(2\cos x-1\) : \(f\) décroissante sur \(\Intff{-\pi}{-\frac{\pi}{3}}\), croissante sur
+\(\Intff{-\frac{\pi}{3}}{\frac{\pi}{3}}\), décroissante sur \(\Intff{\frac{\pi}{3}}{\pi}\) ;
+\(f(-\pi)=2\e^{\pi}\), \(f\left(-\frac{\pi}{3}\right)=\frac{1-\sqrt3}{2}\e^{\pi/3}\),
+\(f\left(\frac{\pi}{3}\right)=\frac{1+\sqrt3}{2}\e^{-\pi/3}\), \(f(\pi)=2\e^{-\pi}\). 
+<strong>B.1.</strong> \(\e^{-x}(\sin x+1)\). 
+<strong>2.</strong> \(\e^{-x}&gt;0\) et \(\sin x+1\geqslant0\).<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> <strong>A.1.</strong> \(1\) ; \(-\sqrt3\) ; \(1\). 
+<strong>2.</strong> \(\cos x&lt;0\) sur cet intervalle : \(\cos x=-\sqrt{1-\frac{121}{3721}}=-\frac{60}{61}\) ; \(\tan x=\frac{11}{60}\). 
+<strong>3.</strong> \(\cos x&gt;0\), donc \(\tan x\) a le signe de \(\sin x\) : \(\Intof{-\frac{\pi}{2}}{0}\). 
+<strong>B.1.</strong> Intervalle centré en 0 et \(\tan(-x)=\frac{-\sin x}{\cos x}=-\tan x\). 
+<strong>2.</strong> \(1+\frac{\sin^2x}{\cos^2x}=\frac{\cos^2x+\sin^2x}{\cos^2x}\). 
+<strong>3.</strong> Quotient, \(\cos x\neq0\) : \(\tan&#x27;(x)=\frac{\cos^2x+\sin^2x}{\cos^2x}=1+\tan^2x\). 
+<strong>4.</strong> \(\tan&#x27;&gt;0\) : strictement croissante. 
+<strong>5.</strong> \(\tan&#x27;&#x27;=2\tan\times\tan&#x27;=2\tan x\left(1+\tan^2x\right)\), du signe de \(\tan x\) :
+concave sur \(\Intof{-\frac{\pi}{2}}{0}\), convexe sur \(\Intfo{0}{\frac{\pi}{2}}\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

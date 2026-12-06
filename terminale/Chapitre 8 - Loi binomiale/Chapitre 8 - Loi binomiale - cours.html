@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loi binomiale · Cours</title>
+<title>Loi binomiale</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,27 +11,322 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
+.partie h2 > span:first-child { flex-shrink: 0; }
+.partie h2 > b { min-width: 0; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "echec": "\\overline{S}", "loiB": ["\\mathscr{B}(#1\\pv #2)", 2]}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 8 · Cours</p>
 <h1>Loi binomiale</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%208%20-%20Loi%20binomiale%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_loi_binomiale.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Succession d’épreuves indépendantes</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Épreuve et loi de Bernoulli</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Schéma de Bernoulli et loi binomiale</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><figure class="document-source "><img src="extraits-pdf/cours-001.png" width="878" height="749" alt="Introduction et objectifs · page 1 du PDF" loading="lazy" decoding="async"></figure><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> Succession d’épreuves indépendantes</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="414" alt="Succession d’épreuves indépendantes · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1181" alt="Succession d’épreuves indépendantes · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="850" alt="Succession d’épreuves indépendantes · page 3 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Succession d&#x27;épreuves indépendantes</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Épreuve et loi de Bernoulli</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Schéma de Bernoulli et loi binomiale</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<div class="encadre histoire"><h3>Note historique · l&#x27;art de conjecturer</h3>
+
+
+  <img class="portrait" src="figures-web/bernoulli.png" alt="Portrait historique" loading="lazy"><br>
+   Jacques Bernoulli (1654--1705)
+
+
+<strong>Jacques Bernoulli</strong>, professeur à Bâle, est le premier d&#x27;une célèbre famille de mathématiciens suisses.
+Pendant une vingtaine d&#x27;années, il étudie ce qui se passe quand on <strong>répète</strong> un grand nombre de fois la
+même expérience aléatoire, chaque répétition étant indépendante des autres. Son livre
+<em>Ars Conjectandi</em> (« l&#x27;art de conjecturer  »), publié en 1713 par son neveu Nicolas, huit ans après
+sa mort, contient la formule de ce chapitre et la première démonstration de la <strong>loi des grands
+nombres</strong> : sur un grand nombre de répétitions, la fréquence d&#x27;un événement se rapproche de sa probabilité
+(chapitre 13). Le mot « binomiale  »vient des coefficients binomiaux \(\binom{n}{k}\) qui apparaissent dans
+la formule.<br><br> Source : Wikipédia, article « Jacques Bernoulli  ».
+
+</div><div class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+
+  <ul class="liste-objectifs"><li> Modéliser une succession d&#x27;épreuves indépendantes ; décrire son univers.
+  </li><li> Calculer une probabilité à l&#x27;aide d&#x27;un arbre pondéré.
+  </li><li> Reconnaître une épreuve de Bernoulli ; connaître l&#x27;espérance et la variance de la loi de Bernoulli.
+</li></ul>
+
+
+
+  <ul class="liste-objectifs"><li> Reconnaître un schéma de Bernoulli et une variable aléatoire de loi binomiale.
+  </li><li> Calculer \(\mathbb{P}(X=k)\), \(\mathbb{P}(X\leqslant k)\), \(\mathbb{P}(X\geqslant k)\), à la main, à la calculatrice ou en Python.
+  </li><li> Déterminer un seuil à partir duquel une probabilité dépasse une valeur donnée.
+</li></ul>
+
+</div><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> <b>Succession d&#x27;épreuves indépendantes</b></h2>Une <strong>épreuve</strong> est une expérience aléatoire. On s&#x27;intéresse ici à des expériences formées de plusieurs
+épreuves réalisées l&#x27;une après l&#x27;autre : on lance un dé puis une pièce, on tire une boule dans une urne puis une
+autre, on lance dix fois une pièce, etc.<div class="encadre bleu"><h3>Définition 1 · épreuves indépendantes</h3>
+<span id="def:independantes"></span>
+Des épreuves successives sont <strong>indépendantes</strong> lorsque le déroulement de chacune d&#x27;elles ne modifie pas
+les probabilités des issues des épreuves suivantes.
+</div><div class="encadre orange"><h3>Exemple 1 · indépendantes ou non ?</h3>
+
+  <ul><li> On lance un dé équilibré à six faces, puis une pièce équilibrée : le résultat du dé n&#x27;influe pas sur
+        celui de la pièce, les deux épreuves sont indépendantes.
+  </li><li> Une urne contient \(3\) boules rouges et \(2\) boules vertes. On tire une boule, on la <strong>remet</strong> dans
+        l&#x27;urne, puis on en tire une seconde : la composition de l&#x27;urne est la même au second tirage, les deux
+        tirages sont indépendants.
+  </li><li> Avec la même urne, si on <strong>ne remet pas</strong> la première boule, la probabilité de tirer une boule rouge
+        au second tirage vaut \(\frac{2}{4}\) ou \(\frac{3}{4}\) selon la couleur de la première boule : les deux
+        tirages ne sont pas indépendants.
+</li></ul>
+</div><div class="encadre vert"><h3>Proposition 2 · univers d&#x27;une succession d&#x27;épreuves</h3>
+<span id="prop:univers"></span>
+Si on réalise successivement \(n\) épreuves d&#x27;univers respectifs \(\Omega_1\), \(\Omega_2\), …, \(\Omega_n\), l&#x27;univers
+de l&#x27;expérience est le produit cartésien \(\Omega_1\times\Omega_2\times\cdots\times\Omega_n\) : ses issues sont les
+\(n\)-uplets \((x_1\pv x_2\pv\ldots\pv x_n)\) où \(x_i\) est une issue de la \(i\)-ième épreuve.
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Une issue de l&#x27;expérience est la liste, dans l&#x27;ordre, des résultats des \(n\) épreuves : un résultat \(x_1\) de la
+première épreuve, c&#x27;est-à-dire un élément de \(\Omega_1\), puis un résultat \(x_2\in\Omega_2\) de la deuxième, et ainsi de
+suite. C&#x27;est exactement un \(n\)-uplet \((x_1\pv x_2\pv\ldots\pv x_n)\) avec \(x_i\in\Omega_i\) pour tout \(i\), c&#x27;est-à-dire un
+élément de \(\Omega_1\times\Omega_2\times\cdots\times\Omega_n\) (chapitre 2). Réciproquement, chacun de ces \(n\)-uplets peut
+être obtenu. D&#x27;après le principe multiplicatif (chapitre 2), il y a
+\(\Card(\Omega_1)\times\Card(\Omega_2)\times\cdots\times\Card(\Omega_n)\) issues.
+</div><div class="encadre vert"><h3>Proposition 3 · probabilité d&#x27;une issue</h3>
+<span id="prop:produit"></span>
+Lors d&#x27;une succession de \(n\) épreuves <strong>indépendantes</strong>, la probabilité d&#x27;une issue
+\((x_1\pv x_2\pv\ldots\pv x_n)\) est égale au <strong>produit</strong> des probabilités de ses composantes :
+<div class="formule">\[\mathbb{P}\big((x_1\pv x_2\pv\ldots\pv x_n)\big)=p_1(x_1)\times p_2(x_2)\times\cdots\times p_n(x_n),\]</div>
+où \(p_i(x_i)\) est la probabilité de l&#x27;issue \(x_i\) lors de la \(i\)-ième épreuve.
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On représente l&#x27;expérience par un arbre pondéré : l&#x27;issue \((x_1\pv x_2\pv\ldots\pv x_n)\) correspond à un chemin.
+On note \(A_i\) l&#x27;événement « la \(i\)-ième épreuve donne \(x_i\)  ». D&#x27;après la formule des probabilités
+composées (cours de Première), \(\mathbb{P}(A_1\cap A_2)=\mathbb{P}(A_1)\times \mathbb{P}_{A_1}(A_2)\), et en l&#x27;appliquant de proche en proche,
+<div class="formule">\[\mathbb{P}(A_1\cap A_2\cap\cdots\cap A_n)=\mathbb{P}(A_1)\times \mathbb{P}_{A_1}(A_2)\times \mathbb{P}_{A_1\cap A_2}(A_3)\times\cdots\times
+   \mathbb{P}_{A_1\cap\cdots\cap A_{n-1}}(A_n) :\]</div>
+c&#x27;est la règle « la probabilité d&#x27;un chemin est le produit des probabilités de ses branches  ». Comme les
+épreuves sont indépendantes, le déroulement des épreuves précédentes ne modifie pas les probabilités de la
+\(i\)-ième : \(\mathbb{P}_{A_1\cap\cdots\cap A_{i-1}}(A_i)=p_i(x_i)\). On obtient la formule annoncée.
+</div><div class="encadre gris"><h3>Remarque</h3>
+Sur l&#x27;arbre pondéré d&#x27;une succession d&#x27;épreuves indépendantes, les branches d&#x27;un niveau portent toujours les
+mêmes probabilités, quel que soit le résultat obtenu au niveau précédent (voir la figure 1).
+</div><div class="encadre orange"><h3>Exemple 2 · un dé, puis une pièce</h3>
+On lance un dé équilibré à six faces, puis une pièce équilibrée. Décrire l&#x27;univers de l&#x27;expérience et calculer
+la probabilité de chaque issue.
+</div>
+
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Modèle</strong>.  Les deux épreuves sont indépendantes : le lancer du dé n&#x27;influe pas sur celui de la pièce.<br><br><strong>Univers</strong>.  Les univers des deux épreuves sont \(\Omega_1=\{1\pv 2\pv 3\pv 4\pv 5\pv 6\}\) et
+\(\Omega_2=\{P\pv F\}\). D&#x27;après la proposition <a href="#prop:univers">2</a>, l&#x27;univers est \(\Omega_1\times\Omega_2\) ; il a
+\(6\times 2=12\) issues :
+\((1\pv P)\), \((1\pv F)\), \((2\pv P)\), \((2\pv F)\), …, \((6\pv P)\), \((6\pv F)\).<br><br><strong>Probabilités</strong>.  D&#x27;après la proposition <a href="#prop:produit">3</a>, chaque issue a pour probabilité
+\(\dfrac{1}{6}\times\dfrac{1}{2}=\dfrac{1}{12}\). Par exemple \(\mathbb{P}\big((4\pv F)\big)=\dfrac{1}{12}\).
+</div>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> L&#x27;arbre pondéré de l&#x27;expérience.</p>
+<div class="encadre orange"><h3>Exemple 3 · trois pièces dont une truquée</h3>
+On lance une pièce truquée, qui tombe deux fois plus souvent sur Pile que sur Face, puis deux pièces
+équilibrées. On modélise cette expérience par une succession de trois épreuves indépendantes.
+Calculer la probabilité de l&#x27;événement \(E\) : « obtenir exactement une fois Pile  ».
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Pièce truquée</strong>.  Soit \(p\) la probabilité d&#x27;obtenir Pile avec la pièce truquée. Alors \(p=2(1-p)\), d&#x27;où
+\(3p=2\) et \(p=\dfrac{2}{3}\).<br><br><strong>Issues de \(E\)</strong>.  L&#x27;univers est \(\{P\pv F\}^3\) (proposition <a href="#prop:univers">2</a>) et
+\(E=\big\{(P\pv F\pv F)\pv (F\pv P\pv F)\pv (F\pv F\pv P)\big\}\).<br><br><strong>Probabilités des issues</strong>.  D&#x27;après la proposition <a href="#prop:produit">3</a>,
+\(\mathbb{P}\big((P\pv F\pv F)\big)=\dfrac{2}{3}\times\dfrac{1}{2}\times\dfrac{1}{2}=\dfrac{1}{6}\) et
+\(\mathbb{P}\big((F\pv P\pv F)\big)=\mathbb{P}\big((F\pv F\pv P)\big)=\dfrac{1}{3}\times\dfrac{1}{2}\times\dfrac{1}{2}=\dfrac{1}{12}\).<br><br><strong>Conclusion</strong>.  \(\mathbb{P}(E)=\dfrac{1}{6}+2\times\dfrac{1}{12}=\dfrac{1}{3}\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="2"><legend>1. Deux résultats indépendants ont pour probabilités \(0{,}2\) et \(0{,}5\). Quelle est la probabilité de leur réalisation conjointe ?</legend><label><input type="radio" name="partie-1-1" value="0" required><span>\(0{,}7\)</span></label><label><input type="radio" name="partie-1-1" value="1" required><span>\(0{,}3\)</span></label><label><input type="radio" name="partie-1-1" value="2" required><span>\(0{,}1\)</span></label><label><input type="radio" name="partie-1-1" value="3" required><span>\(0{,}25\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Pour deux épreuves indépendantes, on multiplie les probabilités le long du chemin.</div></fieldset><fieldset data-reponse="0"><legend>2. Sur un arbre pondéré, on additionne les probabilités de chemins distincts menant à un même événement.</legend><label><input type="radio" name="partie-1-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les issues correspondant à ces chemins sont disjointes.</div></fieldset><fieldset data-reponse="1"><legend>3. Sur un chemin d’un arbre pondéré, on additionne les probabilités des branches.</legend><label><input type="radio" name="partie-1-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les probabilités d’un chemin s’obtiennent en multipliant.</div></fieldset><fieldset data-reponse="0"><legend>4. Les probabilités des branches issues d’un même nœud ont pour somme \(1\).</legend><label><input type="radio" name="partie-1-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les branches représentent toutes les issues possibles à ce stade.</div></fieldset><fieldset data-reponse="0"><legend>5. Deux tirages successifs avec remise dans une urne bien mélangée peuvent se modéliser par des épreuves indépendantes.</legend><label><input type="radio" name="partie-1-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La remise rétablit les mêmes conditions au deuxième tirage.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> Épreuve et loi de Bernoulli</h2><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1095" alt="Épreuve et loi de Bernoulli · page 4 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> <b>Épreuve et loi de Bernoulli</b></h2><div class="encadre bleu"><h3>Définition 4 · épreuve et loi de Bernoulli</h3>
+<span id="def:bernoulli"></span>
+Soit \(p\) un réel de \([0\pv 1]\).
+
+  <ul><li> Une <strong>épreuve de Bernoulli de paramètre \(p\)</strong> est une expérience aléatoire qui n&#x27;a que deux issues :
+        l&#x27;une, appelée <strong>succès</strong> et notée \(S\), a pour probabilité \(p\) ; l&#x27;autre, appelée <strong>échec</strong> et
+        notée \(\echec\), a pour probabilité \(q=1-p\).
+  </li><li> La variable aléatoire \(X\) qui vaut \(1\) en cas de succès et \(0\) en cas d&#x27;échec est appelée
+        <strong>variable aléatoire de Bernoulli</strong>. Sa loi de probabilité, donnée ci-dessous, est appelée
+        <strong>loi de Bernoulli de paramètre \(p\)</strong>.
+</li></ul>
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>\(x_i\) </td><td> \(0\) </td><td> \(1\)</td></tr><tr><td>\(\mathbb{P}(X=x_i)\) </td><td> \(1-p\) </td><td> \(p\)</td></tr></tbody></table></div>
+</div>
+</div><div class="encadre orange"><h3>Exemple 4 · le dé et le 4</h3>
+On lance un dé équilibré à six faces et on appelle succès l&#x27;événement « obtenir \(4\)  ». C&#x27;est une épreuve de
+Bernoulli de paramètre \(p=\dfrac{1}{6}\) ; l&#x27;échec, « ne pas obtenir \(4\)  », a pour probabilité \(\dfrac{5}{6}\).
+La variable \(X\) qui vaut \(1\) si on obtient \(4\) et \(0\) sinon suit la loi de Bernoulli de paramètre \(\dfrac{1}{6}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Ce qu&#x27;on appelle « succès  »est un choix de l&#x27;énoncé, pas forcément un événement heureux : dans un contrôle
+de qualité, le succès peut être « la pièce est défectueuse  ».
+</div><div class="encadre vert"><h3>Proposition 5 · espérance et variance d&#x27;une loi de Bernoulli</h3>
+<span id="prop:EVbernoulli"></span>
+Si \(X\) suit la loi de Bernoulli de paramètre \(p\), alors
+<div class="formule">\[E(X)=p,\qquad V(X)=p(1-p)\qquad\text{et}\qquad \sigma(X)=\sqrt{p(1-p)}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Par définition de l&#x27;espérance (cours de Première), \(E(X)=0\times(1-p)+1\times p=p\). Ensuite,
+<div class="formule">\[V(X)=(0-p)^2\times(1-p)+(1-p)^2\times p=p^2(1-p)+(1-p)^2p=p(1-p)\big(p+(1-p)\big)=p(1-p),\]</div>
+et \(\sigma(X)=\sqrt{V(X)}=\sqrt{p(1-p)}\).
+</div><div class="encadre orange"><h3>Exemple 5 · le dé et le 4 (suite)</h3>
+Pour la variable \(X\) de l&#x27;exemple précédent, \(E(X)=\dfrac{1}{6}\), \(V(X)=\dfrac{1}{6}\times\dfrac{5}{6}=\dfrac{5}{36}\) et
+\(\sigma(X)=\sqrt{\dfrac{5}{36}}=\dfrac{\sqrt{5}}{6}\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Pour une loi de Bernoulli de paramètre \(0{,}3\), quelle est la probabilité de l’échec ?</legend><label><input type="radio" name="partie-2-1" value="0" required><span>\(0{,}5\)</span></label><label><input type="radio" name="partie-2-1" value="1" required><span>\(0{,}3\)</span></label><label><input type="radio" name="partie-2-1" value="2" required><span>\(1\)</span></label><label><input type="radio" name="partie-2-1" value="3" required><span>\(0{,}7\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les probabilités de succès et d’échec ont pour somme \(1\).</div></fieldset><fieldset data-reponse="0"><legend>2. Une variable de Bernoulli prend usuellement les valeurs \(0\) et \(1\).</legend><label><input type="radio" name="partie-2-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On code l’échec par \(0\) et le succès par \(1\).</div></fieldset><fieldset data-reponse="0"><legend>3. Une épreuve de Bernoulli comporte exactement deux issues regroupées en succès et échec.</legend><label><input type="radio" name="partie-2-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le modèle distingue le résultat recherché et son contraire.</div></fieldset><fieldset data-reponse="1"><legend>4. Pour une variable de Bernoulli de paramètre \(p\), la probabilité de la valeur \(0\) est \(p\).</legend><label><input type="radio" name="partie-2-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur \(0\) code l’échec, de probabilité \(1-p\).</div></fieldset><fieldset data-reponse="0"><legend>5. L’espérance d’une variable de Bernoulli de paramètre \(p\) vaut \(p\).</legend><label><input type="radio" name="partie-2-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le calcul donne \(0(1-p)+1p\).</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> Schéma de Bernoulli et loi binomiale</h2><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1119" alt="Schéma de Bernoulli et loi binomiale · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1245" alt="Schéma de Bernoulli et loi binomiale · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="1264" alt="Schéma de Bernoulli et loi binomiale · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="1104" alt="Schéma de Bernoulli et loi binomiale · page 8 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> <b>Schéma de Bernoulli et loi binomiale</b></h2><h3>Schéma de Bernoulli</h3><div class="encadre bleu"><h3>Définition 6 · schéma de Bernoulli</h3>
+<span id="def:schema"></span>
+Soit \(n\) un entier naturel non nul et \(p\) un réel de \([0\pv 1]\). L&#x27;expérience aléatoire qui consiste à
+répéter \(n\) fois, de façon <strong>indépendante</strong>, une même épreuve de Bernoulli de paramètre \(p\) s&#x27;appelle un
+<strong>schéma de Bernoulli de paramètres \(n\) et \(p\)</strong>.
+</div><div class="encadre vert"><h3>Proposition 7 · univers d&#x27;un schéma de Bernoulli</h3>
+<span id="prop:universschema"></span>
+En notant \(1\) le succès et \(0\) l&#x27;échec, l&#x27;univers d&#x27;un schéma de Bernoulli de paramètres \(n\) et \(p\) est
+\(\{0\pv 1\}^n\). Il a \(2^n\) issues.
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Chacune des \(n\) épreuves a pour univers \(\{0\pv 1\}\). D&#x27;après la proposition <a href="#prop:univers">2</a>, l&#x27;univers du
+schéma est \(\{0\pv 1\}\times\cdots\times\{0\pv 1\}=\{0\pv 1\}^n\), l&#x27;ensemble des \(n\)-uplets d&#x27;éléments de
+\(\{0\pv 1\}\) ; il y en a \(2^n\) (chapitre 2).
+</div><div class="encadre orange"><h3>Exemple 6 · deux dés</h3>
+On lance deux dés équilibrés et on appelle succès l&#x27;obtention d&#x27;un \(6\). C&#x27;est un schéma de Bernoulli de
+paramètres \(n=2\) et \(p=\dfrac{1}{6}\). Son univers est \(\{0\pv 1\}^2=\big\{(0\pv 0)\pv(0\pv 1)\pv(1\pv 0)\pv(1\pv 1)\big\}\) :
+par exemple, \((0\pv 1)\) est l&#x27;issue « pas de \(6\) avec le premier dé, un \(6\) avec le second  ».
+</div><div class="encadre attention"><h3>Attention · tirages avec ou sans remise</h3>
+Des tirages successifs <strong>avec remise</strong> sont indépendants : ils forment un schéma de Bernoulli. Des tirages
+<strong>sans remise</strong> ne sont pas indépendants : ce n&#x27;est pas un schéma de Bernoulli. Cependant, lorsqu&#x27;on tire
+\(n\) éléments sans remise dans une population de \(N\) éléments, avec \(n\) petit devant \(N\), on peut assimiler ces
+tirages à des tirages avec remise : le retrait de quelques éléments ne change presque pas les proportions.
+</div><h3>Loi binomiale</h3><div class="encadre bleu"><h3>Définition 8 · loi binomiale</h3>
+<span id="def:binomiale"></span>
+Soit \(X\) la variable aléatoire qui, à chaque issue d&#x27;un schéma de Bernoulli de paramètres \(n\) et \(p\), associe le
+<strong>nombre de succès</strong> obtenus au cours des \(n\) épreuves. La loi de probabilité de \(X\) est appelée
+<strong>loi binomiale de paramètres \(n\) et \(p\)</strong>. On la note \(\loiB{n}{p}\) et on écrit \(X\sim\loiB{n}{p}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> La variable \(X\) prend les valeurs entières \(0\), \(1\), …, \(n\).
+  </li><li> Pour \(n=1\), la loi binomiale \(\loiB{1}{p}\) est la loi de Bernoulli de paramètre \(p\).
+</li></ul>
+</div>
+Avant d&#x27;énoncer le théorème, regardons le cas \(n=3\) sur un arbre. On note \(q=1-p\).<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Un schéma de Bernoulli de paramètres \(n=3\) et \(p\). En orange, les trois chemins qui comportent
+exactement un succès : chacun a pour probabilité \(pq^2\), donc \(\mathbb{P}(X=1)=3pq^2\).</p>
+</div>Il y a \(\binom{3}{1}=3\) chemins à un seul succès : un tel chemin est déterminé par le <strong>rang</strong> du succès,
+c&#x27;est-à-dire par une partie à \(1\) élément de \(\{1\pv 2\pv 3\}\). De même, il y a \(\binom{3}{2}=3\) chemins à deux succès.<div class="encadre rouge"><h3>Théorème 9 · loi binomiale</h3>
+<span id="th:binomiale"></span>
+Si \(X\) suit la loi binomiale \(\loiB{n}{p}\), alors, pour tout entier \(k\) compris entre \(0\) et \(n\),
+<div class="formule">\[\mathbb{P}(X=k)=\binom{n}{k}\,p^k\,(1-p)^{n-k}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On note \(q=1-p\). L&#x27;événement \(\{X=k\}\) est formé des issues du schéma qui comportent exactement \(k\) succès,
+donc \(n-k\) échecs.<br><br><strong>Probabilité d&#x27;une telle issue.</strong> Les épreuves étant indépendantes, d&#x27;après la
+proposition <a href="#prop:produit">3</a>, sa probabilité est le produit de \(k\) facteurs égaux à \(p\) et de \(n-k\) facteurs
+égaux à \(q\) : elle vaut \(p^kq^{n-k}\), quelle que soit la place des succès.<br><br><strong>Nombre de ces issues.</strong> Une issue à \(k\) succès est entièrement déterminée par l&#x27;ensemble des rangs où
+se produisent les succès, qui est une partie à \(k\) éléments de \(\{1\pv 2\pv\ldots\pv n\}\) ; inversement, chaque
+partie à \(k\) éléments donne une telle issue. Il y a donc \(\dbinom{n}{k}\) issues à \(k\) succès (chapitre 2).<br><br><strong>Conclusion.</strong> \(\mathbb{P}(X=k)\) est la somme des probabilités de ces \(\binom{n}{k}\) issues, toutes égales à
+\(p^kq^{n-k}\) : \(\mathbb{P}(X=k)=\dbinom{n}{k}p^kq^{n-k}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> La somme des probabilités d&#x27;une loi doit valoir \(1\). Vérifions-le pour \(n=2\) :
+        \(\mathbb{P}(X=0)+\mathbb{P}(X=1)+\mathbb{P}(X=2)=q^2+2pq+p^2=(p+q)^2=1^2=1\).
+  </li><li> On démontrera au chapitre 13 que l&#x27;espérance de \(X\) vaut \(E(X)=np\) : par exemple, en lançant \(60\) fois
+        un dé, on obtient « en moyenne  »\(60\times\frac{1}{6}=10\) fois le \(6\).
+</li></ul>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> Diagrammes en bâtons de la loi \(\loiB{10}{0{,}3}\) (à gauche) et de la loi \(\loiB{10}{0{,}5}\) (à droite). Les
+probabilités augmentent puis diminuent ; le maximum est atteint près de \(np\) (\(3\), puis \(5\)). Pour \(p=0{,}5\), le
+diagramme est symétrique, car \(\binom{10}{k}=\binom{10}{10-k}\).</p>
+</div><h3>Reconnaître et utiliser une loi binomiale</h3><div class="encadre vert"><h3>Méthode · justifier qu&#x27;une variable aléatoire suit une loi binomiale</h3>
+On vérifie et on écrit les trois points suivants :
+
+  <ol><li> on répète une <strong>épreuve de Bernoulli</strong> : on précise le succès et sa probabilité \(p\) ;
+  </li><li> les répétitions sont <strong>identiques et indépendantes</strong>, au nombre de \(n\) (souvent : tirages avec remise) ;
+  </li><li> \(X\) <strong>compte le nombre de succès</strong>.
+</li></ol>
+On conclut : « \(X\) suit la loi binomiale de paramètres \(n\) et \(p\)  ».
+</div><div class="encadre orange"><h3>Exemple 7 · loi binomiale ou non ?</h3>
+On tire deux cartes d&#x27;un jeu de \(32\) cartes et on note \(X\) le nombre de cœurs obtenus.
+
+  <ol><li> On tire les deux cartes l&#x27;une après l&#x27;autre, sans remettre la première.
+  </li><li> On tire les deux cartes l&#x27;une après l&#x27;autre, en remettant la première dans le jeu.
+</li></ol>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Sans remise</strong>.  Après le premier tirage, il ne reste que \(31\) cartes, et le nombre de cœurs dépend de la
+première carte : les deux tirages ne sont pas indépendants. Ce n&#x27;est pas un schéma de Bernoulli, et \(X\) ne suit
+pas une loi binomiale.<br><br><strong>Avec remise</strong>.  Chaque tirage est une épreuve de Bernoulli dont le succès, « obtenir un cœur  », a pour
+probabilité \(\dfrac{8}{32}=\dfrac{1}{4}\). Grâce à la remise, on répète \(2\) fois cette épreuve de façon identique
+et indépendante, et \(X\) compte le nombre de succès : \(X\) suit la loi binomiale \(\loiB{2}{\frac{1}{4}}\).
+</div><div class="encadre orange"><h3>Exemple 8 · calculer avec la formule</h3>
+Soit \(X\) une variable aléatoire de loi \(\loiB{3}{\frac{1}{4}}\). Calculer \(\mathbb{P}(X=1)\), puis \(\mathbb{P}(X\leqslant 2)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>\(\mathbb{P}(X=1)\)</strong>.  D&#x27;après le théorème <a href="#th:binomiale">9</a>,
+\(\mathbb{P}(X=1)=\dbinom{3}{1}\left(\dfrac{1}{4}\right)^1\left(\dfrac{3}{4}\right)^2=3\times\dfrac{1}{4}\times\dfrac{9}{16}=\dfrac{27}{64}\).<br><br><strong>\(\mathbb{P}(X\leqslant 2)\)</strong>.  Plutôt que d&#x27;additionner \(\mathbb{P}(X=0)\), \(\mathbb{P}(X=1)\) et \(\mathbb{P}(X=2)\), on passe à l&#x27;événement contraire :
+\(\mathbb{P}(X\leqslant 2)=1-\mathbb{P}(X=3)=1-\dbinom{3}{3}\left(\dfrac{1}{4}\right)^3\left(\dfrac{3}{4}\right)^0=1-\dfrac{1}{64}=\dfrac{63}{64}\).
+</div><div class="encadre vert"><h3>Méthode · calculer avec une calculatrice, un tableur ou Python</h3>
+Pour \(X\sim\loiB{n}{p}\), la calculatrice donne directement \(\mathbb{P}(X=k)\) et \(\mathbb{P}(X\leqslant k)\) :
+
+  <ul><li> TI : <code>binomFdp(n,p,k)</code> et <code>binomFRép(n,p,k)</code> ; Casio : <code>BinomialPD</code> et
+        <code>BinomialCD</code> ; NumWorks : application Probabilités, loi binomiale ;
+  </li><li> tableur : <code>=LOI.BINOMIALE(k;n;p;0)</code> pour \(\mathbb{P}(X=k)\) et <code>=LOI.BINOMIALE(k;n;p;1)</code> pour
+        \(\mathbb{P}(X\leqslant k)\).
+</li></ul>
+Pour les autres probabilités, on se ramène à \(\mathbb{P}(X\leqslant k)\) :
+\(\mathbb{P}(X\geqslant k)=1-\mathbb{P}(X\leqslant k-1)\) et \(\mathbb{P}(a\leqslant X\leqslant b)=\mathbb{P}(X\leqslant b)-\mathbb{P}(X\leqslant a-1)\).
+En Python, la fonction <code>comb</code> du module <code>math</code> calcule \(\binom{n}{k}\) :
+<pre><code>from math import comb
+
+def binom(n, p, k):        # P(X = k)
+    return comb(n, k) * p**k * (1 - p)**(n - k)
+
+def binom_cumul(n, p, k):  # P(X &lt;= k)
+    return sum(binom(n, p, i) for i in range(k + 1))</code></pre>
+</div><div class="encadre orange"><h3>Exemple 9 · le pari du chevalier de Méré</h3>
+Au <span>xvii</span><sup>e</sup> siècle, le chevalier de Méré pariait qu&#x27;il obtiendrait au moins un \(6\) en
+lançant \(4\) fois un dé équilibré.
+
+  <ol><li> Ce pari était-il avantageux ?
+  </li><li> Combien de lancers faut-il au minimum pour que la probabilité d&#x27;obtenir au moins un \(6\) dépasse \(0{,}99\) ?
+</li></ol>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Loi de \(X\)</strong>.  On répète \(n\) fois, de façon identique et indépendante, le lancer du dé, épreuve de
+Bernoulli dont le succès « obtenir \(6\)  »a pour probabilité \(\frac{1}{6}\). Le nombre \(X\) de \(6\) obtenus suit la
+loi \(\loiB{n}{\frac{1}{6}}\).<br><br><strong>Au moins un succès</strong>.  \(\mathbb{P}(X\geqslant 1)=1-\mathbb{P}(X=0)=1-\dbinom{n}{0}\left(\dfrac{1}{6}\right)^0\left(\dfrac{5}{6}\right)^n
+=1-\left(\dfrac{5}{6}\right)^n\).<br><br><strong>Question 1</strong>.  Pour \(n=4\), \(\mathbb{P}(X\geqslant 1)=1-\dfrac{625}{1296}=\dfrac{671}{1296}\approx 0{,}518&gt;0{,}5\) : le pari
+était (légèrement) avantageux.<br><br><strong>Question 2</strong>.  On cherche le plus petit entier \(n\) tel que \(1-\left(\dfrac{5}{6}\right)^n&gt;0{,}99\), c&#x27;est-à-dire
+\(\left(\dfrac{5}{6}\right)^n&lt;0{,}01\). La suite \(\left(\left(\frac{5}{6}\right)^n\right)\) est décroissante ; avec le tableau de
+valeurs de la calculatrice : \(\left(\dfrac{5}{6}\right)^{25}\approx 0{,}010\,5\) et \(\left(\dfrac{5}{6}\right)^{26}\approx 0{,}008\,7\).
+Il faut donc au moins \(26\) lancers.
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Combien de suites de quatre résultats contiennent exactement un succès ?</legend><label><input type="radio" name="partie-3-1" value="0" required><span>\(6\)</span></label><label><input type="radio" name="partie-3-1" value="1" required><span>\(8\)</span></label><label><input type="radio" name="partie-3-1" value="2" required><span>\(1\)</span></label><label><input type="radio" name="partie-3-1" value="3" required><span>\(4\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On choisit une position parmi quatre pour le succès.</div></fieldset><fieldset data-reponse="0"><legend>2. Pour \(X\sim\mathcal B(5;0{,}3)\), l’espérance de \(X\) vaut \(1{,}5\).</legend><label><input type="radio" name="partie-3-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’espérance est \(np=5\times0{,}3\).</div></fieldset><fieldset data-reponse="1"><legend>3. Une loi binomiale modélise le rang du premier succès.</legend><label><input type="radio" name="partie-3-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle compte les succès dans un nombre fixé d’épreuves.</div></fieldset><fieldset data-reponse="0"><legend>4. Le nombre de chemins de \(n\) épreuves comportant exactement \(k\) succès est \(\binom nk\).</legend><label><input type="radio" name="partie-3-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On choisit les positions des succès parmi les \(n\) positions.</div></fieldset><fieldset data-reponse="1"><legend>5. Une variable de loi \(\mathcal B(5;p)\) peut prendre la valeur \(6\).</legend><label><input type="radio" name="partie-3-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le total de succès ne peut pas dépasser le nombre d’essais.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="341" alt="Mémo · page 9 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> Épreuves indépendantes : univers \(\Omega_1\times\cdots\times\Omega_n\), probabilité d&#x27;une issue = produit.
+  </li><li> Loi de Bernoulli : \(\mathbb{P}(X=1)=p\), \(\mathbb{P}(X=0)=1-p\) ; \(E(X)=p\), \(V(X)=p(1-p)\).
+  </li><li> Schéma de Bernoulli : \(n\) répétitions identiques et indépendantes d&#x27;une épreuve de Bernoulli.
+  </li><li> \(X\) = nombre de succès : \(X\sim\loiB{n}{p}\) et \(\mathbb{P}(X=k)=\dbinom{n}{k}p^k(1-p)^{n-k}\).
+  </li><li> \(\mathbb{P}(X\geqslant 1)=1-(1-p)^n\).
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Oublier de justifier l&#x27;indépendance</strong> (tirages avec remise, population très grande…).
+  </li><li> <strong>Parler de loi binomiale</strong> pour des tirages sans remise dans une petite population.
+  </li><li> <strong>Oublier le coefficient</strong> \(\binom{n}{k}\) : \(p^k(1-p)^{n-k}\) est la probabilité d&#x27;<em>une seule</em> issue.
+  </li><li> <strong>Écrire</strong> \(\mathbb{P}(X\geqslant k)=1-\mathbb{P}(X\leqslant k)\) : c&#x27;est \(1-\mathbb{P}(X\leqslant k-1)\).
+</li></ul></div></div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="0"><legend>1. Sur un arbre pondéré, on additionne les probabilités de chemins distincts menant à un même événement.</legend><label><input type="radio" name="partie-4-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les issues correspondant à ces chemins sont disjointes.</div></fieldset><fieldset data-reponse="0"><legend>2. Une épreuve de Bernoulli comporte exactement deux issues regroupées en succès et échec.</legend><label><input type="radio" name="partie-4-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le modèle distingue le résultat recherché et son contraire.</div></fieldset><fieldset data-reponse="0"><legend>3. Le nombre de chemins de \(n\) épreuves comportant exactement \(k\) succès est \(\binom nk\).</legend><label><input type="radio" name="partie-4-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On choisit les positions des succès parmi les \(n\) positions.</div></fieldset><fieldset data-reponse="0"><legend>4. Deux tirages successifs avec remise dans une urne bien mélangée peuvent se modéliser par des épreuves indépendantes.</legend><label><input type="radio" name="partie-4-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La remise rétablit les mêmes conditions au deuxième tirage.</div></fieldset><fieldset data-reponse="0"><legend>5. Pour une loi de Bernoulli de paramètre \(0{,}3\), quelle est la probabilité de l’échec ?</legend><label><input type="radio" name="partie-4-5" value="0" required><span>\(0{,}7\)</span></label><label><input type="radio" name="partie-4-5" value="1" required><span>\(0{,}3\)</span></label><label><input type="radio" name="partie-4-5" value="2" required><span>\(0{,}5\)</span></label><label><input type="radio" name="partie-4-5" value="3" required><span>\(1\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les probabilités de succès et d’échec ont pour somme \(1\).</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>

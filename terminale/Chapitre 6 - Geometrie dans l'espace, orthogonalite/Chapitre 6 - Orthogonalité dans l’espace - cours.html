@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orthogonalité dans l’espace · Cours</title>
+<title>Orthogonalité dans l’espace</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,35 +11,678 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
+.partie h2 > span:first-child { flex-shrink: 0; }
+.partie h2 > b { min-width: 0; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert #1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "coordp": ["\\,(#1\\pv #2\\pv #3)", 3], "Pc": "\\mathscr{P}", "Qc": "\\mathscr{Q}", "ijk": "\\big(\\vec{\\imath}\\,,\\vec{\\jmath}\\,,\\vec{k}\\,\\big)", "angle": ["\\widehat{#1}", 1]}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 6 · Cours</p>
 <h1>Orthogonalité dans l’espace</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_orthogonalite_espace_v3.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Produit scalaire dans l’espace</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Produit scalaire dans un repère de l’espace</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Orthogonalité de droites et de plans</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Vecteur normal à un plan</span></a></li><li><a href="#partie-5"><span class="sommaire-numero">5</span><span>Applications du produit scalaire</span></a></li><li><a href="#partie-6"><span class="sommaire-numero">6</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><figure class="document-source "><img src="extraits-pdf/cours-001.png" width="878" height="852" alt="Introduction et objectifs · page 1 du PDF" loading="lazy" decoding="async"></figure><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> Produit scalaire dans l’espace</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="65" alt="Produit scalaire dans l’espace · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1228" alt="Produit scalaire dans l’espace · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1249" alt="Produit scalaire dans l’espace · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1020" alt="Produit scalaire dans l’espace · page 4 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Produit scalaire dans l&#x27;espace</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Produit scalaire dans un repère de l&#x27;espace</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Orthogonalité de droites et de plans</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Vecteur normal à un plan</span></a></li><li><a href="#partie-5"><span class="sommaire-numero">5</span><span>Applications du produit scalaire</span></a></li><li><a href="#partie-6"><span class="sommaire-numero">6</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<div class="encadre histoire"><h3>Note historique · d&#x27;où vient le « point  »du produit scalaire ?</h3>
+
+
+  <img class="portrait" src="figures-web/gibbs.png" alt="Portrait historique" loading="lazy"><br>
+   Josiah Willard Gibbs (1839--1903)
+
+
+En 1843, l&#x27;Irlandais William Rowan Hamilton invente les <em>quaternions</em>, des nombres à quatre
+composantes avec lesquels il calcule en géométrie dans l&#x27;espace. Le produit de deux quaternions
+contient deux morceaux : un nombre et un vecteur. Vers 1881, <strong>Josiah Willard Gibbs</strong>, professeur
+de physique mathématique à l&#x27;université Yale, les sépare dans des notes de cours imprimées pour ses
+étudiants, <em>Elements of Vector Analysis</em> : le <strong>produit scalaire</strong>, qu&#x27;il note avec un point,
+\(\vec{u}\cdot\vec{v}\), et le produit vectoriel, noté \(\vec{u}\times\vec{v}\). L&#x27;Anglais Oliver Heaviside
+fait le même choix à la même époque ; leurs notations l&#x27;emportent sur les quaternions et sont celles
+des physiciens et des mathématiciens d&#x27;aujourd&#x27;hui.<br><br> Source : Wikipédia, articles « Josiah Willard Gibbs  »et « Produit scalaire  ».
+
+</div><div class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+
+  <ul class="liste-objectifs"><li> Calculer un produit scalaire dans l&#x27;espace : projection, décomposition, coordonnées, normes.
+  </li><li> Utiliser le produit scalaire pour démontrer une orthogonalité, calculer un angle ou une longueur.
+  </li><li> Démontrer qu&#x27;une droite est orthogonale à un plan.
+</li></ul>
+
+
+
+  <ul class="liste-objectifs"><li> Déterminer un vecteur normal à un plan, une équation cartésienne de plan.
+  </li><li> Déterminer le projeté orthogonal d&#x27;un point sur une droite ou sur un plan ; calculer une distance.
+  </li><li> Déterminer l&#x27;intersection d&#x27;une droite et d&#x27;un plan, de deux plans.
+</li></ul>
+
+</div><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> <b>Produit scalaire dans l&#x27;espace</b></h2>En Première, on a défini le produit scalaire de deux vecteurs du plan. Comme deux vecteurs de l&#x27;espace
+sont toujours coplanaires, on se ramène à un plan pour définir leur produit scalaire.<h3>Approche géométrique du produit scalaire</h3><div class="encadre bleu"><h3>Définition 1 · produit scalaire</h3>
+Soient \(\vec{u}\) et \(\vec{v}\) deux vecteurs de l&#x27;espace, et \(A\), \(B\), \(C\) trois points tels que
+\(\vec{u}=\vecteur{AB}\) et \(\vec{v}=\vecteur{AC}\). Il existe au moins un plan \(\Pc\) contenant \(A\), \(B\) et \(C\).<br><br>On appelle <strong>produit scalaire</strong> de \(\vec{u}\) et \(\vec{v}\), noté \(\vec{u}\cdot\vec{v}\), le produit
+scalaire \(\vecteur{AB}\cdot\vecteur{AC}\) calculé dans le plan \(\Pc\). Ainsi :
+
+  <ul><li> si \(\vec{u}\) et \(\vec{v}\) sont non nuls, \(\vec{u}\cdot\vec{v}=AB\times AC\times\cos\angle{BAC}\) ;
+  </li><li> si \(\vec{u}=\vec{0}\) ou \(\vec{v}=\vec{0}\), \(\vec{u}\cdot\vec{v}=0\).
+</li></ul>
+</div><div class="encadre gris"><h3>Remarque</h3>
+Ce nombre ne dépend ni du plan \(\Pc\), ni des représentants choisis. En effet, \(AB\times AC\times\cos\angle{BAC}\)
+ne fait intervenir que des longueurs et un angle, qui ne dépendent pas du plan dans lequel on les mesure.
+Et si \(\vec{u}=\vecteur{A&#x27;B&#x27;}\) et \(\vec{v}=\vecteur{A&#x27;C&#x27;}\) sont d&#x27;autres représentants, la translation de vecteur
+\(\vecteur{AA&#x27;}\) envoie \(A\), \(B\), \(C\) sur \(A&#x27;\), \(B&#x27;\), \(C&#x27;\) ; elle conserve les longueurs et les angles,
+donc \(A&#x27;B&#x27;\times A&#x27;C&#x27;\times\cos\angle{B&#x27;A&#x27;C&#x27;}=AB\times AC\times\cos\angle{BAC}\).
+</div><div class="encadre vert"><h3>Proposition 2 · projection, carré scalaire</h3>
+<span id="prop:projection"></span>
+
+  <ol><li> Soient \(A\), \(B\), \(C\) trois points avec \(A\neq B\), et \(H\) le projeté orthogonal de \(C\) sur la droite \((AB)\).
+        Alors \(\vecteur{AB}\cdot\vecteur{AC}=\vecteur{AB}\cdot\vecteur{AH}\).
+  </li><li> Pour tout vecteur \(\vec{u}=\vecteur{AB}\), \(\vec{u}\cdot\vec{u}=AB^2=\norme{\vec{u}}^2\). On note
+        \(\vec{u}^{\,2}=\vec{u}\cdot\vec{u}\) (<strong>carré scalaire</strong>).
+  </li><li> Pour tous vecteurs \(\vec{u}\), \(\vec{v}\) et tout réel \(k\) : \(\vec{u}\cdot\vec{v}=\vec{v}\cdot\vec{u}\) et
+        \((k\vec{u})\cdot\vec{v}=\vec{u}\cdot(k\vec{v})=k\,(\vec{u}\cdot\vec{v})\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Dans chaque cas, les vecteurs en jeu sont représentés dans un même plan (\((ABC)\) dans le (1)) :
+ce sont les propriétés du produit scalaire dans le plan, vues en Première.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> Dans un plan \(\Pc\) contenant \(A\), \(B\) et \(C\) : \(\vec{u}\cdot\vec{v}=\vecteur{AB}\cdot\vecteur{AH}=AB\times AH\)
+(ici \(H\) est sur la demi-droite \([AB)\)).</p>
+</div>Le seul point nouveau est la distributivité, car trois vecteurs de l&#x27;espace ne sont pas forcément coplanaires.<div class="encadre rouge"><h3>Théorème 3 · bilinéarité</h3>
+<span id="th:bilinearite"></span>
+Pour tous vecteurs \(\vec{u}\), \(\vec{v}\), \(\vec{w}\) de l&#x27;espace et tout réel \(k\) :
+<div class="formule">\[\vec{u}\cdot(\vec{v}+\vec{w})=\vec{u}\cdot\vec{v}+\vec{u}\cdot\vec{w}
+\qquad\text{et}\qquad (k\vec{u})\cdot\vec{v}=\vec{u}\cdot(k\vec{v})=k\,(\vec{u}\cdot\vec{v}).\]</div>
+Avec la symétrie \(\vec{u}\cdot\vec{v}=\vec{v}\cdot\vec{u}\), on développe donc comme avec des nombres :
+\((\vec{u}+\vec{v})\cdot(\vec{w}+\vec{t}\,)=\vec{u}\cdot\vec{w}+\vec{u}\cdot\vec{t}+\vec{v}\cdot\vec{w}+\vec{v}\cdot\vec{t}\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+La seconde égalité est la proposition <a href="#prop:projection">2</a> (3). Pour la première, on n&#x27;utilise que des
+résultats sur <em>deux</em> vecteurs, qui sont toujours coplanaires.<br><br><strong>Deux identités de Première</strong>.  Pour deux vecteurs \(\vec{a}\) et \(\vec{b}\), on sait que
+\(\norme{\vec{a}+\vec{b}}^2=\norme{\vec{a}}^2+2\,\vec{a}\cdot\vec{b}+\norme{\vec{b}}^2\) et
+\(\norme{\vec{a}-\vec{b}}^2=\norme{\vec{a}}^2-2\,\vec{a}\cdot\vec{b}+\norme{\vec{b}}^2\). En soustrayant, puis en ajoutant :
+<div class="formule">\[\text{(i)}\ \ \norme{\vec{a}+\vec{b}}^2-\norme{\vec{a}-\vec{b}}^2=4\,\vec{a}\cdot\vec{b}
+\qquad\qquad
+\text{(ii)}\ \ \norme{\vec{a}+\vec{b}}^2+\norme{\vec{a}-\vec{b}}^2=2\norme{\vec{a}}^2+2\norme{\vec{b}}^2.\]</div><strong>Une première relation</strong>.  On applique (ii) à \(\vec{a}=\vec{v}+\vec{u}\), \(\vec{b}=\vec{w}\), puis à \(\vec{a}=\vec{v}-\vec{u}\), \(\vec{b}=\vec{w}\) :
+<div class="formule">\[\begin{aligned}
+\norme{\vec{v}+\vec{w}+\vec{u}}^2+\norme{\vec{v}-\vec{w}+\vec{u}}^2&amp;=2\norme{\vec{v}+\vec{u}}^2+2\norme{\vec{w}}^2,\\
+\norme{\vec{v}+\vec{w}-\vec{u}}^2+\norme{\vec{v}-\vec{w}-\vec{u}}^2&amp;=2\norme{\vec{v}-\vec{u}}^2+2\norme{\vec{w}}^2.
+\end{aligned}\]</div>
+On soustrait membre à membre et on regroupe les termes deux par deux grâce à (i) :
+<div class="formule">\[4\,(\vec{v}+\vec{w})\cdot\vec{u}+4\,(\vec{v}-\vec{w})\cdot\vec{u}=2\times 4\,\vec{v}\cdot\vec{u},
+\quad\text{soit}\quad (\vec{v}+\vec{w})\cdot\vec{u}+(\vec{v}-\vec{w})\cdot\vec{u}=2\,\vec{v}\cdot\vec{u}.\]</div><strong>Conclusion</strong>.  En échangeant les rôles de \(\vec{v}\) et \(\vec{w}\) :
+\((\vec{v}+\vec{w})\cdot\vec{u}+(\vec{w}-\vec{v})\cdot\vec{u}=2\,\vec{w}\cdot\vec{u}\).
+Or \((\vec{w}-\vec{v})\cdot\vec{u}=-(\vec{v}-\vec{w})\cdot\vec{u}\) (proposition <a href="#prop:projection">2</a> (3) avec \(k=-1\)).
+En ajoutant les deux relations, \(2\,(\vec{v}+\vec{w})\cdot\vec{u}=2\,\vec{v}\cdot\vec{u}+2\,\vec{w}\cdot\vec{u}\) ;
+on divise par \(2\) et on conclut par symétrie.
+</div><div class="encadre vert"><h3>Méthode · calculer un produit scalaire dans une figure</h3>
+
+  <ul><li> Si les deux vecteurs ont la même origine et qu&#x27;un projeté orthogonal est facile à voir :
+        \(\vecteur{AB}\cdot\vecteur{AC}=\vecteur{AB}\cdot\vecteur{AH}\).
+  </li><li> Sinon, on décompose l&#x27;un des vecteurs (ou les deux) avec la relation de Chasles, puis on développe
+        par bilinéarité pour se ramener à des produits scalaires connus (souvent nuls ou égaux à un carré).
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 1 · dans un cube</h3>
+
+\(ABCDEFGH\) est un cube d&#x27;arête \(a\). Calculer \(\vecteur{AB}\cdot\vecteur{AG}\), \(\vecteur{AE}\cdot\vecteur{BG}\)
+et \(\vecteur{AC}\cdot\vecteur{AF}\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Par projection</strong>.  La droite \((BG)\) est contenue dans la face \(BCGF\), donc elle est perpendiculaire à \((AB)\) :
+\(B\) est le projeté orthogonal de \(G\) sur \((AB)\), et \(\vecteur{AB}\cdot\vecteur{AG}=\vecteur{AB}\cdot\vecteur{AB}=a^2\).<br><br><strong>Par décomposition</strong>.  \(\vecteur{BG}=\vecteur{BC}+\vecteur{CG}=\vecteur{AD}+\vecteur{AE}\), donc
+\(\vecteur{AE}\cdot\vecteur{BG}=\vecteur{AE}\cdot\vecteur{AD}+\vecteur{AE}\cdot\vecteur{AE}=0+a^2=a^2\),
+car les arêtes \([AE]\) et \([AD]\) sont perpendiculaires.<br><br><strong>Par les longueurs</strong>.  \(AC\), \(AF\) et \(CF\) sont des diagonales de faces : elles mesurent \(a\sqrt{2}\). Le triangle
+\(ACF\) est équilatéral, donc \(\angle{CAF}=\frac{\pi}{3}\) et
+\(\vecteur{AC}\cdot\vecteur{AF}=a\sqrt{2}\times a\sqrt{2}\times\cos\frac{\pi}{3}=a^2\).
+</div><h3>Caractérisation vectorielle de l&#x27;orthogonalité</h3><div class="encadre bleu"><h3>Définition 4 · vecteurs orthogonaux</h3>
+
+  <ol><li> Soient \(\vec{u}\) et \(\vec{v}\) deux vecteurs non nuls, \(A\) un point, et \(d_1\), \(d_2\) les droites passant par \(A\)
+        de vecteurs directeurs respectifs \(\vec{u}\) et \(\vec{v}\). Les vecteurs \(\vec{u}\) et \(\vec{v}\) sont
+        <strong>orthogonaux</strong> lorsque les droites sécantes \(d_1\) et \(d_2\) sont perpendiculaires dans le plan
+        qu&#x27;elles déterminent.
+  </li><li> Le vecteur nul est orthogonal à tout vecteur de l&#x27;espace.
+</li></ol>
+On note alors \(\vec{u}\perp\vec{v}\).
+</div><div class="encadre vert"><h3>Proposition 5 · orthogonalité et produit scalaire</h3>
+<span id="prop:orthogonaux"></span>
+Deux vecteurs \(\vec{u}\) et \(\vec{v}\) sont orthogonaux si et seulement si \(\vec{u}\cdot\vec{v}=0\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Si \(\vec{u}=\vec{0}\) ou \(\vec{v}=\vec{0}\), les vecteurs sont orthogonaux et \(\vec{u}\cdot\vec{v}=0\) par définition.
+Sinon, soient \(B\) et \(C\) tels que \(\vec{u}=\vecteur{AB}\) et \(\vec{v}=\vecteur{AC}\). Les vecteurs sont
+orthogonaux si et seulement si \((AB)\) et \((AC)\) sont perpendiculaires, c&#x27;est-à-dire \(\angle{BAC}=\frac{\pi}{2}\),
+ce qui équivaut à \(\cos\angle{BAC}=0\), soit à \(\vec{u}\cdot\vec{v}=AB\times AC\times\cos\angle{BAC}=0\)
+(car \(AB\neq 0\) et \(AC\neq 0\)).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Comme \(\vec{u}\cdot\vec{v}\) ne dépend pas des représentants, l&#x27;orthogonalité de \(\vec{u}\) et \(\vec{v}\) ne dépend pas
+du point \(A\) choisi dans la définition.
+</div><div class="encadre orange"><h3>Exemple 2 · deux arêtes opposées d&#x27;un tétraèdre régulier</h3>
+
+\(ABCD\) est un tétraèdre régulier d&#x27;arête \(a\) (ses quatre faces sont des triangles équilatéraux).
+Montrer que les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont orthogonaux.
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+\(\vecteur{CD}=\vecteur{CA}+\vecteur{AD}=\vecteur{AD}-\vecteur{AC}\), donc
+\(\vecteur{AB}\cdot\vecteur{CD}=\vecteur{AB}\cdot\vecteur{AD}-\vecteur{AB}\cdot\vecteur{AC}\).
+Les triangles \(ABD\) et \(ABC\) sont équilatéraux, donc
+\(\vecteur{AB}\cdot\vecteur{AD}=\vecteur{AB}\cdot\vecteur{AC}=a\times a\times\cos\frac{\pi}{3}=\frac{a^2}{2}\).
+Ainsi \(\vecteur{AB}\cdot\vecteur{CD}=0\) : les vecteurs \(\vecteur{AB}\) et \(\vecteur{CD}\) sont orthogonaux.
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Deux vecteurs non nuls forment un angle obtus. Quel est le signe de leur produit scalaire ?</legend><label><input type="radio" name="partie-1-1" value="0" required><span>Nul</span></label><label><input type="radio" name="partie-1-1" value="1" required><span>Négatif</span></label><label><input type="radio" name="partie-1-1" value="2" required><span>Indéterminé</span></label><label><input type="radio" name="partie-1-1" value="3" required><span>Positif</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le cosinus d’un angle obtus est négatif.</div></fieldset><fieldset data-reponse="1"><legend>2. Le produit scalaire d’un vecteur avec lui-même vaut sa norme.</legend><label><input type="radio" name="partie-1-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il vaut le carré de sa norme.</div></fieldset><fieldset data-reponse="0"><legend>3. Le produit scalaire est symétrique.</legend><label><input type="radio" name="partie-1-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On peut permuter les deux vecteurs.</div></fieldset><fieldset data-reponse="1"><legend>4. Le produit scalaire est toujours positif.</legend><label><input type="radio" name="partie-1-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Deux vecteurs non nuls de sens opposés ont un produit scalaire négatif.</div></fieldset><fieldset data-reponse="0"><legend>5. Multiplier un des vecteurs par \(3\) multiplie le produit scalaire par \(3\).</legend><label><input type="radio" name="partie-1-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est une conséquence de la bilinéarité.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> Produit scalaire dans un repère de l’espace</h2><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1256" alt="Produit scalaire dans un repère de l’espace · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="1200" alt="Produit scalaire dans un repère de l’espace · page 6 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> <b>Produit scalaire dans un repère de l&#x27;espace</b></h2><h3>Expression analytique du produit scalaire</h3><div class="encadre bleu"><h3>Définition 6 · base et repère orthonormés</h3>
+
+  <ol><li> Une base \(\ijk\) de l&#x27;espace est <strong>orthonormée</strong> lorsque les vecteurs \(\vec{\imath}\), \(\vec{\jmath}\), \(\vec{k}\)
+        sont deux à deux orthogonaux et que \(\norme{\vec{\imath}}=\norme{\vec{\jmath}}=\norme{\vec{k}}=1\).
+  </li><li> Un repère \(\oijk\) est <strong>orthonormé</strong> lorsque la base \(\ijk\) est orthonormée.
+</li></ol>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+Si \(ABCDEFGH\) est un cube d&#x27;arête \(1\), le repère \(\big(A\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\big)\) est
+orthonormé : il existe donc des repères orthonormés de l&#x27;espace. Dans toute la suite, « repère orthonormé  »
+désigne un tel repère, noté \(\oijk\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div><div class="encadre rouge"><h3>Théorème 7 · expression analytique</h3>
+<span id="th:analytique"></span>
+Dans un repère orthonormé \(\oijk\), soient \(\vec{u}\coordp{x}{y}{z}\) et \(\vec{v}\coordp{x&#x27;}{y&#x27;}{z&#x27;}\) deux vecteurs,
+\(A(x_A\pv y_A\pv z_A)\) et \(B(x_B\pv y_B\pv z_B)\) deux points.
+
+  <ol><li> \(\vec{u}\cdot\vec{v}=xx&#x27;+yy&#x27;+zz&#x27;\).
+  </li><li> \(\vec{u}^{\,2}=x^2+y^2+z^2\), donc \(\norme{\vec{u}}=\sqrt{x^2+y^2+z^2}\).
+  </li><li> \(AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) La base est orthonormée, donc \(\vec{\imath}\cdot\vec{\imath}=\norme{\vec{\imath}}^2=1\), de même
+\(\vec{\jmath}\cdot\vec{\jmath}=\vec{k}\cdot\vec{k}=1\), et \(\vec{\imath}\cdot\vec{\jmath}=\vec{\imath}\cdot\vec{k}=\vec{\jmath}\cdot\vec{k}=0\)
+(proposition <a href="#prop:orthogonaux">5</a>). On développe par bilinéarité (théorème <a href="#th:bilinearite">3</a>) :
+<div class="formule">\[\vec{u}\cdot\vec{v}=\big(x\vec{\imath}+y\vec{\jmath}+z\vec{k}\big)\cdot\big(x&#x27;\vec{\imath}+y&#x27;\vec{\jmath}+z&#x27;\vec{k}\big)
+=xx&#x27;\,\vec{\imath}\cdot\vec{\imath}+yy&#x27;\,\vec{\jmath}\cdot\vec{\jmath}+zz&#x27;\,\vec{k}\cdot\vec{k}+(\text{termes en }\vec{\imath}\cdot\vec{\jmath},\ \vec{\imath}\cdot\vec{k},\ \vec{\jmath}\cdot\vec{k})
+=xx&#x27;+yy&#x27;+zz&#x27;.\]</div>
+(2) On applique (1) avec \(\vec{v}=\vec{u}\), puis \(\norme{\vec{u}}^2=\vec{u}^{\,2}\) (proposition <a href="#prop:projection">2</a>).<br><br>(3) \(AB=\norme{\vecteur{AB}}\) et \(\vecteur{AB}\coordp{x_B-x_A}{y_B-y_A}{z_B-z_A}\) : on applique (2).
+</div><div class="encadre attention"><h3>Attention · seulement dans un repère orthonormé</h3>
+Les formules du théorème <a href="#th:analytique">7</a> sont fausses dans un repère quelconque : avant de les utiliser,
+on vérifie (ou on lit dans l&#x27;énoncé) que le repère est orthonormé.
+</div><div class="encadre orange"><h3>Exemple 3 · orthogonalité et longueurs dans un repère</h3>
+Dans un repère orthonormé, on considère les points \(A(1\pv 0\pv 2)\), \(B(3\pv 1\pv 0)\) et \(C(2\pv 0\pv 3)\).
+Montrer que le triangle \(ABC\) est rectangle en \(A\) et calculer \(BC\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+\(\vecteur{AB}\coordp{2}{1}{-2}\) et \(\vecteur{AC}\coordp{1}{0}{1}\), donc
+\(\vecteur{AB}\cdot\vecteur{AC}=2\times 1+1\times 0+(-2)\times 1=0\). Les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\)
+sont orthogonaux : le triangle \(ABC\) est rectangle en \(A\).
+De plus \(AB=\sqrt{4+1+4}=3\) et \(AC=\sqrt{1+0+1}=\sqrt{2}\) ; d&#x27;après le théorème de Pythagore,
+\(BC=\sqrt{AB^2+AC^2}=\sqrt{11}\). (On vérifie : \(\vecteur{BC}\coordp{-1}{-1}{3}\) et \(\sqrt{1+1+9}=\sqrt{11}\).)
+</div><h3>Formules de polarisation</h3><div class="encadre vert"><h3>Proposition 8 · carré d&#x27;une somme</h3>
+<span id="prop:carre_somme"></span>
+Pour tous vecteurs \(\vec{u}\) et \(\vec{v}\) de l&#x27;espace :
+<div class="formule">\[\norme{\vec{u}+\vec{v}}^2=\norme{\vec{u}}^2+2\,\vec{u}\cdot\vec{v}+\norme{\vec{v}}^2
+\qquad\text{et}\qquad
+\norme{\vec{u}-\vec{v}}^2=\norme{\vec{u}}^2-2\,\vec{u}\cdot\vec{v}+\norme{\vec{v}}^2.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Par bilinéarité et symétrie, \(\norme{\vec{u}+\vec{v}}^2=(\vec{u}+\vec{v})\cdot(\vec{u}+\vec{v})
+=\vec{u}\cdot\vec{u}+\vec{u}\cdot\vec{v}+\vec{v}\cdot\vec{u}+\vec{v}\cdot\vec{v}=\norme{\vec{u}}^2+2\,\vec{u}\cdot\vec{v}+\norme{\vec{v}}^2\).
+On obtient la seconde égalité en remplaçant \(\vec{v}\) par \(-\vec{v}\), car \(\vec{u}\cdot(-\vec{v})=-\vec{u}\cdot\vec{v}\)
+et \(\norme{-\vec{v}}=\norme{\vec{v}}\).
+</div><div class="encadre vert"><h3>Proposition 9 · formules de polarisation</h3>
+<span id="prop:polarisation"></span>
+Pour tous vecteurs \(\vec{u}\) et \(\vec{v}\) de l&#x27;espace :
+<div class="formule">\[\text{(1)}\ \ \vec{u}\cdot\vec{v}=\frac{1}{2}\Big(\norme{\vec{u}+\vec{v}}^2-\norme{\vec{u}}^2-\norme{\vec{v}}^2\Big)
+\qquad\qquad
+\text{(2)}\ \ \vec{u}\cdot\vec{v}=\frac{1}{4}\Big(\norme{\vec{u}+\vec{v}}^2-\norme{\vec{u}-\vec{v}}^2\Big).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) D&#x27;après la proposition <a href="#prop:carre_somme">8</a>,
+\(\norme{\vec{u}+\vec{v}}^2-\norme{\vec{u}}^2-\norme{\vec{v}}^2=2\,\vec{u}\cdot\vec{v}\) ; on divise par \(2\).<br><br>(2) En soustrayant les deux égalités de la proposition <a href="#prop:carre_somme">8</a>,
+\(\norme{\vec{u}+\vec{v}}^2-\norme{\vec{u}-\vec{v}}^2=4\,\vec{u}\cdot\vec{v}\) ; on divise par \(4\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Avec \(\vec{u}=\vecteur{BA}\) et \(\vec{v}=\vecteur{AC}\), on a \(\vec{u}+\vec{v}=\vecteur{BC}\) et (1) devient
+\(\vecteur{AB}\cdot\vecteur{AC}=\frac{1}{2}\big(AB^2+AC^2-BC^2\big)\) : on calcule un produit scalaire à partir des
+seules longueurs des côtés du triangle \(ABC\).
+</div><div class="encadre vert"><h3>Méthode · calculer un angle ou une longueur dans un repère</h3>
+On calcule le produit scalaire de deux façons : avec les coordonnées (\(xx&#x27;+yy&#x27;+zz&#x27;\)) et avec la formule
+\(AB\times AC\times\cos\angle{BAC}\). On en déduit \(\cos\angle{BAC}\), puis l&#x27;angle à la calculatrice.
+</div><div class="encadre orange"><h3>Exemple 4 · calculer un angle</h3>
+Dans un repère orthonormé, soient \(A(1\pv 2\pv 0)\), \(B(2\pv 3\pv 0)\) et \(C(2\pv 2\pv 1)\). Calculer l&#x27;angle \(\angle{BAC}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+\(\vecteur{AB}\coordp{1}{1}{0}\) et \(\vecteur{AC}\coordp{1}{0}{1}\), donc \(\vecteur{AB}\cdot\vecteur{AC}=1+0+0=1\),
+\(AB=\sqrt{2}\) et \(AC=\sqrt{2}\). Comme \(\vecteur{AB}\cdot\vecteur{AC}=AB\times AC\times\cos\angle{BAC}\),
+<div class="formule">\[\cos\angle{BAC}=\frac{\vecteur{AB}\cdot\vecteur{AC}}{AB\times AC}=\frac{1}{\sqrt{2}\times\sqrt{2}}=\frac{1}{2},
+\qquad\text{donc}\qquad \angle{BAC}=\frac{\pi}{3}\ \text{rad}\ (60^{\circ}).\]</div>
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Dans un repère orthonormé, quel est le produit scalaire de \((1;2;3)\) et \((2;-1;1)\) ?</legend><label><input type="radio" name="partie-2-1" value="0" required><span>\(7\)</span></label><label><input type="radio" name="partie-2-1" value="1" required><span>\(3\)</span></label><label><input type="radio" name="partie-2-1" value="2" required><span>\(5\)</span></label><label><input type="radio" name="partie-2-1" value="3" required><span>\(0\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule \(1\times2+2\times(-1)+3\times1\).</div></fieldset><fieldset data-reponse="0"><legend>2. Dans un repère orthonormé, le produit scalaire nul caractérise l’orthogonalité de deux vecteurs non nuls.</legend><label><input type="radio" name="partie-2-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La somme des produits des coordonnées s’annule exactement quand les vecteurs sont orthogonaux.</div></fieldset><fieldset data-reponse="0"><legend>3. Dans un repère orthonormé, la norme de \((1;2;2)\) vaut \(3\).</legend><label><input type="radio" name="partie-2-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré de la norme vaut \(1+4+4=9\).</div></fieldset><fieldset data-reponse="1"><legend>4. Dans un repère orthonormé, le produit scalaire de \((1;0;0)\) et \((0;0;2)\) vaut \(2\).</legend><label><input type="radio" name="partie-2-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Tous les produits de coordonnées correspondantes sont nuls.</div></fieldset><fieldset data-reponse="0"><legend>5. Dans un repère orthonormé, la distance entre deux points est la norme du vecteur qui les relie.</legend><label><input type="radio" name="partie-2-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On calcule la norme à partir des différences de coordonnées.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> Orthogonalité de droites et de plans</h2><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="1153" alt="Orthogonalité de droites et de plans · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1252" alt="Orthogonalité de droites et de plans · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="1268" alt="Orthogonalité de droites et de plans · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="208" alt="Orthogonalité de droites et de plans · page 10 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> <b>Orthogonalité de droites et de plans</b></h2><h3>Orthogonalité de deux droites</h3><div class="encadre bleu"><h3>Définition 10 · droites orthogonales, perpendiculaires</h3>
+
+  <ol><li> Une droite \(d\) de vecteur directeur \(\vec{u}\) et une droite \(d&#x27;\) de vecteur directeur \(\vec{v}\) sont
+        <strong>orthogonales</strong> lorsque les vecteurs \(\vec{u}\) et \(\vec{v}\) sont orthogonaux.
+  </li><li> Deux droites sont <strong>perpendiculaires</strong> lorsqu&#x27;elles sont <strong>coplanaires</strong> et <strong>orthogonales</strong>.
+</li></ol>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> La définition ne dépend pas des vecteurs directeurs choisis : les autres sont \(k\vec{u}\) et \(k&#x27;\vec{v}\)
+        (\(k\), \(k&#x27;\) non nuls), et \((k\vec{u})\cdot(k&#x27;\vec{v})=kk&#x27;\,\vec{u}\cdot\vec{v}\) est nul si et seulement si
+        \(\vec{u}\cdot\vec{v}\) l&#x27;est.
+  </li><li> Deux droites perpendiculaires sont sécantes : coplanaires et non parallèles (leurs vecteurs directeurs
+        orthogonaux ne sont pas colinéaires).
+</li></ul>
+</div><div class="encadre vert"><h3>Proposition 11 · caractérisations de deux droites orthogonales</h3>
+<span id="prop:droites_orth"></span>
+Soient \(d_1\) et \(d_2\) deux droites de vecteurs directeurs respectifs \(\vec{u}\) et \(\vec{v}\).
+
+  <ol><li> \(d_1\) et \(d_2\) sont orthogonales si et seulement si \(\vec{u}\cdot\vec{v}=0\).
+  </li><li> \(d_1\) et \(d_2\) sont orthogonales si et seulement s&#x27;il existe une droite \(d_1&#x27;\) parallèle à \(d_1\) et une droite
+        \(d_2&#x27;\) parallèle à \(d_2\) qui sont perpendiculaires.
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Par définition, \(d_1\) et \(d_2\) sont orthogonales si et seulement si \(\vec{u}\) et \(\vec{v}\) sont orthogonaux,
+c&#x27;est-à-dire \(\vec{u}\cdot\vec{v}=0\) (proposition <a href="#prop:orthogonaux">5</a>).<br><br>(2) Soit \(A\) un point, \(d_1&#x27;\) la parallèle à \(d_1\) passant par \(A\) et \(d_2&#x27;\) la parallèle à \(d_2\) passant par \(A\) ;
+elles ont pour vecteurs directeurs \(\vec{u}\) et \(\vec{v}\), et elles sont coplanaires puisque sécantes en \(A\).
+Ainsi, \(d_1\) et \(d_2\) sont orthogonales si et seulement si \(\vec{u}\perp\vec{v}\), si et seulement si \(d_1&#x27;\) et \(d_2&#x27;\)
+sont orthogonales, c&#x27;est-à-dire perpendiculaires. Réciproquement, si deux parallèles \(d_1&#x27;\) et \(d_2&#x27;\) quelconques sont
+perpendiculaires, leurs vecteurs directeurs \(\vec{u}\) et \(\vec{v}\) sont orthogonaux, donc \(d_1\) et \(d_2\) sont orthogonales.
+</div><div class="encadre orange"><h3>Exemple 5 · dans un cube</h3>
+
+\(ABCDEFGH\) est un cube.
+
+  <ul><li> Les droites \((AB)\) et \((EH)\) sont <strong>orthogonales</strong> : \(\vecteur{EH}=\vecteur{AD}\) et \((AB)\perp(AD)\).
+        Elles ne sont pas perpendiculaires, car elles ne sont pas coplanaires.
+  </li><li> Les droites \((AB)\) et \((AD)\) sont <strong>perpendiculaires</strong> : orthogonales et coplanaires dans le plan \((ABC)\).
+</li></ul>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div><div class="encadre attention"><h3>Attention · orthogonales ou perpendiculaires ?</h3>
+Dans l&#x27;espace, deux droites orthogonales n&#x27;ont pas forcément de point commun. Le mot « perpendiculaires  »
+est réservé aux droites orthogonales <em>et sécantes</em>.
+</div><h3>Orthogonalité d&#x27;une droite et d&#x27;un plan</h3><div class="encadre bleu"><h3>Définition 12 · droite orthogonale à un plan</h3>
+Une droite \(d\) de vecteur directeur \(\vec{u}\) est <strong>orthogonale</strong> à un plan \(\Pc\) lorsque \(\vec{u}\) est orthogonal
+à tous les vecteurs de la direction de \(\Pc\). On dit aussi que \(d\) est <strong>perpendiculaire</strong> à \(\Pc\).
+</div><div class="encadre rouge"><h3>Théorème 13 · droite orthogonale à un plan</h3>
+<span id="th:droite_plan_orth"></span>
+Une droite \(d\) de vecteur directeur \(\vec{u}\) est orthogonale à un plan \(\Pc\) si et seulement si \(\vec{u}\) est
+orthogonal à <strong>deux vecteurs non colinéaires</strong> de la direction de \(\Pc\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Si \(d\) est orthogonale à \(\Pc\), \(\vec{u}\) est orthogonal à tous les vecteurs de la direction de \(\Pc\), en particulier
+à deux vecteurs non colinéaires de cette direction (il en existe : un plan a une base).<br><br>Réciproquement, soient \(\vec{v}\) et \(\vec{w}\) deux vecteurs non colinéaires de la direction de \(\Pc\) tels que
+\(\vec{u}\cdot\vec{v}=0\) et \(\vec{u}\cdot\vec{w}=0\). Soit \(\vec{t}\) un vecteur de la direction de \(\Pc\). Comme
+\((\vec{v}\,,\vec{w})\) est une base de \(\Pc\), il existe deux réels \(x\) et \(y\) tels que \(\vec{t}=x\vec{v}+y\vec{w}\)
+(chapitre 3). Par bilinéarité,
+<div class="formule">\[\vec{u}\cdot\vec{t}=x\,\vec{u}\cdot\vec{v}+y\,\vec{u}\cdot\vec{w}=x\times 0+y\times 0=0.\]</div>
+Le vecteur \(\vec{u}\) est orthogonal à tout vecteur de la direction de \(\Pc\) : \(d\) est orthogonale à \(\Pc\).
+</div><div class="encadre vert"><h3>Proposition 14 · droites du plan</h3>
+<span id="prop:droites_du_plan"></span>
+Une droite \(d\) est orthogonale à un plan \(\Pc\) si et seulement si elle est orthogonale à <strong>toutes les droites</strong>
+de \(\Pc\), ce qui équivaut aussi à : \(d\) est orthogonale à <strong>deux droites sécantes</strong> de \(\Pc\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Les vecteurs directeurs des droites de \(\Pc\) sont exactement les vecteurs non nuls de la direction de \(\Pc\) : la
+première équivalence est donc la définition. Deux droites sécantes de \(\Pc\) ont des vecteurs directeurs non colinéaires
+de la direction de \(\Pc\) et, inversement, deux vecteurs non colinéaires de cette direction dirigent deux droites
+sécantes de \(\Pc\) (passant par un même point de \(\Pc\)). La seconde équivalence est donc le théorème <a href="#th:droite_plan_orth">13</a>.
+</div><div class="encadre vert"><h3>Proposition 15 · droite perpendiculaire, plan perpendiculaire</h3>
+<span id="prop:perpendiculaire"></span>
+
+  <ol><li> Par un point \(A\) donné passe une unique droite \(d\) perpendiculaire à un plan \(\Pc\) donné.
+  </li><li> Par un point \(A\) donné passe un unique plan \(\Pc\) perpendiculaire à une droite \(d\) donnée.
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On se place dans un repère orthonormé. Remarquons d&#x27;abord qu&#x27;une droite \(d\) orthogonale à un plan \(\Pc\) n&#x27;est pas
+contenue dans un plan parallèle à \(\Pc\) : sinon son vecteur directeur \(\vec{u}\) serait dans la direction de \(\Pc\) et
+orthogonal à lui-même, \(\vec{u}\cdot\vec{u}=\norme{\vec{u}}^2=0\), ce qui est impossible.<br><br><strong>(1) Existence</strong>.  Soit \(\big(\vec{v}\coordp{a}{b}{c},\vec{w}\coordp{a&#x27;}{b&#x27;}{c&#x27;}\big)\) une base de \(\Pc\) et
+\(\vec{n}\coordp{bc&#x27;-cb&#x27;}{ca&#x27;-ac&#x27;}{ab&#x27;-ba&#x27;}\). On vérifie que
+\(\vec{n}\cdot\vec{v}=a(bc&#x27;-cb&#x27;)+b(ca&#x27;-ac&#x27;)+c(ab&#x27;-ba&#x27;)=0\) et, de même, \(\vec{n}\cdot\vec{w}=0\).
+Le vecteur \(\vec{n}\) n&#x27;est pas nul : si ses trois coordonnées étaient nulles avec, par exemple, \(a\neq 0\), on aurait
+\(b&#x27;=\frac{a&#x27;}{a}\,b\) et \(c&#x27;=\frac{a&#x27;}{a}\,c\), donc \(\vec{w}=\frac{a&#x27;}{a}\,\vec{v}\), alors que \(\vec{v}\) et \(\vec{w}\) ne sont
+pas colinéaires (même raisonnement si \(b\neq 0\) ou \(c\neq 0\)). D&#x27;après le théorème <a href="#th:droite_plan_orth">13</a>, la droite
+passant par \(A\) de vecteur directeur \(\vec{n}\) est perpendiculaire à \(\Pc\).<br><br><strong>(1) Unicité</strong>.  Supposons que deux droites distinctes \(d\) et \(d&#x27;\) passent par \(A\) et sont perpendiculaires à \(\Pc\).
+Sécantes en \(A\), elles définissent un plan \(\Qc\), distinct de \(\Pc\) et de tout plan parallèle à \(\Pc\) (remarque
+ci-dessus). Soit \(\Pc_A\) le plan parallèle à \(\Pc\) passant par \(A\) (il a la même direction que \(\Pc\)) : \(\Qc\) et \(\Pc_A\)
+sont distincts et ont le point \(A\) en commun, donc ils se coupent selon une droite \(\Delta\) passant par \(A\)
+(chapitre 3). Dans le plan \(\Qc\), les droites \(d\) et \(d&#x27;\) sont toutes les deux perpendiculaires à \(\Delta\) en \(A\)
+(car \(\Delta\) est dirigée par un vecteur de la direction de \(\Pc\)) : c&#x27;est impossible en géométrie plane.<br><br><strong>(2) Existence</strong>.  Soit \(\vec{u}\coordp{a}{b}{c}\) un vecteur directeur de \(d\) ; supposons par exemple \(a\neq 0\).
+Les vecteurs \(\vec{v}\coordp{-b}{a}{0}\) et \(\vec{w}\coordp{-c}{0}{a}\) vérifient \(\vec{u}\cdot\vec{v}=-ab+ba=0\) et
+\(\vec{u}\cdot\vec{w}=-ac+ca=0\). Ils ne sont pas colinéaires : si \(\vec{w}=k\vec{v}\), la deuxième coordonnée donne
+\(0=ka\), donc \(k=0\) et \(\vec{w}=\vec{0}\), alors que \(a\neq 0\). Le plan passant par \(A\) de base \((\vec{v}\,,\vec{w})\)
+est donc perpendiculaire à \(d\) (théorème <a href="#th:droite_plan_orth">13</a>). Si \(a=0\), on procède de même avec \(b\) ou \(c\).<br><br><strong>(2) Unicité</strong>.  Supposons que deux plans distincts \(\Pc\) et \(\Pc&#x27;\) passent par \(A\) et sont perpendiculaires à \(d\).
+Ils se coupent selon une droite \(\Delta\). Soit \(B\) un point de \(\Pc\) qui n&#x27;est pas sur \(\Delta\), et \(\Qc\) le plan
+passant par \(B\) et contenant la parallèle \(d_A\) à \(d\) passant par \(A\). Le plan \(\Qc\) coupe \(\Pc\) selon la droite
+\((AB)\) et \(\Pc&#x27;\) selon une droite \(L&#x27;\) passant par \(A\). Dans le plan \(\Qc\), \((AB)\) et \(L&#x27;\) sont perpendiculaires à
+\(d_A\) en \(A\), donc \((AB)=L&#x27;\) ; ainsi \(B\in\Pc&#x27;\), donc \(B\in\Delta\) : c&#x27;est contradictoire.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Les deux situations de la proposition <a href="#prop:perpendiculaire">15</a>.</p>
+</div><div class="encadre vert"><h3>Méthode · démontrer qu&#x27;une droite est orthogonale à un plan</h3>
+On montre qu&#x27;un vecteur directeur de la droite est orthogonal à deux vecteurs non colinéaires du plan (par le
+calcul de produits scalaires), ou que la droite est orthogonale à deux droites sécantes du plan.
+Pour démontrer que deux droites sont orthogonales, on peut aussi montrer que l&#x27;une est orthogonale à un plan
+contenant l&#x27;autre.
+</div><div class="encadre orange"><h3>Exemple 6 · une diagonale du cube</h3>
+
+\(ABCDEFGH\) est un cube d&#x27;arête \(a\). Montrer que la droite \((AG)\) est orthogonale au plan \((BDE)\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-007.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+Comme au chapitre 3, \(\vecteur{AG}=\vecteur{AB}+\vecteur{AD}+\vecteur{AE}\). De plus \(\vecteur{BD}=\vecteur{AD}-\vecteur{AB}\)
+et \(\vecteur{BE}=\vecteur{AE}-\vecteur{AB}\). Les vecteurs \(\vecteur{AB}\), \(\vecteur{AD}\), \(\vecteur{AE}\) sont deux à deux
+orthogonaux et de norme \(a\), donc en développant :
+<div class="formule">\[\vecteur{AG}\cdot\vecteur{BD}=\vecteur{AD}\cdot\vecteur{AD}-\vecteur{AB}\cdot\vecteur{AB}=a^2-a^2=0
+\qquad\text{et}\qquad
+\vecteur{AG}\cdot\vecteur{BE}=\vecteur{AE}\cdot\vecteur{AE}-\vecteur{AB}\cdot\vecteur{AB}=0.\]</div>
+Le vecteur \(\vecteur{AG}\) est orthogonal aux vecteurs \(\vecteur{BD}\) et \(\vecteur{BE}\), qui ne sont pas colinéaires
+(\(B\), \(D\), \(E\) ne sont pas alignés). D&#x27;après le théorème <a href="#th:droite_plan_orth">13</a>, \((AG)\) est orthogonale au plan \((BDE)\).
+</div><div class="encadre attention"><h3>Attention · deux vecteurs non colinéaires</h3>
+Il ne suffit pas qu&#x27;une droite soit orthogonale à <em>une</em> droite du plan, ni à deux droites <em>parallèles</em>
+du plan : il faut deux droites sécantes (deux vecteurs non colinéaires).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Deux droites orthogonales dans l’espace sont forcément sécantes.</legend><label><input type="radio" name="partie-3-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Leurs directions peuvent être orthogonales alors que les droites sont non coplanaires.</div></fieldset><fieldset data-reponse="1"><legend>2. Pour montrer qu’une droite est orthogonale à un plan, à combien de directions non colinéaires du plan suffit-il de la comparer ?</legend><label><input type="radio" name="partie-3-2" value="0" required><span>Trois au minimum</span></label><label><input type="radio" name="partie-3-2" value="1" required><span>Deux</span></label><label><input type="radio" name="partie-3-2" value="2" required><span>Une</span></label><label><input type="radio" name="partie-3-2" value="3" required><span>Aucune</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ces deux directions engendrent toutes les directions du plan.</div></fieldset><fieldset data-reponse="0"><legend>3. Des droites perpendiculaires sont orthogonales.</legend><label><input type="radio" name="partie-3-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elles sont orthogonales et sécantes.</div></fieldset><fieldset data-reponse="1"><legend>4. Être orthogonal à une seule droite d’un plan suffit pour être orthogonal au plan.</legend><label><input type="radio" name="partie-3-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut tester deux directions non colinéaires du plan.</div></fieldset><fieldset data-reponse="0"><legend>5. Deux vecteurs directeurs de produit scalaire nul indiquent que les droites sont orthogonales.</legend><label><input type="radio" name="partie-3-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’orthogonalité dépend de leurs directions.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> Vecteur normal à un plan</h2><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="937" alt="Vecteur normal à un plan · page 10 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-014.png" width="878" height="1228" alt="Vecteur normal à un plan · page 11 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-015.png" width="878" height="1246" alt="Vecteur normal à un plan · page 12 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-016.png" width="878" height="1163" alt="Vecteur normal à un plan · page 13 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> <b>Vecteur normal à un plan</b></h2><h3>Caractérisation d&#x27;un plan avec le produit scalaire</h3><div class="encadre bleu"><h3>Définition 16 · vecteur normal</h3>
+On dit qu&#x27;un vecteur <strong>non nul</strong> \(\vec{n}\) est un <strong>vecteur normal</strong> à un plan \(\Pc\) lorsque \(\vec{n}\) est un
+vecteur directeur d&#x27;une droite orthogonale au plan \(\Pc\).
+</div><div class="encadre vert"><h3>Proposition 17 · reconnaître un vecteur normal</h3>
+<span id="prop:normal"></span>
+
+  <ol><li> Un vecteur non nul \(\vec{n}\) est normal à un plan \(\Pc\) si et seulement s&#x27;il est orthogonal à deux vecteurs non
+        colinéaires de la direction de \(\Pc\).
+  </li><li> Tout plan admet des vecteurs normaux, et ils sont tous colinéaires entre eux.
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) C&#x27;est le théorème <a href="#th:droite_plan_orth">13</a>, appliqué à une droite de vecteur directeur \(\vec{n}\).<br><br>(2) Soit \(A\) un point de \(\Pc\). D&#x27;après la proposition <a href="#prop:perpendiculaire">15</a> (1), il existe une droite \(d\)
+passant par \(A\) et perpendiculaire à \(\Pc\) : ses vecteurs directeurs sont normaux à \(\Pc\). Si \(\vec{n}\) et \(\vec{n&#x27;}\)
+sont normaux à \(\Pc\), les droites passant par \(A\) de vecteurs directeurs \(\vec{n}\) et \(\vec{n&#x27;}\) sont perpendiculaires
+à \(\Pc\), donc confondues (unicité) : \(\vec{n}\) et \(\vec{n&#x27;}\) sont colinéaires.
+</div><div class="encadre rouge"><h3>Théorème 18 · plan défini par un point et un vecteur normal</h3>
+<span id="th:plan_normal"></span>
+Soient \(\Pc\) un plan, \(A\) un point de \(\Pc\) et \(\vec{n}\) un vecteur normal à \(\Pc\).
+
+  <ol><li> La direction de \(\Pc\) est l&#x27;ensemble des vecteurs orthogonaux à \(\vec{n}\).
+  </li><li> \(\Pc\) est l&#x27;ensemble des points \(M\) de l&#x27;espace tels que \(\vecteur{AM}\cdot\vec{n}=0\).
+</li></ol>
+Inversement, pour tout point \(A\) et tout vecteur non nul \(\vec{n}\), il existe un unique plan passant par \(A\) et de
+vecteur normal \(\vec{n}\) : c&#x27;est le plan perpendiculaire en \(A\) à la droite passant par \(A\) dirigée par \(\vec{n}\)
+(proposition <a href="#prop:perpendiculaire">15</a>).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \((\vec{v}\,,\vec{w})\) une base de \(\Pc\). Le vecteur \(\vec{n}\) n&#x27;est pas dans la direction de \(\Pc\) (sinon
+\(\vec{n}\cdot\vec{n}=0\)), donc il n&#x27;est pas combinaison linéaire de \(\vec{v}\) et \(\vec{w}\) : les vecteurs \(\vec{v}\),
+\(\vec{w}\), \(\vec{n}\) ne sont pas coplanaires et forment une base de l&#x27;espace (chapitre 3).<br><br>(1) Soit \(\vec{t}=x\vec{v}+y\vec{w}+z\vec{n}\) un vecteur quelconque. Comme \(\vec{v}\cdot\vec{n}=\vec{w}\cdot\vec{n}=0\),
+la bilinéarité donne \(\vec{t}\cdot\vec{n}=z\,\norme{\vec{n}}^2\). Ainsi \(\vec{t}\perp\vec{n}\) si et seulement si \(z=0\),
+c&#x27;est-à-dire si et seulement si \(\vec{t}=x\vec{v}+y\vec{w}\) est dans la direction de \(\Pc\).<br><br>(2) Comme \(A\in\Pc\), un point \(M\) appartient à \(\Pc\) si et seulement si \(\vecteur{AM}\) est dans la direction de \(\Pc\)
+(chapitre 3), c&#x27;est-à-dire, d&#x27;après (1), si et seulement si \(\vecteur{AM}\cdot\vec{n}=0\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-008.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> \(M\in\Pc\) si et seulement si \(\vecteur{AM}\cdot\vec{n}=0\).</p>
+</div><div class="encadre vert"><h3>Méthode · montrer qu&#x27;un vecteur est normal à un plan</h3>
+Pour un plan \((ABC)\), on vérifie que \(A\), \(B\), \(C\) ne sont pas alignés (\(\vecteur{AB}\) et \(\vecteur{AC}\) non colinéaires),
+puis que \(\vec{n}\cdot\vecteur{AB}=0\) et \(\vec{n}\cdot\vecteur{AC}=0\).
+</div><div class="encadre orange"><h3>Exemple 7 · un vecteur normal au plan \((ABC)\)</h3>
+Dans un repère orthonormé, soient \(A(1\pv 2\pv 0)\), \(B(3\pv 1\pv 1)\) et \(C(0\pv 1\pv 2)\).
+Montrer que \(\vec{n}\coordp{1}{5}{3}\) est normal au plan \((ABC)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+\(\vecteur{AB}\coordp{2}{-1}{1}\) et \(\vecteur{AC}\coordp{-1}{-1}{2}\). Ces vecteurs ne sont pas colinéaires : si
+\(\vecteur{AC}=k\vecteur{AB}\), la première coordonnée donnerait \(k=-\frac{1}{2}\) et la deuxième \(k=1\). Les points \(A\), \(B\), \(C\)
+définissent donc un plan. Ensuite \(\vec{n}\cdot\vecteur{AB}=2-5+3=0\) et \(\vec{n}\cdot\vecteur{AC}=-1-5+6=0\) :
+\(\vec{n}\) est orthogonal à deux vecteurs non colinéaires de \((ABC)\), il est normal à ce plan.
+</div><h3>Projeté orthogonal d&#x27;un point sur une droite ou sur un plan</h3><div class="encadre bleu"><h3>Définition 19 · projeté orthogonal sur une droite</h3>
+Soient \(M\) un point et \(d\) une droite de l&#x27;espace. On appelle <strong>projeté orthogonal</strong> de \(M\) sur \(d\) le point \(H\) défini ainsi :
+
+  <ul><li> si \(M\) appartient à \(d\), \(H=M\) ;
+  </li><li> sinon, \(H\) est le projeté orthogonal de \(M\) sur \(d\) dans le plan contenant \(M\) et \(d\).
+</li></ul>
+C&#x27;est l&#x27;unique point \(H\) de \(d\) tel que \(\vecteur{HM}\) soit orthogonal à un vecteur directeur \(\vec{u}\) de \(d\).
+</div><div class="encadre vert"><h3>Proposition 20 · le point de la droite le plus proche</h3>
+<span id="prop:proche_droite"></span>
+Le projeté orthogonal \(H\) d&#x27;un point \(M\) sur une droite \(d\) est le point de \(d\) le plus proche de \(M\) :
+pour tout point \(N\) de \(d\) distinct de \(H\), \(MN&gt;MH\). La longueur \(MH\) est la <strong>distance</strong> du point \(M\) à la droite \(d\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Si \(M\in d\), \(MH=0\) et \(MN&gt;0\) pour \(N\neq H\). Sinon, soit \(N\) un point de \(d\) distinct de \(H\). Les vecteurs
+\(\vecteur{HM}\) et \(\vecteur{HN}\) sont orthogonaux (\(\vecteur{HN}\) dirige \(d\)), donc, d&#x27;après la proposition <a href="#prop:carre_somme">8</a>,
+\(MN^2=\norme{\vecteur{HN}-\vecteur{HM}}^2=HN^2-2\times 0+HM^2=HM^2+HN^2&gt;HM^2\), car \(HN&gt;0\). Donc \(MN&gt;MH\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-009.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> Dans le triangle \(MHN\) rectangle en \(H\), l&#x27;hypoténuse \([MN]\) est plus longue que \([MH]\).</p>
+</div><div class="encadre bleu"><h3>Définition 21 · projeté orthogonal sur un plan</h3>
+Soient \(M\) un point et \(\Pc\) un plan. On appelle <strong>projeté orthogonal</strong> de \(M\) sur \(\Pc\) le point d&#x27;intersection \(H\)
+de \(\Pc\) et de la droite perpendiculaire à \(\Pc\) passant par \(M\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Ce point existe et il est unique : la perpendiculaire à \(\Pc\) passant par \(M\) est unique
+(proposition <a href="#prop:perpendiculaire">15</a>) et elle n&#x27;est pas parallèle à \(\Pc\) (son vecteur directeur \(\vec{n}\) n&#x27;est pas dans la
+direction de \(\Pc\)), donc elle coupe \(\Pc\) en un unique point (chapitre 3). Si \(M\in\Pc\), alors \(H=M\).
+Le point \(H\) est l&#x27;unique point de \(\Pc\) tel que \(\vecteur{HM}\) soit colinéaire à un vecteur normal \(\vec{n}\) de \(\Pc\).
+</div><div class="encadre vert"><h3>Proposition 22 · le point du plan le plus proche</h3>
+<span id="prop:proche_plan"></span>
+Le projeté orthogonal \(H\) d&#x27;un point \(M\) sur un plan \(\Pc\) est le point de \(\Pc\) le plus proche de \(M\) :
+pour tout point \(A\) de \(\Pc\) distinct de \(H\), \(MA&gt;MH\). La longueur \(MH\) est la <strong>distance</strong> du point \(M\) au plan \(\Pc\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>Premier cas : \(M\in\Pc\)</strong>.  Alors \(H=M\) et \(MH=0\) ; si \(A\in\Pc\) est distinct de \(M\), \(MA&gt;0=MH\).<br><br><strong>Second cas : \(M\notin\Pc\)</strong>.  Soit \(A\) un point de \(\Pc\) distinct de \(H\). Le vecteur \(\vecteur{HM}\) est normal au plan
+\(\Pc\) et \(\vecteur{HA}\) est dans la direction de \(\Pc\), donc \(\vecteur{HM}\perp\vecteur{HA}\) : le triangle \(MHA\) est
+rectangle en \(H\). D&#x27;après le théorème de Pythagore, \(MA^2=MH^2+HA^2&gt;MH^2\) car \(HA&gt;0\), donc \(MA&gt;MH\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-010.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 5.</strong> \(H\) est le projeté orthogonal de \(M\) sur \(\Pc\) : \(MA&gt;MH\) pour tout autre point \(A\) de \(\Pc\).</p>
+</div><div class="encadre vert"><h3>Méthode · déterminer un projeté orthogonal dans un repère</h3>
+
+  <ul><li> <strong>Sur une droite</strong> \(d\) passant par \(A\) et dirigée par \(\vec{u}\) : on écrit \(H\) avec la représentation
+        paramétrique de \(d\) (coordonnées en fonction de \(t\)), puis on résout \(\vecteur{MH}\cdot\vec{u}=0\).
+  </li><li> <strong>Sur un plan</strong> \(\Pc\) de vecteur normal \(\vec{n}\) : on écrit une représentation paramétrique de la droite
+        passant par \(M\) dirigée par \(\vec{n}\), puis on cherche son intersection avec \(\Pc\) (partie 5).
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 8 · projeté orthogonal sur une droite</h3>
+Dans un repère orthonormé, \(d\) est la droite passant par \(A(1\pv 0\pv 2)\) de vecteur directeur \(\vec{u}\coordp{1}{2}{-1}\).
+Déterminer le projeté orthogonal \(H\) de \(M(4\pv 5\pv -3)\) sur \(d\), puis la distance de \(M\) à \(d\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+Une représentation paramétrique de \(d\) est \(x=1+t\), \(y=2t\), \(z=2-t\) (\(t\in\R\)) : il existe un réel \(t\) tel que
+\(H(1+t\pv 2t\pv 2-t)\). Alors \(\vecteur{MH}\coordp{t-3}{2t-5}{5-t}\) et
+<div class="formule">\[\vecteur{MH}\cdot\vec{u}=(t-3)+2(2t-5)-(5-t)=6t-18.\]</div>
+\(H\) est caractérisé par \(\vecteur{MH}\cdot\vec{u}=0\), soit \(t=3\) : \(H(4\pv 6\pv -1)\).
+Enfin \(\vecteur{MH}\coordp{0}{1}{2}\), donc la distance de \(M\) à \(d\) est \(MH=\sqrt{0+1+4}=\sqrt{5}\).
+</div><h3>Plan médiateur d&#x27;un segment</h3><div class="encadre bleu"><h3>Définition 23 · plan médiateur</h3>
+Soient \(A\) et \(B\) deux points distincts de l&#x27;espace. Le <strong>plan médiateur</strong> du segment \([AB]\) est le plan passant par
+le milieu \(I\) de \([AB]\) et de vecteur normal \(\vecteur{AB}\).
+</div><div class="encadre vert"><h3>Proposition 24 · points équidistants</h3>
+<span id="prop:mediateur"></span>
+Le plan médiateur de \([AB]\) est l&#x27;ensemble des points \(M\) de l&#x27;espace équidistants de \(A\) et de \(B\) (\(MA=MB\)).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(M\) un point de l&#x27;espace et \(I\) le milieu de \([AB]\). Par bilinéarité,
+<div class="formule">\[MA^2-MB^2=\vecteur{MA}^{\,2}-\vecteur{MB}^{\,2}=\big(\vecteur{MA}-\vecteur{MB}\big)\cdot\big(\vecteur{MA}+\vecteur{MB}\big)
+=\vecteur{BA}\cdot 2\,\vecteur{MI}=2\,\vecteur{AB}\cdot\vecteur{IM},\]</div>
+car \(\vecteur{MA}+\vecteur{MB}=2\,\vecteur{MI}\) (\(I\) milieu de \([AB]\)). Comme les longueurs sont positives,
+\(MA=MB\iff MA^2=MB^2\iff\vecteur{IM}\cdot\vecteur{AB}=0\), c&#x27;est-à-dire, d&#x27;après le théorème <a href="#th:plan_normal">18</a>,
+si et seulement si \(M\) appartient au plan passant par \(I\) de vecteur normal \(\vecteur{AB}\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-011.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 6.</strong> Le plan médiateur \(\Pc\) de \([AB]\) : tout point \(M\) de \(\Pc\) vérifie \(MA=MB\).</p>
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Quel vecteur est normal au plan \(2x-y+3z=7\) ?</legend><label><input type="radio" name="partie-4-1" value="0" required><span>\((2;1;3)\)</span></label><label><input type="radio" name="partie-4-1" value="1" required><span>\((1;-1;1)\)</span></label><label><input type="radio" name="partie-4-1" value="2" required><span>\((2;-1;7)\)</span></label><label><input type="radio" name="partie-4-1" value="3" required><span>\((2;-1;3)\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les coefficients de \(x\), \(y\) et \(z\) donnent un vecteur normal.</div></fieldset><fieldset data-reponse="0"><legend>2. Deux vecteurs normaux non nuls à un même plan sont colinéaires.</legend><label><input type="radio" name="partie-4-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ils définissent la même direction perpendiculaire au plan.</div></fieldset><fieldset data-reponse="0"><legend>3. Multiplier toute l’équation d’un plan par une constante non nulle conserve ce plan.</legend><label><input type="radio" name="partie-4-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les deux équations ont les mêmes solutions.</div></fieldset><fieldset data-reponse="1"><legend>4. Le terme constant d’une équation cartésienne donne une coordonnée du vecteur normal.</legend><label><input type="radio" name="partie-4-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Ce sont les coefficients des trois variables qui donnent le vecteur normal.</div></fieldset><fieldset data-reponse="0"><legend>5. Un point appartient au plan si ses coordonnées vérifient son équation cartésienne.</legend><label><input type="radio" name="partie-4-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est le sens de l’équation du plan.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-5" id="partie-5"><div id="relecture-5"><h2><span>5</span> Applications du produit scalaire</h2><figure class="document-source "><img src="extraits-pdf/cours-017.png" width="878" height="1102" alt="Applications du produit scalaire · page 14 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-018.png" width="878" height="1270" alt="Applications du produit scalaire · page 15 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-019.png" width="878" height="1126" alt="Applications du produit scalaire · page 16 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-020.png" width="878" height="331" alt="Applications du produit scalaire · page 17 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-5" id="partie-5"><div id="relecture-5"><h2><span>5</span> <b>Applications du produit scalaire</b></h2>Dans toute cette partie, l&#x27;espace est muni d&#x27;un repère orthonormé \(\oijk\).<h3>Équation cartésienne d&#x27;un plan</h3><div class="encadre rouge"><h3>Théorème 25 · équation cartésienne</h3>
+<span id="th:equation"></span>
+
+  <ol><li> Un plan \(\Pc\) de vecteur normal \(\vec{n}\coordp{a}{b}{c}\) a une équation de la forme \(ax+by+cz+d=0\),
+        où \(d\) est un réel.
+  </li><li> Réciproquement, si les réels \(a\), \(b\), \(c\) ne sont pas tous les trois nuls, l&#x27;ensemble des points
+        \(M(x\pv y\pv z)\) tels que \(ax+by+cz+d=0\) est un plan de vecteur normal \(\vec{n}\coordp{a}{b}{c}\).
+</li></ol>
+On dit que \(ax+by+cz+d=0\) est une <strong>équation cartésienne</strong> du plan.
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Soient \(A(x_0\pv y_0\pv z_0)\) un point de \(\Pc\) et \(M(x\pv y\pv z)\) un point de l&#x27;espace. On a
+\(\vecteur{AM}\coordp{x-x_0}{y-y_0}{z-z_0}\), donc \(\vecteur{AM}\cdot\vec{n}=a(x-x_0)+b(y-y_0)+c(z-z_0)\)
+(théorème <a href="#th:analytique">7</a>). D&#x27;après le théorème <a href="#th:plan_normal">18</a>, \(M\in\Pc\) si et seulement si
+<div class="formule">\[a(x-x_0)+b(y-y_0)+c(z-z_0)=0,\quad\text{soit}\quad ax+by+cz+d=0\ \ \text{avec}\ \ d=-(ax_0+by_0+cz_0).\]</div>(2) Notons \(\mathscr{E}\) cet ensemble et supposons par exemple \(a\neq 0\) (les autres cas sont analogues).
+Le point \(A\left(-\frac{d}{a}\pv 0\pv 0\right)\) appartient à \(\mathscr{E}\) car \(a\times\left(-\frac{d}{a}\right)+0+0+d=0\).
+Pour tout point \(M(x\pv y\pv z)\), on a \(\vecteur{AM}\coordp{x+\frac{d}{a}}{y}{z}\) et
+<div class="formule">\[\vecteur{AM}\cdot\vec{n}=a\left(x+\frac{d}{a}\right)+by+cz=ax+by+cz+d.\]</div>
+Ainsi \(M\in\mathscr{E}\) si et seulement si \(\vecteur{AM}\cdot\vec{n}=0\) : \(\mathscr{E}\) est le plan passant par \(A\) et
+de vecteur normal \(\vec{n}\) (théorème <a href="#th:plan_normal">18</a>).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Un plan a une infinité d&#x27;équations cartésiennes : en multipliant tous les coefficients par un même réel non nul,
+        on obtient une autre équation du même plan.
+  </li><li> Le plan \((xOy)\) a pour équation \(z=0\), le plan \((yOz)\) a pour équation \(x=0\) et le plan \((xOz)\) a pour
+        équation \(y=0\).
+</li></ul>
+</div><div class="encadre vert"><h3>Méthode · déterminer une équation cartésienne</h3>
+
+  <ul><li> On lit (ou on cherche) un vecteur normal \(\vec{n}\coordp{a}{b}{c}\) : l&#x27;équation est de la forme \(ax+by+cz+d=0\).
+  </li><li> On trouve \(d\) en écrivant que les coordonnées d&#x27;un point connu du plan vérifient l&#x27;équation.
+  </li><li> Pour un plan \((ABC)\), on cherche d&#x27;abord \(\vec{n}\coordp{a}{b}{c}\) tel que \(\vec{n}\cdot\vecteur{AB}=0\) et
+        \(\vec{n}\cdot\vecteur{AC}=0\) : on fixe une coordonnée (par exemple \(c=1\)) et on résout le système obtenu.
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 9 · équation d&#x27;un plan, d&#x27;un plan médiateur</h3>
+
+  <ol><li> Déterminer une équation cartésienne du plan \((ABC)\) avec \(A(1\pv 2\pv 0)\), \(B(3\pv 1\pv 1)\) et \(C(0\pv 1\pv 2)\).
+  </li><li> Déterminer une équation cartésienne du plan médiateur de \([EF]\) avec \(E(1\pv -1\pv 2)\) et \(F(3\pv 3\pv 0)\).
+</li></ol>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  On a vu que \(\vec{n}\coordp{1}{5}{3}\) est normal à \((ABC)\), qui a donc une équation de la forme \(x+5y+3z+d=0\).
+Comme \(A\in(ABC)\), \(1+5\times 2+3\times 0+d=0\), donc \(d=-11\) : \((ABC)\) a pour équation \(x+5y+3z-11=0\).
+On vérifie avec \(B\) et \(C\) : \(3+5+3-11=0\) et \(0+5+6-11=0\).<br><br><strong>2</strong>.  Le milieu de \([EF]\) est \(I(2\pv 1\pv 1)\) et \(\vecteur{EF}\coordp{2}{4}{-2}\) ; le vecteur
+\(\vec{n}=\frac{1}{2}\vecteur{EF}\), de coordonnées \(\coordp{1}{2}{-1}\), est aussi normal au plan médiateur, qui a donc
+une équation de la forme \(x+2y-z+d=0\). Comme \(I\) appartient au plan, \(2+2-1+d=0\), donc \(d=-3\) :
+le plan médiateur de \([EF]\) a pour équation \(x+2y-z-3=0\).
+</div><h3>Intersection de droites et de plans</h3><div class="encadre vert"><h3>Proposition 26 · droite et plan</h3>
+<span id="prop:inter_droite_plan"></span>
+Soient \(\Pc\) un plan de vecteur normal \(\vec{n}\) et \(d\) une droite passant par un point \(A\) et de vecteur directeur \(\vec{u}\).
+
+  <ol><li> Si \(\vec{u}\) et \(\vec{n}\) ne sont pas orthogonaux (\(\vec{u}\cdot\vec{n}\neq 0\)), la droite \(d\) et le plan \(\Pc\)
+        sont sécants (en un unique point).
+  </li><li> Si \(\vec{u}\) et \(\vec{n}\) sont orthogonaux (\(\vec{u}\cdot\vec{n}=0\)) :
+
+    <ul><li> si \(A\) appartient à \(\Pc\), la droite \(d\) est incluse dans le plan \(\Pc\) ;
+    </li><li> si \(A\) n&#x27;appartient pas à \(\Pc\), la droite \(d\) est strictement parallèle au plan \(\Pc\).
+  </li></ul>
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après le théorème <a href="#th:plan_normal">18</a>, \(\vec{u}\) est dans la direction de \(\Pc\) si et seulement si
+\(\vec{u}\cdot\vec{n}=0\), c&#x27;est-à-dire si et seulement si \(d\) est parallèle à \(\Pc\). On conclut avec les positions
+relatives d&#x27;une droite et d&#x27;un plan (chapitre 3) : une droite non parallèle à un plan le coupe en un unique point ;
+une droite parallèle à un plan est incluse dans ce plan si elle a un point commun avec lui (ici \(A\)), et sinon elle
+n&#x27;a aucun point commun avec lui.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-012.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 7.</strong> À gauche, \(\vec{u}\cdot\vec{n}\neq 0\) ; au centre et à droite, \(\vec{u}\cdot\vec{n}=0\).</p>
+</div><div class="encadre vert"><h3>Méthode · déterminer l&#x27;intersection d&#x27;une droite et d&#x27;un plan</h3>
+On remplace \(x\), \(y\) et \(z\) dans l&#x27;équation cartésienne du plan par leurs expressions en fonction de \(t\) données par
+la représentation paramétrique de la droite. On obtient une équation d&#x27;inconnue \(t\) :
+
+  <ul><li> une unique solution \(t_0\) : la droite coupe le plan au point de paramètre \(t_0\) ;
+  </li><li> aucune solution : la droite est strictement parallèle au plan ;
+  </li><li> tout réel \(t\) est solution : la droite est incluse dans le plan.
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 10 · intersection d&#x27;une droite et d&#x27;un plan</h3>
+Soit \(\Pc\) le plan d&#x27;équation \(x+2y-z-3=0\). Déterminer l&#x27;intersection de \(\Pc\) avec les droites
+<div class="formule">\[d:\begin{cases} x=1+t\\ y=-1+2t\\ z=3t \end{cases}\ t\in\R
+\qquad\text{et}\qquad
+d&#x27;:\begin{cases} x=k\\ y=1\\ z=k \end{cases}\ k\in\R.\]</div>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Droite \(d\)</strong>.  Un point de \(d\) est dans \(\Pc\) si et seulement si \((1+t)+2(-1+2t)-3t-3=0\), soit \(2t-4=0\), donc \(t=2\).
+La droite \(d\) coupe \(\Pc\) au point de paramètre \(2\), c&#x27;est-à-dire au point \((3\pv 3\pv 6)\).
+(Vérification : \(3+6-6-3=0\).)<br><br><strong>Droite \(d&#x27;\)</strong>.  On obtient \(k+2-k-3=0\), soit \(-1=0\) : aucune valeur de \(k\) ne convient. La droite \(d&#x27;\) est
+strictement parallèle à \(\Pc\) (on le voit aussi avec \(\vec{u}\coordp{1}{0}{1}\) et \(\vec{n}\coordp{1}{2}{-1}\) :
+\(\vec{u}\cdot\vec{n}=1+0-1=0\), et le point \((0\pv 1\pv 0)\) de \(d&#x27;\) n&#x27;est pas dans \(\Pc\)).
+</div><div class="encadre vert"><h3>Proposition 27 · deux plans</h3>
+<span id="prop:deux_plans"></span>
+Soient deux plans \(\Pc\) et \(\Pc&#x27;\) de vecteurs normaux respectifs \(\vec{n}\) et \(\vec{n&#x27;}\).
+
+  <ol><li> Si \(\vec{n}\) et \(\vec{n&#x27;}\) sont colinéaires, alors \(\Pc\) et \(\Pc&#x27;\) sont parallèles.
+  </li><li> Si \(\vec{n}\) et \(\vec{n&#x27;}\) ne sont pas colinéaires, alors \(\Pc\) et \(\Pc&#x27;\) sont sécants selon une droite.
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Si \(\vec{n&#x27;}=k\vec{n}\) (\(k\neq 0\)), un vecteur est orthogonal à \(\vec{n}\) si et seulement s&#x27;il est orthogonal à
+\(\vec{n&#x27;}\). D&#x27;après le théorème <a href="#th:plan_normal">18</a> (1), \(\Pc\) et \(\Pc&#x27;\) ont la même direction : ils sont parallèles.<br><br>(2) Si \(\Pc\) et \(\Pc&#x27;\) étaient parallèles, ils auraient la même direction ; \(\vec{n&#x27;}\), orthogonal à tous les vecteurs de
+cette direction, serait normal à \(\Pc\), donc colinéaire à \(\vec{n}\) (proposition <a href="#prop:normal">17</a>). Ce n&#x27;est pas le cas :
+les plans ne sont pas parallèles, donc ils sont sécants selon une droite (chapitre 3).
+</div>Comme les vecteurs \(\vec{n}\coordp{a}{b}{c}\) et \(\vec{n&#x27;}\coordp{a&#x27;}{b&#x27;}{c&#x27;}\) sont colinéaires si et seulement si les
+triplets \((a\pv b\pv c)\) et \((a&#x27;\pv b&#x27;\pv c&#x27;)\) sont proportionnels, on en déduit la propriété suivante.<div class="encadre vert"><h3>Proposition 28 · deux plans donnés par leurs équations</h3>
+<span id="prop:deux_plans_eq"></span>
+Les plans \(\Pc\) et \(\Pc&#x27;\) d&#x27;équations respectives \(ax+by+cz+d=0\) et \(a&#x27;x+b&#x27;y+c&#x27;z+d&#x27;=0\) sont sécants si et seulement si
+le triplet \((a\pv b\pv c)\) n&#x27;est pas proportionnel au triplet \((a&#x27;\pv b&#x27;\pv c&#x27;)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après le théorème <a href="#th:equation">25</a>, \(\vec{n}\coordp{a}{b}{c}\) et \(\vec{n&#x27;}\coordp{a&#x27;}{b&#x27;}{c&#x27;}\) sont normaux à \(\Pc\) et
+\(\Pc&#x27;\). S&#x27;ils ne sont pas colinéaires, les plans sont sécants (proposition <a href="#prop:deux_plans">27</a> (2)) ; s&#x27;ils sont
+colinéaires, les plans sont parallèles (proposition <a href="#prop:deux_plans">27</a> (1)), donc confondus ou sans point commun :
+ils ne sont pas sécants selon une droite.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-013.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/cours-014.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 8.</strong> Position relative de deux plans et vecteurs normaux.</p>
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="0"><legend>1. Si \(H\) est le projeté orthogonal de \(A\) sur un plan et \(A\ne H\), quelle est la direction de \((AH)\) ?</legend><label><input type="radio" name="partie-5-1" value="0" required><span>Normale au plan</span></label><label><input type="radio" name="partie-5-1" value="1" required><span>Parallèle au plan</span></label><label><input type="radio" name="partie-5-1" value="2" required><span>Celle de toute droite du plan</span></label><label><input type="radio" name="partie-5-1" value="3" required><span>Quelconque</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La droite \((AH)\) est perpendiculaire au plan.</div></fieldset><fieldset data-reponse="0"><legend>2. Pour obtenir l’intersection d’une droite paramétrée avec un plan, on peut substituer ses coordonnées dans l’équation du plan.</legend><label><input type="radio" name="partie-5-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’équation obtenue porte sur le paramètre de la droite.</div></fieldset><fieldset data-reponse="0"><legend>3. Le projeté orthogonal d’un point déjà dans le plan est ce point lui-même.</legend><label><input type="radio" name="partie-5-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Sa distance au plan est nulle.</div></fieldset><fieldset data-reponse="0"><legend>4. La norme du vecteur reliant un point à son projeté orthogonal donne la distance au plan.</legend><label><input type="radio" name="partie-5-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Cette distance est la plus courte parmi celles vers les points du plan.</div></fieldset><fieldset data-reponse="1"><legend>5. Une droite parallèle à un plan donne toujours une intersection réduite à un point.</legend><label><input type="radio" name="partie-5-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle peut être incluse dans le plan ou ne pas le rencontrer.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-6" id="partie-6"><div id="relecture-6"><h2><span>6</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-021.png" width="878" height="342" alt="Mémo · page 17 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-6" id="partie-6"><div id="relecture-6"><h2><span>6</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(\vec{u}\cdot\vec{v}=AB\times AC\times\cos\angle{BAC}=\vecteur{AB}\cdot\vecteur{AH}\).
+  </li><li> \(\vec{u}\perp\vec{v}\iff\vec{u}\cdot\vec{v}=0\).
+  </li><li> Repère orthonormé :<br> \(\vec{u}\cdot\vec{v}=xx&#x27;+yy&#x27;+zz&#x27;\),<br> \(\norme{\vec{u}}=\sqrt{x^2+y^2+z^2}\).
+  </li><li> \(d\perp\Pc\) \(\iff\) \(\vec{u}\) orthogonal à deux vecteurs non colinéaires de \(\Pc\).
+  </li><li> \(\vec{n}\coordp{a}{b}{c}\) normal à \(\Pc\) :<br> \(ax+by+cz+d=0\).
+  </li><li> \(d\) et \(\Pc\) sécants \(\iff\vec{u}\cdot\vec{n}\neq 0\).
+  </li><li> Projeté orthogonal = point le plus proche.
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Utiliser \(xx&#x27;+yy&#x27;+zz&#x27;\)</strong> dans un repère qui n&#x27;est pas orthonormé.
+  </li><li> <strong>Confondre orthogonales et perpendiculaires</strong> : deux droites orthogonales peuvent ne pas se couper.
+  </li><li> <strong>Vérifier l&#x27;orthogonalité à un seul vecteur</strong> du plan (ou à deux vecteurs colinéaires).
+  </li><li> <strong>Oublier de vérifier</strong> que \(A\), \(B\), \(C\) ne sont pas alignés avant de parler du plan \((ABC)\).
+</li></ul></div></div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Le produit scalaire d’un vecteur avec lui-même vaut sa norme.</legend><label><input type="radio" name="partie-6-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-6-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il vaut le carré de sa norme.</div></fieldset><fieldset data-reponse="0"><legend>2. Dans un repère orthonormé, la norme de \((1;2;2)\) vaut \(3\).</legend><label><input type="radio" name="partie-6-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-6-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le carré de la norme vaut \(1+4+4=9\).</div></fieldset><fieldset data-reponse="1"><legend>3. Être orthogonal à une seule droite d’un plan suffit pour être orthogonal au plan.</legend><label><input type="radio" name="partie-6-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-6-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut tester deux directions non colinéaires du plan.</div></fieldset><fieldset data-reponse="0"><legend>4. Un point appartient au plan si ses coordonnées vérifient son équation cartésienne.</legend><label><input type="radio" name="partie-6-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-6-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est le sens de l’équation du plan.</div></fieldset><fieldset data-reponse="1"><legend>5. Si \(H\) est le projeté orthogonal de \(A\) sur un plan et \(A\ne H\), quelle est la direction de \((AH)\) ?</legend><label><input type="radio" name="partie-6-5" value="0" required><span>Celle de toute droite du plan</span></label><label><input type="radio" name="partie-6-5" value="1" required><span>Normale au plan</span></label><label><input type="radio" name="partie-6-5" value="2" required><span>Parallèle au plan</span></label><label><input type="radio" name="partie-6-5" value="3" required><span>Quelconque</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La droite \((AH)\) est perpendiculaire au plan.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>

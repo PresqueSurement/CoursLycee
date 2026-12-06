@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonction logarithme népérien · Exercices</title>
+<title>Fonction logarithme népérien</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,910 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "Cc": "\\mathscr{C}", "Cf": "\\mathscr{C}_f", "limn": "\\lim\\limits_{n\\to+\\infty}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 10 · Exercices</p>
 <h1>Fonction logarithme népérien</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_logarithme.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1273" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-4"><h3>Exercice 4 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Le logarithme est défini seulement pour un argument strictement positif.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris une condition pour chaque argument de logarithme.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Résous les conditions et prends leur intersection si nécessaire.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1255" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-16"><h3>Exercice 16 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Isole ln(x) dans l’inéquation.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise la croissance de l’exponentielle pour comparer les abscisses.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Présente le signe uniquement pour x strictement positif.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1257" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-20"><h3>Exercice 20 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche des sommes ou différences de logarithmes.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Transforme-les en logarithme d’un produit ou d’un quotient.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Simplifie le produit ou le quotient avant la dernière étape.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-22"><h3>Exercice 22 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris d’abord les conditions de stricte positivité des arguments.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Regroupe les logarithmes quand la relation fonctionnelle s’applique.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise l’injectivité du logarithme pour résoudre l’équation obtenue.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Filtre les solutions avec le domaine obtenu au départ.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-25"><h3>Exercice 25 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>L’inégalité à obtenir se lit comme une condition de signe sur f.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Calcule f′ et repère sa valeur nulle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Détermine le minimum sur le domaine à l’aide du tableau de variations.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1257" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-31"><h3>Exercice 31 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule séparément les limites des facteurs.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère chaque forme indéterminée avant de la transformer.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche à faire apparaître une croissance comparée reconnue dans le cours.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="470" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="713" alt="Autonomie · page 5 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="1263" alt="Autonomie · page 6 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="1268" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1267" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1267" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1233" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="1192" alt="Pour aller plus loin · page 11 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="1272" alt="Pour aller plus loin · page 12 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-13"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="1205" alt="Réponses de l’Autonomie · page 13 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-015.png" width="882" height="453" alt="Réponses de l’Autonomie · page 14 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Comme dans un miroir</h3>
+
+    <ol><li> Expliquer pourquoi l&#x27;équation \(\e^x=b\) n&#x27;a pas de solution lorsque \(b\) est un réel
+    négatif ou nul.
+    </li><li> Résoudre l&#x27;équation \(\e^x=b\) pour \(b=1\), \(b=\e\) et \(b=\dfrac{1}{\e}\).
+    </li><li> Soit \(b\) un réel strictement positif. Démontrer que l&#x27;équation \(\e^x=b\) admet une
+    unique solution \(a\).<br><br>    <em>Le nombre \(a\) est appelé le <strong>logarithme népérien</strong> du réel \(b\), et il est noté
+    \(\ln(b)\).</em>
+    </li><li> Déterminer \(\ln(1)\), \(\ln(\e)\), \(\ln\left(\e^{-1}\right)\) et \(\ln\left(\e^2\right)\).
+    </li><li> Déterminer, avec la calculatrice, une valeur approchée à \(10^{-2}\) près du
+    logarithme népérien du réel 2.
+    </li><li> Soit \(x\) un réel strictement positif : exprimer \(\ln\big(\exp(x)\big)\) et
+    \(\exp\big(\ln(x)\big)\) en fonction de \(x\).<br><br>    <em>On dit que les fonctions \(\exp\) et \(\ln\) sont des <strong>fonctions réciproques</strong>.</em>
+  </li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Logarithme népérien d&#x27;un réel strictement positif déf. 1 à prop. 7</div><div class="renvoi-liens"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> À l&#x27;oral</h3>
+
+  <ol><li> Pour quelles valeurs de \(x\), \(\ln(x)\) est-il défini ?
+  </li><li> Donner la valeur de \(\e^{\ln(5)}\), \(\ln\left(\e^3\right)\) et
+  \(\ln\left(\e^{-2}\right)\).
+</li></ol>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> Vrai ou faux</h3>
+On note \(\Cc\) la courbe représentative de la fonction logarithme népérien dans un repère du
+plan. <em>Indiquer si les affirmations sont vraies ou fausses, puis justifier.</em>
+
+  <ol><li> \(\Cc\) est toujours au-dessus de l&#x27;axe des abscisses.
+  </li><li> Le point de coordonnées \((1\pv0)\) appartient à \(\Cc\).
+</li></ol>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+Dans chacun des cas suivants, justifier pourquoi l&#x27;expression \(f(x)\) est calculable pour
+tout réel \(x\) de I.
+
+  <ol><li> \(f(x)=\ln(x+2)\),   \(\mathrm{I}=\Intoo{-2}{+\infty}\).
+  </li><li> \(f(x)=\ln(9-3x)\),   \(\mathrm{I}=\Intoo{-\infty}{3}\).
+  </li><li> \(f(x)=\ln(x)+\ln(2-x)\),   \(\mathrm{I}=\Intoo{0}{2}\).
+</li></ol>
+</article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+Dans chacun des cas, déterminer les valeurs de \(x\) pour lesquelles l&#x27;expression \(f(x)\) est
+calculable.
+
+  <ol><li> \(f(x)=\ln(x-4)\)
+  </li><li> \(f(x)=\ln(3x+5)\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Le logarithme est défini seulement pour un argument strictement positif.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris une condition pour chaque argument de logarithme.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Résous les conditions et prends leur intersection si nécessaire.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+Comparer sans faire de calcul :
+
+  <ol><li> \(\ln(7)\) et \(\ln(11)\) ;
+  </li><li> \(\ln\left(\dfrac15\right)\) et \(\ln\left(\dfrac16\right)\) ;
+  </li><li> \(\ln(3)\) et \(\ln(\e)\).
+</li></ol>
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> À l&#x27;oral</h3>
+Sans les calculer, déterminer le signe de chacun des nombres suivants :<div class="tableau"><table><tbody><tr><td>a. \(\ln(5)\) </td><td> b. \(\ln(0{,}9)\) </td><td> c. \(\ln\left(\dfrac78\right)\)</td></tr><tr><td>d. \(\ln\left(\sqrt2\right)\) </td><td> e. \(\ln(100)\) </td><td> f. \(\ln\left(3\times10^{-2}\right)\)</td></tr></tbody></table></div>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span> Vrai ou faux</h3>
+<em>Indiquer si les affirmations sont vraies ou fausses, puis justifier.</em>
+
+  <ol><li> \(\ln(x)\) existe si et seulement si \(x\) est strictement positif.
+  </li><li> \(\ln(x)\) est supérieur à 1 pour tout réel \(x\) de \(\Intoo{0}{+\infty}\).
+  </li><li> La fonction \(\ln\) est strictement croissante sur \(\Intoo{0}{+\infty}\).
+</li></ol>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span> À l&#x27;oral</h3>
+Calculer les dérivées des fonctions définies sur \(\Intoo{0}{+\infty}\) par :<div class="tableau"><table><tbody><tr><td>1. \(f(x)=3\ln(x)\) </td><td> 2. \(g(x)=-\ln(x)\)</td></tr><tr><td>3. \(h(x)=\ln(x)+5\) </td><td> 4. \(k(x)=\ln(x)+2x\)</td></tr></tbody></table></div>
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par \(f(x)=x-\ln(x)\).
+
+  <ol><li> Calculer \(f&#x27;(x)\) et vérifier que \(f&#x27;(x)=\dfrac{x-1}{x}\) pour tout réel \(x\) de
+  \(\Intoo{0}{+\infty}\).
+  </li><li> En déduire les variations de \(f\).
+</li></ol>
+</article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> Maths et SVT</h3>
+On admet que, pour un âge \(x\) compris entre 15 et 60 ans, la capacité pulmonaire de l&#x27;être
+humain, exprimée en litres, peut être modélisée, sur l&#x27;intervalle \(\Intff{15}{60}\), par la
+fonction \(f(x)=-0{,}1x+2\ln(2x)\).
+
+  <ol><li> Montrer que \(f&#x27;(x)=\dfrac{2-0{,}1x}{x}\).
+  </li><li> En déduire les variations de \(f\).
+  </li><li> À quel âge la capacité pulmonaire est-elle maximale ? Quelle est cette capacité
+  maximale ?
+</li></ol>
+</article><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> QCM</h3>
+<em>Choisir la ou les bonnes réponses.</em> L&#x27;équation \(\e^x=5\) :
+
+  <ol><li> admet 5 comme solution ;
+  </li><li> admet \(\e^5\) comme solution ;
+  </li><li> admet \(\ln(5)\) comme solution ;
+  </li><li> n&#x27;admet aucune solution.
+</li></ol>
+</article><article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> À l&#x27;oral</h3>
+Résoudre dans \(\R\) les équations suivantes.<br><br>
+1. \(\e^x=1\)  2. \(\e^x=2\)  3. \(\e^x=0\)
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Résoudre dans \(\Intoo{0}{+\infty}\) les équations suivantes.<br><br>
+1. \(\ln(x)=13\)  2. \(\ln(x)=1\)  3. \(\ln(x)=-1\)
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span> Maths et SVT</h3>
+On a modélisé la fréquence cardiaque (en battements par minute) d&#x27;un coureur de 400 mètres
+par la formule \(f(x)=22\ln(x+1)+65\) où \(x\) représente la distance parcourue depuis le
+départ.<br><br>Au bout de combien de mètres la fréquence cardiaque de ce sportif est-elle égale à
+164 battements par minute ?
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Résoudre les inéquations suivantes dans \(\R\).<br><br>
+1. \(\e^x&gt;3\)  2. \(\e^{2x}&lt;7\)  3. \(\e^x+1&gt;5\)
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+
+  <ol><li> Résoudre l&#x27;inéquation \(4-\ln(x)&gt;0\).
+  </li><li> En déduire le signe de \(4-\ln(x)\) suivant les valeurs de \(x\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Isole ln(x) dans l’inéquation.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise la croissance de l’exponentielle pour comparer les abscisses.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Présente le signe uniquement pour x strictement positif.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+En utilisant un tableau de signes, déterminer le signe de l&#x27;expression \((5-x)\ln(x)\).
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Relation fonctionnelle th. 8 et prop. 9</div><div class="renvoi-liens"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span> À l&#x27;oral</h3>
+
+  <ol><li> Exprimer \(\ln(10)\) en fonction de \(\ln(2)\) et \(\ln(5)\).
+  </li><li> Exprimer \(\ln\left(\dfrac73\right)\) en fonction de \(\ln(7)\) et \(\ln(3)\).
+  </li><li> Exprimer \(\ln\left(\sqrt{11}\right)\) en fonction de \(\ln(11)\).
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+Exprimer en fonction de \(\ln(2)\).<br><br>
+1. \(\ln(8)\)  2. \(\ln\left(\sqrt8\right)\)  3. \(\ln\left(\sqrt{8\e}\right)\)
+
+</article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+
+  <ol><li> Simplifier les expressions suivantes.
+
+    <ol><li> \(A=\ln\left(\dfrac12\right)+\ln\left(\dfrac23\right)+\ln\left(\dfrac34\right)\)
+    </li><li> \(B=\ln\left(\dfrac12\right)+\ln\left(\dfrac23\right)+\ln\left(\dfrac34\right)
+    +\dots+\ln\left(\dfrac89\right)+\ln\left(\dfrac{9}{10}\right)\)
+  </li></ol>
+  </li><li> Soit \(n\) un entier naturel non nul. Simplifier :
+  <div class="formule">\[D=\ln\left(\frac12\right)+\ln\left(\frac23\right)+\dots+\ln\left(\frac{n}{n+1}\right).\]</div>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche des sommes ou différences de logarithmes.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Transforme-les en logarithme d’un produit ou d’un quotient.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Simplifie le produit ou le quotient avant la dernière étape.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> Maths et physique</h3>
+La troisième loi de Kepler affirme que, pour une planète de notre système solaire, le carré
+de sa période de révolution \(T\) (en années) autour du Soleil est proportionnel au cube de sa
+distance moyenne \(d\) au Soleil, c&#x27;est-à-dire : \(T^2=k\,d^3\).
+
+  <ol><li> Écrire une relation entre les logarithmes népériens de \(T\) et de \(d\).
+  </li><li> Montrer que, dans un repère du plan, les points M de coordonnées
+  \(\big(\ln(d)\pv\ln(T)\big)\) sont alignés.
+</li></ol>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+Résoudre les équations suivantes dans \(\R\).
+
+  <ol><li> \(\ln(x-4)+\ln(x-2)=\ln(3)\)
+  </li><li> \(\ln\left(2x^2-17x\right)=2\ln(3)\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris d’abord les conditions de stricte positivité des arguments.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Regroupe les logarithmes quand la relation fonctionnelle s’applique.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise l’injectivité du logarithme pour résoudre l’équation obtenue.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Filtre les solutions avec le domaine obtenu au départ.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+Résoudre les inéquations suivantes dans \(\R\).
+
+  <ol><li> \(\ln(x)-\ln(5)\leqslant3\ln(2)\)
+  </li><li> \(\ln(x-5)+\ln(x+9)\leqslant2\ln(3)+3\ln(2)\)
+</li></ol>
+</article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+
+  <ol><li> Un parc de loisirs a reçu 3,5 millions de visiteurs en 2019. On suppose qu&#x27;à partir
+  de 2020, la fréquentation de ce parc va diminuer de 2 % par an.<br><br>  À partir de quelle année ce parc recevra-t-il moins de 3 millions de visiteurs ?
+  </li><li> Un autre parc de loisirs a reçu 1,7 million de visiteurs en 2019. On suppose qu&#x27;à
+  partir de 2020, la fréquentation de ce parc va augmenter de 2,5 % par an. À partir de
+  quelle année ce parc recevra-t-il plus de 2,2 millions de visiteurs ?
+  </li><li> À partir de quelle année le second parc recevra-t-il plus de visiteurs que le
+  premier parc ?
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+
+  <ol><li> Montrer, à l&#x27;aide de la fonction \(f\) définie sur \(\Intoo{0}{+\infty}\) par
+  \(f(x)=x-1-\ln(x)\), que, pour tout réel \(x\) strictement positif : \(\ln(x)\leqslant x-1\).
+  </li><li> Soit \(a\), \(b\), \(c\) des réels strictement positifs et \(m=\dfrac{a+b+c}{3}\).<br><br>  En appliquant l&#x27;inégalité précédente aux réels \(\dfrac am\), \(\dfrac bm\) et \(\dfrac cm\),
+  montrer que :
+  <div class="formule">\[\left(\frac{a+b+c}{3}\right)^3\geqslant abc.\]</div>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>L’inégalité à obtenir se lit comme une condition de signe sur f.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Calcule f′ et repère sa valeur nulle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Détermine le minimum sur le domaine à l’aide du tableau de variations.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Limites et courbe de la fonction logarithme prop. 10 à cor. 12</div><div class="renvoi-liens"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par : \(f(x)=2x+1+\ln(x)\).
+
+  <ol><li> Justifier que la limite de \(f\) en 0 est égale à \(-\infty\).
+  </li><li> Justifier que la limite de \(f\) en \(+\infty\) est égale à \(+\infty\).
+</li></ol>
+</article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+Soit \(g\) la fonction définie sur \(\Intoo{-\infty}{3}\) par : \(g(x)=\ln(3-x)\).
+
+  <ol><li>
+
+    <ol><li> Déterminer \(\lim\limits_{x\to-\infty}(3-x)\).
+    </li><li> En déduire \(\lim\limits_{x\to-\infty}g(x)\).
+  </li></ol>
+  </li><li>
+
+    <ol><li> Justifier que : \(\lim\limits_{\substack{x\to3\\x&lt;3}}(3-x)=0^+\).
+    </li><li> En déduire \(\lim\limits_{\substack{x\to3\\x&lt;3}}g(x)\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par : \(f(x)=\ln(x)-3x\).
+
+  <ol><li> Montrer que pour tout réel \(x\) de \(\Intoo{0}{+\infty}\),
+  \(f(x)=x\left(\dfrac{\ln(x)}{x}-3\right)\).
+  </li><li>
+
+    <ol><li> Rappeler la limite suivante : \(\lim\limits_{x\to+\infty}\dfrac{\ln(x)}{x}\).
+    </li><li> En déduire : \(\lim\limits_{x\to+\infty}\left(\dfrac{\ln(x)}{x}-3\right)\).
+    </li><li> Déterminer alors la limite de \(f\) en \(+\infty\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{1}{+\infty}\) par :
+<div class="formule">\[f(x)=\frac x3-\frac{3}{\ln(x)}.\]</div>
+Déterminer les limites de \(f\) aux bornes de son ensemble de définition et montrer que la
+courbe représentative de \(f\) admet une asymptote verticale dont on donnera une équation.
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par :
+<div class="formule">\[f(x)=3\ln(x)-2\big(\ln(x)\big)^2.\]</div>
+
+  <ol><li>
+
+    <ol><li> Déterminer la limite de \(f\) en 0.
+    </li><li> Interpréter graphiquement ce résultat.
+  </li></ol>
+  </li><li>
+
+    <ol><li> Factoriser \(f(x)\).
+    </li><li> En déduire la limite de \(f\) en \(+\infty\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Limites</h3>
+Déterminer les limites suivantes.<div class="tableau"><table><tbody><tr><td>a. \(\lim\limits_{\substack{x\to0\\x&gt;0}}\left(2-\sqrt x\right)\ln(x)\) </td><td>
+  b. \(\lim\limits_{x\to+\infty}\left(2-\sqrt x\right)\ln(x)\)</td></tr><tr><td>c. \(\lim\limits_{x\to+\infty}\ln\left(x^2+3x+2\right)\) </td><td>
+  d. \(\lim\limits_{x\to+\infty}\ln\left(1+\dfrac{2}{x^2}\right)\)</td></tr><tr><td>e. \(\lim\limits_{\substack{x\to1\\x&lt;1}}\ln\left(\dfrac{3+x}{1-x}\right)\) </td><td>
+  f. \(\lim\limits_{\substack{x\to-2\\x&lt;-2}}\ln\left(\dfrac{2x+3}{4-x^2}\right)\)</td></tr></tbody></table></div>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule séparément les limites des facteurs.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère chaque forme indéterminée avant de la transformer.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche à faire apparaître une croissance comparée reconnue dans le cours.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Niveau sonore</h3>
+<span id="ex:niveau-sonore"></span>
+Le niveau sonore \(N(I)\), en décibels (dB), d&#x27;un son d&#x27;intensité acoustique \(I\) exprimée en
+watts par mètre carré (\(\mathrm{W\cdot m^{-2}}\)), est donné par la formule :
+<div class="formule">\[N(I)=10\log\left(\frac{I}{I_0}\right),\]</div>
+où \(I_0\) désigne la plus faible intensité perceptible par l&#x27;oreille humaine et où \(\log\) est
+la fonction logarithme décimal définie sur \(\Intoo{0}{+\infty}\) par
+\(\log(x)=\dfrac{\ln(x)}{\ln(10)}\).
+
+  <ol><li>
+
+    <ol><li> Calculer, en décibels, le niveau sonore \(N(I)\) lorsque \(I=I_0\).
+    </li><li> Lors du décollage de la fusée Ariane, on a observé que \(I=I_0\times10^{17}\).
+    Calculer, en décibels, le niveau sonore correspondant.
+  </li></ol>
+  </li><li> Pour un marteau-piqueur, on a \(N(I)=110\). Donner l&#x27;expression de l&#x27;intensité
+  acoustique en fonction de \(I_0\).
+  </li><li> On admet que les intensités acoustiques des sons s&#x27;additionnent. Le niveau sonore
+  d&#x27;un violon est 70 dB. Calculer, en décibels, le niveau sonore de dix violons identiques
+  jouant ensemble.
+  </li><li> Un isolant acoustique est vendu pour effectuer une atténuation du niveau sonore de
+  1,5 dB par centimètre d&#x27;épaisseur. L&#x27;épaisseur d&#x27;une cloison fabriquée avec ce matériau est
+  de 10 cm. Cette cloison sépare deux pièces. Un son d&#x27;intensité acoustique notée \(I_B\) émis
+  dans une pièce est atténué en un son d&#x27;intensité acoustique \(I_C\) dans l&#x27;autre pièce.<br><br>  Donner la valeur arrondie à l&#x27;unité du rapport \(\dfrac{I_B}{I_C}\).
+</li></ol>
+</article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Vers le bac</h3>
+<strong>Partie A</strong><br><br>Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x-\ln\left(x^2+1\right)\).
+
+  <ol><li> Résoudre dans \(\R\) l&#x27;équation : \(f(x)=x\).
+  </li><li> Justifier tous les éléments du tableau de variation ci-dessous à l&#x27;exception de la
+  limite de la fonction \(f\) en \(+\infty\) que l&#x27;on admet.
+  <div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>
+  </li><li> Montrer que, pour tout réel \(x\) appartenant à \(\Intff{0}{1}\), \(f(x)\) appartient à
+  \(\Intff{0}{1}\).
+  </li><li> On considère la fonction Python suivante.<pre><code>from math import log
+
+def valeur(A):
+    N = 0
+    while N-log(N**2+1) &lt; A:
+        N = N+1
+    return(N)</code></pre>
+
+
+    <ol><li> Quel est le rôle de cette fonction ?
+    </li><li> Déterminer la valeur retournée lors de l&#x27;appel <code>valeur(100)</code>.
+  </li></ol>
+</li></ol><strong>Partie B</strong><br><br>Soit \((u_n)\) la suite définie par \(u_0=1\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=u_n-\ln\left(u_n^2+1\right)\).
+
+  <ol><li> Montrer par récurrence que, pour tout entier naturel \(n\), \(u_n\) appartient à
+  \(\Intff{0}{1}\).
+  </li><li> Étudier les variations de la suite \((u_n)\).
+  </li><li> Montrer que la suite \((u_n)\) est convergente.
+  </li><li> On note \(\ell\) la limite de la suite \((u_n)\). Déterminer la valeur de \(\ell\).
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Logarithme népérien d&#x27;un réel strictement positif déf. 1 à prop. 7</div><div class="renvoi-liens"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Équations</h3><span id="au:1"></span>
+Résoudre les équations suivantes, en précisant d&#x27;abord l&#x27;ensemble des réels \(x\) pour lesquels elles
+ont un sens.<div class="tableau"><table><tbody><tr><td>a. \(2\ln(x)+1=3\) </td><td> b. \(\ln(3x-4)=0\)</td></tr><tr><td>c. \(\e^{3x+2}=4\) </td><td> d. \(2+3\ln(3x-2)=-1\)</td></tr><tr><td>e. \(\ln\left(\e^{3x+4}\right)=5\) </td><td> f. \(\e^{2x-3}=3-\pi\)</td></tr><tr><td>g. \(\left(\e^{2x}-3\right)\left(\e^x+5\right)=0\) </td><td> h. \(\big(\ln(x)\big)^2-\ln(x)=0\)</td></tr><tr><td>i. \(\left(\e^x-1\right)\ln(x-\e)=0\) </td><td></td></tr></tbody></table></div>
+<p class="navigation-correction"><a href="#correction-34">Voir la correction</a></p></article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Un changement de variable</h3><span id="au:2"></span>
+En posant \(X=\e^x\), résoudre dans \(\R\) l&#x27;équation \(3\e^{2x}+9\e^x-30=0\).
+<p class="navigation-correction"><a href="#correction-35">Voir la correction</a></p></article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Inéquations</h3><span id="au:3"></span>
+Résoudre les inéquations suivantes, en précisant bien l&#x27;ensemble des réels \(x\) pour lesquels elles
+ont un sens.<br><br>
+a. \(\ln(5x-3)\geqslant0\)  b. \(\ln(9x-2)&lt;0\)  c. \(\ln(3x+1)\geqslant\ln(3-x)\)
+<p class="navigation-correction"><a href="#correction-36">Voir la correction</a></p></article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Un tableau de signes</h3><span id="au:4"></span>
+Préciser pour quels réels \(x\) l&#x27;expression \(\left(\e^{2x}-3\right)\big(\ln(x)-1\big)\) a un sens, puis
+résoudre l&#x27;inéquation
+<div class="formule">\[\left(\e^{2x}-3\right)\big(\ln(x)-1\big)&lt;0.\]</div>
+<p class="navigation-correction"><a href="#correction-37">Voir la correction</a></p></article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Retrouver \(x\)</h3><span id="au:5"></span>
+Soit \(f\) la fonction définie sur \(\R\) par
+<div class="formule">\[f(x)=\frac{\e^x-1}{\e^x+1}.\]</div>
+
+  <ol><li> Montrer que, pour tout réel \(y\in\Intoo{-1}{1}\), il existe un unique réel \(x\) tel que
+  \(y=f(x)\).
+  </li><li> Soit \(y\in\Intoo{-1}{1}\) et \(x\) le réel tel que \(y=f(x)\). Exprimer \(x\) en fonction de \(y\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-38">Voir la correction</a></p></article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Sinus hyperbolique</h3><span id="au:6"></span>
+Pour tout réel \(x\), on pose
+<div class="formule">\[\operatorname{sh}(x)=\frac{\e^x-\e^{-x}}{2}.\]</div>
+Ce nombre est appelé <em>sinus hyperbolique</em> de \(x\).
+
+  <ol><li> Justifier que \(\operatorname{sh}\) est deux fois dérivable sur \(\R\) et que, pour tout réel
+  \(x\), \(\operatorname{sh}&#x27;&#x27;(x)=\operatorname{sh}(x)\).
+  </li><li> Pour tout réel \(x\), on pose \(f(x)=\ln\left(x+\sqrt{x^2+1}\right)\).
+
+    <ol><li> Justifier que \(f\) est bien définie sur \(\R\).
+    </li><li> Montrer que, pour tout réel \(x\), \(\operatorname{sh}\big(f(x)\big)=x\) et
+    \(f\big(\operatorname{sh}(x)\big)=x\).
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Relation fonctionnelle th. 8 et prop. 9</div><div class="renvoi-liens"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Simplifier</h3><span id="au:7"></span>
+Simplifier les écritures suivantes (en d., \(x&gt;0\)).<div class="tableau"><table><tbody><tr><td>a. \(\ln(3)+\ln(4)-\ln(6)\) </td><td> b. \(\dfrac{\ln(9)}{\ln(3)-\ln(1)}\)</td></tr><tr><td>c. \(4\ln(3)-\ln(9)+2\ln(27)\) </td><td> d. \(\ln\left(3x^2\right)-\ln(3)\)</td></tr></tbody></table></div>
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Une équation</h3><span id="au:8"></span>
+Résoudre dans \(\Intoo{0}{+\infty}\) l&#x27;équation \(\ln\left(4x^2\right)+6\ln(x)-3=0\).
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Une égalité</h3><span id="au:9"></span>
+Montrer que, pour tout réel \(x&gt;1\),
+<div class="formule">\[\ln\left(x^2-1\right)-\ln\left(x^2+2x+1\right)=\ln\left(\frac{x-1}{x+1}\right).\]</div>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Une autre égalité</h3><span id="au:10"></span>
+Montrer que, pour tout réel \(x\), \(\ln\left(1+\e^{-x}\right)=\ln\left(1+\e^x\right)-x\).
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Seuils</h3><span id="au:11"></span>
+À l&#x27;aide du logarithme népérien, déterminer le plus petit entier naturel \(n\) vérifiant chacune des
+conditions suivantes.<div class="tableau"><table><tbody><tr><td>a. \(2^n\geqslant40\,000\) </td><td> b. \(1{,}01^n\geqslant2\)</td></tr><tr><td>c. \(0{,}7^n\leqslant10^{-3}\) </td><td> d. \(121\times0{,}97^{2n+1}\leqslant1\)</td></tr><tr><td>e. \(3\times1{,}1^n-150\geqslant365\) </td><td> f. \(10^{12}\times2^{-n}\leqslant0{,}1\)</td></tr></tbody></table></div>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Une suite arithmético-géométrique</h3><span id="au:12"></span>
+On considère la suite \((u_n)\) définie par \(u_0=5\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\dfrac78u_n+1\). Pour tout entier naturel \(n\), on pose \(a_n=u_n-8\).
+
+  <ol><li> Montrer que la suite \((a_n)\) est géométrique de raison \(\dfrac78\) et déterminer son premier
+  terme.
+  </li><li> En déduire que, pour tout entier naturel \(n\), \(u_n=8-3\times\left(\dfrac78\right)^n\).
+  Que vaut \(\limn u_n\) ?
+  </li><li> Déterminer le plus petit entier \(n\) à partir duquel \(u_n\geqslant7{,}999\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Doubler</h3><span id="au:13"></span>
+La population d&#x27;une ville augmente de 3 % chaque année. Après combien d&#x27;années cette population
+aura-t-elle doublé ?
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Le pH</h3><span id="au:14"></span>
+Comme à l&#x27;exercice <a href="#ex:niveau-sonore">32</a>, on note \(\log\) la fonction logarithme décimal, définie sur
+\(\Intoo{0}{+\infty}\) par \(\log(x)=\dfrac{\ln(x)}{\ln(10)}\).
+
+  <ol><li> Montrer que, pour tout entier relatif \(n\), \(\log\left(10^n\right)=n\), et que, pour tous
+  réels \(a\) et \(b\) strictement positifs, \(\log(ab)=\log(a)+\log(b)\).
+  </li><li> En chimie, le pH d&#x27;une solution vaut \(-\log(C)\), où \(C\) est la concentration de cette
+  solution en ions hydronium \(\mathrm{H_3O^+}\), exprimée en \(\mathrm{mol\cdot L^{-1}}\).
+
+    <ol><li> Quel est le pH d&#x27;une solution dont la concentration en ions hydronium vaut
+    \(10^{-4}~\mathrm{mol\cdot L^{-1}}\) ?
+    </li><li> Si le pH baisse de 1, par combien la concentration en ions hydronium a-t-elle été
+    multipliée ?
+    </li><li> Le cola a un pH de 2,5. Quelle est sa concentration en ions hydronium ?
+    </li><li> On dit qu&#x27;une solution est basique si son pH est strictement supérieur à 7. À quelles
+    concentrations cela correspond-il ?
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Une suite et son logarithme</h3><span id="au:15"></span>
+On considère la suite \((u_n)\) définie par \(u_0=\e^3\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=\e\sqrt{u_n}\).
+
+  <ol><li> Montrer que la suite \((u_n)\) est décroissante et que, pour tout entier naturel \(n\),
+  \(\e^2\leqslant u_n\).
+  </li><li> En déduire que la suite \((u_n)\) converge. Quelle est sa limite ?
+  </li><li> Pour tout entier naturel \(n\), on pose \(a_n=\ln(u_n)-2\).
+
+    <ol><li> Exprimer \(u_n\) en fonction de \(a_n\) pour tout entier naturel \(n\).
+    </li><li> Montrer que la suite \((a_n)\) est géométrique. On précisera sa raison et son premier
+    terme.
+    </li><li> En déduire que, pour tout entier naturel \(n\),
+    \(u_n=\exp\left(2+\left(\dfrac12\right)^n\right)\).
+    </li><li> Retrouver la limite de la suite \((u_n)\) à l&#x27;aide de cette expression.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Moyennes</h3><span id="au:16"></span>
+Soit \(a\) et \(b\) deux réels strictement positifs. En utilisant la concavité de la fonction \(\ln\) et la
+corde qui relie les points de sa courbe d&#x27;abscisses \(a\) et \(b\), montrer que
+<div class="formule">\[\sqrt{ab}\leqslant\frac{a+b}{2}.\]</div>
+Cette inégalité s&#x27;appelle l&#x27;<em>inégalité arithmético-géométrique</em>.
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Logarithme de logarithme</h3><span id="au:17"></span>
+On considère la fonction \(f:x\longmapsto\ln\big(\ln(x)\big)\).
+
+  <ol><li> Déterminer l&#x27;ensemble de définition \(D\) de \(f\).
+  </li><li> Montrer que la fonction \(f\) est croissante sur \(D\).
+  </li><li> Montrer que la fonction \(f\) est concave sur \(D\).
+  </li><li> En utilisant, comme à l&#x27;exercice <a href="#au:16">49</a>, une corde de la courbe de \(f\), montrer que,
+  pour tous réels \(a\) et \(b\) strictement supérieurs à 1,
+  <div class="formule">\[\ln\left(\frac{a+b}{2}\right)\geqslant\sqrt{\ln(a)\ln(b)}.\]</div>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Limites et courbe de la fonction logarithme prop. 10 à cor. 12</div><div class="renvoi-liens"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Limites</h3><span id="au:18"></span>
+Déterminer, si elles existent, les limites suivantes.<div class="tableau"><table><tbody><tr><td>a. \(\lim\limits_{x\to-\infty}\ln(1-x)\) </td><td>
+  b. \(\lim\limits_{x\to+\infty}\ln\left(\frac{x^2-2x+3}{x^2+x}\right)\)</td></tr><tr><td>c. \(\lim\limits_{\substack{x\to0\\x&gt;0}}\ln\left(\frac{x^2-2x+3}{x^2+x}\right)\) </td><td>
+  d. \(\lim\limits_{x\to+\infty}2x^2\ln(x)\)</td></tr><tr><td>e. \(\lim\limits_{\substack{x\to0\\x&gt;0}}2x^2\ln(x)\) </td><td>
+  f. \(\lim\limits_{x\to+\infty}\big(x-\ln(x)\big)\)</td></tr><tr><td>g. \(\lim\limits_{x\to-\infty}\ln\left(\e^x-x\right)\) </td><td>
+  h. \(\lim\limits_{x\to+\infty}\ln\left(\e^x-x\right)\)</td></tr><tr><td>i. \(\lim\limits_{x\to+\infty}\big(\e^x-\ln(x)\big)\) </td><td></td></tr></tbody></table></div>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p></article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Une étude de fonction</h3><span id="au:19"></span>
+Pour tout réel \(x&gt;0\), on pose \(f(x)=\dfrac{1+\ln(x)}{x}\). On note \(\Cf\) la courbe représentative de
+\(f\) dans un repère orthogonal.
+
+  <ol><li> Résoudre l&#x27;équation \(f(x)=0\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Déterminer les limites de \(f\) en \(0\) et en \(+\infty\).
+  </li><li> Justifier que \(f\) est dérivable sur \(\Intoo{0}{+\infty}\) et que, pour tout réel \(x&gt;0\),
+  \(f&#x27;(x)=-\dfrac{\ln(x)}{x^2}\).
+  </li><li> Dresser le tableau de variations de la fonction \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Tracer l&#x27;allure de la courbe \(\Cf\).
+  </li><li> Montrer que l&#x27;équation \(f(x)=\dfrac12\) possède une unique solution sur
+  \(\Intfo{1}{+\infty}\). En donner une valeur approchée à \(10^{-2}\) près.
+  </li><li> Soit \(m\in\R\). Déterminer, selon la valeur du réel \(m\), le nombre de solutions de
+  l&#x27;équation \(f(x)=m\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p></article><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Le carré du logarithme</h3><span id="au:20"></span>
+Pour tout réel \(x&gt;0\), on pose \(f(x)=\big(\ln(x)\big)^2\). On note \(\Cf\) la courbe représentative de
+\(f\) dans un repère orthogonal. Attention, \(\big(\ln(x)\big)^2\neq\ln\left(x^2\right)\) !
+
+  <ol><li> Résoudre l&#x27;équation \(f(x)=1\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Déterminer les limites de \(f\) en \(0\) et en \(+\infty\).
+  </li><li> Dresser le tableau de variations de la fonction \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Tracer l&#x27;allure de la courbe \(\Cf\).
+  </li><li> Soit \(m\in\R\). Déterminer, selon la valeur du réel \(m\), le nombre de solutions de
+  l&#x27;équation \(f(x)=m\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p></article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Une tangente</h3><span id="au:21"></span>
+On considère de nouveau la fonction \(f\) définie sur \(\Intoo{0}{+\infty}\) par
+\(f(x)=\big(\ln(x)\big)^2\).
+
+  <ol><li> Déterminer les intervalles sur lesquels \(f\) est convexe, concave.
+  </li><li> En utilisant une équation de la tangente à la courbe représentative de \(f\) au point
+  d&#x27;abscisse \(\e\), montrer que, pour tout réel \(x\) de \(\Intof{0}{\e}\),
+  <div class="formule">\[\big(\ln(x)\big)^2\geqslant\frac{2}{\e}x-1.\]</div>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p></article><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Un logarithme composé</h3><span id="au:22"></span>
+Pour tout réel \(x\), on pose \(f(x)=\ln\left(x^2-2x+3\right)\).
+
+  <ol><li> Justifier que la fonction \(f\) est bien définie sur \(\R\).
+  </li><li> Justifier que \(f\) est dérivable sur \(\R\), puis calculer sa dérivée \(f&#x27;\).
+  </li><li> Dresser le tableau de variations de \(f\) sur \(\R\), en y faisant figurer les limites en
+  \(-\infty\) et en \(+\infty\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p></article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Logarithme de \(1+x^2\)</h3><span id="au:23"></span>
+On considère la fonction \(f:x\longmapsto\ln\left(1+x^2\right)\).
+
+  <ol><li> Justifier que \(f\) est définie et dérivable sur \(\R\), et calculer \(f&#x27;(x)\).
+  </li><li> Dresser le tableau de variations de \(f\) en y faisant figurer les limites.
+  </li><li> Résoudre l&#x27;équation \(f(x)=1\) sur \(\R\).
+  </li><li> Justifier que \(f\) est deux fois dérivable sur \(\R\) et que, pour tout réel \(x\),
+  <div class="formule">\[f&#x27;&#x27;(x)=\frac{2-2x^2}{\left(1+x^2\right)^2}.\]</div>
+  </li><li> Dresser le tableau de signes de \(f&#x27;&#x27;\) et en déduire les intervalles sur lesquels \(f\) est
+  convexe, concave.
+  </li><li> Donner des équations des tangentes à la courbe de \(f\) aux points d&#x27;abscisses \(1\) et \(-1\).
+  </li><li> Dans un repère orthonormé, tracer la courbe représentative de \(f\) ainsi que ces deux
+  tangentes.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p></article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> La fonction SoftPlus</h3><span id="au:24"></span>
+Pour tout réel \(x\), on pose \(f(x)=\ln\left(1+\e^x\right)\). Cette fonction, utilisée en
+intelligence artificielle, est appelée fonction <em>SoftPlus</em>.
+
+  <ol><li> Justifier que la fonction \(f\) est bien définie sur \(\R\).
+  </li><li> Justifier que \(f\) est dérivable sur \(\R\), puis calculer sa dérivée \(f&#x27;\).
+  </li><li> Dresser le tableau de variations de \(f\) sur \(\R\), en y faisant figurer les limites en
+  \(-\infty\) et en \(+\infty\).
+  </li><li> Pour tout réel \(x\), on pose \(g(x)=f(x)-x\).
+
+    <ol><li> Montrer que, pour tout réel \(x\), \(g(x)=\ln\left(1+\e^{-x}\right)\).
+    </li><li> En déduire que \(\lim\limits_{x\to+\infty}g(x)=0\).
+  </li></ol>
+  </li><li>
+
+    <ol><li> Dresser le tableau de variations de \(g\) sur \(\R\), en y faisant figurer les limites en
+    \(-\infty\) et en \(+\infty\).
+    </li><li> En déduire que, pour tout réel \(x\), \(f(x)&gt;x\).
+  </li></ol>
+  </li><li> Tracer l&#x27;allure de la courbe de \(f\) dans un repère orthonormé.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p></article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Racine et logarithme</h3><span id="au:25"></span>
+On considère la fonction \(f\) définie pour tout réel \(x&gt;0\) par \(f(x)=\sqrt x+\ln(x)\).
+
+  <ol><li> Déterminer les limites de \(f(x)\) lorsque \(x\) tend vers 0 et lorsque \(x\) tend vers
+  \(+\infty\).
+  </li><li> On admet que \(f\) est dérivable sur \(\Intoo{0}{+\infty}\). Montrer que, pour tout réel
+  \(x&gt;0\), \(f&#x27;(x)=\dfrac{\sqrt x+2}{2x}\).
+  </li><li> Quel est le sens de variation de la fonction \(f\) ?
+  </li><li> En déduire qu&#x27;il existe un unique réel \(\alpha&gt;0\) tel que \(\sqrt\alpha=-\ln(\alpha)\). En
+  donner une valeur approchée à \(10^{-2}\) près.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p></article><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Une étude complète</h3><span id="au:26"></span>
+Faire l&#x27;étude complète de la fonction \(x\longmapsto\ln\left(\e^x-x\right)\) sur \(\R\), puis tracer
+l&#x27;allure de sa courbe représentative dans un repère orthogonal.
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p></article><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> D&#x27;après bac</h3><span id="au:27"></span>
+Dans le plan muni d&#x27;un repère, on considère ci-dessous la courbe \(\Cf\) représentative d&#x27;une fonction
+\(f\), deux fois dérivable sur l&#x27;intervalle \(\Intoo{0}{+\infty}\). La courbe \(\Cf\) admet une tangente
+horizontale \(T\) au point \(A(1\pv4)\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Préciser les valeurs de \(f(1)\) et \(f&#x27;(1)\).<br><br>  On admet que la fonction \(f\) est définie pour tout réel \(x\) de \(\Intoo{0}{+\infty}\) par
+  <div class="formule">\[f(x)=\frac{a+b\ln(x)}{x},\]</div>
+  où \(a\) et \(b\) sont des réels fixés.
+  </li><li> Démontrer que, pour tout réel \(x\) strictement positif,
+  <div class="formule">\[f&#x27;(x)=\frac{b-a-b\ln(x)}{x^2}.\]</div>
+  </li><li> En déduire les valeurs de \(a\) et de \(b\).<br><br>  Dans la suite de l&#x27;exercice, on admet que la fonction \(f\) est définie pour tout réel \(x\) de
+  \(\Intoo{0}{+\infty}\) par
+  <div class="formule">\[f(x)=\frac{4+4\ln(x)}{x}.\]</div>
+  </li><li> Déterminer les limites de \(f\) en 0 et en \(+\infty\).
+  </li><li> Dresser le tableau de variations de \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Démontrer que, pour tout réel \(x\) strictement positif,
+  <div class="formule">\[f&#x27;&#x27;(x)=\frac{-4+8\ln(x)}{x^3}.\]</div>
+  </li><li> En déduire les intervalles sur lesquels \(f\) est convexe, concave. La courbe \(\Cf\)
+  admet-elle un point d&#x27;inflexion ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p></article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> D&#x27;après bac</h3><span id="au:28"></span>
+Sur le graphique ci-dessous, on a représenté dans un repère orthonormé :
+
+  <ul><li> la courbe représentative \(\Cf\) d&#x27;une fonction \(f\) définie et dérivable sur
+  \(\Intoo{0}{+\infty}\) ;
+  </li><li> la tangente \(T_A\) à la courbe \(\Cf\) au point \(A\) de coordonnées
+  \(\left(\dfrac1\e\pv\e\right)\) ;
+  </li><li> la tangente \(T_B\) à la courbe \(\Cf\) au point \(B\) de coordonnées \((1\pv2)\).
+</li></ul>
+La droite \(T_A\) est parallèle à l&#x27;axe des abscisses. La droite \(T_B\) coupe l&#x27;axe des abscisses au
+point de coordonnées \((3\pv0)\) et l&#x27;axe des ordonnées au point de coordonnées \((0\pv3)\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+<strong>Partie A</strong>
+
+  <ol><li> Déterminer graphiquement les valeurs de \(f&#x27;\left(\dfrac1\e\right)\) et \(f&#x27;(1)\).
+  </li><li> En déduire une équation de la droite \(T_B\).
+</li></ol>
+<strong>Partie B</strong><br><br>On suppose maintenant que la fonction \(f\) est définie pour tout réel \(x\) de \(\Intoo{0}{+\infty}\)
+par
+<div class="formule">\[f(x)=\frac{2+\ln(x)}{x}.\]</div>
+
+  <ol><li> Par le calcul, montrer que la courbe \(\Cf\) passe par les points \(A\) et \(B\) et qu&#x27;elle coupe
+  l&#x27;axe des abscisses en un unique point que l&#x27;on précisera.
+  </li><li> Déterminer la limite de \(f(x)\) quand \(x\) tend vers 0 par valeurs supérieures, et la limite
+  de \(f(x)\) quand \(x\) tend vers \(+\infty\).
+  </li><li> Montrer que, pour tout réel \(x&gt;0\), \(f&#x27;(x)=\dfrac{-1-\ln(x)}{x^2}\).
+  </li><li> Dresser le tableau de variations de \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> On note \(f&#x27;&#x27;\) la dérivée seconde de \(f\).
+
+    <ol><li> Montrer que, pour tout réel \(x&gt;0\), \(f&#x27;&#x27;(x)=\dfrac{1+2\ln(x)}{x^3}\).
+    </li><li> Déterminer le plus grand intervalle sur lequel \(f\) est convexe.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p></article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> D&#x27;après bac</h3><span id="au:29"></span>
+Soit \(f\) la fonction définie sur l&#x27;intervalle \(\Intoo{0}{+\infty}\) par \(f(x)=x\ln(x)+1\). On note
+\(\Cf\) sa courbe représentative dans un repère du plan.
+
+  <ol><li> Déterminer la limite de la fonction \(f\) en 0 ainsi que sa limite en \(+\infty\).
+  </li><li>
+
+    <ol><li> On admet que la fonction \(f\) est dérivable sur \(\Intoo{0}{+\infty}\). Montrer que, pour
+    tout réel \(x\) strictement positif, \(f&#x27;(x)=1+\ln(x)\).
+    </li><li> En déduire le tableau de variations de la fonction \(f\) sur \(\Intoo{0}{+\infty}\). On y
+    fera figurer la valeur exacte de l&#x27;extremum de \(f\) et les limites.
+    </li><li> Justifier que, pour tout \(x\in\Intoo{0}{1}\), \(f(x)\in\Intoo{0}{1}\).
+  </li></ol>
+  </li><li>
+
+    <ol><li> Déterminer une équation de la tangente \((T)\) à la courbe \(\Cf\) au point d&#x27;abscisse 1.
+    </li><li> Étudier la convexité de la fonction \(f\) sur \(\Intoo{0}{+\infty}\).
+    </li><li> En déduire que, pour tout réel \(x\) strictement positif, \(f(x)\geqslant x\).
+  </li></ol>
+  </li><li> On définit la suite \((u_n)\) par son premier terme \(u_0\), élément de l&#x27;intervalle
+  \(\Intoo{0}{1}\), et, pour tout \(n\in\N\), \(u_{n+1}=f(u_n)\).
+
+    <ol><li> Démontrer par récurrence que, pour tout entier naturel \(n\), \(0&lt;u_n&lt;1\).
+    </li><li> Déduire de la question 3.c. la croissance de la suite \((u_n)\).
+    </li><li> En déduire que la suite \((u_n)\) est convergente.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p></article><article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> D&#x27;après bac</h3><span id="au:30"></span>
+On considère la fonction \(f\) définie sur \(\Intoo{0}{+\infty}\) par \(f(x)=x-x\ln(x)\).<br><br>
+<strong>Partie A</strong>
+
+  <ol><li> Déterminer la limite de \(f(x)\) quand \(x\) tend vers 0 et quand \(x\) tend vers \(+\infty\).
+  </li><li> On admet que la fonction \(f\) est dérivable sur \(\Intoo{0}{+\infty}\) et on note \(f&#x27;\) sa
+  fonction dérivée.
+
+    <ol><li> Démontrer que, pour tout réel \(x&gt;0\), \(f&#x27;(x)=-\ln(x)\).
+    </li><li> En déduire les variations de la fonction \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li></ol>
+  </li><li> Résoudre l&#x27;équation \(f(x)=x\) sur \(\Intoo{0}{+\infty}\).
+</li></ol>
+<strong>Partie B</strong><br><br>Dans cette partie, on pourra utiliser avec profit certains résultats de la partie A. On considère
+la suite \((u_n)\) définie par \(u_0=0{,}5\) et, pour tout entier naturel \(n\),
+\(u_{n+1}=u_n-u_n\ln(u_n)\). Ainsi, pour tout entier naturel \(n\), \(u_{n+1}=f(u_n)\).
+
+  <ol><li> On rappelle que la fonction \(f\) est croissante sur \(\Intff{0{,}5}{1}\). Démontrer par
+  récurrence que, pour tout entier naturel \(n\), \(0{,}5\leqslant u_n\leqslant u_{n+1}\leqslant1\).
+  </li><li>
+
+    <ol><li> Montrer que la suite \((u_n)\) converge.
+    </li><li> On note \(\ell\) la limite de la suite \((u_n)\). Déterminer la valeur de \(\ell\).
+  </li></ol>
+</li></ol>
+<strong>Partie C</strong><br><br>Pour un nombre réel \(k\) quelconque, on considère la fonction \(f_k\) définie sur
+\(\Intoo{0}{+\infty}\) par \(f_k(x)=kx-x\ln(x)\).
+
+  <ol><li> Pour tout nombre réel \(k\), montrer que \(f_k\) admet un maximum \(y_k\) atteint en
+  \(x_k=\e^{k-1}\).
+  </li><li> Montrer que, pour tout nombre réel \(k\), \(x_k=y_k\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p></article><article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> D&#x27;après bac : un dépistage</h3><span id="au:31"></span>
+Dans un pays, une maladie touche la population avec une probabilité de 0,05. On possède un test de
+dépistage de cette maladie. On considère un échantillon de \(n\) personnes (\(n\geqslant20\)) prises au
+hasard dans la population, assimilé à un tirage avec remise.<br><br>On teste l&#x27;échantillon suivant cette méthode : on mélange le sang de ces \(n\) individus et on teste le
+mélange. Si le test est positif, on effectue une analyse individuelle de chaque personne.<br><br>Soit \(X_n\) la variable aléatoire qui donne le nombre d&#x27;analyses effectuées.
+
+  <ol><li> Justifier que \(X_n\) prend les valeurs 1 et \(n+1\).
+  </li><li> Justifier que \(\mathbb{P}(X_n=1)=0{,}95^n\).
+  </li><li> Que représente l&#x27;espérance de \(X_n\) dans ce cadre ? Montrer que
+  \(E(X_n)=n+1-n\times0{,}95^n\).
+  </li><li> On considère la fonction \(f\) définie sur \(\Intfo{20}{+\infty}\) par
+  \(f(x)=\ln(x)+x\ln(0{,}95)\).
+
+    <ol><li> Montrer que \(f\) est décroissante sur \(\Intfo{20}{+\infty}\) et calculer
+    \(\lim\limits_{x\to+\infty}f(x)\).
+    </li><li> Montrer que l&#x27;équation \(f(x)=0\) admet une unique solution \(\alpha\) sur
+    \(\Intfo{20}{+\infty}\). Donner un encadrement de \(\alpha\) d&#x27;amplitude \(0{,}1\).
+    </li><li> En déduire le signe de \(f\) sur \(\Intfo{20}{+\infty}\).
+  </li></ol>
+  </li><li> On cherche à comparer deux types de dépistages. La première méthode est décrite dans cet
+  exercice ; la seconde, plus classique, consiste à tester tous les individus. La première méthode
+  permet de diminuer le nombre d&#x27;analyses dès que \(E(X_n)&lt;n\). En utilisant les questions
+  précédentes, montrer que la première méthode diminue le nombre d&#x27;analyses pour des échantillons
+  comportant 87 personnes au maximum.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Continuité de \(\ln\)  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+<span id="ex:continuite-ln"></span>
+On rappelle que, pour tout réel \(y\) et tout réel \(x&gt;0\) : \(y=\ln(x)\iff\e^y=x\), que la
+fonction \(\exp\) est strictement croissante sur \(\R\), et que \(\ln(ab)=\ln(a)+\ln(b)\) pour tous
+réels \(a,b&gt;0\).<br><br>Le but de l&#x27;exercice est de montrer que, pour tout réel \(a&gt;0\),
+\(\displaystyle\lim_{x\to a}\ln(x)=\ln(a)\).<br><br>L&#x27;idée est donc de montrer que plus \(x\) est proche de \(a\), plus \(\ln(x)\) est proche de
+\(\ln(a)\). Pour cela, on commence par fixer \(a&gt;0\), puis on fixe un réel \(\varepsilon&gt;0\) (aussi
+petit qu&#x27;on veut). Il s&#x27;agit alors de trouver un intervalle \(I\) contenant \(a\) tel que, pour
+tout \(x\) de \(I\), \(\ln(x)\) appartienne à l&#x27;intervalle
+\(\Intoo{\ln(a)-\varepsilon}{\ln(a)+\varepsilon}\). On aura alors montré que \(\ln(x)\) est aussi
+proche que l&#x27;on veut de \(\ln(a)\), dès que \(x\) est suffisamment proche de \(a\).
+
+  <ol><li> <strong>\(\ln\) est strictement croissante.</strong><br>
+  Soient \(u\) et \(v\) deux réels tels que \(0&lt;u&lt;v\). On souhaite montrer que \(\ln(u)&lt;\ln(v)\).
+  Pour cela, on raisonne par l&#x27;absurde : on suppose que \(\ln(u)\geqslant\ln(v)\).
+
+    <ol><li> Montrer que \(u\geqslant v\).
+    </li><li> Conclure.
+  </li></ol>
+  </li><li> <strong>Trouver un intervalle contenant \(a\).</strong>
+
+    <ol><li> Justifier que \(\e^{\varepsilon}&gt;1\) et que \(\e^{-\varepsilon}&lt;1\).
+    </li><li> En déduire que \(a\,\e^{-\varepsilon}&lt;a&lt;a\,\e^{\varepsilon}\). L&#x27;intervalle
+    \(I=\Intoo{a\,\e^{-\varepsilon}}{a\,\e^{\varepsilon}}\) contient donc \(a\).
+  </li></ol>
+  </li><li> <strong>Que devient \(\ln(x)\) pour \(x\) dans \(I\) ?</strong><br>
+  Soit \(x\) un réel de l&#x27;intervalle \(I\). Montrer que
+  <div class="formule">\[\ln(a)-\varepsilon&lt;\ln(x)&lt;\ln(a)+\varepsilon.\]</div>
+  </li><li> <strong>Conclure.</strong>
+
+    <ol><li> Interpréter le résultat de la question 3 : que peut-on dire de \(\ln(x)\) lorsque
+    \(x\) est dans \(I\), c&#x27;est-à-dire lorsque \(x\) est suffisamment proche de \(a\) ?
+    </li><li> En déduire que \(\displaystyle\lim_{x\to a}\ln(x)=\ln(a)\), puis que \(\ln\) est
+    continue sur \(\Intoo{0}{+\infty}\).
+  </li></ol>
+  </li><li> <strong>Pour aller plus loin.</strong><br>
+  Où la stricte croissance de la fonction \(\exp\) a-t-elle été utilisée dans cet exercice ?
+  Citer les questions concernées.
+</li></ol>
+</article><article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Dérivée de \(\ln\)  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+On a établi à l&#x27;exercice <a href="#ex:continuite-ln">65</a> que la fonction logarithme népérien est
+continue sur \(\Intoo{0}{+\infty}\).<br><br>L&#x27;objectif de cet exercice est de démontrer que la fonction \(\ln\) est dérivable sur
+\(\Intoo{0}{+\infty}\) et de déterminer sa dérivée.<br><br>Soit \(a&gt;0\).
+
+  <ol><li> Rappeler la limite à calculer pour démontrer que la fonction \(\ln\) est dérivable
+  en \(a\).
+  </li><li> Pour tout réel \(h\) non nul tel que \(a+h&gt;0\), on pose :
+  <div class="formule">\[t=\ln(a+h)-\ln(a).\]</div>
+
+    <ol><li> Montrer que \(a+h=a\,\e^t\).
+    </li><li> En déduire que \(h=a\left(\e^t-1\right)\).
+    </li><li> Justifier que \(t\) tend vers \(0\) lorsque \(h\) tend vers \(0\).
+  </li></ol>
+  </li><li> Montrer que :
+  <div class="formule">\[\frac{\ln(a+h)-\ln(a)}{h}=\frac{1}{a}\times\frac{t}{\e^t-1}.\]</div>
+  </li><li>
+
+    <ol><li> En utilisant la dérivabilité de la fonction exponentielle en \(0\), déterminer :
+    <div class="formule">\[\lim_{t\to0}\frac{\e^t-1}{t}.\]</div>
+    </li><li> En déduire la valeur de :
+    <div class="formule">\[\lim_{t\to0}\frac{t}{\e^t-1}.\]</div>
+  </li></ol>
+  </li><li> En déduire que la fonction \(\ln\) est dérivable en \(a\) et déterminer \(\ln&#x27;(a)\).
+  </li><li> Conclure en donnant l&#x27;ensemble de dérivabilité de la fonction \(\ln\) ainsi que
+  l&#x27;expression de sa dérivée.
+</li></ol>
+</article><article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Une limite  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(a\) un réel strictement positif. Calculer
+<div class="formule">\[\lim_{b\to a}\frac{a-b}{\ln(a)-\ln(b)}.\]</div>
+</article><article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Puissances réelles  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Montrer que pour tout couple de réels strictement positifs \((a\pv b)\) on a :
+<div class="formule">\[\lim_{x\to0}\frac{a^x-b^x}{x}=\ln(a)-\ln(b).\]</div>
+</article><article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Surprenant !  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+
+  <ol><li> Pour tout \(x&gt;0\), montrer que
+  <div class="formule">\[\ln(x)\leqslant x-1.\]</div>
+  En déduire que, pour tout entier \(n\geqslant1\),
+  <div class="formule">\[\ln\left(1+\frac1n\right)\leqslant\frac1n
+  \quad\text{et}\quad
+  \ln\left(1+\frac1n\right)\geqslant\frac{1}{n+1}.\]</div>
+  </li><li> Calculer alors la limite suivante :
+  <div class="formule">\[\lim_{n\to+\infty}\left(1+\frac1n\right)^n.\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Un produit  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+
+  <ol><li> Montrer que, pour tout réel \(x\) positif, on a :
+  <div class="formule">\[x-\frac{x^2}{2}\leqslant\ln(x+1)\leqslant x.\]</div>
+  </li><li> En déduire la limite de la suite \((u_n)_{n\in\N^*}\) de terme général :
+  <div class="formule">\[\begin{aligned}u_n={}&amp;\left(1+\frac{1}{n^2}\right)\left(1+\frac{2}{n^2}\right)\cdots\\
+  &amp;\cdots\left(1+\frac{n-1}{n^2}\right)\left(1+\frac{n}{n^2}\right).\end{aligned}\]</div>
+</li></ol>
+<em>D&#x27;après bac, série C, La Réunion, septembre 1983.</em>
+</article><article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Un maximum  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+<strong>Partie A</strong><br><br>On considère la fonction \(g\) définie sur \(\R^+\) par :
+<div class="formule">\[g(t)=\frac{2t}{1+t}-\ln(1+t).\]</div>
+
+  <ol><li> Étudier les variations de \(g\) sur \(\R^+\).
+  </li><li> Démontrer que \(g(t)=0\) admet, en plus de la solution 0, une unique solution non nulle
+  \(\alpha\) sur \(\R^+\) et que \(\alpha\in\Intff{3}{4}\).
+</li></ol><strong>Partie B</strong><br><br>On considère la fonction \(f\) définie sur \(\R\) par
+<div class="formule">\[f(x)=\e^{-x}\ln\left(1+\e^{2x}\right).\]</div>
+
+  <ol><li> Vérifier que \(f&#x27;(x)\) possède le même signe que \(g\left(\e^{2x}\right)\). En déduire le
+  sens de variation de \(f\). Montrer que le maximum de \(f\) sur \(\R\) est
+  \(\dfrac{2\sqrt\alpha}{1+\alpha}\).
+  </li><li> Déterminer les limites de \(f\) en \(+\infty\) et \(-\infty\).
+</li></ol>
+<em>D&#x27;après bac, série C, Grenoble, juin 1972.</em>
+</article><article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> Convexité  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Étudier la convexité de la fonction \(f(x)=\dfrac{x}{\ln(x)-1}\).<br><br><em>D&#x27;après bac, série C, Montpellier, juin 1968.</em>
+</article><article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> Une étude complète  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+La fonction numérique \(f\) de la variable réelle \(x\) est définie par
+<div class="formule">\[f(x)=\ln\left(\sqrt{x^2+4}-x\right).\]</div>
+
+  <ol><li> Déterminer l&#x27;ensemble de définition de la fonction \(f\).
+  </li><li> Montrer que la courbe \(\Cc\) représentative de \(f\) dans un repère orthonormé du plan
+  admet le point \(I\big(0\pv\ln(2)\big)\) comme centre de symétrie.
+  </li><li> Étudier les variations de \(f\) et dresser son tableau de variations complet.
+  </li><li> Étudier la convexité de \(f\).
+</li></ol>
+<em>D&#x27;après bac, série C, Amérique du Nord, juin 1982.</em>
+</article><article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> La série harmonique  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit la suite de réels définie par
+<div class="formule">\[\forall n\in\N\setminus\{0\},\ u_n=\sum_{k=1}^{n}\frac1k.\]</div>
+
+  <ol><li>
+
+    <ol><li> Montrer que
+    <div class="formule">\[\forall n\in\N\setminus\{0\},\ \ln\left(1+\frac1n\right)\leqslant\frac1n
+      \tag{1}\]</div>
+    (utiliser la relation \(\forall x&gt;0\), \(\ln(x)\leqslant x-1\)).
+    </li><li> En déduire
+    <div class="formule">\[\forall n\in\N\setminus\{0\},\ u_n\geqslant\ln(1+n)\]</div>
+    (écrire la relation (1) pour \(n=1{,}2,\dots\)).
+  </li></ol>
+  </li><li> Montrer que \(\lim\limits_{n\to+\infty}u_n=+\infty\).
+  </li><li>
+
+    <ol><li> Montrer que
+    <div class="formule">\[\forall n\in\N\setminus\{0\},\ \ln\left(1+\frac1n\right)\geqslant\frac{1}{n+1}
+      \tag{2}\]</div>
+    (utiliser de nouveau la relation \(\forall x&gt;0\), \(\ln(x)\leqslant x-1\)).
+    </li><li> En déduire
+    <div class="formule">\[\forall n\in\N\setminus\{0\},\ u_n\leqslant1+\ln(n)\]</div>
+    (écrire la relation (2) pour \(n=1{,}2,\dots\)).
+  </li></ol>
+  </li><li> Montrer que : \(\lim\limits_{n\to+\infty}\dfrac{u_n}{\ln(n)}=1\).
+</li></ol>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-34"><h3>Exercice 34</h3> <strong>a.</strong> \(x&gt;0\) : \(\e\) 
+<strong>b.</strong> \(x&gt;\frac43\) : \(\frac53\) 
+<strong>c.</strong> \(\frac{\ln(4)-2}{3}\) 
+<strong>d.</strong> \(x&gt;\frac23\) : \(\ln(3x-2)=-1\), \(x=\frac{2+\e^{-1}}{3}\) 
+<strong>e.</strong> \(\frac13\) 
+<strong>f.</strong> Aucune solution : \(3-\pi&lt;0\). 
+<strong>g.</strong> \(\e^x+5&gt;0\) : \(x=\frac{\ln(3)}{2}\) 
+<strong>h.</strong> \(\ln(x)\big(\ln(x)-1\big)=0\) : \(1\) et \(\e\) 
+<strong>i.</strong> \(x&gt;\e\), donc \(\e^x-1&gt;0\) : \(x-\e=1\), \(x=\e+1\).<p class="navigation-correction"><a href="#exercice-34">Retour à l’exercice</a></p></article><article class="reponse" id="correction-35"><h3>Exercice 35</h3> \(3X^2+9X-30=0\) : \(X=2\) ou \(X=-5\). Or \(\e^x&gt;0\) : \(x=\ln(2)\).<p class="navigation-correction"><a href="#exercice-35">Retour à l’exercice</a></p></article><article class="reponse" id="correction-36"><h3>Exercice 36</h3> Par croissance de \(\ln\).
+<strong>a.</strong> \(x&gt;\frac35\) et \(5x-3\geqslant1\) : \(\Intfo{\frac45}{+\infty}\) 
+<strong>b.</strong> \(\Intoo{\frac29}{\frac13}\) 
+<strong>c.</strong> \(-\frac13&lt;x&lt;3\) et \(3x+1\geqslant3-x\) : \(\Intfo{\frac12}{3}\)<p class="navigation-correction"><a href="#exercice-36">Retour à l’exercice</a></p></article><article class="reponse" id="correction-37"><h3>Exercice 37</h3> Sens pour \(x&gt;0\). \(\e^{2x}-3&gt;0\iff x&gt;\frac{\ln(3)}{2}\) ; \(\ln(x)-1&gt;0\iff x&gt;\e\).
+Tableau de signes : \(\Intoo{\frac{\ln(3)}{2}}{\e}\).<p class="navigation-correction"><a href="#exercice-37">Retour à l’exercice</a></p></article><article class="reponse" id="correction-38"><h3>Exercice 38</h3> <strong>1.</strong> \(f&#x27;(x)=\frac{2\e^x}{\left(\e^x+1\right)^2}&gt;0\) ; \(f\) continue, strictement
+croissante, de limites \(-1\) en \(-\infty\) et \(1\) en \(+\infty\) : corollaire du TVI. 
+<strong>2.</strong> \(\e^x(1-y)=1+y\) : \(x=\ln\left(\frac{1+y}{1-y}\right)\).<p class="navigation-correction"><a href="#exercice-38">Retour à l’exercice</a></p></article><article class="reponse" id="correction-39"><h3>Exercice 39</h3> <strong>1.</strong> \(\operatorname{sh}&#x27;(x)=\frac{\e^x+\e^{-x}}{2}\), puis
+\(\operatorname{sh}&#x27;&#x27;=\operatorname{sh}\). 
+<strong>2.a.</strong> \(\sqrt{x^2+1}&gt;\sqrt{x^2}=|x|\geqslant-x\). 
+<strong>b.</strong> Avec \(u=x+\sqrt{x^2+1}\) : \(\operatorname{sh}\big(f(x)\big)=\frac{u-\frac1u}{2}=\frac{u^2-1}{2u}\)
+et \(u^2-1=2xu\). Puis \(\operatorname{sh}(x)^2+1=\left(\frac{\e^x+\e^{-x}}{2}\right)^2\), d&#x27;où
+\(f\big(\operatorname{sh}(x)\big)=\ln\left(\e^x\right)=x\).<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> <strong>a.</strong> \(\ln(2)\)  <strong>b.</strong> \(2\)  <strong>c.</strong> \(8\ln(3)\) 
+<strong>d.</strong> \(2\ln(x)\)<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> \(8\ln(x)+\ln(4)-3=0\) : \(x=\exp\left(\frac{3-\ln(4)}{8}\right)\approx1{,}22\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> \(x^2-1=(x-1)(x+1)\) et \(x^2+2x+1=(x+1)^2\), tous deux \(&gt;0\) pour \(x&gt;1\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> \(1+\e^x=\e^x\left(1+\e^{-x}\right)\), donc \(\ln\left(1+\e^x\right)=x+\ln\left(1+\e^{-x}\right)\).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> On compose par \(\ln\) (croissante) ; attention, \(\ln(q)&lt;0\) si \(q&lt;1\).
+<strong>a.</strong> 16  <strong>b.</strong> 70  <strong>c.</strong> 20  <strong>d.</strong> 79 
+<strong>e.</strong> 54  <strong>f.</strong> 44<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> <strong>1.</strong> \(a_{n+1}=\frac78a_n\), \(a_0=-3\). 
+<strong>2.</strong> \(\limn u_n=8\). 
+<strong>3.</strong> \(\left(\frac78\right)^n\leqslant\frac{0{,}001}{3}\iff n\geqslant\frac{\ln(0{,}001/3)}{\ln(7/8)}\approx59{,}96\) :
+\(n=60\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> \(1{,}03^n\geqslant2\iff n\geqslant\frac{\ln(2)}{\ln(1{,}03)}\approx23{,}4\) : 24 ans.<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> <strong>1.</strong> \(\ln\left(10^n\right)=n\ln(10)\) ; relation fonctionnelle divisée par \(\ln(10)\). 
+<strong>2.a.</strong> 4 
+<strong>b.</strong> \(\log(C_1)=\log(C_2)+1=\log(10C_2)\) : multipliée par 10. 
+<strong>c.</strong> \(\ln(C)=-2{,}5\ln(10)\) : \(C=\e^{-2{,}5\ln(10)}\approx3{,}2\times10^{-3}~\mathrm{mol\cdot L^{-1}}\). 
+<strong>d.</strong> \(C&lt;10^{-7}~\mathrm{mol\cdot L^{-1}}\).<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> <strong>1.</strong> Récurrence sur \(\e^2\leqslant u_{n+1}\leqslant u_n\) (\(u_1=\e^{5/2}\)) : on
+applique \(\sqrt{\phantom{x}}\) puis on multiplie par \(\e\). 
+<strong>2.</strong> Décroissante minorée ; \(x\mapsto\e\sqrt x\) continue : \(\ell=\e\sqrt\ell\) et \(\ell\geqslant\e^2\),
+donc \(\ell=\e^2\). 
+<strong>3.a.</strong> \(u_n=\e^{a_n+2}\) 
+<strong>b.</strong> \(a_{n+1}=1+\frac12\ln(u_n)-2=\frac12a_n\) ; \(a_0=1\). 
+<strong>d.</strong> \(\left(\frac12\right)^n\to0\) et \(\exp\) continue en 2 : \(\e^2\).<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> \(\ln\) concave : le milieu de la corde est sous la courbe,
+\(\frac{\ln(a)+\ln(b)}{2}\leqslant\ln\left(\frac{a+b}{2}\right)\). Or
+\(\frac{\ln(a)+\ln(b)}{2}=\ln\left(\sqrt{ab}\right)\) ; on conclut par croissance de \(\ln\).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="correction-50"><h3>Exercice 50</h3> <strong>1.</strong> \(D=\Intoo{1}{+\infty}\) 
+<strong>2.</strong> \(f&#x27;(x)=\frac{1}{x\ln(x)}&gt;0\). 
+<strong>3.</strong> \(f&#x27;&#x27;(x)=-\frac{\ln(x)+1}{\big(x\ln(x)\big)^2}&lt;0\). 
+<strong>4.</strong> \(\frac{f(a)+f(b)}{2}=\ln\left(\sqrt{\ln(a)\ln(b)}\right)\leqslant f\left(\frac{a+b}{2}\right)\),
+puis croissance de \(\ln\).<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="correction-51"><h3>Exercice 51</h3> <strong>a.</strong> \(+\infty\)  <strong>b.</strong> \(0\) (\(\ln\) continue en 1) 
+<strong>c.</strong> \(+\infty\)  <strong>d.</strong> \(+\infty\)  <strong>e.</strong> \(0\) 
+<strong>f.</strong> \(+\infty\) (\(x\left(1-\frac{\ln(x)}{x}\right)\))  <strong>g.</strong> \(+\infty\) 
+<strong>h.</strong> \(+\infty\)  <strong>i.</strong> \(+\infty\) (croissances comparées)<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article><article class="reponse" id="correction-52"><h3>Exercice 52</h3> <strong>1.</strong> \(\frac1\e\) 
+<strong>2.</strong> \(-\infty\) en 0 ; \(0\) en \(+\infty\). 
+<strong>4.</strong> Croissante sur \(\Intof{0}{1}\), décroissante sur \(\Intfo{1}{+\infty}\), maximum \(f(1)=1\). 
+<strong>6.</strong> Corollaire du TVI : \(\approx5{,}36\). 
+<strong>7.</strong> \(m\leqslant0\) : 1 solution ; \(0&lt;m&lt;1\) : 2 ; \(m=1\) : 1 ; \(m&gt;1\) : aucune.<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article><article class="reponse" id="correction-53"><h3>Exercice 53</h3> <strong>1.</strong> \(\e\) et \(\frac1\e\) 
+<strong>2.</strong> \(+\infty\) et \(+\infty\). 
+<strong>3.</strong> \(f&#x27;(x)=\frac{2\ln(x)}{x}\) : décroissante sur \(\Intof{0}{1}\), croissante sur
+\(\Intfo{1}{+\infty}\), minimum \(f(1)=0\). 
+<strong>5.</strong> \(m&lt;0\) : aucune ; \(m=0\) : 1 ; \(m&gt;0\) : 2.<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article><article class="reponse" id="correction-54"><h3>Exercice 54</h3> <strong>1.</strong> \(f&#x27;&#x27;(x)=\frac{2\big(1-\ln(x)\big)}{x^2}\) : convexe sur \(\Intof{0}{\e}\),
+concave sur \(\Intfo{\e}{+\infty}\). 
+<strong>2.</strong> Tangente : \(y=\frac2\e x-1\) ; sur \(\Intof{0}{\e}\), la courbe est au-dessus de ses tangentes.<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article><article class="reponse" id="correction-55"><h3>Exercice 55</h3> <strong>1.</strong> \(\Delta=-8&lt;0\) : \(x^2-2x+3&gt;0\). 
+<strong>2.</strong> \(f&#x27;(x)=\frac{2x-2}{x^2-2x+3}\). 
+<strong>3.</strong> Décroissante sur \(\Intof{-\infty}{1}\), croissante sur \(\Intfo{1}{+\infty}\), minimum
+\(f(1)=\ln(2)\) ; limites \(+\infty\) en \(\pm\infty\).<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article><article class="reponse" id="correction-56"><h3>Exercice 56</h3> <strong>1.</strong> \(f&#x27;(x)=\frac{2x}{1+x^2}\) 
+<strong>2.</strong> Décroissante puis croissante, minimum \(f(0)=0\) ; limites \(+\infty\) en \(\pm\infty\). 
+<strong>3.</strong> \(x^2=\e-1\) : \(\pm\sqrt{\e-1}\) 
+<strong>5.</strong> Concave sur \(\Intof{-\infty}{-1}\) et sur \(\Intfo{1}{+\infty}\), convexe sur \(\Intff{-1}{1}\). 
+<strong>6.</strong> \(y=x-1+\ln(2)\) et \(y=-x-1+\ln(2)\).<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article><article class="reponse" id="correction-57"><h3>Exercice 57</h3> <strong>2.</strong> \(f&#x27;(x)=\frac{\e^x}{1+\e^x}&gt;0\). 
+<strong>3.</strong> Croissante, de \(0\) en \(-\infty\) à \(+\infty\) en \(+\infty\). 
+<strong>4.a.</strong> \(f(x)-x=\ln\left(1+\e^x\right)-\ln\left(\e^x\right)\). 
+<strong>b.</strong> \(1+\e^{-x}\to1\), \(\ln\) continue en 1. 
+<strong>5.a.</strong> \(g&#x27;(x)=-\frac{\e^{-x}}{1+\e^{-x}}&lt;0\) : décroissante, de \(+\infty\) à \(0\). 
+<strong>b.</strong> \(g\) strictement décroissante de limite 0 en \(+\infty\) : \(g&gt;0\).<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article><article class="reponse" id="correction-58"><h3>Exercice 58</h3> <strong>1.</strong> \(-\infty\) ; \(+\infty\) 
+<strong>2.</strong> \(\frac{1}{2\sqrt x}+\frac1x\) 
+<strong>3.</strong> Strictement croissante. 
+<strong>4.</strong> Corollaire du TVI pour \(f(x)=0\) : \(\alpha\approx0{,}49\).<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article><article class="reponse" id="correction-59"><h3>Exercice 59</h3> \(u(x)=\e^x-x\) a pour minimum \(u(0)=1\), donc \(u&gt;0\) : définie sur \(\R\).
+\(f&#x27;(x)=\frac{\e^x-1}{\e^x-x}\) : décroissante sur \(\Intof{-\infty}{0}\), croissante sur
+\(\Intfo{0}{+\infty}\), minimum \(f(0)=0\) ; limites \(+\infty\) en \(\pm\infty\)
+(\(\e^x-x=\e^x\left(1-\frac{x}{\e^x}\right)\) en \(+\infty\)).<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article><article class="reponse" id="correction-60"><h3>Exercice 60</h3> <strong>1.</strong> \(f(1)=4\), \(f&#x27;(1)=0\). 
+<strong>3.</strong> \(f(1)=a=4\) et \(f&#x27;(1)=b-a=0\) : \(b=4\). 
+<strong>4.</strong> \(-\infty\) en 0 ; \(0\) en \(+\infty\). 
+<strong>5.</strong> \(f&#x27;(x)=-\frac{4\ln(x)}{x^2}\) : croissante sur \(\Intof{0}{1}\), décroissante ensuite, maximum 4. 
+<strong>7.</strong> Concave sur \(\Intof{0}{\sqrt\e}\), convexe sur \(\Intfo{\sqrt\e}{+\infty}\) ; point
+d&#x27;inflexion d&#x27;abscisse \(\sqrt\e\).<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article><article class="reponse" id="correction-61"><h3>Exercice 61</h3> <strong>A.1.</strong> \(f&#x27;\left(\frac1\e\right)=0\) ; \(f&#x27;(1)=-1\) 
+<strong>2.</strong> \(y=-x+3\) 
+<strong>B.1.</strong> \(f\left(\frac1\e\right)=\e\), \(f(1)=2\) ; \(f(x)=0\iff x=\e^{-2}\). 
+<strong>2.</strong> \(-\infty\) ; \(0\) 
+<strong>4.</strong> Croissante sur \(\Intof{0}{\frac1\e}\), décroissante ensuite, maximum \(\e\). 
+<strong>5.b.</strong> \(1+2\ln(x)\geqslant0\) : \(\Intfo{\frac{1}{\sqrt\e}}{+\infty}\).<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article><article class="reponse" id="correction-62"><h3>Exercice 62</h3> <strong>1.</strong> \(1\) en 0 (croissances comparées) ; \(+\infty\). 
+<strong>2.b.</strong> Décroissante sur \(\Intof{0}{\frac1\e}\), croissante ensuite, minimum \(1-\frac1\e\). 
+<strong>c.</strong> \(f(x)\geqslant1-\frac1\e&gt;0\) et \(x\ln(x)&lt;0\). 
+<strong>3.a.</strong> \(y=x\) 
+<strong>b.</strong> \(f&#x27;&#x27;(x)=\frac1x&gt;0\) : convexe. 
+<strong>c.</strong> Courbe au-dessus de sa tangente. 
+<strong>4.b.</strong> \(u_{n+1}=f(u_n)\geqslant u_n\). 
+<strong>c.</strong> Croissante et majorée par 1.<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article><article class="reponse" id="correction-63"><h3>Exercice 63</h3> <strong>A.1.</strong> \(0\) ; \(-\infty\) (\(f(x)=x\big(1-\ln(x)\big)\)) 
+<strong>2.b.</strong> Croissante sur \(\Intof{0}{1}\), décroissante ensuite. 
+<strong>3.</strong> \(x\ln(x)=0\) : \(x=1\). 
+<strong>B.1.</strong> \(u_1\approx0{,}85\) ; hérédité : \(f\) croissante, \(f(0{,}5)\geqslant0{,}5\) et \(f(1)=1\). 
+<strong>2.a.</strong> Croissante, majorée par 1. 
+<strong>b.</strong> \(f\) continue, \(f(\ell)=\ell\) avec \(\ell\in\Intff{0{,}5}{1}\) : \(\ell=1\). 
+<strong>C.1.</strong> \(f_k&#x27;(x)=k-1-\ln(x)\), positive avant \(\e^{k-1}\), négative après. 
+<strong>2.</strong> \(y_k=k\e^{k-1}-(k-1)\e^{k-1}=\e^{k-1}\).<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article><article class="reponse" id="correction-64"><h3>Exercice 64</h3> <strong>1.</strong> Test négatif : 1 analyse ; sinon \(1+n\). 
+<strong>2.</strong> Les \(n\) personnes saines, indépendamment. 
+<strong>3.</strong> Nombre moyen d&#x27;analyses ; \(E(X_n)=0{,}95^n+(n+1)\left(1-0{,}95^n\right)\). 
+<strong>4.a.</strong> \(f&#x27;(x)=\frac1x+\ln(0{,}95)\leqslant0{,}05+\ln(0{,}95)&lt;0\) ;
+\(f(x)=x\left(\frac{\ln(x)}{x}+\ln(0{,}95)\right)\to-\infty\). 
+<strong>b.</strong> \(f(20)\approx1{,}97\) : \(87&lt;\alpha&lt;87{,}1\). 
+<strong>c.</strong> \(f&gt;0\) sur \(\Intfo{20}{\alpha}\), \(f&lt;0\) sur \(\Intoo{\alpha}{+\infty}\). 
+<strong>5.</strong> \(E(X_n)&lt;n\iff n\times0{,}95^n&gt;1\iff f(n)&gt;0\iff n\leqslant87\).<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orthogonalité dans l’espace · Exercices</title>
+<title>Orthogonalité dans l’espace</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,921 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert #1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{\\text{#1}}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "Pc": "\\mathscr{P}", "Qc": "\\mathscr{Q}", "repar": ["\\left\\{\\begin{aligned}x&=#2\\\\ y&=#3\\\\ z&=#4\\end{aligned}\\right.\n  \\quad\\text{avec } #1\\in\\R", 4, "t"]}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 6 · Exercices</p>
 <h1>Orthogonalité dans l’espace</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_orthogonalite_espace.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1197" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1195" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-6"><h3>Exercice 6 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Décompose chaque diagonale selon les arêtes du pavé.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Développe le produit scalaire avec la bilinéarité.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Élimine les produits entre directions d’arêtes perpendiculaires.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1275" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-15"><h3>Exercice 15 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Soustrais les coordonnées de l’origine à celles de l’extrémité.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Multiplie les coordonnées correspondantes, puis additionne.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Interprète le résultat avec la caractérisation de l’orthogonalité si nécessaire.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1271" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1269" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-33"><h3>Exercice 33 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Détermine deux vecteurs formés à partir des trois points.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Vérifie qu’ils ne sont pas colinéaires.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Teste le vecteur proposé contre les deux directions avec des produits scalaires.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="1276" alt="Au fil du cours · page 6 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-44"><h3>Exercice 44 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule deux vecteurs directeurs à partir des trois points.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris deux produits scalaires nuls pour les coordonnées du vecteur normal.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Choisis une solution non nulle du système.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Remplace les coordonnées d’un point dans l’équation du plan pour obtenir la constante.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="1275" alt="Au fil du cours · page 7 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-49"><h3>Exercice 49 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Exprime les coordonnées du point courant sur la droite en fonction du paramètre.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Remplace x, y et z par ces expressions dans l’équation du plan.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Résous l’équation en le paramètre, puis retrouve les coordonnées.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-5" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-52"><h3>Exercice 52 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère un vecteur normal au plan dans son équation.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris la droite qui passe par le point à projeter, avec ce vecteur pour direction.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Remplace ses coordonnées paramétriques dans l’équation du plan.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Utilise la valeur obtenue pour calculer les coordonnées du projeté.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-5" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="459" alt="Au fil du cours · page 8 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="732" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1258" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1265" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="1266" alt="Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="688" alt="Autonomie · page 12 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="504" alt="Pour aller plus loin · page 12 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-13"><figure class="document-source "><img src="extraits-pdf/exercices-015.png" width="882" height="1274" alt="Pour aller plus loin · page 13 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-016.png" width="882" height="832" alt="Pour aller plus loin · page 14 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-017.png" width="882" height="355" alt="Réponses de l’Autonomie · page 14 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-15"><figure class="document-source "><img src="extraits-pdf/exercices-018.png" width="882" height="1290" alt="Réponses de l’Autonomie · page 15 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<br><br><br><br> Lorsque cela est nécessaire, on se place dans un repère orthonormé \(\oijk\) de l&#x27;espace.<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Produit scalaire</h3>
+Sur la figure ci-dessous, ABCDEFGH est un parallélépipède rectangle avec \(\text{AB}=2a\) et \(\text{BC}=\text{BF}=a\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> En se plaçant dans le plan (AED), calculer le produit scalaire \(\vecteur{AD}\cdot\vecteur{AH}\).
+  </li><li>
+    <ol><li> Les vecteurs \(\vecteur{AD}\), \(\vecteur{AE}\) et \(\vecteur{CF}\) sont coplanaires. Pourquoi ?
+    </li><li> En se plaçant dans le plan (AED), calculer le produit scalaire \(\vecteur{AH}\cdot\vecteur{DE}\).
+  </li></ol>
+  Comme \(\vecteur{DE}=\vecteur{CF}\), on définit le produit scalaire dans l&#x27;espace
+  \(\vecteur{AH}\cdot\vecteur{CF}\) par \(\vecteur{AH}\cdot\vecteur{CF}=\vecteur{AH}\cdot\vecteur{DE}\).
+  </li><li>
+    <ol><li> En se plaçant dans le plan (ABC), déterminer le produit scalaire \(\vecteur{AD}\cdot\vecteur{DC}\).
+    </li><li> En procédant comme à la question 2.b., déterminer le produit scalaire \(\vecteur{AD}\cdot\vecteur{HG}\).
+  </li></ol>
+  </li><li>
+    <ol><li> Justifier que le quadrilatère AFGD est un rectangle.
+    Que peut-on en déduire pour les droites (AD) et (DG) ?
+    </li><li> Dans le plan (ADG), calculer \(\vecteur{AD}\cdot\vecteur{AG}\) et vérifier, en utilisant
+    les questions 1. et 3., que \(\vecteur{AD}\cdot\vecteur{AG}\) est égal à la somme de
+    \(\vecteur{AD}\cdot\vecteur{AH}\) et \(\vecteur{AD}\cdot\vecteur{HG}\).
+  </li></ol>
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Produit scalaire dans l&#x27;espace déf. 1 à prop. 5</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> À l&#x27;oral</h3>
+Soit A, B et C trois points de l&#x27;espace tels que \(\text{AB}=10\), \(\text{AC}=6\) et \(\cos\angl{BAC}=\dfrac15\).
+Calculer le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\).
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> À l&#x27;oral</h3>
+Soit \(\vec u\), \(\vec v\) et \(\vec w\) trois vecteurs de l&#x27;espace tels que
+\(\vec u\cdot\vec v=8\) et \(\vec u\cdot\vec w=7\).
+
+  <ol><li> Rappeler l&#x27;expression du produit scalaire \(\vec u\cdot\left(\vec v+\vec w\right)\)
+  en fonction des produits scalaires \(\vec u\cdot\vec v\) et \(\vec u\cdot\vec w\).
+  </li><li> En déduire le produit scalaire \(\vec u\cdot\left(\vec v+\vec w\right)\).
+</li></ol>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> À l&#x27;oral</h3>
+Soit \(\vec u\) et \(\vec v\) deux vecteurs orthogonaux de l&#x27;espace.
+Donner la valeur du produit scalaire \(\vec u\cdot\vec v\).
+</article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+Soit A, B et C trois points de l&#x27;espace tels que \(\text{AB}=8\), \(\text{AC}=7\) et \(\angl{BAC}=\dfrac\pi3\).
+Calculer le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\).
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+Soit A, B et C trois points de l&#x27;espace tels que \(\text{AB}=5\), \(\text{AC}=16\) et \(\angl{BAC}=\dfrac{5\pi}6\).
+Calculer le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\).
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+On considère le pavé droit ABCDEFGH tel que \(\text{AB}=4\), \(\text{AE}=2\) et \(\text{AD}=3\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Déterminer les produits scalaires suivants :
+
+  <ol type="a"><li> \(\vecteur{BC}\cdot\vecteur{BF}\)
+  </li><li> \(\vecteur{CD}\cdot\vecteur{HD}\)
+  </li><li> \(\vecteur{AD}\cdot\vecteur{AD}\)
+  </li><li> \(\vecteur{BC}\cdot\vecteur{HE}\)
+  </li><li> \(\vecteur{AE}\cdot\vecteur{GH}\)
+  </li><li> \(\vecteur{AB}\cdot\vecteur{AF}\)
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Décompose chaque diagonale selon les arêtes du pavé.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Développe le produit scalaire avec la bilinéarité.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Élimine les produits entre directions d’arêtes perpendiculaires.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+Soit \(\vec u\), \(\vec v\) et \(\vec w\) trois vecteurs de l&#x27;espace tels que
+\(\vec u\cdot\vec v=5\) et \(\vec u\cdot\vec w=-3\).
+Déterminer les produits scalaires suivants :
+
+  <ol type="a"><li> \(\vec v\cdot\left(7\vec u\right)\)
+  </li><li> \(\vec v\cdot\vec u\)
+  </li><li> \(\vec u\cdot\left(\vec v-\vec w\right)\)
+</li></ol>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+Soit \(\vec u\), \(\vec v\) et \(\vec w\) trois vecteurs de l&#x27;espace tels que
+\(\vec u\cdot\vec v=-9\) et \(\vec u\cdot\vec w=6\).
+
+  <ol><li> Déterminer le produit scalaire \(\vec u\cdot\left(2\vec v+3\vec w\right)\).
+  </li><li> Que peut-on en déduire pour les vecteurs \(\vec u\) et \(2\vec v+3\vec w\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+Soit A, B, C et D quatre points de l&#x27;espace tels que
+\(\vecteur{AB}\cdot\vecteur{AC}=6\) et \(\vecteur{AD}\cdot\vecteur{AC}=5\).
+
+  <ol><li> Exprimer \(\vecteur{BD}\) en fonction de \(\vecteur{BA}\) et \(\vecteur{AD}\).
+  </li><li> En déduire le produit scalaire \(\vecteur{BD}\cdot\vecteur{AC}\).
+</li></ol>
+</article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+ABCDEFGH est un cube de côté \(a\). On considère les points M et N définis par
+<div class="formule">\[\vecteur{AM}=2\vecteur{AB}+3\vecteur{AD}+4\vecteur{AE}\]</div>
+<div class="formule">\[\text{et}\quad\vecteur{AN}=\vecteur{AB}-2\vecteur{AD}+\vecteur{AE}.\]</div>
+
+  <ol><li> Calculer le produit scalaire \(\vecteur{AM}\cdot\vecteur{AN}\).
+  </li><li> Que peut-on en déduire pour le triangle MAN ?
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Produit scalaire dans un repère de l&#x27;espace déf. 6 à prop. 9</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+On considère deux vecteurs \(\vec u\) et \(\vec v\).
+Calculer dans chacun des cas suivants le produit scalaire \(\vec u\cdot\vec v\) :
+
+  <ol><li> \(\vec u\,(-3\pv-1\pv0)\) et \(\vec v\,(2\pv0\pv5)\) ;
+  </li><li> \(\vec u\,(1\pv-1\pv3)\) et \(\vec v\,(2\pv3\pv-2)\).
+</li></ol>
+</article><article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> Python</h3>
+Compléter le script de la fonction <code>pro_scal</code> donné ci-dessous afin que cette fonction
+Python retourne le produit scalaire des vecteurs \(\vec u\) et \(\vec v\) dont les coordonnées
+dans un repère orthonormé sont saisies dans les listes <code>U</code> et <code>V</code>.<pre><code>def pro_scal(U,V):
+    p=0
+    for i in range(3):
+        p=p+...
+    return p</code></pre>
+
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Soit \(\vec u\,(7\pv-1\pv2)\) et \(\vec v\,(-3\pv-11\pv5)\) deux vecteurs de l&#x27;espace.
+
+  <ol><li> Calculer le produit scalaire \(\vec u\cdot\vec v\).
+  </li><li> Que peut-on en déduire pour les vecteurs \(\vec u\) et \(\vec v\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+Démontrer que les vecteurs de l&#x27;espace \(\vec u\,(-4\pv6\pv9)\) et \(\vec v\,(3\pv-7\pv6)\) sont orthogonaux.
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Soit A\((2\pv7\pv1)\), B\((5\pv-1\pv3)\) et C\((0\pv4\pv-3)\) trois points.
+
+  <ol><li> Déterminer les coordonnées des vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\).
+  </li><li> Calculer le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Soustrais les coordonnées de l’origine à celles de l’extrémité.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Multiplie les coordonnées correspondantes, puis additionne.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Interprète le résultat avec la caractérisation de l’orthogonalité si nécessaire.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+
+  <ol><li> Rappeler la formule de polarisation donnant le produit scalaire \(\vec u\cdot\vec v\)
+  en fonction de \(\norme{\vec u+\vec v}\), \(\norme{\vec u}\) et \(\norme{\vec v}\).
+  </li><li> En déduire le produit scalaire \(\vec u\cdot\vec v\) lorsque \(\vec u\) et \(\vec v\) sont deux
+  vecteurs tels que \(\norme{\vec u}=8\), \(\norme{\vec v}=3\) et \(\norme{\vec u+\vec v}=7\).
+</li></ol>
+</article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+On considère les points A\((4\pv2\pv-3)\), B\((6\pv4\pv0)\), C\((7\pv6\pv-2)\) et D\((5\pv4\pv-5)\).
+
+  <ol><li> Démontrer que le quadrilatère ABCD est un parallélogramme.
+  </li><li>
+    <ol><li> Calculer le produit scalaire \(\vecteur{AB}\cdot\vecteur{AD}\).
+    </li><li> Que peut-on en déduire pour le parallélogramme ABCD ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+On considère les points A\((3\pv2\pv1)\), B\((10\pv6\pv-1)\), C\((9\pv8\pv-9)\) et D\((2\pv4\pv-7)\).
+
+  <ol><li> Démontrer que le quadrilatère ABCD est un parallélogramme.
+  </li><li>
+    <ol><li> Démontrer que les vecteurs \(\vecteur{AC}\) et \(\vecteur{BD}\) sont orthogonaux.
+    </li><li> Que peut-on en déduire pour le parallélogramme ABCD ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> QCM</h3>
+Choisir la ou les bonnes réponses.
+Soit A\((3\pv5\pv-4)\), B\((1\pv-2\pv-1)\) et C\((6\pv-3\pv0)\) trois points.
+
+  <ol><li> Le triangle ABC est :
+
+    <ol type="a"><li> rectangle en A
+    </li><li> rectangle en B
+    </li><li> rectangle en C
+    </li><li> isocèle en B
+  </li></ol>
+  </li><li> Le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\) est égal à :
+
+    <ol type="a"><li> \(62\)
+    </li><li> \(5\,518\)
+    </li><li> \(0\)
+    </li><li> \(\text{AB}^2\)
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> Maths et chimie</h3>
+Les interactions électriques conduisent à modéliser la molécule de méthane CH\(_4\) de la façon suivante :
+
+  <ul><li> les noyaux d&#x27;atomes d&#x27;hydrogène peuvent être positionnés sur les sommets A, C, F et H d&#x27;un cube ABCDEFGH ;
+  </li><li> le noyau de carbone est alors positionné au centre O du cube ABCDEFGH.
+</li></ul>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+On se place dans le repère orthonormé \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).
+
+  <ol><li> Déterminer les coordonnées du point O.
+  </li><li> Calculer le produit scalaire \(\vecteur{OA}\cdot\vecteur{OC}\).
+  </li><li> Calculer la longueur OA.
+  </li><li> En déduire une valeur approchée au dixième de degré de l&#x27;angle \(\angl{AOC}\) que forment
+  entre elles les liaisons carbone-hydrogène.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Orthogonalité de droites et de plans déf. 10 à prop. 15</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+Soit \(d\) la droite passant par le point A\((1\pv1\pv1)\) et de vecteur directeur \(\vec u\,(7\pv5\pv3)\)
+et \(d&#x27;\) la droite passant par le point B\((4\pv0\pv2)\) et de vecteur directeur \(\vec v\,(-4\pv5\pv1)\).
+
+  <ol><li> Calculer le produit scalaire \(\vec u\cdot\vec v\).
+  </li><li> En déduire que \(d\) et \(d&#x27;\) sont orthogonales.
+</li></ol>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+Soit A\((4\pv-2\pv1)\) et B\((-1\pv2\pv2)\) deux points. Le plan \(\Pc\) passe par A et est dirigé
+par les vecteurs \(\vec v\,(1\pv1\pv1)\) et \(\vec w\,(1\pv2\pv-3)\).
+
+  <ol><li> Déterminer les coordonnées de \(\vecteur{AB}\).
+  </li><li>
+    <ol><li> Calculer les produits scalaires \(\vecteur{AB}\cdot\vec v\) et \(\vecteur{AB}\cdot\vec w\).
+    </li><li> Que peut-on en déduire pour la droite (AB) et le plan \(\Pc\) ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Logique</h3>
+Soit \(d\) une droite de vecteur directeur \(\vec u\), \(\Pc\) un plan et \(\vec v\) un vecteur non nul de la direction du plan \(\Pc\).
+
+  <ol><li> La proposition suivante est-elle vraie ?
+  « Si \(d\) est perpendiculaire à \(\Pc\) alors \(\vec u\cdot\vec v=0\).  »
+  </li><li>
+    <ol><li> Énoncer la réciproque de la proposition précédente.
+    </li><li> Cette réciproque est-elle vraie ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+Soit les points A\((7\pv-1\pv8)\), B\((10\pv3\pv6)\), C\((1\pv-2\pv6)\) et D\((-5\pv2\pv5)\).
+Démontrer que les droites (AB) et (CD) sont orthogonales.
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+ABCD est un tétraèdre régulier et I est le milieu du segment [BC].
+Démontrer que la droite (BC) est perpendiculaire au plan (IAD).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+<em>Piste : dans un tétraèdre régulier, chacune des faces est un triangle équilatéral.</em>
+</article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+ABCDEF est un prisme droit, ses faces ABED, ADFC et BEFC étant des rectangles.
+On considère le point H, pied de la hauteur issue de F dans le triangle DEF.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li>
+    <ol><li> Démontrer que la droite (AD) est perpendiculaire au plan (DEF).
+    </li><li> En déduire que (FH) est perpendiculaire au plan (ABE).
+  </li></ol>
+  </li><li> Démontrer que les triangles FHA et FHB sont rectangles.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Vecteur normal à un plan déf. 16 à prop. 24</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span> À l&#x27;oral</h3>
+Une droite \(d\) de vecteur directeur \(\vec n\) est perpendiculaire à un plan \(\Pc\).
+Que représente le vecteur \(\vec n\) pour le plan \(\Pc\) ?
+</article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> À l&#x27;oral</h3>
+Soit \(\vec n\) un vecteur normal à un plan \(\Pc\), A un point de l&#x27;espace et \(d\) la droite passant
+par A et de vecteur directeur \(\vec n\). Que peut-on dire du plan \(\Pc\) et de la droite \(d\) ?
+</article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> À l&#x27;oral</h3>
+ABCDEFGH est un cube.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Donner un vecteur normal au plan (ADH) dont les extrémités sont des sommets du cube.
+  </li><li> Quel est le projeté orthogonal de E sur le plan (ABC) ?
+</li></ol>
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+Soit \(\Pc\) un plan dirigé par les vecteurs \(\vec u\) et \(\vec v\) et soit \(\vec n\) un vecteur normal au plan \(\Pc\).
+Donner les valeurs des produits scalaires \(\vec u\cdot\vec n\) et \(\vec v\cdot\vec n\).
+</article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+Soit \(\Pc\) un plan dirigé par les vecteurs \(\vec u\) et \(\vec v\) et soit \(\vec n\) un vecteur non nul
+tel que \(\vec u\cdot\vec n=0\) et \(\vec v\cdot\vec n=0\).
+Que représente le vecteur \(\vec n\) pour le plan \(\Pc\) ?
+</article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span></h3>
+Soit \(\Pc\) un plan de vecteur normal \(\vec n\,(3\pv6\pv-9)\).
+
+  <ol><li> Justifier que les vecteurs ci-dessous sont des vecteurs normaux au plan \(\Pc\).
+
+    <ol type="a"><li> \(\vec{n_1}\,(1\pv2\pv-3)\)
+    </li><li> \(\vec{n_2}\,(-2\pv-4\pv6)\)
+    </li><li> \(\vec{n_3}\,(1{,}5\pv3\pv-4{,}5)\)
+  </li></ol>
+  </li><li> Pourquoi le vecteur \(\vec v\,(4\pv5\pv-1)\) n&#x27;est-il pas un vecteur normal au plan \(\Pc\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span></h3>
+On considère les points A\((-1\pv2\pv7)\), B\((3\pv3\pv2)\) et C\((0\pv3\pv8)\).
+
+  <ol><li> Démontrer que les points A, B et C définissent un plan.
+  </li><li> Démontrer que le vecteur \(\vec n\,(2\pv-3\pv1)\) est un vecteur normal au plan (ABC).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Détermine deux vecteurs formés à partir des trois points.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Vérifie qu’ils ne sont pas colinéaires.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Teste le vecteur proposé contre les deux directions avec des produits scalaires.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span></h3>
+Soit les points A\((-2\pv1\pv0)\), B\((1\pv3\pv1)\) et C\((3\pv0\pv3)\).
+
+  <ol><li> Démontrer que les points A, B et C définissent un plan.
+  </li><li> Démontrer que le vecteur \(\vec n\,(-7\pv4\pv13)\) est un vecteur normal au plan (ABC).
+</li></ol>
+</article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span></h3>
+On considère les points A\((8\pv-1\pv3)\), B\((19\pv10\pv4)\) et le vecteur \(\vec n\,(2\pv2\pv1)\).
+On note \(\Pc\) le plan passant par A et de vecteur normal \(\vec n\).
+
+  <ol><li> Démontrer que le point H\((9\pv0\pv-1)\) appartient à \(\Pc\).
+  </li><li>
+    <ol><li> Démontrer que H est le projeté orthogonal de B sur \(\Pc\).
+    </li><li> En déduire la distance du point B au plan \(\Pc\).
+  </li></ol>
+  </li><li> Soit C\((9\pv6\pv7)\).
+
+    <ol><li> Justifier que C est le projeté orthogonal de H sur la droite (BC).
+    </li><li> Calculer la distance du point H à la droite (BC).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span></h3>
+On considère les points A\((4\pv5\pv-7)\), B\((-15\pv19\pv34)\) et le vecteur \(\vec n\,(-3\pv2\pv7)\).
+On note \(\Pc\) le plan passant par A et de vecteur normal \(\vec n\).
+
+  <ol><li> Démontrer que le point H\((3\pv7\pv-8)\) appartient à \(\Pc\).
+  </li><li>
+    <ol><li> Démontrer que H est le projeté orthogonal de B sur \(\Pc\).
+    </li><li> En déduire la distance du point B au plan \(\Pc\).
+  </li></ol>
+  </li><li> Soit C\((11\pv3\pv0)\).
+
+    <ol><li> Justifier que C est le projeté orthogonal de H sur la droite (BC).
+    </li><li> Calculer la distance du point H à la droite (BC).
+  </li></ol>
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Applications du produit scalaire th. 25 à prop. 28</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> À l&#x27;oral</h3>
+Déterminer une équation du plan \((x\text{O}y)\).
+</article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> À l&#x27;oral</h3>
+Donner un vecteur normal au plan \((y\text{O}z)\).
+</article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span></h3>
+Soit \(\Pc\) le plan d&#x27;équation \(2x+3y-2z+1=0\).
+Parmi les points ci-dessous, déterminer ceux qui appartiennent au plan \(\Pc\).
+
+  <ol type="a"><li> A\((-2\pv5\pv6)\)
+  </li><li> B\((7\pv3\pv12)\)
+  </li><li> C\((5\pv-2\pv4)\)
+</li></ol>
+</article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span></h3>
+Justifier que le plan \(\Pc\) passant par le point O, origine du repère, et de vecteur normal
+\(\vec n\,(5\pv-3\pv4)\) a pour équation \(5x-3y+4z=0\).
+</article><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span></h3>
+Soit le vecteur \(\vec n\,(1\pv2\pv-7)\) et les points A\((5\pv1\pv-3)\) et M\((x\pv y\pv z)\)
+où \(x\), \(y\) et \(z\) sont trois réels.
+
+  <ol><li> Exprimer les coordonnées de \(\vecteur{AM}\) en fonction de \(x\), \(y\) et \(z\).
+  </li><li> Exprimer en fonction de \(x\), \(y\) et \(z\) le produit scalaire \(\vecteur{AM}\cdot\vec n\).
+  </li><li> En déduire une équation du plan passant par A et de vecteur normal \(\vec n\).
+</li></ol>
+</article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span></h3>
+Soit A\((-2\pv7\pv3)\) un point de l&#x27;espace et \(\vec n\,(-2\pv4\pv-5)\) un vecteur.
+
+  <ol><li> Déterminer une équation du plan \(\Pc\) passant par A et de vecteur normal \(\vec n\).
+  </li><li> Soit B\((4\pv1\pv9)\). Déterminer une équation du plan médiateur \(\Pc&#x27;\) du segment [AB].
+</li></ol>
+</article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span></h3>
+Soit A\((1\pv3\pv-2)\) un point de l&#x27;espace et \(\vec n\,(-1\pv9\pv1)\) un vecteur.
+Déterminer une équation du plan \(\Pc\) passant par A et de vecteur normal \(\vec n\).
+</article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span></h3>
+Soit les points de l&#x27;espace A\((4\pv5\pv8)\), B\((1\pv3\pv-12)\) et C\((0\pv0\pv8)\).
+Déterminer une équation du plan \(\Pc\) passant par C et perpendiculaire à la droite (AB).
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule deux vecteurs directeurs à partir des trois points.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris deux produits scalaires nuls pour les coordonnées du vecteur normal.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Choisis une solution non nulle du système.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Remplace les coordonnées d’un point dans l’équation du plan pour obtenir la constante.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> QCM</h3>
+Choisir la ou les bonnes réponses.
+Soit les points non alignés de l&#x27;espace A\((2\pv-5\pv1)\), B\((4\pv-2\pv-4)\) et C\((6\pv-4\pv1)\).
+
+  <ol><li> Un vecteur normal du plan (ABC) a pour coordonnées :
+
+    <ol type="a"><li> \((-3\pv2\pv0)\)
+    </li><li> \((-1\pv4\pv2)\)
+    </li><li> \((2\pv-8\pv-4)\)
+    </li><li> \((2\pv3\pv-5)\)
+  </li></ol>
+  </li><li> Une équation du plan (ABC) est :
+
+    <ol type="a"><li> \(-x+4y+2z+20=0\)
+    </li><li> \(-3x+2y+16=0\)
+    </li><li> \(\frac12x-2y-z-10=0\)
+    </li><li> \(2x-5y+z=0\)
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span></h3>
+Soit les points A\((9\pv3\pv1)\), B\((-11\pv7\pv5)\) et C\((5\pv8\pv3)\).
+
+  <ol><li> Vérifier que A, B et C définissent un plan.
+  </li><li> Démontrer que \(\vec n\,(1\pv-2\pv7)\) est un vecteur normal au plan (ABC).
+  </li><li> En déduire une équation du plan (ABC).
+  </li><li> Les points D\((5\pv-20\pv-5)\) et E\((3\pv4\pv1)\) appartiennent-ils au plan (ABC) ?
+</li></ol>
+</article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span></h3>
+Soit A\((-2\pv-1\pv1)\), B\((4\pv-1\pv-2)\) et C\((-1\pv1\pv-1)\) trois points de l&#x27;espace
+et \(\Pc\) le plan d&#x27;équation cartésienne \(2x+3y+4z+3=0\).
+
+  <ol><li> Démontrer que les points A, B et C définissent un plan.
+  </li><li>
+    <ol><li> Démontrer que \(\Pc\) est le plan (ABC).
+    </li><li> En déduire un vecteur normal au plan (ABC).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span></h3>
+Soit A\((2\pv-3\pv6)\), B\((7\pv-8\pv21)\) et C\((0\pv1\pv4)\) trois points de l&#x27;espace
+et \(\Pc\) le plan d&#x27;équation cartésienne \(5x+2y-z+2=0\).
+
+  <ol><li> Démontrer que les points A, B et C définissent un plan.
+  </li><li>
+    <ol><li> Démontrer que \(\Pc\) est le plan (ABC).
+    </li><li> En déduire un vecteur normal au plan (ABC).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span></h3>
+Soit \(\Pc\) le plan d&#x27;équation \(2x-3y-2z+3=0\) et \(d\) la droite dont une représentation paramétrique est :
+<div class="formule">\[\repar{1+2t}{-3+5t}{7-t}\]</div>
+Déterminer l&#x27;intersection du plan \(\Pc\) et de la droite \(d\).
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Exprime les coordonnées du point courant sur la droite en fonction du paramètre.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Remplace x, y et z par ces expressions dans l’équation du plan.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Résous l’équation en le paramètre, puis retrouve les coordonnées.</p></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-5" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span></h3>
+Soit \(\Pc\) le plan d&#x27;équation \(7x+2y-z+4=0\) et \(d\) la droite dont une représentation paramétrique est :
+<div class="formule">\[\repar{15-3t}{-9+t}{7+2t}\]</div>
+Déterminer l&#x27;intersection du plan \(\Pc\) et de la droite \(d\).
+</article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span></h3><span id="ex:projete-plan"></span>
+Soit A\((6\pv1\pv6)\) un point de l&#x27;espace et \(\Pc\) le plan d&#x27;équation cartésienne \(5x+2y+4z-11=0\).
+Déterminer les coordonnées du projeté orthogonal H du point A sur le plan \(\Pc\).
+</article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span></h3>
+Soit \(\Qc\) le plan d&#x27;équation \(-2x+y=0\) et B le point de coordonnées \((2\pv-1\pv-1)\).
+On désigne par H le projeté orthogonal de B sur \(\Qc\).
+Déterminer les coordonnées du point H.
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère un vecteur normal au plan dans son équation.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris la droite qui passe par le point à projeter, avec ce vecteur pour direction.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Remplace ses coordonnées paramétriques dans l’équation du plan.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Utilise la valeur obtenue pour calculer les coordonnées du projeté.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-5" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span></h3>
+Soit les points de l&#x27;espace A\((1\pv-1\pv-3)\), B\((5\pv7\pv11)\) et C\((3\pv2\pv3)\).
+
+  <ol><li>
+    <ol><li> Calculer le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\).
+    </li><li> Calculer les longueurs AB et AC.
+  </li></ol>
+  </li><li> En déduire une valeur approchée à \(0{,}01\) près de l&#x27;angle \(\angl{BAC}\) en degrés.
+</li></ol>
+</article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> QCM</h3>
+Choisir la ou les bonnes réponses.
+Soit A\((-2\pv-1\pv-9)\), B\((2\pv7\pv10)\) et C\((0\pv5\pv0)\).
+
+  <ol><li> Le produit scalaire \(\vecteur{AB}\cdot\vecteur{AC}\) est égal à :
+
+    <ol type="a"><li> \(227\)
+    </li><li> \(-35\)
+    </li><li> \(56\)
+    </li><li> \(231\)
+  </li></ol>
+  </li><li> Quelles sont les longueurs exactes de AB et AC ?
+
+    <ol type="a"><li> \(\text{AB}=21\)
+    </li><li> \(\text{AB}=\sqrt{37}\)
+    </li><li> \(\text{AC}=101\)
+    </li><li> \(\text{AC}=11\)
+  </li></ol>
+  </li><li> Une mesure de l&#x27;angle \(\angl{BAC}\) en degrés est égale à :
+
+    <ol type="a"><li> \(0{,}19^\circ\) à \(0{,}01\) près
+    </li><li> \(79{,}32^\circ\) à \(0{,}01\) près
+    </li><li> \(10{,}68^\circ\) à \(0{,}01\) près
+    </li><li> \(0{,}98^\circ\) à \(0{,}01\) près
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span>  <span class="fusees" aria-label="Approfondissement">★</span></h3>
+Soit ABCDEFGH un parallélépipède rectangle tel que \(\text{AB}=\text{AE}=1\) et \(\text{AD}=2\).
+On considère les points I, J et K définis par :
+<div class="formule">\[\vecteur{FI}=\frac14\vecteur{AD}\pv\vecteur{BJ}=\frac34\vecteur{AD}\ \text{et}\ \vecteur{DK}=\frac12\vecteur{AE}.\]</div>
+
+  <ol><li> Exprimer le vecteur \(\vecteur{JI}\) en fonction de \(\vecteur{AD}\) et \(\vecteur{AE}\) puis le vecteur
+  \(\vecteur{JK}\) en fonction des vecteurs \(\vecteur{AB}\), \(\vecteur{AD}\) et \(\vecteur{AE}\).
+  </li><li> Calculer le produit scalaire \(\vecteur{JI}\cdot\vecteur{JK}\).
+  </li><li> Que peut-on en déduire pour le triangle IJK ?
+</li></ol>
+</article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span>  <span class="fusees" aria-label="Approfondissement">★</span></h3>
+Soit \(\mathscr{C}\) un cercle de centre O dans un plan \(\Pc\).
+\(T\) est la tangente à \(\mathscr{C}\) en un point A de ce cercle.
+La droite \(\Delta\) est orthogonale en O au plan \(\Pc\). B est un point de \(\Delta\) distinct de O.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-007.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Démontrer que la droite \(T\) est perpendiculaire au plan (OAB).
+</article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span></h3>
+Soit A\((5\pv-2\pv7)\) et B\((-1\pv4\pv-11)\) deux points de l&#x27;espace.
+Déterminer une équation du plan médiateur du segment [AB].
+</article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Vers le bac</h3>
+Dans l&#x27;espace, on considère le cube ABCDEFGH représenté ci-dessous.
+On note I et J les milieux respectifs des segments [EH] et [FB].
+On munit l&#x27;espace du repère orthonormé \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-008.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Donner les coordonnées de I et J.
+  </li><li>
+    <ol><li> Montrer que le vecteur \(\vec n\,(1\pv-2\pv2)\) est un vecteur normal au plan (BGI).
+    </li><li> En déduire une équation cartésienne du plan (BGI).
+  </li></ol>
+  </li><li> On note K le milieu du segment [HJ]. Le point K appartient-il au plan (BGI) ?
+  </li><li> On souhaite calculer l&#x27;aire du triangle BGI.
+
+    <ol><li> En utilisant le triangle FIG pour base, démontrer que le volume du tétraèdre FBIG est égal à \(\dfrac16\).
+    </li><li> Déterminer une représentation paramétrique de la droite \(\Delta\) passant par F et orthogonale au plan (BGI).
+    </li><li> En déduire que le projeté orthogonal F\(&#x27;\) de F sur le plan (BGI) a pour coordonnées
+    \(\left(\dfrac79\pv\dfrac49\pv\dfrac59\right)\).
+  </li></ol>
+  </li><li> Calculer la longueur FF\(&#x27;\). En déduire l&#x27;aire du triangle BGI.
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Produit scalaire dans l&#x27;espace déf. 1 à prop. 5</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Un angle</h3><span id="au:1"></span>
+Soit A, B et C trois points de l&#x27;espace tels que \(\text{AB}=7\), \(\text{AC}=4\) et
+\(\vecteur{AB}\cdot\vecteur{AC}=14\). Déterminer la mesure de l&#x27;angle \(\angl{BAC}\).
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p></article><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Dans un cube</h3><span id="au:2"></span>
+ABCDEFGH est un cube d&#x27;arête 1.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-009.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Calculer les produits scalaires suivants.
+
+  <ol type="a"><li> \(\vecteur{AD}\cdot\vecteur{AB}\)
+  </li><li> \(\vecteur{AD}\cdot\vecteur{FG}\)
+  </li><li> \(\vecteur{EH}\cdot\vecteur{ED}\)
+  </li><li> \(\vecteur{DH}\cdot\vecteur{FB}\)
+  </li><li> \(\vecteur{CG}\cdot\vecteur{CE}\)
+  </li><li> \(\vecteur{EG}\cdot\vecteur{ED}\)
+</li></ol>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p></article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Bilinéarité</h3><span id="au:3"></span>
+Soit \(\vec u\), \(\vec v\) et \(\vec w\) trois vecteurs tels que \(\vec u\cdot\vec v=3\), \(\vec v\cdot\vec w=5\),
+\(\vec u\cdot\vec w=-1\) et \(\norme{\vec u}=4\). Calculer :
+
+  <ol><li> \(2\vec u\cdot\left(3\vec u-2\vec v+4\vec w\right)\) ;
+  </li><li> \(\left(3\vec v-2\vec u\right)\cdot\left(4\vec w+\vec u\right)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p></article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Un vecteur orthogonal</h3><span id="au:4"></span>
+Soit \(\vec u\), \(\vec v\) et \(\vec w\) trois vecteurs tels que \(\vec u\cdot\vec v=3\) et \(\vec u\cdot\vec w=4\).
+Montrer que \(\vec u\) est orthogonal au vecteur \(4\vec v-3\vec w\).
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Produit scalaire dans un repère de l&#x27;espace déf. 6 à prop. 9</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Possible ou pas ?</h3><span id="au:5"></span>
+Existe-t-il trois points A, B et C de l&#x27;espace tels que :
+
+  <ol><li> \(\text{AB}=3\), \(\text{AC}=6\) et \(\vecteur{AB}\cdot\vecteur{AC}=20\) ?
+  </li><li> \(\text{AB}=3\), \(\text{BC}=6\) et \(\vecteur{AB}\cdot\vecteur{AC}=20\) ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p></article><article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Deux normes</h3><span id="au:6"></span>
+Soit \(\vec u\) et \(\vec v\) deux vecteurs orthogonaux tels que \(\norme{\vec u}=3\) et \(\norme{\vec v}=7\).
+Calculer \(\norme{\vec u+\vec v}\) et \(\norme{\vec u-\vec v}\).
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p></article><article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Polarisation</h3><span id="au:7"></span>
+Calculer \(\vec u\cdot\vec v\) dans chacun des cas suivants.
+
+  <ol><li> \(\norme{\vec u}=2\), \(\norme{\vec v}=3\) et \(\norme{\vec u-\vec v}=4\) ;
+  </li><li> \(\norme{\vec u}=5\), \(\norme{\vec v}=2\) et \(\norme{\vec u+\vec v}=3\) ;
+  </li><li> \(\norme{\vec u-\vec v}=7\) et \(\norme{\vec u+\vec v}=12\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-65">Voir la correction</a></p></article><article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Orthogonaux ?</h3><span id="au:8"></span>
+Soit \(\vec u\) et \(\vec v\) deux vecteurs tels que \(\norme{\vec u}=3\), \(\norme{\vec v}=4\) et
+\(\norme{\vec u-\vec v}=5\). Montrer que \(\vec u\) et \(\vec v\) sont orthogonaux.
+<p class="navigation-correction"><a href="#correction-66">Voir la correction</a></p></article><article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Cas d&#x27;égalité</h3><span id="au:9"></span>
+Soit A, B et C trois points distincts de l&#x27;espace tels que \(\text{AB}+\text{BC}=\text{AC}\).
+Montrer que ces points sont alignés.
+<p class="navigation-correction"><a href="#correction-67">Voir la correction</a></p></article><article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Dans un repère</h3><span id="au:10"></span>
+Montrer que les vecteurs \(\vec u\,(1\pv5\pv-9)\) et \(\vec v\,(3\pv3\pv2)\) sont orthogonaux.
+<p class="navigation-correction"><a href="#correction-68">Voir la correction</a></p></article><article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Un paramètre</h3><span id="au:11"></span>
+Soit \(x\) un réel. On considère les points A\((2\pv5\pv1)\), B\((3\pv1\pv2)\) et C\((8\pv2\pv x)\).
+
+  <ol><li> Déterminer les coordonnées des vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\).
+  </li><li> Pour quelle valeur de \(x\) les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) sont-ils orthogonaux ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-69">Voir la correction</a></p></article><article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Un paramètre, encore</h3><span id="au:12"></span>
+Soit \(x\) un réel. On considère les points A\((3\pv4\pv2)\), B\((5\pv2\pv2x)\) et C\((3\pv10\pv x)\).
+Pour quelles valeurs de \(x\) les vecteurs \(\vecteur{AB}\) et \(\vecteur{AC}\) sont-ils orthogonaux ?
+<p class="navigation-correction"><a href="#correction-70">Voir la correction</a></p></article><article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Calcul d&#x27;un angle</h3><span id="au:13"></span>
+On considère les points A\((-1\pv2\pv0)\), B\((1\pv2\pv4)\) et C\((-1\pv1\pv1)\).
+
+  <ol><li> Montrer que les points A, B et C ne sont pas alignés.
+  </li><li> Calculer \(\vecteur{AB}\cdot\vecteur{AC}\), puis les longueurs AB et AC.
+  </li><li> En déduire une mesure de l&#x27;angle \(\angl{BAC}\), arrondie au degré près.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-71">Voir la correction</a></p></article><article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> Centres des faces</h3><span id="au:14"></span>
+On considère un cube ABCDEFGH d&#x27;arête 1 et les points I, J et K, centres respectifs des faces ABCD,
+BCGF et ABFE. On se place dans le repère orthonormé \(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).
+
+  <ol><li> Donner les coordonnées des points I, J et K.
+  </li><li> Calculer \(\vecteur{IJ}\cdot\vecteur{IK}\), puis en déduire la mesure de l&#x27;angle \(\angl{JIK}\).
+  </li><li> Quelle est la nature du triangle IJK ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-72">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Orthogonalité de droites et de plans déf. 10 à prop. 15</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> Perpendiculaires</h3><span id="au:15"></span>
+On considère les points A\((2\pv5\pv1)\), B\((3\pv2\pv3)\) et C\((3\pv6\pv2)\).
+Montrer que les droites (AB) et (AC) sont perpendiculaires.
+<p class="navigation-correction"><a href="#correction-73">Voir la correction</a></p></article><article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> Deux diagonales du cube</h3><span id="au:16"></span>
+On considère un cube ABCDEFGH et le repère
+\(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).
+
+  <ol><li> Quelle est la nature de ce repère ?
+  </li><li> Donner les coordonnées de F, D, B et H dans ce repère, puis celles de \(\vecteur{DF}\) et de \(\vecteur{BH}\).
+  </li><li> Les droites (DF) et (BH) sont-elles perpendiculaires ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-74">Voir la correction</a></p></article><article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span> Droites orthogonales ?</h3><span id="au:17"></span>
+On considère les points A\((2\pv1\pv5)\) et B\((3\pv2\pv3)\), ainsi que la droite \(\Delta\) de représentation
+paramétrique
+<div class="formule">\[\repar{4+3t}{2+t}{-5+2t}\]</div>
+Les droites (AB) et \(\Delta\) sont-elles orthogonales ?
+<p class="navigation-correction"><a href="#correction-75">Voir la correction</a></p></article><article class="exercice" id="exercice-76"><h3><span class="numero">Exercice 76</span> Un rectangle</h3><span id="au:18"></span>
+On considère les points A\((1\pv2\pv1)\), B\((3\pv4\pv1)\), C\((4\pv-1\pv6)\) et D\((6\pv1\pv6)\).
+Montrer que ABDC est un rectangle.
+<p class="navigation-correction"><a href="#correction-76">Voir la correction</a></p></article><article class="exercice" id="exercice-77"><h3><span class="numero">Exercice 77</span> Une perpendiculaire commune</h3><span id="au:19"></span>
+On considère les droites \(d_1\) et \(d_2\) de représentations paramétriques respectives
+<div class="formule">\[d_1:\repar{2+t}{3-t}{t}\]</div>
+<div class="formule">\[d_2:\repar[t&#x27;]{-5+2t&#x27;}{-1+t&#x27;}{5}\]</div>
+
+  <ol><li> Donner un vecteur directeur \(\vec{u_1}\) de \(d_1\) et un vecteur directeur \(\vec{u_2}\) de \(d_2\).
+  </li><li> Montrer que le vecteur \(\vec v\,(1\pv-2\pv-3)\) est orthogonal à \(\vec{u_1}\) et à \(\vec{u_2}\).
+  </li><li> Montrer que le point B\((3\pv3\pv5)\) appartient à la droite \(d_2\).
+  </li><li> Montrer que la droite \(\Delta\) passant par B et de vecteur directeur \(\vec v\) est perpendiculaire
+  aux droites \(d_1\) et \(d_2\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-77">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Vecteur normal à un plan déf. 16 à prop. 24</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-78"><h3><span class="numero">Exercice 78</span> Vecteur normal</h3><span id="au:20"></span>
+On considère les vecteurs \(\vec{v_1}\,(1\pv4\pv1)\), \(\vec{v_2}\,(3\pv2\pv-2)\) et \(\vec u\,(2\pv-1\pv2)\),
+et le plan \(\Pc\) passant par O et dirigé par \(\vec{v_1}\) et \(\vec{v_2}\).
+Montrer que \(\vec u\) est normal au plan \(\Pc\).
+<p class="navigation-correction"><a href="#correction-78">Voir la correction</a></p></article><article class="exercice" id="exercice-79"><h3><span class="numero">Exercice 79</span> Normal à (ABC)</h3><span id="au:21"></span>
+On considère les points A\((3\pv-2\pv-2)\), B\((1\pv3\pv-8)\) et C\((-2\pv0\pv4)\) ainsi que le vecteur
+\(\vec n\,(2\pv2\pv1)\). Montrer que \(\vec n\) est normal au plan (ABC).
+<p class="navigation-correction"><a href="#correction-79">Voir la correction</a></p></article><article class="exercice" id="exercice-80"><h3><span class="numero">Exercice 80</span> Le point le plus proche</h3><span id="au:22"></span>
+On considère le point A\((3\pv5\pv1)\) et la droite \(d\) de représentation paramétrique
+<div class="formule">\[\repar{1+3t}{t}{1-t}\]</div>
+Soit M le point de \(d\) de paramètre \(t\).
+
+  <ol><li> Montrer que \(\text{AM}=\sqrt{11t^2-22t+29}\).
+  </li><li> On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\sqrt{11x^2-22x+29}\).
+
+    <ol><li> Justifier que \(f\) est définie et dérivable sur \(\R\), et calculer \(f&#x27;(x)\).
+    </li><li> Montrer que \(f\) admet un minimum en une valeur \(x_0\) que l&#x27;on précisera. Que vaut ce minimum ?
+  </li></ol>
+  </li><li> En déduire les coordonnées du projeté orthogonal de A sur la droite \(d\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-80">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Applications du produit scalaire th. 25 à prop. 28</div><div class="renvoi-liens"><a href="Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html#partie-5" target="_blank" rel="noopener">Partie 5<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-81"><h3><span class="numero">Exercice 81</span> Points du plan</h3><span id="au:23"></span>
+On considère le plan \(\Pc\) d&#x27;équation \(3x+2y-z+1=0\) et les points A\((2\pv-3\pv1)\), B\((0\pv0\pv1)\),
+C\((0\pv2\pv5)\) et D\((1\pv5\pv3)\).
+
+  <ol><li> Quels sont les points qui appartiennent au plan \(\Pc\) ?
+  </li><li> Les points A, B, C et D sont-ils coplanaires ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-81">Voir la correction</a></p></article><article class="exercice" id="exercice-82"><h3><span class="numero">Exercice 82</span> Droite incluse</h3><span id="au:24"></span>
+Soit \(\Pc\) le plan d&#x27;équation \(2x-5y+3z-2=0\) et \(d\) la droite de représentation paramétrique
+<div class="formule">\[\repar{2-2t}{1+t}{1+3t}\]</div>
+Montrer que la droite \(d\) est incluse dans le plan \(\Pc\).
+<p class="navigation-correction"><a href="#correction-82">Voir la correction</a></p></article><article class="exercice" id="exercice-83"><h3><span class="numero">Exercice 83</span> Une équation</h3><span id="au:25"></span>
+Donner une équation cartésienne du plan passant par le point A\((2\pv5\pv-1)\) et de vecteur normal
+\(\vec n\,(2\pv-3\pv1)\).
+<p class="navigation-correction"><a href="#correction-83">Voir la correction</a></p></article><article class="exercice" id="exercice-84"><h3><span class="numero">Exercice 84</span> Le plan (ABC)</h3><span id="au:26"></span>
+On considère les points A\((-1\pv2\pv0)\), B\((1\pv2\pv4)\), C\((-1\pv1\pv1)\) et D\((5\pv3\pv0)\).
+
+  <ol><li> Montrer que le vecteur \(\vec n\,(2\pv-1\pv-1)\) est normal au plan (ABC).
+  </li><li> Donner une équation cartésienne du plan (ABC).
+  </li><li> Le point D appartient-il à ce plan ?
+  </li><li> Donner une équation cartésienne du plan parallèle au plan (ABC) passant par D.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-84">Voir la correction</a></p></article><article class="exercice" id="exercice-85"><h3><span class="numero">Exercice 85</span> Plans parallèles</h3><span id="au:27"></span>
+Soit \(\Pc_1\) et \(\Pc_2\) les plans d&#x27;équations respectives \(2x+3y-5z+1=0\) et \(4x+6y-10z+3=0\).
+Montrer que les plans \(\Pc_1\) et \(\Pc_2\) sont parallèles, mais non confondus.
+<p class="navigation-correction"><a href="#correction-85">Voir la correction</a></p></article><article class="exercice" id="exercice-86"><h3><span class="numero">Exercice 86</span> Parallèle à (ABC)</h3><span id="au:28"></span>
+On considère les points A\((2\pv-1\pv0)\), B\((1\pv0\pv-3)\) et C\((6\pv6\pv1)\), ainsi que le plan \(\Pc\)
+d&#x27;équation \(2x-y-z+4=0\). Montrer que le plan \(\Pc\) est parallèle au plan (ABC).
+<p class="navigation-correction"><a href="#correction-86">Voir la correction</a></p></article><article class="exercice" id="exercice-87"><h3><span class="numero">Exercice 87</span> Droite et plan</h3><span id="au:29"></span>
+Déterminer, s&#x27;il existe, le point d&#x27;intersection du plan \(\Pc\) d&#x27;équation \(2x-3y-2z+1=0\) et de la
+droite \(d\) de représentation paramétrique
+<div class="formule">\[\repar{1+t}{1+2t}{5-3t}\]</div>
+<p class="navigation-correction"><a href="#correction-87">Voir la correction</a></p></article><article class="exercice" id="exercice-88"><h3><span class="numero">Exercice 88</span> Deux plans sécants</h3><span id="au:30"></span>
+On considère les plans \(\Pc_1\) et \(\Pc_2\) d&#x27;équations respectives \(2x+y-z+3=0\) et \(3x+2y-z+1=0\).
+
+  <ol><li> Donner un vecteur normal à \(\Pc_1\) et un vecteur normal à \(\Pc_2\). Ces plans sont-ils parallèles ?
+  </li><li> Montrer que les points A\((1\pv1\pv6)\) et B\((2\pv0\pv7)\) appartiennent aux plans \(\Pc_1\) et \(\Pc_2\).
+  </li><li> En déduire une représentation paramétrique de la droite \(\Pc_1\cap\Pc_2\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-88">Voir la correction</a></p></article><article class="exercice" id="exercice-89"><h3><span class="numero">Exercice 89</span> Un projeté</h3><span id="au:31"></span>
+On considère les points A\((5\pv1\pv3)\), B\((-2\pv-2\pv-2)\) et H\((2\pv4\pv1)\), et le plan \(\Pc\) passant par B
+et dirigé par \(\vec{v_1}\,(2\pv4\pv3)\) et \(\vec{v_2}\,(1\pv3\pv3)\).
+
+  <ol><li> Montrer que le vecteur \(\vecteur{AH}\) est normal au plan \(\Pc\).
+  </li><li> En déduire une équation cartésienne du plan \(\Pc\).
+  </li><li> Montrer que le point H appartient au plan \(\Pc\). Que peut-on en déduire ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-89">Voir la correction</a></p></article><article class="exercice" id="exercice-90"><h3><span class="numero">Exercice 90</span> Projeté sur un plan</h3><span id="au:32"></span>
+On considère le plan \(\Pc\) d&#x27;équation \(2x+4y-5z+1=0\) et le point A\((6\pv8\pv-9)\).
+
+  <ol><li> Le point A appartient-il au plan \(\Pc\) ?
+  </li><li> Donner un vecteur normal \(\vec n\) au plan \(\Pc\).
+  </li><li> Donner une représentation paramétrique de la droite passant par A et de vecteur directeur \(\vec n\).
+  </li><li> En déduire les coordonnées du projeté orthogonal de A sur le plan \(\Pc\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-90">Voir la correction</a></p></article><article class="exercice" id="exercice-91"><h3><span class="numero">Exercice 91</span> Le plan (BDE)</h3><span id="au:33"></span>
+On considère un cube ABCDEFGH d&#x27;arête 1 et le repère orthonormé
+\(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\).
+
+  <ol><li> Montrer que le vecteur \(\vecteur{AG}\) est normal au plan (BDE).
+  </li><li> Montrer qu&#x27;une équation cartésienne du plan (BDE) est \(x+y+z-1=0\).
+  </li><li> Donner une représentation paramétrique de la droite (AG).
+  </li><li> En déduire les coordonnées du point K, projeté orthogonal du point G sur le plan (BDE).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-91">Voir la correction</a></p></article><article class="exercice" id="exercice-92"><h3><span class="numero">Exercice 92</span> Vérifier un projeté</h3><span id="au:34"></span>
+On considère le plan \(\Pc\) d&#x27;équation \(x+3y-2z+2=0\). Montrer que le point L\((4\pv0\pv3)\) est le
+projeté orthogonal du point M\((5\pv3\pv1)\) sur le plan \(\Pc\).
+<p class="navigation-correction"><a href="#correction-92">Voir la correction</a></p></article><article class="exercice" id="exercice-93"><h3><span class="numero">Exercice 93</span> Synthèse : volume d&#x27;un tétraèdre</h3><span id="au:35"></span>
+On considère les points A\((2\pv-1\pv0)\), B\((3\pv-1\pv2)\), C\((0\pv4\pv1)\) et S\((0\pv1\pv4)\).
+
+  <ol><li> Montrer que le triangle ABC est rectangle en A.
+  </li><li>
+    <ol><li> Montrer que le vecteur \(\vec n\,(2\pv1\pv-1)\) est normal au plan (ABC).
+    </li><li> En déduire une équation cartésienne du plan (ABC).
+    </li><li> Montrer que les points A, B, C et S ne sont pas coplanaires.
+  </li></ol>
+  </li><li> Soit \(d\) la droite orthogonale au plan (ABC) passant par S. Elle coupe le plan (ABC) en H.
+
+    <ol><li> Déterminer une représentation paramétrique de la droite \(d\).
+    </li><li> Montrer que le point H a pour coordonnées \((2\pv2\pv3)\).
+  </li></ol>
+  </li><li> On rappelle que le volume d&#x27;un tétraèdre est \(V=\dfrac13\times\mathcal{B}\times h\), où \(\mathcal{B}\)
+  est l&#x27;aire d&#x27;une base et \(h\) la hauteur correspondante. Calculer le volume du tétraèdre SABC.
+  </li><li>
+    <ol><li> Calculer la longueur SA.
+    </li><li> On admet que \(\text{SB}=\sqrt{17}\). En déduire une mesure de l&#x27;angle \(\angl{ASB}\) au dixième de degré près.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-93">Voir la correction</a></p></article><article class="exercice" id="exercice-94"><h3><span class="numero">Exercice 94</span> Synthèse : dans le cube</h3><span id="au:36"></span>
+On considère un cube ABCDEFGH d&#x27;arête 1 et le repère orthonormé
+\(\left(\text{A}\pv\vecteur{AB},\vecteur{AD},\vecteur{AE}\right)\). On note I le symétrique de A par rapport
+à C, et J le milieu du segment [BF].
+
+  <ol><li> Donner, sans les justifier, les coordonnées des points I et J.
+  </li><li> Montrer que le vecteur \(\vec n\,(1\pv-2\pv-6)\) est normal au plan (IJD), puis en déduire une
+  équation cartésienne de ce plan.
+  </li><li> Donner une représentation paramétrique de la droite (BH).
+  </li><li> Déterminer les coordonnées du point K, intersection du plan (IJD) et de la droite (BH).
+  </li><li> Calculer \(\vecteur{KB}\cdot\vecteur{KD}\) ainsi que les longueurs KB et KD.
+  </li><li> En déduire une mesure de l&#x27;angle \(\angl{BKD}\) arrondie au degré près.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-94">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-95"><h3><span class="numero">Exercice 95</span> Tétraèdre trirectangle  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Dans l&#x27;espace, on considère un tétraèdre OABC dont les trois arêtes issues de O sont deux à deux
+orthogonales. Le point O se projette orthogonalement en H sur le plan (ABC). On note
+<div class="formule">\[\text{OA}=a,\quad \text{OB}=b,\quad \text{OC}=c.\]</div>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-010.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+On désigne par \(S\) l&#x27;aire du triangle ABC.
+
+  <ol><li> Montrer que H est l&#x27;orthocentre du triangle ABC.
+  </li><li> La droite (CH) coupe (AB) en K. Montrer que les droites (OK) et (AB) sont perpendiculaires.
+  </li><li> Calculer OK en fonction de \(a\) et \(b\).
+  </li><li> Calculer CK\(^2\). En déduire la formule
+  <div class="formule">\[S^2=\frac14\left(a^2b^2+a^2c^2+b^2c^2\right).\]</div>
+  </li><li> Démontrer la formule
+  <div class="formule">\[\frac{1}{\text{OH}^2}=\frac1{a^2}+\frac1{b^2}+\frac1{c^2}.\]</div>
+  On pourra considérer le volume du tétraèdre OABC.
+  </li><li> Redémontrer la formule précédente en utilisant les cosinus directeurs de \(\vecteur{OH}\) :
+  dans le repère orthonormé \(\left(\text{O}\pv\frac1a\vecteur{OA},\frac1b\vecteur{OB},\frac1c\vecteur{OC}\right)\),
+  le vecteur unitaire \(\vec u=\frac{1}{\text{OH}}\vecteur{OH}\) a pour coordonnées
+  \(\left(\cos\alpha\pv\cos\beta\pv\cos\gamma\right)\), où \(\alpha=\angl{AOH}\), \(\beta=\angl{BOH}\) et \(\gamma=\angl{COH}\).
+  Montrer que \(\cos\alpha=\dfrac{\text{OH}}a\) et conclure.
+</li></ol>
+</article><article class="exercice" id="exercice-96"><h3><span class="numero">Exercice 96</span> Une perpendiculaire  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+L&#x27;espace est muni d&#x27;un repère orthonormé. On considère le cube dont les sommets sont les huit points
+A\((0\pv0\pv0)\), B\((1\pv0\pv0)\), C\((1\pv1\pv0)\), D\((0\pv1\pv0)\), E\((0\pv0\pv1)\), F\((1\pv0\pv1)\),
+G\((1\pv1\pv1)\) et H\((0\pv1\pv1)\).<br><br>Soit de plus les points I et J milieux respectifs des arêtes [HG] et [FB]. La droite (EG) coupe (FI)
+en K et la droite (FC) coupe (GJ) en L. On se propose de montrer que la droite (KL) est la
+perpendiculaire commune aux droites (EG) et (FC).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-011.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Reconnaître les points K et L. En déduire leurs coordonnées.<br><br>  <em>Piste : penser aux barycentres (notion introduite au chapitre 3, exercice 47 de la fiche) ;
+  le centre de gravité d&#x27;un triangle est le barycentre de ses trois sommets.</em>
+  </li><li> Calculer les produits scalaires \(\vecteur{KL}\cdot\vecteur{EG}\) et \(\vecteur{KL}\cdot\vecteur{FC}\), et conclure.
+</li></ol>
+</article><article class="exercice" id="exercice-97"><h3><span class="numero">Exercice 97</span> Distance à un plan  <span class="fusees" aria-label="Approfondissement">🚀</span></h3><span id="ex:distance-plan"></span>
+Dans un repère orthonormé, on considère le plan \(\Pc\) d&#x27;équation \(ax+by+cz+d=0\) (avec \(a\), \(b\), \(c\)
+non tous nuls), le vecteur \(\vec n\,(a\pv b\pv c)\), un point M\(_0(x_0\pv y_0\pv z_0)\) et son projeté
+orthogonal H\((x_H\pv y_H\pv z_H)\) sur \(\Pc\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-012.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Justifier qu&#x27;il existe un réel \(k\) tel que \(\vecteur{HM_0}=k\,\vec n\).
+  </li><li>
+    <ol><li> Exprimer \(\vec n\cdot\vecteur{HM_0}\) en fonction de \(k\), \(a\), \(b\) et \(c\).
+    </li><li> Exprimer \(\vec n\cdot\vecteur{HM_0}\) à l&#x27;aide des coordonnées de M\(_0\) et de H, puis montrer que
+    \(\vec n\cdot\vecteur{HM_0}=ax_0+by_0+cz_0+d\).
+    </li><li> En déduire la valeur de \(k\).
+  </li></ol>
+  </li><li> En déduire que la distance du point M\(_0\) au plan \(\Pc\) est
+  <div class="formule">\[\text{M}_0\text{H}=\frac{\left|ax_0+by_0+cz_0+d\right|}{\sqrt{a^2+b^2+c^2}}.\]</div>
+  </li><li> Pour tout point A de \(\Pc\) distinct de H, comparer M\(_0\)A et M\(_0\)H.
+  </li><li> <em>Applications.</em>
+
+    <ol><li> Calculer la distance du point A\((1\pv2\pv3)\) au plan d&#x27;équation \(2x-y+2z+4=0\).
+    </li><li> Retrouver la distance AH de l&#x27;exercice <a href="#ex:projete-plan">51</a> sans calculer les coordonnées de H.
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-98"><h3><span class="numero">Exercice 98</span> Projection d&#x27;un angle droit  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit ABC un triangle rectangle en B et A\(&#x27;\), B\(&#x27;\), C\(&#x27;\) les projetés orthogonaux respectifs des points
+A, B et C sur un plan \(\Pc\) de vecteur normal unitaire \(\vec n\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-013.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Justifier que les vecteurs \(\vecteur{B&#x27;A&#x27;}-\vecteur{BA}\) et \(\vecteur{B&#x27;C&#x27;}-\vecteur{BC}\) sont colinéaires au vecteur \(\vec n\).
+  </li><li> En déduire les deux égalités suivantes :
+  <div class="formule">\[\vecteur{B&#x27;A&#x27;}=\vecteur{BA}-\left(\vecteur{BA}\cdot\vec n\right)\vec n,\]</div>
+  <div class="formule">\[\vecteur{B&#x27;C&#x27;}=\vecteur{BC}-\left(\vecteur{BC}\cdot\vec n\right)\vec n.\]</div>
+  </li><li> Prouver que le triangle A\(&#x27;\)B\(&#x27;\)C\(&#x27;\) est rectangle en B\(&#x27;\) si et seulement si la droite (BA)
+  ou la droite (BC) est parallèle au plan \(\Pc\).
+</li></ol>
+</article><article class="exercice" id="exercice-99"><h3><span class="numero">Exercice 99</span> Fonction de Leibniz  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soit A et B deux points distincts de l&#x27;espace et \(\alpha\), \(\beta\) deux réels.
+La <em>fonction scalaire de Leibniz</em> associée aux deux points pondérés \((\text{A},\alpha)\) et \((\text{B},\beta)\)
+est la fonction \(g\) qui, à tout point M de l&#x27;espace, associe le réel
+<div class="formule">\[g(\text{M})=\alpha\,\text{MA}^2+\beta\,\text{MB}^2.\]</div>
+
+  <ol><li> On suppose que \(\alpha+\beta\neq0\).
+  On désigne par G le barycentre des points pondérés \((\text{A},\alpha)\) et \((\text{B},\beta)\)
+  (voir l&#x27;exercice 47 de la fiche du chapitre 3).
+
+    <ol><li> Montrer que, pour tout point M de l&#x27;espace,
+    <div class="formule">\[g(\text{M})=(\alpha+\beta)\,\text{MG}^2+g(\text{G}).\]</div>
+    </li><li> En déduire que la fonction \(g\) atteint un extremum que l&#x27;on précisera.
+  </li></ol>
+  </li><li> On suppose que \(\alpha+\beta=0\).
+
+    <ol><li> Si \(\alpha=0\), que peut-on dire de la fonction \(g\) ?
+    </li><li> Si \(\alpha\neq0\), on note I le milieu du segment [AB].
+    Justifier que, pour tout point M de l&#x27;espace,
+    <div class="formule">\[g(\text{M})=2\alpha\,\vecteur{IM}\cdot\vecteur{AB}.\]</div>
+    En déduire l&#x27;ensemble des antécédents de 0 par la fonction \(g\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-100"><h3><span class="numero">Exercice 100</span> Sphère  <span class="fusees" aria-label="Approfondissement">🚀🚀🚀</span></h3>
+<strong>Rappels.</strong> La sphère de centre E et de rayon \(R\) est l&#x27;ensemble des points M de l&#x27;espace tels que EM \(=R\).
+Un plan est tangent à cette sphère s&#x27;il n&#x27;a qu&#x27;un seul point commun avec elle ; on admet que c&#x27;est le cas
+si et seulement si la distance de E au plan est égale à \(R\) (voir l&#x27;exercice <a href="#ex:distance-plan">97</a>).
+Un plan passant par E coupe la sphère suivant un grand cercle.<br><br>Soit les points suivants, donnés par leurs coordonnées dans un repère orthonormé de l&#x27;espace :
+<div class="formule">\[\text{A}(-2\pv0\pv1),\ \text{B}(1\pv2\pv-1),\ \text{C}(-2\pv2\pv2),\]</div>
+<div class="formule">\[\text{D}(-2\pv-1\pv0),\ \text{E}(1\pv-3\pv1).\]</div>
+On considère la droite \(d\) issue de D et de vecteur directeur \(\vec u\,(0\pv3\pv1)\), et la sphère
+\(\mathscr{S}\) de centre E et de rayon 3.
+
+  <ol><li> Calculer la valeur exacte du cosinus de l&#x27;angle \(\angl{BAC}\). En déduire qu&#x27;il vaut environ
+  \(77^\circ\) et que les points A, B et C ne sont pas alignés.
+  </li><li> Vérifier qu&#x27;une équation cartésienne du plan (ABC) est \(2x-y+2z+2=0\).
+  </li><li> Déterminer une représentation paramétrique de \(d\) et une équation cartésienne de \(\mathscr{S}\).
+  </li><li> Montrer que \(d\) et \(\mathscr{S}\) sont disjointes.
+  </li><li> Montrer que \(d\) et (ABC) sont sécants en un point dont on calculera les coordonnées.
+  </li><li> Montrer que (ABC) et \(\mathscr{S}\) sont tangents. Déterminer les coordonnées de leur point d&#x27;intersection.
+  </li><li> Déterminer une équation cartésienne du plan \(\mathscr{Q}\) qui est orthogonal à \(d\) et qui coupe
+  \(\mathscr{S}\) suivant un grand cercle.
+  </li><li> Déterminer des équations cartésiennes des deux plans qui sont orthogonaux à \(d\) et tangents à \(\mathscr{S}\).
+  </li><li> Déterminer des équations cartésiennes des deux plans qui contiennent \(d\) et sont tangents à \(\mathscr{S}\).
+  On trouve \(x=-2\) pour l&#x27;un, et \(13x-6y+18z+20=0\) pour l&#x27;autre, mais on ne se contentera pas de
+  vérifier que ces équations conviennent : on donnera une méthode de calcul et on la poursuivra jusqu&#x27;à la résolution.
+</li></ol>
+<em>D&#x27;après bac S, Nouvelle-Calédonie, 2011.</em>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-59"><h3>Exercice 59</h3> \(\cos\angl{BAC}=\dfrac{14}{7\times4}=\dfrac12\), donc \(\angl{BAC}=\dfrac\pi3\) (\(60^\circ\)).<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article><article class="reponse" id="correction-60"><h3>Exercice 60</h3> <strong>a.</strong> \(0\) (angle droit).  <strong>b.</strong> \(\vecteur{FG}=\vecteur{AD}\) : \(1\). 
+<strong>c.</strong> Le projeté de D sur (EH) est H : \(\vecteur{EH}\cdot\vecteur{EH}=1\). 
+<strong>d.</strong> \(\vecteur{FB}=-\vecteur{DH}\) : \(-1\). 
+<strong>e.</strong> Le projeté de E sur (CG) est G : \(1\). 
+<strong>f.</strong> EGD est équilatéral de côté \(\sqrt2\) : \(\sqrt2\times\sqrt2\times\cos60^\circ=1\).<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article><article class="reponse" id="correction-61"><h3>Exercice 61</h3> <strong>1.</strong> \(6\norme{\vec u}^2-4\,\vec u\cdot\vec v+8\,\vec u\cdot\vec w=96-12-8=76\). 
+<strong>2.</strong> \(12\,\vec v\cdot\vec w+3\,\vec u\cdot\vec v-8\,\vec u\cdot\vec w-2\norme{\vec u}^2=60+9+8-32=45\).<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article><article class="reponse" id="correction-62"><h3>Exercice 62</h3> \(\vec u\cdot(4\vec v-3\vec w)=4\times3-3\times4=0\).<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article><article class="reponse" id="correction-63"><h3>Exercice 63</h3> <strong>1.</strong> Non : on aurait \(\cos\angl{BAC}=\dfrac{20}{3\times6}=\dfrac{10}9&gt;1\). 
+<strong>2.</strong> Oui : \(\text{BC}^2=\norme{\vecteur{AC}-\vecteur{AB}}^2=\text{AB}^2+\text{AC}^2-2\,\vecteur{AB}\cdot\vecteur{AC}\)
+donne \(\text{AC}^2=67\) ; alors \(\cos\angl{BAC}=\dfrac{20}{3\sqrt{67}}\approx0{,}81\) convient.<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article><article class="reponse" id="correction-64"><h3>Exercice 64</h3> \(\norme{\vec u\pm\vec v}^2=\norme{\vec u}^2\pm2\,\vec u\cdot\vec v+\norme{\vec v}^2=9+0+49\) :
+les deux valent \(\sqrt{58}\).<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article><article class="reponse" id="correction-65"><h3>Exercice 65</h3> <strong>1.</strong> \(\vec u\cdot\vec v=\dfrac12\left(4+9-16\right)=-\dfrac32\). 
+<strong>2.</strong> \(\dfrac12\left(9-25-4\right)=-10\). 
+<strong>3.</strong> \(\dfrac14\left(144-49\right)=\dfrac{95}4\).<p class="navigation-correction"><a href="#exercice-65">Retour à l’exercice</a></p></article><article class="reponse" id="correction-66"><h3>Exercice 66</h3> \(\vec u\cdot\vec v=\dfrac12\left(9+16-25\right)=0\).<p class="navigation-correction"><a href="#exercice-66">Retour à l’exercice</a></p></article><article class="reponse" id="correction-67"><h3>Exercice 67</h3> Avec \(\vecteur{BA}-\vecteur{BC}=\vecteur{CA}\) :
+\(\vecteur{BA}\cdot\vecteur{BC}=\dfrac12\left(\text{BA}^2+\text{BC}^2-\text{AC}^2\right)=-\text{BA}\times\text{BC}\)
+en remplaçant AC par \(\text{AB}+\text{BC}\). Donc \(\cos\angl{ABC}=-1\) : \(\angl{ABC}=180^\circ\), B est sur le segment [AC].<p class="navigation-correction"><a href="#exercice-67">Retour à l’exercice</a></p></article><article class="reponse" id="correction-68"><h3>Exercice 68</h3> \(\vec u\cdot\vec v=3+15-18=0\).<p class="navigation-correction"><a href="#exercice-68">Retour à l’exercice</a></p></article><article class="reponse" id="correction-69"><h3>Exercice 69</h3> <strong>1.</strong> \(\vecteur{AB}\,(1\pv-4\pv1)\), \(\vecteur{AC}\,(6\pv-3\pv x-1)\). 
+<strong>2.</strong> \(\vecteur{AB}\cdot\vecteur{AC}=x+17=0\) : \(x=-17\).<p class="navigation-correction"><a href="#exercice-69">Retour à l’exercice</a></p></article><article class="reponse" id="correction-70"><h3>Exercice 70</h3> \(\vecteur{AB}\,(2\pv-2\pv2x-2)\), \(\vecteur{AC}\,(0\pv6\pv x-2)\) :
+\(2x^2-6x-8=0\), soit \(x=-1\) ou \(x=4\).<p class="navigation-correction"><a href="#exercice-70">Retour à l’exercice</a></p></article><article class="reponse" id="correction-71"><h3>Exercice 71</h3> <strong>1.</strong> \(\vecteur{AB}\,(2\pv0\pv4)\) et \(\vecteur{AC}\,(0\pv-1\pv1)\) ne sont pas colinéaires. 
+<strong>2.</strong> \(\vecteur{AB}\cdot\vecteur{AC}=4\), \(\text{AB}=\sqrt{20}\), \(\text{AC}=\sqrt2\). 
+<strong>3.</strong> \(\cos\angl{BAC}=\dfrac{4}{\sqrt{40}}\), \(\angl{BAC}\approx51^\circ\).<p class="navigation-correction"><a href="#exercice-71">Retour à l’exercice</a></p></article><article class="reponse" id="correction-72"><h3>Exercice 72</h3> <strong>1.</strong> I\(\left(\frac12\pv\frac12\pv0\right)\), J\(\left(1\pv\frac12\pv\frac12\right)\),
+K\(\left(\frac12\pv0\pv\frac12\right)\). 
+<strong>2.</strong> \(\vecteur{IJ}\cdot\vecteur{IK}=\frac14\), \(\text{IJ}=\text{IK}=\frac{\sqrt2}2\), donc
+\(\cos\angl{JIK}=\frac12\) et \(\angl{JIK}=60^\circ\). 
+<strong>3.</strong> Isocèle en I avec un angle de \(60^\circ\) : équilatéral.<p class="navigation-correction"><a href="#exercice-72">Retour à l’exercice</a></p></article><article class="reponse" id="correction-73"><h3>Exercice 73</h3> \(\vecteur{AB}\,(1\pv-3\pv2)\cdot\vecteur{AC}\,(1\pv1\pv1)=0\) : orthogonales, et sécantes en A.<p class="navigation-correction"><a href="#exercice-73">Retour à l’exercice</a></p></article><article class="reponse" id="correction-74"><h3>Exercice 74</h3> <strong>1.</strong> Orthonormé. 
+<strong>2.</strong> F\((1\pv0\pv1)\), D\((0\pv1\pv0)\), B\((1\pv0\pv0)\), H\((0\pv1\pv1)\) ;
+\(\vecteur{DF}\,(1\pv-1\pv1)\), \(\vecteur{BH}\,(-1\pv1\pv1)\). 
+<strong>3.</strong> \(\vecteur{DF}\cdot\vecteur{BH}=-1\neq0\) : non.<p class="navigation-correction"><a href="#exercice-74">Retour à l’exercice</a></p></article><article class="reponse" id="correction-75"><h3>Exercice 75</h3> \(\vecteur{AB}\,(1\pv1\pv-2)\) et \(\vec u\,(3\pv1\pv2)\) dirige \(\Delta\) : \(3+1-4=0\), oui.<p class="navigation-correction"><a href="#exercice-75">Retour à l’exercice</a></p></article><article class="reponse" id="correction-76"><h3>Exercice 76</h3> \(\vecteur{AB}=\vecteur{CD}\,(2\pv2\pv0)\) : ABDC est un parallélogramme ;
+\(\vecteur{BD}\,(3\pv-3\pv5)\) et \(\vecteur{AB}\cdot\vecteur{BD}=0\) : il a un angle droit en B.<p class="navigation-correction"><a href="#exercice-76">Retour à l’exercice</a></p></article><article class="reponse" id="correction-77"><h3>Exercice 77</h3> <strong>1.</strong> \(\vec{u_1}\,(1\pv-1\pv1)\), \(\vec{u_2}\,(2\pv1\pv0)\). 
+<strong>2.</strong> \(1+2-3=0\) et \(2-2+0=0\). 
+<strong>3.</strong> \(t&#x27;=4\). 
+<strong>4.</strong> \(\Delta\) et \(d_2\) sont orthogonales et sécantes en B ; \(\Delta\) et \(d_1\) sont orthogonales et
+sécantes en \((4\pv1\pv2)\) (\(t=2\) sur \(d_1\), paramètre \(1\) sur \(\Delta\)).<p class="navigation-correction"><a href="#exercice-77">Retour à l’exercice</a></p></article><article class="reponse" id="correction-78"><h3>Exercice 78</h3> \(\vec u\cdot\vec{v_1}=2-4+2=0\) et \(\vec u\cdot\vec{v_2}=6-2-4=0\), avec \(\vec{v_1}\), \(\vec{v_2}\) non colinéaires.<p class="navigation-correction"><a href="#exercice-78">Retour à l’exercice</a></p></article><article class="reponse" id="correction-79"><h3>Exercice 79</h3> \(\vecteur{AB}\,(-2\pv5\pv-6)\), \(\vecteur{AC}\,(-5\pv2\pv6)\) non colinéaires, et
+\(\vec n\cdot\vecteur{AB}=\vec n\cdot\vecteur{AC}=0\).<p class="navigation-correction"><a href="#exercice-79">Retour à l’exercice</a></p></article><article class="reponse" id="correction-80"><h3>Exercice 80</h3> <strong>1.</strong> \(\text{AM}^2=(3t-2)^2+(t-5)^2+t^2\). 
+<strong>2.a.</strong> \(\Delta=-792&lt;0\) : \(11x^2-22x+29&gt;0\) ; \(f&#x27;(x)=\dfrac{11x-11}{\sqrt{11x^2-22x+29}}\). 
+<strong>b.</strong> \(f&#x27;\) est du signe de \(11x-11\) : minimum en \(x_0=1\), égal à \(\sqrt{18}=3\sqrt2\). 
+<strong>3.</strong> AM est minimale pour \(t=1\) : projeté \((4\pv1\pv0)\).<p class="navigation-correction"><a href="#exercice-80">Retour à l’exercice</a></p></article><article class="reponse" id="correction-81"><h3>Exercice 81</h3> <strong>1.</strong> A, B et C (D donne \(11\neq0\)). 
+<strong>2.</strong> A, B, C ne sont pas alignés, donc \((\text{ABC})=\Pc\), et D \(\notin\Pc\) : non coplanaires.<p class="navigation-correction"><a href="#exercice-81">Retour à l’exercice</a></p></article><article class="reponse" id="correction-82"><h3>Exercice 82</h3> Pour tout \(t\) : \(2(2-2t)-5(1+t)+3(1+3t)-2=0\).<p class="navigation-correction"><a href="#exercice-82">Retour à l’exercice</a></p></article><article class="reponse" id="correction-83"><h3>Exercice 83</h3> \(2x-3y+z+12=0\).<p class="navigation-correction"><a href="#exercice-83">Retour à l’exercice</a></p></article><article class="reponse" id="correction-84"><h3>Exercice 84</h3> <strong>1.</strong> \(\vecteur{AB}\,(2\pv0\pv4)\), \(\vecteur{AC}\,(0\pv-1\pv1)\), produits scalaires nuls. 
+<strong>2.</strong> \(2x-y-z+4=0\).  <strong>3.</strong> Non (\(11\neq0\)).  <strong>4.</strong> \(2x-y-z-7=0\).<p class="navigation-correction"><a href="#exercice-84">Retour à l’exercice</a></p></article><article class="reponse" id="correction-85"><h3>Exercice 85</h3> \(\vec{n_2}\,(4\pv6\pv-10)=2\,\vec{n_1}\) : parallèles. Un point de \(\Pc_1\) vérifie
+\(4x+6y-10z=-2\), donc \(4x+6y-10z+3=1\neq0\) : aucun point commun.<p class="navigation-correction"><a href="#exercice-85">Retour à l’exercice</a></p></article><article class="reponse" id="correction-86"><h3>Exercice 86</h3> \(\vec n\,(2\pv-1\pv-1)\) normal à \(\Pc\) est orthogonal à \(\vecteur{AB}\,(-1\pv1\pv-3)\)
+et à \(\vecteur{AC}\,(4\pv7\pv1)\), donc normal à (ABC) (et A \(\notin\Pc\) : strictement parallèles).<p class="navigation-correction"><a href="#exercice-86">Retour à l’exercice</a></p></article><article class="reponse" id="correction-87"><h3>Exercice 87</h3> \(2(1+t)-3(1+2t)-2(5-3t)+1=0\) donne \(t=5\) : point \((6\pv11\pv-10)\).<p class="navigation-correction"><a href="#exercice-87">Retour à l’exercice</a></p></article><article class="reponse" id="correction-88"><h3>Exercice 88</h3> <strong>1.</strong> \((2\pv1\pv-1)\) et \((3\pv2\pv-1)\) non colinéaires : non parallèles. 
+<strong>3.</strong> \(\Pc_1\cap\Pc_2=(\text{AB})\) : \(\repar{1+t}{1-t}{6+t}\)<p class="navigation-correction"><a href="#exercice-88">Retour à l’exercice</a></p></article><article class="reponse" id="correction-89"><h3>Exercice 89</h3> <strong>1.</strong> \(\vecteur{AH}\,(-3\pv3\pv-2)\) : \(\vecteur{AH}\cdot\vec{v_1}=\vecteur{AH}\cdot\vec{v_2}=0\). 
+<strong>2.</strong> \(-3x+3y-2z-4=0\). 
+<strong>3.</strong> H est le projeté orthogonal de A sur \(\Pc\).<p class="navigation-correction"><a href="#exercice-89">Retour à l’exercice</a></p></article><article class="reponse" id="correction-90"><h3>Exercice 90</h3> <strong>1.</strong> Non (\(90\neq0\)).  <strong>2.</strong> \(\vec n\,(2\pv4\pv-5)\). 
+<strong>3.</strong> \(\repar{6+2t}{8+4t}{-9-5t}\) 
+<strong>4.</strong> \(45t+90=0\), \(t=-2\) : \((2\pv0\pv1)\).<p class="navigation-correction"><a href="#exercice-90">Retour à l’exercice</a></p></article><article class="reponse" id="correction-91"><h3>Exercice 91</h3> <strong>1.</strong> \(\vecteur{AG}\,(1\pv1\pv1)\) orthogonal à \(\vecteur{BD}\,(-1\pv1\pv0)\) et
+\(\vecteur{BE}\,(-1\pv0\pv1)\). 
+<strong>2.</strong> Plan passant par B\((1\pv0\pv0)\) de vecteur normal \(\vecteur{AG}\). 
+<strong>3.</strong> \(x=y=z=t\). 
+<strong>4.</strong> (AG) passe par G et est orthogonale à (BDE) : \(3t-1=0\), K\(\left(\frac13\pv\frac13\pv\frac13\right)\).<p class="navigation-correction"><a href="#exercice-91">Retour à l’exercice</a></p></article><article class="reponse" id="correction-92"><h3>Exercice 92</h3> L \(\in\Pc\) (\(4-6+2=0\)) et \(\vecteur{LM}\,(1\pv3\pv-2)\) est normal à \(\Pc\).<p class="navigation-correction"><a href="#exercice-92">Retour à l’exercice</a></p></article><article class="reponse" id="correction-93"><h3>Exercice 93</h3> <strong>1.</strong> \(\vecteur{AB}\,(1\pv0\pv2)\cdot\vecteur{AC}\,(-2\pv5\pv1)=0\). 
+<strong>2.b.</strong> \(2x+y-z-3=0\).  <strong>c.</strong> S donne \(-6\neq0\). 
+<strong>3.a.</strong> \(\repar{2t}{1+t}{4-t}\) 
+<strong>b.</strong> \(t=1\). 
+<strong>4.</strong> Aire de ABC \(=\dfrac{\sqrt5\times\sqrt{30}}2=\dfrac{5\sqrt6}2\), \(\text{SH}=\sqrt6\), \(V=5\). 
+<strong>5.a.</strong> \(\text{SA}=2\sqrt6\). 
+<strong>b.</strong> \(\vecteur{SA}\cdot\vecteur{SB}=18\), \(\cos\angl{ASB}=\dfrac{18}{2\sqrt6\times\sqrt{17}}\),
+\(\angl{ASB}\approx27{,}0^\circ\).<p class="navigation-correction"><a href="#exercice-93">Retour à l’exercice</a></p></article><article class="reponse" id="correction-94"><h3>Exercice 94</h3> <strong>1.</strong> I\((2\pv2\pv0)\), J\(\left(1\pv0\pv\frac12\right)\). 
+<strong>2.</strong> \(\vec n\) est orthogonal à \(\vecteur{JI}\,\left(1\pv2\pv-\frac12\right)\) et
+\(\vecteur{JD}\,\left(-1\pv1\pv-\frac12\right)\) ; \(x-2y-6z+2=0\). 
+<strong>3.</strong> \(\repar{1-t}{t}{t}\) 
+<strong>4.</strong> \(t=\frac13\) : K\(\left(\frac23\pv\frac13\pv\frac13\right)\). 
+<strong>5.</strong> \(\vecteur{KB}\cdot\vecteur{KD}=-\frac13\), \(\text{KB}=\frac{\sqrt3}3\), \(\text{KD}=1\). 
+<strong>6.</strong> \(\cos\angl{BKD}=-\frac1{\sqrt3}\), \(\angl{BKD}\approx125^\circ\).
+<p class="navigation-correction"><a href="#exercice-94">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="fr" data-page="cours">
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Géométrie dans l’espace (vecteurs, droites et plans) · Cours</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="chapitre.css">
 <script src="../../commun/theme.js"></script>
 <script>window.MathJax = {tex: {macros: {"Intff": ["[#1\\,;\\,#2]", 2], "Intfo": ["[#1\\,;\\,#2[", 2], "Intof": ["]#1\\,;\\,#2]", 2], "Intoo": ["]#1\\,;\\,#2[", 2], "R": "\\mathbb{R}", "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Pb": "\\mathbb{P}", "pv": "\\,;\\,", "N": "\\mathbb{N}", "Z": "\\mathbb{Z}", "e": "\\mathrm{e}", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "ijk": "(\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "oijk": "(O\\,;\\,\\vec{\\imath}\\,;\\,\\vec{\\jmath}\\,;\\,\\vec{k})", "coordp": ["\\,(#1\\,;\\,#2\\,;\\,#3)", 3], "Pc": "\\mathscr{P}", "repar": ["\\left\\{\\begin{aligned}x&=#1\\\\y&=#2\\\\z&=#3\\end{aligned}\\right.", 3], "limn": "\\lim\\limits_{n\\to+\\infty}", "suiten": ["(#1_n)", 1], "FI": "\\text{F.\\,I.}", "np": ["#1", 1], "intff": ["[#1\\,;\\,#2]", 2], "intfo": ["[#1\\,;\\,#2[", 2], "intof": ["]#1\\,;\\,#2]", 2], "intoo": ["]#1\\,;\\,#2[", 2]}}, svg: {fontCache: 'global'}};</script>
-<script defer src="../../commun/mathjax/tex-svg.js"></script></head>
+<script defer src="../../commun/mathjax/tex-svg.js"></script><link rel="stylesheet" href="../../commun/niveaux.css">
+</head>
 <body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 3 · <strong>Cours</strong></p><h1>Géométrie dans l’espace (vecteurs, droites et plans)</h1></div><img src="figures-cours/figure-00.svg" alt="Illustration du chapitre"></div>
 <nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices <svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_geometrie_espace.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav>
@@ -100,7 +101,6 @@ de calcul sont les mêmes.</p>
 </ol>
 </section>
 <figure><img src="figures-cours/figure-01.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 1.</strong> Dans le pavé droit \(ABCDEFGH\), \(\vecteur{AB}=\vecteur{DC}=\vecteur{EF}=\vecteur{HG}\) :
 \(ABCD\), \(ABFE\) et \(DCGH\) sont des parallélogrammes.</p></p>
 <h3 class="sous-partie">Somme de deux vecteurs</h3>
@@ -285,7 +285,6 @@ d&#x27;après la proposition <a href="#prop:alignement">7</a>, si et seulement 
 sont colinéaires. Comme \(\vec{u}\neq\vec{0}\), cela revient à l&#x27;existence d&#x27;un réel \(t\) tel que \(\vecteur{AM}=t\,\vec{u}\).</p>
 </section>
 <figure><img src="figures-cours/figure-03.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 2.</strong> La droite passant par \(A\) de vecteur directeur \(\vec{u}\) : ici \(t=\frac{8}{3}\).</p></p>
 <h3 class="sous-partie">Caractérisation vectorielle d&#x27;un plan</h3>
 <section class="encadre definition"><h3>Définition 14 <span>(direction d&#x27;un plan)</span></h3>
@@ -331,7 +330,6 @@ tel que \(\vecteur{AM}=\vec{w}\) est dans \(\Pc\) d&#x27;après (2), donc \(\vec
 de \(\Pc\). Le point (1) est démontré.</p>
 </section>
 <figure><img src="figures-cours/figure-04.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 3.</strong> Le point \(M\) du plan \(\Pc\) vérifie \(\vecteur{AM}=x\vec{u}+y\vec{v}\) (ici \(x=3\) et \(y=2\)).</p></p>
 <h3 class="sous-partie">Vecteurs coplanaires</h3>
 <section class="encadre definition"><h3>Définition 16 <span>(vecteurs coplanaires)</span></h3>
@@ -477,7 +475,6 @@ Si elles étaient parallèles, soit \(A\in d\) et \(B\in d&#x27;\) avec \(B\noti
 Dans les deux cas, \(d\) et \(d&#x27;\) seraient coplanaires.</p>
 </section>
 <figure><img src="figures-cours/figure-06.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 4.</strong> Les quatre positions relatives de deux droites. À droite, \(d=(AB)\) et \(d&#x27;=(CG)\) dans un cube :
 elles ne sont ni sécantes, ni parallèles.</p></p>
 <section class="encadre attention"><h3>Attention</h3>
@@ -533,7 +530,6 @@ parallèle en a exactement un : cela démontre les deux équivalences, puisque d
 théorème <a href="#th:coplanaires">18</a>, «  non coplanaires  » signifie «  linéairement indépendants  ».</p>
 </section>
 <figure><img src="figures-cours/figure-07.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 5.</strong> À gauche, \(\vec{u}\), \(\vec{v}\), \(\vec{w}\) sont coplanaires ; à droite, ils sont linéairement indépendants.</p></p>
 <h3 class="sous-partie">Deux plans</h3>
 <section class="encadre definition"><h3>Définition 24 <span>(plans parallèles)</span></h3>
@@ -571,7 +567,6 @@ en un point \(I\) (théorème <a href="#th:droite_plan">23</a>). Les plans \(\P
 la même direction) et ont le point \(I\) en commun : d&#x27;après la règle d&#x27;incidence (5), leur intersection est une droite.</p>
 </section>
 <figure><img src="figures-cours/figure-08.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 6.</strong> Deux plans parallèles ont une base commune ; deux plans non parallèles se coupent selon une droite.</p></p>
 <section class="encadre proposition" id="prop:parallele_plan"><h3>Proposition 27 <span>(plan parallèle à un plan)</span></h3>
 <p>Par tout point \(A\) de l&#x27;espace, il passe un unique plan parallèle à un plan \(\Pc\) donné.</p>
@@ -634,7 +629,6 @@ passant par \(M\) de vecteur directeur \(\vec{k}\) n&#x27;est pas parallèle à 
 \(x=x&#x27;\), \(y=y&#x27;\) et \(z=z&#x27;\).</p>
 </section>
 <figure><img src="figures-cours/figure-09.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 7.</strong> \(\vecteur{ON}=x\vec{\imath}+y\vec{\jmath}\) et \(\vecteur{NM}=z\vec{k}\), donc \(\vec{u}=x\vec{\imath}+y\vec{\jmath}+z\vec{k}\).</p></p>
 <section class="encadre proposition" id="prop:calculs_coord"><h3>Proposition 30 <span>(calculs sur les coordonnées)</span></h3>
 <p>Soient \(\vec{u}\coordp{x}{y}{z}\) et \(\vec{v}\coordp{x&#x27;}{y&#x27;}{z&#x27;}\) deux vecteurs dans une base de l&#x27;espace
@@ -759,7 +753,6 @@ passant par \(A(x_0\pv y_0\pv z_0)\) et de vecteur directeur \(\vec{u}\coordp{a}
 Le réel \(t\) est le <strong>paramètre</strong> du point \(M\) de coordonnées \((x\pv y\pv z)\).</p>
 </section>
 <figure><img src="figures-cours/figure-11.svg" alt="Figure du document source"></figure>
-<p>[4pt]</p>
 <p><p class="legende"><strong>Figure 8.</strong> À chaque réel \(t\) correspond un unique point \(M\) de \(d\), et inversement.</p></p>
 <section class="encadre attention"><h3>Attention</h3>
 <p>une droite a une infinité de représentations

@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Primitives et équations différentielles · Cours</title>
+<title>Primitives et équations différentielles</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,31 +11,437 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
+.partie h2 > span:first-child { flex-shrink: 0; }
+.partie h2 > b { min-width: 0; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["\\mathopen{[}#1\\pv #2\\mathclose{[}", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "Rpe": "\\intoo{0}{+\\infty}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 11 · Cours</p>
 <h1>Primitives et équations différentielles</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_equations_differentielles.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Primitives d’une fonction</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Recherche des primitives d’une fonction</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Équation différentielle \(y&#x27;=ay\)</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Équations différentielles \(y&#x27;=ay+f\) et \(y&#x27;=ay+b\)</span></a></li><li><a href="#partie-5"><span class="sommaire-numero">5</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><figure class="document-source "><img src="extraits-pdf/cours-001.png" width="878" height="761" alt="Introduction et objectifs · page 1 du PDF" loading="lazy" decoding="async"></figure><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> Primitives d’une fonction</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="267" alt="Primitives d’une fonction · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1164" alt="Primitives d’une fonction · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1210" alt="Primitives d’une fonction · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="943" alt="Primitives d’une fonction · page 4 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Primitives d&#x27;une fonction</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Recherche des primitives d&#x27;une fonction</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Équation différentielle \(y&#x27;=ay\)</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Équations différentielles \(y&#x27;=ay+f\) et \(y&#x27;=ay+b\)</span></a></li><li><a href="#partie-5"><span class="sommaire-numero">5</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<div class="encadre histoire"><h3>Note historique · retrouver le mouvement à partir de la vitesse</h3>
+
+
+  <img class="portrait" src="figures-web/newton.png" alt="Portrait historique" loading="lazy"><br>
+   Isaac Newton (1643--1727)
+
+
+En 1665, l&#x27;université de Cambridge ferme à cause de la peste. Réfugié dans la ferme familiale, le jeune
+<strong>Isaac Newton</strong> invente sa « méthode des fluxions  »: une grandeur qui varie avec le temps, comme la
+position d&#x27;un mobile, est une <em>fluente</em>, et sa vitesse de variation est sa <em>fluxion</em> (notre
+dérivée). Newton pose deux problèmes : connaissant les fluentes, trouver leurs fluxions (c&#x27;est la
+<strong>dérivation</strong>) ; et, réciproquement, connaissant une relation entre les fluxions, retrouver les fluentes,
+par exemple la position à partir de la vitesse. Ce second problème, bien plus difficile, est celui des
+<strong>primitives</strong> et des <strong>équations différentielles</strong>, expression introduite par <strong>Leibniz</strong> en 1676.
+En 1687, dans ses <em>Principia</em>, Newton déduit les orbites des planètes de la loi de la gravitation : c&#x27;est
+la première grande victoire des équations différentielles, devenues depuis l&#x27;outil de base de la physique.<br><br> Sources : Wikipédia, articles « Isaac Newton  »et « Équation différentielle  ».
+
+</div><div class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+
+  <ul class="liste-objectifs"><li> Vérifier une solution d&#x27;équation différentielle.
+  </li><li> Vérifier qu&#x27;une fonction est une primitive.
+  </li><li> Primitives usuelles et formes \(u&#x27;\e^u\), \(\frac{u&#x27;}{u}\)…
+</li></ul>
+
+
+
+  <ul class="liste-objectifs"><li> Primitive vérifiant une condition donnée.
+  </li><li> Résoudre \(y&#x27;=ay\) et \(y&#x27;=ay+b\).
+  </li><li> Résoudre \(y&#x27;=ay+f\).
+</li></ul>
+
+</div><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> <b>Primitives d&#x27;une fonction</b></h2><h3>Équation différentielle \(y&#x27;=f\)</h3>De nombreux phénomènes physiques se décrivent par une relation entre une fonction et sa dérivée : par exemple,
+on connaît la vitesse d&#x27;un mobile à chaque instant et l&#x27;on cherche sa position. Rechercher une fonction
+connaissant une relation avec sa dérivée, c&#x27;est résoudre une <strong>équation différentielle</strong>.<div class="encadre bleu"><h3>Définition 1 · équation différentielle \(y&#x27;=f\)</h3>
+<span id="def:eqdiff"></span>
+Soit \(f\) une fonction définie sur un intervalle \(I\). On dit qu&#x27;une fonction \(g\) est <strong>solution</strong> sur \(I\) de
+l&#x27;<strong>équation différentielle</strong> \(y&#x27;=f\) si \(g\) est dérivable sur \(I\) et si, pour tout réel \(x\) de \(I\),
+\(g&#x27;(x)=f(x)\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Dans une équation différentielle, on écrit \(y\) à la place de \(g(x)\) et \(y&#x27;\) à la place de \(g&#x27;(x)\).
+        L&#x27;inconnue d&#x27;une équation différentielle est une <strong>fonction</strong>, pas un nombre.
+  </li><li> Par exemple, la fonction \(g:x\longmapsto x^2\) est dérivable sur \(\R\) et \(g&#x27;(x)=2x\) pour tout réel \(x\) :
+        \(g\) est solution sur \(\R\) de l&#x27;équation différentielle \(y&#x27;=2x\).
+  </li><li> Plus généralement, une <strong>équation différentielle du premier ordre</strong> est une équation dans laquelle
+        interviennent une fonction dérivable \(y\), sa dérivée \(y&#x27;\) et la variable \(x\). Par exemple :
+        \(y&#x27;=x^3+1\),   \(xy&#x27;+2y=\e^x\),   \(5y&#x27;+xy^2=\sin(x)\),   \(2y&#x27;-y=1\).
+</li></ul>
+</div><div class="encadre vert"><h3>Méthode · vérifier qu&#x27;une fonction est solution d&#x27;une équation différentielle</h3>
+On calcule d&#x27;abord la dérivée \(g&#x27;(x)\), puis on remplace \(y\) par \(g(x)\) et \(y&#x27;\) par \(g&#x27;(x)\) dans l&#x27;équation et on
+vérifie que l&#x27;égalité obtenue est vraie <strong>pour tout</strong> réel \(x\) de l&#x27;intervalle.
+</div><div class="encadre orange"><h3>Exemple 1 · vérifier une solution</h3>
+<span id="ex:verifier"></span>
+<strong>1.</strong> Montrer que la fonction \(f\) définie sur \(\R\) par \(f(x)=2x^2-3x+1\) est solution de l&#x27;équation
+différentielle \(y&#x27;=4x-3\).<br>
+<strong>2.</strong> Montrer que la fonction \(g\) définie sur \(\R\) par \(g(x)=\e^{2x}-2\) est solution de l&#x27;équation
+différentielle \((E) : y&#x27;-2y=4\).<br>
+<strong>3.</strong> Déterminer deux réels \(a\) et \(b\) tels que la fonction \(h:x\longmapsto ax+b\) soit solution sur \(\R\) de
+l&#x27;équation différentielle \((E&#x27;) : xy&#x27;+y=6x+1\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(f\) est dérivable sur \(\R\) et, pour tout réel \(x\), \(f&#x27;(x)=2\times 2x-3=4x-3\) : \(f\) est solution de
+\(y&#x27;=4x-3\).<br><br><strong>2</strong>.  \(g\) est dérivable sur \(\R\) et, pour tout réel \(x\), \(g&#x27;(x)=2\e^{2x}\), d&#x27;où
+\(g&#x27;(x)-2g(x)=2\e^{2x}-2\left(\e^{2x}-2\right)=2\e^{2x}-2\e^{2x}+4=4\) : \(g\) est solution de \((E)\).<br><br><strong>3</strong>.  \(h\) est dérivable sur \(\R\) et \(h&#x27;(x)=a\). La fonction \(h\) est solution de \((E&#x27;)\) si et seulement si, pour
+tout réel \(x\), \(xa+(ax+b)=6x+1\), c&#x27;est-à-dire \(2ax+b=6x+1\). Avec \(2a=6\) et \(b=1\), cette égalité est vraie pour
+tout réel \(x\) : la fonction \(h:x\longmapsto 3x+1\) est solution de \((E&#x27;)\).
+</div><h3>Primitives d&#x27;une fonction</h3><div class="encadre bleu"><h3>Définition 2 · primitive</h3>
+<span id="def:primitive"></span>
+Soit \(f\) une fonction définie sur un <strong>intervalle</strong> \(I\). On dit qu&#x27;une fonction \(F\) est une <strong>primitive</strong> de \(f\)
+sur \(I\) si \(F\) est dérivable sur \(I\) et si, pour tout réel \(x\) de \(I\),   \(F&#x27;(x)=f(x)\).<br>
+Autrement dit, les primitives de \(f\) sur \(I\) sont les solutions sur \(I\) de l&#x27;équation différentielle \(y&#x27;=f\).
+</div>On cherche <strong>toujours</strong> une primitive sur un <strong>intervalle</strong> : pour \(x\longmapsto\dfrac{1}{x^2}\), on travaille sur
+\(\intoo{-\infty}{0}\) ou sur \(\Rpe\), jamais sur \(\R^*\) d&#x27;un seul coup (on verra pourquoi après la
+proposition <a href="#prop:constante">4</a>).<br><br>
+Par exemple, la fonction \(F:x\longmapsto x^2\) est une primitive sur \(\R\) de la fonction \(f:x\longmapsto 2x\), car
+\(F&#x27;(x)=2x=f(x)\) pour tout réel \(x\). La fonction \(G:x\longmapsto x^2+5\) en est une autre : \(G&#x27;(x)=2x\) aussi.<br><br>Calculer une primitive, c&#x27;est faire l&#x27;opération <strong>inverse</strong> de la dérivation (figure 1).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> Dérivée et primitive.</p>
+<div class="encadre rouge"><h3>Théorème 3 · existence de primitives</h3>
+<span id="th:existence"></span>
+Toute fonction <strong>continue</strong> sur un intervalle \(I\) admet des primitives sur \(I\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Admis. Le chapitre 12 (intégration) en donnera une justification à l&#x27;aide des aires.
+</div><div class="encadre vert"><h3>Proposition 4 · ensemble des primitives</h3>
+<span id="prop:constante"></span>
+Soit \(f\) une fonction admettant une primitive \(F\) sur un intervalle \(I\).
+
+  <ol><li> Pour tout réel \(k\), la fonction \(G:x\longmapsto F(x)+k\) est aussi une primitive de \(f\) sur \(I\).
+  </li><li> Réciproquement, toute primitive de \(f\) sur \(I\) est de cette forme : deux primitives de \(f\) sur \(I\)
+        <strong>diffèrent d&#x27;une constante</strong>.
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) \(G\) est dérivable sur \(I\) et, pour tout réel \(x\) de \(I\), \(G&#x27;(x)=F&#x27;(x)+0=f(x)\) : \(G\) est une primitive de \(f\).<br><br>(2) Soit \(H\) une primitive de \(f\) sur \(I\). Pour tout réel \(x\) de \(I\), \(H&#x27;(x)=f(x)\) et \(F&#x27;(x)=f(x)\), donc
+\((H-F)&#x27;(x)=H&#x27;(x)-F&#x27;(x)=0\). La fonction \(H-F\) a une dérivée nulle sur l&#x27;<strong>intervalle</strong> \(I\), elle est donc
+constante sur \(I\) (résultat de Première) : il existe un réel \(k\) tel que \(H(x)-F(x)=k\), soit \(H(x)=F(x)+k\), pour
+tout \(x\) de \(I\).
+</div><div class="encadre attention"><h3>Attention · sans intervalle, plus de constante unique</h3>
+Sur \(\R^*\), qui n&#x27;est pas un intervalle, la fonction \(f:x\longmapsto\dfrac{1}{x^2}\) admet pour « primitives  »
+<span>\(F:x\longmapsto -\dfrac{1}{x}\)</span> et la fonction \(G\) définie par \(G(x)=-\dfrac{1}{x}+1\) si \(x&gt;0\) et
+\(G(x)=-\dfrac{1}{x}+5\) si \(x&lt;0\). On a bien \(G&#x27;(x)=F&#x27;(x)=f(x)\) pour tout \(x\neq 0\), mais \(G-F\) vaut \(1\) à droite de
+\(0\) et \(5\) à gauche : ce n&#x27;est pas une constante. Le « trou  »en \(0\) sépare deux morceaux indépendants,
+c&#x27;est pourquoi la proposition <a href="#prop:constante">4</a> exige un intervalle.
+</div><div class="encadre vert"><h3>Proposition 5 · primitive vérifiant une condition</h3>
+<span id="prop:condition"></span>
+Soit \(f\) une fonction admettant des primitives sur un intervalle \(I\), \(x_0\) un réel de \(I\) et \(y_0\) un réel.
+Il existe une <strong>unique</strong> primitive \(F\) de \(f\) sur \(I\) telle que \(F(x_0)=y_0\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(G\) une primitive de \(f\) sur \(I\). D&#x27;après la proposition <a href="#prop:constante">4</a>, les primitives de \(f\) sur \(I\)
+sont les fonctions \(F:x\longmapsto G(x)+k\), avec \(k\) réel. Pour une telle fonction,
+\(F(x_0)=y_0\iff G(x_0)+k=y_0\iff k=y_0-G(x_0)\). Il y a donc une seule valeur de \(k\) qui convient : la fonction
+\(F:x\longmapsto G(x)+y_0-G(x_0)\) est l&#x27;unique primitive cherchée.
+</div>
+Graphiquement, les courbes des primitives de \(f\) se déduisent les unes des autres par des <strong>translations
+verticales</strong> (figure 2). Par exemple, les primitives sur \(\R\) de \(f:x\longmapsto x^2-1\) sont les fonctions
+\(F_k:x\longmapsto \dfrac{x^3}{3}-x+k\), avec \(k\) réel. Une seule de ces courbes passe par le point \(A(0\pv 1)\) :
+celle de \(F_1\).<br><br>En chaque point d&#x27;abscisse \(x\), toutes ces courbes ont des tangentes <strong>parallèles</strong>, de même coefficient
+directeur \(f(x)\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Quelques courbes des primitives \(F_k\).</p>
+<div class="encadre vert"><h3>Méthode · vérifier qu&#x27;une fonction \(G\) est une primitive de \(f\)</h3>
+On dérive \(G\) et on montre que \(G&#x27;(x)=f(x)\) pour tout réel \(x\) de l&#x27;intervalle.
+</div><div class="encadre orange"><h3>Exemple 2 · vérifier une primitive</h3>
+<span id="ex:primitive"></span>
+<strong>1.</strong> Soit \(f\) et \(g\) les fonctions définies sur \(\R\) par \(f(x)=x\e^x\) et \(g(x)=(x-1)\e^x\).<br>
+<strong>a.</strong> Montrer que \(g\) est une primitive de \(f\) sur \(\R\).  
+<strong>b.</strong> En déduire toutes les primitives de \(f\) sur \(\R\).<br>
+<strong>2.</strong> Soit \(f\) et \(g\) les fonctions définies sur \(\intoo{2}{+\infty}\) par \(f(x)=\dfrac{2x+1}{x-2}\) et
+\(g(x)=2x+5\ln(x-2)\).<br>
+<strong>a.</strong> Montrer que \(g\) est une primitive de \(f\) sur \(\intoo{2}{+\infty}\).  
+<strong>b.</strong> Déterminer la primitive de \(f\) qui s&#x27;annule en \(3\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1. a</strong>.  \(g\) est dérivable sur \(\R\) (produit) et, pour tout réel \(x\),
+\(g&#x27;(x)=1\times\e^x+(x-1)\e^x=(1+x-1)\e^x=x\e^x=f(x)\) : \(g\) est une primitive de \(f\) sur \(\R\).<br><br><strong>1. b</strong>.  D&#x27;après la proposition <a href="#prop:constante">4</a>, les primitives de \(f\) sur \(\R\) sont les fonctions
+\(x\longmapsto (x-1)\e^x+k\), avec \(k\) réel.<br><br><strong>2. a</strong>.  \(g\) est dérivable sur \(\intoo{2}{+\infty}\) et, pour tout \(x&gt;2\) (chapitre 10, dérivée de \(\ln(u)\)),
+<div class="formule">\[g&#x27;(x)=2+5\times\frac{1}{x-2}=\frac{2(x-2)+5}{x-2}=\frac{2x+1}{x-2}=f(x).\]</div><strong>2. b</strong>.  Les primitives de \(f\) sur \(\intoo{2}{+\infty}\) sont les fonctions \(F:x\longmapsto 2x+5\ln(x-2)+k\),
+avec \(k\) réel. Or \(F(3)=0\iff 6+5\ln(1)+k=0\iff k=-6\). La primitive cherchée est \(F:x\longmapsto 2x+5\ln(x-2)-6\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Sur un intervalle, si \(F\) est une primitive de \(f\), quelles sont toutes les primitives ?</legend><label><input type="radio" name="partie-1-1" value="0" required><span>\(F+x\)</span></label><label><input type="radio" name="partie-1-1" value="1" required><span>\(F&#x27;+C\)</span></label><label><input type="radio" name="partie-1-1" value="2" required><span>\(CF\)</span></label><label><input type="radio" name="partie-1-1" value="3" required><span>\(F+C\), avec \(C\) constante</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Deux primitives d’une même fonction sur un intervalle diffèrent d’une constante.</div></fieldset><fieldset data-reponse="0"><legend>2. Une primitive \(F\) de \(f\) vérifie \(F&#x27;=f\).</legend><label><input type="radio" name="partie-1-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est la définition d’une primitive.</div></fieldset><fieldset data-reponse="1"><legend>3. Deux primitives de la même fonction sur un intervalle ont toujours la même valeur en zéro si zéro appartient à l’intervalle.</legend><label><input type="radio" name="partie-1-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elles peuvent différer d’une constante.</div></fieldset><fieldset data-reponse="0"><legend>4. La somme de deux primitives d’une même fonction \(f\) est une primitive de \(2f\).</legend><label><input type="radio" name="partie-1-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivation est linéaire.</div></fieldset><fieldset data-reponse="0"><legend>5. Une fonction continue sur un intervalle y admet des primitives.</legend><label><input type="radio" name="partie-1-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est le théorème d’existence des primitives.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> Recherche des primitives d’une fonction</h2><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1044" alt="Recherche des primitives d’une fonction · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1207" alt="Recherche des primitives d’une fonction · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="1227" alt="Recherche des primitives d’une fonction · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="124" alt="Recherche des primitives d’une fonction · page 8 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> <b>Recherche des primitives d&#x27;une fonction</b></h2><h3>Primitives des fonctions usuelles</h3>En lisant « à l&#x27;envers  »le tableau des dérivées des fonctions de référence, on obtient le tableau suivant.<div class="encadre vert"><h3>Proposition 6 · primitives des fonctions usuelles</h3>
+<span id="prop:usuelles"></span>
+Dans le tableau ci-dessous, \(a\) est un réel et \(n\) un entier relatif différent de \(-1\) et de \(0\). Sur chaque
+intervalle indiqué, la fonction \(F\) est une primitive de la fonction \(f\).
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td><strong>Fonction \(f\)</strong> </td><td> <strong>Une primitive \(F\)</strong> </td><td> <strong>Intervalle</strong></td></tr><tr><td>\(f(x)=a\) </td><td> \(F(x)=ax\) </td><td> \(\R\)</td></tr><tr><td>\(f(x)=x^n\) </td><td> \(F(x)=\dfrac{x^{n+1}}{n+1}\) </td><td> \(\R\) si \(n&gt;0\) ;<br> \(\intoo{-\infty}{0}\) ou \(\Rpe\) si \(n&lt;0\)</td></tr><tr><td>\(f(x)=\dfrac{1}{x^2}\) </td><td> \(F(x)=-\dfrac{1}{x}\) </td><td> \(\intoo{-\infty}{0}\) ou \(\Rpe\)</td></tr><tr><td>\(f(x)=\dfrac{1}{x}\) </td><td> \(F(x)=\ln(x)\) </td><td> \(\Rpe\)</td></tr><tr><td>\(f(x)=\dfrac{1}{\sqrt{x}}\) </td><td> \(F(x)=2\sqrt{x}\) </td><td> \(\Rpe\)</td></tr><tr><td>\(f(x)=\e^x\) </td><td> \(F(x)=\e^x\) </td><td> \(\R\)</td></tr><tr><td>\(f(x)=\cos(x)\) </td><td> \(F(x)=\sin(x)\) </td><td> \(\R\)</td></tr><tr><td>\(f(x)=\sin(x)\) </td><td> \(F(x)=-\cos(x)\) </td><td> \(\R\)</td></tr></tbody></table></div>
+</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Il suffit de dériver \(F\) sur l&#x27;intervalle indiqué. Par exemple, pour \(n\neq -1\),
+\(\left(\dfrac{x^{n+1}}{n+1}\right)&#x27;=\dfrac{(n+1)x^{n}}{n+1}=x^n\) ;   \(\left(-\dfrac{1}{x}\right)&#x27;=\dfrac{1}{x^2}\) ;
+  \(\big(2\sqrt{x}\big)&#x27;=2\times\dfrac{1}{2\sqrt{x}}=\dfrac{1}{\sqrt{x}}\) ;  
+\(\big(-\cos(x)\big)&#x27;=-\big(-\sin(x)\big)=\sin(x)\). Les autres lignes sont les dérivées vues aux chapitres 5, 9
+et 10.
+</div><div class="encadre gris"><h3>Remarque</h3>
+La ligne \(\dfrac{1}{x^2}\) est le cas \(n=-2\) de la ligne \(x^n\) : \(\dfrac{x^{-1}}{-1}=-\dfrac{1}{x}\). La fonction
+\(x\longmapsto\dfrac{1}{x}\) correspond au cas \(n=-1\), exclu de la formule (on diviserait par \(0\)) : c&#x27;est le
+logarithme qui prend le relais.
+</div><h3>Opérations et formes remarquables</h3><div class="encadre vert"><h3>Proposition 7 · somme et produit par un réel</h3>
+<span id="prop:lineaire"></span>
+Soit \(f\) et \(g\) deux fonctions admettant des primitives \(F\) et \(G\) sur un intervalle \(I\), et \(k\) un réel.
+
+  <ol><li> La fonction \(kF\) est une primitive de \(kf\) sur \(I\).
+  </li><li> La fonction \(F+G\) est une primitive de \(f+g\) sur \(I\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+\(F\) et \(G\) sont dérivables sur \(I\), donc \(kF\) et \(F+G\) aussi, et
+(1) \((kF)&#x27;=kF&#x27;=kf\)   (2) \((F+G)&#x27;=F&#x27;+G&#x27;=f+g\).
+</div><div class="encadre attention"><h3>Attention · pas de formule pour un produit</h3>
+Une primitive d&#x27;un produit \(f\times g\) n&#x27;est <strong>pas</strong> le produit des primitives : par exemple, \(x\longmapsto x\)
+a pour primitive \(x\longmapsto\frac{x^2}{2}\), mais une primitive de \(x\longmapsto x\times x=x^2\) est
+\(x\longmapsto\frac{x^3}{3}\), et non \(\frac{x^2}{2}\times\frac{x^2}{2}=\frac{x^4}{4}\).
+</div><div class="encadre vert"><h3>Proposition 8 · formes remarquables</h3>
+<span id="prop:composees"></span>
+Soit \(u\) une fonction dérivable sur un intervalle \(I\) et \(n\) un entier relatif différent de \(-1\) et de \(0\).
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td></td><td> <strong>Fonction</strong> </td><td> <strong>Une primitive</strong> </td><td> <strong>Condition</strong></td></tr><tr><td>(1) </td><td> \(u&#x27;\,\e^{u}\) </td><td> \(\e^{u}\) </td><td></td></tr><tr><td>(2) </td><td> \(u&#x27;\,u^n\) </td><td> \(\dfrac{u^{n+1}}{n+1}\) </td><td> \(u(x)\neq 0\) sur \(I\) si \(n&lt;0\)</td></tr><tr><td>(3) </td><td> \(\dfrac{u&#x27;}{u^2}\) </td><td> \(-\dfrac{1}{u}\) </td><td> \(u(x)\neq 0\) sur \(I\)</td></tr><tr><td>(4) </td><td> \(\dfrac{u&#x27;}{\sqrt{u}}\) </td><td> \(2\sqrt{u}\) </td><td> \(u(x)&gt;0\) sur \(I\)</td></tr><tr><td>(5) </td><td> \(\dfrac{u&#x27;}{u}\) </td><td> \(\ln(u)\) </td><td> \(u(x)&gt;0\) sur \(I\)</td></tr><tr><td>(6) </td><td> \(u&#x27;\cos(u)\) </td><td> \(\sin(u)\) </td><td></td></tr><tr><td>(7) </td><td> \(u&#x27;\sin(u)\) </td><td> \(-\cos(u)\) </td><td></td></tr></tbody></table></div>
+</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On dérive chaque fonction de la colonne « Une primitive  »avec les formules de dérivation des fonctions
+composées (chapitres 5, 9 et 10) :
+
+  <ul><li> (1) \(\left(\e^u\right)&#x27;=u&#x27;\e^u\) ;   (2) \(\left(\dfrac{u^{n+1}}{n+1}\right)&#x27;=\dfrac{(n+1)\,u&#x27;\,u^n}{n+1}=u&#x27;u^n\) ;
+          (3) \(\left(-\dfrac{1}{u}\right)&#x27;=-\left(-\dfrac{u&#x27;}{u^2}\right)=\dfrac{u&#x27;}{u^2}\) ;
+  </li><li> (4) \(\big(2\sqrt{u}\big)&#x27;=2\times\dfrac{u&#x27;}{2\sqrt{u}}=\dfrac{u&#x27;}{\sqrt{u}}\) ;  
+        (5) \(\big(\ln(u)\big)&#x27;=\dfrac{u&#x27;}{u}\) ;   (6) \(\big(\sin(u)\big)&#x27;=u&#x27;\cos(u)\) ;  
+        (7) \(\big(-\cos(u)\big)&#x27;=-\big(-u&#x27;\sin(u)\big)=u&#x27;\sin(u)\).
+</li></ul>
+</div><div class="encadre gris"><h3>Remarque</h3>
+Cas particulier très utile : \(u(x)=ax+b\) avec \(a\neq 0\), donc \(u&#x27;(x)=a\). Par exemple, une primitive de
+\(x\longmapsto\e^{ax+b}\) est \(x\longmapsto\dfrac{1}{a}\e^{ax+b}\), et une primitive de \(x\longmapsto\cos(ax+b)\) est
+\(x\longmapsto\dfrac{1}{a}\sin(ax+b)\) : on « compense  »le facteur \(a\) qui apparaît en dérivant.
+</div><div class="encadre vert"><h3>Méthode · calculer une primitive</h3>
+
+  <ol><li> On reconnaît la <strong>forme</strong> de la fonction : somme, produit par un réel, ou forme remarquable
+        (\(u&#x27;\e^u\), \(u&#x27;u^n\), \(\frac{u&#x27;}{u}\), …).
+  </li><li> On identifie \(u\), on calcule \(u&#x27;\) et on fait apparaître exactement la forme, en multipliant et en divisant
+        par une constante si nécessaire.
+  </li><li> On peut toujours <strong>vérifier</strong> le résultat en dérivant la primitive obtenue.
+</li></ol>
+</div><div class="encadre orange"><h3>Exemple 3 · avec les fonctions de référence</h3>
+<span id="ex:reference"></span>
+Déterminer une primitive  
+<strong>1.</strong> sur \(\R\) de \(f:x\longmapsto x^2-4x+9\) ;   
+<strong>2.</strong> sur \(\Rpe\) de \(g:x\longmapsto\dfrac{1}{x}-\dfrac{4}{x^3}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(f\) est la somme de \(x\longmapsto x^2\), de \(x\longmapsto -4x\) et de la constante \(9\), qui ont pour
+primitives \(x\longmapsto\frac{1}{3}x^3\), \(x\longmapsto -4\times\frac{1}{2}x^2\) et \(x\longmapsto 9x\). D&#x27;après la
+proposition <a href="#prop:lineaire">7</a>, une primitive de \(f\) sur \(\R\) est \(F:x\longmapsto\dfrac{1}{3}x^3-2x^2+9x\).<br><br><strong>2</strong>.  Pour \(x&gt;0\), \(\dfrac{4}{x^3}=4x^{-3}\), qui a pour primitive \(4\times\dfrac{x^{-2}}{-2}=-\dfrac{2}{x^2}\)
+(cas \(n=-3\)). Une primitive de \(g\) sur \(\Rpe\) est donc \(G:x\longmapsto\ln(x)-\left(-\dfrac{2}{x^2}\right)=\ln(x)+\dfrac{2}{x^2}\).
+</div><div class="encadre orange"><h3>Exemple 4 · avec une forme remarquable</h3>
+<span id="ex:composees"></span>
+Déterminer une primitive sur \(\intfo{0}{+\infty}\) de chacune des fonctions suivantes :<br>
+<strong>1.</strong> \(f(x)=6x\left(x^2-1\right)^3\)   
+<strong>2.</strong> \(g(x)=\dfrac{5}{2x+3}\)   
+<strong>3.</strong> \(h(x)=\e^{2x+1}\)   
+<strong>4.</strong> \(i(x)=\dfrac{2}{\sqrt{3x+4}}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1. Forme \(u&#x27;u^3\)</strong>.  Avec \(u(x)=x^2-1\), \(u&#x27;(x)=2x\) et \(f(x)=3\times 2x\left(x^2-1\right)^3=3\,u&#x27;(x)\,u(x)^3\).
+Une primitive de \(u&#x27;u^3\) est \(\dfrac{u^4}{4}\), donc une primitive de \(f\) est \(F:x\longmapsto\dfrac{3}{4}\left(x^2-1\right)^4\).<br><br><strong>2. Forme \(\frac{u&#x27;}{u}\)</strong>.  Avec \(u(x)=2x+3&gt;0\) sur \(\intfo{0}{+\infty}\) et \(u&#x27;(x)=2\) :
+\(g(x)=\dfrac{5}{2}\times\dfrac{2}{2x+3}=\dfrac{5}{2}\times\dfrac{u&#x27;(x)}{u(x)}\). Une primitive de \(g\) est
+\(G:x\longmapsto\dfrac{5}{2}\ln(2x+3)\).<br><br><strong>3. Forme \(u&#x27;\e^u\)</strong>.  Avec \(u(x)=2x+1\) et \(u&#x27;(x)=2\) : \(h(x)=\dfrac{1}{2}\times 2\e^{2x+1}=\dfrac{1}{2}\,u&#x27;(x)\,\e^{u(x)}\).
+Une primitive de \(h\) est \(H:x\longmapsto\dfrac{1}{2}\e^{2x+1}\).<br><br><strong>4. Forme \(\frac{u&#x27;}{\sqrt{u}}\)</strong>.  Avec \(u(x)=3x+4&gt;0\) sur \(\intfo{0}{+\infty}\) et \(u&#x27;(x)=3\) :
+\(i(x)=\dfrac{2}{3}\times\dfrac{3}{\sqrt{3x+4}}=\dfrac{2}{3}\times\dfrac{u&#x27;(x)}{\sqrt{u(x)}}\). Une primitive de \(i\) est
+\(I:x\longmapsto\dfrac{2}{3}\times 2\sqrt{3x+4}=\dfrac{4}{3}\sqrt{3x+4}\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="0"><legend>1. Quelle est une primitive de \(2x\mathrm e^{x^2}\) ?</legend><label><input type="radio" name="partie-2-1" value="0" required><span>\(\mathrm e^{x^2}\)</span></label><label><input type="radio" name="partie-2-1" value="1" required><span>\(x^2\mathrm e^{x^2}\)</span></label><label><input type="radio" name="partie-2-1" value="2" required><span>\(2\mathrm e^{x^2}\)</span></label><label><input type="radio" name="partie-2-1" value="3" required><span>\(\mathrm e^{2x}\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On reconnaît la forme \(u&#x27;\mathrm e^u\).</div></fieldset><fieldset data-reponse="0"><legend>2. Sur \(]0;+\infty[\), une primitive de \(1/x\) est \(\ln x\).</legend><label><input type="radio" name="partie-2-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée du logarithme est \(1/x\).</div></fieldset><fieldset data-reponse="0"><legend>3. Une primitive de \(x^2\) sur \(\mathbb R\) est \(x^3/3\).</legend><label><input type="radio" name="partie-2-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée de \(x^3/3\) vaut \(x^2\).</div></fieldset><fieldset data-reponse="1"><legend>4. Une primitive de \(\cos x\) est \(-\sin x\).</legend><label><input type="radio" name="partie-2-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée de \(-\sin x\) est \(-\cos x\).</div></fieldset><fieldset data-reponse="0"><legend>5. Une primitive de \(\mathrm e^{2x}\) est \(\mathrm e^{2x}/2\).</legend><label><input type="radio" name="partie-2-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le facteur \(2\) issu de la dérivation simplifie le dénominateur.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> Équation différentielle \(y&#x27;=ay\)</h2><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1006" alt="Équation différentielle $y&#x27;=ay$ · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="515" alt="Équation différentielle $y&#x27;=ay$ · page 9 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> <b>Équation différentielle \(y&#x27;=ay\)</b></h2><div class="encadre rouge"><h3>Théorème 9 · solutions de \(y&#x27;=ay\)</h3>
+<span id="th:yay"></span>
+Soit \(a\) un réel. Les solutions sur \(\R\) de l&#x27;équation différentielle \(y&#x27;=ay\) sont les fonctions
+<div class="formule">\[x\longmapsto C\e^{ax},\qquad\text{où $C$ est une constante réelle quelconque.}\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On raisonne par <strong>double inclusion</strong>.<br><br><strong>Ces fonctions sont solutions</strong>.  Soit \(C\) un réel et \(f\) la fonction définie sur \(\R\) par \(f(x)=C\e^{ax}\). Elle
+est dérivable sur \(\R\) et \(f&#x27;(x)=C\times a\e^{ax}=af(x)\) pour tout réel \(x\) : \(f\) est solution de \(y&#x27;=ay\).<br><br><strong>Il n&#x27;y en a pas d&#x27;autres</strong>.  Réciproquement, soit \(f\) une solution de \(y&#x27;=ay\) et \(g\) la fonction définie sur
+\(\R\) par \(g(x)=\e^{-ax}f(x)\). Elle est dérivable sur \(\R\) (produit) et, pour tout réel \(x\), comme \(f&#x27;(x)=af(x)\),
+<div class="formule">\[g&#x27;(x)=-a\e^{-ax}f(x)+\e^{-ax}f&#x27;(x)=-a\e^{-ax}f(x)+\e^{-ax}\times af(x)=0.\]</div>
+La fonction \(g\) a une dérivée nulle sur l&#x27;intervalle \(\R\) : elle est constante. Il existe donc un réel \(C\) tel
+que \(\e^{-ax}f(x)=C\) pour tout réel \(x\). Comme \(\e^{-ax}\neq 0\), on obtient \(f(x)=\dfrac{C}{\e^{-ax}}=C\e^{ax}\).
+</div>
+On dit que \(x\longmapsto C\e^{ax}\) est la <strong>solution générale</strong> de l&#x27;équation \(y&#x27;=ay\).<br><br>Par exemple, les solutions de \(y&#x27;=2y\) sont les fonctions \(x\longmapsto C\e^{2x}\), avec \(C\) réel (figure 3). Leurs
+courbes se partagent en deux familles selon le signe de \(C\) ; la fonction nulle (\(C=0\)) est aussi solution. Toutes
+ces courbes ont pour asymptote l&#x27;axe des abscisses en \(-\infty\).<br><br>Par chaque point du plan passe <strong>une seule</strong> de ces courbes : c&#x27;est la proposition suivante.
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> Quelques solutions de \(y&#x27;=2y\).</p>
+<div class="encadre vert"><h3>Proposition 10 · condition initiale</h3>
+<span id="prop:initiale"></span>
+Soit \(a\) un réel, \(x_0\) et \(y_0\) deux réels. L&#x27;équation différentielle \(y&#x27;=ay\) admet une <strong>unique</strong> solution
+\(f\) sur \(\R\) telle que \(f(x_0)=y_0\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après le théorème <a href="#th:yay">9</a>, les solutions sont les fonctions \(f:x\longmapsto C\e^{ax}\), avec \(C\) réel. Pour
+une telle fonction, \(f(x_0)=y_0\iff C\e^{ax_0}=y_0\iff C=y_0\e^{-ax_0}\), car \(\e^{ax_0}\neq 0\). Une seule valeur de
+\(C\) convient : l&#x27;unique solution est \(f:x\longmapsto y_0\e^{-ax_0}\e^{ax}=y_0\e^{a(x-x_0)}\).
+</div><div class="encadre orange"><h3>Exemple 5 · résoudre une équation de la forme \(y&#x27;=ay\)</h3>
+<span id="ex:yay"></span>
+<strong>1.</strong> Résoudre l&#x27;équation différentielle \((E) : y&#x27;=-4y\).   
+<strong>2.</strong> Déterminer la solution \(f\) de \((E)\) telle que \(f(2)=1\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \((E)\) est de la forme \(y&#x27;=ay\) avec \(a=-4\). D&#x27;après le théorème <a href="#th:yay">9</a>, ses solutions sont les
+fonctions \(x\longmapsto C\e^{-4x}\), où \(C\) est une constante réelle.<br><br><strong>2</strong>.  \(f(x)=C\e^{-4x}\) et \(f(2)=1\iff C\e^{-8}=1\iff C=\dfrac{1}{\e^{-8}}=\e^{8}\). Ainsi
+\(f(x)=\e^{8}\e^{-4x}\), c&#x27;est-à-dire \(f(x)=\e^{8-4x}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Le théorème <a href="#th:yay">9</a> reste vrai sur n&#x27;importe quel intervalle \(I\) à la place de \(\R\), avec la même preuve. Les
+phénomènes où la vitesse de variation d&#x27;une grandeur est proportionnelle à cette grandeur (croissance d&#x27;une
+population de bactéries, désintégration radioactive, capitalisation continue) sont modélisés par une équation
+\(y&#x27;=ay\) : c&#x27;est pourquoi on y rencontre si souvent la fonction exponentielle.
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="2"><legend>1. Quelles sont les solutions de \(y&#x27;=3y\) ?</legend><label><input type="radio" name="partie-3-1" value="0" required><span>\(x\mapsto \mathrm e^{3x}+C\)</span></label><label><input type="radio" name="partie-3-1" value="1" required><span>\(x\mapsto C\mathrm e^{-3x}\)</span></label><label><input type="radio" name="partie-3-1" value="2" required><span>\(x\mapsto C\mathrm e^{3x}\)</span></label><label><input type="radio" name="partie-3-1" value="3" required><span>\(x\mapsto 3x+C\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivation multiplie \(\mathrm e^{3x}\) par \(3\).</div></fieldset><fieldset data-reponse="0"><legend>2. La condition \(y(0)=0\) impose la solution nulle pour \(y&#x27;=ay\).</legend><label><input type="radio" name="partie-3-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur en zéro d’une solution \(C\mathrm e^{ax}\) est \(C\).</div></fieldset><fieldset data-reponse="0"><legend>3. Si \(a=0\), les solutions de \(y&#x27;=ay\) sont les fonctions constantes.</legend><label><input type="radio" name="partie-3-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’équation est alors \(y&#x27;=0\).</div></fieldset><fieldset data-reponse="1"><legend>4. La fonction \(x\mapsto\mathrm e^{-2x}\) résout \(y&#x27;=2y\).</legend><label><input type="radio" name="partie-3-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle résout \(y&#x27;=-2y\).</div></fieldset><fieldset data-reponse="0"><legend>5. Toute solution non nulle de \(y&#x27;=ay\) garde le même signe sur \(\mathbb R\).</legend><label><input type="radio" name="partie-3-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle est le produit d’une constante non nulle par une exponentielle positive.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> Équations différentielles \(y&#x27;=ay+f\) et \(y&#x27;=ay+b\)</h2><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="585" alt="Équations différentielles $y&#x27;=ay+f$ et $y&#x27;=ay+b$ · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="1175" alt="Équations différentielles $y&#x27;=ay+f$ et $y&#x27;=ay+b$ · page 10 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-014.png" width="878" height="1192" alt="Équations différentielles $y&#x27;=ay+f$ et $y&#x27;=ay+b$ · page 11 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> <b>Équations différentielles \(y&#x27;=ay+f\) et \(y&#x27;=ay+b\)</b></h2>On dit que \(y&#x27;=ay\) est l&#x27;<strong>équation homogène associée</strong> à l&#x27;équation \(y&#x27;=ay+f\).<div class="encadre rouge"><h3>Théorème 11 · solutions de \(y&#x27;=ay+f\)</h3>
+<span id="th:yayf"></span>
+Soit \(a\) un réel et \(f\) une fonction définie sur un intervalle \(I\). On suppose que l&#x27;équation différentielle
+\((E) : y&#x27;=ay+f\) admet une solution \(\varphi\) sur \(I\) (une <strong>solution particulière</strong>). Alors les solutions de
+\((E)\) sur \(I\) sont les fonctions
+<div class="formule">\[x\longmapsto C\e^{ax}+\varphi(x),\qquad\text{où $C$ est une constante réelle quelconque.}\]</div>
+Autrement dit, toute solution de \((E)\) est la somme d&#x27;une solution de l&#x27;équation homogène \(y&#x27;=ay\) et de la
+solution particulière \(\varphi\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(g\) une fonction définie sur \(I\) ; on pose \(h=g-\varphi\). Les fonctions \(g\) et \(h\) sont dérivables en même temps,
+puisque \(\varphi\) est dérivable. Comme \(\varphi&#x27;(x)=a\varphi(x)+f(x)\) pour tout réel \(x\) de \(I\), on a, pour tout \(x\)
+de \(I\) :
+<div class="formule">\[g&#x27;(x)=ag(x)+f(x)\iff g&#x27;(x)-\varphi&#x27;(x)=ag(x)+f(x)-\big(a\varphi(x)+f(x)\big)\iff h&#x27;(x)=a\,h(x).\]</div>
+Ainsi, \(g\) est solution de \((E)\) si et seulement si \(h\) est solution de \(y&#x27;=ay\) sur \(I\), c&#x27;est-à-dire, d&#x27;après le
+théorème <a href="#th:yay">9</a> (valable sur \(I\)), si et seulement s&#x27;il existe un réel \(C\) tel que \(h(x)=C\e^{ax}\), soit
+\(g(x)=C\e^{ax}+\varphi(x)\), pour tout \(x\) de \(I\).
+</div>Lorsque \(f\) est une fonction constante égale à \(b\), on trouve toujours une solution particulière
+<strong>constante</strong> :<div class="encadre rouge"><h3>Corollaire 12 · solutions de \(y&#x27;=ay+b\)</h3>
+<span id="cor:yayb"></span>
+Soit \(a\) et \(b\) deux réels, avec \(a\neq 0\). La fonction constante \(\varphi:x\longmapsto -\dfrac{b}{a}\) est solution
+de l&#x27;équation différentielle \(y&#x27;=ay+b\), et les solutions sur \(\R\) de cette équation sont les fonctions
+<div class="formule">\[x\longmapsto C\e^{ax}-\frac{b}{a},\qquad\text{où $C$ est une constante réelle quelconque.}\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+\(\varphi\) est dérivable sur \(\R\) et, pour tout réel \(x\), \(\varphi&#x27;(x)=0\) et
+\(a\varphi(x)+b=a\times\left(-\dfrac{b}{a}\right)+b=-b+b=0\) : donc \(\varphi&#x27;(x)=a\varphi(x)+b\), et \(\varphi\) est une
+solution particulière de \(y&#x27;=ay+b\). On conclut avec le théorème <a href="#th:yayf">11</a>, appliqué à la fonction constante
+\(f:x\longmapsto b\) sur \(I=\R\).
+</div>
+Par exemple, les solutions de \(y&#x27;=-y+2\) sont les fonctions \(x\longmapsto C\e^{-x}+2\), avec \(C\) réel. Ici \(a=-1&lt;0\) :
+\(\lim\limits_{x\to+\infty}\e^{-x}=0\), donc toutes les solutions tendent vers la solution constante \(2\) en
+\(+\infty\) (figure 4). C&#x27;est le cas, en physique, de la température d&#x27;un café qui refroidit vers la température
+de la pièce (loi de Newton !).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> Quelques solutions de \(y&#x27;=-y+2\).</p>
+<div class="encadre vert"><h3>Méthode · résoudre une équation différentielle \(y&#x27;=ay+b\) ou \(y&#x27;=ay+f\)</h3>
+
+  <ol><li> On cherche une <strong>solution particulière</strong> \(\varphi\) : la fonction constante \(-\frac{b}{a}\) pour
+        \(y&#x27;=ay+b\) ; pour \(y&#x27;=ay+f\), l&#x27;énoncé la donne ou en indique la forme, et on la vérifie.
+  </li><li> On résout l&#x27;<strong>équation homogène</strong> \(y&#x27;=ay\) : ses solutions sont les fonctions \(x\longmapsto C\e^{ax}\).
+  </li><li> On <strong>additionne</strong> : les solutions sont les fonctions \(x\longmapsto C\e^{ax}+\varphi(x)\), avec \(C\) réel.
+  </li><li> S&#x27;il y a une condition initiale \(g(x_0)=y_0\), on l&#x27;utilise pour déterminer \(C\).
+</li></ol>
+</div><div class="encadre orange"><h3>Exemple 6 · résoudre une équation de la forme \(y&#x27;=ay+b\)</h3>
+<span id="ex:yayb"></span>
+Soit l&#x27;équation différentielle \((E) : y&#x27;=3y-2\). 
+<strong>1.</strong> Déterminer la solution particulière constante de \((E)\). 
+<strong>2.</strong> En déduire toutes les solutions de \((E)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  On cherche une solution constante \(p:x\longmapsto k\). Alors \(p&#x27;(x)=0\), et \(p\) est solution si et seulement
+si \(0=3k-2\), soit \(k=\dfrac{2}{3}\). La fonction constante \(p:x\longmapsto\dfrac{2}{3}\) est solution de \((E)\).<br><br><strong>2</strong>.  L&#x27;équation homogène \(y&#x27;=3y\) a pour solutions les fonctions \(x\longmapsto C\e^{3x}\). D&#x27;après le
+corollaire <a href="#cor:yayb">12</a>, les solutions de \((E)\) sont les fonctions \(x\longmapsto C\e^{3x}+\dfrac{2}{3}\), avec \(C\)
+réel.
+</div><div class="encadre orange"><h3>Exemple 7 · résoudre une équation de la forme \(y&#x27;=ay+f\)</h3>
+<span id="ex:yayf"></span>
+Soit l&#x27;équation différentielle \((E) : y&#x27;=y+x-3\).<br>
+<strong>1.</strong> Montrer que la fonction \(g\) définie sur \(\R\) par \(g(x)=-x+2\) est une solution de \((E)\).<br>
+<strong>2.</strong> En déduire toutes les solutions de \((E)\).  
+<strong>3.</strong> Déterminer la solution \(f\) de \((E)\) telle que \(f(0)=0\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(g\) est dérivable sur \(\R\) et, pour tout réel \(x\), \(g&#x27;(x)=-1\) et \(g(x)+x-3=-x+2+x-3=-1\). L&#x27;égalité
+\(g&#x27;(x)=g(x)+x-3\) est vraie pour tout réel \(x\) : \(g\) est solution de \((E)\).<br><br><strong>2</strong>.  L&#x27;équation homogène \(y&#x27;=y\) (forme \(y&#x27;=ay\) avec \(a=1\)) a pour solutions les fonctions
+\(x\longmapsto C\e^{x}\). D&#x27;après le théorème <a href="#th:yayf">11</a>, les solutions de \((E)\) sont les fonctions
+\(x\longmapsto C\e^{x}-x+2\), avec \(C\) réel.<br><br><strong>3</strong>.  \(f(x)=C\e^{x}-x+2\) et \(f(0)=0\iff C+2=0\iff C=-2\). Donc \(f(x)=-2\e^{x}-x+2\).
+</div><div class="encadre attention"><h3>Attention · l&#x27;ordre des termes</h3>
+Avant d&#x27;appliquer le cours, on écrit l&#x27;équation sous la forme \(y&#x27;=ay+b\) : par exemple, \(2y&#x27;+y=4\) s&#x27;écrit
+\(y&#x27;=-\dfrac{1}{2}y+2\), donc \(a=-\dfrac{1}{2}\) et \(b=2\) (et non \(a=1\)). La solution particulière constante vaut
+alors \(-\dfrac{b}{a}=4\).
+</div>Lorsque le second membre \(f\) n&#x27;est pas constant, l&#x27;énoncé ne donne pas toujours la solution particulière : il
+peut seulement en indiquer la <strong>forme</strong>, avec des coefficients inconnus qu&#x27;il faut déterminer.<div class="encadre orange"><h3>Exemple 8 · chercher une solution particulière de forme donnée</h3>
+<span id="ex:forme"></span>
+Soit l&#x27;équation différentielle \((E) : y&#x27;=-y+(4x+4)\e^{x}\).<br>
+<strong>1.</strong> Déterminer deux réels \(m\) et \(p\) tels que la fonction \(\varphi\) définie sur \(\R\) par
+\(\varphi(x)=(mx+p)\e^{x}\) soit une solution de \((E)\).<br>
+<strong>2.</strong> En déduire toutes les solutions de \((E)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(\varphi\) est dérivable sur \(\R\) (produit de fonctions dérivables) et, pour tout réel \(x\),
+\(\varphi&#x27;(x)=m\e^{x}+(mx+p)\e^{x}=(mx+m+p)\e^{x}\). Pour tout réel \(x\), comme \(\e^{x}\neq 0\) :
+<div class="formule">\[\varphi&#x27;(x)=-\varphi(x)+(4x+4)\e^{x}\iff mx+m+p=-mx-p+4x+4\iff 2mx+(m+2p)=4x+4.\]</div>
+Il suffit donc que les coefficients de \(x\) et les termes constants soient égaux dans les deux membres :
+\(2m=4\) et \(m+2p=4\), soit \(m=2\) et \(p=1\). La fonction \(\varphi:x\longmapsto(2x+1)\e^{x}\) est solution de \((E)\).<br><br><strong>2</strong>.  L&#x27;équation homogène \(y&#x27;=-y\) a pour solutions les fonctions \(x\longmapsto C\e^{-x}\). D&#x27;après le
+théorème <a href="#th:yayf">11</a>, les solutions de \((E)\) sont les fonctions \(x\longmapsto C\e^{-x}+(2x+1)\e^{x}\), avec \(C\)
+réel.
+</div><div class="encadre gris"><h3>Remarque</h3>
+On peut vérifier le résultat : \(\varphi&#x27;(x)=(2x+3)\e^{x}\) et
+\(-\varphi(x)+(4x+4)\e^{x}=(-2x-1+4x+4)\e^{x}=(2x+3)\e^{x}\). Pour s&#x27;entraîner : voir exercices 29 et 30 de la fiche.
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="2"><legend>1. Quelle fonction constante est solution de \(y&#x27;=2y-6\) ?</legend><label><input type="radio" name="partie-4-1" value="0" required><span>\(y=6\)</span></label><label><input type="radio" name="partie-4-1" value="1" required><span>\(y=0\)</span></label><label><input type="radio" name="partie-4-1" value="2" required><span>\(y=3\)</span></label><label><input type="radio" name="partie-4-1" value="3" required><span>\(y=-3\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Une solution constante doit vérifier \(0=2y-6\).</div></fieldset><fieldset data-reponse="0"><legend>2. La différence de deux solutions de \(y&#x27;=ay+f\) vérifie \(y&#x27;=ay\).</legend><label><input type="radio" name="partie-4-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le terme \(f\) disparaît par soustraction.</div></fieldset><fieldset data-reponse="0"><legend>3. Une solution particulière suffit, avec la solution générale homogène, pour décrire toutes les solutions.</legend><label><input type="radio" name="partie-4-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On ajoute toutes les solutions homogènes à cette solution particulière.</div></fieldset><fieldset data-reponse="1"><legend>4. Pour \(a\ne0\), une solution constante de \(y&#x27;=ay+b\) vaut \(b/a\).</legend><label><input type="radio" name="partie-4-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle vérifie \(ay+b=0\), donc vaut \(-b/a\).</div></fieldset><fieldset data-reponse="0"><legend>5. Une solution de l’équation homogène peut s’ajouter à une solution particulière sans changer le second membre.</legend><label><input type="radio" name="partie-4-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La contribution homogène se simplifie dans l’équation.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-5" id="partie-5"><div id="relecture-5"><h2><span>5</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-015.png" width="878" height="349" alt="Mémo · page 12 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-5" id="partie-5"><div id="relecture-5"><h2><span>5</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(F\) primitive de \(f\) sur \(I\) : \(F&#x27;(x)=f(x)\) pour tout \(x\) de \(I\).
+  </li><li> Les primitives de \(f\) sont les \(F+k\), \(k\) réel ; une seule vérifie \(F(x_0)=y_0\).
+  </li><li> Une primitive de \(u&#x27;\e^u\) est \(\e^u\) ; de \(\dfrac{u&#x27;}{u}\) est \(\ln(u)\) ; de \(u&#x27;u^n\) est \(\dfrac{u^{n+1}}{n+1}\).
+  </li><li> \(y&#x27;=ay\) : \(y=C\e^{ax}\), \(C\) réel.
+  </li><li> \(y&#x27;=ay+b\) (\(a\neq 0\)) : \(y=C\e^{ax}-\frac{b}{a}\).
+  </li><li> \(y&#x27;=ay+f\) : \(y=C\e^{ax}+\varphi(x)\), \(\varphi\) solution particulière.
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Oublier la constante</strong> : une fonction a une infinité de primitives.
+  </li><li> <strong>Primitive d&#x27;un produit</strong> : ce n&#x27;est pas le produit des primitives.
+  </li><li> <strong>Oublier de compenser</strong> : une primitive de \(\e^{2x}\) est \(\frac{1}{2}\e^{2x}\), pas \(\e^{2x}\).
+  </li><li> <strong>Mal lire \(a\) et \(b\)</strong> : écrire d&#x27;abord l&#x27;équation sous la forme \(y&#x27;=ay+b\).
+  </li><li> <strong>Oublier la solution particulière</strong> dans \(y&#x27;=ay+f\).
+</li></ul></div></div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="0"><legend>1. Une primitive \(F\) de \(f\) vérifie \(F&#x27;=f\).</legend><label><input type="radio" name="partie-5-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est la définition d’une primitive.</div></fieldset><fieldset data-reponse="0"><legend>2. Une primitive de \(x^2\) sur \(\mathbb R\) est \(x^3/3\).</legend><label><input type="radio" name="partie-5-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée de \(x^3/3\) vaut \(x^2\).</div></fieldset><fieldset data-reponse="1"><legend>3. La fonction \(x\mapsto\mathrm e^{-2x}\) résout \(y&#x27;=2y\).</legend><label><input type="radio" name="partie-5-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle résout \(y&#x27;=-2y\).</div></fieldset><fieldset data-reponse="0"><legend>4. Une solution de l’équation homogène peut s’ajouter à une solution particulière sans changer le second membre.</legend><label><input type="radio" name="partie-5-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-5-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La contribution homogène se simplifie dans l’équation.</div></fieldset><fieldset data-reponse="3"><legend>5. Sur un intervalle, si \(F\) est une primitive de \(f\), quelles sont toutes les primitives ?</legend><label><input type="radio" name="partie-5-5" value="0" required><span>\(F+x\)</span></label><label><input type="radio" name="partie-5-5" value="1" required><span>\(CF\)</span></label><label><input type="radio" name="partie-5-5" value="2" required><span>\(F&#x27;+C\)</span></label><label><input type="radio" name="partie-5-5" value="3" required><span>\(F+C\), avec \(C\) constante</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Deux primitives d’une même fonction sur un intervalle diffèrent d’une constante.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>

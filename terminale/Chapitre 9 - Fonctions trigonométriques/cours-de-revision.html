@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon cours de révision · Fonctions trigonométriques</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
@@ -11,11 +11,334 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:false},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["\\mathopen{[}#1\\pv #2\\mathclose{]}", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["\\mathopen{[}#1\\pv #2\\mathclose{[}", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["\\mathopen{]}#1\\pv #2\\mathclose{]}", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "limx": ["\\lim\\limits_{x\\to#1}", 1], "Cf": "\\mathscr{C}_f", "fpi": ["\\dfrac{#1\\pi}{#2}", 2, ""]}},startup:{typeset:false},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut"><header class="bandeau"><div class="titre"><div>
 <p class="niveau">Terminale spécialité · Chapitre 9</p><h1>Mon cours ciblé sur mes erreurs</h1></div></div>
 <nav class="actions" aria-label="Liens de révision"><a href="reviser.html">Revenir au QCM</a><a id="cours-complet" href="Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html">Ouvrir mon cours</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <p id="synthese" role="status"></p><div id="extraits-cours"></div></main>
-<template data-extrait="relecture-1"><div id="relecture-1"><h2><span>1</span> Fonctions sinus et cosinus</h2><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="604" alt="Fonctions sinus et cosinus · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1014" alt="Fonctions sinus et cosinus · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1126" alt="Fonctions sinus et cosinus · page 4 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1252" alt="Fonctions sinus et cosinus · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1188" alt="Fonctions sinus et cosinus · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="456" alt="Fonctions sinus et cosinus · page 7 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-2"><div id="relecture-2"><h2><span>2</span> Équations et inéquations trigonométriques</h2><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="681" alt="Équations et inéquations trigonométriques · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1241" alt="Équations et inéquations trigonométriques · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="1060" alt="Équations et inéquations trigonométriques · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="1051" alt="Équations et inéquations trigonométriques · page 10 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-3"><div id="relecture-3"><h2><span>3</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="358" alt="Mémo · page 11 du PDF" loading="lazy" decoding="async"></figure></div></template><script defer src="../../commun/cours-de-revision.js"></script></body></html>
+<template data-extrait="relecture-1"><div id="relecture-1"><h2><span>1</span> <b>Fonctions sinus et cosinus</b></h2><div class="encadre bleu"><h3>Définition 1 · fonctions sinus et cosinus</h3>
+<span id="def:sincos"></span>
+La <strong>fonction cosinus</strong> est la fonction définie sur \(\R\) par \(x\longmapsto\cos(x)\). La <strong>fonction
+sinus</strong> est la fonction définie sur \(\R\) par \(x\longmapsto\sin(x)\).
+</div><h3>Périodicité et parité</h3><div class="encadre bleu"><h3>Définition 2 · fonction périodique</h3>
+<span id="def:periodique"></span>
+Soit \(T\) un réel strictement positif. Une fonction \(f\) définie sur \(\R\) est <strong>périodique de
+période \(T\)</strong> si, pour tout réel \(x\), \(f(x+T)=f(x)\).
+</div><div class="encadre vert"><h3>Proposition 3 · périodicité de sinus et cosinus</h3>
+<span id="prop:periode"></span>
+Pour tout réel \(x\), \(\cos(x+2\pi)=\cos(x)\) et \(\sin(x+2\pi)=\sin(x)\) : les fonctions cosinus et sinus sont
+périodiques de période \(2\pi\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Le cercle trigonométrique a pour rayon \(1\), donc pour périmètre \(2\pi\). Quand on enroule la droite des réels
+autour du cercle, passer du réel \(x\) au réel \(x+2\pi\) revient à faire exactement un tour complet : les deux
+réels sont associés au même point \(M\) du cercle. Ils ont donc le même cosinus (l&#x27;abscisse de \(M\)) et le même
+sinus (l&#x27;ordonnée de \(M\)).
+</div><div class="encadre bleu"><h3>Définition 4 · fonction paire, fonction impaire</h3>
+<span id="def:parite"></span>
+Soit \(f\) une fonction définie sur \(\R\).
+
+  <ul><li> \(f\) est <strong>paire</strong> si, pour tout réel \(x\), \(f(-x)=f(x)\).
+  </li><li> \(f\) est <strong>impaire</strong> si, pour tout réel \(x\), \(f(-x)=-f(x)\).
+</li></ul>
+</div><div class="encadre vert"><h3>Proposition 5 · parité de sinus et cosinus</h3>
+<span id="prop:parite"></span>
+Pour tout réel \(x\), \(\cos(-x)=\cos(x)\) et \(\sin(-x)=-\sin(x)\) : la fonction cosinus est <strong>paire</strong> et la
+fonction sinus est <strong>impaire</strong>.
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(M\) le point du cercle trigonométrique associé au réel \(x\). On enroule la droite des réels dans un sens
+pour obtenir \(M\), dans l&#x27;autre sens pour obtenir le point \(M&#x27;\) associé à \(-x\) : \(M&#x27;\) est le symétrique de \(M\)
+par rapport à l&#x27;axe des abscisses. Deux points symétriques par rapport à cet axe ont la même abscisse et des
+ordonnées opposées, donc \(\cos(-x)=\cos(x)\) et \(\sin(-x)=-\sin(x)\).
+</div><div class="encadre vert"><h3>Proposition 6 · conséquences graphiques</h3>
+<span id="prop:graphique"></span>
+Soit \(f\) une fonction définie sur \(\R\) et \(\Cf\) sa courbe représentative dans un repère orthogonal
+\((O\pv\vec{\imath}\pv\vec{\jmath})\).
+
+  <ul><li> Si \(f\) est paire, \(\Cf\) est symétrique par rapport à l&#x27;axe des ordonnées.
+  </li><li> Si \(f\) est impaire, \(\Cf\) est symétrique par rapport à l&#x27;origine \(O\) du repère.
+  </li><li> Si \(f\) est périodique de période \(T\), \(\Cf\) est invariante par les translations de vecteurs
+        \(T\vec{\imath}\) et \(-T\vec{\imath}\).
+</li></ul>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(M\big(x\pv f(x)\big)\) un point quelconque de \(\Cf\).<br><br><strong>Paire.</strong> Le symétrique de \(M\) par rapport à l&#x27;axe des ordonnées est \(M&#x27;\big(-x\pv f(x)\big)\). Comme
+\(f(x)=f(-x)\), on a \(M&#x27;\big(-x\pv f(-x)\big)\) : \(M&#x27;\) appartient à \(\Cf\).<br><br><strong>Impaire.</strong> Le symétrique de \(M\) par rapport à \(O\) est \(M&#x27;\big(-x\pv -f(x)\big)\). Comme
+\(-f(x)=f(-x)\), \(M&#x27;\) appartient à \(\Cf\).<br><br><strong>Périodique.</strong> L&#x27;image de \(M\) par la translation de vecteur \(T\vec{\imath}\) est \(M&#x27;\big(x+T\pv f(x)\big)\).
+Comme \(f(x)=f(x+T)\), \(M&#x27;\) appartient à \(\Cf\). Pour le vecteur \(-T\vec{\imath}\), on applique l&#x27;égalité
+\(f(y+T)=f(y)\) à \(y=x-T\) : \(f(x)=f(x-T)\), donc \(M&#x27;&#x27;\big(x-T\pv f(x)\big)\) appartient à \(\Cf\).
+</div><div class="encadre vert"><h3>Méthode · réduire l&#x27;intervalle d&#x27;étude d&#x27;une fonction</h3>
+
+  <ul><li> Si \(f\) est périodique de période \(2\pi\), il suffit de l&#x27;étudier sur un intervalle de longueur \(2\pi\),
+        par exemple \(\intff{-\pi}{\pi}\) : on obtient toute la courbe par des translations de vecteurs
+        \(2\pi\vec{\imath}\) et \(-2\pi\vec{\imath}\).
+  </li><li> Si, de plus, \(f\) est paire ou impaire, il suffit de l&#x27;étudier sur \(\intff{0}{\pi}\) : on obtient la courbe
+        sur \(\intff{-\pi}{0}\) par symétrie.
+</li></ul>
+</div><h3>Continuité et dérivabilité</h3><div class="encadre rouge"><h3>Théorème 7 · dérivées de sinus et cosinus</h3>
+<span id="th:derivees"></span>
+Les fonctions sinus et cosinus sont continues et dérivables sur \(\R\) et, pour tout réel \(x\),
+<div class="formule">\[\sin&#x27;(x)=\cos(x)\qquad\text{et}\qquad\cos&#x27;(x)=-\sin(x).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Admis.
+</div><div class="encadre vert"><h3>Proposition 8 · deux limites en \(0\)</h3>
+<span id="prop:limites0"></span>
+<div class="formule">\[\limx{0}\dfrac{\sin(x)}{x}=1\qquad\text{et}\qquad\limx{0}\dfrac{\cos(x)-1}{x}=0.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Pour \(x\neq 0\), \(\dfrac{\sin(x)}{x}=\dfrac{\sin(x)-\sin(0)}{x-0}\) est le taux d&#x27;accroissement de la fonction
+sinus entre \(0\) et \(x\). La fonction sinus étant dérivable en \(0\) (théorème <a href="#th:derivees">7</a>), ce taux tend vers
+le nombre dérivé \(\sin&#x27;(0)=\cos(0)=1\) quand \(x\) tend vers \(0\).<br><br>De même, \(\dfrac{\cos(x)-1}{x}=\dfrac{\cos(x)-\cos(0)}{x-0}\) tend vers \(\cos&#x27;(0)=-\sin(0)=0\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Ces limites sont des formes indéterminées « \(\frac{0}{0}\)  »: on ne peut pas les obtenir avec les règles
+d&#x27;opérations du chapitre 5. Graphiquement, la première dit que, près de \(0\), la courbe de la fonction sinus
+« colle  »à sa tangente en \(O\), la droite d&#x27;équation \(y=x\) : pour \(x\) proche de \(0\), \(\sin(x)\approx x\).
+</div><div class="encadre vert"><h3>Proposition 9 · dérivées de \(\cos(u)\) et \(\sin(u)\)</h3>
+<span id="prop:compo"></span>
+Soit \(u\) une fonction dérivable sur un intervalle \(I\). Les fonctions \(f\) et \(g\) définies sur \(I\) par
+\(f(x)=\cos\big(u(x)\big)\) et \(g(x)=\sin\big(u(x)\big)\) sont dérivables sur \(I\) et, pour tout réel \(x\) de \(I\),
+<div class="formule">\[f&#x27;(x)=-u&#x27;(x)\sin\big(u(x)\big)\qquad\text{et}\qquad g&#x27;(x)=u&#x27;(x)\cos\big(u(x)\big).\]</div>
+En particulier, pour des réels \(a\) et \(b\) : \(\big(\cos(ax+b)\big)&#x27;=-a\sin(ax+b)\) et
+\(\big(\sin(ax+b)\big)&#x27;=a\cos(ax+b)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Les fonctions cosinus et sinus sont dérivables sur \(\R\) (théorème <a href="#th:derivees">7</a>) et \(u(x)\) appartient à
+\(\R\) pour tout \(x\) de \(I\). D&#x27;après le théorème de dérivation d&#x27;une fonction composée (chapitre 5),
+\(f=\cos\circ\, u\) est dérivable sur \(I\) et
+\(f&#x27;(x)=\cos&#x27;\big(u(x)\big)\times u&#x27;(x)=-\sin\big(u(x)\big)\times u&#x27;(x)\). De même,
+\(g&#x27;(x)=\sin&#x27;\big(u(x)\big)\times u&#x27;(x)=\cos\big(u(x)\big)\times u&#x27;(x)\). Le cas particulier s&#x27;obtient avec
+\(u(x)=ax+b\), pour lequel \(u&#x27;(x)=a\).
+</div><div class="encadre orange"><h3>Exemple 1 · calculer des dérivées</h3>
+Dans chaque cas, \(f\) est définie et dérivable sur \(\R\). Calculer \(f&#x27;(x)\).<br>
+<strong>a.</strong> \(f(x)=\sin(x)\cos(x)\)  
+<strong>b.</strong> \(f(x)=\dfrac{\sin(x)}{3+\sin(x)}\)  
+<strong>c.</strong> \(f(x)=\cos(-50x+70)\)  
+<strong>d.</strong> \(f(x)=\sin\left(x^2\right)\)
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>a. Un produit</strong>.  \(f=uv\) avec \(u(x)=\sin(x)\) et \(v(x)=\cos(x)\), donc \(u&#x27;(x)=\cos(x)\) et \(v&#x27;(x)=-\sin(x)\).
+Ainsi \(f&#x27;(x)=u&#x27;(x)v(x)+u(x)v&#x27;(x)=\cos(x)\cos(x)+\sin(x)\big(-\sin(x)\big)=\cos^2(x)-\sin^2(x)\).<br><br><strong>b. Un quotient</strong>.  Pour tout réel \(x\), \(\sin(x)\geqslant -1\), donc \(3+\sin(x)\geqslant 2&gt;0\) : le
+dénominateur ne s&#x27;annule pas. \(f=\dfrac{u}{v}\) avec \(u(x)=\sin(x)\) et \(v(x)=3+\sin(x)\), donc
+\(u&#x27;(x)=v&#x27;(x)=\cos(x)\) et
+<div class="formule">\[f&#x27;(x)=\dfrac{\cos(x)\big(3+\sin(x)\big)-\sin(x)\cos(x)}{\big(3+\sin(x)\big)^2}=\dfrac{3\cos(x)}{\big(3+\sin(x)\big)^2}.\]</div><strong>c. \(\cos(ax+b)\)</strong>.  Avec \(a=-50\) et \(b=70\), la proposition <a href="#prop:compo">9</a> donne
+\(f&#x27;(x)=-(-50)\sin(-50x+70)=50\sin(-50x+70)\).<br><br><strong>d. \(\sin(u)\)</strong>.  Avec \(u(x)=x^2\) et \(u&#x27;(x)=2x\) : \(f&#x27;(x)=2x\cos\left(x^2\right)\).
+</div><h3>Variations et courbes représentatives</h3><div class="encadre vert"><h3>Proposition 10 · variations sur \(\intff{0}{\pi}\)</h3>
+<span id="prop:variations"></span>
+La fonction cosinus est strictement décroissante sur \(\intff{0}{\pi}\). La fonction sinus est strictement
+croissante sur \(\intff{0}{\fpi{2}}\) et strictement décroissante sur \(\intff{\fpi{2}}{\pi}\).
+<div class="centre">
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>Cosinus.</strong> Pour tout \(x\) de \(\intoo{0}{\pi}\), le point \(M\) associé à \(x\) est sur le demi-cercle situé
+au-dessus de l&#x27;axe des abscisses, privé de ses extrémités, donc \(\sin(x)&gt;0\) et \(\cos&#x27;(x)=-\sin(x)&lt;0\). La
+fonction cosinus est donc strictement décroissante sur \(\intff{0}{\pi}\), de \(\cos(0)=1\) à \(\cos(\pi)=-1\).<br><br><strong>Sinus.</strong> Pour \(x\) dans \(\intfo{0}{\fpi{2}}\), \(M\) est dans le quart de cercle situé à droite de l&#x27;axe des
+ordonnées, donc \(\sin&#x27;(x)=\cos(x)&gt;0\) ; pour \(x\) dans \(\intof{\fpi{2}}{\pi}\), \(M\) est à gauche de cet axe, donc
+\(\sin&#x27;(x)=\cos(x)&lt;0\). D&#x27;où les variations annoncées, avec \(\sin(0)=\sin(\pi)=0\) et \(\sin\left(\fpi{2}\right)=1\).
+</div>Pour tracer la courbe de la fonction sinus, on la trace sur \(\intff{0}{\pi}\) à l&#x27;aide du tableau de variations,
+puis on la complète sur \(\intff{-\pi}{0}\) par symétrie de centre \(O\) (sinus est impaire), puis sur \(\R\) par
+des translations de vecteurs \(2\pi\vec{\imath}\) et \(-2\pi\vec{\imath}\) (sinus est \(2\pi\)-périodique). Pour la
+fonction cosinus, la symétrie est celle d&#x27;axe l&#x27;axe des ordonnées (cosinus est paire).<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> Construction de la courbe de la fonction sinus.</p>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Construction de la courbe de la fonction cosinus.</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Les courbes des fonctions sinus et cosinus sont appelées des <strong>sinusoïdes</strong>.
+  </li><li> Pour tout réel \(x\), \(\sin\left(x+\fpi{2}\right)=\sin\left(\pi-\left(x+\fpi{2}\right)\right)
+        =\sin\left(\fpi{2}-x\right)=\cos(x)\) (rappels de Première) : la courbe de la fonction cosinus est l&#x27;image
+        de celle de la fonction sinus par la translation de vecteur \(-\fpi{2}\,\vec{\imath}\).
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 2 · étudier une fonction trigonométrique</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=\sin^2(x)-2\cos(x)+1\) et \(\Cf\) sa courbe représentative.
+
+  <ol><li> Montrer que \(f\) est paire et périodique de période \(2\pi\). Justifier qu&#x27;il suffit d&#x27;étudier \(f\) sur
+        \(I=\intff{0}{\pi}\).
+  </li><li> Étudier les variations de \(f\) sur \(I\).
+  </li><li> Tracer \(\Cf\) sur \(\intff{-\pi}{3\pi}\).
+</li></ol>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Parité</strong>.  Pour tout réel \(x\), \(\sin^2(-x)=\big(-\sin(x)\big)^2=\sin^2(x)\) et \(\cos(-x)=\cos(x)\)
+(proposition <a href="#prop:parite">5</a>), donc \(f(-x)=\sin^2(x)-2\cos(x)+1=f(x)\) : \(f\) est paire.<br><br><strong>Périodicité</strong>.  Pour tout réel \(x\), \(\sin(x+2\pi)=\sin(x)\) et \(\cos(x+2\pi)=\cos(x)\)
+(proposition <a href="#prop:periode">3</a>), donc \(f(x+2\pi)=f(x)\) : \(f\) est périodique de période \(2\pi\).<br><br><strong>Intervalle d&#x27;étude</strong>.  \(f\) étant \(2\pi\)-périodique, on l&#x27;étudie sur \(\intff{-\pi}{\pi}\) ; étant paire, il
+suffit de l&#x27;étudier sur \(\intff{0}{\pi}\) et de compléter par symétrie par rapport à l&#x27;axe des ordonnées.<br><br><strong>Dérivée</strong>.  \(\sin^2=u^2\) avec \(u=\sin\), de dérivée \(2u&#x27;u\) (chapitre 5). Donc, pour tout réel \(x\),
+\(f&#x27;(x)=2\cos(x)\sin(x)+2\sin(x)=2\sin(x)\big(\cos(x)+1\big)\).<br><br>
+<strong>Signe de \(f&#x27;\)</strong>.  Sur \(\intoo{0}{\pi}\), \(\sin(x)&gt;0\) et \(\cos(x)&gt;-1\), donc \(f&#x27;(x)&gt;0\) ; de plus \(f&#x27;(0)=f&#x27;(\pi)=0\).
+\(f\) est donc strictement croissante sur \(\intff{0}{\pi}\), avec \(f(0)=0-2+1=-1\) et \(f(\pi)=0+2+1=3\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure><strong>Courbe</strong>.  On trace \(\Cf\) sur \(\intff{0}{\pi}\) (en bordeaux), on la complète par symétrie d&#x27;axe l&#x27;axe des
+ordonnées sur \(\intff{-\pi}{0}\) (en violet), puis par la translation de vecteur \(2\pi\vec{\imath}\) sur
+\(\intff{\pi}{3\pi}\) (en vert).
+</div>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-007.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> La courbe de \(f:x\longmapsto\sin^2(x)-2\cos(x)+1\) sur \(\intff{-\pi}{3\pi}\).</p>
+</div></div></template><template data-extrait="relecture-2"><div id="relecture-2"><h2><span>2</span> <b>Équations et inéquations trigonométriques</b></h2><h3>L&#x27;équation \(\cos(x)=a\)</h3><div class="encadre vert"><h3>Proposition 11 · équation \(\cos(x)=a\) sur \(\intff{-\pi}{\pi}\)</h3>
+<span id="prop:equation"></span>
+Soit \(a\) un réel.
+
+  <ul><li> Si \(a&lt;-1\) ou \(a&gt;1\), l&#x27;équation \(\cos(x)=a\) n&#x27;a pas de solution.
+  </li><li> Si \(-1\leqslant a\leqslant 1\), il existe un unique réel \(\alpha\) de \(\intff{0}{\pi}\) tel que
+        \(\cos(\alpha)=a\), et les solutions de l&#x27;équation \(\cos(x)=a\) dans \(\intff{-\pi}{\pi}\) sont \(\alpha\)
+        et \(-\alpha\).
+</li></ul>
+Il y a donc deux solutions distinctes lorsque \(-1&lt;a&lt;1\), une seule (\(0\)) lorsque \(a=1\), et deux (\(-\pi\) et \(\pi\))
+lorsque \(a=-1\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Pour tout réel \(x\), \(-1\leqslant\cos(x)\leqslant 1\) : si \(a&lt;-1\) ou \(a&gt;1\), il n&#x27;y a pas de solution.<br><br>Supposons \(-1\leqslant a\leqslant 1\). La fonction cosinus est continue (théorème <a href="#th:derivees">7</a>) et strictement
+décroissante (proposition <a href="#prop:variations">10</a>) sur \(\intff{0}{\pi}\), avec \(\cos(0)=1\) et \(\cos(\pi)=-1\). Comme
+\(a\) est compris entre \(-1\) et \(1\), le corollaire du théorème des valeurs intermédiaires (chapitre 7) assure
+que l&#x27;équation \(\cos(x)=a\) a une unique solution \(\alpha\) dans \(\intff{0}{\pi}\).<br><br>Si \(x\) appartient à \(\intff{-\pi}{0}\), alors \(-x\) appartient à \(\intff{0}{\pi}\) et, la fonction cosinus étant
+paire, \(\cos(x)=a\iff\cos(-x)=a\iff -x=\alpha\iff x=-\alpha\). Les solutions dans \(\intff{-\pi}{\pi}\) sont donc
+\(\alpha\) et \(-\alpha\). Elles sont égales si et seulement si \(\alpha=0\), c&#x27;est-à-dire \(a=\cos(0)=1\) ; si \(a=-1\),
+alors \(\alpha=\pi\) et les solutions sont \(\pi\) et \(-\pi\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Dans \(\intfo{0}{2\pi}\), les solutions sont \(\alpha\) et \(2\pi-\alpha\) (lorsque \(0&lt;\alpha&lt;\pi\)), car
+        \(\cos(2\pi-\alpha)=\cos(-\alpha)=\cos(\alpha)\) par périodicité puis parité.
+  </li><li> Dans \(\R\), les solutions sont les réels \(\alpha+2k\pi\) et \(-\alpha+2k\pi\), où \(k\) est un entier relatif.
+  </li><li> Lorsque \(a\) n&#x27;est pas une valeur du tableau des rappels, la touche <code>arccos</code> (ou
+        <code>Acs</code>, <code>acos</code>) de la calculatrice, en mode radian, donne une valeur approchée de
+        \(\alpha\).
+</li></ul>
+</div>On illustre deux méthodes sur l&#x27;équation \(\cos(x)=\dfrac{\sqrt{2}}{2}\), dans \(\intff{-\pi}{\pi}\) puis dans
+\(\intff{0}{2\pi}\). D&#x27;après les rappels, \(\cos\left(\fpi{4}\right)=\dfrac{\sqrt{2}}{2}\) : ici \(\alpha=\fpi{4}\).<div class="encadre vert"><h3>Méthode · résoudre \(\cos(x)=a\) avec la courbe de la fonction cosinus</h3>
+On trace la droite d&#x27;équation \(y=a\) : les solutions sont les abscisses des points d&#x27;intersection de cette
+droite avec la courbe de la fonction cosinus, dans l&#x27;intervalle demandé.<br><br>
+Sur la figure ci-contre, les solutions dans \(\intff{-\pi}{\pi}\) sont \(-\fpi{4}\) et \(\fpi{4}\) ; dans
+\(\intff{0}{2\pi}\), ce sont \(\fpi{4}\) et \(\fpi[7]{4}\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-008.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div><div class="encadre vert"><h3>Méthode · résoudre \(\cos(x)=a\) avec le cercle trigonométrique</h3>
+On place les points du cercle d&#x27;<strong>abscisse</strong> \(a\) : ce sont les points d&#x27;intersection du cercle avec la droite
+d&#x27;équation \(x=a\). On repère ensuite les réels de l&#x27;intervalle demandé qui leur sont associés.<br><br>
+Sur la figure ci-contre, les deux points d&#x27;abscisse \(\dfrac{\sqrt{2}}{2}\) sont \(A\), associé à \(\fpi{4}\), et son
+symétrique \(B\) par rapport à l&#x27;axe des abscisses. Dans \(\intff{-\pi}{\pi}\), \(B\) est associé à \(-\fpi{4}\) ; dans
+\(\intff{0}{2\pi}\), il est associé à \(2\pi-\fpi{4}=\fpi[7]{4}\).<br><br>Dans \(\intff{-\pi}{\pi}\), les solutions sont \(-\fpi{4}\) et \(\fpi{4}\) ; dans \(\intff{0}{2\pi}\), ce sont \(\fpi{4}\) et
+\(\fpi[7]{4}\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-009.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div><div class="encadre orange"><h3>Exemple 3 · deux équations</h3>
+Résoudre dans \(\intff{-\pi}{\pi}\) les équations  <strong>a.</strong> \(\cos(x)=\dfrac{1}{2}\)   
+<strong>b.</strong> \(\cos(x)=-\dfrac{\sqrt{3}}{2}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>a. Valeur remarquable</strong>.  D&#x27;après les rappels, \(\cos\left(\fpi{3}\right)=\dfrac{1}{2}\), avec
+\(\fpi{3}\in\intff{0}{\pi}\).<br><br><strong>a. Conclusion</strong>.  D&#x27;après la proposition <a href="#prop:equation">11</a>, les solutions sont \(-\fpi{3}\) et \(\fpi{3}\).<br><br><strong>b. Valeur remarquable</strong>.  \(\cos\left(\fpi{6}\right)=\dfrac{\sqrt{3}}{2}\), donc
+\(\cos\left(\pi-\fpi{6}\right)=-\cos\left(\fpi{6}\right)=-\dfrac{\sqrt{3}}{2}\), c&#x27;est-à-dire
+\(\cos\left(\fpi[5]{6}\right)=-\dfrac{\sqrt{3}}{2}\), avec \(\fpi[5]{6}\in\intff{0}{\pi}\).<br><br><strong>b. Conclusion</strong>.  Les solutions sont \(-\fpi[5]{6}\) et \(\fpi[5]{6}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Pour l&#x27;équation \(\sin(x)=a\), on cherche les points du cercle d&#x27;<strong>ordonnée</strong> \(a\) : ils sont symétriques par
+rapport à l&#x27;axe des ordonnées. Si \(\sin(\beta)=a\), les solutions dans \(\intff{-\pi}{\pi}\) sont en général \(\beta\)
+et \(\pi-\beta\) (à \(2\pi\) près), car \(\sin(\pi-\beta)=\sin(\beta)\). Par exemple, dans \(\intff{-\pi}{\pi}\),
+l&#x27;équation \(\sin(x)=\dfrac{1}{2}\) a pour solutions \(\fpi{6}\) et \(\fpi[5]{6}\), et l&#x27;équation \(\sin(x)=0\) a pour
+solutions \(-\pi\), \(0\) et \(\pi\).
+</div><h3>L&#x27;inéquation \(\cos(x)\leqslant a\)</h3><div class="encadre vert"><h3>Proposition 12 · inéquation \(\cos(x)\leqslant a\) sur \(\intff{-\pi}{\pi}\)</h3>
+<span id="prop:inequation"></span>
+Soit \(\alpha\) un réel de \(\intff{0}{\pi}\) et \(a=\cos(\alpha)\). Dans \(\intff{-\pi}{\pi}\) :
+
+  <ul><li> l&#x27;ensemble des solutions de l&#x27;inéquation \(\cos(x)\leqslant a\) est
+        \(\intff{-\pi}{-\alpha}\cup\intff{\alpha}{\pi}\) ;
+  </li><li> l&#x27;ensemble des solutions de l&#x27;inéquation \(\cos(x)\geqslant a\) est \(\intff{-\alpha}{\alpha}\).
+</li></ul>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(x\) dans \(\intff{0}{\pi}\). La fonction cosinus est strictement décroissante sur \(\intff{0}{\pi}\)
+(proposition <a href="#prop:variations">10</a>), donc \(\cos(x)\leqslant\cos(\alpha)\iff x\geqslant\alpha\) : les solutions
+dans \(\intff{0}{\pi}\) forment l&#x27;intervalle \(\intff{\alpha}{\pi}\).<br><br>Soit \(x\) dans \(\intff{-\pi}{0}\) : alors \(-x\in\intff{0}{\pi}\) et, par parité,
+\(\cos(x)\leqslant a\iff\cos(-x)\leqslant\cos(\alpha)\iff -x\geqslant\alpha\iff x\leqslant-\alpha\) : les solutions
+dans \(\intff{-\pi}{0}\) forment l&#x27;intervalle \(\intff{-\pi}{-\alpha}\). D&#x27;où le premier point.<br><br>Le second s&#x27;obtient de la même façon, en renversant les inégalités : \(\cos(x)\geqslant\cos(\alpha)\iff
+x\leqslant\alpha\) sur \(\intff{0}{\pi}\), et \(\cos(x)\geqslant a\iff x\geqslant -\alpha\) sur \(\intff{-\pi}{0}\).
+</div><div class="encadre vert"><h3>Méthode · résoudre \(\cos(x)\leqslant a\) avec la courbe ou avec le cercle</h3>
+
+  <ul><li> <strong>Avec la courbe</strong> : on colore les points de la courbe de la fonction cosinus situés <strong>sous</strong>
+        la droite d&#x27;équation \(y=a\) (ou sur cette droite) ; on lit leurs abscisses dans l&#x27;intervalle demandé.
+  </li><li> <strong>Avec le cercle</strong> : on colore les points du cercle dont l&#x27;abscisse est inférieure ou égale à \(a\),
+        c&#x27;est-à-dire situés à gauche de la droite d&#x27;équation \(x=a\). On parcourt ensuite cet arc dans le sens
+        direct en partant du point associé à la borne gauche de l&#x27;intervalle (\(-\pi\), ou \(0\)), et on repère
+        les réels associés.
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 4 · l&#x27;inéquation \(\cos(x)\leqslant\frac{\sqrt{2}}{2}\)</h3>
+Résoudre l&#x27;inéquation \(\cos(x)\leqslant\dfrac{\sqrt{2}}{2}\) dans \(\intff{-\pi}{\pi}\), puis dans \(\intff{0}{2\pi}\).
+</div>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-010.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> En orange, les points de la courbe d&#x27;ordonnée inférieure ou égale à \(\frac{\sqrt{2}}{2}\).</p>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-011.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 5.</strong> L&#x27;arc des points d&#x27;abscisse inférieure ou égale à \(\frac{\sqrt{2}}{2}\).</p>
+
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Dans \(\intff{-\pi}{\pi}\)</strong>.  Avec \(\alpha=\fpi{4}\), la proposition <a href="#prop:inequation">12</a> donne l&#x27;ensemble des
+solutions \(\intff{-\pi}{-\fpi{4}}\cup\intff{\fpi{4}}{\pi}\). Sur le cercle, on parcourt l&#x27;arc orange à partir du
+point associé à \(-\pi\) : on va de \(-\pi\) à \(-\fpi{4}\), puis, après la partie non colorée, de \(\fpi{4}\) à \(\pi\).<br><br><strong>Dans \(\intff{0}{2\pi}\)</strong>.  En partant du point associé à \(0\), on parcourt d&#x27;abord la partie non colorée, puis
+l&#x27;arc orange de \(\fpi{4}\) jusqu&#x27;à \(\fpi[7]{4}\) : l&#x27;ensemble des solutions est \(\intff{\fpi{4}}{\fpi[7]{4}}\). On le lit
+aussi sur la courbe (figure de gauche).
+</div><div class="encadre orange"><h3>Exemple 5 · deux inéquations</h3>
+Résoudre dans \(\intff{-\pi}{\pi}\) les inéquations  <strong>a.</strong> \(\cos(x)\leqslant\dfrac{\sqrt{3}}{2}\)   
+<strong>b.</strong> \(\cos(x)\leqslant-\dfrac{1}{2}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>a</strong>.  \(\cos\left(\fpi{6}\right)=\dfrac{\sqrt{3}}{2}\) avec \(\fpi{6}\in\intff{0}{\pi}\) ; d&#x27;après la
+proposition <a href="#prop:inequation">12</a>, l&#x27;ensemble des solutions est \(\intff{-\pi}{-\fpi{6}}\cup\intff{\fpi{6}}{\pi}\).<br><br><strong>b</strong>.  \(\cos\left(\fpi{3}\right)=\dfrac{1}{2}\), donc \(\cos\left(\pi-\fpi{3}\right)=-\dfrac{1}{2}\), c&#x27;est-à-dire
+\(\cos\left(\fpi[2]{3}\right)=-\dfrac{1}{2}\) avec \(\fpi[2]{3}\in\intff{0}{\pi}\). L&#x27;ensemble des solutions est
+\(\intff{-\pi}{-\fpi[2]{3}}\cup\intff{\fpi[2]{3}}{\pi}\).
+</div><div class="encadre attention"><h3>Attention · bien lire l&#x27;intervalle</h3>
+Les solutions dépendent de l&#x27;intervalle de résolution : dans \(\intff{0}{2\pi}\), le point associé à \(-\fpi{4}\) est
+associé à \(\fpi[7]{4}\), et l&#x27;ensemble des solutions de \(\cos(x)\leqslant\frac{\sqrt{2}}{2}\) est un seul intervalle.
+Une figure (cercle ou courbe) évite la plupart des erreurs.
+</div></div></template><template data-extrait="relecture-3"><div id="relecture-3"><h2><span>3</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(\cos(x+2\pi)=\cos(x)\), \(\sin(x+2\pi)=\sin(x)\) ; \(\cos(-x)=\cos(x)\), \(\sin(-x)=-\sin(x)\).
+  </li><li> \(\sin&#x27;=\cos\), \(\cos&#x27;=-\sin\) ; \(\big(\cos(u)\big)&#x27;=-u&#x27;\sin(u)\), \(\big(\sin(u)\big)&#x27;=u&#x27;\cos(u)\).
+  </li><li> \(\limx{0}\dfrac{\sin(x)}{x}=1\).
+  </li><li> Étude sur \(\intff{0}{\pi}\), puis symétrie et translations de vecteurs \(\pm 2\pi\vec{\imath}\).
+  </li><li> \(\cos(x)=\cos(\alpha)\) avec \(\alpha\in\intff{0}{\pi}\) : \(x=\alpha\) ou \(x=-\alpha\) dans \(\intff{-\pi}{\pi}\).
+  </li><li> \(\cos(x)\leqslant\cos(\alpha)\) : \(\intff{-\pi}{-\alpha}\cup\intff{\alpha}{\pi}\) dans \(\intff{-\pi}{\pi}\).
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Oublier le signe moins</strong> : \(\cos&#x27;=-\sin\) et \(\big(\cos(u)\big)&#x27;=-u&#x27;\sin(u)\).
+  </li><li> <strong>Oublier le facteur \(u&#x27;\)</strong> : \(\big(\sin(3x)\big)&#x27;=3\cos(3x)\), pas \(\cos(3x)\).
+  </li><li> <strong>Calculatrice en degrés</strong> : en analyse, on travaille toujours en radians.
+  </li><li> <strong>Ne garder qu&#x27;une solution</strong> de \(\cos(x)=a\) : il y en a en général deux.
+  </li><li> <strong>Oublier l&#x27;intervalle</strong> : les solutions ne sont pas les mêmes dans \(\intff{-\pi}{\pi}\) et dans
+        \(\intff{0}{2\pi}\).
+</li></ul></div></div></div></template><script defer src="../../commun/cours-de-revision.js"></script></body></html>

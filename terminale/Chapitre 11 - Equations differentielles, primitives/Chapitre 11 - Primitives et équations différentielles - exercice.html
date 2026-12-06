@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Primitives et équations différentielles · Exercices</title>
+<title>Primitives et équations différentielles</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,865 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "Cc": "\\mathscr{C}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 11 · Exercices</p>
 <h1>Primitives et équations différentielles</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_primitives.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1280" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1217" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-9"><h3>Exercice 9 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère l’expression à l’intérieur de l’exponentielle.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Calcule sa dérivée et compare avec le facteur qui précède.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie la primitive proposée en la dérivant.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1225" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-16"><h3>Exercice 16 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Choisis la fonction intérieure ln(x).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compare le facteur 2/x à sa dérivée.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche une primitive de la puissance extérieure avant de composer.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-17"><h3>Exercice 17 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Traite le membre de droite comme une fonction dont on cherche une primitive.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise une primitive connue du cosinus ou du sinus avec le signe approprié.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Ajoute la constante arbitraire sur l’intervalle.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1276" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-23"><h3>Exercice 23 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Reconnais la forme y′=ay.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris les solutions générales avec une constante multiplicative.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Évalue cette expression en zéro pour déterminer la constante.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-26"><h3>Exercice 26 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour une solution constante, la dérivée est nulle.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Remplace y par une constante dans l’équation et résous l’équation obtenue.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Ajoute à cette solution les solutions de l’équation homogène si demandé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1272" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-30"><h3>Exercice 30 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Essaie un polynôme du second degré à coefficients inconnus.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Calcule sa dérivée et remplace les expressions dans l’équation.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Identifie les coefficients de chaque puissance de x.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Combine la solution particulière avec la solution générale homogène si demandé.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="1270" alt="Au fil du cours · page 6 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="104" alt="Au fil du cours · page 7 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="1077" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1264" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1255" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1258" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="1269" alt="Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="745" alt="Autonomie · page 12 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="452" alt="Pour aller plus loin · page 12 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-13"><figure class="document-source "><img src="extraits-pdf/exercices-015.png" width="882" height="1271" alt="Pour aller plus loin · page 13 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-016.png" width="882" height="429" alt="Pour aller plus loin · page 14 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-017.png" width="882" height="765" alt="Réponses de l’Autonomie · page 14 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-15"><figure class="document-source "><img src="extraits-pdf/exercices-018.png" width="882" height="626" alt="Réponses de l’Autonomie · page 15 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Vitesse et position</h3>
+Un objet se déplace en ligne droite. On note \(d(t)\) la distance, en mètres, qu&#x27;il a parcourue
+à l&#x27;instant \(t\), en secondes, et \(v(t)\) sa vitesse, en \(\mathrm{m\cdot s^{-1}}\), à cet
+instant. Le physicien sait que \(v(t)=d&#x27;(t)\) : la vitesse est la dérivée de la position.
+
+  <ol><li> Une voiture démarre et parcourt \(d(t)=0{,}5t^2+2t\) mètres en \(t\) secondes. Quelle est
+  sa vitesse à l&#x27;instant \(t=10\) ?
+  </li><li> On fait maintenant le chemin inverse. Une voiture roule à
+  \(20~\mathrm{m\cdot s^{-1}}\) et commence à freiner à l&#x27;instant \(t=0\) : pendant le
+  freinage, sa vitesse est \(v(t)=20-4t\), pour \(t\) dans \(\Intff{0}{5}\).
+
+    <ol><li> À quel instant la voiture s&#x27;arrête-t-elle ?
+    </li><li> Trouver une fonction \(d\) dont la dérivée est la fonction \(v\).
+    </li><li> En trouver une autre. Combien y en a-t-il ? Qu&#x27;ont-elles en commun ?
+    </li><li> Parmi elles, laquelle vérifie \(d(0)=0\) ? En déduire la distance de freinage de la
+    voiture.
+  </li></ol>
+  </li><li> On lâche une bille, sans vitesse initiale, du haut d&#x27;une tour. On note \(h(t)\) la
+  hauteur de chute à l&#x27;instant \(t\) et \(v(t)\) sa vitesse. On néglige les frottements de
+  l&#x27;air : l&#x27;accélération de la bille, c&#x27;est-à-dire la dérivée \(v&#x27;\) de sa vitesse, est
+  constante et égale à \(9{,}8~\mathrm{m\cdot s^{-2}}\).
+
+    <ol><li> Déterminer \(v(t)\), puis \(h(t)\).
+    </li><li> Combien de temps la bille met-elle pour tomber de 20 mètres ?
+  </li></ol>
+</li></ol>
+<em>Retrouver une fonction connaissant sa dérivée, c&#x27;est chercher une <strong>primitive</strong>.
+Une égalité comme \(d&#x27;=v\), dans laquelle l&#x27;inconnue est une fonction et où intervient sa
+dérivée, s&#x27;appelle une <strong>équation différentielle</strong>.</em>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Primitives d&#x27;une fonction déf. 1 à prop. 5</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> Vrai ou faux</h3>
+<em>Indiquer si les affirmations sont vraies ou fausses, puis justifier.</em>
+
+  <ol><li> \(y&#x27;=x+1\) est une équation différentielle.
+  </li><li> \(y=2x\) est une équation différentielle.
+  </li><li> La fonction \(f\) telle que \(f(x)=5\) est une solution de l&#x27;équation différentielle
+  \(y&#x27;=5\).
+</li></ol>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> À l&#x27;oral</h3>
+
+  <ol><li> Quelles sont les fonctions dont la dérivée est nulle pour tout réel \(x\) ?
+  </li><li> Résoudre l&#x27;équation différentielle \(y&#x27;=0\).
+</li></ol>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span> À l&#x27;oral</h3>
+Soit \(u\) et \(v\) les fonctions définies sur \(\R\) par \(u(x)=3x-7\) et \(v(x)=3x+5\).
+
+  <ol><li> Calculer \(u&#x27;(x)\) et \(v&#x27;(x)\).
+  </li><li> Montrer que \(u\) et \(v\) sont des solutions de l&#x27;équation différentielle \(y&#x27;=3\).
+  </li><li> Donner une autre fonction solution de cette équation différentielle.
+</li></ol>
+</article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+Soit \(f\), \(u\) et \(v\) les fonctions définies sur \(\Intoo{0}{+\infty}\) par :
+<div class="formule">\[f(x)=\frac{1}{x^2},\quad u(x)=-\frac1x\quad\text{et}\quad v(x)=\frac{3x-1}{x}.\]</div>
+
+  <ol><li> Montrer que \(u\) et \(v\) sont des primitives de \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Simplifier \(u(x)-v(x)\), et expliquer ce résultat.
+</li></ol>
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+Soit \(F\) et \(f\) les fonctions définies sur \(\R\) respectivement par \(F(x)=x\e^{3x}\) et
+\(f(x)=(1+3x)\e^{3x}\).
+
+  <ol><li> Justifier que, pour tout réel \(x\) : \(F&#x27;(x)=f(x)\).
+  </li><li> Que peut-on en déduire pour la fonction \(F\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span> À l&#x27;oral</h3>
+
+  <ol><li> Déterminer une primitive de la fonction \(f\) définie sur \(\R\) par \(f(x)=x^3\).
+  </li><li> En déduire une primitive sur \(\R\) de chacune des fonctions \(u\), \(v\) et \(w\) définies
+  par \(u(x)=5x^3\), \(v(x)=-\dfrac{x^3}{2}\) et \(w(x)=\sqrt2\,x^3\).
+</li></ol>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+Soit \(u\) la fonction définie sur \(\Intoo{0}{+\infty}\) par :
+<div class="formule">\[u(x)=\frac{1}{x^5}.\]</div>
+
+  <ol><li> Écrire \(u(x)\) sous la forme \(x^n\), avec \(n\) entier.
+  </li><li> En déduire une primitive de \(u\) sur \(\Intoo{0}{+\infty}\), puis l&#x27;écrire sous la forme
+  \(\dfrac{k}{x^4}\), où \(k\) est un réel.
+</li></ol>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+
+  <ol><li> Déterminer une primitive de la fonction \(f\) définie sur \(\R\) par \(f(x)=2\e^{2x}\).
+  </li><li> En déduire une primitive sur \(\R\) des fonctions \(g\) et \(h\) telles que
+  \(g(x)=\e^{2x}\) et \(h(x)=\e^{ax}\) avec \(a\) réel non nul.
+</li></ol>
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=2x\e^{x^2}\).
+
+  <ol><li> Vérifier que \(f\) s&#x27;écrit sous la forme \(u&#x27;\e^u\), où \(u\) est une fonction dont on
+  donnera l&#x27;expression.
+  </li><li> En déduire une primitive de la fonction \(f\) sur \(\R\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère l’expression à l’intérieur de l’exponentielle.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Calcule sa dérivée et compare avec le facteur qui précède.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie la primitive proposée en la dérivant.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+Soit \(f\) et \(g\) les fonctions définies sur \(\Intoo{0}{+\infty}\) par :
+<div class="formule">\[f(x)=\frac{1}{x^2+x}\qquad\text{et}\qquad g(x)=-\ln\left(1+\frac1x\right).\]</div>
+
+  <ol><li> Montrer que \(g\) est une primitive de \(f\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Déterminer la primitive de \(f\) sur \(\Intoo{0}{+\infty}\) qui s&#x27;annule en 1.
+</li></ol>
+</article><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+Soit \(f\), \(g\) et \(h\) les fonctions définies sur \(\Intoo{1}{+\infty}\) par :
+<div class="formule">\[f(x)=\frac{1}{x-1},\qquad g(x)=\ln(x-1)\]</div>
+<div class="formule">\[\text{et}\quad h(x)=\ln(3x-3).\]</div>
+
+  <ol><li> Montrer que \(g\) et \(h\) sont des primitives de \(f\) sur \(\Intoo{1}{+\infty}\).
+  </li><li> Expliquer pourquoi il existe un réel \(C\) tel que, pour tout \(x&gt;1\),
+  \(h(x)=g(x)+C\), et déterminer \(C\).
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Recherche des primitives d&#x27;une fonction prop. 6 à 8</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+Déterminer une primitive de chacune des fonctions \(f\) et \(g\) définies sur \(\R\) par leurs
+expressions.
+
+  <ol><li> \(f(x)=5x^3-3x+7\)  \(g(x)=2x^4-\dfrac12x^3\)
+  </li><li> \(f(x)=x^5-x\)  \(g(x)=4x^4-7x+\sqrt2\)
+  </li><li> \(f(x)=2\cos(x)-3\sin(x)\)  \(g(x)=10-3\e^x+x\)
+  </li><li> \(f(x)=(x-1)(x+2)\)  \(g(x)=(2x+1)^2\)
+  </li><li> \(f(x)=\dfrac{x^2}{5}+\dfrac16\)  \(g(x)=12{,}4x^9-7x^6+15x^4\)
+</li></ol>
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Déterminer une primitive de chacune des fonctions \(f\) et \(g\) définies sur
+\(\Intoo{0}{+\infty}\) par leurs expressions.<div class="tableau"><table><tbody><tr><td>a. \(f(x)=3x+1+\dfrac1x\) </td><td> \(g(x)=x^2+\dfrac{4}{x^2}\)</td></tr><tr><td>b. \(f(x)=x+x^{-3}\) </td><td> \(g(x)=x-\dfrac{1}{2x}\)</td></tr><tr><td>c. \(f(x)=\dfrac{7}{x^3}\) </td><td> \(g(x)=\dfrac4x-\dfrac{3}{x^2}+\dfrac{1}{x^4}\)</td></tr><tr><td>d. \(f(x)=\dfrac{x+5}{x^2}\) </td><td> \(g(x)=\dfrac{x^2-x+2}{x}\)</td></tr><tr><td>e. \(f(x)=\dfrac{3x^2-11}{x^2}\) </td><td> \(g(x)=\dfrac{5}{\sqrt x}-x+6\)</td></tr><tr><td>f. \(f(x)=\dfrac{4-x\sqrt x}{x^2}\) </td><td> \(g(x)=\dfrac{1+x^2\sqrt x}{\sqrt x}\)</td></tr></tbody></table></div>
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+Déterminer une primitive sur \(\R\) de chacune des fonctions \(f\), \(g\), \(h\) et \(i\) définies sur
+\(\R\) par :<div class="tableau"><table><tbody><tr><td>1. \(f(x)=3x^2\left(x^3+1\right)^2\) </td><td> 2. \(g(x)=\dfrac{x}{x^2+1}\)</td></tr><tr><td>3. \(h(x)=\e^{-x+3}\) </td><td> 4. \(i(x)=\dfrac{3x}{\sqrt{2x^2+7}}\)</td></tr></tbody></table></div>
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Déterminer une primitive de chacune des fonctions \(f\) et \(g\) définies sur \(\R\) par leurs
+expressions.<div class="tableau"><table><tbody><tr><td>a. \(f(x)=3\e^{3x+4}\) </td><td> \(g(x)=x\e^{x^2-3}\)</td></tr><tr><td>b. \(f(x)=x^2\e^{-3}\) </td><td> \(g(x)=\dfrac{\e^x}{\e^x+4}\)</td></tr></tbody></table></div>
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+Déterminer une primitive de la fonction \(f\) définie sur \(\Intoo{0}{+\infty}\) par :
+<div class="formule">\[f(x)=\frac2x\big(\ln(x)+2\big)^2.\]</div>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Choisis la fonction intérieure ln(x).</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Compare le facteur 2/x à sa dérivée.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche une primitive de la puissance extérieure avant de composer.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+
+  <ol><li> Déterminer l&#x27;ensemble des solutions de l&#x27;équation différentielle
+  \((E) : y&#x27;=x-\sin(x)\).
+  </li><li> Déterminer la solution \(f\) de \((E)\) telle que \(f(0)=2\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Traite le membre de droite comme une fonction dont on cherche une primitive.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise une primitive connue du cosinus ou du sinus avec le signe approprié.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Ajoute la constante arbitraire sur l’intervalle.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+
+  <ol><li> Déterminer les réels \(a\) et \(b\) tels que, pour tout réel \(x\) de
+  \(\Intoo{2}{+\infty}\) :
+  <div class="formule">\[\frac{5x}{(x-2)(2x+1)}=\frac{a}{x-2}+\frac{b}{2x+1}.\]</div>
+  </li><li> En déduire les primitives de la fonction \(f\) telle que
+  \(f(x)=\dfrac{5x}{(x-2)(2x+1)}\) sur \(\Intoo{2}{+\infty}\).
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> Maths et physique</h3>
+Une poutre AB de longueur \(\ell\), appuyée en A et B, fléchit sous l&#x27;action d&#x27;une force
+\(\vec F\) s&#x27;exerçant en son milieu. On se propose de trouver la déformée de la poutre,
+c&#x27;est-à-dire la fonction \(f\) représentée graphiquement par l&#x27;arc de courbe
+d&#x27;extrémités A et B dans le repère d&#x27;origine A et d&#x27;axes (A\(x\)) et (A\(y\)). La flèche
+de la poutre au point d&#x27;abscisse \(x\) est \(f(x)\).<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>On démontre en mécanique que la déformée est symétrique par rapport à la droite d&#x27;équation
+\(x=\dfrac{\ell}{2}\) et que, sur l&#x27;intervalle \(\Intff{0}{\dfrac{\ell}{2}}\), la dérivée
+seconde de \(f\) vérifie \(f&#x27;&#x27;(x)=kFx\), où \(k\) est un coefficient strictement positif
+dépendant des caractéristiques de la poutre et \(F\) l&#x27;intensité de la force \(\vec F\) (on
+néglige la masse de la poutre).
+
+  <ol><li> Quelles sont les valeurs de \(f(0)\) et \(f&#x27;\left(\dfrac{\ell}{2}\right)\) ?
+  </li><li> Déterminer \(f&#x27;(x)\), puis \(f(x)\), pour \(x\) dans \(\Intff{0}{\dfrac{\ell}{2}}\).
+  </li><li> Calculer la flèche maximale en fonction de \(k\), \(\ell\) et \(F\).
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Équation différentielle \(y&#x27;=ay\) th. 9 et prop. 10</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+Écrire chacune des équations différentielles suivantes sous la forme \(y&#x27;=ay\) en précisant à
+chaque fois la valeur du réel \(a\).<br><br>
+1. \(y&#x27;-5y=0\)  2. \(3y&#x27;+4y=0\) <br><br>3. \(y=2y&#x27;\)  4. \(-y&#x27;+\pi y=0\)
+</article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+Soit l&#x27;équation différentielle \(y&#x27;=10y\).
+
+  <ol><li> Justifier que les fonctions solutions de cette équation sont de la forme
+  \(f(x)=C\e^{10x}\), avec \(C\) réel.
+  </li><li> Quelle est la solution \(f\) telle que \(f(1)=2\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+Soit l&#x27;équation différentielle \(2y&#x27;-5y=0\).
+
+  <ol><li> Écrire cette équation sous la forme \(y&#x27;=ay\), où \(a\) est un réel que l&#x27;on donnera.
+  </li><li> Résoudre cette équation.
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+Soit l&#x27;équation différentielle \(y&#x27;=y\).
+
+  <ol><li> Résoudre cette équation.
+  </li><li> Montrer que la solution \(f\) de cette équation telle que \(f(0)=1\) est la fonction
+  exponentielle.
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Reconnais la forme y′=ay.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris les solutions générales avec une constante multiplicative.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Évalue cette expression en zéro pour déterminer la constante.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+Pour chacune des équations différentielles suivantes, déterminer la solution \(f\) vérifiant la
+condition donnée.
+
+  <ol><li> \(y&#x27;=5y\) et \(f(0)=2\)
+  </li><li> \(y&#x27;+6y=0\) et \(f(1)=1\)
+  </li><li> \(2y&#x27;-3y=0\) et \(f(4)=2\)
+  </li><li> \(2y&#x27;=5y\) et \(f&#x27;(0)=5\)
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> Maths et SVT</h3>
+On a constaté qu&#x27;après une injection intraveineuse de glucose, la glycémie décroît à partir
+d&#x27;un certain instant choisi comme origine des temps selon la loi \(g&#x27;(t)+Kg(t)=0\), où \(g\)
+désigne la fonction glycémique dépendant du temps \(t\) et \(K\) une constante strictement
+positive appelée coefficient d&#x27;assimilation glycémique.
+
+  <ol><li> On suppose que \(g(0)=2\). Exprimer \(g(t)\) en fonction de \(K\) et \(t\).
+  </li><li> Déterminer la formule donnant le coefficient \(K\) en fonction du taux de glycémie
+  \(G_1\) à l&#x27;instant donné \(t_1\).
+  </li><li> La valeur moyenne de \(K\) chez un sujet normal varie de 0,0106 à 0,0242.<br><br>  Préciser si les résultats du sujet X qui a un taux de glycémie égal à 1,2 à l&#x27;instant
+  \(t_1=30\) sont normaux.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Équations différentielles \(y&#x27;=ay+f\) et \(y&#x27;=ay+b\) th. 11 et cor. 12</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+Soit l&#x27;équation différentielle \((E) : y&#x27;=10y+20\).
+
+  <ol><li> Déterminer la solution particulière constante de l&#x27;équation \((E)\).
+  </li><li> Justifier que les solutions de \((E)\) sont les fonctions \(f\) de la forme
+  \(f(x)=C\e^{10x}-2\), où \(C\) est un réel quelconque.
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Pour une solution constante, la dérivée est nulle.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Remplace y par une constante dans l’équation et résous l’équation obtenue.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Ajoute à cette solution les solutions de l’équation homogène si demandé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+Soit l&#x27;équation différentielle \((E) : y&#x27;=-y+1\).
+
+  <ol><li> Résoudre l&#x27;équation différentielle \(y&#x27;=-y\).
+  </li><li> Justifier que l&#x27;ensemble des solutions de \((E)\) est formé des fonctions \(f\) de la
+  forme \(f(x)=C\e^{-x}+1\), où \(C\) est un réel quelconque.
+</li></ol>
+</article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+Soit l&#x27;équation différentielle \((E) : y&#x27;=-2y+\cos(x)\), pour \(x\) réel.
+
+  <ol><li> Résoudre l&#x27;équation \(y&#x27;=-2y\).
+  </li><li> Montrer que la fonction \(g\) définie sur \(\R\) par \(g(x)=0{,}4\cos(x)+0{,}2\sin(x)\) est
+  une solution de \((E)\).
+  </li><li> En déduire l&#x27;ensemble des solutions de \((E)\).
+</li></ol>
+</article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Solution particulière à chercher</h3>
+On considère l&#x27;équation différentielle
+<div class="formule">\[(E) : y&#x27;=2y+(3x+5)\e^{-x}.\]</div>
+
+  <ol><li> On cherche une solution particulière de \((E)\) de la forme \(\varphi(x)=(mx+p)\e^{-x}\),
+  où \(m\) et \(p\) sont deux réels à déterminer.
+
+    <ol><li> Calculer \(\varphi&#x27;(x)\).
+    </li><li> Montrer que \(\varphi\) est solution de \((E)\) si et seulement si, pour tout réel \(x\) :
+    \(-3mx+m-3p=3x+5\).
+    </li><li> En égalant les coefficients de \(x\) et les termes constants des deux membres, écrire un
+    système de deux équations d&#x27;inconnues \(m\) et \(p\), puis le résoudre.
+    </li><li> Vérifier que la fonction \(\varphi\) obtenue est bien une solution de \((E)\).
+  </li></ol>
+  </li><li> En déduire toutes les solutions de \((E)\).
+  </li><li> Déterminer la solution \(f\) de \((E)\) telle que \(f(0)=0\).
+</li></ol>
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Un second membre polynomial</h3>
+On considère l&#x27;équation différentielle
+<div class="formule">\[(E) : y&#x27;=-y+x^2-x-2.\]</div>
+
+  <ol><li> Déterminer trois réels \(a\), \(b\) et \(c\) tels que la fonction \(\varphi\) définie sur \(\R\) par
+  \(\varphi(x)=ax^2+bx+c\) soit une solution de \((E)\).
+  </li><li> En déduire toutes les solutions de \((E)\).
+  </li><li> Déterminer la solution \(f\) de \((E)\) dont la courbe représentative passe par le point
+  \(\mathrm{A}(0\pv3)\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Essaie un polynôme du second degré à coefficients inconnus.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Calcule sa dérivée et remplace les expressions dans l’équation.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Identifie les coefficients de chaque puissance de x.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Combine la solution particulière avec la solution générale homogène si demandé.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+Déterminer la fonction \(f\), solution sur \(\R\) de l&#x27;équation différentielle \(2y&#x27;+6y=1\), dont
+la courbe représentative passe par le point \(\mathrm{A}(2\pv0)\).
+</article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span></h3>
+Les courbes ci-dessous représentent quatre solutions de l&#x27;équation différentielle
+\(2y&#x27;=y-1\).<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>Résoudre cette équation différentielle, puis donner des équations des courbes \(\Cc_1\),
+\(\Cc_2\), \(\Cc_3\) et \(\Cc_4\).
+</article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Le parachutiste</h3>
+On s&#x27;intéresse à la chute d&#x27;un parachutiste avant l&#x27;ouverture du parachute. On admet que la
+vitesse \(v\) du parachutiste peut être modélisée par une fonction solution de l&#x27;équation
+différentielle \(mv&#x27;(t)+25v(t)=9{,}81m\), où \(v(t)\) est exprimé en \(\mathrm{m\cdot s^{-1}}\) et
+\(m\) est la masse totale (en kg) du parachutiste et de son parachute.<br><br>On suppose que \(m=80\) kg et que la vitesse initiale du parachutiste est nulle au début de la
+chute.
+
+  <ol><li> Montrer que \(v(t)=31{,}392\left(1-\e^{-0{,}3125t}\right)\), pour \(t\geq0\).
+  </li><li> À partir de quel instant la vitesse dépasse-t-elle \(20~\mathrm{m\cdot s^{-1}}\) ?
+  </li><li> Le parachutiste peut-il atteindre une vitesse de \(130~\mathrm{km\cdot h^{-1}}\) ?
+  </li><li> La vitesse moyenne du parachutiste lors des deux premières secondes de la chute est
+  donnée par :
+  <div class="formule">\[V_m=\frac{V(2)-V(0)}{2},\]</div>
+  où \(V\) est une primitive de \(v\) sur \(\Intfo{0}{+\infty}\).<br><br>  Calculer \(V_m\), en arrondissant à l&#x27;unité.
+</li></ol>
+</article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Maths et physique</h3>
+Un cycliste roule sur une route descendante rectiligne et très longue. On note \(v(t)\) sa
+vitesse à l&#x27;instant \(t\), où \(t\) est exprimé en secondes et \(v(t)\) en mètres par seconde. On
+suppose que la fonction \(v\) est définie et dérivable sur \(\Intfo{0}{+\infty}\).<br><br>Un modèle simple permet de considérer que la fonction \(v\) est solution de l&#x27;équation
+différentielle \(10v&#x27;(t)+v(t)=30\). On suppose que, lorsque le cycliste s&#x27;élance, sa vitesse
+initiale est nulle.
+
+  <ol><li> Démontrer que \(v(t)=30\left(1-\e^{-\frac{t}{10}}\right)\).
+  </li><li>
+
+    <ol><li> Déterminer le sens de variation de la fonction \(v\) sur \(\Intfo{0}{+\infty}\).
+    </li><li> Déterminer la limite de \(v\) en \(+\infty\).
+  </li></ol>
+  </li><li> On considère, dans cette situation, que la vitesse du cycliste est stabilisée lorsque
+  son accélération \(v&#x27;(t)\) est inférieure à \(0{,}1~\mathrm{m\cdot s^{-2}}\).<br><br>  Déterminer, à la seconde près, la plus petite valeur de \(t\) à partir de laquelle la
+  vitesse du cycliste est stabilisée.
+</li></ol>
+</article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span></h3>
+Soit l&#x27;équation différentielle \((E) : y&#x27;+y=\e^{-x}\).
+
+  <ol><li> Montrer que la fonction \(u\), définie sur \(\R\) par \(u(x)=x\e^{-x}\), est une solution
+  de \((E)\).
+  </li><li> En déduire toutes les solutions de \((E)\).
+</li></ol>
+</article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span></h3>
+Soit l&#x27;équation différentielle \(y&#x27;-2y=4x^2-4x\).
+
+  <ol><li> Déterminer une solution particulière \(u\) de cette équation de la forme
+  \(u(x)=ax^2+bx+c\), où \(a\), \(b\) et \(c\) sont des réels que l&#x27;on déterminera.
+  </li><li> Déterminer la solution générale de cette équation.
+  </li><li> Déterminer la solution \(f\) de cette équation telle que \(f&#x27;(1)=2\).
+</li></ol>
+</article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Refroidissement</h3>
+À l&#x27;instant \(t=0\) (exprimé en heures), un corps dont la température est de
+\(100^\circ\)C est placé dans une salle à \(20^\circ\)C.<br><br>On désigne par \(\theta(t)\) la température du corps à l&#x27;instant \(t\). D&#x27;après la loi de
+refroidissement de Newton, la vitesse de refroidissement \(\theta&#x27;(t)\) est proportionnelle à la
+différence entre la température du corps et celle de la salle.<br><br>Le coefficient de refroidissement est égal ici à \(-2{,}08\).
+
+  <ol><li> Expliquer pourquoi \(\theta&#x27;(t)=-2{,}08\big(\theta(t)-20\big)\).
+  </li><li> En déduire l&#x27;expression de \(\theta(t)\).
+  </li><li>
+
+    <ol><li> Étudier le sens de variation de la fonction \(\theta\) sur \(\Intfo{0}{+\infty}\).
+    </li><li> Déterminer la limite en \(+\infty\) de \(\theta\) et l&#x27;interpréter.
+    </li><li> Tracer la courbe représentative de \(\theta\).
+  </li></ol>
+  </li><li> Déterminer la température du corps, arrondie au degré, au bout de 20 minutes, puis au
+  bout de 30 minutes.
+  </li><li> Déterminer une valeur approchée du temps au bout duquel la température tombera à
+  \(30^\circ\)C.
+</li></ol>
+</article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Dérivée et primitive</h3>
+Soit \(f\) une fonction dérivable sur \(\R\) dont le tableau de variations est donné ci-dessous,
+où \(a\) et \(b\) désignent deux réels.<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div><ol><li> Déterminer le signe de \(f&#x27;(x)\) selon les valeurs de \(x\).
+  </li><li> Dans le plan muni d&#x27;un repère orthonormé \(\left(\mathrm{O}\pv\vec\imath,\vec\jmath\right)\),
+  on a tracé deux courbes \(\Cc_1\) et \(\Cc_2\). Elles coupent l&#x27;axe des ordonnées aux points
+  A et B d&#x27;ordonnées \(-2\) et \(\dfrac12\) respectivement.<div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>  L&#x27;une de ces courbes est la courbe représentative de la fonction dérivée \(f&#x27;\) de \(f\) et
+  l&#x27;autre la courbe représentative d&#x27;une primitive \(F\) de la fonction \(f\) sur \(\R\).
+
+    <ol><li> Indiquer laquelle de ces deux courbes est la courbe représentative de la fonction
+    \(f&#x27;\). Justifier la réponse.
+    </li><li> À l&#x27;aide des courbes \(\Cc_1\) et \(\Cc_2\), prouver que : \(1&lt;a&lt;2\) et \(b&gt;0\).
+  </li></ol>
+  </li><li> Dans cette question, on admet que la fonction \(f\) est telle que, pour tout réel \(x\),
+  \(f(x)-2f&#x27;(x)=x\).
+
+    <ol><li> Déterminer une fonction affine \(g\) telle que, pour tout réel \(x\) :
+    \(g(x)-2g&#x27;(x)=x\).
+    </li><li> En déduire l&#x27;existence d&#x27;un réel \(k\) tel que, pour tout réel \(x\) :
+    <div class="formule">\[f(x)=k\e^{\frac12x}+x+2.\]</div>
+    </li><li> En utilisant les coordonnées des points A et B, déterminer les fonctions \(f\) et
+    \(F\), ainsi que les réels \(a\) et \(b\).
+  </li></ol>
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Primitives d&#x27;une fonction déf. 1 à prop. 5</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Vérifier une primitive</h3><span id="au:1"></span>
+Montrer que la fonction \(F : x\longmapsto(2x+1)\e^{x^2-1}\) est une primitive sur \(\R\) de la fonction
+<div class="formule">\[f : x\longmapsto\left(4x^2+2x+2\right)\e^{x^2-1}.\]</div>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Sinus et logarithme</h3><span id="au:2"></span>
+Pour tout réel \(x&gt;0\), on pose
+<div class="formule">\[f(x)=\frac{x}{2}\Big(\sin\big(\ln(x)\big)-\cos\big(\ln(x)\big)\Big)\]</div>
+et \(g(x)=\sin\big(\ln(x)\big)\). Montrer que \(f\) est une primitive de \(g\) sur \(\Intoo{0}{+\infty}\).
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Une condition initiale</h3><span id="au:3"></span>
+Pour tout réel \(x\), on pose
+<div class="formule">\[F(x)=\frac{1}{1+x^2}\qquad\text{et}\qquad f(x)=\frac{-2x}{\left(x^2+1\right)^2}.\]</div>
+Montrer que \(F\) est une primitive de \(f\) sur \(\R\), puis déterminer l&#x27;unique primitive \(F_0\) de \(f\) telle que
+\(F_0(1)=3\).
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Une autre condition initiale</h3><span id="au:4"></span>
+Pour tout réel \(x\), on pose
+<div class="formule">\[f(x)=\frac{\e^x}{1+\e^x}\qquad\text{et}\qquad F(x)=\ln\left(1+\e^x\right).\]</div>
+Montrer que \(F\) est une primitive de \(f\) sur \(\R\), puis déterminer l&#x27;unique primitive \(F_0\) de \(f\) telle que
+\(F_0(0)=0\).
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> QCM</h3><span id="au:5"></span>
+On considère une fonction \(h\) définie et continue sur \(\R\) dont le tableau de variations est le suivant.<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>On note \(H\) la primitive de \(h\) sur \(\R\) qui s&#x27;annule en 0. Quelle propriété est vérifiée par \(H\) ?
+
+  <ol><li> \(H\) est positive sur \(\Intof{-\infty}{0}\).
+  </li><li> \(H\) est croissante sur \(\Intof{-\infty}{1}\).
+  </li><li> \(H\) est négative sur \(\Intof{-\infty}{1}\).
+  </li><li> \(H\) est croissante sur \(\R\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Primitive de forme donnée</h3><span id="au:6"></span>
+Déterminer deux réels \(a\) et \(b\) tels que la fonction \(F : x\longmapsto(ax+b)\e^{4x+3}\) soit une primitive sur
+\(\R\) de la fonction
+<div class="formule">\[f : x\longmapsto(8x+14)\e^{4x+3}.\]</div>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Trois coefficients</h3><span id="au:7"></span>
+Pour tout réel \(x\), on pose
+<div class="formule">\[f(x)=\left(-3x^2+2x+12\right)\e^{1-3x}.\]</div>
+Déterminer trois réels \(a\), \(b\) et \(c\) tels que la fonction
+<div class="formule">\[F : x\longmapsto\left(ax^2+bx+c\right)\e^{1-3x}\]</div>
+soit une primitive de \(f\) sur \(\R\).
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Recherche des primitives d&#x27;une fonction prop. 6 à 8</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Primitives usuelles</h3><span id="au:8"></span>
+Déterminer une primitive de chacune des fonctions suivantes sur l&#x27;intervalle donné.<div class="tableau"><table><tbody><tr><td>\(f_1 : x\longmapsto x^5+x^4-x^3+x-1\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_2 : x\longmapsto\dfrac3x-\dfrac{2}{x^2}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr><tr><td>\(f_3 : x\longmapsto7x^6+8\e^{4x+2}-\dfrac{1}{x^3}\) </td><td> sur \(\Intoo{-\infty}{0}\)</td></tr><tr><td>\(f_4 : x\longmapsto4x^4+3x^2-\dfrac{5}{x^2}+\dfrac{4}{x^7}\) </td><td> sur \(\Intoo{-\infty}{0}\)</td></tr><tr><td>\(f_5 : x\longmapsto3\e^{5x+2}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_6 : x\longmapsto\e^{3x}+x^4-\dfrac1x\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr><tr><td>\(f_7 : x\longmapsto\dfrac{1}{x^3}-\dfrac{5}{x^4}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr><tr><td>\(f_8 : x\longmapsto\dfrac{2x^5+3x^2+1}{x^3}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr></tbody></table></div>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Avec une condition</h3><span id="au:9"></span>
+Dans chacun des cas suivants, déterminer l&#x27;unique primitive de la fonction donnée vérifiant la condition
+indiquée.
+
+  <ol><li> \(f_1 : x\longmapsto2x+1\) sur \(\R\), avec \(F_1(3)=2\).
+  </li><li> \(f_2 : x\longmapsto\dfrac2x+\dfrac{1}{x^2}\) sur \(\Intoo{0}{+\infty}\), avec \(F_2(1)=3\).
+  </li><li> \(f_3 : x\longmapsto2\e^{3x-4}+1\) sur \(\R\), avec \(F_3\left(\dfrac43\right)=5\).
+  </li><li> \(f_4 : x\longmapsto\dfrac3x+x\) sur \(\Intoo{-\infty}{0}\), avec \(F_4(-1)=2\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Primitives trigonométriques</h3><span id="au:10"></span>
+Donner une primitive sur \(\R\) de chacune des fonctions suivantes.<br><br>
+\(f_1 : x\longmapsto\cos(3x)-2\sin(5x)\)  \(f_3 : x\longmapsto2x\cos\left(x^2\right)\)<br><br>
+\(f_2 : x\longmapsto\cos(x)-\sin(x)\)  \(f_4 : x\longmapsto\sin(x)\cos(x)\)
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Reconnaître une forme</h3><span id="au:11"></span>
+Donner une primitive de chacune des fonctions suivantes sur l&#x27;intervalle indiqué, en reconnaissant une des formes
+de la proposition 8 du cours.<div class="tableau"><table><tbody><tr><td>\(f_1 : x\longmapsto(4x+1)\e^{2x^2+x+3}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_2 : x\longmapsto\dfrac{2x+3}{x^2+3x+3}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_3 : x\longmapsto-\dfrac{2\e^{2x}}{\left(3+\e^{2x}\right)^2}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_4 : x\longmapsto x^2\e^{x^3}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_5 : x\longmapsto\dfrac{4x+10}{x^2+5x+7}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_6 : x\longmapsto\dfrac{x^2+1}{\sqrt{x^3+3x}}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr><tr><td>\(f_7 : x\longmapsto-\dfrac{\e^{1/x}}{x^2}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr><tr><td>\(f_8 : x\longmapsto x\e^{x^2-5}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_9 : x\longmapsto\dfrac{\e^{\sqrt x}}{\sqrt x}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr><tr><td>\(f_{10} : x\longmapsto\dfrac{4x^3-6x}{x^4-3x^2+5}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_{11} : x\longmapsto\dfrac{10x}{\left(5x^2+7\right)^2}\) </td><td> sur \(\R\)</td></tr><tr><td>\(f_{12} : x\longmapsto\dfrac{-2x-5}{x^4+10x^3+25x^2}\) </td><td> sur \(\Intoo{0}{+\infty}\)</td></tr></tbody></table></div>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Formes et conditions</h3><span id="au:12"></span>
+Dans chacun des cas suivants, déterminer l&#x27;unique primitive \(F\) sur \(\R\) de la fonction \(f\) qui respecte la
+condition indiquée.
+
+  <ol><li> \(f : x\longmapsto x^2\e^{x^3}\), avec \(F(0)=3\).
+  </li><li> \(f : x\longmapsto\dfrac{2x}{1+x^2}\), avec \(F(2)=7\).
+  </li><li> \(f : x\longmapsto\dfrac{8x+4}{2x^2+2x+1}\), avec \(F(-1)=3\).
+  </li><li> \(f : x\longmapsto\dfrac{-3x}{\left(x^2+1\right)^2}\), avec \(\lim\limits_{x\to+\infty}F(x)=2\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p></article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Décomposer pour primitiver</h3><span id="au:13"></span>
+Pour tout réel \(x\) différent de \(1\) et de \(-3\), on pose
+<div class="formule">\[f(x)=\frac{1}{(x-1)(x+3)}.\]</div>
+
+  <ol><li> Déterminer deux réels \(a\) et \(b\) tels que, pour tout \(x\in\R\setminus\{-3\pv1\}\) :
+  <div class="formule">\[f(x)=\frac{a}{x-1}+\frac{b}{x+3}.\]</div>
+  </li><li> En déduire une primitive de \(f\) sur \(\Intoo{1}{+\infty}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p></article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> QCM</h3><span id="au:14"></span>
+Si \(H\) est une primitive d&#x27;une fonction \(h\) définie et continue sur \(\R\), et si \(k\) est la fonction définie sur
+\(\R\) par \(k(x)=h(2x)\), alors une primitive \(K\) de \(k\) est définie sur \(\R\) par :<br><br>
+a. \(K(x)=H(2x)\)  b. \(K(x)=2H(2x)\) <br><br>c. \(K(x)=\dfrac12H(2x)\)  d. \(K(x)=2H(x)\)
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Équation différentielle \(y&#x27;=ay\) th. 9 et prop. 10</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Vérifier une solution</h3><span id="au:15"></span>
+Montrer que \(f : x\longmapsto\e^{3x}+1\) est solution sur \(\R\) de l&#x27;équation différentielle \(y&#x27;=3y-3\).
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p></article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Vérifier une solution</h3><span id="au:16"></span>
+Montrer que \(f : x\longmapsto\dfrac{1}{1+x}\) est solution de l&#x27;équation différentielle \((1+x)y&#x27;+y=0\) sur
+\(\Intoo{-1}{+\infty}\).
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p></article><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Une équation non linéaire</h3><span id="au:17"></span>
+Montrer que \(f : x\longmapsto\dfrac{1}{1+\e^{-x}}\) est solution sur \(\R\) de l&#x27;équation différentielle
+\(y&#x27;=y(1-y)\).
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p></article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Avec la dérivée seconde</h3><span id="au:18"></span>
+Soit \(\lambda\) et \(\mu\) deux réels. Montrer que \(f : x\longmapsto(\lambda x+\mu)\e^x\) est solution sur \(\R\) de
+l&#x27;équation différentielle \(y&#x27;&#x27;-2y&#x27;+y=0\).
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p></article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Six conditions initiales</h3><span id="au:19"></span>
+Dans chacun des cas suivants, déterminer l&#x27;unique solution \(f\) de l&#x27;équation différentielle donnée telle que
+\(f(x_0)=y_0\).
+
+  <ol><li> \(y&#x27;-8y=0\), avec \(x_0=-2\) et \(y_0=-7\).
+  </li><li> \(y&#x27;-2y=0\), avec \(x_0=2\) et \(y_0=3\).
+  </li><li> \(y&#x27;+4y=0\), avec \(x_0=-1\) et \(y_0=-5\).
+  </li><li> \(y&#x27;=-7y\), avec \(x_0=0\) et \(y_0=2\).
+  </li><li> \(3y&#x27;+2y=0\), avec \(x_0=1\) et \(y_0=3\).
+  </li><li> \(y&#x27;-9y=0\), avec \(x_0=47\) et \(y_0=0\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p></article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Radioactivité</h3><span id="au:20"></span>
+Certaines proportions de protons et de neutrons dans le noyau d&#x27;un atome ne permettent pas la stabilité du
+noyau : il est alors dit radioactif. Les noyaux instables se désintègrent spontanément, sans qu&#x27;on puisse prévoir
+à quel instant. Néanmoins, sur des échantillons comportant de très nombreux noyaux radioactifs, on sait que la
+variation du nombre de noyaux radioactifs est proportionnelle au nombre de noyaux présents à l&#x27;instant \(t\).<br><br>On note \(N_0\) le nombre initial de noyaux radioactifs d&#x27;un échantillon et \(N(t)\) le nombre de noyaux à
+l&#x27;instant \(t\). Il existe alors un réel \(k&gt;0\), qui dépend de l&#x27;élément chimique étudié, tel que, pour tout réel
+\(t\geqslant0\) : \(N&#x27;(t)+kN(t)=0\).
+
+  <ol><li> En résolvant cette équation différentielle, déterminer l&#x27;expression de \(N(t)\).
+  </li><li> On appelle <em>demi-vie</em> d&#x27;un élément radioactif le temps \(\tau\) nécessaire pour que la moitié des
+  noyaux radioactifs se désintègre.
+
+    <ol><li> Exprimer \(\tau\) en fonction de \(k\).
+    </li><li> La demi-vie du carbone 14 est de 5 730 ans. Donner une valeur approchée de la constante \(k\), en
+    \(\text{années}^{-1}\).
+  </li></ol>
+  </li><li> Le 19 septembre 1991, des randonneurs trouvent le corps d&#x27;un homme pris dans la glace à 3 000 m
+  d&#x27;altitude, dans les Alpes. Des mesures montrent que 47 % des atomes de carbone 14 de son corps se sont
+  désintégrés. Donner une estimation de l&#x27;époque à laquelle a vécu Ötzi.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Équations différentielles \(y&#x27;=ay+f\) et \(y&#x27;=ay+b\) th. 11 et cor. 12</div><div class="renvoi-liens"><a href="Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Pas à pas</h3><span id="au:21"></span>
+On veut déterminer l&#x27;ensemble des solutions de l&#x27;équation différentielle \((E) : y&#x27;=4y+1\).
+
+  <ol><li> Déterminer les solutions de l&#x27;équation homogène associée \(y&#x27;=4y\).
+  </li><li> Déterminer une solution constante de l&#x27;équation \((E)\).
+  </li><li> En déduire l&#x27;ensemble des solutions de l&#x27;équation \((E)\).
+  </li><li> Déterminer l&#x27;unique solution \(f_0\) de \((E)\) telle que \(f_0(3)=5\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p></article><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Trois conditions initiales</h3><span id="au:22"></span>
+Dans chacun des cas suivants, déterminer l&#x27;unique solution \(f\) de l&#x27;équation différentielle donnée telle que
+\(f(x_0)=y_0\).
+
+  <ol><li> \(y&#x27;-3y=2\), avec \(x_0=3\) et \(y_0=1\).
+  </li><li> \(2y&#x27;=5y-1\), avec \(x_0=0\) et \(y_0=2\).
+  </li><li> \(y&#x27;-4y=8\), avec \(x_0=11\) et \(y_0=-2\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p></article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Les baguettes</h3><span id="au:23"></span>
+Dans une boulangerie, les baguettes sortent du four à \(225^\circ\)C. La température ambiante de la boulangerie
+est maintenue à \(25^\circ\)C.<br><br>On admet que l&#x27;on peut modéliser l&#x27;évolution de la température de la baguette par une fonction \(f\) définie sur
+\(\Intfo{0}{+\infty}\), solution de l&#x27;équation différentielle \((E) : y&#x27;+6y=150\). Pour un réel \(t\geqslant0\),
+\(f(t)\) représente la température de la baguette, en degrés Celsius, \(t\) heures après sa sortie du four.
+
+  <ol><li> D&#x27;après le contexte, quelle est la valeur de \(f(0)\) ?
+  </li><li> Résoudre l&#x27;équation différentielle \((E)\).
+  </li><li> Montrer que, pour tout réel \(t\geqslant0\) : \(f(t)=200\e^{-6t}+25\).
+  </li><li> Que vaut \(\lim\limits_{t\to+\infty}f(t)\) ? Cette valeur est-elle cohérente ?
+  </li><li> Pour mettre les baguettes en rayon, le boulanger doit attendre que leur température soit inférieure ou
+  égale à \(40^\circ\)C. Donner le temps à attendre, arrondi à la minute.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p></article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Une tasse de thé</h3><span id="au:24"></span>
+La loi de refroidissement de Newton dit que la vitesse de refroidissement d&#x27;un corps est proportionnelle à la
+différence de température entre ce corps et son environnement.<br><br>On place une tasse de thé bouillant dans une pièce où la température est constante, égale à \(20^\circ\)C. On
+note \(T(t)\) la température du thé, en degrés Celsius, après \(t\) minutes.
+
+  <ol><li> D&#x27;après la loi de Newton, on a
+  <div class="formule">\[T&#x27;=-\frac{\ln(2)}{7}\,(T-20).\]</div>
+  Résoudre cette équation différentielle, sachant que \(T(0)=100\).
+  </li><li> Quelle est la limite de \(T(t)\) lorsque \(t\) tend vers \(+\infty\) ?
+  </li><li> Au bout de combien de temps la température du thé sera-t-elle inférieure ou égale à \(25^\circ\)C ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p></article><article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Charge d&#x27;un condensateur</h3><span id="au:25"></span>
+Un condensateur est un composant électronique qui peut stocker des charges électriques sur ses armatures. On
+considère un condensateur déchargé de capacité \(C\), monté en série avec un conducteur ohmique de résistance \(R\)
+et un générateur de tension \(E\). Les réels \(R\), \(C\) et \(E\) sont strictement positifs. On note \(u(t)\) la tension
+aux bornes du condensateur à l&#x27;instant \(t\geqslant0\).
+
+  <ol><li> On admet que \(u\) vérifie l&#x27;équation différentielle \(u+RCu&#x27;=E\), avec \(u(0)=0\).<br><br>  Exprimer \(u(t)\) en fonction de \(t\), \(R\), \(C\) et \(E\).
+  </li><li> Quelle est la limite de \(u(t)\) lorsque \(t\) tend vers \(+\infty\) ?
+  </li><li> Déterminer une équation de la tangente à la courbe de \(u\) au point d&#x27;abscisse 0.
+  </li><li> Déterminer le point d&#x27;intersection de cette tangente avec la droite d&#x27;équation \(y=E\). Son abscisse est
+  appelée <em>constante de temps</em> et notée \(\tau\).
+  </li><li> Montrer que \(u(\tau)\approx0{,}63E\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p></article><article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Une équation avec \(y&#x27;&#x27;\)</h3><span id="au:26"></span>
+Déterminer l&#x27;ensemble des fonctions \(y\), deux fois dérivables sur \(\R\), solutions de l&#x27;équation différentielle
+\(y&#x27;&#x27;+2y&#x27;-3=0\) (on pourra poser \(z=y&#x27;\)).
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p></article><article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Un second membre affine</h3><span id="au:27"></span>
+On considère l&#x27;équation différentielle \((E) : y&#x27;=4y+3x-1\).
+
+  <ol><li> Donner l&#x27;ensemble des solutions de l&#x27;équation homogène associée \((H) : y&#x27;=4y\).
+  </li><li> Soit \(\varphi\) une solution de \((E)\) et \(f\) une fonction dérivable sur \(\R\). Montrer que \(f\) est
+  solution de \((E)\) si et seulement si \(f-\varphi\) est solution de \((H)\).
+  </li><li> Montrer que \(v : x\longmapsto-\dfrac34x+\dfrac{1}{16}\) est solution de \((E)\).
+  </li><li> En déduire l&#x27;ensemble des solutions de \((E)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-65">Voir la correction</a></p></article><article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Solution particulière à chercher</h3><span id="au:28"></span>
+On considère l&#x27;équation différentielle \((E) : 2y&#x27;+y=(x+1)\e^{-x/2}\).
+
+  <ol><li> Résoudre l&#x27;équation différentielle homogène associée \((H) : 2y&#x27;+y=0\).
+  </li><li> Déterminer deux réels \(a\) et \(b\) tels que la fonction \(\varphi : x\longmapsto\left(ax^2+bx\right)\e^{-x/2}\)
+  soit solution de \((E)\).
+  </li><li> En déduire l&#x27;ensemble des solutions de \((E)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-66">Voir la correction</a></p></article><article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Superposition</h3><span id="au:29"></span>
+Soit \(g_1\) et \(g_2\) deux fonctions définies sur \(\R\) et \(a\) un réel non nul. On considère l&#x27;équation
+\((E) : y&#x27;=ay+g_1+g_2\).
+
+  <ol><li> Montrer que, si \(f_1\) est solution de l&#x27;équation \(y&#x27;=ay+g_1\) et \(f_2\) solution de l&#x27;équation
+  \(y&#x27;=ay+g_2\), alors \(f_1+f_2\) est solution de \((E)\). C&#x27;est le <em>principe de superposition des solutions</em>.
+  </li><li> Application : on veut résoudre l&#x27;équation \(y&#x27;=2y+\e^{3x}+2\).
+
+    <ol><li> Donner une solution de l&#x27;équation \(y&#x27;=2y+2\).
+    </li><li> Déterminer un réel \(\alpha\) pour que la fonction \(x\longmapsto\alpha\e^{3x}\) soit solution de
+    l&#x27;équation \(y&#x27;=2y+\e^{3x}\).
+    </li><li> En déduire l&#x27;ensemble des solutions de l&#x27;équation \(y&#x27;=2y+\e^{3x}+2\).
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-67">Voir la correction</a></p></article><article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Variation de la constante</h3><span id="au:30"></span>
+La méthode de la <em>variation de la constante</em> permet de trouver, dans certains cas, une solution
+particulière d&#x27;une équation différentielle. Dans cet exercice, on veut résoudre l&#x27;équation différentielle
+<div class="formule">\[(E) : y&#x27;+y=\frac{1}{1+\e^x}.\]</div>
+
+  <ol><li> Résoudre l&#x27;équation différentielle homogène associée \(y&#x27;+y=0\).
+  </li><li> On cherche une solution \(f\) de \((E)\) de la forme \(f(x)=C(x)\e^{-x}\), où \(C\) est une fonction dérivable
+  sur \(\R\).
+
+    <ol><li> Justifier que \(f\) est dérivable sur \(\R\) et exprimer \(f&#x27;(x)\) pour tout réel \(x\).
+    </li><li> Montrer que \(f\) est solution de \((E)\) si et seulement si, pour tout réel \(x\) :
+    \(C&#x27;(x)=\dfrac{\e^x}{1+\e^x}\).
+    </li><li> Déterminer une fonction \(C\) qui convienne, et vérifier que la fonction \(f\) obtenue est bien solution
+    de \((E)\).
+  </li></ol>
+  </li><li> En déduire l&#x27;ensemble des solutions de \((E)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-68">Voir la correction</a></p></article><article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Modèle de Verhulst</h3><span id="au:31"></span>
+Le parc Kruger est un parc animalier d&#x27;Afrique du Sud. Fondé à la fin du <span>xix</span><sup>e</sup> siècle, il
+accueillit notamment une population d&#x27;éléphants d&#x27;Afrique, espèce menacée par le braconnage intensif. Le parc
+comptait 10 éléphants en 1905. Les scientifiques ont estimé que la population \(P\) à l&#x27;instant \(t\), exprimé en
+années depuis 1905, vérifiait l&#x27;équation différentielle
+<div class="formule">\[(E) : P&#x27;=\frac{3}{20}P-\frac{P^2}{50\,000}.\]</div>
+
+  <ol><li> Montrer que si, à un instant \(t\), la population est comprise entre 0 et 7 500 éléphants, alors elle
+  est croissante à cet instant.
+  </li><li> On suppose que la fonction \(P\) ne s&#x27;annule pas sur \(\Intfo{0}{+\infty}\). On pose alors, pour tout
+  \(t\geqslant0\), \(F(t)=\dfrac{1}{P(t)}\).
+
+    <ol><li> Exprimer \(F&#x27;(t)\) en fonction de \(P(t)\) et \(P&#x27;(t)\).
+    </li><li> Montrer que \(P\) est solution de \((E)\) si et seulement si \(F\) est solution de l&#x27;équation
+    différentielle
+    <div class="formule">\[(E&#x27;) : y&#x27;=-\frac{3}{20}y+\frac{1}{50\,000}.\]</div>
+    </li><li> Résoudre l&#x27;équation \((E&#x27;)\).
+    </li><li> En déduire que l&#x27;unique solution de \((E)\) vérifiant \(P(0)=10\) est
+    <div class="formule">\[P : t\longmapsto\frac{7\,500}{1+749\e^{-0{,}15t}}.\]</div>
+  </li></ol>
+  </li><li> Déterminer la population limite d&#x27;éléphants dans le parc.
+  </li><li> On admet que, pour tout \(t\geqslant0\), \(P&#x27;&#x27;(t)\) est du signe de \(1-749\e^{-0{,}15t}\).
+
+    <ol><li> Déterminer, s&#x27;il existe, les coordonnées du point d&#x27;inflexion de la courbe représentative de \(P\).
+    </li><li> Justifier la phrase suivante : « la croissance de la population s&#x27;accélère jusqu&#x27;à ce que cette
+    population atteigne la moitié de sa valeur limite  ».
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-69">Voir la correction</a></p></article><article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Modèle de Gompertz</h3><span id="au:32"></span>
+Un laboratoire de recherche étudie l&#x27;évolution d&#x27;une population animale qui semble en voie de disparition. En
+2000, une étude est effectuée sur un échantillon de cette population dont l&#x27;effectif initial est égal à mille.
+Cet effectif, exprimé en milliers d&#x27;individus, est approché par une fonction \(f\) du temps \(t\), exprimé en années
+à partir de 2000.<br><br>D&#x27;après le modèle d&#x27;évolution choisi, la fonction \(f\) est dérivable, strictement positive sur
+\(\Intfo{0}{+\infty}\) et solution de l&#x27;équation différentielle
+<div class="formule">\[(E) : y&#x27;=-\frac{1}{20}\,y\big(3-\ln(y)\big).\]</div>
+
+  <ol><li> Soit \(f\) une solution de \((E)\) et \(g=\ln(f)\).
+
+    <ol><li> Justifier que \(g\) est dérivable sur \(\Intfo{0}{+\infty}\) et exprimer \(g&#x27;\) en fonction de \(f&#x27;\) et
+    de \(f\).
+    </li><li> Montrer que \(g\) est solution de l&#x27;équation différentielle \((E&#x27;) : y&#x27;=\dfrac{1}{20}y-\dfrac{3}{20}\).
+    </li><li> Résoudre l&#x27;équation \((E&#x27;)\).
+    </li><li> En déduire qu&#x27;il existe un réel \(C\) tel que, pour tout réel \(t\geqslant0\) :
+    <div class="formule">\[f(t)=\exp\left(3+C\e^{t/20}\right).\]</div>
+  </li></ol>
+  </li><li> Réciproquement, soit \(C\) un réel et \(f\) la fonction définie sur \(\Intfo{0}{+\infty}\) par
+  \(f(t)=\exp\left(3+C\e^{t/20}\right)\). Montrer que \(f\) est solution de \((E)\).
+  </li><li> La condition initiale conduit à considérer la fonction \(f\) définie pour tout \(t\geqslant0\) par
+  <div class="formule">\[f(t)=\exp\left(3-3\e^{t/20}\right).\]</div>
+
+    <ol><li> Déterminer la limite de \(f\) en \(+\infty\).
+    </li><li> Déterminer le sens de variation de \(f\) sur \(\Intfo{0}{+\infty}\).
+    </li><li> Au bout de combien d&#x27;années la taille de l&#x27;échantillon sera-t-elle inférieure à vingt individus ?
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-70">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Primitives et fonction \(\ln\)  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+
+  <ol><li> Quelles sont les primitives des fonctions suivantes ?
+  <div class="formule">\[f : x\mapsto\frac{\ln(x)}{x},\quad x\in\Intoo{0}{+\infty}\]</div>
+  <div class="formule">\[g : x\mapsto\frac{1}{x\ln(x)},\quad x\in\Intoo{1}{+\infty}\]</div>
+  </li><li> En calculant la dérivée sur \(\Intoo{0}{+\infty}\) de la fonction
+  \(u : x\mapsto\dfrac{x^2}{2}\ln(x)\), déterminer les primitives de la fonction
+  \(h : x\mapsto x\ln(x)\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> En calculant la dérivée sur \(\Intoo{0}{+\infty}\) de la fonction
+  \(v : x\mapsto x\ln(x)\), déterminer les primitives \(L\) de la fonction \(x\mapsto\ln(x)\) sur
+  \(\Intoo{0}{+\infty}\).
+</li></ol>
+</article><article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> Primitives et parité  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(f\) une fonction continue sur \(\R\) et \(F\) une primitive de \(f\).
+
+  <ol><li> Si \(f\) est impaire, qu&#x27;en est-il de la parité de \(F\) ?
+  </li><li> Si \(f\) est paire, à quelle condition initiale \(F\) doit-elle satisfaire pour
+  déterminer la parité de cette dernière ?
+</li></ol>
+</article><article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> Le carré d&#x27;une fonction  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{-\infty}{0}\) par :
+<div class="formule">\[f(x)=\frac{1}{x(x-1)}.\]</div>
+
+  <ol><li> Déterminer deux nombres réels \(a\) et \(b\) tels que :
+  <div class="formule">\[\forall x\in\Intoo{-\infty}{0},\quad f(x)=\frac{a}{x}+\frac{b}{x-1}.\]</div>
+  </li><li> Déterminer, sur \(\Intoo{-\infty}{0}\), une primitive de \(f\) et une primitive du
+  carré de \(f\).
+</li></ol>
+<em>D&#x27;après bac, série Math. Élém., Grenoble, juin 1967.</em>
+</article><article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> Changement de fonction  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On se propose de résoudre sur \(\R\) l&#x27;équation différentielle
+<div class="formule">\[(E) : y&#x27;-2y=2\left(\e^{2x}-1\right).\]</div>
+
+  <ol><li> Montrer que la fonction \(h\) définie sur \(\R\) par \(h(x)=2x\e^{2x}+1\) est solution de
+  l&#x27;équation différentielle \((E)\).
+  </li><li> On pose : \(y=z+h\). Montrer que \(y\) est solution de \((E)\) si et seulement si \(z\) est
+  solution de l&#x27;équation différentielle \((F) : z&#x27;-2z=0\). Résoudre cette dernière équation
+  différentielle et en déduire les solutions de \((E)\).
+  </li><li> Démontrer qu&#x27;il existe une solution et une seule de \((E)\) s&#x27;annulant en 0. Elle sera
+  appelée \(g\).
+</li></ol>
+<em>D&#x27;après bac, série S, Antilles-Guyane, juin 2003.</em>
+</article><article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span> La méthode d&#x27;Euler  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On veut construire, sans utiliser la fonction exponentielle, des valeurs approchées de la
+solution \(f\) sur \(\Intff{0}{1}\) de l&#x27;équation différentielle \(y&#x27;=y\) telle que \(f(0)=1\).<br><br>On choisit un entier \(n\geqslant1\), on pose \(h=\dfrac1n\) et \(x_k=kh\) pour tout entier \(k\)
+compris entre 0 et \(n\). La méthode d&#x27;Euler consiste à remplacer, entre deux points
+consécutifs, la courbe de \(f\) par sa tangente : on construit ainsi des valeurs approchées
+\(y_k\) de \(f(x_k)\) en posant \(y_0=1\) et, pour tout entier \(k\) compris entre 0 et \(n-1\) :
+<div class="formule">\[y_{k+1}=y_k+h\,y_k.\]</div>
+
+  <ol><li> Justifier, à l&#x27;aide de la tangente, l&#x27;approximation
+  \(f(x+h)\approx f(x)+hf&#x27;(x)\) pour \(h\) proche de 0, puis expliquer la relation de
+  récurrence ci-dessus.
+  </li><li> Dans cette question, \(n=4\).
+
+    <ol><li> Calculer \(y_1\), \(y_2\), \(y_3\) et \(y_4\).
+    </li><li> Dans un repère, placer les points de coordonnées \((x_k\pv y_k)\), les relier par
+    des segments, et tracer la courbe de la fonction exponentielle sur \(\Intff{0}{1}\).
+  </li></ol>
+  </li><li> Exprimer \(y_k\) en fonction de \(k\) et de \(n\). En déduire une valeur approchée de
+  \(\e\) obtenue avec la méthode d&#x27;Euler.
+  </li><li> Compléter la fonction Python ci-dessous pour qu&#x27;elle renvoie \(y_n\), puis donner les
+  valeurs renvoyées pour \(n=10\), \(n=100\) et \(n=1000\).<pre><code>def euler(n):
+    h = 1/n
+    y = 1
+    for k in range(n):
+        y = ...
+    return y</code></pre>
+
+</li></ol>
+</article><article class="exercice" id="exercice-76"><h3><span class="numero">Exercice 76</span> Une distance constante  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Le plan est rapporté à un repère orthonormé \(\left(\mathrm{O}\pv\vec\imath,\vec\jmath\right)\).
+
+  <ol><li> On désigne par \(\Cc\) la courbe représentative de la fonction exponentielle
+  \(x\mapsto\e^x\). Pour tout point M d&#x27;abscisse \(t\) appartenant à \(\Cc\), on considère le point
+  P de coordonnées \((t\pv0)\) et le point N, point d&#x27;intersection de la tangente en M à \(\Cc\)
+  avec l&#x27;axe des abscisses. Montrer que la distance PN est constante.<div class="centre">
+  <figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+  </div>
+  </li><li> Soit \(f\) une fonction définie sur \(\R\), strictement positive, dérivable et dont la
+  dérivée est strictement positive. Pour tout point M d&#x27;abscisse \(t\) appartenant à la courbe
+  représentative de \(f\), on considère le point P de coordonnées \((t\pv0)\) et le point N,
+  point d&#x27;intersection de la tangente en M à la courbe représentative de \(f\) avec l&#x27;axe des
+  abscisses.
+
+    <ol><li> Calculer la distance PN en fonction de \(f(t)\) et de \(f&#x27;(t)\).
+    </li><li> Déterminer les fonctions \(f\) pour lesquelles la distance PN est constante.
+  </li></ol>
+</li></ol>
+<em>D&#x27;après les exercices de l&#x27;Inspection générale, 2003 et 2004.</em>
+</article><article class="exercice" id="exercice-77"><h3><span class="numero">Exercice 77</span> Non linéaire  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soit \(\lambda\) un réel tel que \(0&lt;\lambda\leqslant1\). On désigne par \(I\) l&#x27;intervalle
+\(\Intoo{-\infty}{\tfrac12}\), et on considère l&#x27;équation différentielle avec condition
+initiale
+<div class="formule">\[y&#x27;=y^2+\lambda y\quad\text{et}\quad y(0)=1. \tag{1}\]</div>
+On cherche une solution de cette équation de la forme \(x\mapsto y(x)\), qui soit définie (et
+dérivable) sur \(I\) et qui ne s&#x27;annule en aucun point de \(I\). Pour la trouver, on fait le
+changement de fonction inconnue
+<div class="formule">\[z=\frac1y.\]</div>
+
+  <ol><li> Vérifier que \(z\) est solution d&#x27;une équation différentielle du premier ordre à
+  coefficients constants que l&#x27;on déterminera.
+  </li><li> Résoudre cette équation et montrer qu&#x27;on a
+  <div class="formule">\[\forall x\in I,\quad z(x)=\left(1+\frac1\lambda\right)\e^{-\lambda x}-\frac1\lambda.
+    \tag{2}\]</div>
+  </li><li> Grâce à la relation bien connue
+  <div class="formule">\[\forall t&gt;0,\quad\ln(t)\leqslant t-1,\]</div>
+  démontrer la relation
+  <div class="formule">\[\forall u\geqslant0,\quad\ln(1+u)\geqslant\frac{u}{1+u}.\]</div>
+  </li><li>
+
+    <ol><li> Utiliser la minoration précédente pour prouver
+    <div class="formule">\[\forall\lambda\in\Intof{0}{1},\quad\frac1\lambda\ln(1+\lambda)\geqslant\frac12.\]</div>
+    </li><li> En déduire que la fonction \(z\) définie par (2) ne s&#x27;annule pas sur \(I\).
+  </li></ol>
+  </li><li> Déduire de tout ceci une fonction \(y\) solution de (1), définie et dérivable sur \(I\).
+  Expliciter-la.
+</li></ol>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-39"><h3>Exercice 39</h3> Dérivée d&#x27;un produit, avec \(\left(\e^{x^2-1}\right)&#x27;=2x\e^{x^2-1}\) :
+\(F&#x27;(x)=\big(2+(2x+1)\times2x\big)\e^{x^2-1}=f(x)\).<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> \(\big(\sin(\ln x)\big)&#x27;=\frac{\cos(\ln x)}{x}\), \(\big(\cos(\ln x)\big)&#x27;=-\frac{\sin(\ln x)}{x}\) :
+\(f&#x27;(x)=\frac12\big(\sin(\ln x)-\cos(\ln x)\big)+\frac12\big(\cos(\ln x)+\sin(\ln x)\big)=g(x)\).<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> \(F&#x27;(x)=-\frac{2x}{\left(1+x^2\right)^2}=f(x)\). \(F_0=F+C\) et \(F_0(1)=\frac12+C=3\) :
+\(F_0(x)=\frac{1}{1+x^2}+\frac52\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> \(F&#x27;=\frac{u&#x27;}{u}\) avec \(u=1+\e^x&gt;0\). \(F_0(x)=\ln\left(1+\e^x\right)-\ln(2)\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>a.</strong> \(h&lt;0\) sur \(\Intoo{-\infty}{1}\), donc \(H\) est décroissante sur \(\Intof{-\infty}{1}\) ; avec
+\(H(0)=0\) : \(H\geqslant0\) sur \(\Intof{-\infty}{0}\) (et \(H\leqslant0\) sur \(\Intff{0}{1}\)).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> \(F&#x27;(x)=(4ax+a+4b)\e^{4x+3}\) : \(4a=8\) et \(a+4b=14\), donc \(a=2\), \(b=3\).<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> \(F&#x27;(x)=\left(-3ax^2+(2a-3b)x+b-3c\right)\e^{1-3x}\) : \(a=1\), \(b=0\), \(c=-4\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> \(F_1(x)=\frac{x^6}{6}+\frac{x^5}{5}-\frac{x^4}{4}+\frac{x^2}{2}-x\) 
+\(F_2(x)=3\ln(x)+\frac2x\) 
+\(F_3(x)=x^7+2\e^{4x+2}+\frac{1}{2x^2}\) 
+\(F_4(x)=\frac45x^5+x^3+\frac5x-\frac{2}{3x^6}\) 
+\(F_5(x)=\frac35\e^{5x+2}\) 
+\(F_6(x)=\frac{\e^{3x}}{3}+\frac{x^5}{5}-\ln(x)\) 
+\(F_7(x)=-\frac{1}{2x^2}+\frac{5}{3x^3}\) 
+\(f_8(x)=2x^2+\frac3x+\frac{1}{x^3}\) : \(F_8(x)=\frac23x^3+3\ln(x)-\frac{1}{2x^2}\).<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> <strong>1.</strong> \(x^2+x-10\) 
+<strong>2.</strong> \(2\ln(x)-\frac1x+4\) 
+<strong>3.</strong> \(\frac23\e^{3x-4}+x+3\) 
+<strong>4.</strong> Sur \(\Intoo{-\infty}{0}\), \(\frac3x=3\frac{u&#x27;}{u}\) avec \(u=-x&gt;0\) : \(3\ln(-x)+\frac{x^2}{2}+\frac32\).<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> \(F_1(x)=\frac13\sin(3x)+\frac25\cos(5x)\) 
+\(F_2(x)=\sin(x)+\cos(x)\) 
+\(F_3(x)=\sin\left(x^2\right)\) (\(u&#x27;\cos u\)) 
+\(F_4(x)=\frac12\sin^2(x)\) (\(u&#x27;u\)).<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> \(F_1=\e^{2x^2+x+3}\) 
+\(F_2=\ln\left(x^2+3x+3\right)\) (\(\Delta&lt;0\), donc \(u&gt;0\)) 
+\(F_3=\frac{1}{3+\e^{2x}}\) 
+\(F_4=\frac13\e^{x^3}\) 
+\(F_5=2\ln\left(x^2+5x+7\right)\) 
+\(F_6=\frac23\sqrt{x^3+3x}\) 
+\(F_7=\e^{1/x}\) 
+\(F_8=\frac12\e^{x^2-5}\) 
+\(F_9=2\e^{\sqrt x}\) 
+\(F_{10}=\ln\left(x^4-3x^2+5\right)\) (\(X=x^2\) : \(\Delta&lt;0\)) 
+\(F_{11}=-\frac{1}{5x^2+7}\) 
+\(F_{12}=\frac{1}{x^2+5x}\) (\(-\frac{u&#x27;}{u^2}\) avec \(u=x^2+5x\)).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="correction-50"><h3>Exercice 50</h3> <strong>1.</strong> \(\frac13\e^{x^3}+\frac83\) 
+<strong>2.</strong> \(\ln\left(1+x^2\right)+7-\ln(5)\) 
+<strong>3.</strong> \(f=2\frac{u&#x27;}{u}\), \(u=2x^2+2x+1&gt;0\) : \(2\ln\left(2x^2+2x+1\right)+3\) 
+<strong>4.</strong> \(f=\frac32\times\left(-\frac{u&#x27;}{u^2}\right)\) : \(\frac{3}{2\left(x^2+1\right)}+2\).<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="correction-51"><h3>Exercice 51</h3> <strong>1.</strong> \(a+b=0\) et \(3a-b=1\) : \(a=\frac14\), \(b=-\frac14\). 
+<strong>2.</strong> \(\frac14\ln(x-1)-\frac14\ln(x+3)=\frac14\ln\left(\frac{x-1}{x+3}\right)\).<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article><article class="reponse" id="correction-52"><h3>Exercice 52</h3> <strong>c.</strong> \(\left(\frac12H(2x)\right)&#x27;=\frac12\times2h(2x)=k(x)\).<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article><article class="reponse" id="correction-53"><h3>Exercice 53</h3> \(f&#x27;(x)=3\e^{3x}\) et \(3f(x)-3=3\e^{3x}\).<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article><article class="reponse" id="correction-54"><h3>Exercice 54</h3> \((1+x)\times\left(-\frac{1}{(1+x)^2}\right)+\frac{1}{1+x}=0\).<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article><article class="reponse" id="correction-55"><h3>Exercice 55</h3> \(f&#x27;(x)=\frac{\e^{-x}}{\left(1+\e^{-x}\right)^2}\) et \(1-f(x)=\frac{\e^{-x}}{1+\e^{-x}}\).<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article><article class="reponse" id="correction-56"><h3>Exercice 56</h3> \(f&#x27;(x)=(\lambda x+\lambda+\mu)\e^x\), \(f&#x27;&#x27;(x)=(\lambda x+2\lambda+\mu)\e^x\) : la somme
+\(f&#x27;&#x27;-2f&#x27;+f\) est nulle.<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article><article class="reponse" id="correction-57"><h3>Exercice 57</h3> <strong>1.</strong> \(-7\e^{8x+16}\) 
+<strong>2.</strong> \(3\e^{2x-4}\) 
+<strong>3.</strong> \(-5\e^{-4x-4}\) 
+<strong>4.</strong> \(2\e^{-7x}\) 
+<strong>5.</strong> \(3\e^{\frac{2-2x}{3}}\) 
+<strong>6.</strong> La fonction nulle.<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article><article class="reponse" id="correction-58"><h3>Exercice 58</h3> <strong>1.</strong> \(N(t)=N_0\e^{-kt}\). 
+<strong>2.a.</strong> \(\e^{-k\tau}=\frac12\) : \(\tau=\frac{\ln(2)}{k}\). 
+<strong>b.</strong> \(k=\frac{\ln(2)}{5730}\approx1{,}21\times10^{-4}\). 
+<strong>3.</strong> \(\e^{-kt}=0{,}53\) : \(t=-\frac{\ln(0{,}53)}{k}\approx5\,248\) ans, donc vers 3300 av. J.-C.<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article><article class="reponse" id="correction-59"><h3>Exercice 59</h3> <strong>1.</strong> \(C\e^{4x}\)  <strong>2.</strong> \(-\frac14\) 
+<strong>3.</strong> \(x\longmapsto C\e^{4x}-\frac14\) 
+<strong>4.</strong> \(f_0(x)=\frac{21}{4}\e^{4x-12}-\frac14\).<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article><article class="reponse" id="correction-60"><h3>Exercice 60</h3> <strong>1.</strong> \(\frac53\e^{3x-9}-\frac23\) 
+<strong>2.</strong> \(y&#x27;=\frac52y-\frac12\) : \(\frac95\e^{5x/2}+\frac15\) 
+<strong>3.</strong> La fonction constante \(-2\).<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article><article class="reponse" id="correction-61"><h3>Exercice 61</h3> <strong>1.</strong> \(225\) 
+<strong>2.</strong> \(C\e^{-6t}+25\) 
+<strong>3.</strong> \(C+25=225\). 
+<strong>4.</strong> \(25\) : la température de la boulangerie. 
+<strong>5.</strong> \(\e^{-6t}\leqslant\frac{3}{40}\iff t\geqslant\frac16\ln\left(\frac{40}{3}\right)\approx0{,}432\) h :
+environ 26 minutes.<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article><article class="reponse" id="correction-62"><h3>Exercice 62</h3> <strong>1.</strong> \(T(t)=80\e^{-\frac{\ln(2)}{7}t}+20\) 
+<strong>2.</strong> \(20\) 
+<strong>3.</strong> \(\e^{-\frac{\ln(2)}{7}t}\leqslant\frac{1}{16}\iff t\geqslant\frac{7\ln(16)}{\ln(2)}=28\) : au bout de
+28 minutes.<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article><article class="reponse" id="correction-63"><h3>Exercice 63</h3> <strong>1.</strong> \(u&#x27;=-\frac{1}{RC}u+\frac{E}{RC}\) : \(u(t)=E\left(1-\e^{-\frac{t}{RC}}\right)\). 
+<strong>2.</strong> \(E\) 
+<strong>3.</strong> \(y=\frac{E}{RC}\,t\) 
+<strong>4.</strong> \(\tau=RC\) : point \((RC\pv E)\). 
+<strong>5.</strong> \(u(\tau)=E\left(1-\e^{-1}\right)\approx0{,}632E\).<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article><article class="reponse" id="correction-64"><h3>Exercice 64</h3> \(z&#x27;=-2z+3\) : \(z(x)=C\e^{-2x}+\frac32\), puis
+\(y(x)=K\e^{-2x}+\frac32x+D\), \(K\) et \(D\) réels.<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article><article class="reponse" id="correction-65"><h3>Exercice 65</h3> <strong>1.</strong> \(C\e^{4x}\) 
+<strong>2.</strong> \(f&#x27;-\varphi&#x27;=4f+3x-1-(4\varphi+3x-1)=4(f-\varphi)\). 
+<strong>3.</strong> \(v&#x27;(x)=-\frac34\) et \(4v(x)+3x-1=-3x+\frac14+3x-1=-\frac34\). 
+<strong>4.</strong> \(x\longmapsto C\e^{4x}-\frac34x+\frac{1}{16}\).<p class="navigation-correction"><a href="#exercice-65">Retour à l’exercice</a></p></article><article class="reponse" id="correction-66"><h3>Exercice 66</h3> <strong>1.</strong> \(C\e^{-x/2}\) 
+<strong>2.</strong> \(2\varphi&#x27;+\varphi=(4ax+2b)\e^{-x/2}\) : \(a=\frac14\), \(b=\frac12\). 
+<strong>3.</strong> \(x\longmapsto\left(\frac14x^2+\frac12x+C\right)\e^{-x/2}\).<p class="navigation-correction"><a href="#exercice-66">Retour à l’exercice</a></p></article><article class="reponse" id="correction-67"><h3>Exercice 67</h3> <strong>1.</strong> \((f_1+f_2)&#x27;=af_1+g_1+af_2+g_2\). 
+<strong>2.a.</strong> La constante \(-1\). 
+<strong>b.</strong> \(3\alpha\e^{3x}=2\alpha\e^{3x}+\e^{3x}\) : \(\alpha=1\). 
+<strong>c.</strong> \(x\longmapsto C\e^{2x}+\e^{3x}-1\).<p class="navigation-correction"><a href="#exercice-67">Retour à l’exercice</a></p></article><article class="reponse" id="correction-68"><h3>Exercice 68</h3> <strong>1.</strong> \(C\e^{-x}\) 
+<strong>2.a.</strong> \(f&#x27;(x)=\big(C&#x27;(x)-C(x)\big)\e^{-x}\). 
+<strong>b.</strong> \(f&#x27;+f=C&#x27;(x)\e^{-x}\). 
+<strong>c.</strong> \(C(x)=\ln\left(1+\e^x\right)\) (forme \(\frac{u&#x27;}{u}\)). 
+<strong>3.</strong> \(x\longmapsto\big(K+\ln\left(1+\e^x\right)\big)\e^{-x}\).<p class="navigation-correction"><a href="#exercice-68">Retour à l’exercice</a></p></article><article class="reponse" id="correction-69"><h3>Exercice 69</h3> <strong>1.</strong> \(P&#x27;=P\left(\frac{3}{20}-\frac{P}{50\,000}\right)&gt;0\) si \(0&lt;P&lt;7\,500\). 
+<strong>2.a.</strong> \(F&#x27;=-\frac{P&#x27;}{P^2}\). 
+<strong>b.</strong> Diviser \((E)\) par \(P^2\). 
+<strong>c.</strong> \(C\e^{-0{,}15t}+\frac{1}{7\,500}\). 
+<strong>d.</strong> \(P=\frac{7\,500}{1+7\,500C\e^{-0{,}15t}}\) et \(P(0)=10\) : \(7\,500C=749\). 
+<strong>3.</strong> \(7\,500\) éléphants. 
+<strong>4.a.</strong> \(P&#x27;&#x27;\) change de signe en \(t_0=\frac{\ln(749)}{0{,}15}\approx44{,}1\) : point
+\(\left(t_0\pv3\,750\right)\). 
+<strong>b.</strong> \(P&#x27;\) croît sur \(\Intff{0}{t_0}\), décroît ensuite, et \(P(t_0)=3\,750=\frac{7\,500}{2}\).<p class="navigation-correction"><a href="#exercice-69">Retour à l’exercice</a></p></article><article class="reponse" id="correction-70"><h3>Exercice 70</h3> <strong>1.a.</strong> \(g&#x27;=\frac{f&#x27;}{f}\). 
+<strong>b.</strong> Diviser \((E)\) par \(f&gt;0\). 
+<strong>c.</strong> \(C\e^{t/20}+3\). 
+<strong>d.</strong> \(f=\e^g\). 
+<strong>2.</strong> \(f&#x27;(t)=\frac{C}{20}\e^{t/20}f(t)\) et \(3-\ln\big(f(t)\big)=-C\e^{t/20}\). 
+<strong>3.a.</strong> \(0\) 
+<strong>b.</strong> \(f&#x27;(t)=-\frac{3}{20}\e^{t/20}f(t)&lt;0\) : décroissante. 
+<strong>c.</strong> \(f(t)&lt;0{,}02\iff t&gt;20\ln\left(\frac{3-\ln(0{,}02)}{3}\right)\approx16{,}7\) : au bout de 17 ans.<p class="navigation-correction"><a href="#exercice-70">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

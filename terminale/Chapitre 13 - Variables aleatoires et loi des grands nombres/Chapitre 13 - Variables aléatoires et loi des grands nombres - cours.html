@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Variables aléatoires et loi des grands nombres · Cours</title>
+<title>Variables aléatoires et loi des grands nombres</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,27 +11,531 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
+.partie h2 > span:first-child { flex-shrink: 0; }
+.partie h2 > b { min-width: 0; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "et": "\\ \\text{et}\\", "loiB": ["\\mathscr{B}(#1\\pv #2)", 2]}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 13 · Cours</p>
 <h1>Variables aléatoires et loi des grands nombres</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_va_grands_nombres.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Opérations sur les variables aléatoires</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Échantillon d’une loi de probabilité</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Loi des grands nombres</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><figure class="document-source "><img src="extraits-pdf/cours-001.png" width="878" height="829" alt="Introduction et objectifs · page 1 du PDF" loading="lazy" decoding="async"></figure><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> Opérations sur les variables aléatoires</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="90" alt="Opérations sur les variables aléatoires · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1254" alt="Opérations sur les variables aléatoires · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1149" alt="Opérations sur les variables aléatoires · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1154" alt="Opérations sur les variables aléatoires · page 4 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1263" alt="Opérations sur les variables aléatoires · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1266" alt="Opérations sur les variables aléatoires · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="819" alt="Opérations sur les variables aléatoires · page 7 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Opérations sur les variables aléatoires</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Échantillon d&#x27;une loi de probabilité</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Loi des grands nombres</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<div class="encadre histoire"><h3>Note historique · de Bernoulli à Tchebychev</h3>
+
+
+  <img class="portrait" src="figures-web/tchebychev.png" alt="Portrait historique" loading="lazy"><br>
+   Pafnouti Tchebychev (1821--1894)
+
+
+Pourquoi la fréquence des Pile, quand on lance une pièce un très grand nombre de fois, se rapproche-t-elle de
+\(\frac12\) ? En 1713, dans l&#x27;<em>Ars Conjectandi</em>, <strong>Jacques Bernoulli</strong> démontre une première
+<strong>loi des grands nombres</strong>, pour la loi binomiale (chapitre 8) ; sa preuve occupe plusieurs pages de calculs.
+En 1853, le Français <strong>Irénée-Jules Bienaymé</strong> énonce une inégalité très simple qui mesure, à l&#x27;aide de la
+variance, la probabilité de s&#x27;écarter de l&#x27;espérance. En 1867, le Russe <strong>Pafnouti Tchebychev</strong>, professeur
+à Saint-Pétersbourg, la démontre de façon indépendante et en déduit en quelques lignes la loi des grands nombres
+pour des moyennes quelconques : c&#x27;est la démonstration de la partie 3. Ses élèves, dont <strong>Andreï Markov</strong>,
+fondent une grande école russe de probabilités, et <strong>Andreï Kolmogorov</strong> donne en 1933 les axiomes de la
+théorie moderne des probabilités.<br><br> Sources : Wikipédia, articles « Pafnouti Tchebychev  », « Inégalité de Bienaymé-Tchebychev  »et « Loi des grands nombres  ».
+
+</div><div class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+
+  <ul class="liste-objectifs"><li> Déterminer la loi d&#x27;une somme de deux variables aléatoires.
+  </li><li> Utiliser la linéarité de l&#x27;espérance et la variance d&#x27;une somme de variables indépendantes.
+  </li><li> Décomposer une variable aléatoire en somme de variables plus simples.
+</li></ul>
+
+
+
+  <ul class="liste-objectifs"><li> Connaître l&#x27;espérance et la variance de la loi binomiale.
+  </li><li> Appliquer l&#x27;inégalité de Bienaymé-Tchebychev et l&#x27;inégalité de concentration.
+  </li><li> Déterminer une taille d&#x27;échantillon ; comprendre la loi des grands nombres.
+</li></ul>
+
+</div><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> <b>Opérations sur les variables aléatoires</b></h2>Dans tout le chapitre, \(\Omega\) est l&#x27;univers <strong>fini</strong> d&#x27;une expérience aléatoire, muni d&#x27;une probabilité
+\(\mathbb{P}\), et toutes les variables aléatoires sont définies sur ce <strong>même</strong> univers. Lorsque l&#x27;expérience est
+une succession d&#x27;épreuves, \(\Omega\) est l&#x27;univers de l&#x27;expérience tout entière (proposition 2 du chapitre 8).<h3>Rappels de Première</h3><div class="encadre bleu"><h3>Définition 1 · variable aléatoire, loi de probabilité</h3>
+<span id="def:va"></span>
+
+  <ol><li> Une <strong>variable aléatoire</strong> \(X\) sur \(\Omega\) est une fonction qui, à chaque issue \(\omega\) de \(\Omega\),
+        associe un nombre réel \(X(\omega)\).
+  </li><li> Si \(x_1\), \(x_2\), …, \(x_r\) sont les valeurs prises par \(X\), on note \(\{X=x_i\}\) l&#x27;événement formé des issues
+        \(\omega\) telles que \(X(\omega)=x_i\). Donner la <strong>loi de probabilité</strong> de \(X\), c&#x27;est donner les probabilités
+        \(\mathbb{P}(X=x_i)\) pour tout \(i\) ; leur somme vaut \(1\).
+</li></ol>
+</div><div class="encadre bleu"><h3>Définition 2 · espérance, variance, écart-type</h3>
+<span id="def:EV"></span>
+Soit \(X\) une variable aléatoire prenant les valeurs \(x_1\), …, \(x_r\).
+<div class="formule">\[E(X)=\sum_{i=1}^{r}x_i\,\mathbb{P}(X=x_i),\qquad V(X)=\sum_{i=1}^{r}\big(x_i-E(X)\big)^2\,\mathbb{P}(X=x_i),\qquad
+   \sigma(X)=\sqrt{V(X)}.\]</div>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> \(\displaystyle\sum_{i=1}^{r}a_i\) (chapitre 2) désigne la somme \(a_1+a_2+\cdots+a_r\).
+  </li><li> L&#x27;espérance est la <strong>moyenne</strong> des valeurs de \(X\), pondérées par leurs probabilités : c&#x27;est la valeur
+        moyenne que l&#x27;on obtient en répétant l&#x27;expérience un grand nombre de fois (partie 3). La variance et
+        l&#x27;écart-type mesurent la <strong>dispersion</strong> des valeurs de \(X\) autour de \(E(X)\).
+</li></ul>
+</div>Le théorème suivant permet de calculer une espérance « issue par issue  », en additionnant sur toutes les
+issues de \(\Omega\), sans passer par la loi : c&#x27;est l&#x27;outil de toutes les démonstrations de la partie 1.<div class="encadre rouge"><h3>Théorème 3 · de transfert</h3>
+<span id="th:transfert"></span>
+Soit \(X\) une variable aléatoire sur \(\Omega\), prenant les valeurs \(x_1\), …, \(x_r\).
+
+  <ol><li> <strong>Espérance sur les issues :</strong> \(E(X)=\displaystyle\sum_{\omega\in\Omega}X(\omega)\,\mathbb{P}(\{\omega\})\).
+  </li><li> <strong>Transfert :</strong> soit \(g\) une fonction définie sur \(\mathbb{R}\). On note \(g(X)\) la variable aléatoire,
+        c&#x27;est-à-dire la fonction définie sur \(\Omega\), donnée par
+        <div class="formule">\[g(X) : \omega\longmapsto g\big(X(\omega)\big).\]</div>
+        Alors
+        <div class="formule">\[E\big(g(X)\big)=\sum_{\omega\in\Omega}g\big(X(\omega)\big)\,\mathbb{P}(\{\omega\})=\sum_{i=1}^{r}g(x_i)\,\mathbb{P}(X=x_i).\]</div>
+  </li><li> En particulier, \(V(X)=\displaystyle\sum_{\omega\in\Omega}\big(X(\omega)-E(X)\big)^2\,\mathbb{P}(\{\omega\})\).
+</li></ol>
+Les sommes \(\sum_{\omega\in\Omega}\) portent sur toutes les <strong>issues</strong> \(\omega\) de l&#x27;univers \(\Omega\) ; la somme
+\(\sum_{i=1}^{r}\) porte sur toutes les <strong>valeurs</strong> \(x_i\) prises par \(X\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>(1) On regroupe les issues selon la valeur prise par \(X\).</strong> Les événements \(\{X=x_1\}\), …, \(\{X=x_r\}\)
+forment une <strong>partition</strong> de \(\Omega\) : chaque issue est dans un et un seul d&#x27;entre eux (figure <a href="#fig:partition">1</a>).
+On peut donc calculer la somme \(\sum_{\omega\in\Omega}X(\omega)\,\mathbb{P}(\{\omega\})\) paquet par paquet : d&#x27;abord les issues de
+\(\{X=x_1\}\), puis celles de \(\{X=x_2\}\), etc. Pour toute issue \(\omega\) de l&#x27;événement \(\{X=x_i\}\), on a \(X(\omega)=x_i\) :
+dans ce paquet, tous les termes ont le même facteur \(x_i\), que l&#x27;on met en facteur. Ainsi
+<div class="formule">\[\sum_{\omega\in\Omega}X(\omega)\,\mathbb{P}(\{\omega\})
+   =\sum_{i=1}^{r}\ \sum_{\omega\in\{X=x_i\}}x_i\,\mathbb{P}(\{\omega\})
+   =\sum_{i=1}^{r}x_i\sum_{\omega\in\{X=x_i\}}\mathbb{P}(\{\omega\})
+   =\sum_{i=1}^{r}x_i\,\mathbb{P}(X=x_i)=E(X),\]</div>
+car la probabilité d&#x27;un événement est la somme des probabilités de ses issues.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> Exemple : on lance deux pièces équilibrées et \(X\) est le nombre de Pile. Les trois événements \(\{X=0\}\),
+\(\{X=1\}\) et \(\{X=2\}\) forment une partition de \(\Omega\). Dans la somme sur les issues, on regroupe les deux issues
+\(PF\) et \(FP\) de \(\{X=1\}\) :
+\(1\times\mathbb{P}(\{PF\})+1\times\mathbb{P}(\{FP\})=1\times\mathbb{P}(X=1)\). D&#x27;où
+\(\sum_{\omega\in\Omega}X(\omega)\,\mathbb{P}(\{\omega\})=0\times\frac14+1\times\frac12+2\times\frac14=1=E(X)\).</p><span id="fig:partition"></span>
+</div><strong>(2) Première égalité.</strong> \(g(X)\) est une variable aléatoire : on applique le point (1) à \(g(X)\), à la place
+de \(X\). On obtient \(E\big(g(X)\big)=\sum_{\omega\in\Omega}g\big(X(\omega)\big)\,\mathbb{P}(\{\omega\})\).<br><br><strong>Seconde égalité.</strong> On regroupe encore les issues selon la valeur de \(X\), exactement comme en (1) : pour toute
+issue \(\omega\) de \(\{X=x_i\}\), \(g\big(X(\omega)\big)=g(x_i)\), donc
+<div class="formule">\[\sum_{\omega\in\Omega}g\big(X(\omega)\big)\mathbb{P}(\{\omega\})
+   =\sum_{i=1}^{r}\ \sum_{\omega\in\{X=x_i\}}g(x_i)\,\mathbb{P}(\{\omega\})
+   =\sum_{i=1}^{r}g(x_i)\,\mathbb{P}(X=x_i).\]</div><strong>(3)</strong> Avec \(g(x)=\big(x-E(X)\big)^2\), le point (2) donne
+<div class="formule">\[\sum_{\omega\in\Omega}\big(X(\omega)-E(X)\big)^2\,\mathbb{P}(\{\omega\})=\sum_{i=1}^{r}\big(x_i-E(X)\big)^2\,\mathbb{P}(X=x_i),\]</div>
+qui est \(V(X)\) par la définition <a href="#def:EV">2</a>.
+</div><h3>Somme de variables aléatoires, produit par un réel</h3><div class="encadre bleu"><h3>Définition 4 · opérations sur les variables aléatoires</h3>
+<span id="def:operations"></span>
+Soit \(X\) et \(Y\) deux variables aléatoires sur \(\Omega\), et \(a\), \(b\) deux réels.
+
+  <ol><li> \(aX+b\) est la variable aléatoire qui, à chaque issue \(\omega\), associe \(aX(\omega)+b\).
+  </li><li> La <strong>somme</strong> \(X+Y\) est la variable aléatoire qui, à chaque issue \(\omega\), associe \(X(\omega)+Y(\omega)\).
+</li></ol>
+On définit de même la somme \(X_1+X_2+\cdots+X_n\) de \(n\) variables aléatoires.
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Si \(a\neq 0\), \(aX+b\) prend les valeurs \(ax_i+b\), avec \(\mathbb{P}(aX+b=ax_i+b)=\mathbb{P}(X=x_i)\).
+  </li><li> \(X+Y\) prend les valeurs \(s=x_i+y_j\), et \(\mathbb{P}(X+Y=s)\) est la somme des probabilités
+        \(\mathbb{P}(X=x_i\et Y=y_j)\) pour tous les couples tels que \(x_i+y_j=s\) (voir activité 1).
+</li></ul>
+</div><div class="encadre vert"><h3>Méthode · déterminer la loi d&#x27;une somme \(Z=X+Y\)</h3>
+On écrit les valeurs prises par \(Z\) ; pour chacune d&#x27;elles, on cherche tous les couples de valeurs de \(X\) et de \(Y\)
+qui donnent cette somme, et on additionne leurs probabilités. On peut calculer la dernière probabilité en
+utilisant que leur somme vaut \(1\).
+</div><div class="encadre orange"><h3>Exemple 1 · loi d&#x27;une somme, avec et sans remise</h3>
+<span id="ex:urne"></span>
+Une urne contient trois jetons rouges marqués « 0  »et deux jetons bleus marqués « 1  ». On tire au hasard un
+jeton, puis un second. On note \(X\) le numéro du premier jeton, \(Y\) celui du second et \(Z=X+Y\). Déterminer la loi
+de \(Z\) si les tirages se font <strong>1.</strong> avec remise ; <strong>2.</strong> sans remise.
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Valeurs</strong>.  \(X\) et \(Y\) prennent les valeurs \(0\) et \(1\), donc \(Z\) prend les valeurs \(0\), \(1\) et \(2\). Au premier
+tirage, \(\mathbb{P}(X=0)=\frac35=0{,}6\) et \(\mathbb{P}(X=1)=0{,}4\).<br><br><strong>1</strong>.  Avec remise, les deux tirages sont des épreuves indépendantes et \(\mathbb{P}(Y=0)=0{,}6\), \(\mathbb{P}(Y=1)=0{,}4\) :<br>
+\(\mathbb{P}(Z=0)=\mathbb{P}(X=0\et Y=0)=0{,}6\times 0{,}6=0{,}36\) ;   \(\mathbb{P}(Z=2)=\mathbb{P}(X=1\et Y=1)=0{,}4\times0{,}4=0{,}16\) ;<br>
+\(\mathbb{P}(Z=1)=\mathbb{P}(X=0\et Y=1)+\mathbb{P}(X=1\et Y=0)=0{,}24+0{,}24=0{,}48\)   (on vérifie : \(0{,}36+0{,}48+0{,}16=1\)).<br><br><strong>2</strong>.  Sans remise, la composition de l&#x27;urne change : \(\mathbb{P}_{\{X=0\}}(Y=0)=\frac24\) et \(\mathbb{P}_{\{X=1\}}(Y=1)=\frac14\), donc<br>
+\(\mathbb{P}(Z=0)=\mathbb{P}(X=0)\times\mathbb{P}_{\{X=0\}}(Y=0)=0{,}6\times 0{,}5=0{,}3\) ;  
+\(\mathbb{P}(Z=2)=0{,}4\times 0{,}25=0{,}1\) ;   \(\mathbb{P}(Z=1)=1-0{,}3-0{,}1=0{,}6\).<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(z\) </td><td> \(0\) </td><td> \(1\) </td><td> \(2\)</td></tr><tr><td>\(\mathbb{P}(Z=z)\) avec remise </td><td> \(0{,}36\) </td><td> \(0{,}48\) </td><td> \(0{,}16\)</td></tr></tbody></table></div>  
+<div class="tableau"><table><tbody><tr><td>\(z\) </td><td> \(0\) </td><td> \(1\) </td><td> \(2\)</td></tr><tr><td>\(\mathbb{P}(Z=z)\) sans remise </td><td> \(0{,}3\) </td><td> \(0{,}6\) </td><td> \(0{,}1\)</td></tr></tbody></table></div>
+</div>
+</div><h3>Variables aléatoires indépendantes</h3><div class="encadre bleu"><h3>Définition 5 · variables aléatoires indépendantes</h3>
+<span id="def:independance"></span>
+
+  <ol><li> Deux variables aléatoires \(X\) et \(Y\) sont <strong>indépendantes</strong> si, pour toute valeur \(x_i\) de \(X\) et toute
+        valeur \(y_j\) de \(Y\),
+        <div class="formule">\[\mathbb{P}(X=x_i\et Y=y_j)=\mathbb{P}(X=x_i)\times\mathbb{P}(Y=y_j).\]</div>
+  </li><li> Des variables aléatoires \(X_1\), …, \(X_n\) sont <strong>indépendantes</strong> si, pour toutes valeurs \(a_1\), …,
+        \(a_n\) prises respectivement par \(X_1\), …, \(X_n\),
+        <div class="formule">\[\mathbb{P}(X_1=a_1\et X_2=a_2\et\cdots\et X_n=a_n)=\mathbb{P}(X_1=a_1)\times\mathbb{P}(X_2=a_2)\times\cdots\times\mathbb{P}(X_n=a_n).\]</div>
+</li></ol>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> En pratique : si chaque \(X_k\) ne dépend que du résultat de la \(k\)-ième épreuve d&#x27;une succession d&#x27;épreuves
+        <strong>indépendantes</strong>, alors \(X_1\), …, \(X_n\) sont indépendantes, car la probabilité d&#x27;un chemin de l&#x27;arbre
+        est le produit des probabilités de ses branches (proposition 3 du chapitre 8). C&#x27;est le cas dans
+        l&#x27;exemple <a href="#ex:urne">1</a> avec remise.
+  </li><li> Sans remise, \(X\) et \(Y\) ne sont pas indépendantes : \(\mathbb{P}(X=1\et Y=1)=0{,}1\), alors que
+        \(\mathbb{P}(Y=1)=0{,}4\times0{,}25+0{,}6\times0{,}5=0{,}4\) et \(\mathbb{P}(X=1)\times\mathbb{P}(Y=1)=0{,}16\).
+  </li><li> Si \(X_1\), …, \(X_n\) sont indépendantes, deux quelconques d&#x27;entre elles le sont aussi. Par exemple, pour
+        \(X_1\) et \(X_2\), on additionne l&#x27;égalité (2) sur toutes les valeurs \(a_3\), …, \(a_n\) : à gauche on obtient
+        \(\mathbb{P}(X_1=a_1\et X_2=a_2)\) ; à droite, \(\mathbb{P}(X_1=a_1)\,\mathbb{P}(X_2=a_2)\) multiplié par
+        \(\big(\sum_{a_3}\mathbb{P}(X_3=a_3)\big)\cdots\big(\sum_{a_n}\mathbb{P}(X_n=a_n)\big)=1\times\cdots\times1\).
+</li></ul>
+</div><h3>Espérance et variance</h3><div class="encadre vert"><h3>Proposition 6 · transformation affine</h3>
+<span id="prop:affine"></span>
+Soit \(X\) une variable aléatoire et \(a\), \(b\) deux réels. Alors
+<div class="formule">\[E(aX+b)=aE(X)+b,\qquad V(aX+b)=a^2V(X)\qquad\text{et}\qquad\sigma(aX+b)=|a|\,\sigma(X).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après le théorème de transfert (théorème <a href="#th:transfert">3</a>), et puisque \(\sum_{\omega\in\Omega}\mathbb{P}(\{\omega\})=\mathbb{P}(\Omega)=1\) :
+<div class="formule">\[E(aX+b)=\sum_{\omega\in\Omega}\big(aX(\omega)+b\big)\mathbb{P}(\{\omega\})
+   =a\sum_{\omega\in\Omega}X(\omega)\mathbb{P}(\{\omega\})+b\sum_{\omega\in\Omega}\mathbb{P}(\{\omega\})=aE(X)+b.\]</div>
+Ensuite, \(aX(\omega)+b-E(aX+b)=aX(\omega)+b-aE(X)-b=a\big(X(\omega)-E(X)\big)\), donc
+<div class="formule">\[V(aX+b)=\sum_{\omega\in\Omega}a^2\big(X(\omega)-E(X)\big)^2\mathbb{P}(\{\omega\})=a^2V(X),\]</div>
+et \(\sigma(aX+b)=\sqrt{a^2V(X)}=\sqrt{a^2}\,\sqrt{V(X)}=|a|\,\sigma(X)\).
+</div><div class="encadre rouge"><h3>Théorème 7 · linéarité de l&#x27;espérance</h3>
+<span id="th:linearite"></span>
+Soit \(X\) et \(Y\) deux variables aléatoires. Alors \(E(X+Y)=E(X)+E(Y)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après le théorème de transfert (théorème <a href="#th:transfert">3</a>),
+<div class="formule">\[E(X+Y)=\sum_{\omega\in\Omega}\big(X(\omega)+Y(\omega)\big)\mathbb{P}(\{\omega\})
+   =\sum_{\omega\in\Omega}X(\omega)\mathbb{P}(\{\omega\})+\sum_{\omega\in\Omega}Y(\omega)\mathbb{P}(\{\omega\})=E(X)+E(Y).\]</div>
+</div><div class="encadre rouge"><h3>Corollaire 8 · espérance d&#x27;une somme de \(n\) variables</h3>
+<span id="cor:linearite"></span>
+Pour tout entier \(n\geqslant 1\) et toutes variables aléatoires \(X_1\), …, \(X_n\) :
+<div class="formule">\[E(X_1+X_2+\cdots+X_n)=E(X_1)+E(X_2)+\cdots+E(X_n).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Par récurrence sur \(n\) (chapitre 1). Pour \(n=1\), il n&#x27;y a rien à démontrer. Si l&#x27;égalité est vraie au rang \(n\),
+alors, d&#x27;après le théorème <a href="#th:linearite">7</a> appliqué à \(X=X_1+\cdots+X_n\) et \(Y=X_{n+1}\),
+\(E(X_1+\cdots+X_n+X_{n+1})=E(X_1+\cdots+X_n)+E(X_{n+1})=E(X_1)+\cdots+E(X_n)+E(X_{n+1})\) : elle est vraie au rang \(n+1\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Le théorème <a href="#th:linearite">7</a> ne demande <strong>aucune</strong> hypothèse d&#x27;indépendance.
+  </li><li> Avec la proposition <a href="#prop:affine">6</a> : \(E(aX+bY)=aE(X)+bE(Y)\). On dit que l&#x27;espérance est <strong>linéaire</strong>.
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 2 · utiliser la linéarité de l&#x27;espérance</h3>
+<span id="ex:machines"></span>
+Une entreprise vend des machines. Le nombre \(X\) de machines vendues en un mois suit la loi :
+<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(x_i\) </td><td> \(0\) </td><td> \(1\) </td><td> \(2\) </td><td> \(3\) </td><td> \(4\) </td><td> \(5\) </td><td> \(6\)</td></tr><tr><td>\(\mathbb{P}(X=x_i)\) </td><td> \(0{,}04\) </td><td> \(0{,}08\) </td><td> \(0{,}12\) </td><td> \(0{,}28\) </td><td> \(0{,}25\) </td><td> \(0{,}17\) </td><td> \(0{,}06\)</td></tr></tbody></table></div>
+</div>
+<strong>1.</strong> Calculer \(E(X)\).   <strong>2.</strong> Une machine rapporte \(5\,000\) euros ; \(Y\) est le résultat mensuel, en euros,
+de cet atelier. Calculer \(E(Y)\).   <strong>3.</strong> Un second atelier a un résultat mensuel \(T\) d&#x27;espérance \(20\,000\)
+euros. Quelle est l&#x27;espérance du résultat total ?
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(E(X)=0\times0{,}04+1\times0{,}08+2\times0{,}12+3\times0{,}28+4\times0{,}25+5\times0{,}17+6\times0{,}06=3{,}37\).<br><br><strong>2</strong>.  \(Y=5\,000X\), donc, d&#x27;après la proposition <a href="#prop:affine">6</a>, \(E(Y)=5\,000\,E(X)=16\,850\) : en moyenne, l&#x27;atelier
+rapporte \(16\,850\) euros par mois.<br><br><strong>3</strong>.  D&#x27;après le théorème <a href="#th:linearite">7</a>, \(E(Y+T)=E(Y)+E(T)=16\,850+20\,000=36\,850\) euros, sans rien savoir
+du lien entre les deux ateliers.
+</div><div class="encadre rouge"><h3>Théorème 9 · variance d&#x27;une somme de variables indépendantes</h3>
+<span id="th:variance"></span>
+
+  <ol><li> Si \(X\) et \(Y\) sont deux variables aléatoires <strong>indépendantes</strong>, alors \(V(X+Y)=V(X)+V(Y)\).
+  </li><li> Plus généralement, si \(X_1\), …, \(X_n\) sont <strong>indépendantes</strong>, alors
+        \(V(X_1+\cdots+X_n)=V(X_1)+\cdots+V(X_n)\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>Un produit d&#x27;écarts.</strong> Soit \(X\) et \(Y\) indépendantes, de valeurs \(x_i\) et \(y_j\), et d&#x27;espérances \(\mu\) et \(\nu\).
+On pose \(C=\sum_{\omega\in\Omega}\big(X(\omega)-\mu\big)\big(Y(\omega)-\nu\big)\mathbb{P}(\{\omega\})\) et on montre que \(C=0\).
+On regroupe les issues selon le couple de valeurs \(\big(X(\omega)\pv Y(\omega)\big)\) : les événements
+\(\{X=x_i\et Y=y_j\}\) forment une partition de \(\Omega\), et sur chacun d&#x27;eux le terme vaut \((x_i-\mu)(y_j-\nu)\). Comme dans
+la preuve du théorème <a href="#th:transfert">3</a>, puis par indépendance :
+<div class="formule">\[\begin{aligned}
+C&amp;=\sum_{i}\sum_{j}(x_i-\mu)(y_j-\nu)\,\mathbb{P}(X=x_i\et Y=y_j)
+  =\sum_{i}\sum_{j}(x_i-\mu)\mathbb{P}(X=x_i)\times(y_j-\nu)\mathbb{P}(Y=y_j)\\
+ &amp;=\Big(\sum_{i}(x_i-\mu)\mathbb{P}(X=x_i)\Big)\times\Big(\sum_{j}(y_j-\nu)\mathbb{P}(Y=y_j)\Big).
+\end{aligned}\]</div>
+Or \(\sum_{i}(x_i-\mu)\mathbb{P}(X=x_i)=E(X)-\mu\times 1=0\). Donc \(C=0\).<br><br><strong>(1)</strong> D&#x27;après le théorème <a href="#th:linearite">7</a>, \(E(X+Y)=\mu+\nu\), donc, d&#x27;après le théorème de transfert,
+<div class="formule">\[V(X+Y)=\sum_{\omega\in\Omega}\Big(\big(X(\omega)-\mu\big)+\big(Y(\omega)-\nu\big)\Big)^2\mathbb{P}(\{\omega\})=V(X)+V(Y)+2C=V(X)+V(Y),\]</div>
+en développant le carré avec \((u+v)^2=u^2+v^2+2uv\).<br><br><strong>(2)</strong> On note \(\mu_k=E(X_k)\) ; d&#x27;après le corollaire <a href="#cor:linearite">8</a>, la somme \(S=X_1+\cdots+X_n\) a pour
+espérance \(\mu_1+\cdots+\mu_n\). En développant le carré d&#x27;une somme de \(n\) termes,
+<div class="formule">\[\Big(\sum_{k=1}^{n}\big(X_k(\omega)-\mu_k\big)\Big)^2=\sum_{k=1}^{n}\big(X_k(\omega)-\mu_k\big)^2
+   +2\sum_{i&lt;j}\big(X_i(\omega)-\mu_i\big)\big(X_j(\omega)-\mu_j\big).\]</div>
+On multiplie par \(\mathbb{P}(\{\omega\})\) et on additionne sur \(\Omega\) : \(V(S)=V(X_1)+\cdots+V(X_n)+2\sum_{i&lt;j}C_{ij}\), où
+\(C_{ij}\) est le produit d&#x27;écarts de \(X_i\) et \(X_j\). Ces deux variables sont indépendantes (remarque après la
+définition <a href="#def:independance">5</a>), donc \(C_{ij}=0\), d&#x27;où le résultat.
+</div><div class="encadre attention"><h3>Attention · l&#x27;indépendance est indispensable</h3>
+
+  <ul><li> Avec \(Y=X\) (qui n&#x27;est pas indépendante de \(X\)), \(V(X+X)=V(2X)=4V(X)\) d&#x27;après la
+        proposition <a href="#prop:affine">6</a>, et non \(V(X)+V(X)=2V(X)\).
+  </li><li> Ce sont les <strong>variances</strong> qui s&#x27;additionnent, pas les écarts-types : en général,
+        \(\sigma(X+Y)\neq\sigma(X)+\sigma(Y)\).
+  </li><li> \(V(aX)=a^2V(X)\) et non \(aV(X)\) ; en particulier \(V(-X)=V(X)\).
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 3 · somme de deux dés</h3>
+<span id="ex:des"></span>
+On lance deux dés équilibrés à six faces et on note \(S\) la somme des deux résultats. Calculer \(E(S)\) et \(V(S)\)
+sans écrire la loi de \(S\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Un dé</strong>.  Soit \(D_1\) et \(D_2\) les résultats des deux dés : \(S=D_1+D_2\). \(E(D_1)=\frac{1+2+3+4+5+6}{6}=3{,}5\) et
+\(V(D_1)=\frac{(2{,}5^2+1{,}5^2+0{,}5^2)\times2}{6}=\frac{17{,}5}{6}=\frac{35}{12}\). De même pour \(D_2\).<br><br><strong>Espérance</strong>.  D&#x27;après le théorème <a href="#th:linearite">7</a>, \(E(S)=3{,}5+3{,}5=7\).<br><br><strong>Variance</strong>.  Les deux lancers sont indépendants, donc \(D_1\) et \(D_2\) aussi. D&#x27;après le
+théorème <a href="#th:variance">9</a>, \(V(S)=\frac{35}{12}+\frac{35}{12}=\frac{35}{6}\) et \(\sigma(S)=\sqrt{\frac{35}{6}}\approx 2{,}42\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Si \(E(X)=2\) et \(E(Y)=5\), que vaut \(E(X+Y)\) ?</legend><label><input type="radio" name="partie-1-1" value="0" required><span>\(3\)</span></label><label><input type="radio" name="partie-1-1" value="1" required><span>\(10\)</span></label><label><input type="radio" name="partie-1-1" value="2" required><span>\(5\)</span></label><label><input type="radio" name="partie-1-1" value="3" required><span>\(7\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La linéarité de l’espérance ne requiert pas l’indépendance.</div></fieldset><fieldset data-reponse="0"><legend>2. Pour deux variables indépendantes, la variance de la somme est la somme des variances.</legend><label><input type="radio" name="partie-1-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’indépendance autorise cette addition.</div></fieldset><fieldset data-reponse="0"><legend>3. L’espérance de \(3X\) est \(3E(X)\).</legend><label><input type="radio" name="partie-1-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’espérance est linéaire.</div></fieldset><fieldset data-reponse="1"><legend>4. La variance de \(3X\) vaut \(3V(X)\).</legend><label><input type="radio" name="partie-1-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le coefficient se met au carré, donc vaut \(9V(X)\).</div></fieldset><fieldset data-reponse="0"><legend>5. Ajouter une constante à une variable ne change pas sa variance.</legend><label><input type="radio" name="partie-1-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La variable et sa moyenne sont translatées du même écart.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> Échantillon d’une loi de probabilité</h2><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="308" alt="Échantillon d’une loi de probabilité · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1189" alt="Échantillon d’une loi de probabilité · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="1148" alt="Échantillon d’une loi de probabilité · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="891" alt="Échantillon d’une loi de probabilité · page 10 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> <b>Échantillon d&#x27;une loi de probabilité</b></h2><h3>Échantillon, somme et moyenne</h3><div class="encadre bleu"><h3>Définition 10 · échantillon</h3>
+<span id="def:echantillon"></span>
+Soit \(X\) une variable aléatoire. Un <strong>échantillon de taille \(n\) de la loi de \(X\)</strong> est une liste
+\((X_1\pv X_2\pv\ldots\pv X_n)\) de variables aléatoires <strong>indépendantes</strong> qui suivent toutes la <strong>même loi</strong> que \(X\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> C&#x27;est la situation où l&#x27;on <strong>répète \(n\) fois</strong>, de façon identique et indépendante, l&#x27;expérience associée à
+        \(X\) : \(X_k\) est le résultat de la \(k\)-ième répétition.
+  </li><li> Une liste \((x_1\pv\ldots\pv x_n)\) de valeurs effectivement obtenues est une <strong>réalisation</strong> de l&#x27;échantillon :
+        par exemple les masses, en grammes, de trois paquets de chips choisis au hasard dans une production.
+</li></ul>
+</div><div class="encadre bleu"><h3>Définition 11 · somme et moyenne d&#x27;un échantillon</h3>
+<span id="def:SnMn"></span>
+Soit \((X_1\pv\ldots\pv X_n)\) un échantillon de taille \(n\) de la loi de \(X\).
+
+  <ol><li> La <strong>variable aléatoire somme</strong> est \(S_n=X_1+X_2+\cdots+X_n\).
+  </li><li> La <strong>variable aléatoire moyenne</strong> est \(M_n=\dfrac{S_n}{n}=\dfrac{X_1+X_2+\cdots+X_n}{n}\).
+</li></ol>
+</div><div class="encadre gris"><h3>Remarque</h3>
+Cas important : si \(X\) suit la loi de Bernoulli de paramètre \(p\) (succès \(1\), échec \(0\)), alors \(S_n\) est le
+<strong>nombre de succès</strong> au cours des \(n\) répétitions, et \(M_n\) est la <strong>fréquence</strong> des succès.
+</div><h3>Espérance, variance et écart-type de \(S_n\) et de \(M_n\)</h3><div class="encadre vert"><h3>Proposition 12 · somme d&#x27;un échantillon</h3>
+<span id="prop:Sn"></span>
+Soit \(S_n\) la variable aléatoire somme d&#x27;un échantillon de taille \(n\) de la loi de \(X\). Alors
+<div class="formule">\[E(S_n)=nE(X),\qquad V(S_n)=nV(X)\qquad\text{et}\qquad\sigma(S_n)=\sqrt{n}\,\sigma(X).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Les \(X_k\) ont la même loi que \(X\), donc \(E(X_k)=E(X)\) et \(V(X_k)=V(X)\) pour tout \(k\). D&#x27;après le
+corollaire <a href="#cor:linearite">8</a>, \(E(S_n)=E(X_1)+\cdots+E(X_n)=nE(X)\). Les \(X_k\) sont indépendantes, donc, d&#x27;après le
+théorème <a href="#th:variance">9</a>, \(V(S_n)=V(X_1)+\cdots+V(X_n)=nV(X)\), et \(\sigma(S_n)=\sqrt{nV(X)}=\sqrt{n}\,\sigma(X)\).
+</div><div class="encadre vert"><h3>Proposition 13 · moyenne d&#x27;un échantillon</h3>
+<span id="prop:Mn"></span>
+Soit \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la loi de \(X\). Alors
+<div class="formule">\[E(M_n)=E(X),\qquad V(M_n)=\frac{V(X)}{n}\qquad\text{et}\qquad\sigma(M_n)=\frac{\sigma(X)}{\sqrt{n}}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+\(M_n=\frac1n S_n\). D&#x27;après la proposition <a href="#prop:affine">6</a> avec \(a=\frac1n\) et \(b=0\), puis la
+proposition <a href="#prop:Sn">12</a> : \(E(M_n)=\frac1n\times nE(X)=E(X)\), \(V(M_n)=\frac{1}{n^2}\times nV(X)=\frac{V(X)}{n}\), et
+\(\sigma(M_n)=\sqrt{\frac{V(X)}{n}}=\frac{\sigma(X)}{\sqrt n}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Quand \(n\) augmente, \(M_n\) a toujours la même espérance, mais sa variance diminue : les valeurs de la moyenne se
+<strong>concentrent</strong> autour de \(E(X)\) (figure <a href="#fig:concentration">2</a>). L&#x27;écart moyen entre \(M_n\) et \(E(X)\) s&#x27;appelle la
+<strong>fluctuation d&#x27;échantillonnage</strong> ; elle est de l&#x27;ordre de \(\frac{\sigma(X)}{\sqrt n}\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Loi de la fréquence \(M_n\) des Pile sur \(n\) lancers d&#x27;une pièce équilibrée, pour \(n=10\), \(40\) et \(160\)
+(chaque diagramme a sa propre échelle verticale). En bleu, les valeurs comprises entre \(0{,}4\) et \(0{,}6\) : leur
+probabilité totale passe de \(0{,}66\) à \(0{,}85\), puis à \(0{,}99\). L&#x27;écart-type \(\sigma(M_n)=\frac{0{,}5}{\sqrt n}\) est divisé
+par \(2\) quand \(n\) est multiplié par \(4\).</p><span id="fig:concentration"></span>
+</div><div class="encadre attention"><h3>Attention · diviser par \(\sqrt n\), pas par \(n\)</h3>
+\(\sigma(M_n)=\dfrac{\sigma(X)}{\sqrt n}\) et non \(\dfrac{\sigma(X)}{n}\) : pour diviser la fluctuation par \(10\), il faut un
+échantillon \(100\) fois plus grand.
+</div><h3>Espérance et variance de la loi binomiale</h3><div class="encadre rouge"><h3>Théorème 14 · espérance et variance de la loi binomiale</h3>
+<span id="th:binomiale"></span>
+Si \(X\) suit la loi binomiale \(\loiB{n}{p}\), alors
+<div class="formule">\[E(X)=np,\qquad V(X)=np(1-p)\qquad\text{et}\qquad\sigma(X)=\sqrt{np(1-p)}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+\(X\) compte le nombre de succès d&#x27;un schéma de Bernoulli de paramètres \(n\) et \(p\). Pour \(k\) entre \(1\) et \(n\), on note
+\(X_k\) la variable qui vaut \(1\) si la \(k\)-ième épreuve est un succès et \(0\) sinon : \(X_k\) suit la loi de Bernoulli de
+paramètre \(p\), donc \(E(X_k)=p\) et \(V(X_k)=p(1-p)\) (proposition 5 du chapitre 8). Chaque \(X_k\) ne dépend que de la
+\(k\)-ième épreuve, et les épreuves sont indépendantes, donc \(X_1\), …, \(X_n\) sont indépendantes (remarque après
+la définition <a href="#def:independance">5</a>) : \((X_1\pv\ldots\pv X_n)\) est un échantillon de la loi de Bernoulli de
+paramètre \(p\). Enfin \(X=X_1+\cdots+X_n=S_n\), car chaque succès ajoute \(1\). D&#x27;après la proposition <a href="#prop:Sn">12</a>,
+\(E(X)=np\), \(V(X)=np(1-p)\) et \(\sigma(X)=\sqrt{np(1-p)}\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+C&#x27;est le résultat annoncé au chapitre 8 : en lançant \(60\) fois un dé, le nombre de \(6\) suit \(\loiB{60}{\frac16}\) et
+vaut « en moyenne  »\(60\times\frac16=10\). Pour la loi \(\loiB{1\,000}{0{,}01}\) : \(E(X)=10\) et \(\sigma(X)=\sqrt{9{,}9}\approx3{,}15\).
+</div><div class="encadre vert"><h3>Méthode · décomposer une variable aléatoire en somme</h3>
+Pour calculer l&#x27;espérance ou la variance d&#x27;une variable aléatoire compliquée, on l&#x27;écrit comme une
+<strong>somme de variables plus simples</strong> (souvent des variables qui valent \(1\) ou \(0\), ou \(1\) ou \(-1\)) dont on
+connaît l&#x27;espérance et la variance, puis on applique la linéarité et, si elles sont indépendantes, le
+théorème <a href="#th:variance">9</a>.
+</div><div class="encadre orange"><h3>Exemple 4 · une marche aléatoire</h3>
+<span id="ex:marche"></span>
+Une particule part de l&#x27;origine d&#x27;un axe gradué. À chaque unité de temps, elle se déplace d&#x27;une unité vers la
+droite avec la probabilité \(\frac12\), ou vers la gauche avec la probabilité \(\frac12\), les déplacements étant
+indépendants. Pour \(k\geqslant1\), \(X_k\) vaut \(1\) si le \(k\)-ième déplacement se fait vers la droite et \(-1\) sinon ; on
+note \(S_n\) l&#x27;abscisse de la particule à l&#x27;instant \(n\). Calculer \(E(S_n)\) et \(V(S_n)\).
+</div>
+
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Un pas</strong>.  \(E(X_k)=1\times\frac12+(-1)\times\frac12=0\) et
+\(V(X_k)=(1-0)^2\times\frac12+(-1-0)^2\times\frac12=1\).<br><br><strong>Décomposition</strong>.  La particule part de \(0\) et chaque pas ajoute \(1\) ou \(-1\) : \(S_n=X_1+X_2+\cdots+X_n\), où
+\((X_1\pv\ldots\pv X_n)\) est un échantillon (déplacements indépendants et de même loi).<br><br><strong>Conclusion</strong>.  D&#x27;après la proposition <a href="#prop:Sn">12</a>, \(E(S_n)=n\times0=0\) et \(V(S_n)=n\times1=n\) :
+\(\sigma(S_n)=\sqrt n\). En moyenne la particule ne se déplace pas, mais elle s&#x27;écarte de l&#x27;origine d&#x27;environ
+\(\sqrt n\) (figure <a href="#fig:marche">3</a>).
+</div>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> Une simulation de \(20\) pas (en orange) : abscisse en fonction du temps \(n\), et les courbes \(\pm\sqrt n\).</p><span id="fig:marche"></span>
+<div class="encadre orange"><h3>Exemple 5 · loi binomiale et moyenne d&#x27;un échantillon</h3>
+<span id="ex:standard"></span>
+Le temps d&#x27;attente \(T\), en secondes, d&#x27;un client au téléphone a pour espérance \(18\) et pour écart-type \(7\). La
+probabilité qu&#x27;un client attende plus de \(20\) secondes est \(0{,}4\).
+<strong>1.</strong> Un client appelle cinq fois, de façon indépendante. \(X\) est le nombre d&#x27;appels où il attend plus de
+\(20\) secondes. Calculer \(E(X)\) et \(\sigma(X)\).
+<strong>2.</strong> \(Y\) est le temps d&#x27;attente moyen d&#x27;un échantillon de \(100\) clients. Calculer \(E(Y)\) et \(\sigma(Y)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  On répète \(5\) fois, de façon identique et indépendante, une épreuve de Bernoulli dont le succès
+« attendre plus de \(20\) s  »a pour probabilité \(0{,}4\), et \(X\) compte les succès : \(X\sim\loiB{5}{0{,}4}\). D&#x27;après le
+théorème <a href="#th:binomiale">14</a>, \(E(X)=5\times0{,}4=2\) et \(\sigma(X)=\sqrt{5\times0{,}4\times0{,}6}=\sqrt{1{,}2}\approx1{,}1\).<br><br><strong>2</strong>.  \(Y\) est la variable aléatoire moyenne d&#x27;un échantillon de taille \(100\) de la loi de \(T\). D&#x27;après la
+proposition <a href="#prop:Mn">13</a>, \(E(Y)=E(T)=18\) et \(\sigma(Y)=\dfrac{7}{\sqrt{100}}=0{,}7\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Pour un échantillon de taille \(n\) d’une loi de variance \(\sigma^2\), quelle est la variance de la moyenne ?</legend><label><input type="radio" name="partie-2-1" value="0" required><span>\(\sigma^2/n^2\)</span></label><label><input type="radio" name="partie-2-1" value="1" required><span>\(\sigma^2\)</span></label><label><input type="radio" name="partie-2-1" value="2" required><span>\(n\sigma^2\)</span></label><label><input type="radio" name="partie-2-1" value="3" required><span>\(\sigma^2/n\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On additionne les variances, puis la division de la somme par \(n\) divise sa variance par \(n^2\).</div></fieldset><fieldset data-reponse="0"><legend>2. L’espérance de la moyenne d’un échantillon est l’espérance de la loi échantillonnée.</legend><label><input type="radio" name="partie-2-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise par \(n\) une somme d’espérance \(n\mu\).</div></fieldset><fieldset data-reponse="0"><legend>3. Les variables qui constituent un échantillon sont indépendantes et ont la même loi.</legend><label><input type="radio" name="partie-2-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est le modèle d’échantillon d’une loi.</div></fieldset><fieldset data-reponse="0"><legend>4. La variance de la somme des \(n\) variables d’un échantillon vaut \(n\sigma^2\).</legend><label><input type="radio" name="partie-2-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les variances s’ajoutent grâce à l’indépendance.</div></fieldset><fieldset data-reponse="1"><legend>5. La moyenne d’échantillon est la somme non divisée des variables.</legend><label><input type="radio" name="partie-2-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On divise la somme par la taille de l’échantillon.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> Loi des grands nombres</h2><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="110" alt="Loi des grands nombres · page 10 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-014.png" width="878" height="1221" alt="Loi des grands nombres · page 11 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-015.png" width="878" height="1269" alt="Loi des grands nombres · page 12 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-016.png" width="878" height="1146" alt="Loi des grands nombres · page 13 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-017.png" width="878" height="648" alt="Loi des grands nombres · page 14 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> <b>Loi des grands nombres</b></h2><h3>Inégalité de Bienaymé-Tchebychev</h3>L&#x27;écart-type \(\sigma\) donne l&#x27;ordre de grandeur des écarts entre une variable aléatoire et son espérance.
+L&#x27;inégalité suivante précise cette idée : un grand écart est peu probable.<div class="encadre rouge"><h3>Théorème 15 · inégalité de Bienaymé-Tchebychev</h3>
+<span id="th:BT"></span>
+Soit \(X\) une variable aléatoire d&#x27;espérance \(\mu\) et de variance \(V(X)\). Pour tout réel \(\delta&gt;0\),
+<div class="formule">\[\mathbb{P}\big(|X-\mu|\geqslant\delta\big)\leqslant\frac{V(X)}{\delta^2}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On note \(A\) l&#x27;événement \(\big\{|X-\mu|\geqslant\delta\big\}\), formé des issues \(\omega\) telles que \(|X(\omega)-\mu|\geqslant\delta\).
+D&#x27;après le théorème de transfert (théorème <a href="#th:transfert">3</a>), \(V(X)=\sum_{\omega\in\Omega}\big(X(\omega)-\mu\big)^2\mathbb{P}(\{\omega\})\). Tous les
+termes de cette somme sont positifs : si on ne garde que les issues de \(A\), la somme diminue,
+<div class="formule">\[V(X)\geqslant\sum_{\omega\in A}\big(X(\omega)-\mu\big)^2\mathbb{P}(\{\omega\}).\]</div>
+Pour \(\omega\in A\), \(|X(\omega)-\mu|\geqslant\delta&gt;0\), donc, la fonction carré étant croissante sur \(\mathbb{R}^+\),
+\(\big(X(\omega)-\mu\big)^2=|X(\omega)-\mu|^2\geqslant\delta^2\). Ainsi
+<div class="formule">\[V(X)\geqslant\sum_{\omega\in A}\delta^2\,\mathbb{P}(\{\omega\})=\delta^2\,\mathbb{P}(A),\]</div>
+et, en divisant par \(\delta^2&gt;0\), \(\mathbb{P}(A)\leqslant\dfrac{V(X)}{\delta^2}\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> \(X\sim\loiB{20}{0{,}5}\) : \(\mu=10\) et \(V(X)=5\). En orange, l&#x27;événement \(|X-10|\geqslant4\) : sa probabilité vaut
+environ \(0{,}115\), alors que l&#x27;inégalité de Bienaymé-Tchebychev donne seulement \(\mathbb{P}(|X-10|\geqslant4)\leqslant\frac{5}{16}\approx0{,}31\).</p><span id="fig:BT"></span>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Avec \(\delta=t\,\sigma(X)\) (\(t&gt;0\)) : \(\mathbb{P}\big(|X-\mu|\geqslant t\sigma\big)\leqslant\dfrac{1}{t^2}\). Ainsi, \(X\) s&#x27;écarte de son
+        espérance d&#x27;au moins \(2\sigma\) avec une probabilité d&#x27;au plus \(\frac14\), d&#x27;au moins \(3\sigma\) avec une
+        probabilité d&#x27;au plus \(\frac19\approx0{,}11\), et ce <strong>quelle que soit</strong> la loi de \(X\).
+  </li><li> L&#x27;inégalité est valable pour toutes les lois ; en contrepartie, la majoration est souvent grossière
+        (figure <a href="#fig:BT">4</a>), et elle n&#x27;apprend rien si \(\delta\leqslant\sigma\) (le majorant est alors \(\geqslant1\)).
+</li></ul>
+</div><div class="encadre vert"><h3>Méthode · minorer la probabilité d&#x27;un intervalle</h3>
+On utilise que, pour \(r&gt;0\), \(|x-a|&lt;r\iff a-r&lt;x&lt;a+r\), puis l&#x27;événement contraire :
+\(\mathbb{P}\big(|X-\mu|&lt;\delta\big)=1-\mathbb{P}\big(|X-\mu|\geqslant\delta\big)\geqslant1-\dfrac{V(X)}{\delta^2}\).
+</div><div class="encadre orange"><h3>Exemple 6 · appliquer l&#x27;inégalité de Bienaymé-Tchebychev</h3>
+<span id="ex:3600"></span>
+On lance \(3\,600\) fois une pièce équilibrée et on note \(X\) le nombre de Pile. Minorer la probabilité que \(X\) soit
+strictement compris entre \(1\,600\) et \(2\,000\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Loi de \(X\)</strong>.  \(X\sim\loiB{3\,600}{0{,}5}\) : \(\mu=3\,600\times0{,}5=1\,800\) et \(V(X)=3\,600\times0{,}5\times0{,}5=900\)
+(théorème <a href="#th:binomiale">14</a>).<br><br><strong>Intervalle</strong>.  \(\intoo{1\,600}{2\,000}=\intoo{1\,800-200}{1\,800+200}\), donc
+\(1\,600&lt;X&lt;2\,000\iff|X-1\,800|&lt;200\).<br><br><strong>Inégalité</strong>.  D&#x27;après le théorème <a href="#th:BT">15</a> avec \(\delta=200\) :
+\(\mathbb{P}\big(|X-1\,800|\geqslant200\big)\leqslant\dfrac{900}{200^2}=0{,}022\,5\). Donc
+\(\mathbb{P}(1\,600&lt;X&lt;2\,000)=1-\mathbb{P}\big(|X-1\,800|\geqslant200\big)\geqslant1-0{,}022\,5=0{,}977\,5\).<br><br><strong>Conclusion</strong>.  La probabilité d&#x27;obtenir strictement entre \(1\,600\) et \(2\,000\) Pile est au moins \(97{,}75\,\%\).
+(Avec la loi binomiale, on trouve en fait \(1-\mathbb{P}\approx 3\times10^{-11}\) : la majoration est très grossière.)
+</div><h3>Inégalité de concentration</h3><div class="encadre rouge"><h3>Corollaire 16 · inégalité de concentration</h3>
+<span id="cor:concentration"></span>
+Soit \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la loi d&#x27;une variable aléatoire \(X\)
+d&#x27;espérance \(\mu\) et de variance \(V\). Pour tout réel \(\delta&gt;0\),
+<div class="formule">\[\mathbb{P}\big(|M_n-\mu|\geqslant\delta\big)\leqslant\frac{V}{n\delta^2}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après la proposition <a href="#prop:Mn">13</a>, \(E(M_n)=\mu\) et \(V(M_n)=\frac{V}{n}\). On applique le théorème <a href="#th:BT">15</a> à la
+variable \(M_n\) : \(\mathbb{P}\big(|M_n-\mu|\geqslant\delta\big)\leqslant\dfrac{V(M_n)}{\delta^2}=\dfrac{V}{n\delta^2}\).
+</div><div class="encadre vert"><h3>Méthode · déterminer une taille d&#x27;échantillon</h3>
+Pour que \(\mathbb{P}\big(|M_n-\mu|\geqslant\delta\big)\) soit inférieure à un seuil \(\alpha\), il <strong>suffit</strong> que
+\(\dfrac{V}{n\delta^2}&lt;\alpha\) : on résout cette inéquation d&#x27;inconnue \(n\). C&#x27;est une condition suffisante, pas nécessaire :
+une taille plus petite convient parfois.
+</div><div class="encadre orange"><h3>Exemple 7 · choisir une taille d&#x27;échantillon</h3>
+<span id="ex:taille"></span>
+On effectue \(n\) tirages avec remise dans une urne de \(2\) boules rouges et \(3\) boules noires. \(X\) vaut \(1\) si la boule
+tirée est rouge et \(0\) sinon, et \(M_n\) est la moyenne d&#x27;un échantillon de taille \(n\) de la loi de \(X\) : c&#x27;est la
+fréquence des boules rouges. À partir de quel nombre de tirages peut-on garantir, avec une probabilité supérieure à
+\(0{,}95\), que cette fréquence est strictement comprise entre \(0{,}35\) et \(0{,}45\) ?
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Loi de \(X\)</strong>.  \(X\) suit la loi de Bernoulli de paramètre \(\frac25=0{,}4\) : \(\mu=0{,}4\) et \(V=0{,}4\times0{,}6=0{,}24\).<br><br><strong>Traduction</strong>.  \(0{,}35&lt;M_n&lt;0{,}45\iff|M_n-0{,}4|&lt;0{,}05\). On veut \(\mathbb{P}\big(|M_n-0{,}4|&lt;0{,}05\big)&gt;0{,}95\),
+c&#x27;est-à-dire, par passage à l&#x27;événement contraire, \(\mathbb{P}\big(|M_n-0{,}4|\geqslant0{,}05\big)&lt;0{,}05\).<br><br><strong>Concentration</strong>.  D&#x27;après le corollaire <a href="#cor:concentration">16</a> avec \(\delta=0{,}05\) :
+\(\mathbb{P}\big(|M_n-0{,}4|\geqslant0{,}05\big)\leqslant\dfrac{0{,}24}{n\times0{,}05^2}=\dfrac{96}{n}\).<br><br><strong>Conclusion</strong>.  Il suffit que \(\dfrac{96}{n}&lt;0{,}05\), c&#x27;est-à-dire \(n&gt;\dfrac{96}{0{,}05}=1\,920\) : à partir de
+\(1\,921\) tirages, la condition est garantie.
+</div><h3>Loi faible des grands nombres</h3><div class="encadre rouge"><h3>Théorème 17 · loi faible des grands nombres</h3>
+<span id="th:LGN"></span>
+Soit \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la loi d&#x27;une variable aléatoire \(X\)
+d&#x27;espérance \(\mu\). Pour tout réel \(\delta&gt;0\),
+<div class="formule">\[\lim_{n\to+\infty}\mathbb{P}\big(|M_n-\mu|\geqslant\delta\big)=0.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(\delta&gt;0\) et \(V\) la variance de \(X\). Une probabilité est positive, donc, d&#x27;après le
+corollaire <a href="#cor:concentration">16</a>, pour tout entier \(n\geqslant1\) :
+<div class="formule">\[0\leqslant\mathbb{P}\big(|M_n-\mu|\geqslant\delta\big)\leqslant\frac{V}{n\delta^2}.\]</div>
+Or \(\displaystyle\lim_{n\to+\infty}\frac{V}{n\delta^2}=0\) (\(V\) et \(\delta\) sont fixés). D&#x27;après le théorème des gendarmes (chapitre 4),
+\(\displaystyle\lim_{n\to+\infty}\mathbb{P}\big(|M_n-\mu|\geqslant\delta\big)=0\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Quel que soit l&#x27;écart \(\delta\) choisi, aussi petit soit-il, la probabilité que la moyenne d&#x27;un échantillon
+        s&#x27;écarte de \(\mu\) d&#x27;au moins \(\delta\) devient aussi petite qu&#x27;on veut quand la taille de l&#x27;échantillon augmente.
+  </li><li> Pour une loi de Bernoulli, \(M_n\) est la fréquence des succès et \(\mu=p\) : <strong>la fréquence d&#x27;un événement se
+        rapproche de sa probabilité</strong> (figure <a href="#fig:LGN">5</a>). Cela justifie que l&#x27;on puisse estimer une probabilité
+        inconnue par une fréquence observée sur un grand nombre d&#x27;essais.
+</li></ul>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-007.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 5.</strong> Trois simulations de \(1\,000\) lancers d&#x27;un dé équilibré : fréquence d&#x27;apparition du \(6\) en fonction du nombre
+\(n\) de lancers. Les fréquences fluctuent beaucoup au début, puis se stabilisent autour de \(\frac16\approx0{,}167\).</p><span id="fig:LGN"></span>
+</div>
+ Le programme Python suivant trace une figure de ce type (on peut le relancer : chaque exécution donne de
+nouvelles simulations).
+<pre><code>import random
+import matplotlib.pyplot as plt
+
+def frequences(n):        # frequences du 6 apres 1, 2, ..., n lancers
+    nb6 = 0
+    liste = []
+    for k in range(1, n + 1):
+        if random.randint(1, 6) == 6:
+            nb6 = nb6 + 1
+        liste.append(nb6 / k)
+    return liste
+
+n = 1000
+for essai in range(3):
+    plt.plot(range(1, n + 1), frequences(n))
+plt.axhline(1 / 6, color=&quot;black&quot;, linestyle=&quot;--&quot;)
+plt.ylim(0, 0.5)
+plt.show()</code></pre><div class="encadre attention"><h3>Attention · le hasard n&#x27;a pas de mémoire</h3>
+La loi des grands nombres ne dit pas qu&#x27;après une série de \(6\), le \(6\) devient moins probable pour « compenser  »:
+les lancers sont indépendants, et la probabilité d&#x27;obtenir \(6\) reste \(\frac16\) à chaque lancer. La fréquence se
+stabilise parce que les premiers lancers pèsent de moins en moins dans la moyenne, pas parce que le dé
+« se souvient  ».
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Dans l’inégalité de Bienaymé-Tchebychev, quel terme majore \(P(\lvert X-E(X)\rvert\ge a)\) pour \(a&gt;0\) ?</legend><label><input type="radio" name="partie-3-1" value="0" required><span>\(V(X)/a\)</span></label><label><input type="radio" name="partie-3-1" value="1" required><span>\(a^2/V(X)\)</span></label><label><input type="radio" name="partie-3-1" value="2" required><span>\(E(X)/a^2\)</span></label><label><input type="radio" name="partie-3-1" value="3" required><span>\(V(X)/a^2\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le majorant est le rapport de la variance au carré du seuil.</div></fieldset><fieldset data-reponse="0"><legend>2. Pour tout écart fixé strictement positif, la probabilité que la moyenne s’écarte de l’espérance d’au moins cet écart tend vers zéro quand la taille augmente.</legend><label><input type="radio" name="partie-3-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La variance de la moyenne tend vers zéro et l’inégalité contrôle cet écart.</div></fieldset><fieldset data-reponse="0"><legend>3. Augmenter la taille de l’échantillon réduit la variance de la moyenne.</legend><label><input type="radio" name="partie-3-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Cette variance vaut \(\sigma^2/n\).</div></fieldset><fieldset data-reponse="1"><legend>4. L’inégalité de Bienaymé-Tchebychev donne toujours la probabilité exacte de l’écart.</legend><label><input type="radio" name="partie-3-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle donne un majorant.</div></fieldset><fieldset data-reponse="0"><legend>5. À variance fixée, doubler le seuil divise par quatre le majorant donné par l’inégalité de Bienaymé-Tchebychev.</legend><label><input type="radio" name="partie-3-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le seuil apparaît au carré au dénominateur.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-018.png" width="878" height="366" alt="Mémo · page 14 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(E(aX+b)=aE(X)+b\).
+  </li><li> \(V(aX+b)=a^2V(X)\).
+  </li><li> \(E(X+Y)=E(X)+E(Y)\), toujours.
+  </li><li> \(V(X+Y)=V(X)+V(Y)\) si \(X\) et \(Y\) sont indépendantes.
+  </li><li> \(E(S_n)=nE(X)\) et \(V(S_n)=nV(X)\).
+  </li><li> \(E(M_n)=E(X)\) et \(V(M_n)=\frac{V(X)}{n}\).
+  </li><li> \(X\sim\loiB{n}{p}\) : \(E(X)=np\), \(V(X)=np(1-p)\).
+  </li><li> \(\mathbb{P}(|X-\mu|\geqslant\delta)\leqslant\frac{V(X)}{\delta^2}\).
+  </li><li> \(\mathbb{P}(|M_n-\mu|\geqslant\delta)\leqslant\frac{V}{n\delta^2}\).
+  </li><li> \(\mathbb{P}(|M_n-\mu|\geqslant\delta)\to0\) quand \(n\to+\infty\).
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Additionner les variances</strong> de variables non indépendantes.
+  </li><li> <strong>Additionner les écarts-types</strong> au lieu des variances.
+  </li><li> <strong>Écrire</strong> \(V(aX)=aV(X)\) ou \(\sigma(M_n)=\frac{\sigma(X)}{n}\).
+  </li><li> <strong>Oublier l&#x27;événement contraire</strong> pour passer de \(|X-\mu|\geqslant\delta\) à \(|X-\mu|&lt;\delta\).
+  </li><li> <strong>Croire que le hasard compense</strong> une série de résultats.
+</li></ul></div></div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="0"><legend>1. Pour deux variables indépendantes, la variance de la somme est la somme des variances.</legend><label><input type="radio" name="partie-4-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’indépendance autorise cette addition.</div></fieldset><fieldset data-reponse="0"><legend>2. Les variables qui constituent un échantillon sont indépendantes et ont la même loi.</legend><label><input type="radio" name="partie-4-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est le modèle d’échantillon d’une loi.</div></fieldset><fieldset data-reponse="1"><legend>3. L’inégalité de Bienaymé-Tchebychev donne toujours la probabilité exacte de l’écart.</legend><label><input type="radio" name="partie-4-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle donne un majorant.</div></fieldset><fieldset data-reponse="0"><legend>4. Ajouter une constante à une variable ne change pas sa variance.</legend><label><input type="radio" name="partie-4-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La variable et sa moyenne sont translatées du même écart.</div></fieldset><fieldset data-reponse="2"><legend>5. Pour un échantillon de taille \(n\) d’une loi de variance \(\sigma^2\), quelle est la variance de la moyenne ?</legend><label><input type="radio" name="partie-4-5" value="0" required><span>\(\sigma^2\)</span></label><label><input type="radio" name="partie-4-5" value="1" required><span>\(\sigma^2/n^2\)</span></label><label><input type="radio" name="partie-4-5" value="2" required><span>\(\sigma^2/n\)</span></label><label><input type="radio" name="partie-4-5" value="3" required><span>\(n\sigma^2\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On additionne les variances, puis la division de la somme par \(n\) divise sa variance par \(n^2\).</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>

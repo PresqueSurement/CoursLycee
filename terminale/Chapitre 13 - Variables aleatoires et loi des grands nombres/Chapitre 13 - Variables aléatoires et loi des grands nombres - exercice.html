@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Variables aléatoires et loi des grands nombres · Exercices</title>
+<title>Variables aléatoires et loi des grands nombres</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,746 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "loiB": ["\\mathscr{B}(#1\\pv #2)", 2]}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 13 · Exercices</p>
 <h1>Variables aléatoires et loi des grands nombres</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_variables_aleatoires.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1269" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-3"><h3>Exercice 3 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Liste les couples de valeurs possibles.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Multiplie les probabilités des deux composantes grâce à l’indépendance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Regroupe les couples qui donnent une même somme.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1272" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-6"><h3>Exercice 6 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris le total comme une somme de variables.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise la linéarité de l’espérance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour la variance, vérifie les hypothèses avant d’additionner les variances.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-9"><h3>Exercice 9 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Associe un indicateur de panne à une machine.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère la taille du lot et la probabilité de panne.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise le modèle binomial sous les hypothèses de l’énoncé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1273" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-12"><h3>Exercice 12 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie la variable, son espérance et sa dispersion.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris l’événement en valeur absolue autour de l’espérance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Convertis l’écart-type en variance si nécessaire avant d’appliquer l’inégalité.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1271" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-19"><h3>Exercice 19 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Associe l’écart à la moyenne à la quantité en valeur absolue.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Vérifie si l’énoncé donne σ ou σ².</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Divise la variance par le carré de l’écart choisi.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-24"><h3>Exercice 24 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris la moyenne comme une somme divisée par n.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise l’indépendance pour obtenir la variance de la somme.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Applique la règle de variance d’un multiple, puis l’inégalité demandée si nécessaire.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1121" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="1209" alt="Autonomie · page 6 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="1266" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="1249" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1182" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1125" alt="Pour aller plus loin · page 10 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1214" alt="Réponses de l’Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Cartes en double</h3>
+Un joueur tire au hasard une carte dans un jeu de \(32\) cartes, puis tire une seconde carte
+dans un autre jeu de \(32\) cartes.<br><br>On note \(X\) la variable aléatoire qui, au premier tirage, associe un gain de \(2\) euros si la
+carte tirée est un as, un gain de \(1\) euro si la carte tirée est une carte « habillée »
+(roi, dame, valet), et rien du tout dans les autres cas.<br><br>On note \(Y\) la variable aléatoire qui, au second tirage, associe un gain de \(1\) euro si la
+carte tirée est un pique, et rien du tout dans les autres cas.<br><br>On appelle \(Z\) la variable aléatoire qui, à chaque double tirage, associe le gain total du
+joueur. On peut noter cette variable : \(Z=X+Y\).
+
+  <ol><li> Déterminer les valeurs prises par \(X\), par \(Y\) et par \(Z\).
+  </li><li> Donner la loi de \(X\) et la loi de \(Y\).
+  </li><li>
+
+    <ol><li> Exprimer l&#x27;événement \(\{Z=0\}\) en fonction des événements \(\{X=0\}\) et \(\{Y=0\}\).
+    </li><li> En utilisant l&#x27;indépendance des deux épreuves, déterminer \(\mathbb{P}(Z=0)\).
+    </li><li> Calculer de la même façon \(\mathbb{P}(Z=3)\).
+  </li></ol>
+  </li><li>
+
+    <ol><li> Déterminer \(\mathbb{P}(Z=1)\) en exprimant l&#x27;événement \(\{Z=1\}\) comme réunion de
+    deux événements incompatibles.
+    </li><li> En déduire \(\mathbb{P}(Z=2)\), puis la loi de \(Z\).
+  </li></ol>
+  </li><li> Calculer l&#x27;espérance et la variance des variables \(X\), \(Y\) et \(Z\). Que
+  constate-t-on ?
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Opérations sur les variables aléatoires déf. 1 à th. 9</div><div class="renvoi-liens"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> Vrai ou faux</h3>
+Soit \(X\) une variable aléatoire prenant les valeurs \(1\) et \(3\), et \(Y\) une variable
+aléatoire prenant les valeurs \(0\) et \(2\). On pose \(Z=2X\) et \(T=X+Y\).<br><br>Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol><li> La variable aléatoire \(Z\) prend les valeurs \(2\) et \(6\).
+  </li><li> La variable aléatoire \(T\) prend les valeurs \(0\) et \(5\).
+</li></ol>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+La variable aléatoire \(X\) prend les valeurs \(1\) et \(3\). La variable aléatoire \(Y\) prend les
+valeurs \(0\), \(1\) et \(2\).
+Quelles sont les valeurs prises par la variable aléatoire \(X+Y\) ?
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+Soit \(X\) et \(Y\) deux variables aléatoires indépendantes dont on donne les lois :
+\(\mathbb{P}(X=1)=0{,}1\) ; \(\mathbb{P}(X=2)=0{,}9\) et \(\mathbb{P}(Y=0)=0{,}8\) ;
+\(\mathbb{P}(Y=1)=0{,}2\).
+Soit la variable aléatoire \(Z=X+Y\).
+
+  <ol><li> Quelles sont les valeurs prises par \(Z\) ?
+  </li><li> Justifier que \(\mathbb{P}(Z=1)=0{,}08\).
+  </li><li> Calculer \(\mathbb{P}(Z=3)\).
+  </li><li> En déduire \(\mathbb{P}(Z=2)\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Liste les couples de valeurs possibles.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Multiplie les probabilités des deux composantes grâce à l’indépendance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Regroupe les couples qui donnent une même somme.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span> Vrai ou faux</h3>
+Soit \(X\) et \(Y\) deux variables aléatoires. Indiquer si les affirmations sont vraies ou
+fausses, puis justifier.
+
+  <ol><li> \(E(5X)=5E(X)\)
+  </li><li> \(E(-X)=-E(X)\)
+  </li><li> \(E(2X-Y)=2E(X)+E(Y)\)
+  </li><li> \(V(4X)=4V(X)\)
+</li></ol>
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+Soit \(X\) et \(Y\) deux variables aléatoires indépendantes d&#x27;écarts-types respectifs \(3\) et \(4\).
+
+  <ol><li> Déterminer l&#x27;écart-type de \(X+Y\).
+  </li><li> Déterminer la variance de \(2X-Y\).
+  </li><li> Déterminer la variance de \(-3X+1\).
+</li></ol>
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+À chaque jour ouvré de la semaine, on associe le chiffre d&#x27;affaires d&#x27;un supermarché : ceci
+définit une variable aléatoire \(X\) d&#x27;espérance \(120\) (en milliers d&#x27;euros). On suppose qu&#x27;il
+y a indépendance entre les chiffres d&#x27;affaires des différents jours.
+
+  <ol><li> Quelle variable aléatoire \(Y\) est associée au chiffre d&#x27;affaires d&#x27;une semaine ?
+  </li><li> Déterminer l&#x27;espérance de \(Y\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris le total comme une somme de variables.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise la linéarité de l’espérance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour la variance, vérifie les hypothèses avant d’additionner les variances.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+On lance deux dés équilibrés A et B à six faces (numérotées de \(1\) à \(6\)). On définit la
+variable aléatoire \(X\) qui, à chaque lancer du dé A, associe comme gain le numéro obtenu
+s&#x27;il est inférieur à \(4\), et \(0\) sinon.<br><br>On définit la variable aléatoire \(Y\) qui, à chaque lancer du dé B, associe comme gain \(0\) si
+le numéro obtenu est multiple de \(3\), \(1\) si c&#x27;est le numéro \(5\) et \(2\) sinon.<br><br>Déterminer la loi de probabilité de la variable aléatoire \(Z=X+Y\).
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+On lance un dé équilibré \(10\) fois de suite. On gagne chaque fois une somme en euros égale au
+numéro de la face supérieure du dé. Soit \(X\) la variable aléatoire qui, à cette expérience,
+associe le gain total en euros.
+Calculer l&#x27;espérance et la variance de \(X\).
+</article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span></h3>
+Un fabricant de machines à laver a observé qu&#x27;une machine à laver sur \(10\) tombe en panne au
+cours de la première année d&#x27;utilisation.
+Plutôt que de faire réparer à ses frais les machines en panne, dont le coût est de
+\(100\) euros par machine, il préfère accorder aux revendeurs une remise de \(20\) euros par
+machine vendue, moyennant quoi les revendeurs se chargent des réparations éventuelles.
+
+  <ol><li> Un revendeur vend \(40\) machines par an.
+
+    <ol><li> Déterminer la loi suivie par la variable aléatoire \(X\) qui, à une année, associe
+    le nombre de machines issues de ce revendeur en panne au cours de la première année
+    d&#x27;utilisation.
+    </li><li> En déduire le profit moyen pour le revendeur résultant de cette proposition.
+    </li><li> Déterminer la probabilité que cette proposition ne soit pas favorable au revendeur.
+  </li></ol>
+  </li><li> Un autre revendeur vend \(10\) machines par an.
+
+    <ol><li> Répondre aux questions du 1. pour ce revendeur.
+    </li><li> Comparer la proposition du fabricant pour ces deux revendeurs.
+  </li></ol>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Associe un indicateur de panne à une machine.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère la taille du lot et la probabilité de panne.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Utilise le modèle binomial sous les hypothèses de l’énoncé.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3><span id="ex:pion"></span>
+Soit \(a\) et \(b\) des entiers naturels non nuls. On tire avec remise un jeton dans une urne
+contenant \(a\) jetons marqués \(+1\) et \(b\) jetons marqués \(-1\).
+Sur un axe d&#x27;origine O, à chaque jeton tiré, on déplace un pion d&#x27;une unité vers la droite
+si le jeton est marqué \(+1\) et d&#x27;une unité vers la gauche si le jeton est marqué \(-1\). Au
+départ, le pion est en O.<br><br>Soit \(n\) un entier naturel non nul et \(i\) un entier tel que \(1\leqslant i\leqslant n\). On
+désigne par \(T_i\) la variable aléatoire égale au numéro inscrit sur le jeton tiré au
+\(i\)-ième tirage et par \(X\) la variable aléatoire égale à l&#x27;abscisse du pion à l&#x27;issue de
+\(n\) déplacements.
+
+  <ol><li> Exprimer \(X\) en fonction des variables \(T_1\), \(T_2\), …, \(T_n\).
+  </li><li> Calculer \(E(T_i)\) et en déduire l&#x27;espérance de \(X\).
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Échantillon d&#x27;une loi de probabilité déf. 10 à th. 14</div><div class="renvoi-liens"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> À l&#x27;oral</h3>
+Soit \(X\) une variable aléatoire d&#x27;espérance \(20\) et de variance \(5\).
+
+  <ol><li> Quelle est l&#x27;espérance de la variable aléatoire somme \(S_{50}\) d&#x27;un échantillon de
+  taille \(50\) de la variable \(X\) ?
+  </li><li> Quelle est la variance de la variable aléatoire moyenne d&#x27;un échantillon de taille
+  \(200\) de \(X\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+Une machine remplit automatiquement des pots de yaourt dont la masse (en grammes) de produit
+est associée à une variable aléatoire \(Y\) d&#x27;espérance \(125\) et d&#x27;écart-type \(1{,}2\). On
+suppose que les remplissages des pots sont des tirages indépendants.
+
+  <ol><li> Exprimer la masse d&#x27;un lot de \(16\) pots comme la variable aléatoire somme \(S_{16}\)
+  d&#x27;un échantillon de la variable \(Y\).
+  </li><li> Déterminer l&#x27;espérance de \(S_{16}\).
+  </li><li> Montrer que l&#x27;écart-type de \(S_{16}\) est \(4{,}8\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Identifie la variable, son espérance et sa dispersion.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Écris l’événement en valeur absolue autour de l’espérance.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Convertis l’écart-type en variance si nécessaire avant d’appliquer l’inégalité.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Dans une population d&#x27;adultes, la variable aléatoire \(X\) associe à chaque individu sa
+glycémie, en milligrammes par \(100\) millilitres. On suppose que \(X\) a pour espérance \(92\) et
+pour écart-type \(7\). Soit \(M_{400}\) la variable aléatoire moyenne d&#x27;un échantillon de taille
+\(400\) de la variable aléatoire \(X\).
+Déterminer l&#x27;espérance et l&#x27;écart-type de \(M_{400}\).
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+On suppose que la masse d&#x27;un certain type de colis que reçoit une entreprise définit une
+variable aléatoire d&#x27;espérance \(300\) kg et d&#x27;écart-type \(50\) kg. On place ces colis sur un
+monte-charge, et on s&#x27;intéresse à la variable aléatoire \(M\) qui, à un groupe de \(25\) colis,
+associe la masse totale de l&#x27;ensemble des colis.
+On note \(P_i\) la variable aléatoire associée à la masse du \(i\)-ième colis.
+
+  <ol><li> Calculer l&#x27;espérance de la variable aléatoire \(M\).
+  </li><li> On suppose les variables \(P_i\) indépendantes. Déterminer l&#x27;écart-type de \(M\).
+</li></ol>
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Soit \(n\) un entier naturel non nul.
+Une urne contient des boules numérotées de \(1\) à \(n\). On effectue \(n\) tirages au hasard
+d&#x27;une boule avec remise à chaque fois de la boule tirée et on note \(X_i\) le numéro de la
+boule obtenue au \(i\)-ième tirage. On suppose les variables \(X_i\) indépendantes. Soit \(M_n\)
+la variable aléatoire moyenne de l&#x27;échantillon \((X_1, X_2, \ldots, X_n)\).
+Calculer l&#x27;espérance et la variance de la variable \(M_n\).
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+La conformité d&#x27;un produit est examinée successivement par quatre contrôleurs qualité.
+L&#x27;espérance du temps nécessaire à chaque contrôleur pour inspecter le produit est de
+\(30\) secondes et l&#x27;écart-type de ce temps est de \(6\) secondes. De plus, le temps nécessaire
+à un contrôleur pour inspecter le produit ne dépend pas du temps nécessaire à un autre
+contrôleur pour inspecter le produit.
+On note \(T\) la variable aléatoire qui, à un produit choisi au hasard, associe le temps
+nécessaire aux contrôleurs pour l&#x27;inspecter.
+
+  <ol><li> Déterminer l&#x27;espérance et l&#x27;écart-type de \(T\).
+  </li><li> Combien faudrait-il de contrôleurs au minimum pour que l&#x27;écart-type du temps moyen
+  d&#x27;inspection par contrôleur soit inférieur ou égal à \(2\) secondes ?
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Loi des grands nombres th. 15 à th. 17</div><div class="renvoi-liens"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span> À l&#x27;oral</h3>
+
+  <ol><li> Soit \(X\) une variable aléatoire d&#x27;espérance \(\mu=10\) et de variance \(V(X)=0{,}5\).
+  Écrire l&#x27;inégalité de Bienaymé-Tchebychev, et justifier que
+  \(\mathbb{P}\big(\lvert X-10\rvert\geqslant1\big)\leqslant0{,}5\).
+  </li><li> Soit \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) d&#x27;une
+  variable aléatoire \(X\) d&#x27;espérance \(0\).
+  Que vaut \(\displaystyle\lim_{n\to+\infty}\mathbb{P}\big(\lvert M_n\rvert\geqslant1\big)\) ?
+  </li><li> Soit \(X\) une variable aléatoire d&#x27;espérance \(\mu=1\) et de variance \(V(X)=0{,}2\).
+  Justifier, à l&#x27;aide de l&#x27;inégalité de Bienaymé-Tchebychev, que
+  \(\mathbb{P}\big(\lvert X-1\rvert\geqslant0{,}5\big)\leqslant0{,}8\).
+</li></ol>
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+On appelle \(X\) la variable aléatoire qui, sur le créneau horaire 14 h -- 15 h, associe le
+nombre d&#x27;avions atterrissant sur un aéroport. On estime que \(E(X)=16\) et \(V(X)=16\).
+
+  <ol><li> Écrire l&#x27;inégalité de Bienaymé-Tchebychev relative à la variable \(X\).
+  </li><li> Déterminer une minoration de la probabilité qu&#x27;il arrive entre \(12\) et \(20\) avions
+  sur cet aéroport entre 14 h et 15 h.
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+Soit \(X\) une variable aléatoire d&#x27;espérance \(\mu\) et d&#x27;écart-type \(\sigma\).
+
+  <ol><li> Écrire l&#x27;inégalité de Bienaymé-Tchebychev relative à la variable \(X\).
+  </li><li> Déterminer les valeurs du réel positif \(\sigma\) de façon que
+  \(\mathbb{P}\big(\lvert X-\mu\rvert&lt;15\big)\geqslant0{,}96\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Associe l’écart à la moyenne à la quantité en valeur absolue.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Vérifie si l’énoncé donne σ ou σ².</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Divise la variance par le carré de l’écart choisi.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+Le nombre de matelas en laine que fabrique une petite entreprise d&#x27;Ardèche en un mois définit
+une variable aléatoire d&#x27;espérance \(50\) et de variance \(25\).
+
+  <ol><li>
+
+    <ol><li> Justifier que \(\mathbb{P}(X\geqslant75)\leqslant\mathbb{P}\big(\lvert X-50\rvert\geqslant25\big)\).
+    </li><li> Majorer la probabilité que la production du mois à venir dépasse \(75\) matelas.
+  </li></ol>
+  </li><li> Minorer la probabilité que la production du mois à venir soit strictement comprise
+  entre \(40\) et \(60\) matelas.
+</li></ol>
+</article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+Un avion peut transporter \(100\) passagers et leurs bagages. Sans les passagers, ni les
+bagages, mais avec l&#x27;équipage et le carburant, il pèse \(120\) tonnes. Les consignes de
+sécurité interdisent le décollage si le poids de l&#x27;appareil dépasse \(129{,}42\) tonnes. Les
+\(100\) places ont été occupées.<br><br>Le poids d&#x27;un voyageur suit une loi d&#x27;espérance \(70\) kg et d&#x27;écart-type \(10\) kg. Le poids de
+ses bagages suit une loi d&#x27;espérance \(20\) kg et d&#x27;écart-type \(10\) kg. Toutes ces variables
+sont supposées indépendantes.
+
+  <ol><li>
+
+    <ol><li> Calculer l&#x27;espérance du poids de l&#x27;avion au décollage.
+    </li><li> L&#x27;espérance calculée est-elle conforme aux normes de sécurité ?
+  </li></ol>
+  </li><li> Calculer l&#x27;écart-type du poids total de l&#x27;appareil.
+  </li><li> En utilisant l&#x27;inégalité de Bienaymé-Tchebychev, trouver un majorant de la
+  probabilité pour que le poids réel de l&#x27;appareil au décollage dépasse \(129{,}42\) tonnes.
+</li></ol>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+On lance \(n\) fois un dé équilibré à six faces.
+On note \(X\) la variable aléatoire qui, à un lancer donné, associe \(1\) si la face \(1\) sort, et
+\(0\) sinon. On note \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la
+variable aléatoire \(X\).
+
+  <ol><li> Déterminer \(E(X)\) et \(V(X)\), et écrire l&#x27;inégalité de concentration relative à la
+  variable \(M_n\).
+  </li><li> Combien suffit-il d&#x27;effectuer de lancers pour que la fréquence de sortie de la
+  face \(1\) s&#x27;écarte d&#x27;au moins \(\dfrac{1}{100}\) de la valeur \(\dfrac16\) avec une probabilité
+  inférieure ou égale à \(0{,}05\) ?
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+On lance \(n\) fois une pièce équilibrée et l&#x27;on désigne par \(F_n\) la variable aléatoire qui,
+à ces \(n\) lancers, associe la fréquence de « Pile »obtenus.
+Déterminer un entier \(n\) tel que la probabilité de l&#x27;événement \(\{0{,}48&lt;F_n&lt;0{,}52\}\) soit au
+moins égale à \(0{,}95\).
+</article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+Soit \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) d&#x27;une variable
+aléatoire d&#x27;espérance \(40\) et de variance \(10\).
+À l&#x27;aide de l&#x27;inégalité de concentration, déterminer la taille minimale de l&#x27;échantillon
+pour que \(\mathbb{P}\big(\lvert M_n-40\rvert\leqslant2\big)\geqslant\dfrac12\).
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Écris la moyenne comme une somme divisée par n.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise l’indépendance pour obtenir la variance de la somme.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Applique la règle de variance d’un multiple, puis l’inégalité demandée si nécessaire.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+Dans une population donnée, on note \(p\) la proportion de personnes en accord avec un projet
+de loi. Cette proportion \(p\) est inconnue, mais on sait qu&#x27;elle se situe dans l&#x27;intervalle
+\(\Intff{0{,}2}{0{,}8}\).
+Pour chaque personne tirée au hasard dans cette population, on définit la variable aléatoire
+\(A\) valant \(1\) si cette personne est d&#x27;accord avec le projet de loi, et \(0\) sinon.
+On suppose que les réponses des personnes sont toutes indépendantes entre elles.
+
+  <ol><li> Pour tout entier naturel \(n\) non nul, soit \(S_n\) la variable aléatoire somme d&#x27;un
+  échantillon de taille \(n\) de la loi de \(A\).
+
+    <ol><li> Quelle est la loi de \(S_n\) ?
+    </li><li> En déduire \(E(S_n)\) et \(V(S_n)\), puis l&#x27;espérance et la variance de
+    \(F_n=\dfrac{S_n}{n}\), variable aléatoire donnant la fréquence des personnes disant
+    « oui au projet de loi »dans un échantillon de taille \(n\).
+  </li></ol>
+  </li><li> Soit \(\delta\) un nombre réel strictement positif.
+  En utilisant l&#x27;inégalité de Bienaymé-Tchebychev, donner une minoration de
+  \(\mathbb{P}\big(\lvert F_n-p\rvert&lt;\delta\big)\) en fonction de \(n\), \(p\) et \(\delta\).
+  </li><li>
+
+    <ol><li> Montrer, en utilisant les variations de la fonction \(p\mapsto p(1-p)\), que
+    \(p(1-p)\leqslant0{,}25\).
+    </li><li> Donner une valeur de l&#x27;entier \(n\) telle que :
+    \(\mathbb{P}\big(\lvert F_n-p\rvert&lt;0{,}1\big)&gt;0{,}95\).
+  </li></ol>
+  </li><li> On effectue un sondage sur un échantillon de \(350\) personnes et on obtient une
+  fréquence de « oui »de \(0{,}6\).
+  Si on se base sur cet échantillon pour en déduire que, dans cette population, une majorité
+  est en faveur du projet de loi, quel est le risque d&#x27;erreur que l&#x27;on prend ?
+</li></ol>
+</article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+On lance \(4\,000\) fois un dé à quatre faces bien équilibré. Soit \(X\) la variable aléatoire
+qui associe à cette expérience le nombre de fois où on obtient le \(1\) sur la face inférieure
+du dé.
+
+  <ol><li> Écrire l&#x27;inégalité de Bienaymé-Tchebychev relative à la variable \(X\).
+  </li><li> Minorer la probabilité que le nombre de fois où l&#x27;on obtient le \(1\) soit strictement
+  compris entre \(920\) et \(1\,080\).
+</li></ol>
+</article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+Le nombre de buts marqués par match par l&#x27;attaquant vedette d&#x27;une équipe de football est
+donné par la variable aléatoire \(B\) qui suit la loi suivante.
+<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(b_i\) </td><td> \(0\) </td><td> \(1\) </td><td> \(2\) </td><td> \(3\)</td></tr><tr><td>\(\mathbb{P}(B=b_i)\) </td><td> \(0{,}2\) </td><td> \(0{,}4\) </td><td> \(0{,}3\) </td><td> \(0{,}1\)</td></tr></tbody></table></div>
+</div>
+
+  <ol><li> Calculer \(E(B)\) et \(V(B)\).
+  </li><li> On note \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la loi
+  de \(B\).
+
+    <ol><li> Écrire l&#x27;inégalité de concentration pour la variable \(M_n\).
+    </li><li> En déduire que \(\mathbb{P}(1&lt;M_n&lt;1{,}6)\geqslant1-\dfrac9n\).
+    </li><li> Combien l&#x27;attaquant doit-il avoir joué de matchs pour qu&#x27;il ait marqué en moyenne
+    plus d&#x27;un but par match, avec une probabilité d&#x27;au moins \(0{,}90\) ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> L&#x27;artisan</h3>
+Lors d&#x27;un salon de l&#x27;artisanat, un artisan a un stand où il ne vend que deux produits, le
+produit A au prix unitaire de \(8\) euros, et le produit B au prix unitaire de \(12\) euros.<br><br>On suppose dans la suite que les quantités achetées par les différents clients sont
+indépendantes, que le nombre de produits achetés par une personne s&#x27;arrêtant au stand est
+modélisé pour le produit A par une variable aléatoire \(X\) d&#x27;espérance \(2\) et de variance
+\(2\), et pour le produit B par une variable aléatoire \(Y\) d&#x27;espérance \(1\) et de variance \(1\).
+
+  <ol><li> Soit \(Z\) la variable aléatoire égale au montant en euros de l&#x27;achat d&#x27;une personne
+  s&#x27;arrêtant au stand. Calculer \(E(Z)\) et \(V(Z)\).
+  </li><li> On a remarqué que \(350\) personnes s&#x27;arrêtaient au stand chaque jour. Soit \(C\) la
+  variable aléatoire qui, à une journée donnée, associe le chiffre d&#x27;affaires de l&#x27;artisan.
+
+    <ol><li> Déterminer l&#x27;espérance et la variance de \(C\).
+    </li><li> En utilisant l&#x27;inégalité de Bienaymé-Tchebychev, déterminer un minorant de la
+    probabilité que le chiffre d&#x27;affaires soit strictement compris entre \(9\,000\) et
+    \(10\,600\) euros.
+  </li></ol>
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Opérations sur les variables aléatoires déf. 1 à th. 9</div><div class="renvoi-liens"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span> Loi de \(aX+b\)</h3><span id="au:1"></span>
+On considère la variable aléatoire \(X\) dont la loi est donnée dans le tableau suivant.
+<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(-3\) </td><td> \(-1\) </td><td> \(2\) </td><td> \(4\)</td></tr><tr><td>\(\mathbb{P}(X=k)\) </td><td> \(\frac15\) </td><td> \(\frac25\) </td><td> \(\frac1{10}\) </td><td> …</td></tr></tbody></table></div>
+</div>
+
+  <ol><li> Compléter ce tableau.
+  </li><li> Donner la loi de la variable aléatoire \(Y=X+2\).
+  </li><li> Donner la loi de la variable aléatoire \(Z=2X-1\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-29">Voir la correction</a></p></article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span> Extension de garantie</h3><span id="au:2"></span>
+Une entreprise vend des lave-vaisselle et propose à ses clients une extension de garantie de
+\(3\) ans au prix de \(65\) euros. Si une panne irréparable survient pendant cette période,
+l&#x27;entreprise rembourse les \(399\) euros du lave-vaisselle. D&#x27;après ses statistiques,
+\(11{,}5\,\%\) des lave-vaisselle tombent en panne durant cette période. Un client achète un
+lave-vaisselle avec extension de garantie.
+
+  <ol><li> On note \(X\) la variable aléatoire qui vaut \(1\) si le lave-vaisselle tombe en panne
+  pendant l&#x27;extension de garantie, et \(0\) sinon. Quelle est la loi de \(X\) ?
+  </li><li> On note \(Y\) le gain de l&#x27;entreprise dû à l&#x27;extension de garantie. Exprimer \(Y\) en
+  fonction de \(X\).
+  </li><li> Calculer \(E(Y)\) et interpréter.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-30">Voir la correction</a></p></article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span> Loi d&#x27;une somme</h3><span id="au:3"></span>
+On considère deux variables aléatoires \(X\) et \(Y\) indépendantes dont les lois sont données
+ci-dessous.
+<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(1\) </td><td> \(3\) </td><td> \(4\)</td></tr><tr><td>\(\mathbb{P}(X=k)\) </td><td> \(\frac13\) </td><td> \(\frac14\) </td><td> …</td></tr></tbody></table></div>
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(1\) </td><td> \(2\) </td><td> \(3\)</td></tr><tr><td>\(\mathbb{P}(Y=k)\) </td><td> \(\frac15\) </td><td> \(\frac15\) </td><td> …</td></tr></tbody></table></div>
+</div>
+
+  <ol><li> Compléter ces tableaux.
+  </li><li> Donner la loi de la variable aléatoire \(Z=2X\).
+  </li><li> Calculer \(\mathbb{P}(X+Y=5)\).
+  </li><li> Donner la loi de la variable aléatoire \(W=X+Y\).
+  </li><li> Donner la loi de la variable aléatoire \(A=3X-2Y\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-31">Voir la correction</a></p></article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Deux lois à combiner</h3><span id="au:4"></span>
+On considère deux variables aléatoires \(X\) et \(Y\) indépendantes dont les lois sont données
+ci-dessous.
+<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(2\) </td><td> \(3\)</td></tr><tr><td>\(\mathbb{P}(X=k)\) </td><td> \(\frac13\) </td><td> \(\frac23\)</td></tr></tbody></table></div>
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(1\) </td><td> \(4\) </td><td> \(5\)</td></tr><tr><td>\(\mathbb{P}(Y=k)\) </td><td> \(\frac14\) </td><td> \(\frac12\) </td><td> \(\frac14\)</td></tr></tbody></table></div>
+</div>
+
+  <ol><li> Donner la loi de la variable aléatoire \(X+Y\).
+  </li><li> Donner la loi de la variable aléatoire \(2X+3Y\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-32">Voir la correction</a></p></article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Linéarité</h3><span id="au:5"></span>
+On reprend les variables aléatoires \(X\) et \(Y\) de l&#x27;exercice <a href="#au:4">32</a>.
+
+  <ol><li> Calculer \(E(X)\) et \(E(Y)\).
+  </li><li> En déduire l&#x27;espérance de \(3X+2\), de \(X+Y\) et de \(5X-2Y\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-33">Voir la correction</a></p></article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Espérances et variances</h3><span id="au:6"></span>
+Soit \(X\) et \(Y\) deux variables aléatoires indépendantes telles que \(E(X)=3\), \(E(Y)=-5\),
+\(V(X)=1\) et \(V(Y)=2\). Donner l&#x27;espérance et la variance des variables aléatoires
+<div class="formule">\[Z_1=2X+3Y,\qquad Z_2=4X-2Y\]</div>
+<div class="formule">\[\text{et}\qquad Z_3=3Y-2X+7.\]</div>
+<p class="navigation-correction"><a href="#correction-34">Voir la correction</a></p></article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Variable centrée réduite</h3><span id="au:7"></span>
+On dit qu&#x27;une variable aléatoire est <em>centrée réduite</em> si son espérance est nulle et sa
+variance vaut \(1\).<br><br>Soit \(X\) une variable aléatoire non constante. Montrer que la variable aléatoire
+<div class="formule">\[Y=\frac{X-E(X)}{\sigma(X)}\]</div>
+est centrée réduite.
+<p class="navigation-correction"><a href="#correction-35">Voir la correction</a></p></article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Trois pièces</h3><span id="au:8"></span>
+On lance trois pièces de monnaie équilibrées.
+
+  <ol><li> On note \(X\) le nombre de Face obtenus. Donner la loi de \(X\).
+  </li><li> On note \(Y\) la variable aléatoire qui vaut \(1\) si les trois pièces tombent du même
+  côté, et \(0\) sinon.
+
+    <ol><li> Quelle est la loi de \(Y\) ?
+    </li><li> Que vaut l&#x27;espérance de \(Y\) ?
+  </li></ol>
+  </li><li> Le jeu consiste à miser deux euros. Si les trois pièces tombent du même côté, on
+  reprend sa mise et on gagne cinq euros supplémentaires. Sinon, on perd la mise. On note
+  \(Z\) le gain algébrique du joueur.
+
+    <ol><li> Justifier que \(Z=7Y-2\).
+    </li><li> En déduire l&#x27;espérance de \(Z\). Ce jeu est-il équitable ?
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-36">Voir la correction</a></p></article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Loterie</h3><span id="au:9"></span>
+Une urne contient \(100\) jetons, dont \(10\) sont gagnants. Pour jouer, un joueur paie
+\(10\) euros et tire au hasard successivement deux jetons, avec remise. Chaque jeton gagnant
+tiré lui rapporte \(20\) euros.
+
+  <ol><li> On note \(X\) le nombre de jetons gagnants tirés. Quelle est la loi de \(X\) ?
+  </li><li> Calculer l&#x27;espérance de \(X\).
+  </li><li> On note \(Y\) le gain algébrique du joueur. Expliquer pourquoi \(Y=20X-10\).
+  </li><li> En déduire l&#x27;espérance de \(Y\). Ce jeu est-il équitable ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-37">Voir la correction</a></p></article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Jeux d&#x27;urnes</h3><span id="au:10"></span>
+On considère deux variables aléatoires \(X\) et \(Y\) indépendantes dont les lois sont données
+ci-dessous.
+<div class="centre">
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(2\) </td><td> \(1\) </td><td> \(-1\)</td></tr><tr><td>\(\mathbb{P}(X=k)\) </td><td> \(\frac18\) </td><td> \(\frac14\) </td><td> \(\frac58\)</td></tr></tbody></table></div>
+<div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(1\) </td><td> \(2\) </td><td> \(-2\)</td></tr><tr><td>\(\mathbb{P}(Y=k)\) </td><td> \(\frac12\) </td><td> \(\frac16\) </td><td> \(\frac13\)</td></tr></tbody></table></div>
+</div>
+
+  <ol><li> Donner l&#x27;espérance et la variance de \(X\) et de \(Y\).
+  </li><li> On propose le jeu suivant : une urne contient \(8\) boules ; on mise un euro et on tire
+  une boule au hasard. \(5\) boules sont perdantes, \(2\) font gagner \(2\) euros et \(1\) fait
+  gagner \(3\) euros. Quelle variable aléatoire permet de modéliser le gain algébrique du
+  joueur ?
+  </li><li> Le jeu est-il avantageux pour le joueur ?
+  </li><li> Proposer une expérience aléatoire du même genre correspondant à la variable \(Y\).
+  </li><li> On joue deux fois au jeu correspondant à \(X\) et trois fois à celui correspondant
+  à \(Y\), de façon indépendante. On note \(Z\) le gain algébrique total. Sans déterminer la loi
+  de \(Z\), dire si cette succession de jeux est avantageuse pour le joueur.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-38">Voir la correction</a></p></article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Surbooking</h3><span id="au:11"></span>
+Les compagnies aériennes vendent plus de billets qu&#x27;il n&#x27;y a de places dans les avions, car
+certains passagers ne se présentent pas à l&#x27;embarquement : c&#x27;est le <em>surbooking</em>.
+Une compagnie estime que chaque passager a une probabilité \(0{,}05\) de ne pas se présenter à
+l&#x27;embarquement.<br><br>Pour un vol dans un avion de \(200\) places, \(206\) billets ont été vendus. On suppose que les
+présences des passagers sont indépendantes et on note \(X\) le nombre de passagers qui se
+présentent à l&#x27;embarquement.
+
+  <ol><li> Justifier que \(X\) suit une loi binomiale et donner ses paramètres.
+  </li><li> Calculer \(\mathbb{P}(X\leqslant200)\) et interpréter ce résultat.
+  </li><li> La compagnie vend chaque billet \(250\) euros. Si plus de \(200\) passagers se présentent,
+  elle doit rembourser le billet et payer une pénalité de \(600\) euros à chaque passager qui
+  ne peut pas embarquer.<br><br>  On note \(Y\) le nombre de passagers qui ne peuvent pas embarquer et \(C\) le chiffre
+  d&#x27;affaires de la compagnie sur ce vol. On admet que \(Y\) suit la loi suivante.
+  <div class="centre">
+  <div class="tableau"><table><tbody><tr><td>\(k\) </td><td> \(\mathbb{P}(Y=k)\)</td></tr><tr><td>\(0\) </td><td> \(0{,}947\,75\)</td></tr><tr><td>\(1\) </td><td> \(0{,}030\,63\)</td></tr><tr><td>\(2\) </td><td> \(0{,}014\,41\)</td></tr><tr><td>\(3\) </td><td> \(0{,}005\,39\)</td></tr><tr><td>\(4\) </td><td> \(0{,}001\,51\)</td></tr><tr><td>\(5\) </td><td> \(0{,}000\,28\)</td></tr><tr><td>\(6\) </td><td> …</td></tr></tbody></table></div>
+  </div>
+
+    <ol><li> Compléter ce tableau.
+    </li><li> Exprimer \(C\) en fonction de \(Y\), puis donner la loi de \(C\).
+    </li><li> Calculer l&#x27;espérance de \(C\), à l&#x27;euro près.
+    </li><li> Comparer avec le chiffre d&#x27;affaires obtenu en vendant exactement \(200\) billets.
+  </li></ol>
+</li></ol>
+<em>D&#x27;après bac, Asie, 2022.</em>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Tiroirs vides</h3><span id="au:12"></span>
+On range \(n\) objets dans une commode de \(n\) tiroirs : chaque objet est placé au hasard dans
+l&#x27;un des tiroirs, de façon équiprobable et indépendamment des autres objets. On cherche le
+nombre moyen de tiroirs vides à la fin du rangement.<br><br><strong>Partie A : cas particuliers</strong>
+
+  <ol><li> On suppose qu&#x27;il y a \(2\) tiroirs et \(2\) objets. On note \(X\) le nombre de tiroirs
+  vides à la fin du rangement.
+
+    <ol><li> Donner la loi de \(X\).
+    </li><li> En déduire l&#x27;espérance de \(X\).
+  </li></ol>
+  </li><li> On suppose qu&#x27;il y a \(3\) tiroirs et \(3\) objets. Un rangement peut alors être vu comme
+  un \(3\)-uplet de \(\{1\pv 2\pv 3\}\). Par exemple, \((2\pv 1\pv 2)\) signifie que le premier
+  objet est rangé dans le tiroir \(2\), le deuxième dans le tiroir \(1\) et le troisième dans le
+  tiroir \(2\).
+
+    <ol><li> Combien y a-t-il de rangements ?
+    </li><li> Combien de rangements laissent le tiroir \(1\) vide ?
+    </li><li> Pour \(k\in\{1\pv 2\pv 3\}\), on note \(X_k\) la variable aléatoire qui vaut \(1\) si le
+    tiroir \(k\) est vide, et \(0\) sinon. Quelle est la loi de \(X_1\) ?
+    </li><li> On pose \(X=X_1+X_2+X_3\). Que vaut \(E(X)\) ? Interpréter.
+  </li></ol>
+</li></ol><strong>Partie B : cas général</strong>
+
+  <ol><li> Pour \(k\in\{1\pv 2\pv \ldots\pv n\}\), on note \(Y_k\) la variable aléatoire qui vaut \(1\)
+  si le tiroir \(k\) est vide, et \(0\) sinon. Montrer que
+  <div class="formule">\[E(Y_1)=\left(\frac{n-1}{n}\right)^{\!n}.\]</div>
+  </li><li> En déduire le nombre moyen de tiroirs vides à la fin du rangement.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Échantillon d&#x27;une loi de probabilité déf. 10 à th. 14</div><div class="renvoi-liens"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Retrouver les paramètres</h3><span id="au:13"></span>
+Soit \(X\) une variable aléatoire qui suit une loi binomiale. On suppose que \(E(X)=6\) et
+\(V(X)=4\). Retrouver les paramètres de cette loi binomiale.
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Deux binomiales</h3><span id="au:14"></span>
+Soit \(X\) une variable aléatoire qui suit la loi binomiale \(\loiB{10}{0{,}3}\) et \(Y\) une
+variable aléatoire qui suit la loi binomiale \(\loiB{8}{0{,}2}\). On suppose que \(X\) et \(Y\) sont
+indépendantes.
+
+  <ol><li> Donner l&#x27;espérance, la variance et l&#x27;écart-type de \(X\) et de \(Y\) (écarts-types
+  arrondis au millième).
+  </li><li> Mêmes questions pour la variable aléatoire \(Z=2X-3Y\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Variance d&#x27;une moyenne</h3><span id="au:15"></span>
+Soit \(X\) une variable aléatoire d&#x27;espérance \(4\) et de variance \(2\). Pour tout entier \(n\geqslant1\),
+on note \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la loi de \(X\).
+
+  <ol><li> Donner l&#x27;espérance et la variance de \(M_n\).
+  </li><li> À partir de quelle valeur de \(n\) la variance de \(M_n\) est-elle inférieure ou égale à
+  \(10^{-4}\) ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Loi des grands nombres th. 15 à th. 17</div><div class="renvoi-liens"><a href="Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Une minoration</h3><span id="au:16"></span>
+Soit \(X\) une variable aléatoire d&#x27;espérance \(4\) et de variance \(1\).
+
+  <ol><li> Traduire l&#x27;inégalité \(\lvert X-4\rvert&lt;2\) à l&#x27;aide d&#x27;un intervalle.
+  </li><li> Minorer \(\mathbb{P}\big(X\in\Intoo{2}{6}\big)\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Trafic autoroutier</h3><span id="au:17"></span>
+En 2018, le nombre de véhicules circulant chaque jour sur un réseau autoroutier est une
+variable aléatoire d&#x27;espérance \(24\,000\) et de variance \(6\,000\).<br><br>Majorer la probabilité que l&#x27;écart entre le nombre de véhicules d&#x27;une journée prise au hasard
+et cette moyenne soit supérieur ou égal à \(1\,000\), puis à \(100\).
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> 3600 lancers</h3><span id="au:18"></span>
+On lance \(3\,600\) fois un dé équilibré à six faces. On note \(X\) le nombre de \(1\) obtenus.
+
+  <ol><li> Quelle est la loi de \(X\) ? Donner son espérance et sa variance.
+  </li><li> Minorer la probabilité que le nombre de \(1\) soit strictement compris entre \(480\) et
+  \(720\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Taille d&#x27;échantillon</h3><span id="au:19"></span>
+Soit \(X\) une variable aléatoire d&#x27;espérance \(5\) et de variance \(2\). Pour tout entier \(n\geqslant1\),
+on note \(M_n\) la variable aléatoire moyenne d&#x27;un échantillon de taille \(n\) de la loi de \(X\).
+
+  <ol><li> Soit \(\delta&gt;0\). Écrire l&#x27;inégalité de concentration pour \(M_n\).
+  </li><li> En déduire un entier \(n\) à partir duquel
+  \(\mathbb{P}\big(\lvert M_n-5\rvert\geqslant0{,}05\big)\leqslant0{,}01\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Combien de billets vendre ?</h3><span id="au:20"></span>
+Une compagnie aérienne exploite un avion de \(200\) places. Pour un vol, chaque passager a une
+probabilité \(0{,}8\) de se présenter à l&#x27;embarquement, et les présences des passagers sont
+indépendantes. La compagnie veut vendre plus de billets que de places, en limitant le risque
+que trop de passagers se présentent.<br><br>Soit \(n\) un entier, \(n&gt;200\), le nombre de billets vendus. On note \(S_n\) le nombre de
+passagers qui se présentent à l&#x27;embarquement.
+
+  <ol><li> Quelle est la loi de \(S_n\) ? Donner son espérance et sa variance.
+  </li><li> On suppose que \(n&lt;250\).
+
+    <ol><li> Justifier que si \(S_n&gt;200\), alors \(\lvert S_n-0{,}8n\rvert\geqslant200-0{,}8n\).
+    </li><li> En déduire que
+    <div class="formule">\[\mathbb{P}(S_n&gt;200)\leqslant\frac{0{,}16n}{(200-0{,}8n)^2}.\]</div>
+    </li><li> En déduire un nombre de billets que la compagnie peut vendre en ayant une
+    probabilité inférieure ou égale à \(0{,}05\) que plus de \(200\) passagers se présentent.
+  </li></ol>
+  </li><li> On considère le programme Python suivant.<pre><code>from math import comb
+
+def proba(n):
+    s = 0
+    for k in range(201, n + 1):
+        p = comb(n, k) * 0.8**k
+        s = s + p * 0.2**(n - k)
+    return s
+
+n = 201
+while proba(n + 1) &lt;= 0.05:
+    n = n + 1
+print(n)</code></pre>  Que renvoie <code>proba(n)</code> ? Exécuter ce programme et comparer avec la question 2c.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> À la roulette</h3><span id="au:21"></span>
+Un joueur joue à la roulette en misant à chaque fois un euro sur une couleur (rouge ou noir).
+À chaque partie, avec probabilité \(\frac{18}{37}\), il récupère sa mise et gagne un euro ;
+sinon, il perd sa mise. Les parties sont indépendantes. Pour tout entier \(n\geqslant1\), on note
+\(X_n\) son gain algébrique après \(n\) parties et \(Y_n\) le nombre de parties gagnées parmi les
+\(n\) premières.
+
+  <ol><li> Quelle est la loi de \(Y_n\) ? Donner son espérance et sa variance.
+  </li><li> Exprimer \(X_n\) en fonction de \(Y_n\), puis donner son espérance et sa variance.
+  </li><li> À l&#x27;aide de l&#x27;inégalité de Bienaymé-Tchebychev, déterminer un entier \(n\) à partir
+  duquel la probabilité que le joueur ait perdu de l&#x27;argent après \(n\) parties est supérieure
+  ou égale à \(0{,}95\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Inégalité de Markov  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(X\) une variable aléatoire qui ne prend que des valeurs positives ou nulles, et \(a\) un
+réel strictement positif.
+
+  <ol><li> Démontrer que \(\mathbb{P}(X\geqslant a)\leqslant\dfrac{E(X)}{a}\).
+  </li><li> En déduire une nouvelle démonstration de l&#x27;inégalité de Bienaymé-Tchebychev.
+</li></ol>
+</article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> La marche de l&#x27;ivrogne  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+On reprend l&#x27;exercice <a href="#ex:pion">10</a> avec \(a=b\) : à chaque pas, le pion avance ou recule d&#x27;une unité avec
+la même probabilité, et \(X_n\) désigne son abscisse après \(n\) déplacements.
+
+  <ol><li> Montrer que \(E(X_n)=0\) et que \(E\big(X_n^2\big)=n\).
+  </li><li> Montrer que \(E\big(\lvert X_n\rvert\big)\leqslant\sqrt{n}\).
+  </li><li> Après \(10\,000\) pas, majorer la probabilité que le pion soit à une distance au moins
+  égale à \(1\,000\) de son point de départ.
+</li></ol>
+</article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Tests groupés  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Pendant la Seconde Guerre mondiale, l&#x27;armée américaine devait rechercher une maladie rare
+chez des millions de recrues. Le statisticien Robert Dorfman proposa en 1943 de mélanger les
+prélèvements sanguins de \(k\) personnes et de tester le mélange : s&#x27;il est négatif, les \(k\)
+personnes sont saines et un seul test a suffi ; s&#x27;il est positif, on teste ensuite chacune
+des \(k\) personnes séparément.<br><br>On suppose que chaque personne est malade avec la probabilité \(p=0{,}01\), indépendamment des
+autres, et on note \(N\) le nombre de tests effectués pour un groupe de \(k\) personnes
+(\(k\geqslant2\)).
+
+  <ol><li> Déterminer la loi de \(N\) et son espérance.
+  </li><li> On teste ainsi \(1\,000\) personnes, réparties en groupes de \(10\). Combien de tests
+  faut-il prévoir en moyenne ?
+  </li><li> Écrire une fonction Python <code>meilleur(p)</code> qui renvoie la taille \(k\) des
+  groupes (entre \(2\) et \(100\)) qui rend le nombre moyen de tests par personne le plus petit
+  possible. Que renvoie <code>meilleur(0.01)</code> ?
+</li></ol>
+</article><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Records  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+On range au hasard \(n\) personnes de tailles toutes différentes dans une file, toutes les
+dispositions étant équiprobables. On dit que la personne en position \(k\) établit un
+<em>record</em> si elle est plus grande que toutes celles qui la précèdent (la première
+personne établit toujours un record). On note \(R_n\) le nombre de records.
+
+  <ol><li> Montrer que la probabilité que la personne en position \(k\) établisse un record est
+  \(\dfrac1k\).
+  </li><li> En déduire \(E(R_n)\).
+  </li><li> Une ville relève sa température maximale le 1<sup>er</sup> janvier depuis \(100\) ans. En
+  supposant ces températures toutes différentes et rangées dans un ordre aléatoire, combien
+  de records de chaleur a-t-elle connus en moyenne ?
+  </li><li> Montrer que \(E(R_n)\) tend vers \(+\infty\), mais que \(\dfrac{E(R_n)}{n}\) tend vers \(0\).
+</li></ol>
+</article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Deux joueurs : pile ou face  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Deux joueurs lancent chacun une pièce de monnaie parfaitement équilibrée, \(n\) fois de suite.<br><br>Calculer la probabilité qu&#x27;ils obtiennent le même nombre de fois « Pile ».<br><br>On rappelle la formule de Vandermonde :
+<div class="formule">\[\sum_{k=0}^{n}\binom{n}{k}^2=\binom{2n}{n}.\]</div>
+</article><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Somme de deux variables  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(X\) et \(Y\) deux variables aléatoires indépendantes telles que \(X\) suit une loi de
+Bernoulli de paramètre \(p\in\Intoo{0}{1}\) et \(Y\) une loi binomiale de paramètres
+\(n\in\N^*\) et \(p\). On pose \(S=X+Y\).
+
+  <ol><li> Déterminer \(S(\Omega)\).
+  </li><li> Calculer \(\mathbb{P}(S=0)\), \(\mathbb{P}(S=n+1)\) et \(\mathbb{P}(S=k)\) avec \(k\)
+  entier, \(1\leqslant k\leqslant n\).
+  Quelle est la loi de la variable \(S\) ?
+  </li><li> Calculer l&#x27;espérance et la variance de \(S\).
+</li></ol>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-29"><h3>Exercice 29</h3> <strong>1.</strong> \(\mathbb{P}(X=4)=\frac{3}{10}\).
+<strong>2.</strong> \(Y\) prend les valeurs \(-1\), \(1\), \(4\), \(6\) avec les mêmes probabilités
+\(\frac15\), \(\frac25\), \(\frac1{10}\), \(\frac3{10}\).
+<strong>3.</strong> \(Z\) prend les valeurs \(-7\), \(-3\), \(3\), \(7\), avec ces mêmes probabilités.<p class="navigation-correction"><a href="#exercice-29">Retour à l’exercice</a></p></article><article class="reponse" id="correction-30"><h3>Exercice 30</h3> <strong>1.</strong> Loi de Bernoulli de paramètre \(0{,}115\).
+<strong>2.</strong> \(Y=65-399X\).
+<strong>3.</strong> \(E(Y)=65-399\times0{,}115\approx19{,}12\) : en moyenne, l&#x27;entreprise gagne environ
+\(19\) euros par extension vendue.<p class="navigation-correction"><a href="#exercice-30">Retour à l’exercice</a></p></article><article class="reponse" id="correction-31"><h3>Exercice 31</h3> <strong>1.</strong> \(\mathbb{P}(X=4)=\frac5{12}\) ; \(\mathbb{P}(Y=3)=\frac35\).
+<strong>2.</strong> \(Z\) prend les valeurs \(2\), \(6\), \(8\) avec les probabilités \(\frac13\), \(\frac14\),
+\(\frac5{12}\).
+<strong>3.</strong> \((X=3\cap Y=2)\) ou \((X=4\cap Y=1)\), indépendance :
+\(\frac14\times\frac15+\frac5{12}\times\frac15=\frac2{15}\).
+<strong>4.</strong> Valeurs \(2\) ; \(3\) ; \(4\) ; \(5\) ; \(6\) ; \(7\) avec les probabilités \(\frac1{15}\) ;
+\(\frac1{15}\) ; \(\frac14\) ; \(\frac2{15}\) ; \(\frac7{30}\) ; \(\frac14\).
+<strong>5.</strong> Valeurs \(-3\) ; \(-1\) ; \(1\) ; \(3\) ; \(5\) ; \(6\) ; \(7\) ; \(8\) ; \(10\) avec les probabilités
+\(\frac15\) ; \(\frac1{15}\) ; \(\frac1{15}\) ; \(\frac3{20}\) ; \(\frac1{20}\) ; \(\frac14\) ;
+\(\frac1{20}\) ; \(\frac1{12}\) ; \(\frac1{12}\).<p class="navigation-correction"><a href="#exercice-31">Retour à l’exercice</a></p></article><article class="reponse" id="correction-32"><h3>Exercice 32</h3> <strong>1.</strong> Valeurs \(3\) ; \(4\) ; \(6\) ; \(7\) ; \(8\) avec les probabilités
+\(\frac1{12}\) ; \(\frac16\) ; \(\frac16\) ; \(\frac5{12}\) ; \(\frac16\) (deux cas pour \(7\) :
+\(2+5\) et \(3+4\)).
+<strong>2.</strong> Valeurs \(7\) ; \(9\) ; \(16\) ; \(18\) ; \(19\) ; \(21\) avec les probabilités \(\frac1{12}\) ;
+\(\frac16\) ; \(\frac16\) ; \(\frac13\) ; \(\frac1{12}\) ; \(\frac16\).<p class="navigation-correction"><a href="#exercice-32">Retour à l’exercice</a></p></article><article class="reponse" id="correction-33"><h3>Exercice 33</h3> <strong>1.</strong> \(E(X)=\frac83\) ; \(E(Y)=\frac72\).
+<strong>2.</strong> \(E(3X+2)=10\) ; \(E(X+Y)=\frac{37}6\) ; \(E(5X-2Y)=\frac{19}3\).<p class="navigation-correction"><a href="#exercice-33">Retour à l’exercice</a></p></article><article class="reponse" id="correction-34"><h3>Exercice 34</h3> \(V(aX+bY)=a^2V(X)+b^2V(Y)\) car \(X\) et \(Y\) sont indépendantes.
+\(E(Z_1)=-9\), \(V(Z_1)=22\) ; \(E(Z_2)=22\), \(V(Z_2)=24\) ; \(E(Z_3)=-14\), \(V(Z_3)=22\).<p class="navigation-correction"><a href="#exercice-34">Retour à l’exercice</a></p></article><article class="reponse" id="correction-35"><h3>Exercice 35</h3> \(\sigma(X)&gt;0\) car \(X\) n&#x27;est pas constante. \(Y=aX+b\) avec
+\(a=\frac1{\sigma(X)}\) et \(b=-\frac{E(X)}{\sigma(X)}\) : \(E(Y)=\frac{E(X)-E(X)}{\sigma(X)}=0\)
+et \(V(Y)=\frac{V(X)}{\sigma(X)^2}=1\).<p class="navigation-correction"><a href="#exercice-35">Retour à l’exercice</a></p></article><article class="reponse" id="correction-36"><h3>Exercice 36</h3> <strong>1.</strong> \(X\) suit \(\loiB{3}{0{,}5}\) : \(\frac18\), \(\frac38\), \(\frac38\),
+\(\frac18\) pour \(0\), \(1\), \(2\), \(3\).
+<strong>2.</strong> Bernoulli de paramètre \(\frac18+\frac18=\frac14\) ; \(E(Y)=\frac14\).
+<strong>3.</strong> Si \(Y=1\), \(Z=5\) ; si \(Y=0\), \(Z=-2\). \(E(Z)=7\times\frac14-2=-\frac14\) : jeu
+défavorable au joueur.<p class="navigation-correction"><a href="#exercice-36">Retour à l’exercice</a></p></article><article class="reponse" id="correction-37"><h3>Exercice 37</h3> <strong>1.</strong> \(\loiB{2}{0{,}1}\).
+<strong>2.</strong> \(E(X)=1\times0{,}18+2\times0{,}01=0{,}2\).
+<strong>3.</strong> \(20\) euros par jeton gagnant, moins les \(10\) euros de mise.
+<strong>4.</strong> \(E(Y)=20\times0{,}2-10=-6\) : jeu défavorable au joueur.<p class="navigation-correction"><a href="#exercice-37">Retour à l’exercice</a></p></article><article class="reponse" id="correction-38"><h3>Exercice 38</h3> <strong>1.</strong> \(E(X)=-\frac18\) ; \(V(X)=E(X^2)-E(X)^2=\frac{11}8-\frac1{64}
+=\frac{87}{64}\approx1{,}36\) ; \(E(Y)=\frac16\) ; \(V(Y)=\frac52-\frac1{36}=\frac{89}{36}\approx2{,}47\).
+<strong>2.</strong> \(X\) (gains nets \(-1\), \(1\) et \(2\)).
+<strong>3.</strong> Non : \(E(X)&lt;0\).
+<strong>4.</strong> Par exemple : \(6\) boules, mise \(2\) euros ; \(2\) boules perdantes, \(3\) rapportent
+\(3\) euros et \(1\) rapporte \(4\) euros.
+<strong>5.</strong> \(Z=X_1+X_2+Y_1+Y_2+Y_3\) : \(E(Z)=2E(X)+3E(Y)=\frac14&gt;0\) : avantageux.<p class="navigation-correction"><a href="#exercice-38">Retour à l’exercice</a></p></article><article class="reponse" id="correction-39"><h3>Exercice 39</h3> <strong>1.</strong> \(206\) épreuves de Bernoulli indépendantes de succès
+« se présenter »: \(\loiB{206}{0{,}95}\).
+<strong>2.</strong> \(\mathbb{P}(X\leqslant200)\approx0{,}948\) : environ \(94{,}8\,\%\) de chances que tous
+les passagers présents puissent embarquer.
+<strong>3.a.</strong> \(\mathbb{P}(Y=6)=0{,}000\,03\).
+<strong>b.</strong> \(C=206\times250-850Y=51\,500-850Y\) : valeurs \(51\,500\) ; \(50\,650\) ; \(49\,800\) ;
+\(48\,950\) ; \(48\,100\) ; \(47\,250\) ; \(46\,400\) avec les probabilités du tableau.
+<strong>c.</strong> \(E(C)\approx51\,429\) euros.
+<strong>d.</strong> \(200\) billets : \(50\,000\) euros. Le surbooking est rentable en moyenne.<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> <strong>A.1.a.</strong> \(\mathbb{P}(X=1)=\frac14+\frac14=\frac12\) (les deux objets
+dans le même tiroir) et \(\mathbb{P}(X=0)=\frac12\).
+<strong>b.</strong> \(E(X)=\frac12\).
+<strong>2.a.</strong> \(3^3=27\).
+<strong>b.</strong> \(2^3=8\).
+<strong>c.</strong> Bernoulli de paramètre \(\frac8{27}\).
+<strong>d.</strong> Linéarité : \(E(X)=3\times\frac8{27}=\frac89\) ; sur un grand nombre de rangements,
+il y a en moyenne environ \(0{,}89\) tiroir vide.
+<strong>B.1.</strong> \((n-1)^n\) rangements sur \(n^n\) laissent le tiroir \(1\) vide, et l&#x27;espérance d&#x27;une
+variable de Bernoulli est son paramètre.
+<strong>2.</strong> \(E(Y_1+\cdots+Y_n)=n\left(\frac{n-1}{n}\right)^n=\frac{(n-1)^n}{n^{n-1}}\).<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> \(V(X)=np(1-p)=(1-p)E(X)\) : \(4=6(1-p)\), donc \(p=\frac13\) puis \(n=18\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> <strong>1.</strong> \(E(X)=3\), \(V(X)=2{,}1\), \(\sigma(X)\approx1{,}449\) ; \(E(Y)=1{,}6\),
+\(V(Y)=1{,}28\), \(\sigma(Y)\approx1{,}131\).
+<strong>2.</strong> \(E(Z)=1{,}2\) ; \(V(Z)=4\times2{,}1+9\times1{,}28=19{,}92\) (indépendance) ;
+\(\sigma(Z)\approx4{,}463\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>1.</strong> \(E(M_n)=4\) ; \(V(M_n)=\frac2n\).
+<strong>2.</strong> \(\frac2n\leqslant10^{-4}\iff n\geqslant20\,000\).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> <strong>1.</strong> \(\lvert X-4\rvert&lt;2\iff X\in\Intoo{2}{6}\).
+<strong>2.</strong> Événement contraire et Bienaymé-Tchebychev :
+\(\mathbb{P}\big(\lvert X-4\rvert\geqslant2\big)\leqslant\frac1{2^2}\), donc
+\(\mathbb{P}\big(X\in\Intoo{2}{6}\big)\geqslant\frac34\).<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> Bienaymé-Tchebychev : \(\frac{6\,000}{1\,000^2}=0{,}006\), puis
+\(\frac{6\,000}{100^2}=0{,}6\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> <strong>1.</strong> \(\loiB{3\,600}{\frac16}\) ; \(E(X)=600\) ; \(V(X)=500\).
+<strong>2.</strong> \(480&lt;X&lt;720\iff\lvert X-600\rvert&lt;120\) ;
+\(\mathbb{P}\big(\lvert X-600\rvert\geqslant120\big)\leqslant\frac{500}{120^2}\approx0{,}035\),
+d&#x27;où une probabilité supérieure ou égale à \(0{,}965\).<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> <strong>1.</strong> \(\mathbb{P}\big(\lvert M_n-5\rvert\geqslant\delta\big)
+\leqslant\frac{2}{n\delta^2}\).
+<strong>2.</strong> \(\frac{2}{0{,}0025n}\leqslant0{,}01\iff n\geqslant80\,000\).<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> <strong>1.</strong> \(\loiB{n}{0{,}8}\) ; \(E(S_n)=0{,}8n\) ; \(V(S_n)=0{,}16n\).
+<strong>2.a.</strong> \(S_n-0{,}8n&gt;200-0{,}8n&gt;0\) car \(n&lt;250\).
+<strong>b.</strong> Inclusion d&#x27;événements puis Bienaymé-Tchebychev avec \(\delta=200-0{,}8n\).
+<strong>c.</strong> \(\frac{0{,}16n}{(200-0{,}8n)^2}\leqslant0{,}05\iff0{,}032n^2-16{,}16n+2\,000\geqslant0\) ;
+racines \(\approx217{,}06\) et \(\approx287{,}94\) ; avec \(n&lt;250\) : \(n\leqslant217\). La compagnie
+peut vendre \(217\) billets.
+<strong>3.</strong> <code>proba(n)</code> renvoie \(\mathbb{P}(S_n&gt;200)\), calculée avec la loi
+binomiale. Le programme affiche \(238\) : l&#x27;inégalité de Bienaymé-Tchebychev donne une
+réponse sûre, mais prudente.<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> <strong>1.</strong> \(\loiB{n}{\frac{18}{37}}\) ; \(E(Y_n)=\frac{18n}{37}\) ;
+\(V(Y_n)=n\times\frac{18}{37}\times\frac{19}{37}=\frac{342n}{1369}\).
+<strong>2.</strong> \(X_n=Y_n-(n-Y_n)=2Y_n-n\) ; \(E(X_n)=-\frac{n}{37}\) ;
+\(V(X_n)=4V(Y_n)=\frac{1368n}{1369}\).
+<strong>3.</strong> Si \(X_n\geqslant0\), alors \(\big\lvert X_n+\frac{n}{37}\big\rvert\geqslant\frac{n}{37}\) ;
+Bienaymé-Tchebychev : \(\mathbb{P}(X_n\geqslant0)\leqslant\frac{1368n}{1369}\times
+\frac{37^2}{n^2}=\frac{1368}{n}\). Donc \(\mathbb{P}(X_n&lt;0)\geqslant1-\frac{1368}{n}
+\geqslant0{,}95\) dès que \(n\geqslant27\,360\).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

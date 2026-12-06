@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonction logarithme népérien · Cours</title>
+<title>Fonction logarithme népérien</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,27 +11,409 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
+.partie h2 > span:first-child { flex-shrink: 0; }
+.partie h2 > b { min-width: 0; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["\\mathopen{[}#1\\pv #2\\mathclose{]}", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["\\mathopen{[}#1\\pv #2\\mathclose{[}", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["\\mathopen{]}#1\\pv #2\\mathclose{]}", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "limx": ["\\lim\\limits_{x\\to#1}", 1], "limX": ["\\lim\\limits_{X\\to#1}", 1], "limd": ["\\lim\\limits_{\\substack{x\\to#1\\\\x>#1}}", 1], "limg": ["\\lim\\limits_{\\substack{x\\to#1\\\\x<#1}}", 1], "Cf": "\\mathscr{C}_f", "Rpe": "\\intoo{0}{+\\infty}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 10 · Cours</p>
 <h1>Fonction logarithme népérien</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_logarithme.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Logarithme népérien d’un réel strictement positif</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Relation fonctionnelle</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Limites et courbe de la fonction logarithme</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><figure class="document-source "><img src="extraits-pdf/cours-001.png" width="878" height="760" alt="Introduction et objectifs · page 1 du PDF" loading="lazy" decoding="async"></figure><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> Logarithme népérien d’un réel strictement positif</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="399" alt="Logarithme népérien d’un réel strictement positif · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="980" alt="Logarithme népérien d’un réel strictement positif · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1160" alt="Logarithme népérien d’un réel strictement positif · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="875" alt="Logarithme népérien d’un réel strictement positif · page 4 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1262" alt="Logarithme népérien d’un réel strictement positif · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="135" alt="Logarithme népérien d’un réel strictement positif · page 6 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Logarithme népérien d&#x27;un réel strictement positif</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Relation fonctionnelle</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Limites et courbe de la fonction logarithme</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<div class="encadre histoire"><h3>Note historique · transformer les produits en sommes</h3>
+
+
+  <img class="portrait" src="figures-web/napier.png" alt="Portrait historique" loading="lazy"><br>
+   John Napier (1550--1617)
+
+
+À la fin du <span>xvi</span><sup>e</sup> siècle, les astronomes et les navigateurs passent des journées entières
+à multiplier des nombres de dix chiffres. En 1614, le baron écossais <strong>John Napier</strong> (francisé en
+<strong>Neper</strong>) publie la <em>Description de la merveilleuse règle des logarithmes</em> : une table qui associe à
+chaque nombre son « logarithme  », mot qu&#x27;il forme à partir du grec <em>logos</em> (rapport) et
+<em>arithmos</em> (nombre). Grâce à elle, une <strong>multiplication</strong> se ramène à une <strong>addition</strong>. <strong>Henry Briggs</strong> publie en 1624 des tables plus commodes, puis les <strong>règles à calcul</strong>,
+fondées sur le même principe, accompagnent ingénieurs et élèves jusqu&#x27;à l&#x27;arrivée des calculatrices, vers 1970.
+Au <span>xviii</span><sup>e</sup> siècle, <strong>Leonhard Euler</strong> relie le logarithme à l&#x27;exponentielle : c&#x27;est
+le point de vue de ce chapitre, où la propriété de Napier devient \(\ln(ab)=\ln(a)+\ln(b)\).<br><br> Sources : Wikipédia, articles « John Napier  »et « Logarithme  ».
+
+</div><div class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+
+  <ul class="liste-objectifs"><li> Définition, dérivée, variations et limites de \(\ln\).
+  </li><li> Équations et inéquations avec \(\ln\) ou \(\exp\).
+  </li><li> Dérivée de \(\ln(u)\) ; étude de fonctions.
+</li></ul>
+
+
+
+  <ul class="liste-objectifs"><li> Transformer une écriture avec \(\ln(ab)\).
+  </li><li> Seuil : plus petit entier \(n\) tel que \(q^n\leqslant b\).
+  </li><li> Limites et croissances comparées avec \(x^n\).
+</li></ul>
+
+</div><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> <b>Logarithme népérien d&#x27;un réel strictement positif</b></h2>
+On a vu que la fonction exponentielle est continue et strictement croissante sur \(\R\), avec
+\(\limx{-\infty}\e^x=0\) et \(\limx{+\infty}\e^x=+\infty\) (chapitre 5). Soit \(k\) un réel strictement positif.
+D&#x27;après le corollaire du théorème des valeurs intermédiaires (chapitre 7), étendu aux intervalles ouverts,
+l&#x27;équation \(\e^x=k\) admet une <strong>unique</strong> solution \(a\) dans \(\R\) (figure 1).<br><br>Si \(k\leqslant 0\), cette équation n&#x27;a pas de solution, car \(\e^x&gt;0\) pour tout réel \(x\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> L&#x27;antécédent \(a\) de \(k\).</p>
+<div class="encadre bleu"><h3>Définition 1 · logarithme népérien</h3>
+<span id="def:ln"></span>
+
+  <ul><li> Soit \(k\) un réel strictement positif. On appelle <strong>logarithme népérien</strong> de \(k\) l&#x27;unique solution de
+        l&#x27;équation \(\e^x=k\), d&#x27;inconnue \(x\). On la note \(\ln(k)\) (ou \(\ln k\)), qui se lit « logarithme
+        népérien de \(k\)  ».
+  </li><li> La <strong>fonction logarithme népérien</strong> est la fonction \(\ln\) qui, à tout réel \(x\) strictement positif,
+        associe \(\ln(x)\). Ainsi, pour tout réel \(y\) et tout réel \(x&gt;0\) :   \(y=\ln(x)\iff \e^y=x\).
+</li></ul>
+</div><div class="encadre gris"><h3>Remarque</h3>
+La fonction \(\ln\) n&#x27;est définie que sur \(\Rpe\) : \(\ln(0)\) et \(\ln(-2)\), par exemple, n&#x27;existent pas. On dit
+que \(\ln\) est la <strong>fonction réciproque</strong> de la fonction exponentielle : l&#x27;une « défait  »ce que fait
+l&#x27;autre.
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>\(x\) </td><td> \(\e^{-1}\) </td><td> \(1\) </td><td> \(2\) </td><td> \(\e\) </td><td> \(\e^3\) </td><td> \(\sqrt{\e}\)</td></tr><tr><td>\(\ln(x)\) </td><td> \(-1\) </td><td> \(0\) </td><td> \(\ln(2)\) </td><td> \(1\) </td><td> \(3\) </td><td> \(\frac{1}{2}\)</td></tr></tbody></table></div>
+</div>
+En particulier, \(\ln(1)=0\) car \(\e^0=1\), et \(\ln(\e)=1\) car \(\e^1=\e\). Le nombre \(\ln(2)\) n&#x27;a pas d&#x27;écriture
+plus simple ; la calculatrice (touche <code>ln</code>) en donne une valeur approchée : \(\ln(2)\approx 0{,}693\).
+</div><div class="encadre vert"><h3>Proposition 2 · exponentielle et logarithme</h3>
+<span id="prop:expln"></span>
+
+  <ul><li> Pour tout réel \(x\), \(\ln\left(\e^x\right)=x\).
+  </li><li> Pour tout réel \(x\) strictement positif, \(\e^{\ln(x)}=x\).
+</li></ul>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(x\) un réel. Le réel \(\e^x\) est strictement positif, et \(\ln\left(\e^x\right)\) est, par définition, l&#x27;unique
+solution \(y\) de l&#x27;équation \(\e^y=\e^x\). Comme \(y=x\) est solution, \(\ln\left(\e^x\right)=x\).<br><br>Soit \(x&gt;0\). D&#x27;après la définition <a href="#def:ln">1</a>, \(\ln(x)\) est solution de l&#x27;équation \(\e^y=x\), donc
+\(\e^{\ln(x)}=x\).
+</div><div class="encadre vert"><h3>Proposition 3 · courbes symétriques</h3>
+<span id="prop:symetrie"></span>
+Dans un repère orthonormé, les courbes représentatives des fonctions exponentielle et logarithme népérien sont
+symétriques l&#x27;une de l&#x27;autre par rapport à la droite \(\Delta\) d&#x27;équation \(y=x\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Pour tous réels \(a&gt;0\) et \(b\), d&#x27;après la définition <a href="#def:ln">1</a>,
+<div class="formule">\[M(a\pv b)\in\mathscr{C}_{\ln}\iff b=\ln(a)\iff a=\e^b\iff M&#x27;(b\pv a)\in\mathscr{C}_{\exp},\]</div>
+où \(\mathscr{C}_{\ln}\) et \(\mathscr{C}_{\exp}\) désignent les courbes des deux fonctions.
+Il reste à voir que \(M&#x27;(b\pv a)\) est le symétrique de \(M(a\pv b)\) par rapport à \(\Delta\). Si \(a=b\), \(M=M&#x27;\) est sur
+\(\Delta\). Sinon, le milieu \(\left(\frac{a+b}{2}\pv\frac{a+b}{2}\right)\) de \([MM&#x27;]\) est sur \(\Delta\) et, le repère
+étant orthonormé, \(\overrightarrow{MM&#x27;}\begin{pmatrix}b-a\\a-b\end{pmatrix}\cdot
+\begin{pmatrix}1\\1\end{pmatrix}=(b-a)+(a-b)=0\) : la droite \((MM&#x27;)\) est perpendiculaire à \(\Delta\), de vecteur
+directeur \(\begin{pmatrix}1\\1\end{pmatrix}\). Donc \(\Delta\) est la médiatrice de \([MM&#x27;]\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Les courbes de \(\exp\) et de \(\ln\) sont symétriques par rapport à la droite \(\Delta\).</p>
+</div><h3>Dérivée et variations</h3><div class="encadre rouge"><h3>Théorème 4 · dérivée de la fonction logarithme népérien</h3>
+<span id="th:derivee"></span>
+La fonction \(\ln\) est dérivable sur \(\Rpe\) et, pour tout réel \(x&gt;0\),   \(\ln&#x27;(x)=\dfrac{1}{x}\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+La dérivabilité de la fonction \(\ln\) sur \(\Rpe\) est admise. Soit \(f\) la fonction définie sur \(\Rpe\) par
+\(f(x)=\e^{\ln(x)}\). Elle est de la forme \(\e^u\) avec \(u=\ln\) dérivable sur \(\Rpe\), donc elle est dérivable et
+\(f&#x27;(x)=u&#x27;(x)\,\e^{u(x)}=\ln&#x27;(x)\times\e^{\ln(x)}=\ln&#x27;(x)\times x\) (chapitre 5).<br><br>D&#x27;autre part, \(f(x)=x\) pour tout \(x&gt;0\) (proposition <a href="#prop:expln">2</a>), donc \(f&#x27;(x)=1\). Ainsi \(x\ln&#x27;(x)=1\),
+c&#x27;est-à-dire \(\ln&#x27;(x)=\dfrac{1}{x}\).
+</div><div class="encadre vert"><h3>Proposition 5 · variations et comparaisons</h3>
+<span id="prop:variations"></span>
+
+  <ol><li> La fonction \(\ln\) est continue et strictement croissante sur \(\Rpe\).
+  </li><li> Pour tous réels \(a\) et \(b\) strictement positifs :   \(a=b\iff\ln(a)=\ln(b)\)   et  
+        \(a&lt;b\iff\ln(a)&lt;\ln(b)\).
+  </li><li> Pour tout réel \(x&gt;0\) :   \(\ln(x)&lt;0\iff 0&lt;x&lt;1\)   et   \(\ln(x)&gt;0\iff x&gt;1\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) La fonction \(\ln\) est dérivable sur \(\Rpe\), donc continue (chapitre 7). Pour tout \(x&gt;0\),
+\(\ln&#x27;(x)=\dfrac{1}{x}&gt;0\) (théorème <a href="#th:derivee">4</a>), donc \(\ln\) est strictement croissante sur \(\Rpe\).<br><br>(2) Si \(a&lt;b\), alors \(\ln(a)&lt;\ln(b)\) par stricte croissance. Réciproquement, si \(\ln(a)&lt;\ln(b)\), on ne peut pas
+avoir \(a\geqslant b\) (sinon \(\ln(a)\geqslant\ln(b)\)), donc \(a&lt;b\). Si \(a=b\), alors \(\ln(a)=\ln(b)\) ; si \(a\neq b\),
+l&#x27;un est strictement plus petit que l&#x27;autre, et leurs logarithmes sont différents.<br><br>(3) On applique (2) avec \(b=1\) (ou \(a=1\)), sachant que \(\ln(1)=0\).
+</div><div class="encadre vert"><h3>Proposition 6 · dérivée de \(\ln(u)\)</h3>
+<span id="prop:lnu"></span>
+Soit \(u\) une fonction dérivable sur un intervalle \(I\) telle que \(u(x)&gt;0\) pour tout \(x\) de \(I\). La fonction \(f\)
+définie sur \(I\) par \(f(x)=\ln\big(u(x)\big)\) est dérivable sur \(I\) et, pour tout réel \(x\) de \(I\),
+<div class="formule">\[f&#x27;(x)=\dfrac{u&#x27;(x)}{u(x)}\qquad\text{c&#x27;est-à-dire}\qquad\big(\ln(u)\big)&#x27;=\dfrac{u&#x27;}{u}.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Pour tout \(x\) de \(I\), \(u(x)\) appartient à \(\Rpe\), où la fonction \(\ln\) est dérivable (théorème <a href="#th:derivee">4</a>).
+D&#x27;après le théorème de dérivation d&#x27;une fonction composée (chapitre 5), \(f=\ln\circ\,u\) est dérivable sur \(I\) et
+\(f&#x27;(x)=\ln&#x27;\big(u(x)\big)\times u&#x27;(x)=\dfrac{1}{u(x)}\times u&#x27;(x)=\dfrac{u&#x27;(x)}{u(x)}\).
+</div><div class="encadre vert"><h3>Proposition 7 · concavité</h3>
+<span id="prop:concave"></span>
+La fonction \(\ln\) est concave sur \(\Rpe\). En particulier, pour tout réel \(x&gt;0\),   \(\ln(x)\leqslant x-1\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+La fonction \(\ln&#x27;\) : \(x\longmapsto\dfrac{1}{x}\) est dérivable sur \(\Rpe\) et \(\ln&#x27;&#x27;(x)=-\dfrac{1}{x^2}&lt;0\) : la
+fonction \(\ln\) est concave sur \(\Rpe\) (chapitre 7). Sa courbe est donc située sous chacune de ses tangentes, en
+particulier sous sa tangente au point d&#x27;abscisse \(1\), d&#x27;équation \(y=\ln&#x27;(1)(x-1)+\ln(1)\), soit \(y=x-1\).
+</div><h3>Équations et inéquations</h3><div class="encadre vert"><h3>Méthode · résoudre une équation ou une inéquation avec des logarithmes</h3>
+
+  <ol><li> On cherche les réels \(x\) pour lesquels tous les logarithmes <strong>existent</strong> (leurs arguments doivent
+        être strictement positifs) : c&#x27;est l&#x27;ensemble de résolution.
+  </li><li> On se ramène à \(\ln(A)=\ln(B)\) ou \(\ln(A)&lt;\ln(B)\), puis on utilise la proposition <a href="#prop:variations">5</a>
+        pour obtenir \(A=B\) ou \(A&lt;B\) ; ou bien on utilise \(\ln(x)=b\iff x=\e^b\).
+  </li><li> On ne garde que les solutions qui appartiennent à l&#x27;ensemble de résolution.
+</li></ol>
+Pour une équation avec des exponentielles, on utilise \(\e^x=k\iff x=\ln(k)\) (si \(k&gt;0\)).
+</div><div class="encadre orange"><h3>Exemple 1 · équations et inéquations</h3>
+<span id="ex:equations"></span>
+<strong>1.</strong> Résoudre les équations  
+<strong>a.</strong> \(\ln(2x+3)=\ln(x)\)   
+<strong>b.</strong> \(2\ln(x)+1=7\)   
+<strong>c.</strong> \(3\e^x+2=8\).<br>
+<strong>2.</strong> Résoudre les inéquations  
+<strong>a.</strong> \(5\ln(x)&lt;10\)   
+<strong>b.</strong> \(5-2\ln(x)\geqslant -1\)   
+<strong>c.</strong> \(\e^{x-3}&gt;5\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1. a. Existence</strong>.  \(\ln(2x+3)\) et \(\ln(x)\) existent si et seulement si \(2x+3&gt;0\) et \(x&gt;0\), c&#x27;est-à-dire
+\(x&gt;-\dfrac{3}{2}\) et \(x&gt;0\), donc \(x&gt;0\).<br><br><strong>1. a. Résolution</strong>.  Pour \(x&gt;0\), l&#x27;équation équivaut à \(2x+3=x\), c&#x27;est-à-dire \(x=-3\). Comme \(-3\notin\Rpe\),
+l&#x27;équation n&#x27;a pas de solution.<br><br><strong>1. b</strong>.  \(\ln(x)\) existe si et seulement si \(x&gt;0\). Pour \(x&gt;0\), l&#x27;équation équivaut à \(2\ln(x)=6\), soit
+\(\ln(x)=3\), c&#x27;est-à-dire \(x=\e^3\). Comme \(\e^3&gt;0\), l&#x27;unique solution est \(\e^3\).<br><br><strong>1. c</strong>.  \(\e^x\) existe pour tout réel \(x\). L&#x27;équation équivaut à \(3\e^x=6\), soit \(\e^x=2\), c&#x27;est-à-dire
+\(x=\ln(2)\) : l&#x27;unique solution est \(\ln(2)\).<br><br><strong>2. a</strong>.  Pour \(x&gt;0\), l&#x27;inéquation équivaut à \(\ln(x)&lt;2\), soit \(\ln(x)&lt;\ln\left(\e^2\right)\), c&#x27;est-à-dire
+\(x&lt;\e^2\). L&#x27;ensemble des solutions est \(\intoo{0}{\e^2}\).<br><br><strong>2. b</strong>.  Pour \(x&gt;0\), l&#x27;inéquation équivaut à \(-2\ln(x)\geqslant -6\), soit \(\ln(x)\leqslant 3\) (on divise par
+\(-2&lt;0\) : le sens change), c&#x27;est-à-dire \(x\leqslant\e^3\). L&#x27;ensemble des solutions est \(\intof{0}{\e^3}\).<br><br><strong>2. c</strong>.  Pour tout réel \(x\), \(\e^{x-3}&gt;5\iff \e^{x-3}&gt;\e^{\ln(5)}\iff x-3&gt;\ln(5)\) (la fonction exponentielle
+est strictement croissante), soit \(x&gt;\ln(5)+3\). L&#x27;ensemble des solutions est \(\intoo{\ln(5)+3}{+\infty}\).
+</div><div class="encadre orange"><h3>Exemple 2 · étudier des variations</h3>
+<span id="ex:variations"></span>
+<strong>1.</strong> Étudier les variations de la fonction \(f\) définie sur \(\Rpe\) par \(f(x)=\dfrac{\ln(x)}{x}\).<br>
+<strong>2.</strong> Étudier les variations de la fonction \(g\) définie sur \(\intoo{3}{+\infty}\) par
+\(g(x)=\ln\left(\dfrac{2x}{x-3}\right)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1. Dérivée</strong>.  \(f=\dfrac{u}{v}\) avec \(u(x)=\ln(x)\) et \(v(x)=x\), dérivables sur \(\Rpe\), et \(v\) ne s&#x27;annule pas.
+Avec \(u&#x27;(x)=\dfrac{1}{x}\) et \(v&#x27;(x)=1\) :
+<div class="formule">\[f&#x27;(x)=\dfrac{\frac{1}{x}\times x-\ln(x)\times 1}{x^2}=\dfrac{1-\ln(x)}{x^2}.\]</div>
+<strong>1. Signe</strong>.  \(x^2&gt;0\), donc \(f&#x27;(x)\) a le signe de \(1-\ln(x)\). Or
+\(1-\ln(x)\geqslant 0\iff\ln(x)\leqslant\ln(\e)\iff x\leqslant\e\).<br><br><strong>1. Variations</strong>.  \(f\) est croissante sur \(\intof{0}{\e}\) et décroissante sur \(\intfo{\e}{+\infty}\), avec
+\(f(\e)=\dfrac{1}{\e}\). Les limites seront calculées dans la partie 3 (exemple <a href="#ex:limitesf">8</a>).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure><strong>2. Signe de \(\frac{2x}{x-3}\)</strong>.  Pour \(x&gt;3\), \(2x&gt;6&gt;0\) et \(x-3&gt;0\), donc \(\dfrac{2x}{x-3}&gt;0\) : \(g\) est bien
+définie sur \(\intoo{3}{+\infty}\).<br><br><strong>2. Dérivée</strong>.  \(g=\ln(u)\) avec \(u(x)=\dfrac{2x}{x-3}\), dérivable et strictement positive sur
+\(\intoo{3}{+\infty}\). On a \(u&#x27;(x)=\dfrac{2(x-3)-2x\times 1}{(x-3)^2}=\dfrac{-6}{(x-3)^2}\), donc, d&#x27;après la
+proposition <a href="#prop:lnu">6</a>, \(g&#x27;(x)=\dfrac{u&#x27;(x)}{u(x)}\) est du signe de \(u&#x27;(x)\) puisque \(u(x)&gt;0\) : \(g&#x27;(x)&lt;0\).<br><br><strong>2. Conclusion</strong>.  \(g\) est strictement décroissante sur \(\intoo{3}{+\infty}\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="2"><legend>1. Quel est le domaine de définition de \(\ln(2x-4)\) ?</legend><label><input type="radio" name="partie-1-1" value="0" required><span>\(]4;+\infty[\)</span></label><label><input type="radio" name="partie-1-1" value="1" required><span>\(\mathbb R\)</span></label><label><input type="radio" name="partie-1-1" value="2" required><span>\(]2;+\infty[\)</span></label><label><input type="radio" name="partie-1-1" value="3" required><span>\([2;+\infty[\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’argument doit être strictement positif.</div></fieldset><fieldset data-reponse="1"><legend>2. Pour \(0&lt;x&lt;1\), le nombre \(\ln x\) est positif.</legend><label><input type="radio" name="partie-1-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le logarithme est croissant et \(\ln 1=0\).</div></fieldset><fieldset data-reponse="0"><legend>3. Le logarithme de \(1\) vaut \(0\).</legend><label><input type="radio" name="partie-1-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On a \(\mathrm e^0=1\).</div></fieldset><fieldset data-reponse="1"><legend>4. La dérivée du logarithme vaut \(x\) sur son domaine.</legend><label><input type="radio" name="partie-1-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle vaut \(1/x\).</div></fieldset><fieldset data-reponse="0"><legend>5. Pour \(a&gt;0\), l’équation \(\mathrm e^x=a\) a une unique solution réelle.</legend><label><input type="radio" name="partie-1-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’exponentielle est strictement croissante à valeurs dans \(]0;+\infty[\).</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> Relation fonctionnelle</h2><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="911" alt="Relation fonctionnelle · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="1180" alt="Relation fonctionnelle · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="653" alt="Relation fonctionnelle · page 8 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> <b>Relation fonctionnelle</b></h2><div class="encadre rouge"><h3>Théorème 8 · relation fonctionnelle</h3>
+<span id="th:fonctionnelle"></span>
+Pour tous réels \(a\) et \(b\) strictement positifs,   \(\ln(a\times b)=\ln(a)+\ln(b)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(a&gt;0\) et \(b&gt;0\) ; alors \(ab&gt;0\). D&#x27;après la proposition <a href="#prop:expln">2</a> et la propriété
+\(\e^{x+y}=\e^x\times\e^y\) de la fonction exponentielle,
+<div class="formule">\[\e^{\ln(ab)}=ab\qquad\text{et}\qquad\e^{\ln(a)+\ln(b)}=\e^{\ln(a)}\times\e^{\ln(b)}=a\times b.\]</div>
+Donc \(\e^{\ln(ab)}=\e^{\ln(a)+\ln(b)}\) et, en prenant le logarithme des deux membres (proposition <a href="#prop:expln">2</a>),
+\(\ln(ab)=\ln(a)+\ln(b)\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+On dit que la fonction \(\ln\) <strong>transforme les produits en sommes</strong>, comme les tables de Napier. Par exemple
+\(\ln(21)=\ln(3\times 7)=\ln(3)+\ln(7)\) et \(\ln\left(\frac{1}{2}\right)+\ln(10)=\ln\left(\frac{1}{2}\times 10\right)=\ln(5)\).
+</div><div class="encadre vert"><h3>Proposition 9 · conséquences de la relation fonctionnelle</h3>
+<span id="prop:consequences"></span>
+Pour tous réels \(a\) et \(b\) strictement positifs et tout entier relatif \(n\) :
+<div class="formule">\[\text{(1)}\ \ \ln\left(\frac{1}{b}\right)=-\ln(b)\qquad\qquad
+   \text{(2)}\ \ \ln\left(\frac{a}{b}\right)=\ln(a)-\ln(b)\]</div>
+<div class="formule">\[\text{(3)}\ \ \ln\left(a^n\right)=n\ln(a)\qquad\qquad
+   \text{(4)}\ \ \ln\left(\sqrt{a}\right)=\frac{1}{2}\ln(a)\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) \(\dfrac{1}{b}\times b=1\), donc, d&#x27;après le théorème <a href="#th:fonctionnelle">8</a>,
+\(\ln\left(\dfrac{1}{b}\right)+\ln(b)=\ln(1)=0\), d&#x27;où \(\ln\left(\dfrac{1}{b}\right)=-\ln(b)\).<br><br>(2) \(\ln\left(\dfrac{a}{b}\right)=\ln\left(a\times\dfrac{1}{b}\right)=\ln(a)+\ln\left(\dfrac{1}{b}\right)=\ln(a)-\ln(b)\)
+d&#x27;après le théorème <a href="#th:fonctionnelle">8</a> et le point (1).<br><br>(3) \(a=\e^{\ln(a)}\) (proposition <a href="#prop:expln">2</a>), donc \(a^n=\left(\e^{\ln(a)}\right)^n=\e^{n\ln(a)}\), d&#x27;après la
+propriété \(\left(\e^x\right)^n=\e^{nx}\) de la fonction exponentielle, valable pour tout entier relatif \(n\). En
+prenant le logarithme : \(\ln\left(a^n\right)=\ln\left(\e^{n\ln(a)}\right)=n\ln(a)\).<br><br>(4) \(\left(\sqrt{a}\right)^2=a\), donc, d&#x27;après (3), \(2\ln\left(\sqrt{a}\right)=\ln(a)\), d&#x27;où
+\(\ln\left(\sqrt{a}\right)=\dfrac{1}{2}\ln(a)\).
+</div><div class="encadre orange"><h3>Exemple 3 · transformer une écriture</h3>
+<span id="ex:transformer"></span>
+<strong>1.</strong> Exprimer en fonction de \(\ln(2)\) et de \(\ln(3)\) : 
+<strong>a.</strong> \(\ln(6)\)   <strong>b.</strong> \(\ln\left(\frac{2}{3}\right)\)  
+<strong>c.</strong> \(\ln\left(\frac{1}{12}\right)\)   <strong>d.</strong> \(\ln(72)\)  
+<span><strong>e.</strong> \(\ln\left(\frac{3\e^2}{2}\right)\).</span><br>
+<strong>2.</strong> Simplifier \(A=\ln\left(\sqrt{3}-1\right)+\ln\left(\sqrt{3}+1\right)\) et
+\(B=\ln\left(\frac{\sqrt{2}}{8}\right)\).<br>
+<strong>3.</strong> Pour \(x&gt;1\), on pose \(C=\ln(x+3)-2\ln(x-1)\). Écrire \(C\) sous la forme \(\ln\big(h(x)\big)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  <strong>a.</strong> \(\ln(6)=\ln(2\times 3)=\ln(2)+\ln(3)\).  
+<strong>b.</strong> \(\ln\left(\frac{2}{3}\right)=\ln(2)-\ln(3)\).<br>
+<strong>c.</strong> \(\ln\left(\frac{1}{12}\right)=-\ln\left(2^2\times 3\right)=-2\ln(2)-\ln(3)\).<br>
+<strong>d.</strong> \(\ln(72)=\ln\left(2^3\times 3^2\right)=3\ln(2)+2\ln(3)\).  
+<strong>e.</strong> \(\ln\left(\frac{3\e^2}{2}\right)=\ln(3)+\ln\left(\e^2\right)-\ln(2)=2+\ln(3)-\ln(2)\).<br><br><strong>2</strong>.  \(A=\ln\left(\left(\sqrt{3}-1\right)\left(\sqrt{3}+1\right)\right)=\ln\left(\sqrt{3}^2-1^2\right)=\ln(2)\).
+  \(B=\ln\left(\sqrt{2}\right)-\ln\left(2^3\right)=\dfrac{1}{2}\ln(2)-3\ln(2)=-\dfrac{5}{2}\ln(2)\).<br><br><strong>3</strong>.  \(C=\ln(x+3)-\ln\left((x-1)^2\right)=\ln\left(\dfrac{x+3}{(x-1)^2}\right)\), valable car \(x+3&gt;0\) et
+\(x-1&gt;0\) pour \(x&gt;1\).
+</div><div class="encadre attention"><h3>Attention · les conditions d&#x27;existence</h3>
+Les formules ne s&#x27;appliquent qu&#x27;à des réels <strong>strictement positifs</strong>. Par exemple, \(\ln\left(x^2\right)=2\ln(x)\)
+n&#x27;est vraie que pour \(x&gt;0\) : pour \(x=-1\), le membre de gauche vaut \(\ln(1)=0\), mais \(\ln(-1)\) n&#x27;existe pas. Pour
+tout réel \(x\) non nul, on a seulement \(\ln\left(x^2\right)=2\ln|x|\).
+</div><div class="encadre orange"><h3>Exemple 4 · équations et inéquations avec la relation fonctionnelle</h3>
+<span id="ex:relation"></span>
+<strong>1.</strong> Résoudre les équations  
+<strong>a.</strong> \(\ln(x+1)-\ln(x)=1\)    <strong>b.</strong> \(\ln(x+2)+\ln(x)=\ln(8)\).<br>
+<strong>2.</strong> Résoudre l&#x27;inéquation \(\ln(x+3)+\ln(2-x)\geqslant\ln(6)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1. a. Existence</strong>.  \(\ln(x+1)\) et \(\ln(x)\) existent si et seulement si \(x+1&gt;0\) et \(x&gt;0\), donc \(x&gt;0\).<br><br><strong>1. a. Résolution</strong>.  Pour \(x&gt;0\), l&#x27;équation équivaut à \(\ln\left(\dfrac{x+1}{x}\right)=1\), soit
+\(\dfrac{x+1}{x}=\e\), c&#x27;est-à-dire \(x+1=\e x\), ou encore \(x(\e-1)=1\). Ainsi \(x=\dfrac{1}{\e-1}\), qui est
+strictement positif : c&#x27;est l&#x27;unique solution.<br><br><strong>1. b</strong>.  Pour \(x&gt;0\) (même raisonnement), l&#x27;équation équivaut à \(\ln\big(x(x+2)\big)=\ln(8)\), soit
+\(x^2+2x-8=0\). Ce polynôme a pour racines \(2\) et \(-4\) ; seul \(2\) appartient à \(\Rpe\) : l&#x27;unique solution est \(2\).<br><br><strong>2. Existence</strong>.  \(x+3&gt;0\) et \(2-x&gt;0\), donc \(x\in\intoo{-3}{2}\).<br><br><strong>2. Résolution</strong>.  Pour \(x\in\intoo{-3}{2}\), l&#x27;inéquation équivaut à \(\ln\big((x+3)(2-x)\big)\geqslant\ln(6)\),
+soit \((x+3)(2-x)\geqslant 6\), c&#x27;est-à-dire \(-x^2-x+6\geqslant 6\), ou encore \(-x(x+1)\geqslant 0\). Ce trinôme, de
+racines \(-1\) et \(0\), est positif entre ses racines : \(x\in\intff{-1}{0}\). Comme \(\intff{-1}{0}\subset\intoo{-3}{2}\),
+l&#x27;ensemble des solutions est \(\intff{-1}{0}\).
+</div><h3>Déterminer un seuil</h3><div class="encadre vert"><h3>Méthode · résoudre une inéquation d&#x27;inconnue entière \(n\) du type \(q^n\leqslant b\)</h3>
+Avec \(q&gt;0\) et \(b&gt;0\) : la fonction \(\ln\) étant strictement croissante, \(q^n\leqslant b\iff\ln\left(q^n\right)
+\leqslant\ln(b)\iff n\ln(q)\leqslant\ln(b)\). On divise ensuite par \(\ln(q)\), en faisant attention à son
+<strong>signe</strong> : si \(0&lt;q&lt;1\), alors \(\ln(q)&lt;0\) et le sens de l&#x27;inégalité change.
+</div><div class="encadre orange"><h3>Exemple 5 · un seuil</h3>
+<span id="ex:seuil"></span>
+Déterminer le plus petit entier naturel \(n\) tel que \(0{,}9^n\leqslant 0{,}1\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Logarithme</strong>.  \(0{,}9^n\leqslant 0{,}1\iff\ln\left(0{,}9^n\right)\leqslant\ln(0{,}1)\iff n\ln(0{,}9)\leqslant\ln(0{,}1)\).<br><br><strong>Division</strong>.  Comme \(0&lt;0{,}9&lt;1\), \(\ln(0{,}9)&lt;0\) (proposition <a href="#prop:variations">5</a>), donc l&#x27;inéquation équivaut à
+\(n\geqslant\dfrac{\ln(0{,}1)}{\ln(0{,}9)}\). Or \(\dfrac{\ln(0{,}1)}{\ln(0{,}9)}\approx 21{,}85\).<br><br><strong>Conclusion</strong>.  Le plus petit entier naturel \(n\) tel que \(0{,}9^n\leqslant 0{,}1\) est \(n=22\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Ce calcul répond aux questions de seuil sur les suites géométriques (chapitre 4) : si \(u_n=u_0\times q^n\), on
+trouve le rang à partir duquel \(u_n\leqslant b\) sans programme Python, par un calcul exact.
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="2"><legend>1. Pour \(a,b&gt;0\), que vaut \(\ln(a/b)\) ?</legend><label><input type="radio" name="partie-2-1" value="0" required><span>\(\ln(a-b)\)</span></label><label><input type="radio" name="partie-2-1" value="1" required><span>\(\ln a/\ln b\)</span></label><label><input type="radio" name="partie-2-1" value="2" required><span>\(\ln a-\ln b\)</span></label><label><input type="radio" name="partie-2-1" value="3" required><span>\(\ln a+\ln b\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La règle du quotient transforme la division en soustraction.</div></fieldset><fieldset data-reponse="1"><legend>2. La formule \(\ln(a+b)=\ln a+\ln b\) est vraie pour tous \(a,b&gt;0\).</legend><label><input type="radio" name="partie-2-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La somme des logarithmes correspond au logarithme d’un produit.</div></fieldset><fieldset data-reponse="0"><legend>3. Pour \(x&gt;0\), \(\ln(x^2)=2\ln x\).</legend><label><input type="radio" name="partie-2-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On applique la relation fonctionnelle à \(x\times x\).</div></fieldset><fieldset data-reponse="1"><legend>4. Pour \(x&gt;0\), \(\ln(1/x)=\ln x\).</legend><label><input type="radio" name="partie-2-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On a \(\ln(1/x)=-\ln x\).</div></fieldset><fieldset data-reponse="0"><legend>5. Pour \(a,b&gt;0\), \(\ln(ab)=\ln a+\ln b\).</legend><label><input type="radio" name="partie-2-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> C’est la relation fonctionnelle fondamentale.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> Limites et courbe de la fonction logarithme</h2><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="420" alt="Limites et courbe de la fonction logarithme · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="1189" alt="Limites et courbe de la fonction logarithme · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="1172" alt="Limites et courbe de la fonction logarithme · page 10 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-014.png" width="878" height="1179" alt="Limites et courbe de la fonction logarithme · page 11 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> <b>Limites et courbe de la fonction logarithme</b></h2><h3>Limites aux bornes de l&#x27;ensemble de définition</h3><div class="encadre vert"><h3>Proposition 10 · limites en \(+\infty\) et en \(0\)</h3>
+<span id="prop:limites"></span>
+<div class="formule">\[\text{(1)}\ \ \limx{+\infty}\ln(x)=+\infty\qquad\qquad\text{(2)}\ \ \limd{0}\ln(x)=-\infty\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Soit \(A\) un réel. Pour tout \(x&gt;\e^A\), on a \(\ln(x)&gt;\ln\left(\e^A\right)=A\), car la fonction \(\ln\) est
+strictement croissante (proposition <a href="#prop:variations">5</a>). Ainsi, l&#x27;intervalle \(\intoo{A}{+\infty}\) contient toutes
+les valeurs \(\ln(x)\) dès que \(x\) est assez grand : \(\limx{+\infty}\ln(x)=+\infty\).<br><br>(2) Pour tout \(x&gt;0\), \(\ln(x)=-\ln\left(\dfrac{1}{x}\right)\) (proposition <a href="#prop:consequences">9</a>). Or
+\(\limd{0}\dfrac{1}{x}=+\infty\) et \(\limX{+\infty}\ln(X)=+\infty\) d&#x27;après (1), donc, par composition (chapitre 5),
+\(\limd{0}\ln\left(\dfrac{1}{x}\right)=+\infty\) et \(\limd{0}\ln(x)=-\infty\).
+</div>
+On en déduit le tableau de variations complet de la fonction \(\ln\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+La limite (2) signifie que l&#x27;axe des ordonnées, d&#x27;équation \(x=0\), est <strong>asymptote verticale</strong> à la courbe
+de la fonction \(\ln\). La courbe est sous sa tangente en \(1\) (proposition <a href="#prop:concave">7</a>) ; sa tangente en
+\(\e\), d&#x27;équation \(y=\dfrac{1}{\e}(x-\e)+1=\dfrac{x}{\e}\), passe par l&#x27;origine.
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> La courbe de \(\ln\) et ses tangentes en \(1\) et en \(\e\).</p>
+<div class="encadre orange"><h3>Exemple 6 · limites et asymptotes</h3>
+<span id="ex:asymptote"></span>
+<strong>1.</strong> Soit \(f\) la fonction définie sur \(\intoo{0}{1}\) par \(f(x)=\dfrac{x+2}{\ln(x)}\). Déterminer les limites de
+\(f\) aux bornes de \(\intoo{0}{1}\) et montrer que sa courbe admet une asymptote verticale.<br>
+<strong>2.</strong> Soit \(g\) la fonction de l&#x27;exemple <a href="#ex:variations">2</a>, définie sur \(\intoo{3}{+\infty}\) par
+\(g(x)=\ln\left(\dfrac{2x}{x-3}\right)\). Déterminer la limite de \(g\) en \(3\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1. En \(0\)</strong>.  \(\limd{0}\ln(x)=-\infty\) et \(\limd{0}(x+2)=2\), donc, par quotient, \(\limd{0}f(x)=0\).<br><br><strong>1. En \(1\)</strong>.  \(\limg{1}\ln(x)=0\) ; plus précisément, \(\ln(x)&lt;0\) sur \(\intoo{0}{1}\), donc \(\ln(x)\) tend vers \(0\)
+par valeurs négatives. Comme \(\limg{1}(x+2)=3\), par quotient, \(\limg{1}f(x)=-\infty\).<br><br><strong>1. Asymptote</strong>.  La limite de \(f\) en \(1\) est infinie : la droite d&#x27;équation \(x=1\) est asymptote verticale à \(\Cf\).<br><br><strong>2</strong>.  \(\limd{3}2x=6\) et \(\limd{3}(x-3)=0^+\), donc, par quotient, \(\limd{3}\dfrac{2x}{x-3}=+\infty\). Comme
+\(\limX{+\infty}\ln(X)=+\infty\), par composition, \(\limd{3}g(x)=+\infty\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Comme pour \(\dfrac{\sin(x)}{x}\) au chapitre 9, on obtient une limite de référence avec un nombre dérivé : pour
+\(h\neq 0\) (et \(h&gt;-1\)), \(\dfrac{\ln(1+h)}{h}=\dfrac{\ln(1+h)-\ln(1)}{h}\) est le taux d&#x27;accroissement de \(\ln\) entre
+\(1\) et \(1+h\), qui tend vers \(\ln&#x27;(1)=1\) :   \(\lim\limits_{h\to 0}\dfrac{\ln(1+h)}{h}=1\).
+</div><h3>Croissance comparée du logarithme et des puissances de \(x\)</h3><div class="encadre vert"><h3>Proposition 11 · croissances comparées</h3>
+<span id="prop:croissances"></span>
+<div class="formule">\[\text{(1)}\ \ \limx{+\infty}\dfrac{\ln(x)}{x}=0\qquad\qquad\text{(2)}\ \ \limd{0}x\ln(x)=0\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Pour \(x&gt;1\), \(\ln(x)&gt;0\) et \(\dfrac{x}{\ln(x)}=\dfrac{\e^{\ln(x)}}{\ln(x)}\). Or \(\limx{+\infty}\ln(x)=+\infty\)
+(proposition <a href="#prop:limites">10</a>) et \(\limX{+\infty}\dfrac{\e^X}{X}=+\infty\) (croissance comparée, chapitre 5),
+donc, par composition, \(\limx{+\infty}\dfrac{x}{\ln(x)}=+\infty\). Par passage à l&#x27;inverse,
+\(\limx{+\infty}\dfrac{\ln(x)}{x}=0\).<br><br>(2) Pour \(x&gt;0\), \(x\ln(x)=-x\ln\left(\dfrac{1}{x}\right)=-\dfrac{\ln\left(\frac{1}{x}\right)}{\frac{1}{x}}\). Or
+\(\limd{0}\dfrac{1}{x}=+\infty\) et \(\limX{+\infty}\dfrac{\ln(X)}{X}=0\) d&#x27;après (1), donc, par composition,
+\(\limd{0}x\ln(x)=0\).
+</div><div class="encadre rouge"><h3>Corollaire 12 · avec les puissances de \(x\)</h3>
+<span id="cor:croissances"></span>
+Pour tout entier naturel \(n\) non nul :
+<div class="formule">\[\text{(3)}\ \ \limx{+\infty}\dfrac{\ln(x)}{x^n}=0\qquad\qquad\text{(4)}\ \ \limd{0}x^n\ln(x)=0\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Le cas \(n=1\) est la proposition <a href="#prop:croissances">11</a>. Soit \(n\geqslant 2\).<br><br>(3) Pour \(x&gt;0\), \(\dfrac{\ln(x)}{x^n}=\dfrac{\ln(x)}{x}\times\dfrac{1}{x^{n-1}}\). Or \(\limx{+\infty}\dfrac{\ln(x)}{x}=0\)
+et \(\limx{+\infty}\dfrac{1}{x^{n-1}}=0\), donc, par produit, \(\limx{+\infty}\dfrac{\ln(x)}{x^n}=0\).<br><br>(4) Pour \(x&gt;0\), \(x^n\ln(x)=x^{n-1}\times x\ln(x)\). Or \(\limd{0}x^{n-1}=0\) et \(\limd{0}x\ln(x)=0\), donc, par produit,
+\(\limd{0}x^n\ln(x)=0\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+On dit qu&#x27;en \(+\infty\) « les puissances de \(x\) l&#x27;emportent sur le logarithme  »: \(\ln(x)\) tend vers
+\(+\infty\), mais beaucoup plus lentement que \(x\). Par exemple, \(\ln\left(10^{6}\right)=6\ln(10)\approx 13{,}8\).
+</div><div class="encadre vert"><h3>Méthode · lever une forme indéterminée avec \(\ln\)</h3>
+On transforme l&#x27;écriture (factorisation par le terme « le plus fort  », développement) pour faire apparaître
+\(\dfrac{\ln(x)}{x^n}\) en \(+\infty\) ou \(x^n\ln(x)\) en \(0\), puis on applique le corollaire <a href="#cor:croissances">12</a>.
+</div><div class="encadre orange"><h3>Exemple 7 · croissances comparées</h3>
+<span id="ex:croissances"></span>
+Déterminer  
+<strong>a.</strong> \(\limx{+\infty}\dfrac{\ln(x)}{x+1}\)   
+<strong>b.</strong> \(\limx{+\infty}\left(x^2-\ln(x)\right)\)   
+<strong>c.</strong> \(\limd{0}x\big(\ln(x)-1\big)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>a. Forme « \(\frac{\infty}{\infty}\)  »</strong>.  Pour \(x&gt;0\),
+\(\dfrac{\ln(x)}{x+1}=\dfrac{\ln(x)}{x\left(1+\frac{1}{x}\right)}=\dfrac{\ln(x)}{x}\times\dfrac{1}{1+\frac{1}{x}}\). Or
+\(\limx{+\infty}\dfrac{\ln(x)}{x}=0\) et \(\limx{+\infty}\dfrac{1}{1+\frac{1}{x}}=1\), donc, par produit, la limite
+vaut \(0\).<br><br><strong>b. Forme « \(\infty-\infty\)  »</strong>.  Pour \(x&gt;0\), \(x^2-\ln(x)=x^2\left(1-\dfrac{\ln(x)}{x^2}\right)\). Or
+\(\limx{+\infty}\dfrac{\ln(x)}{x^2}=0\) (corollaire <a href="#cor:croissances">12</a>), donc la parenthèse tend vers \(1\) ; comme
+\(\limx{+\infty}x^2=+\infty\), par produit, la limite vaut \(+\infty\).<br><br><strong>c. Forme « \(0\times\infty\)  »</strong>.  On développe : \(x\big(\ln(x)-1\big)=x\ln(x)-x\). Or \(\limd{0}x\ln(x)=0\)
+(proposition <a href="#prop:croissances">11</a>) et \(\limd{0}x=0\), donc, par somme, la limite vaut \(0\).
+</div><div class="encadre orange"><h3>Exemple 8 · fin de l&#x27;étude de \(f:x\longmapsto\frac{\ln(x)}{x}\)</h3>
+<span id="ex:limitesf"></span>
+Déterminer les limites aux bornes de \(\Rpe\) de la fonction \(f\) de l&#x27;exemple <a href="#ex:variations">2</a> et tracer sa
+courbe \(\Cf\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>En \(0\)</strong>.  \(\limd{0}\ln(x)=-\infty\) et \(\limd{0}\dfrac{1}{x}=+\infty\), donc, par produit,
+\(\limd{0}\dfrac{\ln(x)}{x}=-\infty\) (ce n&#x27;est pas une forme indéterminée) : l&#x27;axe des ordonnées est asymptote
+verticale à \(\Cf\).<br><br><strong>En \(+\infty\)</strong>.  \(\limx{+\infty}\dfrac{\ln(x)}{x}=0\) (proposition <a href="#prop:croissances">11</a>) : l&#x27;axe des abscisses
+est asymptote horizontale à \(\Cf\) en \(+\infty\). De plus, \(\Cf\) coupe l&#x27;axe des abscisses en \(x=1\) et passe par son
+point le plus haut en \(\left(\e\pv\frac{1}{\e}\right)\).
+</div>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> La courbe de \(f:x\longmapsto\dfrac{\ln(x)}{x}\).</p>
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Quelle est la limite de \(\ln x\) lorsque \(x\to 0^+\) ?</legend><label><input type="radio" name="partie-3-1" value="0" required><span>\(1\)</span></label><label><input type="radio" name="partie-3-1" value="1" required><span>\(-\infty\)</span></label><label><input type="radio" name="partie-3-1" value="2" required><span>\(+\infty\)</span></label><label><input type="radio" name="partie-3-1" value="3" required><span>\(0\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La courbe admet l’axe des ordonnées comme asymptote verticale.</div></fieldset><fieldset data-reponse="0"><legend>2. Le quotient \(\ln(x)/x\) tend vers zéro en \(+\infty\).</legend><label><input type="radio" name="partie-3-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La croissance du logarithme est plus lente que la croissance linéaire.</div></fieldset><fieldset data-reponse="0"><legend>3. Le logarithme tend vers \(+\infty\) en \(+\infty\).</legend><label><input type="radio" name="partie-3-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il croît sans borne, malgré sa faible vitesse de croissance.</div></fieldset><fieldset data-reponse="1"><legend>4. La droite \(y=0\) est une asymptote horizontale de la courbe du logarithme en \(+\infty\).</legend><label><input type="radio" name="partie-3-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La limite en \(+\infty\) est infinie.</div></fieldset><fieldset data-reponse="0"><legend>5. Le produit \(x\ln x\) tend vers zéro lorsque \(x\to 0^+\).</legend><label><input type="radio" name="partie-3-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Avec \(t=1/x\), on retrouve l’opposé de \(\ln(t)/t\).</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-015.png" width="878" height="320" alt="Mémo · page 12 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> Pour \(x&gt;0\) et \(y\) réel : \(y=\ln(x)\iff\e^y=x\) ; \(\ln(1)=0\), \(\ln(\e)=1\).
+  </li><li> \(\ln\left(\e^x\right)=x\) et \(\e^{\ln(x)}=x\) (si \(x&gt;0\)).
+  </li><li> \(\ln&#x27;(x)=\dfrac{1}{x}\) ; \(\big(\ln(u)\big)&#x27;=\dfrac{u&#x27;}{u}\) ; \(\ln\) est strictement croissante.
+  </li><li> \(\ln(ab)=\ln(a)+\ln(b)\), \(\ln\left(\frac{a}{b}\right)=\ln(a)-\ln(b)\), \(\ln\left(a^n\right)=n\ln(a)\).
+  </li><li> \(\ln(x)\to-\infty\) en \(0\) ; \(\ln(x)\to+\infty\) en \(+\infty\).
+  </li><li> \(\dfrac{\ln(x)}{x^n}\to 0\) en \(+\infty\) ; \(x^n\ln(x)\to 0\) en \(0\).
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Oublier les conditions d&#x27;existence</strong> : \(\ln(A)\) n&#x27;existe que si \(A&gt;0\).
+  </li><li> <strong>Inventer des formules</strong> : \(\ln(a+b)\neq\ln(a)+\ln(b)\) et \(\ln(a)\times\ln(b)\neq\ln(ab)\).
+  </li><li> <strong>Confondre</strong> \(\ln\left(a^n\right)=n\ln(a)\) et \(\big(\ln(a)\big)^n\).
+  </li><li> <strong>Oublier de changer le sens</strong> en divisant par \(\ln(q)&lt;0\) (si \(0&lt;q&lt;1\)).
+  </li><li> <strong>Croire que \(\ln(x)\) est positif</strong> : \(\ln(x)&lt;0\) pour \(0&lt;x&lt;1\).
+</li></ul></div></div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Pour \(0&lt;x&lt;1\), le nombre \(\ln x\) est positif.</legend><label><input type="radio" name="partie-4-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le logarithme est croissant et \(\ln 1=0\).</div></fieldset><fieldset data-reponse="0"><legend>2. Pour \(x&gt;0\), \(\ln(x^2)=2\ln x\).</legend><label><input type="radio" name="partie-4-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> On applique la relation fonctionnelle à \(x\times x\).</div></fieldset><fieldset data-reponse="1"><legend>3. La droite \(y=0\) est une asymptote horizontale de la courbe du logarithme en \(+\infty\).</legend><label><input type="radio" name="partie-4-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La limite en \(+\infty\) est infinie.</div></fieldset><fieldset data-reponse="0"><legend>4. Pour \(a&gt;0\), l’équation \(\mathrm e^x=a\) a une unique solution réelle.</legend><label><input type="radio" name="partie-4-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> L’exponentielle est strictement croissante à valeurs dans \(]0;+\infty[\).</div></fieldset><fieldset data-reponse="2"><legend>5. Pour \(a,b&gt;0\), que vaut \(\ln(a/b)\) ?</legend><label><input type="radio" name="partie-4-5" value="0" required><span>\(\ln a/\ln b\)</span></label><label><input type="radio" name="partie-4-5" value="1" required><span>\(\ln(a-b)\)</span></label><label><input type="radio" name="partie-4-5" value="2" required><span>\(\ln a-\ln b\)</span></label><label><input type="radio" name="partie-4-5" value="3" required><span>\(\ln a+\ln b\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La règle du quotient transforme la division en soustraction.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>

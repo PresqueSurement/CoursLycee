@@ -6,7 +6,33 @@
   background: transparent;
 }
 
-:root[data-theme="sombre"] .index-seconde { --accent-index: #92dec1; }
+.index-seconde[data-niveau="seconde"] {
+  --accent-index: #286349;
+  --bandeau-index: #143f36;
+  --sur-bandeau-index: #c6ecdc;
+}
+:root[data-theme="sombre"] .index-seconde[data-niveau="seconde"] { --accent-index: #99d2a8; }
+
+.index-seconde[data-niveau="premiere"] {
+  --accent-index: #8d592b;
+  --bandeau-index: #57351d;
+  --sur-bandeau-index: #f2d5a9;
+}
+:root[data-theme="sombre"] .index-seconde[data-niveau="premiere"] { --accent-index: #e7bf83; }
+
+.index-seconde[data-niveau="terminale"] {
+  --accent-index: #375f88;
+  --bandeau-index: #203d60;
+  --sur-bandeau-index: #d0e4fa;
+}
+:root[data-theme="sombre"] .index-seconde[data-niveau="terminale"] { --accent-index: #a8c9f2; }
+
+.index-seconde[data-niveau="maths-expertes"] {
+  --accent-index: #795885;
+  --bandeau-index: #50375d;
+  --sur-bandeau-index: #eed9f3;
+}
+:root[data-theme="sombre"] .index-seconde[data-niveau="maths-expertes"] { --accent-index: #e0b5eb; }
 
 .index-seconde .bandeau {
   display: flex;
@@ -19,13 +45,34 @@
 }
 
 .index-seconde .niveau { color: var(--sur-bandeau-index); }
-.index-seconde .actions button { border-color: var(--sur-bandeau-index); }
+.index-seconde .actions :is(a, button) {
+  border-color: var(--sur-bandeau-index);
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.index-seconde .actions :is(a, button):hover {
+  background: color-mix(in srgb, var(--sur-bandeau-index) 20%, var(--bandeau-index));
+  border-color: #fff;
+}
+.index-seconde .actions :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .index-seconde .actions :is(a, button) { transition: none; }
+}
 .index-seconde .actions button[aria-pressed="true"] {
   background: var(--sur-bandeau-index);
   color: var(--bandeau-index);
 }
 
-.index-seconde h1 { margin: .35rem 0 0; }
+.index-seconde .actions button[aria-pressed="true"]:hover {
+  background: color-mix(in srgb, var(--sur-bandeau-index) 75%, #fff);
+}
+
+.index-seconde h1 { margin: 0; }
 
 .chapitres {
   display: grid;

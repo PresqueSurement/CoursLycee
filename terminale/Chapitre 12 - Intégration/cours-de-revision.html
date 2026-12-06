@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon cours de révision · Intégration</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
@@ -11,11 +11,533 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:false},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["\\mathopen{[}#1\\pv #2\\mathclose{]}", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["\\mathopen{[}#1\\pv #2\\mathclose{[}", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "Cf": "\\mathscr{C}_f", "Cg": "\\mathscr{C}_g", "Dom": "\\mathscr{S}", "Aire": "\\mathcal{A}", "crochet": ["\\Big[#1\\Big]_{#2}^{#3}", 3]}},startup:{typeset:false},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut"><header class="bandeau"><div class="titre"><div>
 <p class="niveau">Terminale spécialité · Chapitre 12</p><h1>Mon cours ciblé sur mes erreurs</h1></div></div>
 <nav class="actions" aria-label="Liens de révision"><a href="reviser.html">Revenir au QCM</a><a id="cours-complet" href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html">Ouvrir mon cours</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <p id="synthese" role="status"></p><div id="extraits-cours"></div></main>
-<template data-extrait="relecture-1"><div id="relecture-1"><h2><span>1</span> Intégrale d’une fonction continue et positive</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="351" alt="Intégrale d’une fonction continue et positive · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1130" alt="Intégrale d’une fonction continue et positive · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1086" alt="Intégrale d’une fonction continue et positive · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1271" alt="Intégrale d’une fonction continue et positive · page 4 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="990" alt="Intégrale d’une fonction continue et positive · page 5 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-2"><div id="relecture-2"><h2><span>2</span> Intégrale d’une fonction continue</h2><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="154" alt="Intégrale d’une fonction continue · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="1265" alt="Intégrale d’une fonction continue · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="1230" alt="Intégrale d’une fonction continue · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1006" alt="Intégrale d’une fonction continue · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="432" alt="Intégrale d’une fonction continue · page 9 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-3"><div id="relecture-3"><h2><span>3</span> Propriétés de l’intégrale, intégration par parties</h2><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="615" alt="Propriétés de l’intégrale, intégration par parties · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="1130" alt="Propriétés de l’intégrale, intégration par parties · page 10 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-014.png" width="878" height="1208" alt="Propriétés de l’intégrale, intégration par parties · page 11 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-015.png" width="878" height="489" alt="Propriétés de l’intégrale, intégration par parties · page 12 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-4"><div id="relecture-4"><h2><span>4</span> Applications du calcul intégral</h2><figure class="document-source "><img src="extraits-pdf/cours-016.png" width="878" height="511" alt="Applications du calcul intégral · page 12 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-017.png" width="878" height="892" alt="Applications du calcul intégral · page 13 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-018.png" width="878" height="1209" alt="Applications du calcul intégral · page 14 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-019.png" width="878" height="494" alt="Applications du calcul intégral · page 15 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-5"><div id="relecture-5"><h2><span>5</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-020.png" width="878" height="324" alt="Mémo · page 15 du PDF" loading="lazy" decoding="async"></figure></div></template><script defer src="../../commun/cours-de-revision.js"></script></body></html>
+<template data-extrait="relecture-1"><div id="relecture-1"><h2><span>1</span> <b>Intégrale d&#x27;une fonction continue et positive</b></h2>Dans tout le chapitre, le plan est muni d&#x27;un repère orthogonal \((O\pv I, J)\) et \(\Cf\) désigne la courbe
+représentative d&#x27;une fonction \(f\).<h3>Intégrale et aire sous une courbe</h3><div class="encadre bleu"><h3>Définition 1 · unité d&#x27;aire, intégrale</h3>
+<span id="def:integrale"></span>
+
+  <ol><li> L&#x27;<strong>unité d&#x27;aire</strong> (u.a.) est l&#x27;aire du rectangle de côtés \([OI]\) et \([OJ]\).
+  </li><li> Soit \(f\) une fonction <strong>continue et positive</strong> sur un intervalle \(\intff{a}{b}\). L&#x27;<strong>intégrale
+  de \(a\) à \(b\)</strong> de \(f\) est l&#x27;aire \(\Aire\), en u.a., du domaine \(\Dom\) délimité par la courbe \(\Cf\), l&#x27;axe des
+  abscisses et les droites d&#x27;équations \(x=a\) et \(x=b\) (figure <a href="#fig:1">1</a>). On la note \(\displaystyle\int_a^b f(x)\dd x\) et on lit « intégrale de \(a\) à \(b\) de \(f\)  ». Les réels \(a\) et \(b\) sont les <strong>bornes</strong> de l&#x27;intégrale.
+</li></ol>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> \(\Aire=\displaystyle\int_a^b f(x)\dd x\).</p><span id="fig:1"></span>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> La variable \(x\) est <strong>muette</strong> : on peut la remplacer par toute lettre qui n&#x27;est pas déjà utilisée,
+        \(\displaystyle\int_a^b f(x)\dd x=\int_a^b f(t)\dd t\).
+  </li><li> On convient que \(\displaystyle\int_a^a f(x)\dd x=0\) : le domaine est alors réduit à un segment.
+  </li><li> Une intégrale de fonction positive est un <strong>nombre</strong> positif, pas une fonction.
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 1 · calculer une intégrale avec des aires connues</h3>
+<span id="ex:aires"></span>
+Calculer   <strong>1.</strong> \(\displaystyle\int_{-1}^{2}(x+1)\dd x\)   
+<strong>2.</strong> \(\displaystyle\int_{0}^{3}2\dd x\)   
+<strong>3.</strong> \(\displaystyle\int_{-2}^{2}\sqrt{4-x^2}\dd x\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(x\longmapsto x+1\) est continue et positive sur \(\intff{-1}{2}\) : l&#x27;intégrale est l&#x27;aire du triangle
+rectangle \(ABC\) avec \(A(-1\pv 0)\), \(B(2\pv 0)\) et \(C(2\pv 3)\) (figure <a href="#fig:2">2</a>), donc
+\(\displaystyle\int_{-1}^{2}(x+1)\dd x=\frac{AB\times BC}{2}=\frac{3\times 3}{2}=4{,}5\).<br><br><strong>2</strong>.  La fonction constante \(x\longmapsto 2\) est continue et positive : le domaine est un rectangle de côtés \(3\) et \(2\) (figure <a href="#fig:rect2">3</a>), donc \(\displaystyle\int_0^3 2\dd x=6\).<br><br><strong>3</strong>.  Pour \(y\geqslant 0\) : \(y=\sqrt{4-x^2}\iff y^2=4-x^2\iff x^2+y^2=4\). La courbe est le demi-cercle
+supérieur de centre \(O\) et de rayon \(2\) (figure <a href="#fig:3">4</a>) : l&#x27;intégrale vaut l&#x27;aire d&#x27;un demi-disque,
+\(\displaystyle\int_{-2}^{2}\sqrt{4-x^2}\dd x=\frac{\pi\times 2^2}{2}=2\pi\).<div class="centre">
+
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Triangle.</p><span id="fig:2"></span>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> Rectangle.</p><span id="fig:rect2"></span>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> Demi-disque.</p><span id="fig:3"></span>
+
+</div>
+</div><h3>Approcher l&#x27;intégrale par des rectangles</h3>En général, le domaine \(\Dom\) n&#x27;est pas une figure usuelle. Comme dans l&#x27;activité 2 de la fiche d&#x27;exercices (activité Python), on l&#x27;approche
+par des rectangles. Soit \(f\) une fonction continue et positive sur \(\intff{a}{b}\) et \(n\geqslant 1\) un entier. On
+partage \(\intff{a}{b}\) en \(n\) intervalles de même longueur
+<div class="formule">\[h=\frac{b-a}{n},\qquad\text{de bornes } x_0=a,\ x_1=a+h,\ \dots,\ x_k=a+kh,\ \dots,\ x_n=b.\]</div>
+Sur chaque intervalle \(\intff{x_k}{x_{k+1}}\), on construit le rectangle de largeur \(h\) et de hauteur \(f(x_k)\)
+(valeur à <strong>gauche</strong>) ou \(f(x_{k+1})\) (valeur à <strong>droite</strong>). On note \(G_n\) et \(D_n\) les sommes de leurs
+aires (figures <a href="#fig:Gn">5</a> et <a href="#fig:Dn">6</a>, avec \(n=5\)) :
+<div class="formule">\[\begin{aligned}
+G_n&amp;=h\big(f(x_0)+f(x_1)+\dots+f(x_{n-1})\big)=h\sum_{k=0}^{n-1}f(x_k),\\
+D_n&amp;=h\big(f(x_1)+f(x_2)+\dots+f(x_{n})\big)=h\sum_{k=1}^{n}f(x_k).
+\end{aligned}\]</div><div class="centre">
+
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 5.</strong> \(G_5\) : somme des aires des rectangles bleus.</p><span id="fig:Gn"></span>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 6.</strong> \(D_5\) : somme des aires des rectangles orange.</p><span id="fig:Dn"></span>
+
+</div>On admet deux propriétés intuitives des aires : si un domaine est <strong>contenu</strong> dans un autre, son aire est
+plus petite ; si un domaine est découpé en morceaux qui ne se chevauchent pas, son aire est la <strong>somme</strong> des
+aires des morceaux.<br><br>
+<strong>Zoom sur une bande.</strong> Lorsque \(f\) est <strong>croissante</strong>, regardons la bande \(\Dom_k\) du domaine \(\Dom\)
+située entre les droites d&#x27;équations \(x=x_k\) et \(x=x_{k+1}\) (figure <a href="#fig:zoom">7</a>). Sur
+\(\intff{x_k}{x_{k+1}}\), la courbe monte de \(f(x_k)\) à \(f(x_{k+1})\) :
+
+  <ul><li> le rectangle bleu, de hauteur \(f(x_k)\), est <strong>sous</strong> la courbe : il est contenu dans \(\Dom_k\) ;
+  </li><li> le rectangle de hauteur \(f(x_{k+1})\) (contour orange) <strong>contient</strong> \(\Dom_k\).
+</li></ul>
+L&#x27;aire de la bande est donc coincée entre \(h\,f(x_k)\) et \(h\,f(x_{k+1})\). L&#x27;erreur commise est au plus l&#x27;aire du
+petit rectangle orange, de largeur \(h\) et de hauteur \(f(x_{k+1})-f(x_k)\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-007.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 7.</strong> Une bande : \(h\,f(x_k)\leqslant\text{aire}(\Dom_k)\leqslant h\,f(x_{k+1})\).</p><span id="fig:zoom"></span>
+<br><br>
+
+<strong>L&#x27;écart \(D_n-G_n\).</strong> C&#x27;est la somme des aires des petits rectangles orange, qui dépassent au-dessus des
+rectangles bleus. Faisons-les glisser horizontalement vers la droite (figure <a href="#fig:pile">8</a>) : ils
+s&#x27;<strong>empilent</strong> exactement, sans trou ni chevauchement, en un seul rectangle de largeur \(h\) et de hauteur
+\(f(b)-f(a)\). Donc
+<div class="formule">\[D_n-G_n=h\big(f(b)-f(a)\big)\]</div>
+c&#x27;est-à-dire
+<div class="formule">\[D_n-G_n=\frac{(b-a)\big(f(b)-f(a)\big)}{n}.\]</div>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-008.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 8.</strong> Les rectangles orange s&#x27;empilent.</p><span id="fig:pile"></span>
+<div class="encadre vert"><h3>Proposition 2 · encadrement par les rectangles</h3>
+<span id="prop:rectangles"></span>
+Soit \(f\) une fonction continue, positive et <strong>croissante</strong> sur \(\intff{a}{b}\), et \(\Aire=\displaystyle
+\int_a^b f(x)\dd x\). Pour tout entier \(n\geqslant 1\) :
+<div class="formule">\[G_n\leqslant\Aire\leqslant D_n\qquad\text{et}\qquad D_n-G_n=\frac{(b-a)\big(f(b)-f(a)\big)}{n}.\]</div>
+En particulier, les suites \((G_n)\) et \((D_n)\) convergent vers \(\Aire\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(k\) un entier entre \(0\) et \(n-1\) et \(\Dom_k\) la partie de \(\Dom\) comprise entre les droites d&#x27;équations
+\(x=x_k\) et \(x=x_{k+1}\). Comme \(f\) est croissante, pour tout \(x\) de \(\intff{x_k}{x_{k+1}}\),
+\(f(x_k)\leqslant f(x)\leqslant f(x_{k+1})\) : le rectangle de hauteur \(f(x_k)\) est contenu dans \(\Dom_k\), qui est
+lui-même contenu dans le rectangle de hauteur \(f(x_{k+1})\) (figure <a href="#fig:zoom">7</a>). Donc
+\(h\,f(x_k)\leqslant\text{aire}(\Dom_k)\leqslant h\,f(x_{k+1})\). En additionnant ces \(n\) encadrements, et puisque
+\(\Dom\) est découpé en \(\Dom_0,\dots,\Dom_{n-1}\), on obtient \(G_n\leqslant\Aire\leqslant D_n\).<br><br>Dans \(D_n-G_n\), les termes \(f(x_1),\dots,f(x_{n-1})\) se simplifient (c&#x27;est l&#x27;empilement de la
+figure <a href="#fig:pile">8</a>) : \(D_n-G_n=h\big(f(x_n)-f(x_0)\big)=\dfrac{(b-a)\big(f(b)-f(a)\big)}{n}\), qui tend vers \(0\)
+quand \(n\) tend vers \(+\infty\). Enfin, \(0\leqslant\Aire-G_n\leqslant D_n-G_n\) : d&#x27;après le théorème des gendarmes,
+\(\Aire-G_n\) tend vers \(0\), donc \((G_n)\) converge vers \(\Aire\), et \(D_n=G_n+(D_n-G_n)\) converge aussi vers \(\Aire\).
+</div>Quand \(n\) double, les rectangles sont deux fois plus fins et l&#x27;écart \(D_n-G_n\) (en orange) est divisé par deux :
+les deux sommes « se referment  »sur l&#x27;aire \(\Aire\) (figures <a href="#fig:n4">9</a> à <a href="#fig:n16">11</a>).<div class="centre">
+
+<figure class="document-source illustration"><img src="figures-web/cours-009.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 9.</strong> \(n=4\).</p><span id="fig:n4"></span>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-010.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 10.</strong> \(n=8\).</p><span id="fig:n8"></span>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-011.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 11.</strong> \(n=16\).</p><span id="fig:n16"></span>
+
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Si \(f\) est <strong>décroissante</strong>, les rôles sont échangés : \(D_n\leqslant\Aire\leqslant G_n\).
+  </li><li> Si \(f\) n&#x27;est pas monotone, \(\Aire\) n&#x27;est pas toujours comprise entre \(G_n\) et \(D_n\). Pour la fonction
+        carré sur \(\intff{-2}{2{,}1}\) (activité 2 de la fiche d&#x27;exercices) et \(n=4\), on trouve \(G_4\approx 6{,}26\) et
+        \(D_4\approx 6{,}68\), alors que \(\Aire\approx 5{,}75\) : les deux sommes sont trop grandes
+        (figures <a href="#fig:carreG">12</a> et <a href="#fig:carreD">13</a>, les rectangles dépassent de la courbe au milieu). On admet
+        que, pour toute fonction continue, \((G_n)\) et \((D_n)\) convergent quand même vers l&#x27;intégrale.
+</li></ul>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-012.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 12.</strong> \(G_4\) pour \(x\longmapsto x^2\).</p><span id="fig:carreG"></span>
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-013.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 13.</strong> \(D_4\) pour \(x\longmapsto x^2\).</p><span id="fig:carreD"></span>
+
+</div><div class="encadre orange"><h3>Exemple 2 · encadrer une intégrale par la méthode des rectangles</h3>
+<span id="ex:rectangles"></span>
+On note \(\Aire=\displaystyle\int_0^1 x^2\dd x\).<br>
+<strong>1.</strong> Calculer \(G_4\) et \(D_4\), puis en déduire un encadrement de \(\Aire\).<br>
+<strong>2.</strong> On rappelle (chapitre 1) que \(\displaystyle\sum_{k=1}^{n}k^2=\frac{n(n+1)(2n+1)}{6}\) pour tout entier
+\(n\geqslant 1\). Exprimer \(D_n\) en fonction de \(n\) et en déduire la valeur exacte de \(\Aire\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+
+<strong>1</strong>.  Ici \(h=\dfrac{1}{4}\) et \(x_k=\dfrac{k}{4}\). La fonction carré est continue, positive et croissante sur
+\(\intff{0}{1}\) (figure <a href="#fig:4">14</a>). <br>
+\(G_4=\dfrac14\left(0+\dfrac{1}{16}+\dfrac{4}{16}+\dfrac{9}{16}\right)=\dfrac{14}{64}=0{,}21875\) et
+\(D_4=\dfrac14\left(\dfrac{1}{16}+\dfrac{4}{16}+\dfrac{9}{16}+\dfrac{16}{16}\right)=\dfrac{30}{64}=0{,}46875\).<br>
+D&#x27;après la proposition <a href="#prop:rectangles">2</a>, \(0{,}21\leqslant\Aire\leqslant 0{,}47\).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-014.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 14.</strong> \(G_4\) et \(D_4\) pour \(x\longmapsto x^2\).</p><span id="fig:4"></span>
+<br><br><strong>2</strong>.  \(h=\dfrac1n\) et \(f(x_k)=\left(\dfrac kn\right)^2=\dfrac{k^2}{n^2}\), donc
+\(D_n=\dfrac1n\displaystyle\sum_{k=1}^{n}\frac{k^2}{n^2}=\frac{1}{n^3}\times\frac{n(n+1)(2n+1)}{6}
+=\frac{(n+1)(2n+1)}{6n^2}=\frac{1}{6}\left(1+\frac1n\right)\left(2+\frac1n\right)\).
+Donc \(\displaystyle\lim_{n\to+\infty}D_n=\frac{1\times 2}{6}=\frac13\) et, d&#x27;après la
+proposition <a href="#prop:rectangles">2</a>, \(\Aire=\dfrac13\).
+</div></div></template><template data-extrait="relecture-2"><div id="relecture-2"><h2><span>2</span> <b>Intégrale d&#x27;une fonction continue</b></h2><h3>Théorème fondamental</h3>Si \(f\) est continue et positive sur \(\intff{a}{b}\), on peut faire varier la borne de droite : pour tout \(x\) de
+\(\intff{a}{b}\), on note \(F_a(x)=\displaystyle\int_a^x f(t)\dd t\) l&#x27;aire sous la courbe entre \(a\) et \(x\). On obtient
+ainsi une <strong>fonction</strong> \(F_a\) (la variable d&#x27;intégration est notée \(t\) pour ne pas la confondre avec la borne
+\(x\)).<div class="encadre rouge"><h3>Théorème 3 · théorème fondamental</h3>
+<span id="th:fondamental"></span>
+Soit \(f\) une fonction <strong>continue et positive</strong> sur \(\intff{a}{b}\). La fonction \(F_a\) définie sur
+\(\intff{a}{b}\) par \(F_a(x)=\displaystyle\int_a^x f(t)\dd t\) est dérivable sur \(\intff{a}{b}\) et \(F_a&#x27;=f\).<br>
+Autrement dit, \(F_a\) est la primitive de \(f\) sur \(\intff{a}{b}\) qui s&#x27;annule en \(a\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+
+On le démontre dans le cas où \(f\) est <strong>croissante</strong> sur \(\intff{a}{b}\) (le cas général est admis).
+Soit \(x\) dans \(\intff{a}{b}\) et \(h\neq 0\) tel que \(x+h\) soit dans \(\intff{a}{b}\).<br><br><strong>Cas \(h&gt;0\).</strong> \(F_a(x+h)-F_a(x)\) est l&#x27;aire du domaine compris entre \(\Cf\), l&#x27;axe des abscisses et les
+droites d&#x27;équations \(x\) et \(x+h\) (en orange, figure <a href="#fig:5">15</a>). Comme \(f\) est croissante, ce domaine contient le rectangle
+de largeur \(h\) et de hauteur \(f(x)\), et il est contenu dans celui de hauteur \(f(x+h)\). Donc
+\(h\,f(x)\leqslant F_a(x+h)-F_a(x)\leqslant h\,f(x+h)\) et, en divisant par \(h&gt;0\) :
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-015.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 15.</strong> L&#x27;aire augmente de \(F_a(x+h)-F_a(x)\).</p><span id="fig:5"></span>
+
+<div class="formule">\[f(x)\leqslant\frac{F_a(x+h)-F_a(x)}{h}\leqslant f(x+h).\]</div>
+<strong>Cas \(h&lt;0\).</strong> De la même façon, \(F_a(x)-F_a(x+h)\) est l&#x27;aire entre \(x+h\) et \(x\), d&#x27;où
+\((-h)f(x+h)\leqslant F_a(x)-F_a(x+h)\leqslant(-h)f(x)\) et, en divisant par \(-h&gt;0\) :
+\(f(x+h)\leqslant\dfrac{F_a(x+h)-F_a(x)}{h}\leqslant f(x)\).<br><br>Dans les deux cas, le taux d&#x27;accroissement est compris entre \(f(x)\) et \(f(x+h)\). Comme \(f\) est continue en \(x\),
+\(\displaystyle\lim_{h\to 0}f(x+h)=f(x)\) et, d&#x27;après le théorème des gendarmes,
+\(\displaystyle\lim_{h\to 0}\frac{F_a(x+h)-F_a(x)}{h}=f(x)\) : \(F_a\) est dérivable en \(x\) et \(F_a&#x27;(x)=f(x)\).
+Enfin, \(F_a(a)=\displaystyle\int_a^a f(t)\dd t=0\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Le théorème fondamental relie deux problèmes qui semblaient sans rapport : le calcul d&#x27;<strong>aires</strong> et la
+recherche de <strong>primitives</strong> (chapitre 11). L&#x27;aire \(F_a(x)\) grandit d&#x27;autant plus vite que la courbe est
+haute : sa vitesse de variation est \(f(x)\).
+</div><div class="encadre vert"><h3>Proposition 4 · calcul d&#x27;une intégrale avec une primitive</h3>
+<span id="prop:calcul"></span>
+Soit \(f\) une fonction continue et positive sur \(\intff{a}{b}\). Si \(F\) est une primitive de \(f\) sur
+\(\intff{a}{b}\), alors
+<div class="formule">\[\int_a^b f(x)\dd x=F(b)-F(a).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;après le théorème <a href="#th:fondamental">3</a>, \(F_a\) est une primitive de \(f\) sur \(\intff{a}{b}\). Deux primitives
+d&#x27;une même fonction sur un intervalle diffèrent d&#x27;une constante (chapitre 11) : il existe un réel \(k\) tel que
+\(F(x)=F_a(x)+k\) pour tout \(x\) de \(\intff{a}{b}\). Donc
+\(F(b)-F(a)=\big(F_a(b)+k\big)-\big(F_a(a)+k\big)=F_a(b)-F_a(a)=\displaystyle\int_a^b f(t)\dd t-0\).
+</div>Par exemple, \(x\longmapsto\dfrac{x^3}{3}\) est une primitive de la fonction carré, donc
+\(\displaystyle\int_0^1 x^2\dd x=\frac{1^3}{3}-\frac{0^3}{3}=\frac13\) : on retrouve, en une ligne, le résultat de
+l&#x27;exemple <a href="#ex:rectangles">2</a>. De même, pour la fonction de l&#x27;activité 2 de la fiche d&#x27;exercices, \(f(x)=0{,}125x^3-0{,}375x^2-0{,}75x+3\), la
+fonction \(F:x\longmapsto\dfrac{x^4}{32}-\dfrac{x^3}{8}-\dfrac{3x^2}{8}+3x\) est une primitive de \(f\) et
+\(\displaystyle\int_0^4 f(x)\dd x=F(4)-F(0)=8-8-6+12=6\) : c&#x27;est bien la valeur conjecturée.<h3>Existence de primitives</h3>Au chapitre 11, on a admis que toute fonction continue sur un intervalle admet des primitives. Le théorème
+fondamental permet de le démontrer, au moins sur un segment.<div class="encadre rouge"><h3>Théorème 5 · existence de primitives</h3>
+<span id="th:existence"></span>
+Toute fonction <strong>continue</strong> sur un intervalle \(I\) admet des primitives sur \(I\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On le démontre lorsque \(I=\intff{a}{b}\) (le cas d&#x27;un intervalle quelconque est admis). On admet aussi qu&#x27;une
+fonction continue sur un segment \(\intff{a}{b}\) y atteint un <strong>minimum</strong> \(m\).<br><br>La fonction \(g:x\longmapsto f(x)-m\) est continue sur \(\intff{a}{b}\), comme somme de deux fonctions continues, et
+positive, car \(f(x)\geqslant m\) pour tout \(x\) de \(\intff{a}{b}\). D&#x27;après le théorème <a href="#th:fondamental">3</a>, \(g\)
+admet une primitive \(G\) sur \(\intff{a}{b}\). La fonction \(F:x\longmapsto G(x)+mx\) est alors dérivable sur
+\(\intff{a}{b}\) et \(F&#x27;(x)=G&#x27;(x)+m=f(x)-m+m=f(x)\) : \(F\) est une primitive de \(f\) sur \(\intff{a}{b}\).
+</div><h3>Intégrale d&#x27;une fonction de signe quelconque</h3>La proposition <a href="#prop:calcul">4</a> permet de définir l&#x27;intégrale d&#x27;une fonction continue de signe quelconque, et
+même lorsque \(a&gt;b\).<div class="encadre bleu"><h3>Définition 6 · intégrale d&#x27;une fonction continue</h3>
+<span id="def:integralegen"></span>
+Soit \(f\) une fonction <strong>continue</strong> sur un intervalle \(I\), \(F\) une primitive de \(f\) sur \(I\), et \(a\) et \(b\)
+deux réels de \(I\). L&#x27;<strong>intégrale de \(a\) à \(b\)</strong> de \(f\) est le réel
+<div class="formule">\[\int_a^b f(x)\dd x=\crochet{F(x)}{a}{b}=F(b)-F(a).\]</div>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> Ce nombre ne dépend pas de la primitive choisie : avec \(F+k\), on obtient
+        \(\big(F(b)+k\big)-\big(F(a)+k\big)=F(b)-F(a)\).
+  </li><li> Lorsque \(f\) est positive et \(a\leqslant b\), on retrouve l&#x27;aire de la définition <a href="#def:integrale">1</a>
+        (proposition <a href="#prop:calcul">4</a>).
+  </li><li> La notation \(\crochet{F(x)}{a}{b}\) se lit « \(F(x)\) pris entre \(a\) et \(b\)  ».
+</li></ul>
+</div><div class="encadre rouge"><h3>Corollaire 7 · fonction définie par une intégrale</h3>
+<span id="cor:fondamental"></span>
+Soit \(f\) une fonction continue sur un intervalle \(I\) et \(a\) un réel de \(I\). La fonction
+\(x\longmapsto\displaystyle\int_a^x f(t)\dd t\) est l&#x27;unique primitive de \(f\) sur \(I\) qui s&#x27;annule en \(a\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(F\) une primitive de \(f\) sur \(I\) (théorème <a href="#th:existence">5</a>). Pour tout \(x\) de \(I\),
+\(\displaystyle\int_a^x f(t)\dd t=F(x)-F(a)\) : c&#x27;est la fonction \(F\) à laquelle on ajoute la constante \(-F(a)\),
+donc une primitive de \(f\) sur \(I\), et elle vaut \(F(a)-F(a)=0\) en \(a\). L&#x27;unicité vient de la proposition du
+chapitre 11 sur la primitive vérifiant une condition \(F(x_0)=y_0\).
+</div><div class="encadre vert"><h3>Méthode · calculer une intégrale</h3>
+On cherche une primitive \(F\) de \(f\) sur un intervalle contenant \(a\) et \(b\) (tableau des primitives usuelles,
+linéarité, formes \(u&#x27;\e^u\), \(\frac{u&#x27;}{u}\), \(u&#x27;\sin u\)… du chapitre 11), puis on calcule
+\(\crochet{F(x)}{a}{b}=F(b)-F(a)\), en faisant attention aux signes.
+</div><div class="encadre orange"><h3>Exemple 3 · calculer une intégrale à l&#x27;aide d&#x27;une primitive</h3>
+<span id="ex:calcul"></span>
+Calculer   <strong>1.</strong> \(I=\displaystyle\int_{-1}^{4}(3x^2+4x+1)\dd x\)   
+<strong>2.</strong> \(J=\displaystyle\int_{-1}^{0}\e^{3x+1}\dd x\)   
+<strong>3.</strong> \(K=\displaystyle\int_{0}^{\pi}3\sin(2x)\dd x\).<br>
+<strong>4.</strong> Montrer que \(F:x\longmapsto x\ln(x)-x\) est une primitive de \(\ln\) sur \(\intoo{0}{+\infty}\), puis
+calculer \(L=\displaystyle\int_1^{\e}\ln(x)\dd x\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  Une primitive de \(x\longmapsto 3x^2+4x+1\) sur \(\R\) est \(x\longmapsto x^3+2x^2+x\). Donc
+\(I=\crochet{x^3+2x^2+x}{-1}{4}=(64+32+4)-(-1+2-1)=100\).<br><br><strong>2</strong>.  \(\e^{3x+1}=\dfrac13\times 3\e^{3x+1}\) est de la forme \(\dfrac13u&#x27;\e^u\) avec \(u(x)=3x+1\) : une primitive
+est \(x\longmapsto\dfrac13\e^{3x+1}\). Donc \(J=\crochet{\dfrac13\e^{3x+1}}{-1}{0}=\dfrac13\e-\dfrac13\e^{-2}\).<br><br><strong>3</strong>.  \(3\sin(2x)=\dfrac32\times 2\sin(2x)\) est de la forme \(\dfrac32u&#x27;\sin u\) avec \(u(x)=2x\) : une primitive
+est \(x\longmapsto-\dfrac32\cos(2x)\). Donc
+\(K=\crochet{-\dfrac32\cos(2x)}{0}{\pi}=-\dfrac32\cos(2\pi)+\dfrac32\cos(0)=-\dfrac32+\dfrac32=0\).<br><br><strong>4</strong>.  \(F\) est dérivable sur \(\intoo{0}{+\infty}\) et
+\(F&#x27;(x)=1\times\ln(x)+x\times\dfrac1x-1=\ln(x)\). Donc
+\(L=\crochet{x\ln(x)-x}{1}{\e}=(\e\ln(\e)-\e)-(1\times\ln(1)-1)=0-(-1)=1\).
+</div><div class="encadre attention"><h3>Attention · une intégrale n&#x27;est pas toujours une aire</h3>
+Dans l&#x27;exemple <a href="#ex:calcul">3</a>, \(K=0\), alors que la courbe de \(x\longmapsto 3\sin(2x)\) délimite avec l&#x27;axe des
+abscisses un domaine d&#x27;aire non nulle : la fonction change de signe, les parties situées sous l&#x27;axe comptent
+<strong>négativement</strong>. On calculera les aires dans ce cas dans la partie 4.
+</div><div class="encadre orange"><h3>Exemple 4 · étudier une fonction définie par une intégrale</h3>
+<span id="ex:fonctionintegrale"></span>
+Soit \(F\) la fonction définie sur \(\intfo{-2}{+\infty}\) par \(F(x)=\displaystyle\int_{-2}^{x}\sqrt{t+2}\dd t\).<br>
+<strong>1.</strong> Interpréter graphiquement \(F(2)\) et \(F(3)\), puis conjecturer leur ordre. 
+<strong>2.</strong> Déterminer \(F&#x27;\).  
+<strong>3.</strong> En déduire le sens de variation de \(F\) et valider la conjecture.
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  \(t\longmapsto\sqrt{t+2}\) est continue et positive sur \(\intfo{-2}{+\infty}\). \(F(2)\) est l&#x27;aire du
+domaine sous sa courbe entre les droites d&#x27;équations \(x=-2\) et \(x=2\), et \(F(3)\) celle du domaine entre \(x=-2\) et
+\(x=3\), qui contient le premier. On conjecture que \(F(2)\leqslant F(3)\).<br><br><strong>2</strong>.  D&#x27;après le corollaire <a href="#cor:fondamental">7</a>, \(F\) est la primitive de \(t\longmapsto\sqrt{t+2}\) qui
+s&#x27;annule en \(-2\) : pour tout \(x\geqslant -2\), \(F&#x27;(x)=\sqrt{x+2}\).<br><br><strong>3</strong>.  \(F&#x27;(x)\geqslant 0\) sur \(\intfo{-2}{+\infty}\) donc \(F\) est croissante sur cet intervalle. Comme
+\(2\leqslant 3\), \(F(2)\leqslant F(3)\) : la conjecture est vraie.
+</div></div></template><template data-extrait="relecture-3"><div id="relecture-3"><h2><span>3</span> <b>Propriétés de l&#x27;intégrale, intégration par parties</b></h2><h3>Propriétés algébriques</h3><div class="encadre vert"><h3>Proposition 8 · propriétés algébriques</h3>
+<span id="prop:algebriques"></span>
+Soit \(f\) et \(g\) deux fonctions continues sur un intervalle \(I\), \(a\), \(b\), \(c\) trois réels de \(I\) et \(k\) un réel.
+
+  <ol><li> \(\displaystyle\int_a^a f(x)\dd x=0\)    (2) \(\displaystyle\int_b^a f(x)\dd x=-\int_a^b f(x)\dd x\).
+
+  </li><li> <strong>Linéarité</strong> : \(\displaystyle\int_a^b k f(x)\dd x=k\int_a^b f(x)\dd x\)  et         \(\displaystyle\int_a^b\big(f(x)+g(x)\big)\dd x=\int_a^b f(x)\dd x+\int_a^b g(x)\dd x\).
+  </li><li> <strong>Relation de Chasles</strong> : \(\displaystyle\int_a^b f(x)\dd x=\int_a^c f(x)\dd x+\int_c^b f(x)\dd x\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(F\) une primitive de \(f\) et \(G\) une primitive de \(g\) sur \(I\).<br>
+(1) \(\displaystyle\int_a^a f(x)\dd x=F(a)-F(a)=0\).   
+(2) \(\displaystyle\int_b^a f(x)\dd x=F(a)-F(b)=-\big(F(b)-F(a)\big)=-\int_a^b f(x)\dd x\).<br>
+(3) \(kF\) est une primitive de \(kf\), donc
+\(\displaystyle\int_a^b kf(x)\dd x=kF(b)-kF(a)=k\big(F(b)-F(a)\big)=k\int_a^b f(x)\dd x\). De même, \(F+G\) est une
+primitive de \(f+g\), donc
+\(\displaystyle\int_a^b\big(f(x)+g(x)\big)\dd x=\big(F(b)+G(b)\big)-\big(F(a)+G(a)\big)
+=\int_a^b f(x)\dd x+\int_a^b g(x)\dd x\).<br>
+(4) \(\displaystyle\int_a^c f(x)\dd x+\int_c^b f(x)\dd x=F(c)-F(a)+F(b)-F(c)=F(b)-F(a)=\int_a^b f(x)\dd x\).
+</div>
+Lorsque \(f\) est positive et \(a\leqslant c\leqslant b\), la relation de Chasles traduit l&#x27;additivité des aires :
+l&#x27;aire sous la courbe entre \(a\) et \(b\) est la somme de l&#x27;aire entre \(a\) et \(c\) et de l&#x27;aire entre \(c\) et \(b\)
+(figure <a href="#fig:6">16</a>).
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-016.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 16.</strong> Relation de Chasles.</p><span id="fig:6"></span>
+<h3>Positivité et comparaison</h3><div class="encadre vert"><h3>Proposition 9 · positivité, comparaison</h3>
+<span id="prop:positivite"></span>
+Soit \(f\) et \(g\) deux fonctions continues sur un intervalle \(I\), et \(a\) et \(b\) deux réels de \(I\) tels que
+\(\mathbf{a\leqslant b}\).
+
+
+  <ol start="5"><li> <strong>Positivité</strong> : si \(f(x)\geqslant 0\) pour tout \(x\) de \(\intff{a}{b}\), alors
+        \(\displaystyle\int_a^b f(x)\dd x\geqslant 0\).
+  </li><li> <strong>Comparaison</strong> : si \(f(x)\geqslant g(x)\) pour tout \(x\) de \(\intff{a}{b}\), alors
+        \(\displaystyle\int_a^b f(x)\dd x\geqslant\int_a^b g(x)\dd x\).
+  </li><li> <strong>Encadrement</strong> : si \(m\leqslant f(x)\leqslant M\) pour tout \(x\) de \(\intff{a}{b}\), alors
+        \(\displaystyle m(b-a)\leqslant\int_a^b f(x)\dd x\leqslant M(b-a)\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(5) Soit \(F\) une primitive de \(f\) sur \(I\). Sur \(\intff{a}{b}\), \(F&#x27;=f\geqslant 0\), donc \(F\) est croissante sur
+\(\intff{a}{b}\). Comme \(a\leqslant b\), \(F(a)\leqslant F(b)\), c&#x27;est-à-dire \(\displaystyle\int_a^b f(x)\dd x\geqslant 0\).<br>
+(6) La fonction \(f-g\) est continue et positive sur \(\intff{a}{b}\). D&#x27;après (5) et la linéarité
+(proposition <a href="#prop:algebriques">8</a>),
+\(\displaystyle 0\leqslant\int_a^b\big(f(x)-g(x)\big)\dd x=\int_a^b f(x)\dd x-\int_a^b g(x)\dd x\).<br>
+(7) On applique (6) deux fois, avec les fonctions constantes \(m\) et \(M\) :
+\(\displaystyle\int_a^b m\dd x\leqslant\int_a^b f(x)\dd x\leqslant\int_a^b M\dd x\), et
+\(\displaystyle\int_a^b m\dd x=\crochet{mx}{a}{b}=m(b-a)\) (de même avec \(M\)).
+</div><div class="encadre attention"><h3>Attention · l&#x27;ordre des bornes et les réciproques</h3>
+
+  <ul><li> Les bornes doivent être dans le bon ordre : \(1\geqslant 0\) mais
+        \(\displaystyle\int_1^0 1\dd x=0-1=-1&lt;0\).
+  </li><li> Les réciproques de (5) et (6) sont fausses : \(\displaystyle\int_{-1}^{2}x\dd x=\crochet{\frac{x^2}{2}}{-1}{2}
+        =2-\frac12=\frac32\geqslant 0\), alors que \(x\longmapsto x\) n&#x27;est pas positive sur \(\intff{-1}{2}\).
+</li></ul>
+</div><div class="encadre vert"><h3>Méthode · majorer ou minorer une intégrale</h3>
+On majore (ou minore) d&#x27;abord la <strong>fonction</strong> pour tout \(x\) entre \(a\) et \(b\), puis on applique la propriété
+de comparaison, en vérifiant que \(a\leqslant b\).
+</div><div class="encadre orange"><h3>Exemple 5 · encadrer une intégrale que l&#x27;on ne sait pas calculer</h3>
+<span id="ex:encadrer"></span>
+<strong>1.</strong> Démontrer que, pour tout réel \(x\) de \(\intff{0}{1}\), \(0\leqslant\e^{x^2}\leqslant\e^x\). 
+<strong>2.</strong> En déduire que \(0\leqslant\displaystyle\int_0^1\e^{x^2}\dd x\leqslant\e-1\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  La fonction exponentielle est strictement positive, donc \(\e^{x^2}\geqslant 0\). Pour \(x\) dans
+\(\intff{0}{1}\), \(x^2\leqslant x\) (on multiplie \(x\leqslant 1\) par \(x\geqslant 0\)) et, comme la fonction
+exponentielle est croissante, \(\e^{x^2}\leqslant\e^x\).<br><br><strong>2</strong>.  Comme \(0\leqslant 1\), la positivité et la comparaison (proposition <a href="#prop:positivite">9</a>) donnent
+\(\displaystyle 0\leqslant\int_0^1\e^{x^2}\dd x\leqslant\int_0^1\e^x\dd x\), et
+\(\displaystyle\int_0^1\e^x\dd x=\crochet{\e^x}{0}{1}=\e-1\).
+</div><h3>Intégration par parties</h3><div class="encadre rouge"><h3>Théorème 10 · intégration par parties</h3>
+<span id="th:ipp"></span>
+Soit \(u\) et \(v\) deux fonctions dérivables sur un intervalle \(I\), dont les dérivées \(u&#x27;\) et \(v&#x27;\) sont continues
+sur \(I\), et \(a\) et \(b\) deux réels de \(I\). Alors
+<div class="formule">\[\int_a^b u(x)v&#x27;(x)\dd x=\crochet{u(x)v(x)}{a}{b}-\int_a^b u&#x27;(x)v(x)\dd x.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+La fonction \(uv\) est dérivable sur \(I\) et \((uv)&#x27;=u&#x27;v+uv&#x27;\), donc \(uv&#x27;=(uv)&#x27;-u&#x27;v\). Les fonctions \(u\) et \(v\) sont
+continues (car dérivables), ainsi que \(u&#x27;\) et \(v&#x27;\) : les fonctions \(uv&#x27;\), \(u&#x27;v\) et \((uv)&#x27;\) sont continues sur \(I\)
+et leurs intégrales existent. Par linéarité (proposition <a href="#prop:algebriques">8</a>) :
+<div class="formule">\[\int_a^b u(x)v&#x27;(x)\dd x=\int_a^b(uv)&#x27;(x)\dd x-\int_a^b u&#x27;(x)v(x)\dd x,\]</div>
+et, comme \(uv\) est une primitive de \((uv)&#x27;\), \(\displaystyle\int_a^b(uv)&#x27;(x)\dd x=\crochet{u(x)v(x)}{a}{b}\).
+</div><div class="encadre vert"><h3>Méthode · intégrer par parties, la règle ALPES</h3>
+On écrit la fonction à intégrer comme un produit \(uv&#x27;\). Pour choisir la fonction \(u\), celle que l&#x27;on
+<strong>dérive</strong>, on suit l&#x27;ordre
+<div class="formule">\[\textbf{A}\text{rc}\quad\succ\quad\textbf{L}\text{ogarithme}\quad\succ\quad\textbf{P}\text{olynôme}\quad\succ\quad
+\textbf{E}\text{xponentielle}\quad\succ\quad\textbf{S}\text{inus, cosinus}\]</div>
+et l&#x27;on prend pour \(u\) la fonction qui arrive <strong>en premier</strong> ; l&#x27;autre facteur est \(v&#x27;\), que l&#x27;on primitive.
+
+  <ul><li> \(x\sin(x)\) : P avant S, donc \(u(x)=x\) et \(v&#x27;(x)=\sin(x)\).
+  </li><li> \(x\ln(x)\) : L avant P, donc \(u(x)=\ln(x)\) et \(v&#x27;(x)=x\).
+  </li><li> \((x-1)\e^x\) : P avant E, donc \(u(x)=x-1\) et \(v&#x27;(x)=\e^x\).
+</li></ul>
+(Les fonctions « Arc  », comme arctangente, ne sont pas au programme.) On écrit clairement \(u(x)\), \(u&#x27;(x)\),
+\(v&#x27;(x)\) et \(v(x)\) avant d&#x27;appliquer la formule.
+</div><div class="encadre orange"><h3>Exemple 6 · calculer une intégrale par parties</h3>
+<span id="ex:ipp"></span>
+Calculer, à l&#x27;aide d&#x27;une intégration par parties,  
+<strong>1.</strong> \(I=\displaystyle\int_0^{\pi}x\sin(x)\dd x\)   
+<strong>2.</strong> \(J=\displaystyle\int_1^{\e}x\ln(x)\dd x\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  P avant S : on pose \(u(x)=x\) et \(v&#x27;(x)=\sin(x)\), d&#x27;où \(u&#x27;(x)=1\) et \(v(x)=-\cos(x)\). Les fonctions \(u\) et \(v\) sont
+dérivables sur \(\intff{0}{\pi}\), de dérivées continues. Donc
+<div class="formule">\[I=\crochet{-x\cos(x)}{0}{\pi}-\int_0^{\pi}\big(-\cos(x)\big)\dd x=(-\pi\cos(\pi)+0)+\crochet{\sin(x)}{0}{\pi}
+=\pi+0=\pi.\]</div>
+<strong>2</strong>.  L avant P : on pose \(u(x)=\ln(x)\) et
+\(v&#x27;(x)=x\), d&#x27;où \(u&#x27;(x)=\dfrac1x\) et \(v(x)=\dfrac{x^2}{2}\) (dérivables sur \(\intff{1}{\e}\), de dérivées
+continues). Alors \(u&#x27;(x)v(x)=\dfrac{x}{2}\) et
+<div class="formule">\[J=\crochet{\frac{x^2}{2}\ln(x)}{1}{\e}-\int_1^{\e}\frac{x}{2}\dd x=\frac{\e^2}{2}-\crochet{\frac{x^2}{4}}{1}{\e}
+=\frac{\e^2}{2}-\frac{\e^2}{4}+\frac14=\frac{\e^2+1}{4}.\]</div>
+</div></div></template><template data-extrait="relecture-4"><div id="relecture-4"><h2><span>4</span> <b>Applications du calcul intégral</b></h2><h3>Calcul d&#x27;aires</h3>Soit \(f\) une fonction continue sur \(\intff{a}{b}\), avec \(a&lt;b\), et \(\Dom\) le domaine délimité par \(\Cf\), l&#x27;axe des
+abscisses et les droites d&#x27;équations \(x=a\) et \(x=b\). On admet qu&#x27;une symétrie ou une translation ne change pas
+l&#x27;aire d&#x27;un domaine.<div class="encadre vert"><h3>Proposition 11 · aire et signe de la fonction</h3>
+<span id="prop:aire"></span>
+
+  <ul><li> Si \(f\) est <strong>positive</strong> sur \(\intff{a}{b}\), l&#x27;aire de \(\Dom\), en u.a., est
+        \(\displaystyle\int_a^b f(x)\dd x\).
+  </li><li> Si \(f\) est <strong>négative</strong> sur \(\intff{a}{b}\), l&#x27;aire de \(\Dom\), en u.a., est
+        \(\displaystyle-\int_a^b f(x)\dd x\).
+</li></ul>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Le premier point est la définition <a href="#def:integrale">1</a>. Si \(f\) est négative, \(-f\) est continue et positive, et
+les courbes de \(f\) et \(-f\) sont symétriques par rapport à l&#x27;axe des abscisses : les domaines correspondants ont la
+même aire, à savoir \(\displaystyle\int_a^b\big(-f(x)\big)\dd x=-\int_a^b f(x)\dd x\) par linéarité.
+</div>Si \(f\) <strong>change de signe</strong>, on découpe \(\intff{a}{b}\) en intervalles sur lesquels \(f\) garde un signe
+constant, et on additionne les aires : les intégrales des morceaux situés sous l&#x27;axe sont comptées avec un signe
+\(-\).<div class="encadre orange"><h3>Exemple 7 · aire d&#x27;un domaine lorsque la fonction change de signe</h3>
+<span id="ex:airesigne"></span>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2-1\). Calculer \(\displaystyle\int_0^2 f(x)\dd x\), puis l&#x27;aire
+\(\Aire\) du domaine délimité par \(\Cf\), l&#x27;axe des abscisses et les droites d&#x27;équations \(x=0\) et \(x=2\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+
+Une primitive de \(f\) est \(F:x\longmapsto\dfrac{x^3}{3}-x\). Donc
+\(\displaystyle\int_0^2 f(x)\dd x=F(2)-F(0)=\frac83-2=\frac23\).<br><br>Mais \(f\) est négative sur \(\intff{0}{1}\) et positive sur \(\intff{1}{2}\) (figure <a href="#fig:7">17</a>). D&#x27;après la
+proposition <a href="#prop:aire">11</a> :
+\(\Aire=-\displaystyle\int_0^1 f(x)\dd x+\int_1^2 f(x)\dd x=-\big(F(1)-F(0)\big)+F(2)-F(1)\), <br>
+soit \(\Aire=-\left(-\dfrac23\right)+\dfrac23-\left(-\dfrac23\right)=\dfrac23+\dfrac43=2\) u.a.<br><br>L&#x27;intégrale (\(\frac23\)) et l&#x27;aire (\(2\)) sont différentes.
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-017.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 17.</strong> \(f\) change de signe en \(1\).</p><span id="fig:7"></span>
+
+</div><div class="encadre vert"><h3>Proposition 12 · aire entre deux courbes</h3>
+<span id="prop:deuxcourbes"></span>
+Soit \(f\) et \(g\) deux fonctions continues sur \(\intff{a}{b}\), avec \(a&lt;b\), telles que \(f(x)\leqslant g(x)\) pour tout
+\(x\) de \(\intff{a}{b}\). L&#x27;aire, en u.a., du domaine délimité par les courbes \(\Cf\) et \(\Cg\) et les droites
+d&#x27;équations \(x=a\) et \(x=b\) est
+<div class="formule">\[\int_a^b\big(g(x)-f(x)\big)\dd x.\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>Si \(f\) est positive</strong>, le domaine sous \(\Cg\) est la réunion du domaine sous \(\Cf\) et du domaine entre les
+deux courbes, qui ne se chevauchent pas. L&#x27;aire cherchée est donc
+\(\displaystyle\int_a^b g(x)\dd x-\int_a^b f(x)\dd x=\int_a^b\big(g(x)-f(x)\big)\dd x\) par linéarité.<br><br><strong>Sinon</strong>, \(f\) atteint un minimum \(m&lt;0\) sur \(\intff{a}{b}\) (admis). La translation de vecteur \(-m\,\vec{\jmath}\)
+envoie \(\Cf\) et \(\Cg\) sur les courbes de \(f-m\) et \(g-m\) sans changer l&#x27;aire entre elles. Comme \(f-m\) est
+positive, le premier cas donne l&#x27;aire \(\displaystyle\int_a^b\big((g(x)-m)-(f(x)-m)\big)\dd x
+=\int_a^b\big(g(x)-f(x)\big)\dd x\).
+</div><div class="encadre orange"><h3>Exemple 8 · calculer l&#x27;aire entre deux courbes</h3>
+<span id="ex:deuxcourbes"></span>
+Soit \(f\) et \(g\) les fonctions définies sur \(\intff{0}{1}\) par \(f(x)=x^3\) et \(g(x)=x^2\). Étudier la position
+relative de \(\Cf\) et \(\Cg\), puis calculer l&#x27;aire du domaine délimité par ces courbes et les droites d&#x27;équations
+\(x=0\) et \(x=1\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+
+Pour tout \(x\) de \(\intff{0}{1}\), \(g(x)-f(x)=x^2-x^3=x^2(1-x)\geqslant 0\) : \(\Cf\) est en dessous de \(\Cg\) sur
+\(\intff{0}{1}\) (figure <a href="#fig:8">18</a>). D&#x27;après la proposition <a href="#prop:deuxcourbes">12</a>, l&#x27;aire vaut
+<div class="formule">\[\int_0^1(x^2-x^3)\dd x=\crochet{\frac{x^3}{3}-\frac{x^4}{4}}{0}{1}=\frac13-\frac14=\frac{1}{12}\text{ u.a.}\]</div>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-018.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 18.</strong> Domaine entre \(\Cf\) et \(\Cg\).</p><span id="fig:8"></span>
+
+</div><h3>Valeur moyenne d&#x27;une fonction</h3><div class="encadre bleu"><h3>Définition 13 · valeur moyenne</h3>
+<span id="def:moyenne"></span>
+Soit \(f\) une fonction continue sur un intervalle \(\intff{a}{b}\), avec \(a&lt;b\). La <strong>valeur moyenne</strong> de \(f\)
+sur \(\intff{a}{b}\) est le réel
+<div class="formule">\[\mu=\frac{1}{b-a}\int_a^b f(x)\dd x.\]</div>
+</div><ul><li> L&#x27;égalité \(\mu\,(b-a)=\displaystyle\int_a^b f(x)\dd x\) s&#x27;interprète, si \(f\) est positive : le
+        <strong>rectangle</strong> de base \(\intff{a}{b}\) et de hauteur \(\mu\) a la même aire que le domaine sous la
+        courbe (figure <a href="#fig:9">19</a>). Ce qui dépasse au-dessus du rectangle comble exactement ce qui manque en dessous.
+  </li><li> C&#x27;est une moyenne au sens habituel : la moyenne des \(n\) valeurs \(f(x_0),\dots,f(x_{n-1})\) est
+        \(\dfrac1n\displaystyle\sum_{k=0}^{n-1}f(x_k)=\frac{G_n}{b-a}\), qui tend vers \(\mu\).
+  </li><li> \(\mu\) s&#x27;exprime dans la même unité que \(f(x)\).
+</li></ul>
+
+
+
+<figure class="document-source illustration"><img src="figures-web/cours-019.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 19.</strong> Même aire.</p><span id="fig:9"></span>
+<div class="encadre orange"><h3>Exemple 9 · calculer et interpréter une valeur moyenne</h3>
+<span id="ex:moyenne"></span>
+Lors d&#x27;une épidémie de grippe dans un lycée, le nombre de malades \(t\) jours après l&#x27;apparition des premiers cas est
+modélisé par la fonction \(f\) définie sur \(\intff{0}{6}\) par \(f(t)=6t^2-t^3\). Calculer la valeur moyenne \(\mu\) de
+\(f\) sur \(\intff{0}{6}\) et l&#x27;interpréter.
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+\(\mu=\dfrac{1}{6-0}\displaystyle\int_0^6(6t^2-t^3)\dd t=\frac16\crochet{2t^3-\frac{t^4}{4}}{0}{6}
+=\frac16\left(432-324\right)=\frac{108}{6}=18\).
+Sur ces six jours, il y a eu en moyenne 18 malades par jour dans le lycée.
+</div><h3>Suites d&#x27;intégrales</h3><div class="encadre orange"><h3>Exemple 10 · étudier une suite d&#x27;intégrales</h3>
+<span id="ex:suite"></span>
+Pour tout entier \(n\geqslant 1\), on pose \(I_n=\displaystyle\int_0^1 x^n\e^{-x}\dd x\).<br>
+<strong>1.</strong> Démontrer que la suite \((I_n)\) est décroissante. 
+<strong>2.</strong> Démontrer que \(0\leqslant I_n\leqslant\dfrac{1}{n+1}\) et en déduire la limite de \((I_n)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>1</strong>.  Soit \(n\geqslant 1\) et \(x\) dans \(\intff{0}{1}\). Alors \(x^{n+1}-x^n=x^n(x-1)\leqslant 0\), donc
+\(x^{n+1}\leqslant x^n\) et, comme \(\e^{-x}&gt;0\), \(x^{n+1}\e^{-x}\leqslant x^n\e^{-x}\). Comme \(0\leqslant 1\), la
+comparaison (proposition <a href="#prop:positivite">9</a>) donne \(I_{n+1}\leqslant I_n\) : \((I_n)\) est décroissante.<br><br><strong>2</strong>.  Pour \(x\) dans \(\intff{0}{1}\), \(x^n\e^{-x}\geqslant 0\) et \(\e^{-x}\leqslant 1\), donc
+\(0\leqslant x^n\e^{-x}\leqslant x^n\). Par positivité et comparaison,
+\(\displaystyle 0\leqslant I_n\leqslant\int_0^1 x^n\dd x=\crochet{\frac{x^{n+1}}{n+1}}{0}{1}=\frac{1}{n+1}\).
+Comme \(\displaystyle\lim_{n\to+\infty}\frac{1}{n+1}=0\), le théorème des gendarmes donne
+\(\displaystyle\lim_{n\to+\infty}I_n=0\).
+</div></div></template><template data-extrait="relecture-5"><div id="relecture-5"><h2><span>5</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(f\) continue et positive, \(a\leqslant b\) : \(\int_a^b f(x)\dd x\) est l&#x27;aire sous \(\Cf\), en u.a.
+  </li><li> \(f\) croissante : \(G_n\leqslant\Aire\leqslant D_n\), et \(G_n\), \(D_n\) tendent vers \(\Aire\).
+  </li><li> \(\int_a^b f(x)\dd x=F(b)-F(a)\), \(F\) primitive de \(f\).
+  </li><li> \(x\longmapsto\int_a^x f(t)\dd t\) : primitive de \(f\) nulle en \(a\).
+  </li><li> Linéarité, Chasles ; positivité et comparaison si \(a\leqslant b\).
+  </li><li> \(\int_a^b uv&#x27;=\big[uv\big]_a^b-\int_a^b u&#x27;v\).
+  </li><li> \(\mu=\frac{1}{b-a}\int_a^b f(x)\dd x\).
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Confondre intégrale et aire</strong> quand \(f\) change de signe.
+  </li><li> <strong>Comparer avec des bornes inversées</strong> (\(a&gt;b\)).
+  </li><li> <strong>Utiliser les réciproques</strong> de la positivité et de la comparaison.
+  </li><li> <strong>Se tromper de signe</strong> dans \(F(b)-F(a)\) : mettre des parenthèses.
+  </li><li> <strong>Mal choisir \(u\) et \(v&#x27;\)</strong> dans une intégration par parties.
+</li></ul></div></div></div></template><script defer src="../../commun/cours-de-revision.js"></script></body></html>

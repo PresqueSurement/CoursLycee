@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonctions – Continuité et convexité · Exercices</title>
+<title>Fonctions – Continuité et convexité</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,980 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "Cc": "\\mathscr{C}", "Cf": "\\mathscr{C}_f", "limx": ["\\lim\\limits_{x\\to#1}", 1], "limn": "\\lim\\limits_{n\\to+\\infty}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 7 · Exercices</p>
 <h1>Fonctions – Continuité et convexité</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_continuite_convexite.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1240" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1270" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-4"><h3>Exercice 4 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Sur chaque morceau, la fonction est une expression polynomiale.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère la valeur de raccord entre les deux morceaux.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Égalise les valeurs obtenues au raccord pour déterminer le paramètre.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1273" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-8"><h3>Exercice 8 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère l’intervalle sur lequel est donnée la fonction.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Si la suite converge, utilise la continuité pour transformer la récurrence en équation.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche les points fixes et conserve ceux de l’intervalle.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1271" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-13"><h3>Exercice 13 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule les deux valeurs demandées aux bornes.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Justifie la continuité de la fonction sur l’intervalle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie que zéro est entre les valeurs obtenues avant d’invoquer le théorème.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-15"><h3>Exercice 15 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule la dérivée sur l’intervalle indiqué.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise son signe pour obtenir une stricte monotonie.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Combine celle-ci avec la continuité et les valeurs aux bornes.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1268" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="1275" alt="Au fil du cours · page 6 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-27"><h3>Exercice 27 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère quel tableau donne les variations de la dérivée.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Associe la croissance de la dérivée à la convexité.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche les changements de sens de variation de la dérivée.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-30"><h3>Exercice 30 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule les dérivées première et seconde.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Cherche les zéros de la dérivée seconde et étudie son signe.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Ne retiens que les abscisses où la convexité change.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="222" alt="Au fil du cours · page 7 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="956" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1274" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1277" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1271" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="1269" alt="Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="775" alt="Autonomie · page 12 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="419" alt="Pour aller plus loin · page 12 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-13"><figure class="document-source "><img src="extraits-pdf/exercices-015.png" width="882" height="1264" alt="Pour aller plus loin · page 13 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-016.png" width="882" height="819" alt="Pour aller plus loin · page 14 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-017.png" width="882" height="362" alt="Réponses de l’Autonomie · page 14 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-15"><figure class="document-source "><img src="extraits-pdf/exercices-018.png" width="882" height="1273" alt="Réponses de l’Autonomie · page 15 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-16"><figure class="document-source "><img src="extraits-pdf/exercices-019.png" width="882" height="300" alt="Réponses de l’Autonomie · page 16 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> La mue du criquet</h3>
+La croissance peut être continue, c&#x27;est-à-dire lorsqu&#x27;elle s&#x27;opère sans interruption :
+c&#x27;est le cas des mammifères. Elle est discontinue lorsqu&#x27;elle se réalise de façon brutale
+à un moment donné : c&#x27;est le cas de certains insectes comme le criquet.<br><br>Sa taille est déterminée par celle de sa cuticule (couche superficielle rigide protégeant
+ses organes) qui est fixe. Pour qu&#x27;il grandisse, il faut qu&#x27;il s&#x27;en débarrasse.
+On dit qu&#x27;il mue. Ainsi sa taille s&#x27;accroît brusquement par paliers.<br><br>Le tableau ci-dessous donne la taille du criquet en fonction de son âge.
+On note \(f\) la fonction qui à l&#x27;âge \(x\) du criquet, exprimé en jours, associe sa taille,
+exprimée en millimètres.
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td> <strong>Âge du criquet en jours</strong> </td><td> <strong>Taille en mm</strong></td></tr><tr><td>De 0 à 6 exclu </td><td> 9</td></tr><tr><td>De 6 à 8 exclu </td><td> 12</td></tr><tr><td>De 8 à 10 exclu </td><td> 16</td></tr><tr><td>De 10 à 13 exclu </td><td> 21</td></tr><tr><td>De 13 à 16 exclu </td><td> 27</td></tr><tr><td>À partir de 16 </td><td> 40</td></tr></tbody></table></div>
+</div>
+
+  <ol><li> Donner une représentation graphique de la fonction \(f\) en reproduisant et
+  complétant le graphique 1.
+  </li><li> Le graphique 2 donne la masse du criquet en fonction de l&#x27;âge en jours.
+  Comparer ces deux graphiques.
+</li></ol>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Continuité et applications déf. 1 à th. 5</div><div class="renvoi-liens"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction définie sur l&#x27;intervalle \(\Intff{0}{4}\) dont on donne la représentation
+graphique dans un repère.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> La fonction \(f\) est-elle continue en 3 ?
+  </li><li> La fonction \(f\) est-elle continue en 2 ?
+</li></ol>
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span></h3>
+Soit \(f\), \(g\), \(h\) et \(j\) des fonctions dont on donne ci-dessous la représentation graphique
+dans un repère.
+<div class="centre">
+
+
+<figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/exercices-007.svg" alt="Figure du document source" loading="lazy"></figure>
+
+</div>
+
+  <ol><li> Quelles sont les fonctions continues sur leur intervalle de définition ?
+  </li><li> Pour celles qui ne sont pas continues, préciser en quels points.
+</li></ol>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+Soit \(f\) une fonction définie sur \(\Intff{-2}{5}\) dont on donne la courbe représentative ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-008.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> La fonction est-elle continue en tout point de \(\Intff{-2}{5}\) ?
+  </li><li> La fonction est-elle continue en 1 ?
+</li></ol>
+</article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+Soit \(b\) un réel, et soit \(f\) la fonction définie sur \(\Intff{-3}{4}\) par :
+<div class="formule">\[f(x)=\begin{cases} x^2+bx+2 &amp; \text{si } -3\leqslant x\leqslant1\\ 3x+1 &amp; \text{si } 1&lt;x\leqslant4.\end{cases}\]</div>
+On a tracé la courbe de \(f\) ci-dessous, pour une certaine valeur de \(b\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-009.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Déterminer à l&#x27;aide du graphique la valeur de \(b\).
+  </li><li> Sur ce graphique, \(f\) est-elle continue en tout point de \(\Intff{-3}{4}\) ?
+  Sinon, déterminer la valeur de \(b\) pour laquelle \(f\) est continue sur \(\Intff{-3}{4}\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Sur chaque morceau, la fonction est une expression polynomiale.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Repère la valeur de raccord entre les deux morceaux.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Égalise les valeurs obtenues au raccord pour déterminer le paramètre.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span> Vrai ou faux</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2+1\) et \((u_n)\) la suite définie par \(u_0=3\)
+et \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\).
+Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol type="a"><li> \(u_1=10\)
+  </li><li> \(u_2=5\)
+</li></ol>
+</article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+Soit une fonction \(f\) définie sur \(\Intfo{-2}{+\infty}\) et \((u_n)\) la suite définie par
+\(u_0=-1{,}5\) et \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\).
+On a représenté ci-dessous la courbe représentative \(\Cf\) de la fonction \(f\)
+et la droite \(d\) d&#x27;équation \(y=x\).
+Le point \(\mathrm{A}_0\) est le point de \(\Cf\) d&#x27;abscisse \(u_0\).
+On a construit les points \(\mathrm{B}_1\), \(\mathrm{A}_1\), \(\mathrm{B}_2\) et \(\mathrm{A}_2\)
+comme indiqué sur le graphique.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-010.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> À quel terme de la suite \((u_n)\) l&#x27;ordonnée de \(\mathrm{A}_0\) est-elle égale ?
+  </li><li> Exprimer les coordonnées des points \(\mathrm{B}_1\), \(\mathrm{A}_1\), \(\mathrm{B}_2\)
+  et \(\mathrm{A}_2\) à l&#x27;aide des premiers termes de la suite \((u_n)\).
+</li></ol>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+Soit \(f\) la fonction définie sur \(\Intfo{0}{+\infty}\) par :
+<div class="formule">\[f(x)=-\frac{1}{20}x(x-40)\]</div>
+et \((u_n)\) la suite définie par \(u_0=2\) et la relation \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\).
+On a représenté ci-dessous la courbe \(\Cf\) de la fonction \(f\) et la droite \(d\) d&#x27;équation \(y=x\).
+On a ensuite placé le point \(\mathrm{A}_0\) de \(\Cf\) d&#x27;abscisse \(u_0\), puis construit les points
+\(\mathrm{B}_1\) de \(d\) et \(\mathrm{A}_1\) de \(\Cf\) d&#x27;abscisse \(u_1\).
+
+  <ol><li> Reproduire le graphique et poursuivre la construction pour obtenir les termes \(u_2\), \(u_3\)
+  et \(u_4\) sur l&#x27;axe des abscisses.
+  </li><li> Conjecturer le sens de variation de la suite \((u_n)\).
+</li></ol>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-011.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+Soit \(I\) l&#x27;intervalle \(\Intff{0}{1}\) et \(f\) la fonction définie sur \(I\) par :
+<div class="formule">\[f(x)=\frac{3x+2}{x+4}.\]</div>
+
+  <ol><li> Étudier les variations de \(f\) puis en déduire que, pour tout réel \(x\) de \(I\),
+  \(f(x)\) appartient à \(I\).
+  </li><li> On considère la suite \((u_n)\) définie par \(u_0=0\) et \(u_{n+1}=f(u_n)\) pour tout entier
+  naturel \(n\). Montrer que, pour tout entier naturel \(n\), \(u_n\) appartient à \(I\).
+  </li><li>
+    <ol><li> Représenter graphiquement la fonction \(f\) dans un repère orthonormé d&#x27;unité graphique
+    10 cm ainsi que la droite \(d\) d&#x27;équation \(y=x\).
+    </li><li> Sur le graphique précédent, placer \(u_0\) sur l&#x27;axe des abscisses et construire
+    \(u_1\), \(u_2\) et \(u_3\).
+    </li><li> Que suggère le graphique concernant le sens de variation de \((u_n)\) et sa convergence ?
+  </li></ol>
+  </li><li>
+    <ol><li> À l&#x27;aide des variations de la fonction \(f\) sur \(\Intff{0}{1}\), déterminer le sens de
+    variation de la suite \((u_n)\).
+    </li><li> Justifier que la suite \((u_n)\) est convergente et déterminer sa limite.
+  </li></ol>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère l’intervalle sur lequel est donnée la fonction.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Si la suite converge, utilise la continuité pour transformer la récurrence en équation.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche les points fixes et conserve ceux de l’intervalle.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-1" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> Vrai ou faux</h3>
+Soit \((u_n)\) la suite définie par \(u_0=1\) et, pour tout entier naturel \(n\), \(u_{n+1}=f(u_n)\)
+où \(f\) est la fonction définie sur \(\Intfo{0}{+\infty}\) par \(f(x)=\sqrt{2+x}\).
+Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol><li> \(u_2=2\).
+  </li><li> La suite \((u_n)\) est croissante et majorée.
+  </li><li> La limite de \((u_n)\) est \(-1\).
+</li></ol>
+</article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span></h3>
+Soit \((u_n)\) la suite définie par \(u_0=2\) et \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\),
+où \(f\) est la fonction définie sur \(\Intfo{1}{+\infty}\) par \(f(x)=\sqrt{1+x}\).
+On admet que \((u_n)\) est bien définie.
+
+  <ol><li> Étudier les variations de \(f\) sur \(\Intfo{1}{+\infty}\).
+  </li><li> Montrer que la suite \((u_n)\) est décroissante et minorée par 1.
+  </li><li> En déduire que \((u_n)\) converge.
+  </li><li> Déterminer la limite de \((u_n)\).
+</li></ol>
+</article><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span> QCM</h3>
+Soit \(f\) la fonction définie sur \(\Intfo{-4}{+\infty}\) dont on donne la courbe représentative
+ci-dessous. On considère la suite \((u_n)\) définie par \(u_0=-2\) et \(u_{n+1}=f(u_n)\)
+pour tout entier naturel \(n\). Choisir la ou les bonnes réponses.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-012.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> La suite \((u_n)\) est :
+
+    <ol type="a"><li> croissante.
+    </li><li> décroissante.
+    </li><li> non monotone.
+  </li></ol>
+  </li><li> La suite \((u_n)\) :
+
+    <ol type="a"><li> converge vers 5.
+    </li><li> diverge vers \(+\infty\).
+    </li><li> converge vers un réel \(L\) de l&#x27;intervalle \(\Intff{2}{3}\).
+  </li></ol>
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Équation \(f(x)=k\) avec \(f\) continue th. 6 à prop. 8</div><div class="renvoi-liens"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction définie et continue sur \(\R\). On sait que \(f(-7)=-3\) et \(f(2)=1\).
+Justifier à l&#x27;aide du théorème des valeurs intermédiaires que l&#x27;équation \(f(x)=0\) admet
+au moins une solution dans \(\R\).
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Soit \(f\) la fonction définie sur \(\Intff{-3}{3}\) par :
+<div class="formule">\[f(x)=x^3-5x+1.\]</div>
+
+  <ol><li> Calculer \(f(-3)\) et \(f(3)\).
+  </li><li> Démontrer que l&#x27;équation \(f(x)=0\) possède au moins une solution dans l&#x27;intervalle
+  \(\Intff{-3}{3}\).
+  </li><li> Pourquoi l&#x27;équation \(f(x)=6\) admet-elle au moins une solution sur l&#x27;intervalle
+  \(\Intff{-3}{3}\) ?
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule les deux valeurs demandées aux bornes.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Justifie la continuité de la fonction sur l’intervalle.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Vérifie que zéro est entre les valeurs obtenues avant d’invoquer le théorème.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+On donne le tableau de variation d&#x27;une fonction polynôme \(f\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-013.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Pourquoi peut-on affirmer que \(f\) est continue sur \(\Intff{5}{8}\) ?
+  </li><li>
+    <ol><li> Donner les valeurs \(f(5)\) et \(f(8)\).
+    </li><li> Justifier à l&#x27;aide du corollaire du théorème des valeurs intermédiaires que l&#x27;équation
+    \(f(x)=0\) a une unique solution dans \(\Intff{5}{8}\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Soit \(f\) la fonction définie sur \(\Intff{0}{4}\) par \(f(x)=x^3+x-9\).
+
+  <ol><li>
+    <ol><li> Calculer \(f&#x27;(x)\).
+    </li><li> Justifier que \(f\) est continue et strictement croissante sur \(\Intff{0}{4}\).
+    </li><li> Calculer \(f(0)\) et \(f(4)\).
+  </li></ol>
+  </li><li> Démontrer que l&#x27;équation \(f(x)=0\) a une unique solution \(\alpha\) dans l&#x27;intervalle
+  \(\Intff{0}{4}\).
+  </li><li>
+    <ol><li> Calculer \(f(1)\) et \(f(2)\).
+    </li><li> En déduire un encadrement de \(\alpha\) par deux entiers.
+  </li></ol>
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule la dérivée sur l’intervalle indiqué.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Utilise son signe pour obtenir une stricte monotonie.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Combine celle-ci avec la continuité et les valeurs aux bornes.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+Soit \(f\) la fonction définie sur l&#x27;intervalle \(\Intff{1}{5}\) par :
+<div class="formule">\[f(x)=0{,}1x^9-\np{1000}.\]</div><ol><li> Justifier que \(f\) est continue et strictement croissante sur \(\Intff{1}{5}\).
+  </li><li> Démontrer que l&#x27;équation \(f(x)=0\) a une et une seule solution dans \(\Intff{2}{3}\).
+  On appelle \(\alpha\) cette solution.
+  </li><li> Avec la calculatrice, on obtient le tableau de valeurs ci-contre.
+  Donner un encadrement d&#x27;amplitude 0,1 de \(\alpha\).
+</li></ol>
+
+
+
+
+<div class="tableau"><table><tbody><tr><td>\(x\) </td><td> \(f(x)\)</td></tr><tr><td>2 </td><td> \(-948{,}8\)</td></tr><tr><td>2,1 </td><td> \(-920{,}6\)</td></tr><tr><td>2,2 </td><td> \(-879{,}3\)</td></tr><tr><td>2,3 </td><td> \(-819{,}9\)</td></tr><tr><td>2,4 </td><td> \(-735{,}8\)</td></tr><tr><td>2,5 </td><td> \(-618{,}5\)</td></tr><tr><td>2,6 </td><td> \(-457\)</td></tr><tr><td>2,7 </td><td> \(-237{,}4\)</td></tr><tr><td>2,8 </td><td> \(57{,}846\)</td></tr><tr><td>2,9 </td><td> \(450{,}71\)</td></tr><tr><td>3 </td><td> \(968{,}3\)</td></tr></tbody></table></div>
+
+</article><article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+
+
+Soit \(f\) la fonction définie sur l&#x27;intervalle \(\Intff{0}{8}\) par \(f(x)=x^3+x-4\).
+On appelle \(\alpha\) l&#x27;unique solution de l&#x27;équation \(f(x)=50\) sur \(\Intff{3}{4}\).
+Avec la calculatrice, on obtient le tableau de valeurs ci-contre.
+Donner un encadrement d&#x27;amplitude 0,01 de \(\alpha\).
+
+
+
+
+<div class="tableau"><table><tbody><tr><td>\(x\) </td><td> \(f(x)\)</td></tr><tr><td>3,63 </td><td> \(47{,}462\)</td></tr><tr><td>3,64 </td><td> \(47{,}869\)</td></tr><tr><td>3,65 </td><td> \(48{,}277\)</td></tr><tr><td>3,66 </td><td> \(48{,}688\)</td></tr><tr><td>3,67 </td><td> \(49{,}101\)</td></tr><tr><td>3,68 </td><td> \(49{,}516\)</td></tr><tr><td>3,69 </td><td> \(49{,}933\)</td></tr><tr><td>3,7 </td><td> \(50{,}353\)</td></tr><tr><td>3,71 </td><td> \(50{,}775\)</td></tr><tr><td>3,72 </td><td> \(51{,}199\)</td></tr><tr><td>3,73 </td><td> \(51{,}625\)</td></tr></tbody></table></div>
+
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+Soit \(f\) la fonction définie sur \(\Intfo{-2}{+\infty}\) par \(f(x)=x^3-6x+1\).
+
+  <ol><li> Justifier que l&#x27;équation \(f(x)=0\) admet au moins une solution dans l&#x27;intervalle
+  \(\Intff{-2}{2}\).
+  </li><li>
+    <ol><li> Montrer que \(f\) est strictement croissante sur \(\Intfo{2}{+\infty}\).
+    </li><li> Montrer que l&#x27;équation \(f(x)=0\) a une unique solution dans l&#x27;intervalle
+    \(\Intfo{2}{+\infty}\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span> Histoire</h3>
+Soit \(f\) la fonction définie sur \(\R\) par :
+<div class="formule">\[f(x)=x^3+2x^2+10x.\]</div>
+
+  <ol><li> Étudier les variations de \(f\) sur \(\R\).
+  </li><li> En déduire que l&#x27;équation \(x^3+2x^2+10x=20\) possède une unique solution \(\alpha\) dans \(\R\).
+  </li><li> Donner une valeur approchée de \(\alpha\) à 0,01 près.
+</li></ol>
+<em>Leonardo Fibonacci montre que la solution réelle de l&#x27;équation \(x^3+2x^2+10x=20\) n&#x27;est ni
+entière ni rationnelle et fournit même une approximation avec dix décimales exactes de cette solution.</em>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Convexité d&#x27;une fonction déf. 9 à prop. 13</div><div class="renvoi-liens"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span> À l&#x27;oral</h3>
+Soit \(f\) une fonction définie sur \(\Intff{-2}{4}\) dont on donne ci-dessous la représentation
+graphique dans un repère.
+Expliquer pourquoi la fonction \(f\) est convexe sur \(\Intff{-2}{4}\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-014.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span></h3>
+Expliquer pourquoi chacune des deux fonctions représentées ci-dessous dans un repère est concave.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-015.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/exercices-016.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span> Vrai ou faux</h3>
+Soit \(f\) une fonction définie et deux fois dérivable sur \(\R\).
+Indiquer si les affirmations sont vraies ou fausses, puis justifier.
+
+  <ol><li> Si la fonction \(f&#x27;\) est croissante sur \(\Intff{4}{7}\) alors \(f\) est concave sur cet intervalle.
+  </li><li> Si \(f&#x27;&#x27;(x)&gt;0\) pour tout réel \(x\) de \(\Intff{-1}{2}\), alors \(f\) est convexe sur cet intervalle.
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span> Logique</h3>
+Soit la proposition : « Toute fonction polynôme du second degré est convexe sur \(\R\).  »
+
+  <ol><li> Cette proposition est-elle vraie ou fausse ?
+  </li><li> Écrire la négation de cette proposition. Est-elle vraie ?
+</li></ol>
+</article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+Soit \(f\) une fonction définie sur \(\Intff{-3}{1}\).
+On donne la représentation graphique \(\Cf\) de \(f\) dans un repère ainsi que la tangente à \(\Cf\)
+en son point A d&#x27;abscisse \(-1\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-017.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Expliquer pourquoi A est un point d&#x27;inflexion de \(\Cf\).
+  </li><li> Expliquer pourquoi \(f\) est concave sur \(\Intff{-3}{-1}\) et convexe sur \(\Intff{-1}{1}\).
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span> QCM</h3>
+Soit \(f\) une fonction définie et deux fois dérivable sur \(\Intff{-7}{10}\).
+On donne ci-dessous le tableau de signes de sa fonction dérivée seconde.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-018.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+On note \(\Cf\) la courbe représentative de \(f\) dans un repère.
+Choisir la ou les bonnes réponses.
+
+  <ol><li> \(f\) est convexe sur \(\Intff{-1}{2}\).
+  </li><li> \(f\) est concave sur \(\Intff{-5}{0}\).
+  </li><li> Le point A d&#x27;abscisse \(-1\) de \(\Cf\) est un point d&#x27;inflexion de cette courbe.
+  </li><li> Le point B d&#x27;abscisse 2 de \(\Cf\) est un point d&#x27;inflexion de cette courbe.
+</li></ol>
+</article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+On donne ci-dessous la courbe représentative \(\Cf\) d&#x27;une fonction \(f\) définie sur \(\R\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-019.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Déterminer la convexité de \(f\) par lecture graphique.
+  </li><li> Préciser les éventuels points d&#x27;inflexion de \(\Cf\).
+</li></ol>
+</article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+On donne le tableau de variation d&#x27;une fonction \(f\) et celui de sa fonction dérivée \(f&#x27;\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-020.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/exercices-021.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+À l&#x27;aide de ces informations, tracer dans un repère une courbe pouvant représenter la fonction \(f\).
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère quel tableau donne les variations de la dérivée.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Associe la croissance de la dérivée à la convexité.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Cherche les changements de sens de variation de la dérivée.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span></h3>
+On donne le tableau de variation d&#x27;une fonction \(f\) et celui de sa fonction dérivée seconde \(f&#x27;&#x27;\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-022.svg" alt="Figure du document source" loading="lazy"></figure><figure class="document-source illustration"><img src="figures-web/exercices-023.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+À l&#x27;aide de ces informations, tracer dans un repère une courbe pouvant représenter la fonction \(f\).
+</article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+La directrice d&#x27;un parc de loisirs a créé un logo pour son site web symbolisant une rampe de
+lancement. Pour cela, elle a construit dans un repère la courbe \(\Cf\) de la fonction \(f\) définie
+sur \(\Intff{0}{5}\) par :
+<div class="formule">\[f(x)=0{,}125x^3-0{,}75x^2+4.\]</div>
+
+  <ol><li>
+    <ol><li> Déterminer \(f&#x27;(x)\).
+    </li><li> Montrer que cette courbe \(\Cf\) admet en deux points une tangente horizontale.
+    </li><li> Déterminer le signe de \(f&#x27;(x)\) puis en déduire les variations de \(f\) sur \(\Intff{0}{5}\).
+  </li></ol>
+  </li><li>
+    <ol><li> Montrer que \(\Cf\) admet un point d&#x27;inflexion I dont on précisera les coordonnées.
+    </li><li> Déterminer une équation de la tangente \(T\) en ce point I.
+    </li><li> Que peut-on dire de la position relative de \(T\) et de \(\Cf\) ?
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+Déterminer les éventuels points d&#x27;inflexion de la courbe représentative de la fonction \(f\)
+définie sur \(\R\) par :
+<div class="formule">\[f(x)=x^3-21x^2+19.\]</div>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Calcule les dérivées première et seconde.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Cherche les zéros de la dérivée seconde et étudie son signe.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Ne retiens que les abscisses où la convexité change.</p></div></details></div></details></div></details></div><p><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^6+3x^2+6\).
+
+  <ol><li> Montrer que \(f\) est convexe sur \(\R\).
+  </li><li> Déterminer une équation de la tangente \(T\) à \(\Cf\) en son point d&#x27;abscisse 1.
+  </li><li> En déduire que pour tout réel \(x\) : \(x^6+3x^2+6\geqslant12x-2\).
+</li></ol>
+</article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Synthèse</h3>
+On injecte à un patient un médicament puis on mesure régulièrement, pendant 15 heures,
+la concentration, en grammes par litre, de ce médicament dans le sang.
+On admet que la concentration est modélisée par la fonction \(f\) définie sur \(\Intff{0}{15}\) par
+<div class="formule">\[f(x)=(x+2)\e^{-0{,}5x},\]</div>
+où \(x\) représente le nombre d&#x27;heures écoulées depuis l&#x27;instant initial et \(f(x)\) la concentration,
+en grammes par litre, du médicament dans le sang.<br><br><strong>Partie A : théorique</strong>
+
+  <ol><li> On note \(f&#x27;\) la dérivée de la fonction \(f\). Calculer \(f&#x27;(x)\) et en déduire le tableau
+  de variation de la fonction \(f\) sur \(\Intff{0}{15}\).
+  </li><li> Justifier que l&#x27;équation \(f(x)=0{,}1\) admet une unique solution \(\alpha\) sur l&#x27;intervalle
+  \(\Intff{0}{15}\).
+  </li><li> Déterminer un encadrement de \(\alpha\) d&#x27;amplitude un dixième.
+  </li><li> Montrer que pour tout réel \(x\) de \(\Intff{0}{15}\) : \(f&#x27;&#x27;(x)=(0{,}25x-0{,}5)\e^{-0{,}5x}\).
+  </li><li> Étudier la convexité de la fonction \(f\) sur l&#x27;intervalle \(\Intff{0}{15}\) et préciser
+  l&#x27;abscisse d&#x27;un éventuel point d&#x27;inflexion.
+</li></ol><strong>Partie B : interprétation des résultats</strong><br><br>À l&#x27;aide des résultats de la partie A, répondre aux questions ci-dessous.
+
+  <ol><li> On estime que le médicament n&#x27;est plus actif lorsque la concentration est strictement
+  inférieure à 0,1 gramme par litre. Pendant combien de temps le médicament est-il actif ?
+  </li><li> Au bout de combien d&#x27;heures la baisse de concentration ralentit-elle ?
+</li></ol>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Continuité et applications déf. 1 à th. 5</div><div class="renvoi-liens"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Fonction définie par morceaux</h3><span id="au:1"></span>
+Soit \(f\) la fonction définie sur \(\R\) par :
+<div class="formule">\[f(x)=\begin{cases} 6x+8 &amp; \text{si } x\leqslant-1\\ -3x+7 &amp; \text{si } -1&lt;x&lt;2\\ x-1 &amp; \text{si } x\geqslant2.\end{cases}\]</div>
+La fonction \(f\) est-elle continue en \(-1\) ? en \(2\) ?
+<p class="navigation-correction"><a href="#correction-33">Voir la correction</a></p></article><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Un saut</h3><span id="au:2"></span>
+Soit \(f\) la fonction définie sur \(\R\) par :
+<div class="formule">\[f(x)=\begin{cases} \frac12x-3 &amp; \text{si } x\leqslant-2\\ x+1 &amp; \text{si } x&gt;-2.\end{cases}\]</div>
+
+  <ol><li> Montrer que la fonction \(f\) n&#x27;est pas continue en \(-2\).
+  </li><li> Tracer la courbe représentative de la fonction \(f\) dans un repère orthonormé.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-34">Voir la correction</a></p></article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Avec deux paramètres</h3><span id="au:3"></span>
+Soit \(a\) et \(b\) deux réels. On considère la fonction \(f\) définie sur \(\R\) par :
+<div class="formule">\[f(x)=\begin{cases} ax^2+bx+1 &amp; \text{si } x&lt;1\\ x^2+ax+b &amp; \text{si } x\geqslant1.\end{cases}\]</div>
+Montrer que la fonction \(f\) est continue sur \(\R\).
+<p class="navigation-correction"><a href="#correction-35">Voir la correction</a></p></article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Un raccord en 0</h3><span id="au:4"></span>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(0)=0\) et, pour tout réel \(x\) non nul,
+\(f(x)=\e^{-\frac1{x^2}}\).
+Montrer que \(f\) est continue sur \(\R\).
+<p class="navigation-correction"><a href="#correction-36">Voir la correction</a></p></article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Image d&#x27;une suite</h3><span id="au:5"></span>
+Déterminer les limites suivantes, en énonçant bien les propriétés utilisées :
+<div class="formule">\[\limn\sqrt{\frac{4n^2+1}{n^2+3n+2}}\qquad\text{et}\qquad\limn\e^{\frac1n}.\]</div>
+<p class="navigation-correction"><a href="#correction-37">Voir la correction</a></p></article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Suite récurrente</h3><span id="au:6"></span>
+On considère la suite \((u_n)\) définie par \(u_0=1\) et, pour tout entier naturel \(n\),
+<div class="formule">\[u_{n+1}=-\frac{3}{u_n+1}+3.\]</div>
+
+  <ol><li> Montrer par récurrence que, pour tout entier naturel \(n\), \(1\leqslant u_n\leqslant u_{n+1}\leqslant2\).
+  </li><li> En déduire que la suite \((u_n)\) converge et déterminer sa limite.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-38">Voir la correction</a></p></article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Une racine</h3><span id="au:7"></span>
+On considère la suite \((u_n)\) définie par \(u_0=0\) et, pour tout entier naturel \(n\), \(u_{n+1}=\sqrt{6+u_n}\).
+
+  <ol><li> Supposons que \((u_n)\) converge : quelle peut être sa limite ?
+  </li><li> Montrer que, pour tout entier naturel \(n\), \(0\leqslant u_n\leqslant u_{n+1}\leqslant3\).
+  </li><li> Que peut-on en déduire sur la convergence de la suite \((u_n)\) ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Une espèce menacée</h3><span id="au:8"></span>
+Un biologiste s&#x27;intéresse à l&#x27;évolution de la population d&#x27;une espèce animale sur une île du Pacifique.
+Au début de l&#x27;année 2020, cette population comptait 600 individus. On considère que l&#x27;espèce sera menacée
+d&#x27;extinction sur cette île si sa population devient inférieure ou égale à 20 individus.
+Le biologiste modélise le nombre d&#x27;individus par la suite \((u_n)\) définie par \(u_0=0{,}6\) et, pour tout
+entier naturel \(n\),
+<div class="formule">\[u_{n+1}=0{,}75u_n(1-0{,}15u_n),\]</div>
+où \(u_n\) désigne le nombre d&#x27;individus, en milliers, au début de l&#x27;année \(2020+n\).
+
+  <ol><li> Estimer, selon ce modèle, le nombre d&#x27;individus présents sur l&#x27;île au début de l&#x27;année 2021, puis au
+  début de l&#x27;année 2022.
+</li></ol>
+Soit \(f\) la fonction définie sur l&#x27;intervalle \(\Intff{0}{1}\) par \(f(x)=0{,}75x(1-0{,}15x)\).
+
+  <ol start="2"><li> Montrer que la fonction \(f\) est croissante sur \(\Intff{0}{1}\) et dresser son tableau de variation.
+  </li><li> Résoudre dans l&#x27;intervalle \(\Intff{0}{1}\) l&#x27;équation \(f(x)=x\).
+</li></ol>
+On remarquera pour la suite de l&#x27;exercice que, pour tout entier naturel \(n\), \(u_{n+1}=f(u_n)\).
+
+  <ol start="4"><li>
+    <ol><li> Montrer par récurrence que, pour tout entier naturel \(n\), \(0\leqslant u_{n+1}\leqslant u_n\leqslant1\).
+    </li><li> En déduire que la suite \((u_n)\) est convergente.
+    </li><li> Déterminer la limite \(\ell\) de la suite \((u_n)\).
+  </li></ol>
+  </li><li> Le biologiste a l&#x27;intuition que l&#x27;espèce sera tôt ou tard menacée d&#x27;extinction.
+
+    <ol><li> Justifier que, selon ce modèle, le biologiste a raison.
+    </li><li> Le biologiste a programmé en Python la fonction <code>menace()</code> ci-dessous.
+    Donner la valeur renvoyée lorsqu&#x27;on appelle <code>menace()</code>. Interpréter ce résultat
+    dans le contexte de l&#x27;exercice.
+  </li></ol>
+</li></ol>
+
+<pre><code>def menace():
+    U = 0.6
+    N = 0
+    while U &gt; 0.02:
+        U = 0.75 * U * (1 - 0.15 * U)
+        N = N + 1
+    return N</code></pre>
+
+<em>D&#x27;après bac, Amérique du Nord, 2021.</em>
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Équation \(f(x)=k\) avec \(f\) continue th. 6 à prop. 8</div><div class="renvoi-liens"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Au moins une solution</h3><span id="au:9"></span>
+Pour tout réel \(x&gt;0\), on pose \(f(x)=\e^x-\dfrac1x\).
+
+  <ol><li> Donner une valeur approchée à \(10^{-1}\) près de \(f(1)\) et de \(f(2)\).
+  </li><li> En déduire que l&#x27;équation \(f(x)=2\) possède au moins une solution sur l&#x27;intervalle \(\Intff{1}{2}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> QCM</h3><span id="au:10"></span>
+On considère une fonction \(h\) continue sur l&#x27;intervalle \(\Intff{-2}{4}\) telle que \(h(-1)=0\), \(h(1)=4\)
+et \(h(3)=-1\). Parmi les affirmations suivantes, quelle est l&#x27;unique affirmation correcte ?
+
+  <ol><li> La fonction \(h\) est croissante sur \(\Intff{-1}{1}\).
+  </li><li> La fonction \(h\) est positive sur l&#x27;intervalle \(\Intff{-1}{1}\).
+  </li><li> Il existe au moins un réel \(\alpha\) dans l&#x27;intervalle \(\Intff{1}{3}\) tel que \(h(\alpha)=1\).
+  </li><li> L&#x27;équation \(h(x)=1\) admet exactement deux solutions sur l&#x27;intervalle \(\Intff{-2}{4}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Exactement une solution</h3><span id="au:11"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\e^x+x\).
+
+  <ol><li> Justifier que \(f\) est continue et dérivable sur \(\R\) et déterminer \(f&#x27;(x)\) pour tout réel \(x\).
+  </li><li> Quel est le sens de variation de \(f\) sur l&#x27;intervalle \(\Intff{-1}{0}\) ?
+  </li><li> Que vaut \(f(0)\) ? Quel est le signe de \(f(-1)\) ?
+  </li><li> En déduire que l&#x27;équation \(\e^x+x=0\) admet exactement une solution sur \(\Intff{-1}{1}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Nombre de solutions</h3><span id="au:12"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=2x^3+9x^2-60x+3\).
+
+  <ol><li> Étudier les variations de la fonction \(f\).
+  </li><li> En déduire le nombre de solutions de l&#x27;équation \(f(x)=0\) sur \(\R\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Trois solutions</h3><span id="au:13"></span>
+Montrer que l&#x27;équation \(x^3-5x^2+3x+1=0\) admet exactement trois solutions réelles.
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Avec un paramètre</h3><span id="au:14"></span>
+On considère la fonction \(f\) définie sur \(\Intoo{0}{+\infty}\) par \(f(x)=\dfrac{\e^x}{x}\).
+
+  <ol><li> Justifier que \(f\) est dérivable sur \(\Intoo{0}{+\infty}\) et donner une expression de sa dérivée.
+  </li><li> Dresser le tableau de variation de \(f\) sur \(\Intoo{0}{+\infty}\). On précisera les limites en 0
+  et en \(+\infty\).
+  </li><li> Soit \(m\) un réel. Déterminer le nombre de solutions de l&#x27;équation \(f(x)=m\) en fonction de
+  la valeur de \(m\).
+</li></ol>
+<em>D&#x27;après bac, Métropole, 2021.</em>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Bactéries</h3><span id="au:15"></span>
+Un biologiste a modélisé l&#x27;évolution d&#x27;une population de bactéries (en milliers d&#x27;individus) par la fonction
+\(f\) définie sur \(\Intfo{0}{+\infty}\) par
+<div class="formule">\[f(t)=\e^3-\e^{-0{,}5t^2+t+2},\]</div>
+où \(t\) désigne le temps en heures depuis le début de l&#x27;expérience.
+À partir de cette modélisation, il propose les trois affirmations ci-dessous. Pour chacune d&#x27;elles, indiquer,
+en justifiant, si elle est vraie ou fausse.
+
+  <ul><li><strong>\(\triangleright\) </strong> <em>Affirmation 1</em> : « La population augmente en permanence.  »
+  </li><li><strong>\(\triangleright\) </strong> <em>Affirmation 2</em> : « À très long terme, la population dépassera
+  \(21000\) bactéries.  »
+  </li><li><strong>\(\triangleright\) </strong> <em>Affirmation 3</em> : « La population de bactéries aura un effectif de
+  \(10000\) à deux reprises au cours du temps.  »
+</li></ul>
+<em>D&#x27;après bac, Centres étrangers, 2023.</em>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Tangentes parallèles</h3><span id="au:16"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=x^5-3x^4+2x+1\). On note \(\Cf\) sa courbe
+représentative dans un repère orthonormé.
+
+  <ol><li> Déterminer l&#x27;équation réduite de la tangente \(T\) à \(\Cf\) au point d&#x27;abscisse 1.
+  </li><li> Montrer qu&#x27;il existe une unique autre tangente à \(\Cf\) qui soit parallèle à \(T\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Dichotomie</h3><span id="au:17"></span>
+Pour tout réel \(x\), on pose \(f(x)=x^5-2x-4\).
+
+  <ol><li> Calculer \(f(1)\) et \(f(2)\).
+  </li><li> En déduire que l&#x27;équation \(x^5-2x-4=0\) possède au moins une solution sur \(\Intff{1}{2}\).
+  </li><li> Effectuer les trois premières étapes de l&#x27;algorithme de dichotomie et donner un intervalle
+  de longueur \(\frac18\) qui contient une solution de l&#x27;équation \(x^5-2x-4=0\).
+  </li><li> Donner une valeur approchée au centième de cette solution.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Une fonction auxiliaire</h3><span id="au:18"></span>
+Soit \(f\) et \(g\) les fonctions définies sur \(\R\) par
+<div class="formule">\[f(x)=(1-x)\e^x+1\qquad\text{et}\qquad g(x)=\frac{x}{\e^x+1}.\]</div>
+
+  <ol><li> Dresser le tableau de variation de \(f\) en y incluant les limites.
+  </li><li> En déduire que l&#x27;équation \(f(x)=0\) admet une unique solution sur \(\R\), que l&#x27;on note \(\alpha\),
+  et en donner une valeur approchée à \(10^{-2}\) près.
+  </li><li> Montrer que, pour tout réel \(x\), \(g&#x27;(x)=\dfrac{f(x)}{(1+\e^x)^2}\).
+  </li><li> Dresser le tableau de variation de \(g\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p></article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Quel algorithme ?</h3><span id="au:19"></span>
+Soit deux réels \(a\) et \(b\) avec \(a&lt;b\). On considère une fonction \(f\) définie, continue et strictement
+croissante sur l&#x27;intervalle \(\Intff{a}{b}\), qui s&#x27;annule en un réel \(\alpha\).
+Parmi les fonctions Python suivantes, laquelle permet d&#x27;obtenir une valeur approchée de \(\alpha\) à
+\(10^{-3}\) près ?<br><br>
+
+ Algorithme A
+<pre><code>def racine(a, b):
+  while b-a &gt;= 0.001:
+    m = (a+b)/2
+    if f(m) &lt; 0:
+      b = m
+    else:
+      a = m
+  return m</code></pre>
+
+
+ Algorithme B
+<pre><code>def racine(a, b):
+  m = (a+b)/2
+  while b-a &gt;= 0.001:
+    if f(m) &lt; 0:
+      a = m
+    else:
+      b = m
+  return m</code></pre>
+ Algorithme C
+<pre><code>def racine(a, b):
+  m = (a+b)/2
+  while b-a &lt;= 0.001:
+    if f(m) &lt; 0:
+      a = m
+    else:
+      b = m
+  return m</code></pre>
+
+
+ Algorithme D
+<pre><code>def racine(a, b):
+  while b-a &gt;= 0.001:
+    m = (a+b)/2
+    if f(m) &lt; 0:
+      a = m
+    else:
+      b = m
+  return m</code></pre>
+
+<em>D&#x27;après bac, Centres étrangers, 2023.</em>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p></article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Un point fixe</h3><span id="au:20"></span>
+Soit \(f\) une fonction continue sur \(\Intff{0}{1}\) telle que, pour tout réel \(x\) de \(\Intff{0}{1}\),
+\(f(x)\in\Intff{0}{1}\). Montrer que l&#x27;équation \(f(x)=x\) admet au moins une solution sur \(\Intff{0}{1}\).
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Convexité d&#x27;une fonction déf. 9 à prop. 13</div><div class="renvoi-liens"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Tracer une courbe</h3><span id="au:21"></span>
+On considère une fonction \(f\) définie sur \(\Intfo{-5}{3}\) dont le tableau de variation est donné ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-024.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+On sait de plus que \(f\) est convexe sur \(\Intff{-5}{-2}\) puis concave sur \(\Intfo{-2}{3}\).
+Tracer une courbe compatible avec ces données.
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p></article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> La fonction carré</h3><span id="au:22"></span>
+L&#x27;objectif de cet exercice est de démontrer que la fonction \(x\mapsto x^2\) est convexe sur \(\R\).
+Le plan est muni d&#x27;un repère orthonormé. On note \(\Cc\) la courbe de la fonction \(x\mapsto x^2\).
+
+  <ol><li> <em>Un cas particulier.</em> On considère les points \(A(-2\pv4)\) et \(B(3\pv9)\).
+
+    <ol><li> Justifier que ces points appartiennent à la courbe \(\Cc\).
+    </li><li> Vérifier que l&#x27;équation réduite de la droite \((AB)\) est \(y=x+6\).
+    </li><li> Étudier le signe de \(x^2-(x+6)\) sur l&#x27;intervalle \(\Intff{-2}{3}\) et conclure.
+  </li></ol>
+  </li><li> <em>Le cas général.</em> Soit \(a\) et \(b\) deux réels avec \(a&lt;b\), et \(A(a\pv a^2)\), \(B(b\pv b^2)\)
+  deux points de la courbe \(\Cc\).
+
+    <ol><li> Montrer que l&#x27;équation réduite de la droite \((AB)\) est \(y=(a+b)x-ab\).
+    </li><li> Étudier le signe de \(x^2-\big((a+b)x-ab\big)\) sur \(\Intff{a}{b}\) et conclure.
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p></article><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> La fonction inverse</h3><span id="au:23"></span>
+En s&#x27;inspirant du cas général de l&#x27;exercice <a href="#au:22">54</a>, montrer que la fonction \(x\mapsto\dfrac1x\) est
+convexe sur \(\Intoo{0}{+\infty}\).
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p></article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Avec les tangentes</h3><span id="au:24"></span>
+On considère la fonction \(f\) définie et dérivable sur \(\Intoo{0}{+\infty}\) par \(f(x)=\dfrac1x\).
+Soit \(a&gt;0\).
+
+  <ol><li> Montrer que, pour tout réel \(x&gt;0\) :
+  <div class="formule">\[f(x)-\big(f&#x27;(a)(x-a)+f(a)\big)=\frac{(a-x)^2}{a^2x}.\]</div>
+  </li><li> La fonction \(f\) est-elle convexe ou concave sur \(\Intoo{0}{+\infty}\) ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p></article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> QCM</h3><span id="au:25"></span>
+On considère une fonction \(f\) définie et deux fois dérivable sur \(\Intff{-2}{2}\). Le tableau de variation de
+sa fonction dérivée \(f&#x27;\) sur l&#x27;intervalle \(\Intff{-2}{2}\) est donné ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-025.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Parmi les affirmations suivantes, laquelle est exacte ?
+
+  <ol><li> \(f\) est convexe sur \(\Intff{-2}{-1}\).
+  </li><li> \(f\) est concave sur \(\Intff{0}{1}\).
+  </li><li> \(f\) est convexe sur \(\Intff{-1}{2}\).
+  </li><li> \(f\) est concave sur \(\Intff{-2}{0}\).
+</li></ol>
+<em>D&#x27;après bac, Polynésie, 2022.</em>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p></article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> Courbe de la dérivée</h3><span id="au:26"></span>
+On donne ci-dessous la représentation graphique de la fonction dérivée \(f&#x27;\) d&#x27;une fonction \(f\) définie
+et deux fois dérivable sur \(\R\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-026.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Parmi les affirmations suivantes, laquelle est correcte ?
+
+  <ol><li> \(f\) est concave sur \(\Intoo{0}{+\infty}\).
+  </li><li> \(f\) est convexe sur \(\Intoo{0}{+\infty}\).
+  </li><li> \(f\) est convexe sur \(\Intff{0}{2}\).
+  </li><li> \(f\) est convexe sur \(\Intfo{2}{+\infty}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p></article><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Exponentielle</h3><span id="au:27"></span>
+Soit \(a\) et \(b\) deux réels. Montrer que la fonction \(x\mapsto\e^{ax+b}\) est convexe sur \(\R\).
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p></article><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Un point d&#x27;inflexion</h3><span id="au:28"></span>
+Pour tout réel \(x\), on pose \(f(x)=3x^3+3x^2-4x+1\).
+
+  <ol><li> Déterminer \(f&#x27;&#x27;(x)\) pour tout réel \(x\).
+  </li><li> En déduire les intervalles sur lesquels \(f\) est convexe.
+  </li><li> La courbe de \(f\) possède-t-elle un point d&#x27;inflexion ? Si oui, en quelle abscisse ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-60">Voir la correction</a></p></article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> Point d&#x27;inflexion ?</h3><span id="au:29"></span>
+Pour tout réel \(x\), on pose \(f(x)=x^4+2x^2-3x+1\).
+La courbe de \(f\) admet-elle un point d&#x27;inflexion ?
+<p class="navigation-correction"><a href="#correction-61">Voir la correction</a></p></article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Polynômes de degré 3</h3><span id="au:30"></span>
+Soit \(a\), \(b\), \(c\) et \(d\) des réels avec \(a\neq0\). Montrer que la courbe de la fonction
+\(f:x\mapsto ax^3+bx^2+cx+d\) admet un point d&#x27;inflexion.
+<p class="navigation-correction"><a href="#correction-62">Voir la correction</a></p></article><article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Sigmoïde</h3><span id="au:31"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\dfrac{1}{1+\e^{-x}}\).
+
+  <ol><li> Justifier que, pour tout réel \(x\), \(0&lt;f(x)&lt;1\).
+  </li><li> Déterminer \(\limx{+\infty}f(x)\) et \(\limx{-\infty}f(x)\).
+  </li><li> Montrer que \(f\) est strictement croissante sur \(\R\).
+  </li><li> Montrer que l&#x27;équation \(f(x)=\frac34\) admet une unique solution \(\alpha\) sur \(\R\) et en donner une
+  valeur approchée à \(10^{-2}\) près.
+  </li><li> Justifier que \(f\) est deux fois dérivable sur \(\R\) et montrer que, pour tout réel \(x\),
+  <div class="formule">\[f&#x27;&#x27;(x)=\frac{\e^{-x}\left(\e^{-x}-1\right)}{\left(1+\e^{-x}\right)^3}.\]</div>
+  </li><li> En déduire les intervalles sur lesquels \(f\) est convexe ou concave.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-63">Voir la correction</a></p></article><article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Vrai ou faux</h3><span id="au:32"></span>
+On considère la fonction \(h\) définie sur \(\R\) par \(h(x)=\e^x(1-x^2)\).
+Dans le plan muni d&#x27;un repère orthonormé, la courbe représentative de la fonction \(h\) n&#x27;admet pas de point
+d&#x27;inflexion.
+<em>D&#x27;après bac, Amérique du Nord, 2022.</em>
+<p class="navigation-correction"><a href="#correction-64">Voir la correction</a></p></article><article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Convexe et croissante</h3><span id="au:33"></span>
+Soit \(a\) un réel et \(f\) une fonction dérivable, convexe et strictement croissante sur l&#x27;intervalle
+\(\Intfo{a}{+\infty}\). Montrer que \(\limx{+\infty}f(x)=+\infty\).
+<p class="navigation-correction"><a href="#correction-65">Voir la correction</a></p></article><article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Racine carrée</h3><span id="au:34"></span>
+On considère la fonction \(f:x\mapsto\sqrt x\), définie sur \(\Intfo{0}{+\infty}\).
+
+  <ol><li> Pour tout réel \(x&gt;0\), déterminer une expression de \(f&#x27;(x)\) et de \(f&#x27;&#x27;(x)\).
+  </li><li> La fonction \(f\) est-elle convexe ou concave sur \(\Intoo{0}{+\infty}\) ?
+  </li><li> Déterminer une équation de la tangente à la courbe de \(f\) au point d&#x27;abscisse 1.
+  </li><li> En déduire que, pour tout réel \(x&gt;0\), \(\sqrt x\leqslant\dfrac x2+\dfrac12\).
+  Représenter graphiquement cette inégalité.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-66">Voir la correction</a></p></article><article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Une inégalité connue</h3><span id="au:35"></span>
+Soit \(n\) un entier naturel non nul. On considère la fonction \(f:x\mapsto(1+x)^n\).
+
+  <ol><li> La fonction \(f\) est-elle convexe ou concave sur \(\Intfo{0}{+\infty}\) ?
+  </li><li> En utilisant la tangente à la courbe de \(f\) au point d&#x27;abscisse 0, montrer que, pour tout réel
+  \(x\geqslant0\), \((1+x)^n\geqslant1+nx\).
+  </li><li> Quelle inégalité a-t-on démontrée à nouveau ?
+</li></ol>
+<p class="navigation-correction"><a href="#correction-67">Voir la correction</a></p></article><article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Synthèse</h3><span id="au:36"></span>
+On considère la fonction \(f\) définie sur \(\R\) par \(f(x)=\e^{-2x^2+4x-\frac32}\).
+On note \(\Cf\) sa courbe représentative dans un repère orthogonal.
+
+  <ol><li> Dresser le tableau de variation de \(f\) sur \(\R\), en y incluant les limites en \(-\infty\) et en \(+\infty\).
+  </li><li> Justifier que \(f&#x27;\) est dérivable sur \(\R\) et montrer que, pour tout réel \(x\),
+  <div class="formule">\[f&#x27;&#x27;(x)=\left(16x^2-32x+12\right)\e^{-2x^2+4x-\frac32}.\]</div>
+  </li><li> En déduire les intervalles sur lesquels la fonction \(f\) est convexe.
+  La courbe \(\Cf\) admet-elle des points d&#x27;inflexion ?
+  </li><li> Déterminer une équation de la tangente à \(\Cf\) en chacun de ses points d&#x27;inflexion.
+  </li><li> Montrer que, pour tout réel \(x\), \(f(2-x)=f(x)\). Comment interpréter cette propriété ?
+  </li><li> Représenter l&#x27;allure de la courbe \(\Cf\) dans un repère orthogonal.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-68">Voir la correction</a></p></article><article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Synthèse</h3><span id="au:37"></span>
+<strong>Partie A</strong><br><br>On donne ci-dessous, dans un repère orthonormé, la courbe représentative de la fonction dérivée \(f&#x27;\) d&#x27;une
+fonction \(f\) deux fois dérivable sur \(\R\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-027.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+À l&#x27;aide de cette courbe, donner, en justifiant :
+
+  <ol><li> le sens de variation de la fonction \(f\) sur \(\R\) ;
+  </li><li> la convexité de la fonction \(f\) sur \(\R\).
+</li></ol><strong>Partie B</strong><br><br>On admet que la fonction \(f\) de la partie A est définie sur \(\R\) par \(f(x)=(x+2)\e^{-x}\).
+On note \(\Cc\) sa courbe représentative dans un repère orthonormé.
+
+  <ol><li> Montrer que, pour tout réel \(x\), \(f(x)=\dfrac{x}{\e^x}+\dfrac{2}{\e^x}\).
+  En déduire la limite de \(f\) en \(+\infty\). Justifier que la courbe \(\Cc\) admet une asymptote que l&#x27;on
+  précisera. On admet que \(\limx{-\infty}f(x)=-\infty\).
+  </li><li>
+    <ol><li> Montrer que, pour tout réel \(x\), \(f&#x27;(x)=(-x-1)\e^{-x}\).
+    </li><li> Étudier les variations de \(f\) sur \(\R\) et dresser son tableau de variation.
+    </li><li> Montrer que l&#x27;équation \(f(x)=2\) admet une unique solution \(\alpha\) sur l&#x27;intervalle
+    \(\Intff{-2}{-1}\), dont on donnera une valeur approchée à \(10^{-1}\) près.
+  </li></ol>
+  </li><li> Déterminer, pour tout réel \(x\), l&#x27;expression de \(f&#x27;&#x27;(x)\) et étudier la convexité de la fonction \(f\).
+  Que représente pour la courbe \(\Cc\) son point A d&#x27;abscisse 0 ?
+</li></ol>
+<em>D&#x27;après bac, Métropole, 2021.</em>
+<p class="navigation-correction"><a href="#correction-69">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Convexité de \(x\mapsto x^{2n}\)  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soient un entier \(n\geqslant1\) et \(f\) la fonction définie sur \(\R\) par \(f(x)=x^{2n}\).
+
+  <ol><li> Justifier que \(f\) est convexe sur \(\R\).
+  </li><li> Déterminer une équation de la tangente \((T)\) à la courbe \(\Cf\) au point d&#x27;abscisse 1.
+  En déduire :
+  <div class="formule">\[\forall n\in\N^*,\ \forall x\in\R,\quad x^{2n}\geqslant2nx+1-2n.\]</div>
+  </li><li> Établir, pour tout entier \(n\geqslant1\) et quels que soient les réels \(a\) et \(b\), l&#x27;inégalité :
+  <div class="formule">\[(a+b)^{2n}\leqslant2^{2n-1}\left(a^{2n}+b^{2n}\right).\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Convexité et moyenne  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soit \(f\) une fonction convexe sur un intervalle \(I\).
+
+  <ol><li>
+    <ol><li> Soient \(u\) et \(v\) deux réels de \(I\) tels que \(u&lt;v\). Pour tout \(t\in\Intff{0}{1}\), on pose
+    \(x=u+t(v-u)\). Justifier que, lorsque \(t\) parcourt \(\Intff{0}{1}\), \(x\) parcourt tout l&#x27;intervalle
+    \(\Intff{u}{v}\).
+    </li><li> On note \(U\) et \(V\) les points de \(\Cf\) d&#x27;abscisses \(u\) et \(v\). À l&#x27;aide d&#x27;une équation de la
+    droite \((UV)\), montrer que le point de \([UV]\) d&#x27;abscisse \(x=u+t(v-u)\) a pour ordonnée
+    \((1-t)f(u)+tf(v)\). En déduire que, pour tout \(t\in\Intff{0}{1}\) :
+    <div class="formule">\[f\big(u+t(v-u)\big)\leqslant(1-t)f(u)+tf(v).\]</div>
+    </li><li> Montrer que, pour tous les réels \(a\), \(b\) et \(c\) appartenant à \(I\) :
+    <div class="formule">\[f\left(\frac{a+b+c}{3}\right)\leqslant\frac13\big(f(a)+f(b)+f(c)\big).\]</div>
+    <em>On pourra supposer \(b\leqslant c\), poser \(m=\dfrac{b+c}{2}\) et remarquer que
+    \(\dfrac{a+b+c}{3}=a+\dfrac23(m-a)\) si \(a&lt;m\), et \(\dfrac{a+b+c}{3}=m+\dfrac13(a-m)\) si \(m&lt;a\).</em>
+  </li></ol>  <strong>Une application.</strong> Pour tous les réels \(a\), \(b\) et \(c\) strictement positifs,
+  justifier l&#x27;inégalité :
+  <div class="formule">\[\frac{27}{(a+b+c)^2}\leqslant\frac1{a^2}+\frac1{b^2}+\frac1{c^2}.\]</div>
+  </li><li> Plus généralement, soit un entier \(n\geqslant2\). Quels que soient les réels
+  \(a_1\), \(a_2\), …, \(a_n\) appartenant à l&#x27;intervalle \(I\), prouver l&#x27;inégalité de convexité suivante :
+  <div class="formule">\[f\left(\frac1n\sum_{k=1}^{n}a_k\right)\leqslant\frac1n\sum_{k=1}^{n}f(a_k).\]</div>  <strong>Une application.</strong> Étant donnés \(n\) réels positifs \(a_1\), \(a_2\), …, \(a_n\),
+  avec \(n\geqslant2\), on pose :
+
+    <ul><li><strong>\(\triangleright\) </strong> \(\overline{a}=\dfrac1n\displaystyle\sum_{k=1}^{n}a_k\) (moyenne arithmétique) ;
+    </li><li><strong>\(\triangleright\) </strong> \(\overline{q}=\sqrt{\dfrac1n\displaystyle\sum_{k=1}^{n}a_k^2}\) (moyenne quadratique).
+  </li></ul>
+  Justifier que \(\overline{a}\leqslant\overline{q}\).
+</li></ol>
+</article><article class="exercice" id="exercice-72"><h3><span class="numero">Exercice 72</span> Point d&#x27;inflexion  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Sur la représentation graphique de la fonction \(f:x\mapsto\e^{-x^2}\), on considère un point
+d&#x27;abscisse \(x&gt;0\). Montrer que l&#x27;aire de la surface grisée du rectangle sur la figure ci-dessous
+atteint un maximum en \(x_0&gt;0\) qui est l&#x27;abscisse d&#x27;un point d&#x27;inflexion de la courbe \(\Cf\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-028.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-73"><h3><span class="numero">Exercice 73</span> Sécante  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Soient deux réels \(a\) et \(b\) tels que \(a&lt;b\). On considère une fonction \(f\) continue, strictement
+croissante et convexe sur \(\Intff{a}{b}\) telle que \(f(a)\times f(b)&lt;0\).
+On désigne par \(A\) et \(B\) les deux points de \(\Cf\) d&#x27;abscisses respectives \(a\) et \(b\).
+
+  <ol><li> Justifier l&#x27;existence d&#x27;un unique réel \(\alpha\in\Intoo{a}{b}\) tel que \(f(\alpha)=0\).
+  </li><li> Déterminer une équation de la droite \((AB)\).
+  En déduire que l&#x27;abscisse \(x_1\) du point d&#x27;intersection de la sécante \((AB)\) avec l&#x27;axe des
+  abscisses vérifie :
+  <div class="formule">\[x_1=a-\frac{b-a}{f(b)-f(a)}\,f(a).\]</div>
+  </li><li> En réitérant ce procédé, on considère la suite \((x_n)\) définie sur \(\N\) par son premier
+  terme \(x_0=a\) et la relation de récurrence :
+  <div class="formule">\[x_{n+1}=x_n-\frac{b-x_n}{f(b)-f(x_n)}\,f(x_n).\]</div>
+
+    <ol><li> En utilisant la convexité de la fonction \(f\), prouver que : \(\forall n\in\N,\ x_n\leqslant\alpha\).
+    </li><li> En déduire le sens de variation de la suite \((x_n)\).
+    </li><li> Justifier que \((x_n)\) converge vers le réel \(\alpha\).
+  </li></ol>
+  </li><li> On suppose que \(f:x\mapsto x^3-4x-2\).
+
+    <ol><li> Écrire une fonction Python qui renvoie une valeur approchée de la solution \(\alpha\in\Intff{2}{3}\)
+    de l&#x27;équation \(f(x)=0\).
+    </li><li> Après avoir localisé graphiquement les solutions de l&#x27;équation \(f(x)=0\), écrire une
+    fonction Python qui renvoie une valeur approchée d&#x27;une des solutions de cette équation.
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-74"><h3><span class="numero">Exercice 74</span> Newton  <span class="fusees" aria-label="Approfondissement">🚀🚀🚀</span></h3>
+Soit \(f\) une fonction deux fois dérivable sur un intervalle \(I\).
+Soient \(a\in I\) et \(b\in I\) tels que \(a&lt;b\). On suppose :
+
+  <ul><li> \(f(a)&lt;0\) et \(f(b)&gt;0\) ;
+  </li><li> pour tout réel \(x\in\Intff{a}{b}\), \(f&#x27;(x)&gt;0\) et \(f&#x27;&#x27;(x)&gt;0\).
+</li></ul>
+
+  <ol><li> Justifier que l&#x27;équation \(f(x)=0\) admet une solution unique \(\alpha\in\Intoo{a}{b}\).
+  </li><li> Soit \(\mathcal{T}_0\) la tangente à la courbe \(\Cf\) au point \(M_0\) d&#x27;abscisse \(x_0=b\).
+  Déterminer l&#x27;abscisse \(x_1\) du point d&#x27;intersection de \(\mathcal{T}_0\) avec l&#x27;axe des abscisses.<br><br>  Soit \(\mathcal{T}_1\) la tangente à la courbe \(\Cf\) au point \(M_1\) d&#x27;abscisse \(x_1\).
+  Déterminer l&#x27;abscisse \(x_2\) du point d&#x27;intersection de \(\mathcal{T}_1\) avec l&#x27;axe des abscisses.
+  </li><li> En réitérant ce processus, pour tout entier naturel \(n\), on désigne par :
+
+    <ul><li> \(\mathcal{T}_n\) la tangente à \(\Cf\) au point \(M_n\) d&#x27;abscisse \(x_n\) ;
+    </li><li> \(x_{n+1}\) l&#x27;abscisse du point d&#x27;intersection de \(\mathcal{T}_n\) avec l&#x27;axe des abscisses.
+  </li></ul>
+  Montrer que, le réel \(x_0=b\) étant donné, la suite \((x_n)\) est définie par la relation de récurrence :
+  <div class="formule">\[x_{n+1}=x_n-\frac{f(x_n)}{f&#x27;(x_n)}.\]</div>
+  </li><li>
+    <ol><li> Justifier que la suite \((x_n)\) est minorée par \(\alpha\).
+    </li><li> Quel est le sens de variation de cette suite ?
+    </li><li> La suite \((x_n)\) converge vers le réel \(\alpha\). Expliquer pourquoi.
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-75"><h3><span class="numero">Exercice 75</span> Preuve du TVI  <span class="fusees" aria-label="Approfondissement">🚀🚀🚀</span></h3>
+Le théorème des valeurs intermédiaires est admis dans le cours. Le but de cet exercice est de le démontrer.<br><br><strong>Partie A : suites adjacentes</strong><br><br>On dit que deux suites \((a_n)\) et \((b_n)\) sont <em>adjacentes</em> si \((a_n)\) est croissante, \((b_n)\) est
+décroissante et \(\limn(b_n-a_n)=0\).
+
+  <ol><li> Pour tout entier naturel \(n\), on pose \(c_n=b_n-a_n\).
+
+    <ol><li> Montrer que la suite \((c_n)\) est décroissante.
+    </li><li> Montrer que, pour tout entier naturel \(n\), \(c_n\geqslant0\). En déduire que \(a_n\leqslant b_n\).
+  </li></ol>
+  </li><li> Justifier que, pour tout entier naturel \(n\), \(a_n\leqslant b_0\) et \(b_n\geqslant a_0\).
+  Que peut-on en déduire sur les suites \((a_n)\) et \((b_n)\) ?
+  </li><li> Montrer que \((a_n)\) et \((b_n)\) ont la même limite \(\ell\), et que, pour tout entier naturel \(n\),
+  \(a_n\leqslant\ell\leqslant b_n\).
+</li></ol><strong>Partie B : le cas \(f(a)&lt;k&lt;f(b)\)</strong><br><br>Soit \(f\) une fonction continue sur un intervalle \(\Intff{a}{b}\), avec \(a&lt;b\), et \(k\) un réel tel que
+\(f(a)&lt;k&lt;f(b)\). On définit les suites \((a_n)\) et \((b_n)\) par \(a_0=a\), \(b_0=b\) et, pour tout entier naturel
+\(n\), en notant \(m_n=\dfrac{a_n+b_n}{2}\) :
+
+  <ul><li><strong>\(\triangleright\) </strong> si \(f(m_n)\geqslant k\) : \(a_{n+1}=a_n\) et \(b_{n+1}=m_n\) ;
+  </li><li><strong>\(\triangleright\) </strong> si \(f(m_n)&lt;k\) : \(a_{n+1}=m_n\) et \(b_{n+1}=b_n\).
+</li></ul>
+
+  <ol><li> Montrer par récurrence que, pour tout entier naturel \(n\), \(a_n\leqslant b_n\).
+  </li><li> Montrer que la suite \((a_n)\) est croissante et que la suite \((b_n)\) est décroissante.
+  </li><li> Montrer que, pour tout entier naturel \(n\), \(b_{n+1}-a_{n+1}=\dfrac{b_n-a_n}{2}\).
+  </li><li> En déduire \(\limn(b_n-a_n)\). Que peut-on en conclure pour les suites \((a_n)\) et \((b_n)\) ?
+  </li><li> Montrer par récurrence que, pour tout entier naturel \(n\), \(f(a_n)&lt;k\leqslant f(b_n)\).
+  </li><li> On note \(\ell\) la limite commune de \((a_n)\) et \((b_n)\). Justifier que \(\ell\in\Intff{a}{b}\), puis
+  que \(f(\ell)=k\).
+</li></ol><strong>Partie C : conclusion</strong><br><br>Soit \(f\) une fonction continue sur \(\Intff{a}{b}\) et \(k\) un réel compris entre \(f(a)\) et \(f(b)\).
+Démontrer qu&#x27;il existe un réel \(c\in\Intff{a}{b}\) tel que \(f(c)=k\).
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-33"><h3>Exercice 33</h3> \(f(-1)=2\) mais \(\limx{-1^+}f(x)=-3\times(-1)+7=10\) : \(f\) n&#x27;est pas continue en \(-1\).
+En 2 : \(\limx{2^-}f(x)=1=f(2)=\limx{2^+}f(x)\) : \(f\) est continue en 2.<p class="navigation-correction"><a href="#exercice-33">Retour à l’exercice</a></p></article><article class="reponse" id="correction-34"><h3>Exercice 34</h3> <strong>1.</strong> \(f(-2)=-4\) et \(\limx{-2^+}f(x)=-1\neq-4\). 
+<strong>2.</strong> La demi-droite \(y=\frac12x-3\) jusqu&#x27;au point \((-2\pv-4)\) compris, puis la demi-droite \(y=x+1\)
+à partir du point \((-2\pv-1)\) exclu.<p class="navigation-correction"><a href="#exercice-34">Retour à l’exercice</a></p></article><article class="reponse" id="correction-35"><h3>Exercice 35</h3> Continue sur \(\Intoo{-\infty}{1}\) et sur \(\Intoo{1}{+\infty}\) (polynômes). En 1 :
+\(\limx{1^-}f(x)=a+b+1=f(1)=\limx{1^+}f(x)\).<p class="navigation-correction"><a href="#exercice-35">Retour à l’exercice</a></p></article><article class="reponse" id="correction-36"><h3>Exercice 36</h3> Continue sur \(\Intoo{-\infty}{0}\) et \(\Intoo{0}{+\infty}\) (composée). En 0 :
+\(\limx{0}\left(-\frac1{x^2}\right)=-\infty\) et \(\lim\limits_{X\to-\infty}\e^X=0\), donc \(\limx{0}f(x)=0=f(0)\).<p class="navigation-correction"><a href="#exercice-36">Retour à l’exercice</a></p></article><article class="reponse" id="correction-37"><h3>Exercice 37</h3> La fraction tend vers 4 (factoriser par \(n^2\)) et \(x\mapsto\sqrt x\) est continue en 4 :
+limite \(2\). \(\frac1n\to0\) et \(\exp\) est continue en 0 : limite \(\e^0=1\).<p class="navigation-correction"><a href="#exercice-37">Retour à l’exercice</a></p></article><article class="reponse" id="correction-38"><h3>Exercice 38</h3> <strong>1.</strong> Hérédité : \(2\leqslant u_n+1\leqslant u_{n+1}+1\leqslant3\), puis la fonction
+inverse (décroissante) et \(\times(-3)\) donnent \(\frac32\leqslant u_{n+1}\leqslant u_{n+2}\leqslant2\). 
+<strong>2.</strong> Croissante et majorée par 2 : converge vers \(\ell\in\Intff{1}{2}\). \(x\mapsto3-\frac3{x+1}\) est
+continue sur \(\Intff{1}{2}\), donc \(\ell=3-\frac3{\ell+1}\), soit \(\frac{\ell(2-\ell)}{\ell+1}=0\) : \(\ell=2\).<p class="navigation-correction"><a href="#exercice-38">Retour à l’exercice</a></p></article><article class="reponse" id="correction-39"><h3>Exercice 39</h3> <strong>1.</strong> \(\ell=\sqrt{6+\ell}\) donne \(\ell\geqslant0\) et \(\ell^2-\ell-6=0\) : \(\ell=3\)
+(\(-2\) exclu). 
+<strong>2.</strong> Récurrence, avec la croissance de \(x\mapsto\sqrt{6+x}\) : \(\sqrt6\leqslant u_{n+1}\leqslant u_{n+2}\leqslant3\). 
+<strong>3.</strong> Croissante et majorée : elle converge, donc vers 3.<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> <strong>1.</strong> \(u_1=0{,}4095\) : 410 individus ; \(u_2\approx0{,}2883\) : 288 individus. 
+<strong>2.</strong> \(f&#x27;(x)=0{,}75-0{,}225x&gt;0\) sur \(\Intff{0}{1}\) ; \(f(0)=0\), \(f(1)=0{,}6375\). 
+<strong>3.</strong> \(x(-0{,}25-0{,}1125x)=0\) : seule solution \(0\). 
+<strong>4. a.</strong> On applique \(f\) croissante : \(0\leqslant u_{n+2}\leqslant u_{n+1}\leqslant0{,}6375\leqslant1\).
+<strong>b.</strong> Décroissante et minorée par 0.
+<strong>c.</strong> \(f\) continue sur \(\Intff{0}{1}\), donc \(f(\ell)=\ell\) : \(\ell=0\). 
+<strong>5. a.</strong> \(u_n\to0\), donc \(u_n\) finit par passer sous \(0{,}02\).
+<strong>b.</strong> \(11\) : l&#x27;espèce sera menacée en 2031.<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> \(f(1)=\e-1\approx1{,}7\) ; \(f(2)=\e^2-\frac12\approx6{,}9\). \(f\) est continue sur \(\Intff{1}{2}\)
+et \(2\in\Intff{f(1)}{f(2)}\) : théorème des valeurs intermédiaires.<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> c (TVI sur \(\Intff{1}{3}\) : \(h(3)&lt;1&lt;h(1)\)). Rien n&#x27;empêche par exemple \(h(0)=-5\) (a et b), ni
+\(h(0)=h(2)=h(4)=1\) (d).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>1.</strong> \(f&#x27;(x)=\e^x+1\). 
+<strong>2.</strong> \(f&#x27;&gt;0\) : strictement croissante (sur \(\R\)). 
+<strong>3.</strong> \(f(0)=1\) ; \(f(-1)=\e^{-1}-1&lt;0\). 
+<strong>4.</strong> Corollaire du TVI sur \(\Intff{-1}{0}\) : une unique solution, dans \(\Intoo{-1}{0}\) ; aucune sur
+\(\Intof{0}{1}\) car \(f(x)&gt;f(0)&gt;0\).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> \(f&#x27;(x)=6(x-2)(x+5)\) ; \(f\) croît de \(-\infty\) à \(f(-5)=278\), décroît jusqu&#x27;à \(f(2)=-65\), puis croît
+vers \(+\infty\). Corollaire du TVI sur chacun des trois intervalles : 3 solutions.<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> \(f&#x27;(x)=3(x-\frac13)(x-3)\) ; \(f(\frac13)=\frac{40}{27}&gt;0\), \(f(3)=-8&lt;0\), limites \(-\infty\) et
+\(+\infty\) : une solution sur chacun des intervalles \(\Intof{-\infty}{\frac13}\), \(\Intff{\frac13}{3}\),
+\(\Intfo{3}{+\infty}\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> <strong>1.</strong> \(f&#x27;(x)=\dfrac{(x-1)\e^x}{x^2}\). 
+<strong>2.</strong> Décroissante sur \(\Intof{0}{1}\), croissante sur \(\Intfo{1}{+\infty}\), minimum \(f(1)=\e\) ;
+\(\limx{0^+}f(x)=+\infty\), \(\limx{+\infty}f(x)=+\infty\) (croissances comparées). 
+<strong>3.</strong> \(m&lt;\e\) : aucune ; \(m=\e\) : une (\(x=1\)) ; \(m&gt;\e\) : deux (une dans \(\Intoo{0}{1}\), une dans
+\(\Intoo{1}{+\infty}\)).<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> \(f&#x27;(t)=(t-1)\e^{-0{,}5t^2+t+2}\) : \(f\) décroît sur \(\Intff{0}{1}\), croît sur \(\Intfo{1}{+\infty}\),
+\(\limx{+\infty}f(t)=\e^3\approx20{,}09\).
+<strong>1.</strong> Faux.
+<strong>2.</strong> Faux : \(f(t)&lt;\e^3&lt;21\).
+<strong>3.</strong> Vrai : \(f(0)=\e^3-\e^2\approx12{,}7\), \(f(1)=\e^3-\e^{2{,}5}\approx7{,}9\) ; corollaire du TVI sur
+\(\Intff{0}{1}\) et sur \(\Intfo{1}{+\infty}\).<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> <strong>1.</strong> \(f&#x27;(x)=5x^4-12x^3+2\), \(f&#x27;(1)=-5\), \(f(1)=1\) : \(T:y=-5x+6\). 
+<strong>2.</strong> Il s&#x27;agit de résoudre \(f&#x27;(x)=-5\). \(f&#x27;&#x27;(x)=x^2(20x-36)\) : \(f&#x27;\) décroît sur \(\Intof{-\infty}{\frac95}\)
+puis croît, \(f&#x27;(\frac95)=-\frac{1937}{125}&lt;-5\), limites \(+\infty\). Sur \(\Intof{-\infty}{\frac95}\) la seule
+solution est 1 ; sur \(\Intfo{\frac95}{+\infty}\) il y en a exactement une autre.<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> <strong>1.</strong> \(f(1)=-5\), \(f(2)=24\). 
+<strong>2.</strong> TVI. 
+<strong>3.</strong> \(f(1{,}5)\approx0{,}59&gt;0\) : \(\Intff{1}{1{,}5}\) ; \(f(1{,}25)\approx-3{,}45&lt;0\) : \(\Intff{1{,}25}{1{,}5}\) ;
+\(f(1{,}375)\approx-1{,}84&lt;0\) : \(\Intff{1{,}375}{1{,}5}\). 
+<strong>4.</strong> \(1{,}47\).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="correction-50"><h3>Exercice 50</h3> <strong>1.</strong> \(f&#x27;(x)=-x\e^x\) : \(f\) croît de 1 (limite en \(-\infty\), croissances comparées) à
+\(f(0)=2\), puis décroît vers \(-\infty\). 
+<strong>2.</strong> \(f&gt;1\) sur \(\Intof{-\infty}{0}\) ; corollaire du TVI sur \(\Intfo{0}{+\infty}\) : \(\alpha\approx1{,}28\). 
+<strong>3.</strong> Dérivée d&#x27;un quotient. 
+<strong>4.</strong> \(g&#x27;\) a le signe de \(f\) : \(g\) croît sur \(\Intof{-\infty}{\alpha}\), décroît sur \(\Intfo{\alpha}{+\infty}\).<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="correction-51"><h3>Exercice 51</h3> D. Dans B et C, <code>m</code> n&#x27;est jamais recalculé (et C ne rentre même pas dans la boucle) ;
+dans A, si \(f(m)&lt;0\), la solution est à droite de \(m\) : c&#x27;est <code>a</code> qu&#x27;il faut remplacer.<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article><article class="reponse" id="correction-52"><h3>Exercice 52</h3> \(g(x)=f(x)-x\) est continue sur \(\Intff{0}{1}\), \(g(0)=f(0)\geqslant0\) et \(g(1)=f(1)-1\leqslant0\) :
+TVI.<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article><article class="reponse" id="correction-53"><h3>Exercice 53</h3> Par exemple : \(f\) croît de \(-3\) à \(2\) sur \(\Intff{-5}{0}\), convexe jusqu&#x27;au point
+d&#x27;inflexion d&#x27;abscisse \(-2\) puis concave ; elle décroît ensuite vers \(-\infty\) (asymptote verticale \(x=3\)).<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article><article class="reponse" id="correction-54"><h3>Exercice 54</h3> <strong>1. c.</strong> \(x^2-x-6=(x+2)(x-3)\leqslant0\) sur \(\Intff{-2}{3}\) : la courbe est sous \([AB]\). 
+<strong>2. a.</strong> Coefficient directeur \(\frac{b^2-a^2}{b-a}=a+b\).
+<strong>b.</strong> \(x^2-(a+b)x+ab=(x-a)(x-b)\leqslant0\) sur \(\Intff{a}{b}\), pour tous \(a&lt;b\) : convexe.<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article><article class="reponse" id="correction-55"><h3>Exercice 55</h3> \((AB):y=-\frac{x}{ab}+\frac1a+\frac1b\) et
+\(\frac1x-\left(-\frac{x}{ab}+\frac1a+\frac1b\right)=\frac{(x-a)(x-b)}{abx}\leqslant0\) sur \(\Intff{a}{b}\).<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article><article class="reponse" id="correction-56"><h3>Exercice 56</h3> <strong>1.</strong> \(f&#x27;(a)=-\frac1{a^2}\) ; tout mettre au dénominateur commun \(a^2x\). 
+<strong>2.</strong> Cette différence est positive : la courbe est au-dessus de toutes ses tangentes, \(f\) est convexe.<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article><article class="reponse" id="correction-57"><h3>Exercice 57</h3> d (\(f&#x27;\) est décroissante sur \(\Intff{-2}{0}\), croissante sur \(\Intff{0}{2}\)).<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article><article class="reponse" id="correction-58"><h3>Exercice 58</h3> c (\(f&#x27;\) est croissante sur \(\Intff{0}{2}\), décroissante sur \(\Intfo{2}{+\infty}\)).<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article><article class="reponse" id="correction-59"><h3>Exercice 59</h3> \(f&#x27;&#x27;(x)=a^2\e^{ax+b}\geqslant0\).<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article><article class="reponse" id="correction-60"><h3>Exercice 60</h3> <strong>1.</strong> \(f&#x27;&#x27;(x)=18x+6\). 
+<strong>2.</strong> Convexe sur \(\Intfo{-\frac13}{+\infty}\) (concave sur \(\Intof{-\infty}{-\frac13}\)). 
+<strong>3.</strong> Oui, \(f&#x27;&#x27;\) s&#x27;annule en changeant de signe en \(-\frac13\).<p class="navigation-correction"><a href="#exercice-60">Retour à l’exercice</a></p></article><article class="reponse" id="correction-61"><h3>Exercice 61</h3> Non : \(f&#x27;&#x27;(x)=12x^2+4&gt;0\), \(f\) est convexe sur \(\R\).<p class="navigation-correction"><a href="#exercice-61">Retour à l’exercice</a></p></article><article class="reponse" id="correction-62"><h3>Exercice 62</h3> \(f&#x27;&#x27;(x)=6ax+2b\) est affine non constante (\(a\neq0\)) : elle s&#x27;annule en changeant de signe
+en \(-\frac{b}{3a}\).<p class="navigation-correction"><a href="#exercice-62">Retour à l’exercice</a></p></article><article class="reponse" id="correction-63"><h3>Exercice 63</h3> <strong>1.</strong> \(1+\e^{-x}&gt;1\). 
+<strong>2.</strong> \(1\) en \(+\infty\), \(0\) en \(-\infty\). 
+<strong>3.</strong> \(f&#x27;(x)=\dfrac{\e^{-x}}{(1+\e^{-x})^2}&gt;0\). 
+<strong>4.</strong> \(f\) continue, strictement croissante, \(\frac34\in\Intoo{0}{1}\) : corollaire du TVI ;
+\(\alpha\approx1{,}10\) (on verra au chapitre 10 que \(\alpha=\ln3\)). 
+<strong>6.</strong> \(f&#x27;&#x27;\) a le signe de \(\e^{-x}-1\) : convexe sur \(\Intof{-\infty}{0}\), concave sur \(\Intfo{0}{+\infty}\).<p class="navigation-correction"><a href="#exercice-63">Retour à l’exercice</a></p></article><article class="reponse" id="correction-64"><h3>Exercice 64</h3> Faux : \(h&#x27;&#x27;(x)=-\e^x(x^2+4x+1)\) change de signe en \(-2-\sqrt3\) et \(-2+\sqrt3\) :
+deux points d&#x27;inflexion.<p class="navigation-correction"><a href="#exercice-64">Retour à l’exercice</a></p></article><article class="reponse" id="correction-65"><h3>Exercice 65</h3> \(f\) n&#x27;est pas constante, donc il existe \(c\) avec \(f&#x27;(c)&gt;0\). Courbe au-dessus de sa tangente
+en \(c\) : \(f(x)\geqslant f&#x27;(c)(x-c)+f(c)\), qui tend vers \(+\infty\) ; théorème de comparaison.<p class="navigation-correction"><a href="#exercice-65">Retour à l’exercice</a></p></article><article class="reponse" id="correction-66"><h3>Exercice 66</h3> <strong>1.</strong> \(f&#x27;(x)=\dfrac1{2\sqrt x}\), \(f&#x27;&#x27;(x)=-\dfrac1{4x\sqrt x}\). 
+<strong>2.</strong> Concave. 
+<strong>3.</strong> \(y=\frac x2+\frac12\). 
+<strong>4.</strong> La courbe est sous ses tangentes.<p class="navigation-correction"><a href="#exercice-66">Retour à l’exercice</a></p></article><article class="reponse" id="correction-67"><h3>Exercice 67</h3> <strong>1.</strong> \(f&#x27;&#x27;(x)=n(n-1)(1+x)^{n-2}\geqslant0\) : convexe. 
+<strong>2.</strong> Tangente \(y=1+nx\), la courbe est au-dessus. 
+<strong>3.</strong> L&#x27;inégalité de Bernoulli (démontrée par récurrence au chapitre 1).<p class="navigation-correction"><a href="#exercice-67">Retour à l’exercice</a></p></article><article class="reponse" id="correction-68"><h3>Exercice 68</h3> <strong>1.</strong> \(f&#x27;(x)=(-4x+4)\e^{-2x^2+4x-\frac32}\) : croissante sur \(\Intof{-\infty}{1}\),
+décroissante sur \(\Intfo{1}{+\infty}\), maximum \(f(1)=\sqrt\e\), limites 0. 
+<strong>3.</strong> \(16x^2-32x+12=4(2x-1)(2x-3)\) : convexe sur \(\Intof{-\infty}{\frac12}\) et sur \(\Intfo{\frac32}{+\infty}\),
+concave sur \(\Intff{\frac12}{\frac32}\) ; points d&#x27;inflexion d&#x27;abscisses \(\frac12\) et \(\frac32\). 
+<strong>4.</strong> \(y=2x\) et \(y=-2x+4\). 
+<strong>5.</strong> \(\Cf\) est symétrique par rapport à la droite d&#x27;équation \(x=1\).<p class="navigation-correction"><a href="#exercice-68">Retour à l’exercice</a></p></article><article class="reponse" id="correction-69"><h3>Exercice 69</h3> <strong>A. 1.</strong> \(f&#x27;\geqslant0\) sur \(\Intof{-\infty}{-1}\), \(f&#x27;\leqslant0\) sur \(\Intfo{-1}{+\infty}\) :
+\(f\) croît puis décroît.
+<strong>2.</strong> \(f&#x27;\) décroît sur \(\Intof{-\infty}{0}\) puis croît : \(f\) concave puis convexe. 
+<strong>B. 1.</strong> \(\limx{+\infty}f(x)=0\) (croissances comparées) : asymptote \(y=0\) en \(+\infty\).
+<strong>2. b.</strong> Maximum \(f(-1)=\e\).
+<strong>c.</strong> \(f(-2)=0\), \(f(-1)=\e&gt;2\), \(f\) strictement croissante sur \(\Intff{-2}{-1}\) : \(\alpha\approx-1{,}6\). 
+<strong>3.</strong> \(f&#x27;&#x27;(x)=x\e^{-x}\) : concave sur \(\Intof{-\infty}{0}\), convexe sur \(\Intfo{0}{+\infty}\) ;
+A\((0\pv2)\) est un point d&#x27;inflexion.<p class="navigation-correction"><a href="#exercice-69">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

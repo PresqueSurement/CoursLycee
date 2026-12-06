@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="exercices"><head>
+<html lang="fr" data-page="exercices" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intégration · Exercices</title>
+<title>Intégration</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,18 +11,915 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["[#1\\pv #2[", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["]#1\\pv #2]", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["]#1\\pv #2[", 2], "Cc": "\\mathscr{C}"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 12 · Exercices</p>
 <h1>Intégration</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html" target="_blank" rel="noopener">Voir le cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="exercices_integration.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin</span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l’Autonomie</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><section class="partie partie-1" id="fiche-1"><h2><span>1</span> Au fil du cours</h2><div class="source-fiche" id="fiche-1-page-1"><figure class="document-source "><img src="extraits-pdf/exercices-001.png" width="882" height="1206" alt="Au fil du cours · page 1 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-2"><figure class="document-source "><img src="extraits-pdf/exercices-002.png" width="882" height="1276" alt="Au fil du cours · page 2 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-5"><h3>Exercice 5 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère les bornes sur l’axe horizontal.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Découpe les domaines géométriques simples dessinés.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Affecte un signe selon leur position au-dessus ou au-dessous de l’axe.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-3"><figure class="document-source "><img src="extraits-pdf/exercices-003.png" width="882" height="1248" alt="Au fil du cours · page 3 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-1-page-4"><figure class="document-source "><img src="extraits-pdf/exercices-004.png" width="882" height="1262" alt="Au fil du cours · page 4 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-14"><h3>Exercice 14 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la variable muette t et la borne variable x.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour dériver la fonction intégrale, utilise la continuité de l’intégrande.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Remplace t par x dans l’intégrande.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice encadre" id="exercice-16"><h3>Exercice 16 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche d’abord une primitive terme à terme.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Évalue la primitive aux deux bornes.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Soustrais la valeur en borne inférieure à celle en borne supérieure.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-5"><figure class="document-source "><img src="extraits-pdf/exercices-005.png" width="882" height="1274" alt="Au fil du cours · page 5 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-19"><h3>Exercice 19 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Choisis u=x pour que sa dérivée soit constante.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Prends une primitive de cos(x) pour obtenir v.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Applique la formule en conservant le signe moins.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Évalue le terme aux bornes et calcule l’intégrale restante.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-6"><figure class="document-source "><img src="extraits-pdf/exercices-006.png" width="882" height="1252" alt="Au fil du cours · page 6 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-26"><h3>Exercice 26 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Sur [n;n+1], la fonction inverse décroît.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Encadre 1/x par ses valeurs aux bornes.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Intègre les constantes sur un intervalle de longueur 1.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div><div class="source-fiche" id="fiche-1-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-007.png" width="882" height="737" alt="Au fil du cours · page 7 du PDF" loading="lazy" decoding="async"></figure><article class="exercice encadre" id="exercice-31"><h3>Exercice 31 · Indices</h3>
-<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère le point où ln(x) change de signe.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Détermine ce qui constitue la limite supérieure et la limite inférieure du domaine.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour une aire positive, intègre la différence entre ces deux limites.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article></div></section><section class="partie partie-2" id="fiche-2"><h2><span>2</span> Autonomie</h2><div class="source-fiche" id="fiche-2-page-7"><figure class="document-source "><img src="extraits-pdf/exercices-008.png" width="882" height="439" alt="Autonomie · page 7 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-8"><figure class="document-source "><img src="extraits-pdf/exercices-009.png" width="882" height="1270" alt="Autonomie · page 8 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-9"><figure class="document-source "><img src="extraits-pdf/exercices-010.png" width="882" height="1272" alt="Autonomie · page 9 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-10"><figure class="document-source "><img src="extraits-pdf/exercices-011.png" width="882" height="1230" alt="Autonomie · page 10 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-2-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-012.png" width="882" height="507" alt="Autonomie · page 11 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-3" id="fiche-3"><h2><span>3</span> Pour aller plus loin</h2><div class="source-fiche" id="fiche-3-page-11"><figure class="document-source "><img src="extraits-pdf/exercices-013.png" width="882" height="683" alt="Pour aller plus loin · page 11 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-12"><figure class="document-source "><img src="extraits-pdf/exercices-014.png" width="882" height="1281" alt="Pour aller plus loin · page 12 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-13"><figure class="document-source "><img src="extraits-pdf/exercices-015.png" width="882" height="1282" alt="Pour aller plus loin · page 13 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-14"><figure class="document-source "><img src="extraits-pdf/exercices-016.png" width="882" height="1265" alt="Pour aller plus loin · page 14 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-3-page-15"><figure class="document-source "><img src="extraits-pdf/exercices-017.png" width="882" height="292" alt="Pour aller plus loin · page 15 du PDF" loading="lazy" decoding="async"></figure></div></section><section class="partie partie-4" id="fiche-4"><h2><span>4</span> Réponses de l’Autonomie</h2><div class="source-fiche" id="fiche-4-page-15"><figure class="document-source "><img src="extraits-pdf/exercices-018.png" width="882" height="910" alt="Réponses de l’Autonomie · page 15 du PDF" loading="lazy" decoding="async"></figure></div><div class="source-fiche" id="fiche-4-page-16"><figure class="document-source "><img src="extraits-pdf/exercices-019.png" width="882" height="261" alt="Réponses de l’Autonomie · page 16 du PDF" loading="lazy" decoding="async"></figure></div></section></div></div></main></body></html>
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#fiche-1"><span class="sommaire-numero">1</span><span>Au fil du cours</span></a></li><li><a href="#fiche-2"><span class="sommaire-numero">2</span><span>Autonomie</span></a></li><li><a href="#fiche-3"><span class="sommaire-numero">3</span><span>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></span></a></li><li><a href="#fiche-4"><span class="sommaire-numero">4</span><span>Réponses de l&#x27;Autonomie</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<section class="partie partie-1 fil" id="fiche-1"><h2><span>1</span> <b>Au fil du cours</b></h2>
+<article class="activite" id="activite-1"><h3><span class="numero">Activité 1</span> Encadrer une aire</h3>
+Dans un repère orthonormé d&#x27;origine O, \(\Cc\) est la courbe représentative de la fonction
+carré sur l&#x27;intervalle \(\Intff{0}{1}\). On note \(\mathscr{S}\) la surface délimitée par la
+courbe \(\Cc\), l&#x27;axe des abscisses et les droites d&#x27;équations \(x=0\) et \(x=1\). On veut
+déterminer une valeur approchée de l&#x27;aire \(\mathcal{A}\), en unités d&#x27;aire, de la
+surface \(\mathscr{S}\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-001.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> On partage l&#x27;intervalle \(\Intff{0}{1}\) en quatre intervalles de même amplitude,
+  puis on place les points A, B, C et D sur la courbe \(\Cc\) d&#x27;abscisses respectives \(0{,}25\) ;
+  \(0{,}5\) ; \(0{,}75\) et \(1\).
+
+    <ol><li> Donner l&#x27;ordonnée du point A puis l&#x27;aire du rectangle AEIH.
+    </li><li> Calculer de même l&#x27;aire de chacun des rectangles BFJI et CGKJ hachurés en rouge.
+    </li><li> Calculer l&#x27;aire de chacun des rectangles verts.
+    </li><li> En déduire un encadrement de l&#x27;aire \(\mathcal{A}\) de la surface \(\mathscr{S}\).
+  </li></ol>
+  </li><li> Compléter la fonction Python ci-dessous pour qu&#x27;elle renvoie la somme \(u\) des aires
+  des rectangles hachurés en rouge et la somme \(v\) des aires des rectangles verts.<pre><code>def rectangles():
+    x = 0
+    u = 0
+    v = 0
+    for k in range(4):
+        u = u + ...
+        x = x + ...
+        v = v + ...
+    return u, v</code></pre>
+
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Intégrale d&#x27;une fonction continue et positive déf. 1 et prop. 2</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-1"><h3><span class="numero">Exercice 1</span> À l&#x27;oral</h3>
+Soit \((\mathrm{O}\pv\vec{\imath},\vec{\jmath})\) un repère orthogonal d&#x27;unités \(3\) cm sur
+l&#x27;axe des abscisses et \(2\) cm sur l&#x27;axe des ordonnées. Quelle est, en \(\mathrm{cm}^2\),
+l&#x27;unité d&#x27;aire ?
+</article><article class="exercice" id="exercice-2"><h3><span class="numero">Exercice 2</span> À l&#x27;oral</h3>
+Soit \(f\) la fonction définie sur \(\Intff{-2}{4}\) dont la courbe représentative \(\Cc\) est
+donnée ci-dessous. Interpréter graphiquement \(\displaystyle\int_{-1}^{2}f(x)\dd x\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-002.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-3"><h3><span class="numero">Exercice 3</span></h3>
+Sur le graphique ci-dessous sont représentées la courbe d&#x27;une fonction \(f\) définie sur
+\(\Intff{-3}{1}\) ainsi qu&#x27;une surface hachurée. Déterminer par lecture graphique la valeur de
+\(\displaystyle\int_{-3}^{1}f(x)\dd x\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-003.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-4"><h3><span class="numero">Exercice 4</span></h3>
+Soit \(f\) la fonction valeur absolue, dont on donne la représentation graphique ci-dessous.
+Calculer \(\displaystyle\int_{-3}^{1}f(x)\dd x\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-004.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-5"><h3><span class="numero">Exercice 5</span></h3>
+Sur le graphique ci-dessous sont représentées la courbe d&#x27;une fonction \(f\) définie sur
+\(\Intff{-3}{5}\) ainsi qu&#x27;une surface hachurée. Écrire l&#x27;aire, en unités d&#x27;aire, de cette
+surface à l&#x27;aide d&#x27;une intégrale.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-005.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère les bornes sur l’axe horizontal.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Découpe les domaines géométriques simples dessinés.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Affecte un signe selon leur position au-dessus ou au-dessous de l’axe.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-6"><h3><span class="numero">Exercice 6</span></h3>
+Dans chacun des cas suivants, on donne une fonction \(f\) définie sur un intervalle \(I\), sa
+courbe représentative dans un repère du plan et une surface hachurée. Écrire l&#x27;aire, en
+unités d&#x27;aire, de cette surface à l&#x27;aide d&#x27;une intégrale.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-006.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="exercice" id="exercice-7"><h3><span class="numero">Exercice 7</span></h3>
+Dans chacun des cas, on donne la courbe représentative (en bleu) d&#x27;une fonction \(f\) définie
+sur l&#x27;intervalle \(I=\Intff{a}{b}\). Déterminer, par lecture graphique, un encadrement par
+deux nombres entiers de \(\displaystyle\int_a^b f(x)\dd x\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-007.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</article><article class="activite" id="activite-2"><h3><span class="numero">Activité 2</span> Des rectangles sous une courbe</h3>
+On considère la fonction \(f\) définie sur \(\Intff{0}{4}\) par
+\(f(x)=0{,}125x^3-0{,}375x^2-0{,}75x+3\), et sa courbe \(\Cc_f\) ci-dessous. On cherche l&#x27;aire
+\(\mathcal{A}\), en unités d&#x27;aire, du domaine compris entre \(\Cc_f\), l&#x27;axe des abscisses
+et les droites d&#x27;équations \(x=0\) et \(x=4\).<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-008.svg" alt="Figure du document source" loading="lazy"></figure>
+</div><ol><li> On partage \(\Intff{0}{4}\) en 4 intervalles de même longueur.
+
+    <ol><li> Sur chacun d&#x27;eux, tracer le rectangle dont la hauteur est la valeur de \(f\) en
+    l&#x27;extrémité <em>gauche</em> de l&#x27;intervalle. On note \(G_4\) la somme des aires de ces
+    rectangles : calculer \(G_4\).
+    </li><li> Même chose avec l&#x27;extrémité <em>droite</em> : on obtient la somme \(D_4\).
+    </li><li> En déduire deux valeurs approchées de \(\mathcal{A}\).
+  </li></ol>
+  </li><li> On fait la même chose avec \(n\) intervalles de même longueur : on obtient les
+  sommes \(G_n\) et \(D_n\). Compléter le tableau à l&#x27;aide des résultats projetés, puis
+  conjecturer la valeur de \(\mathcal{A}\).<div class="centre">
+
+  <div class="tableau"><table><tbody><tr><td>\(n\)   </td><td> 4 </td><td> 10 </td><td> 100 </td><td> 1000</td></tr><tr><td>\(G_n\) </td><td>   </td><td>    </td><td>     </td><td></td></tr><tr><td>\(D_n\) </td><td>   </td><td>    </td><td>     </td><td></td></tr></tbody></table></div>
+  </div>
+  </li><li> Même travail pour la fonction carré sur \(\Intff{-2}{2{,}1}\), puis pour la fonction
+  \(\ln\) sur \(\Intff{1}{10}\).<div class="centre">
+
+  <div class="tableau"><table><tbody><tr><td colspan="5">\(x\mapsto x^2\) sur \(\Intff{-2}{2{,}1}\)</td></tr><tr><td>\(n\)   </td><td> 4 </td><td> 10 </td><td> 100 </td><td> 1000</td></tr><tr><td>\(G_n\) </td><td>   </td><td>    </td><td>     </td><td></td></tr><tr><td>\(D_n\) </td><td>   </td><td>    </td><td>     </td><td></td></tr></tbody></table></div><div class="tableau"><table><tbody><tr><td colspan="5">\(\ln\) sur \(\Intff{1}{10}\)</td></tr><tr><td>\(n\)   </td><td> 4 </td><td> 10 </td><td> 100 </td><td> 1000</td></tr><tr><td>\(G_n\) </td><td>   </td><td>    </td><td>     </td><td></td></tr><tr><td>\(D_n\) </td><td>   </td><td>    </td><td>     </td><td></td></tr></tbody></table></div>
+  </div>
+  </li><li> Pour laquelle (ou lesquelles) de ces trois fonctions est-on sûr que, quel que soit
+  \(n\), l&#x27;aire cherchée est comprise entre \(G_n\) et \(D_n\) ? Pourquoi ?
+</li></ol>
+</article><article class="exercice" id="exercice-8"><h3><span class="numero">Exercice 8</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par la courbe \(\Cc\) tracée ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-009.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li>
+
+    <ol><li> Donner le signe de \(f\) sur l&#x27;intervalle \(\Intff{-2}{4}\).
+    </li><li> Exprimer l&#x27;aire, en unités d&#x27;aire, de la surface hachurée à l&#x27;aide d&#x27;une
+    intégrale notée \(I\).
+  </li></ol>
+  </li><li> Estimer, à une unité près, la valeur de \(\displaystyle\int_0^1f(x)\dd x\).
+  </li><li> Déterminer un encadrement de \(I\) par deux nombres entiers.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Intégrale d&#x27;une fonction continue th. 3 à cor. 7</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-9"><h3><span class="numero">Exercice 9</span> Retour sur l&#x27;activité 2</h3>
+On reprend les trois fonctions de l&#x27;activité 2 : on va calculer les valeurs exactes des
+aires que l&#x27;on avait conjecturées.
+
+  <ol><li> Soit \(f\) la fonction définie sur \(\Intff{0}{4}\) par
+  <div class="formule">\[f(x)=0{,}125x^3-0{,}375x^2-0{,}75x+3.\]</div>
+  Calculer \(\displaystyle\int_0^4f(x)\dd x\).
+  </li><li> Calculer \(\displaystyle\int_{-2}^{2{,}1}x^2\dd x\), puis en donner une valeur approchée
+  à \(10^{-3}\) près.
+  </li><li>
+
+    <ol><li> Vérifier que la fonction \(G\) définie sur \(\Intoo{0}{+\infty}\) par
+    \(G(x)=x\ln(x)-x\) est une primitive de la fonction \(\ln\) sur \(\Intoo{0}{+\infty}\).
+    </li><li> En déduire la valeur exacte de \(\displaystyle\int_1^{10}\ln(x)\dd x\), puis une
+    valeur approchée à \(10^{-3}\) près.
+  </li></ol>
+  </li><li> Comparer ces résultats avec les conjectures faites dans l&#x27;activité 2.
+</li></ol>
+</article><article class="exercice" id="exercice-10"><h3><span class="numero">Exercice 10</span> Vrai ou faux</h3>
+Soit \(f\) une fonction continue sur \(\Intff{-3}{4}\) et \(F\) une primitive de \(f\) sur cet
+intervalle.<br>
+<em>Indiquer si les affirmations sont vraies ou fausses, puis justifier.</em>
+
+  <ol><li> \(\displaystyle\int_{-3}^{4}f(x)\dd x=F(-3)-F(4)\).
+  </li><li> \(\displaystyle\int_{-3}^{4}f(x)\dd x=\int_{-3}^{1}f(x)\dd x+\int_{1}^{4}f(x)\dd x\).
+  </li><li> \(\displaystyle\int_{-1}^{1}x\dd x=0\).
+  </li><li> \(\displaystyle\int_{-2}^{1}x\dd x&lt;0\).
+</li></ol>
+</article><article class="exercice" id="exercice-11"><h3><span class="numero">Exercice 11</span></h3>
+Soit \(f\) et \(F\) les fonctions définies sur \(\R\) par :
+<div class="formule">\[f(x)=8x^3-6x^2+1\quad\text{et}\quad F(x)=2x^4-2x^3+x-2.\]</div>
+
+  <ol><li> Vérifier que la fonction \(F\) est une primitive de \(f\) sur \(\R\).
+  </li><li> Calculer alors \(\displaystyle\int_{-2}^{1}f(x)\dd x\).
+</li></ol>
+</article><article class="exercice" id="exercice-12"><h3><span class="numero">Exercice 12</span></h3>
+Soit \(f\) et \(F\) les fonctions définies sur \(\R\) par :
+<div class="formule">\[f(x)=(3x+1)\e^{3x}\quad\text{et}\quad F(x)=x\e^{3x}.\]</div>
+
+  <ol><li> Montrer que \(F\) est une primitive de \(f\) sur \(\R\).
+  </li><li> Vérifier que \(\displaystyle\int_{-1}^{1}f(x)\dd x=\e^3+\e^{-3}\).
+</li></ol>
+</article><article class="exercice" id="exercice-13"><h3><span class="numero">Exercice 13</span></h3>
+Dans chacun des cas, on donne une fonction \(f\) définie sur l&#x27;intervalle \(I=\Intff{a}{b}\).
+Déterminer une primitive \(F\) de \(f\) sur \(I\), puis justifier la valeur donnée pour
+l&#x27;intégrale \(J=\displaystyle\int_a^bf(x)\dd x\).
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>1. \(f(x)=\e^x+1\) </td><td> \(I=\Intff{0}{1}\) </td><td> \(J=\e\)</td></tr><tr><td>2. \(f(x)=\dfrac1x\) </td><td> \(I=\Intff{1}{\e}\) </td><td> \(J=1\)</td></tr><tr><td>3. \(f(x)=\dfrac{1}{\sqrt x}\) </td><td> \(I=\Intff{4}{9}\) </td><td> \(J=2\)</td></tr></tbody></table></div>
+</div>
+</article><article class="exercice" id="exercice-14"><h3><span class="numero">Exercice 14</span></h3>
+Soit \(F\) la fonction définie sur \(I=\Intfo{0}{+\infty}\) par :
+<div class="formule">\[F(x)=\int_0^x t\ln(t+1)\dd t.\]</div>
+On donne ci-dessous la courbe représentative (en vert) de la fonction \(t\mapsto t\ln(t+1)\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-010.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Donner une interprétation graphique de \(F(4)\) et \(F(5)\), puis conjecturer la
+  comparaison de ces deux nombres.
+  </li><li> Déterminer la dérivée de \(F\) sur \(I\).
+  </li><li> Étudier le sens de variation de \(F\) sur \(I\), puis valider la conjecture de la
+  question 1.
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère la variable muette t et la borne variable x.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Pour dériver la fonction intégrale, utilise la continuité de l’intégrande.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Remplace t par x dans l’intégrande.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-15"><h3><span class="numero">Exercice 15</span></h3>
+Soit \(F\) la fonction définie sur \(I=\Intfo{-1}{+\infty}\) par :
+<div class="formule">\[F(x)=\int_{-1}^{x}\e^{-t^2}\dd t.\]</div>
+
+  <ol><li> Déterminer la dérivée de la fonction \(F\) sur \(I\).
+  </li><li> En déduire le sens de variation de \(F\) sur \(I\).
+</li></ol>
+</article><article class="exercice" id="exercice-16"><h3><span class="numero">Exercice 16</span></h3>
+Calculer les intégrales suivantes après un calcul de primitives.
+
+  <ol><li> \(I_1=\displaystyle\int_1^3\left(x^3+4x^2-5x+1\right)\dd x\) ;<br>
+  \(J_1=\displaystyle\int_{-2}^{2}(x+1)^2\dd x\).
+  </li><li> \(I_2=\displaystyle\int_1^{\ln2}\e^{4t}\dd t\) ;  
+  \(K_2=\displaystyle\int_{-1}^{0}t^2\e^{t^3}\dd t\).
+  </li><li> \(I_3=\displaystyle\int_2^4\frac{x}{\sqrt{x^2-1}}\dd x\) ;  
+  \(J_3=\displaystyle\int_0^1\frac{1}{\sqrt{3x+1}}\dd x\).
+  </li><li> \(I_4=\displaystyle\int_{-1}^{1}(2u+1)\left(u^2+u\right)^2\dd u\) ;<br>
+  \(K_4=\displaystyle\int_0^1\left(3u^2-5\right)\left(u^3-5u+1\right)^3\dd u\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Cherche d’abord une primitive terme à terme.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Évalue la primitive aux deux bornes.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Soustrais la valeur en borne inférieure à celle en borne supérieure.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Propriétés de l&#x27;intégrale, intégration par parties prop. 8 à th. 10</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-17"><h3><span class="numero">Exercice 17</span></h3>
+Soit \(f\) une fonction définie et continue sur l&#x27;intervalle \(\Intff{-5}{7}\) telle que, pour
+tout réel \(x\) de cet intervalle, \(-1\leqslant f(x)\leqslant3\). Justifier que :
+<div class="formule">\[-12\leqslant\int_{-5}^{7}f(x)\dd x\leqslant36.\]</div>
+</article><article class="exercice" id="exercice-18"><h3><span class="numero">Exercice 18</span></h3>
+Soit \(f\) une fonction continue sur \(\Intff{-1}{4}\) dont on donne le tableau de variation
+ci-dessous.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-011.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Déterminer le signe de \(f(x)\) sur \(\Intff{-1}{4}\), puis celui de
+  \(\displaystyle\int_{-1}^{4}f(x)\dd x\).
+  </li><li>
+
+    <ol><li> Donner un encadrement de \(f(x)\) sur \(\Intff{2}{4}\).
+    </li><li> En déduire un encadrement de \(\displaystyle\int_2^4f(x)\dd x\).
+  </li></ol>
+</li></ol>
+</article><article class="exercice" id="exercice-19"><h3><span class="numero">Exercice 19</span></h3>
+Soit <div class="formule">\[I=\int_0^{\frac\pi2}x\cos(x)\dd x.\]</div> Cette intégrale est de la forme
+<div class="formule">\[\int_0^{\frac\pi2}u(x)v&#x27;(x)\dd x,\]</div>
+avec \(u(x)=x\) et \(v&#x27;(x)=\cos(x)\).
+
+  <ol><li> Calculer \(u&#x27;(x)\) et \(v(x)\).
+  </li><li> En utilisant une intégration par parties, vérifier que \(I=\dfrac\pi2-1\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Choisis u=x pour que sa dérivée soit constante.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Prends une primitive de cos(x) pour obtenir v.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Applique la formule en conservant le signe moins.</p><details><summary>Indice 4</summary><div class="indice-contenu"><p>Évalue le terme aux bornes et calcule l’intégrale restante.</p></div></details></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-20"><h3><span class="numero">Exercice 20</span></h3>
+Soit \(K=\displaystyle\int_1^2x^2\ln(x)\dd x\).
+
+  <ol><li> En utilisant la méthode d&#x27;intégration par parties, justifier que
+  <div class="formule">\[K=\left[\frac13x^3\ln(x)\right]_1^2-\int_1^2\frac13x^2\dd x.\]</div>
+  </li><li> Vérifier alors que \(K=\dfrac83\ln(2)-\dfrac79\).
+</li></ol>
+</article><article class="exercice" id="exercice-21"><h3><span class="numero">Exercice 21</span> QCM</h3>
+<em>Choisir la ou les bonnes réponses.</em><br>
+\(\displaystyle\int_0^2\left(3x^2+1\right)\dd x\) est égale à :
+
+  <ol><li> \(9\) ;
+  </li><li> \(10\) ;
+  </li><li> \(3\displaystyle\int_0^2x^2\dd x+2\) ;
+  </li><li> \(3\displaystyle\int_0^2x^2\dd x+1\).
+</li></ol>
+</article><article class="exercice" id="exercice-22"><h3><span class="numero">Exercice 22</span></h3>
+Soit \(I=\displaystyle\int_0^1\frac{x}{1+x^2}\dd x\) et
+\(J=\displaystyle\int_0^1\frac{x^3}{1+x^2}\dd x\).
+
+  <ol><li> Calculer \(I\).
+  </li><li> Montrer que \(I+J=\dfrac12\).
+  </li><li> En déduire la valeur de \(J\).
+</li></ol>
+</article><article class="exercice" id="exercice-23"><h3><span class="numero">Exercice 23</span></h3>
+Calculer les intégrales suivantes en utilisant la méthode d&#x27;intégration par parties.
+
+  <ol><li> \(I_1=\displaystyle\int_{-2}^{3}(x+1)\e^x\dd x\)   et  
+  \(J_1=\displaystyle\int_0^1x\e^{2x}\dd x\).
+  </li><li> \(I_2=\displaystyle\int_1^{\e}\ln(x)\dd x\)   et  
+  \(J_2=\displaystyle\int_1^{\e}x^2\ln(x)\dd x\).
+</li></ol>
+</article><article class="exercice" id="exercice-24"><h3><span class="numero">Exercice 24</span></h3>
+Soit \(I=\displaystyle\int_0^{\frac\pi2}\e^x\cos(x)\dd x\) et
+\(J=\displaystyle\int_0^{\frac\pi2}\e^x\sin(x)\dd x\).
+
+  <ol><li> En utilisant la méthode d&#x27;intégration par parties, montrer que :
+
+    <ol><li> \(I=\e^{\frac\pi2}-J\) ;
+    </li><li> \(J=1+I\).
+  </li></ol>
+  </li><li> En déduire \(I\) et \(J\).
+</li></ol>
+</article><article class="exercice" id="exercice-25"><h3><span class="numero">Exercice 25</span></h3>
+Pour \(n\) entier naturel, on pose \(I_n=\displaystyle\int_0^1x^n\e^x\dd x\).
+
+  <ol><li> Calculer \(I_0=\displaystyle\int_0^1\e^x\dd x\).
+  </li><li> En utilisant la méthode d&#x27;intégration par parties, montrer que pour tout \(n\) de
+  \(\N\), \(I_{n+1}=\e-(n+1)I_n\).
+  </li><li> En déduire \(I_1\), \(I_2\) et \(I_3\).
+</li></ol>
+</article><article class="exercice" id="exercice-26"><h3><span class="numero">Exercice 26</span></h3>
+Soit \((I_n)\) la suite définie sur \(\N^*\) par :
+\(I_n=\displaystyle\int_n^{n+1}\frac1x\dd x\).
+
+  <ol><li> Donner un encadrement de \(\dfrac1x\) sur \(\Intff{n}{n+1}\).
+  </li><li> Démontrer que, pour tout entier naturel \(n\) non nul,
+  <div class="formule">\[\frac{1}{n+1}\leqslant I_n\leqslant\frac1n.\]</div>
+  </li><li> En déduire la limite de la suite \((I_n)\).
+  </li><li> Retrouver le résultat précédent en calculant \(I_n\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Sur [n;n+1], la fonction inverse décroît.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Encadre 1/x par ses valeurs aux bornes.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Intègre les constantes sur un intervalle de longueur 1.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-3" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-27"><h3><span class="numero">Exercice 27</span></h3>
+Soit la suite \((u_n)\) définie, pour tout entier naturel \(n\), par :
+<div class="formule">\[u_n=\int_0^1\frac{x^n}{1+x}\dd x.\]</div>
+
+  <ol><li> Calculer \(u_0=\displaystyle\int_0^1\frac{1}{1+x}\dd x\).
+  </li><li>
+
+    <ol><li> Démontrer que, pour tout entier naturel \(n\), \(u_{n+1}+u_n=\dfrac{1}{n+1}\).
+    </li><li> En déduire la valeur exacte de \(u_1\).
+  </li></ol>
+  </li><li> Démontrer que la suite \((u_n)\) est décroissante.
+</li></ol>
+</article><aside class="renvoi"><strong>Cours à lire</strong><div>Applications du calcul intégral prop. 11 à déf. 13</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside>
+<article class="exercice" id="exercice-28"><h3><span class="numero">Exercice 28</span> À l&#x27;oral</h3>
+
+  <ol><li> Déterminer, en unités d&#x27;aire, l&#x27;aire du domaine délimité par la courbe
+  représentative de la fonction carré, l&#x27;axe des abscisses et les droites d&#x27;équations
+  \(x=1\) et \(x=3\).
+  </li><li> \(f\) est une fonction définie et continue sur \(\R\) telle que
+  \(\displaystyle\int_3^7f(x)\dd x=10\). Calculer la valeur moyenne de \(f\) sur
+  \(\Intff{3}{7}\).
+</li></ol>
+</article><article class="exercice" id="exercice-29"><h3><span class="numero">Exercice 29</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=0{,}5x^2-3x+4\). On note \(\Cc\) sa courbe
+représentative.
+
+  <ol><li> Étudier le signe de la fonction \(f\) sur \(\R\).
+  </li><li> Déterminer l&#x27;aire, en unités d&#x27;aire, de la surface délimitée par la courbe \(\Cc\),
+  l&#x27;axe des abscisses et les droites d&#x27;équations \(x=1\) et \(x=2\).
+  </li><li> Déterminer l&#x27;aire, en unités d&#x27;aire, de la surface délimitée par la courbe \(\Cc\),
+  l&#x27;axe des abscisses et les droites d&#x27;équations \(x=2\) et \(x=4\).
+</li></ol>
+</article><article class="exercice" id="exercice-30"><h3><span class="numero">Exercice 30</span></h3>
+Soit \(f\) la fonction définie sur \(\R\) par :
+<div class="formule">\[f(x)=x^3-5x^2-4x+20.\]</div>
+On note \(\Cc\) sa courbe représentative.
+
+  <ol><li>
+
+    <ol><li> Montrer que, pour tout réel \(x\), <div class="formule">\[f(x)=\left(x^2-4\right)(x-5).\]</div>
+    </li><li> Étudier le signe de \(f(x)\) selon les valeurs de \(x\).
+  </li></ol>
+  </li><li> Calculer, en unités d&#x27;aire, l&#x27;aire de la surface délimitée par la courbe \(\Cc\),
+  l&#x27;axe des abscisses et les droites d&#x27;équations \(x=-2\) et \(x=2\).
+  </li><li> Calculer, en unités d&#x27;aire, l&#x27;aire de la surface délimitée par la courbe \(\Cc\),
+  l&#x27;axe des abscisses et les droites d&#x27;équations \(x=-2\) et \(x=5\).
+</li></ol>
+</article><article class="exercice" id="exercice-31"><h3><span class="numero">Exercice 31</span></h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par \(f(x)=\ln(x)\). On note \(\Cc\) sa
+courbe représentative dans un repère du plan.
+
+  <ol><li> Déterminer une équation de la tangente \(T\) à \(\Cc\) au point d&#x27;abscisse \(1\).
+  </li><li> Justifier que \(T\) est au-dessus de \(\Cc\) sur \(\Intoo{0}{+\infty}\).
+  </li><li> Déterminer, à l&#x27;aide d&#x27;une intégration par parties, l&#x27;aire, en unités d&#x27;aire, de
+  la surface délimitée par \(\Cc\), \(T\) et les droites d&#x27;équations \(x=1\) et \(x=\e\).
+</li></ol>
+<div class="indices"><details><summary>Indice 1</summary><div class="indice-contenu"><p>Repère le point où ln(x) change de signe.</p><details><summary>Indice 2</summary><div class="indice-contenu"><p>Détermine ce qui constitue la limite supérieure et la limite inférieure du domaine.</p><details><summary>Indice 3</summary><div class="indice-contenu"><p>Pour une aire positive, intègre la différence entre ces deux limites.</p></div></details></div></details></div></details></div><p><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-4" target="_blank" rel="noopener">Revoir le passage du cours<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></p></article><article class="exercice" id="exercice-32"><h3><span class="numero">Exercice 32</span> Aire et tangente</h3>
+Soit \(f\) la fonction définie sur \(\Intoo{0}{+\infty}\) par \(f(x)=\left(\ln(x)\right)^2\). On
+note \(\Cc\) sa courbe représentative dans un repère orthonormé d&#x27;origine O.
+
+  <ol><li> Étudier le sens de variation de la fonction \(f\).
+  </li><li> Déterminer les coordonnées du point d&#x27;intersection A de la courbe \(\Cc\) avec l&#x27;axe
+  des abscisses.
+  </li><li> Démontrer qu&#x27;il existe un unique point B de la courbe \(\Cc\) distinct de A tel que
+  la tangente à \(\Cc\) en B passe par l&#x27;origine du repère. Préciser les coordonnées de B.
+  </li><li> Déterminer l&#x27;aire, en unités d&#x27;aire, de la surface délimitée par la courbe \(\Cc\) et
+  les segments [OB] et [OA].
+</li></ol>
+<em>Piste pour la question 4 : utiliser deux intégrations par parties successives.</em>
+</article><article class="exercice" id="exercice-33"><h3><span class="numero">Exercice 33</span> Le nombre \(\ln(2)\)</h3>
+Soit \((u_n)\) la suite définie sur \(\N^*\) par
+<div class="formule">\[u_n=\frac{1}{n+1}+\frac{1}{n+2}+\dots+\frac{1}{2n}.\]</div>
+
+  <ol><li> Soit \(k\) un entier naturel non nul.
+
+    <ol><li> Justifier que, pour tout réel \(t\) de l&#x27;intervalle \(\Intff{n+k}{n+k+1}\),
+    \(\dfrac1t\leqslant\dfrac{1}{n+k}\).
+    </li><li> En déduire que <div class="formule">\[\int_{n+k}^{n+k+1}\frac1t\dd t\leqslant\frac{1}{n+k}.\]</div>
+    </li><li> Par une démarche analogue sur l&#x27;intervalle \(\Intff{n+k-1}{n+k}\), justifier que
+    <div class="formule">\[\frac{1}{n+k}\leqslant\int_{n+k-1}^{n+k}\frac1t\dd t.\]</div>
+  </li></ol>
+  </li><li> Montrer que, pour tout entier naturel \(n\) non nul :
+  <div class="formule">\[\ln\left(\frac{2n+1}{n+1}\right)\leqslant u_n\leqslant\ln(2).\]</div>
+  </li><li> En déduire la limite de la suite \((u_n)\).
+</li></ol>
+<em>Piste pour la question 2 : utiliser la relation de Chasles.</em>
+</article></section><section class="partie partie-2 autonomie" id="fiche-2"><h2><span>2</span> <b>Autonomie</b></h2>
+<aside class="renvoi"><strong>Cours à lire</strong><div>Intégrale d&#x27;une fonction continue et positive déf. 1 et prop. 2</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-1" target="_blank" rel="noopener">Partie 1<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-34"><h3><span class="numero">Exercice 34</span> Des aires de trapèzes</h3><span id="au:1"></span>
+On considère une fonction \(f\), continue et positive sur \(\Intff{-2}{5}\), dont la courbe
+représentative \(\Cc\) est tracée ci-dessous dans un repère orthonormé.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-012.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Déterminer les valeurs de
+<div class="formule">\[\int_{-2}^{0}f(x)\dd x,\qquad\int_{0}^{5}f(x)\dd x,\]</div>
+<div class="formule">\[\int_{-1}^{3}f(x)\dd x\qquad\text{et}\qquad\int_{-2}^{5}f(x)\dd x.\]</div>
+<p class="navigation-correction"><a href="#correction-34">Voir la correction</a></p></article><article class="exercice" id="exercice-35"><h3><span class="numero">Exercice 35</span> Compter les carreaux</h3><span id="au:2"></span>
+On considère la fonction \(f\), continue et positive sur \(\Intff{-4}{5}\), dont la courbe
+représentative \(\Cc\) est donnée ci-dessous dans un repère orthonormé.
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-013.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+Donner un encadrement de \(\displaystyle\int_{-4}^{5}f(x)\dd x\) par deux entiers.
+<p class="navigation-correction"><a href="#correction-35">Voir la correction</a></p></article><article class="exercice" id="exercice-36"><h3><span class="numero">Exercice 36</span> Une fonction affine</h3><span id="au:3"></span>
+Pour tout réel \(x\), on pose \(f(x)=2x+8\). Calculer \(\displaystyle\int_{-3}^{5}f(x)\dd x\).
+<p class="navigation-correction"><a href="#correction-36">Voir la correction</a></p></article><article class="exercice" id="exercice-37"><h3><span class="numero">Exercice 37</span> Valeur absolue</h3><span id="au:4"></span>
+On rappelle que, pour tout réel \(x\), \(|x|=\max(x\pv -x)\). Déterminer
+\(\displaystyle\int_{-3}^{5}|x|\dd x\).
+<p class="navigation-correction"><a href="#correction-37">Voir la correction</a></p></article><article class="exercice" id="exercice-38"><h3><span class="numero">Exercice 38</span> Une borne variable</h3><span id="au:5"></span>
+Soit \(x\) un réel supérieur ou égal à \(4\). Exprimer \(\displaystyle\int_{4}^{x}(2t+3)\dd t\) en
+fonction de \(x\).
+<p class="navigation-correction"><a href="#correction-38">Voir la correction</a></p></article><article class="exercice" id="exercice-39"><h3><span class="numero">Exercice 39</span> Retrouver une fonction affine</h3><span id="au:6"></span>
+Soit \(f\) une fonction affine, que l&#x27;on suppose positive sur \(\Intff{-3}{5}\), telle que
+<div class="formule">\[\int_{-3}^{5}f(x)\dd x=24\qquad\text{et}\qquad\int_{1}^{5}f(x)\dd x=14.\]</div>
+Donner une expression de \(f(x)\) pour tout réel \(x\).
+<p class="navigation-correction"><a href="#correction-39">Voir la correction</a></p></article><article class="exercice" id="exercice-40"><h3><span class="numero">Exercice 40</span> Un demi-disque</h3><span id="au:7"></span>
+Soit \(f\) la fonction définie pour tout réel \(x\in\Intff{-1}{1}\) par \(f(x)=\sqrt{1-x^2}\).
+Après avoir déterminé la nature de la courbe représentative de \(f\) dans un repère
+orthonormé, déterminer la valeur de \(\displaystyle\int_{-1}^{1}f(x)\dd x\).
+<p class="navigation-correction"><a href="#correction-40">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Intégrale d&#x27;une fonction continue th. 3 à cor. 7</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-2" target="_blank" rel="noopener">Partie 2<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-41"><h3><span class="numero">Exercice 41</span> Calculs d&#x27;intégrales</h3><span id="au:8"></span>
+Calculer les intégrales suivantes.
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td><strong>a.</strong> \(\displaystyle\int_{-5}^{7}\sqrt2\dd x\) </td><td>
+  <strong>b.</strong> \(\displaystyle\int_{-2}^{4}\left(x^2+3x+4\right)\dd x\)</td></tr><tr><td><strong>c.</strong> \(\displaystyle\int_{3}^{14}\frac1x\dd x\) </td><td>
+  <strong>d.</strong> \(\displaystyle\int_{-1}^{1}\left(x^4-x^2+x-1\right)\dd x\)</td></tr><tr><td><strong>e.</strong> \(\displaystyle\int_{0}^{10}\e^{-5x}\dd x\) </td><td>
+  <strong>f.</strong> \(\displaystyle\int_{-2}^{2}\left(8x^5+5x^3+2x\right)\dd x\)</td></tr><tr><td><strong>g.</strong> \(\displaystyle\int_{0}^{1}\e^{2x}\dd x\) </td><td>
+  <strong>h.</strong> \(\displaystyle\int_{0}^{2}(x+1)(x+2)\dd x\)</td></tr><tr><td><strong>i.</strong> \(\displaystyle\int_{1}^{9}\frac{3}{2\sqrt x}\dd x\) </td><td>
+  <strong>j.</strong> \(\displaystyle\int_{1}^{2}\frac{x+1}{x^3}\dd x\)</td></tr><tr><td><strong>k.</strong> \(\displaystyle\int_{0}^{1}\frac{1}{1+x}\dd x\) </td><td>
+  <strong>l.</strong> \(\displaystyle\int_{3}^{7}\frac{1}{x^2}\dd x\)</td></tr></tbody></table></div>
+</div>
+<p class="navigation-correction"><a href="#correction-41">Voir la correction</a></p></article><article class="exercice" id="exercice-42"><h3><span class="numero">Exercice 42</span> Reconnaître une forme</h3><span id="au:9"></span>
+Calculer les intégrales suivantes.
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td><strong>a.</strong> \(\displaystyle\int_{-2}^{4}2x\e^{x^2}\dd x\) </td><td>
+  <strong>b.</strong> \(\displaystyle\int_{2}^{\e}\frac{1}{x\ln(x)}\dd x\)</td></tr><tr><td><strong>c.</strong> \(\displaystyle\int_{1}^{3}\frac{\e^{\frac1x}}{x^2}\dd x\) </td><td>
+  <strong>d.</strong> \(\displaystyle\int_{0}^{4}\frac{2x}{1+x^2}\dd x\)</td></tr><tr><td><strong>e.</strong> \(\displaystyle\int_{-1}^{4}\frac{x}{\sqrt{9+x^2}}\dd x\) </td><td>
+  <strong>f.</strong> \(\displaystyle\int_{-3}^{2}\frac{\e^x}{\left(1+\e^x\right)^2}\dd x\)</td></tr></tbody></table></div>
+</div>
+<p class="navigation-correction"><a href="#correction-42">Voir la correction</a></p></article><article class="exercice" id="exercice-43"><h3><span class="numero">Exercice 43</span> Décomposer pour intégrer</h3><span id="au:10"></span>
+Pour tout réel \(x&gt;-1\), on pose \(f(x)=\dfrac{x}{(x+1)^2}\).
+
+  <ol><li> Montrer que, pour tout réel \(x&gt;-1\), \(f(x)=\dfrac{1}{x+1}-\dfrac{1}{(x+1)^2}\).
+  </li><li> En déduire une primitive de \(f\) sur \(\Intoo{-1}{+\infty}\).
+  </li><li> Calculer alors \(\displaystyle\int_{1}^{3}f(x)\dd x\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-43">Voir la correction</a></p></article><article class="exercice" id="exercice-44"><h3><span class="numero">Exercice 44</span> Intégrales trigonométriques</h3><span id="au:11"></span>
+Calculer les intégrales suivantes.
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td><strong>a.</strong> \(\displaystyle\int_{0}^{\pi}\cos(x)\dd x\) </td><td>
+  <strong>b.</strong> \(\displaystyle\int_{0}^{\frac\pi4}\sin(x)\dd x\)</td></tr><tr><td><strong>c.</strong> \(\displaystyle\int_{0}^{\frac\pi6}\sin(2x)\dd x\) </td><td>
+  <strong>d.</strong> \(\displaystyle\int_{0}^{\pi}\cos(x)\sin^3(x)\dd x\)</td></tr><tr><td><strong>e.</strong> \(\displaystyle\int_{0}^{\sqrt\pi}x\cos\left(2x^2\right)\dd x\) </td><td>
+  <strong>f.</strong> \(\displaystyle\int_{0}^{\frac\pi4}\frac{\sin(x)}{1-\sin^2(x)}\dd x\)</td></tr></tbody></table></div>
+</div>
+<p class="navigation-correction"><a href="#correction-44">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Propriétés de l&#x27;intégrale, intégration par parties prop. 8 à th. 10</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-3" target="_blank" rel="noopener">Partie 3<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-45"><h3><span class="numero">Exercice 45</span> Une fonction par morceaux</h3><span id="au:12"></span>
+On considère la fonction \(f\) définie pour tout réel \(x\) par
+<div class="formule">\[f(x)=\begin{cases}x^2+x &amp; \text{si } x&lt;-1,\\ 2x^3-x+1 &amp; \text{si } x\geqslant-1.\end{cases}\]</div>
+Justifier que \(f\) est continue sur \(\Intff{-4}{1}\), puis calculer
+\(\displaystyle\int_{-4}^{1}f(t)\dd t\).
+<p class="navigation-correction"><a href="#correction-45">Voir la correction</a></p></article><article class="exercice" id="exercice-46"><h3><span class="numero">Exercice 46</span> Un détour</h3><span id="au:13"></span>
+Déterminer la valeur de \(\displaystyle\int_{0}^{1}\frac{1}{1+\e^x}\dd x\) en utilisant celle de
+<div class="formule">\[\int_{0}^{1}\frac{\e^x}{1+\e^x}\dd x+\int_{0}^{1}\frac{1}{1+\e^x}\dd x.\]</div>
+<p class="navigation-correction"><a href="#correction-46">Voir la correction</a></p></article><article class="exercice" id="exercice-47"><h3><span class="numero">Exercice 47</span> Une suite majorée</h3><span id="au:14"></span>
+Pour tout entier naturel \(n\), on pose \(u_n=\displaystyle\int_{0}^{n}\e^{-x^2}\dd x\).
+
+  <ol><li> Montrer que la suite \((u_n)\) est croissante.
+  </li><li> Montrer que, pour tout réel \(x\geqslant0\), on a \(-x^2\leqslant-2x+1\), puis que
+  \(\e^{-x^2}\leqslant\e^{-2x+1}\).
+  </li><li> En déduire que, pour tout entier naturel \(n\), \(u_n\leqslant\frac{\e}{2}\).
+  </li><li> En déduire que la suite \((u_n)\) converge. On ne cherchera pas à calculer sa limite.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-47">Voir la correction</a></p></article><article class="exercice" id="exercice-48"><h3><span class="numero">Exercice 48</span> Intégrer par parties</h3><span id="au:15"></span>
+À l&#x27;aide d&#x27;une intégration par parties, calculer \(\displaystyle\int_{1}^{4}x\ln(x)\dd x\).
+<p class="navigation-correction"><a href="#correction-48">Voir la correction</a></p></article><article class="exercice" id="exercice-49"><h3><span class="numero">Exercice 49</span> Le carré du logarithme</h3><span id="au:16"></span>
+On note
+<div class="formule">\[I=\int_{1}^{\e}\ln(x)\dd x\qquad\text{et}\qquad J=\int_{1}^{\e}\big(\ln(x)\big)^2\dd x.\]</div>
+
+  <ol><li> Rappeler la valeur de \(I\) (voir le cours).
+  </li><li> À l&#x27;aide d&#x27;une intégration par parties, déterminer la valeur de \(J\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-49">Voir la correction</a></p></article><article class="exercice" id="exercice-50"><h3><span class="numero">Exercice 50</span> Deux intégrations par parties</h3><span id="au:17"></span>
+En utilisant deux intégrations par parties successives, déterminer
+\(\displaystyle\int_{0}^{1}x^2\e^x\dd x\).
+<p class="navigation-correction"><a href="#correction-50">Voir la correction</a></p></article><article class="exercice" id="exercice-51"><h3><span class="numero">Exercice 51</span> Une relation de récurrence</h3><span id="au:18"></span>
+Pour tout entier naturel \(n\), on pose
+<div class="formule">\[I_n=\int_{0}^{1}x^n\e^{1-x}\dd x\]</div>
+(en particulier, \(I_0=\displaystyle\int_{0}^{1}\e^{1-x}\dd x\)).
+
+  <ol><li> Calculer la valeur exacte de \(I_0\).
+  </li><li> À l&#x27;aide d&#x27;une intégration par parties, montrer que, pour tout entier naturel \(n\),
+  <div class="formule">\[I_{n+1}=-1+(n+1)I_n.\]</div>
+  </li><li> En déduire les valeurs de \(I_1\) et \(I_2\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-51">Voir la correction</a></p></article><article class="exercice" id="exercice-52"><h3><span class="numero">Exercice 52</span> Encadrer, puis calculer</h3><span id="au:19"></span>
+Pour tout réel \(x\), on pose \(f(x)=x^2\e^{-x}\).
+
+  <ol><li> Construire le tableau de variations de \(f\) sur \(\R\). On précisera les limites en
+  \(-\infty\) et en \(+\infty\).
+  </li><li> Trouver deux réels \(m\) et \(M\) tels que, pour tout réel \(x\in\Intff{0}{4}\),
+  \(m\leqslant f(x)\leqslant M\).
+  </li><li> En déduire un encadrement de \(\displaystyle\int_{0}^{4}f(x)\dd x\).
+  </li><li> Chercher trois réels \(a\), \(b\) et \(c\) tels que la fonction
+  \(x\longmapsto\left(ax^2+bx+c\right)\e^{-x}\) soit une primitive de \(f\) sur \(\R\), et en
+  déduire la valeur exacte de \(\displaystyle\int_{0}^{4}f(x)\dd x\).
+  </li><li> Retrouver cette valeur à l&#x27;aide de deux intégrations par parties successives.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-52">Voir la correction</a></p></article><article class="exercice" id="exercice-53"><h3><span class="numero">Exercice 53</span> Intégrer l&#x27;arcsinus</h3><span id="au:20"></span>
+On a défini, dans l&#x27;exercice « La fonction arcsinus  »du chapitre 9, la fonction
+\(\arcsin\) sur \(\Intff{-1}{1}\) : \(\arcsin(x)\) est l&#x27;unique réel \(a\) de
+\(\Intff{-\frac\pi2}{\frac\pi2}\) tel que \(\sin(a)=x\). On a vu qu&#x27;elle est dérivable sur
+\(\Intoo{-1}{1}\) et que, pour tout \(x\in\Intoo{-1}{1}\),
+<div class="formule">\[\arcsin&#x27;(x)=\frac{1}{\sqrt{1-x^2}}.\]</div>
+À l&#x27;aide d&#x27;une intégration par parties, déterminer
+\(\displaystyle\int_{0}^{\frac12}\arcsin(x)\dd x\).
+<p class="navigation-correction"><a href="#correction-53">Voir la correction</a></p></article><article class="exercice" id="exercice-54"><h3><span class="numero">Exercice 54</span> Une suite d&#x27;intégrales</h3><span id="au:21"></span>
+Pour tout \(n\in\N\), on pose \(I_n=\displaystyle\int_{0}^{1}x^n\ln(1+x)\dd x\).
+
+  <ol><li> Calculer \(I_0\).
+  </li><li> Montrer que la suite \((I_n)\) est positive et décroissante. Que peut-on en déduire ?
+  </li><li>
+
+    <ol><li> Montrer que, pour tout entier naturel \(n\) et tout \(x\in\Intff{0}{1}\),
+    \(x^n\ln(1+x)\leqslant x^n\).
+    </li><li> En déduire que, pour tout \(n\in\N\), \(I_n\leqslant\dfrac{1}{n+1}\).
+    </li><li> En déduire \(\displaystyle\lim_{n\to+\infty}I_n\).
+  </li></ol>
+  </li><li>
+
+    <ol><li> En effectuant une intégration par parties, montrer que, pour tout entier naturel
+    \(n\),
+    <div class="formule">\[I_n=\frac{\ln(2)}{n+1}-\frac{1}{n+1}\int_{0}^{1}\frac{x^{n+1}}{1+x}\dd x.\]</div>
+    </li><li> Étudier la convergence de la suite \((nI_n)\).
+  </li></ol>
+</li></ol>
+<p class="navigation-correction"><a href="#correction-54">Voir la correction</a></p></article><aside class="renvoi"><strong>Cours à lire</strong><div>Applications du calcul intégral prop. 11 à déf. 13</div><div class="renvoi-liens"><a href="Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html#partie-4" target="_blank" rel="noopener">Partie 4<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a></div></aside><article class="exercice" id="exercice-55"><h3><span class="numero">Exercice 55</span> Valeurs moyennes</h3><span id="au:22"></span>
+Déterminer la valeur moyenne de la fonction \(f\) sur l&#x27;intervalle \(I\) dans chacun des cas
+suivants.
+
+  <ol><li> \(f:x\longmapsto3x+2\) et \(I=\Intff{-2}{3}\).
+  </li><li> \(f:x\longmapsto-x^2+4x\) et \(I=\Intff{0}{4}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-55">Voir la correction</a></p></article><article class="exercice" id="exercice-56"><h3><span class="numero">Exercice 56</span> Moyenne d&#x27;une fonction affine</h3><span id="au:23"></span>
+Soit \(f\) une fonction affine et \(a&lt;b\) deux réels. Montrer que la valeur moyenne de \(f\) sur
+l&#x27;intervalle \(\Intff{a}{b}\) vaut \(\dfrac{f(a)+f(b)}{2}\).
+<p class="navigation-correction"><a href="#correction-56">Voir la correction</a></p></article><article class="exercice" id="exercice-57"><h3><span class="numero">Exercice 57</span> Bénéfice moyen</h3><span id="au:24"></span>
+Le bénéfice, en milliers d&#x27;euros, que réalise une entreprise lorsqu&#x27;elle fabrique \(x\)
+milliers de pièces est égal à
+<div class="formule">\[f(x)=\frac{5\ln(x)}{x}+3.\]</div>
+
+  <ol><li> Montrer que \(F:x\longmapsto\dfrac{5\big(\ln(x)\big)^2}{2}+3x\) est une primitive de
+  \(f\) sur \(\Intff{2}{4}\).
+  </li><li> Calculer la valeur moyenne du bénéfice lorsque la production varie de 2 000 à
+  4 000 pièces.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-57">Voir la correction</a></p></article><article class="exercice" id="exercice-58"><h3><span class="numero">Exercice 58</span> L&#x27;aire d&#x27;un logo</h3><span id="au:25"></span>
+Un publicitaire dessine un logo à l&#x27;aide des courbes \(\Cc_f\) et \(\Cc_g\) des fonctions \(f\) et
+\(g\) définies sur \(\R\) par
+<div class="formule">\[f(x)=\e^{-x}\big(-\cos(x)+\sin(x)+1\big)\]</div>
+et
+<div class="formule">\[g(x)=-\e^{-x}\cos(x).\]</div>
+Le logo est le domaine délimité par \(\Cc_f\), \(\Cc_g\) et les droites d&#x27;équations
+\(x=-\frac\pi2\) et \(x=\frac{3\pi}{2}\) (exercice « Un logo  »du chapitre 9, où l&#x27;on a
+montré que \(\Cc_f\) est au-dessus de \(\Cc_g\)).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/exercices-014.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+
+  <ol><li> Montrer que la fonction \(H\) définie sur \(\R\) par
+  <div class="formule">\[H(x)=\left(-\frac{\cos(x)}{2}-\frac{\sin(x)}{2}-1\right)\e^{-x}\]</div>
+  est une primitive de la fonction \(x\longmapsto\big(\sin(x)+1\big)\e^{-x}\) sur \(\R\).
+  </li><li> En déduire l&#x27;aire du logo, en unités d&#x27;aire.
+</li></ol>
+<p class="navigation-correction"><a href="#correction-58">Voir la correction</a></p></article><article class="exercice" id="exercice-59"><h3><span class="numero">Exercice 59</span> Intensité efficace</h3><span id="au:26"></span>
+Soit \(f\) une fonction continue sur un intervalle \(\Intff{a}{b}\). On appelle <em>valeur
+efficace</em> de \(f\) sur \(\Intff{a}{b}\) la racine carrée de la valeur moyenne de \(f^2\) sur
+\(\Intff{a}{b}\).<br><br>En électricité, la valeur efficace d&#x27;un courant variable au cours du temps est l&#x27;intensité
+du courant continu qui produirait le même échauffement dans une résistance. En régime
+sinusoïdal, l&#x27;intensité du courant est donnée par une fonction
+\(i:t\longmapsto I_{\max}\sin(\omega t)\), où \(I_{\max}\) et \(\omega\) sont deux réels
+strictement positifs (\(\omega\) est la pulsation du signal). On travaille sur l&#x27;intervalle
+\(\Intff{0}{\frac{2\pi}{\omega}}\).
+
+  <ol><li> Montrer que la fonction
+  <div class="formule">\[F:t\longmapsto\frac{I_{\max}^2}{2}\left(t-\frac{\sin(\omega t)\cos(\omega t)}{\omega}\right)\]</div>
+  est une primitive de \(i^2\) sur \(\Intff{0}{\frac{2\pi}{\omega}}\).
+  </li><li> En déduire que l&#x27;intensité efficace d&#x27;un tel courant vaut
+  \(\dfrac{I_{\max}}{\sqrt2}\).
+</li></ol>
+<p class="navigation-correction"><a href="#correction-59">Voir la correction</a></p></article></section><section class="partie partie-3 plus-loin" id="fiche-3"><h2><span>3</span> <b>Pour aller plus loin  <span class="fusees" aria-label="Approfondissement">🚀</span></b></h2><article class="exercice" id="exercice-60"><h3><span class="numero">Exercice 60</span> Une fonction intégrale  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On considère l&#x27;intervalle \(I=\Intoo{1}{+\infty}\) et la fonction numérique \(f\) définie par
+<div class="formule">\[f(x)=\int_{\e}^{x}\frac{\dd t}{\ln(t)}.\]</div>
+
+  <ol><li> Montrer que \(f(x)\) existe pour tout \(x\in I\).
+  </li><li> Étudier les variations de \(f\) sur \(I\).
+  </li><li> Utiliser la relation :
+  <div class="formule">\[\forall x\in\R_+^*,\quad\ln(x)\leqslant x-1\]</div>
+  et la croissance de l&#x27;intégrale pour calculer les limites aux bornes
+  <div class="formule">\[\lim_{x\to1^+}f\quad\text{et}\quad\lim_{x\to+\infty}f.\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-61"><h3><span class="numero">Exercice 61</span> La bosse glissante  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+Pour tout \(n\in\N\), on considère la fonction numérique \(f_n\) définie sur \(\Intff{0}{1}\) et
+l&#x27;intégrale \(I_n\) définie par
+<div class="formule">\[f_n(x)=n^2x(1-x)^n\quad\text{et}\quad I_n=\int_0^1f_n(t)\dd t.\]</div>
+
+  <ol><li> Étudier pour tout \(n\) les variations de la fonction \(x\mapsto f_n(x)\) sur
+  \(\Intff{0}{1}\).
+  </li><li> Montrer que
+  <div class="formule">\[\lim_{n\to+\infty}f_n\left(\frac{1}{n+1}\right)=+\infty \tag{1}\]</div>
+  </li><li> Montrer que
+  <div class="formule">\[\forall x\in\Intff{0}{1},\quad\lim_{n\to+\infty}f_n(x)=0 \tag{2}\]</div>
+  </li><li> Calculer explicitement \(I_n\) en intégrant par parties.
+  </li><li> En déduire que
+  <div class="formule">\[\lim_{n\to+\infty}I_n=1 \tag{3}\]</div>
+  </li><li> Expliquer la contradiction apparente que présentent entre elles les relations (1),
+  (2) et (3).
+</li></ol>
+</article><article class="exercice" id="exercice-62"><h3><span class="numero">Exercice 62</span> Factorielle  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Soit \(n\) un entier \(\geqslant0\) et \(x\) un réel. On considère l&#x27;intégrale
+<div class="formule">\[I_n(x)=\int_0^x\e^{-t}t^n\dd t.\]</div>
+
+  <ol><li> Calculer \(I_{n+1}(x)\) en fonction de \(I_n(x)\) en intégrant par parties.
+  </li><li> En déduire que
+  <div class="formule">\[\lim_{x\to+\infty}I_n(x)=n!\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-63"><h3><span class="numero">Exercice 63</span> Wallis  <span class="fusees" aria-label="Approfondissement">🚀🚀🚀</span></h3>
+<span id="ex:wallis"></span>
+Pour tout \(n\in\N\), on considère l&#x27;intégrale
+<div class="formule">\[I_n=\int_0^{\frac\pi2}\cos^n(t)\dd t.\]</div>
+
+  <ol><li> Intégrer \(I_n\) par parties en écrivant : \(\cos^n(t)=\cos^{n-1}(t)\times\cos(t)\).
+  En déduire la relation :
+  <div class="formule">\[\forall n\geqslant2,\quad I_n=\frac{n-1}{n}I_{n-2} \tag{1}\]</div>
+  </li><li> En déduire que pour tout \(n\in\N\) on a
+  <div class="formule">\[I_{2n}=\frac{(2n)!}{4^n\,n!^2}\times\frac\pi2.\]</div>
+  </li><li> Montrer que la suite \((I_n)\) est décroissante.
+  </li><li> Montrer que la suite \(\big((n+1)I_nI_{n+1}\big)\) est constante.
+  </li><li> En déduire que
+  <div class="formule">\[\lim_{n\to+\infty}\frac{I_n}{\sqrt{\frac{\pi}{2n}}}=1.\]</div>
+  </li><li> Montrer que la suite \(\left(\sqrt n\,\dfrac{(2n)!}{4^n\,n!^2}\right)\) admet une
+  limite que l&#x27;on déterminera.
+</li></ol>
+</article><article class="exercice" id="exercice-64"><h3><span class="numero">Exercice 64</span> Intégrale de Gauss  <span class="fusees" aria-label="Approfondissement">🚀🚀🚀</span></h3>
+On veut calculer la limite, quand \(A\) tend vers \(+\infty\), de
+<div class="formule">\[G(A)=\int_0^A\e^{-t^2}\dd t.\]</div>
+On note \(I_n=\displaystyle\int_0^{\frac\pi2}\cos^n(t)\dd t\) les intégrales de Wallis de
+l&#x27;exercice <a href="#ex:wallis">63</a>, dont on admet le résultat de la question 5 :
+<div class="formule">\[\lim_{n\to+\infty}\frac{I_n}{\sqrt{\frac{\pi}{2n}}}=1.\]</div>
+On pourra utiliser librement les résultats de l&#x27;exercice <a href="#ex:wallis">63</a>.<br><br><strong>Partie A : la fonction tangente</strong><br><br>
+On définit la fonction \(\tan\) sur \(\Intoo{-\frac\pi2}{\frac\pi2}\) par
+<div class="formule">\[\tan(x)=\frac{\sin(x)}{\cos(x)}.\]</div>
+
+  <ol><li> Justifier que \(\tan\) est bien définie sur \(\Intoo{-\frac\pi2}{\frac\pi2}\).
+  </li><li> Montrer que \(\tan\) est dérivable sur cet intervalle et que
+  <div class="formule">\[\tan&#x27;=\frac{1}{\cos^2}=1+\tan^2.\]</div>
+  </li><li> Étudier les variations de \(\tan\), puis calculer \(\tan(0)\) et
+  \(\tan\left(\frac\pi4\right)\).
+</li></ol><strong>Partie B : le changement de variable</strong><br><br>
+Soit \(f\) une fonction continue sur un intervalle \(J\) et \(\varphi\) une fonction dérivable
+sur un intervalle \(\Intff{\alpha}{\beta}\), de dérivée continue, et à valeurs dans \(J\).
+
+  <ol start="4"><li> Soit \(F\) une primitive de \(f\) sur \(J\). Calculer la dérivée de la fonction
+  \(t\mapsto F\big(\varphi(t)\big)\), puis en déduire que
+  <div class="formule">\[\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\dd x
+    =\int_\alpha^\beta f\big(\varphi(t)\big)\varphi&#x27;(t)\dd t.\]</div>
+  </li><li> Calculer \(\displaystyle\int_0^1\sqrt{1-x^2}\dd x\) en posant \(x=\sin(t)\).
+  Interpréter géométriquement le résultat.
+  </li><li> Montrer que, pour tout entier \(n\geqslant1\) :
+  <div class="formule">\[\int_0^1\left(1-x^2\right)^n\dd x=I_{2n+1}\]</div>
+  et
+  <div class="formule">\[\int_0^1\frac{\dd x}{\left(1+x^2\right)^n}=\int_0^{\frac\pi4}\cos^{2n-2}(t)\dd t.\]</div>
+  </li><li> Montrer que, pour tout entier \(n\geqslant1\) :
+  <div class="formule">\[\int_0^{\sqrt n}\e^{-t^2}\dd t=\sqrt n\int_0^1\e^{-nx^2}\dd x.\]</div>
+</li></ol><strong>Partie C : un encadrement</strong><ol start="8"><li> Montrer que, pour tout \(x\in\Intff{0}{1}\) :
+  <div class="formule">\[1-x^2\leqslant\e^{-x^2}\leqslant\frac{1}{1+x^2}.\]</div>
+  </li><li> En déduire que, pour tout entier \(n\geqslant1\) :
+  <div class="formule">\[\sqrt n\,I_{2n+1}\leqslant\int_0^{\sqrt n}\e^{-t^2}\dd t\leqslant\sqrt n\,I_{2n-2}.\]</div>
+</li></ol><strong>Partie D : la limite</strong><ol start="10"><li> Montrer que
+  <div class="formule">\[\lim_{n\to+\infty}\sqrt n\,I_{2n+1}=\lim_{n\to+\infty}\sqrt n\,I_{2n-2}
+    =\frac{\sqrt\pi}{2}.\]</div>
+  </li><li> En déduire que
+  <div class="formule">\[\lim_{A\to+\infty}\int_0^A\e^{-t^2}\dd t=\frac{\sqrt\pi}{2}.\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-65"><h3><span class="numero">Exercice 65</span> Deux intégrales liées  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+Pour tout entier \(n\geqslant0\), on considère les intégrales suivantes
+<div class="formule">\[I_n=\int_0^{\frac\pi2}\e^{-nx}\sin(x)\dd x\]</div>
+et
+<div class="formule">\[J_n=\int_0^{\frac\pi2}\e^{-nx}\cos(x)\dd x.\]</div>
+
+  <ol><li> Calculer \(I_0\) et \(J_0\).
+  </li><li> Démontrer les relations suivantes pour tout \(n\in\N\) (on pourra intégrer par
+  parties) :
+  <div class="formule">\[\left\{\begin{array}{rcl}
+    I_n+nJ_n &amp; = &amp; 1\\
+    -nI_n+J_n &amp; = &amp; \e^{-\frac{n\pi}{2}}
+  \end{array}\right.\]</div>
+  </li><li> En déduire le calcul effectif de \(I_n\) et \(J_n\).
+  </li><li> Calculer les limites des suites \((I_n)\) et \((J_n)\).
+</li></ol>
+</article><article class="exercice" id="exercice-66"><h3><span class="numero">Exercice 66</span> Trois intégrales  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On considère les intégrales suivantes
+<div class="formule">\[A=\int_0^1\frac{\e^x}{1+\e^x}\dd x,\qquad B=\int_0^1\frac{\e^x}{(1+\e^x)^2}\dd x,\]</div>
+<div class="formule">\[C=\int_0^1\frac{1}{(1+\e^x)^2}\dd x.\]</div>
+
+  <ol><li> Calculer \(A\) et \(B\).
+  </li><li> Déterminer les réels \(a\), \(b\) et \(c\) tels que \(\forall t\neq-1\) on ait
+  <div class="formule">\[\frac{1}{(1+t)^2}=a+\frac{bt}{1+t}+\frac{ct}{(1+t)^2}.\]</div>
+  </li><li> Déduire des questions précédentes le calcul de \(C\). Vérifier qu&#x27;on trouve
+  <div class="formule">\[C=\frac12+\frac{1}{1+\e}-\ln\left(\frac{1+\e}{2}\right).\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-67"><h3><span class="numero">Exercice 67</span> Constante d&#x27;Euler  <span class="fusees" aria-label="Approfondissement">🚀🚀🚀</span></h3>
+On note \(\gamma\) la constante d&#x27;Euler : \(\gamma=0{,}5772\ldots\)<br><br><strong>Partie A</strong>  On rappelle la formule :
+<div class="formule">\[\forall x\in\R_+^*,\quad\ln(x)\leqslant x-1.\]</div>
+
+  <ol><li> En déduire qu&#x27;on a pour tout \(n\in\N^*\) les relations suivantes :
+  <div class="formule">\[\begin{aligned}
+    \ln\left(\frac{n+1}{n}\right)&amp;\leqslant\frac1n \qquad\text{(1)}\\
+    \ln\left(\frac{n+1}{n}\right)&amp;\geqslant\frac{1}{n+1} \qquad\text{(2)}
+  \end{aligned}\]</div>
+</li></ol>
+<strong>Partie B</strong>  On définit sur \(\N^*\) les suites \((u_n)\), \((v_n)\) et \((w_n)\) par les
+formules suivantes :
+<div class="formule">\[u_n=\sum_{k=1}^{n}\frac1k-\ln(n),\]</div>
+<div class="formule">\[v_n=u_n-\frac1n,\qquad w_n=\frac12(u_n+v_n).\]</div>
+
+  <ol start="2"><li> Déduire des relations (1) et (2) que les suites \((u_n)\) et \((v_n)\) sont convergentes
+  et de même limite.<br><br>  <em>On note dorénavant \(\gamma\) la limite commune des suites \((u_n)\) et \((v_n)\).</em>
+  </li><li> Montrer que pour tout \(n\in\N^*\) on a
+  <div class="formule">\[\left|w_n-\gamma\right|\leqslant\frac{1}{2n}.\]</div>
+  </li><li> Vérifier la formule suivante
+  <div class="formule">\[w_{n+1}-w_n=\int_n^{n+1}\frac{(t-n)(n+1-t)}{t^3}\dd t\]</div>
+  pour tout \(n\in\N^*\).
+  </li><li> En déduire la relation suivante
+  <div class="formule">\[0\leqslant w_{n+1}-w_n\leqslant\int_n^{n+1}\frac{\dd t}{4t^3}\]</div>
+  pour tout \(n\in\N^*\)
+  (on pourra étudier le maximum de la fonction \(t\mapsto(t-n)(n+1-t)\) sur l&#x27;intervalle
+  d&#x27;intégration).
+  </li><li> En déduire un encadrement de \(w_{n+p}-w_n\) pour tous les entiers \(n,p\geqslant1\),
+  puis la relation
+  <div class="formule">\[\forall n\in\N^*,\quad0\leqslant\gamma-w_n\leqslant\frac{1}{8n^2}.\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-68"><h3><span class="numero">Exercice 68</span> Deux aires égales  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+On considère les fonctions \(f\) et \(g\), définies sur \(\R\) par les formules suivantes :
+<div class="formule">\[f(x)=x\e^{-x}\qquad g(x)=x^2\e^{-x}.\]</div>
+On note \(\Cc_f\) et \(\Cc_g\) leur graphe respectif dans un repère orthogonal.
+
+  <ol><li> Déterminer les variations de \(f\) et \(g\) sur \(\R\).
+  </li><li> Esquisser les tracés de \(\Cc_f\) et \(\Cc_g\) en prenant une échelle assez grande en
+  ordonnée.
+  </li><li> Déterminer par identification une primitive de \(f-g\) sur \(\R\) sous la forme :
+  <div class="formule">\[x\mapsto\left(ax^2+bx+c\right)\e^{-x}.\]</div>
+  </li><li> En déduire les formules suivantes :
+  <div class="formule">\[\int_0^1\big(f(x)-g(x)\big)\dd x=\frac3\e-1\]</div>
+  <div class="formule">\[\int_1^a\big(g(x)-f(x)\big)\dd x=\frac3\e-\left(1+a+a^2\right)\e^{-a}\]</div>
+  pour tout \(a\in\R\).
+  </li><li> On admet que sur l&#x27;intervalle \(\Intff{0}{1}\), la courbe \(\Cc_f\) est au-dessus de
+  \(\Cc_g\) et que sur l&#x27;intervalle \(\Intfo{1}{+\infty}\), ce soit le contraire. On considère
+  un réel \(a\geqslant1\), et on introduit les réels suivants :
+
+    <ul><li> \(A\) = l&#x27;aire de la partie du plan située entre les courbes \(\Cc_f\) et \(\Cc_g\) et
+    les verticales d&#x27;abscisses \(0\) et \(1\).
+    </li><li> \(B\) = l&#x27;aire de la partie du plan située entre les courbes \(\Cc_f\) et \(\Cc_g\) et
+    les verticales d&#x27;abscisses \(1\) et \(a\).
+  </li></ul>
+
+    <ol><li> Montrer que <div class="formule">\[A=B\iff\e^a=1+a+a^2.\]</div>
+    </li><li> Montrer qu&#x27;il existe un réel unique \(a\) qui soit \(\geqslant1\) et tel que \(A=B\).
+  </li></ol>
+</li></ol>
+<em>D&#x27;après bac, Centres étrangers, juin 2011.</em>
+</article><article class="exercice" id="exercice-69"><h3><span class="numero">Exercice 69</span> Une suite d&#x27;intégrales  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+L&#x27;objectif est d&#x27;étudier la suite \((u_n)\) définie pour tout entier \(n\geqslant0\) par :
+<div class="formule">\[u_0=\int_0^1\frac{1}{\sqrt{1+x^2}}\dd x\]</div>
+et, pour \(n\geqslant1\),
+<div class="formule">\[u_n=\int_0^1\frac{x^n}{\sqrt{1+x^2}}\dd x.\]</div>
+
+  <ol><li>
+
+    <ol><li> Soit \(f\) la fonction numérique définie sur \(\Intff{0}{1}\) par :
+    <div class="formule">\[f(x)=\ln\left(x+\sqrt{1+x^2}\right).\]</div>
+    Calculer la dérivée \(f&#x27;\) de \(f\). En déduire \(u_0\).
+    </li><li> Calculer \(u_1\).
+  </li></ol>
+  </li><li>
+
+    <ol><li> Prouver que la suite \((u_n)\) est décroissante (on ne cherchera pas à calculer
+    \(u_n\)). En déduire que la suite \((u_n)\) est convergente.
+    </li><li> Montrer que pour tout nombre réel \(x\) appartenant à l&#x27;intervalle \(\Intff{0}{1}\),
+    on a :
+    <div class="formule">\[1\leqslant\sqrt{1+x^2}\leqslant\sqrt2.\]</div>
+    En déduire que pour tout entier \(n\geqslant1\), on a :
+    <div class="formule">\[\frac{1}{(n+1)\sqrt2}\leqslant u_n\leqslant\frac{1}{n+1}. \tag{1}\]</div>
+    Déterminer la limite de \((u_n)\).
+  </li></ol>
+  </li><li> Pour tout entier \(n\geqslant3\), on pose
+  <div class="formule">\[I_n=\int_0^1x^{n-2}\sqrt{1+x^2}\dd x.\]</div>
+
+    <ol><li> Vérifier que, pour tout entier \(n\geqslant3\), on a \(u_n+u_{n-2}=I_n\).<br><br>    Par une intégration par parties portant sur \(I_n\), montrer que pour tout entier
+    \(n\geqslant3\), on a :
+    <div class="formule">\[nu_n+(n-1)u_{n-2}=\sqrt2.\]</div>
+    </li><li> En déduire que, pour tout entier \(n\geqslant3\), on a :
+    <div class="formule">\[(2n-1)u_n\leqslant\sqrt2. \tag{2}\]</div>
+    </li><li> À l&#x27;aide des inégalités (1) et (2), montrer que la suite \((nu_n)\) est convergente
+    et calculer sa limite.
+  </li></ol>
+</li></ol>
+<em>D&#x27;après bac, série S, Métropole, juin 1995.</em>
+</article><article class="exercice" id="exercice-70"><h3><span class="numero">Exercice 70</span> Riemann-Lebesgue  <span class="fusees" aria-label="Approfondissement">🚀🚀</span></h3>
+<strong>Lemme de Riemann-Lebesgue :</strong><br>
+Soient \(a\) et \(b\) deux nombres réels tels que \(a&lt;b\). Soit \(f\) une fonction définie,
+dérivable et de dérivée continue sur \(I=\Intff{a}{b}\). Soit \(n\in\N^*\).
+
+  <ol><li> Démontrer par une intégration par parties que :
+  <div class="formule">\[\begin{gathered}
+    \int_a^bf(t)\sin(nt)\dd t\\
+    =\frac1n\Big(f(a)\cos(na)-f(b)\cos(nb)\\
+    +\int_a^bf&#x27;(t)\cos(nt)\dd t\Big).
+  \end{gathered}\]</div>
+  </li><li> En déduire que :
+  <div class="formule">\[\lim_{n\to+\infty}\int_a^bf(t)\sin(nt)\dd t=0.\]</div>
+</li></ol>
+</article><article class="exercice" id="exercice-71"><h3><span class="numero">Exercice 71</span> Somme des inverses  <span class="fusees" aria-label="Approfondissement">🚀</span></h3>
+
+  <ol><li> Montrer que, quels que soient les réels \(a\) et \(b\) tels que \(0&lt;a&lt;b\), on a
+  <div class="formule">\[\frac1b(b-a)\leqslant\int_a^b\frac1t\dd t\leqslant\frac1a(b-a).\]</div>
+  </li><li> Montrer que pour tout entier \(n\) strictement positif, on a :
+  <div class="formule">\[\frac{1}{n+1}\leqslant\ln(n+1)-\ln(n)\leqslant\frac1n.\]</div>
+  </li><li> Déduire de ce qui précède que :
+  <div class="formule">\[\ln(n+1)\leqslant1+\frac12+\frac13+\dots+\frac1n.\]</div>
+  </li><li> Donner une valeur de \(n\) pour laquelle :
+  <div class="formule">\[1+\frac12+\frac13+\dots+\frac1n\geqslant10.\]</div>
+</li></ol>
+<em>D&#x27;après bac, série C, Tel-Aviv, 1975.</em>
+</article></section><section class="partie partie-4 reponses" id="fiche-4"><h2><span>4</span> <b>Réponses de l&#x27;Autonomie</b></h2>
+
+
+
+<article class="reponse" id="correction-34"><h3>Exercice 34</h3> Aires d&#x27;un triangle et de trapèzes : \(\int_{-2}^{0}f=2\) ;
+\(\int_{0}^{5}f=\frac{(2+3)\times1}{2}+\frac{(3+2)\times4}{2}=12{,}5\) ;
+\(\int_{-1}^{3}f=\frac{(1+3)\times2}{2}+\frac{(3+2{,}5)\times2}{2}=9{,}5\) ; \(\int_{-2}^{5}f=14{,}5\).<p class="navigation-correction"><a href="#exercice-34">Retour à l’exercice</a></p></article><article class="reponse" id="correction-35"><h3>Exercice 35</h3> Carreaux entièrement sous la courbe : 15 ; en ajoutant ceux que la courbe traverse :
+31. Donc \(15\leqslant\int_{-4}^{5}f(x)\dd x\leqslant31\) (en fait \(\approx23{,}2\) ; on peut affiner avec
+des demi-carreaux).<p class="navigation-correction"><a href="#exercice-35">Retour à l’exercice</a></p></article><article class="reponse" id="correction-36"><h3>Exercice 36</h3> Trapèze de bases \(f(-3)=2\) et \(f(5)=18\), de hauteur \(8\) :
+\(\frac{(2+18)\times8}{2}=80\).<p class="navigation-correction"><a href="#exercice-36">Retour à l’exercice</a></p></article><article class="reponse" id="correction-37"><h3>Exercice 37</h3> Deux triangles : \(\frac{3\times3}{2}+\frac{5\times5}{2}=17\).<p class="navigation-correction"><a href="#exercice-37">Retour à l’exercice</a></p></article><article class="reponse" id="correction-38"><h3>Exercice 38</h3> Trapèze de bases \(11\) et \(2x+3\), de hauteur \(x-4\) :
+\(\frac{(2x+14)(x-4)}{2}=x^2+3x-28\).<p class="navigation-correction"><a href="#exercice-38">Retour à l’exercice</a></p></article><article class="reponse" id="correction-39"><h3>Exercice 39</h3> Avec \(f(x)=ax+b\) (trapèzes) : \(8(a+b)=24\) et \(2(6a+2b)=14\), d&#x27;où
+\(f(x)=\frac14x+\frac{11}{4}\).<p class="navigation-correction"><a href="#exercice-39">Retour à l’exercice</a></p></article><article class="reponse" id="correction-40"><h3>Exercice 40</h3> \(y=\sqrt{1-x^2}\iff x^2+y^2=1\) et \(y\geqslant0\) : demi-cercle de centre O et de
+rayon 1. L&#x27;intégrale vaut \(\frac\pi2\).<p class="navigation-correction"><a href="#exercice-40">Retour à l’exercice</a></p></article><article class="reponse" id="correction-41"><h3>Exercice 41</h3> <strong>a.</strong> \(12\sqrt2\) 
+<strong>b.</strong> \(66\) 
+<strong>c.</strong> \(\ln\left(\frac{14}{3}\right)\) 
+<strong>d.</strong> \(-\frac{34}{15}\) 
+<strong>e.</strong> \(\frac{1-\e^{-50}}{5}\) (attention au signe) 
+<strong>f.</strong> \(0\) (fonction impaire) 
+<strong>g.</strong> \(\frac{\e^2-1}{2}\) 
+<strong>h.</strong> \(\frac{38}{3}\) 
+<strong>i.</strong> \(\big[3\sqrt x\big]_1^9=6\) 
+<strong>j.</strong> \(\frac{x+1}{x^3}=\frac{1}{x^2}+\frac{1}{x^3}\) : \(\frac78\) 
+<strong>k.</strong> \(\ln(2)\) 
+<strong>l.</strong> \(\frac{4}{21}\).<p class="navigation-correction"><a href="#exercice-41">Retour à l’exercice</a></p></article><article class="reponse" id="correction-42"><h3>Exercice 42</h3> <strong>a.</strong> \(u&#x27;\e^u\) : \(\e^{16}-\e^4\) 
+<strong>b.</strong> \(\frac{u&#x27;}{u}\) avec \(u=\ln&gt;0\) sur \(\Intff{2}{\e}\) : \(\big[\ln(\ln(x))\big]_2^{\e}=-\ln(\ln(2))\) 
+<strong>c.</strong> \(-u&#x27;\e^u\) avec \(u=\frac1x\) : \(\e-\e^{\frac13}\) 
+<strong>d.</strong> \(\ln(17)\) 
+<strong>e.</strong> \(\frac{u&#x27;}{2\sqrt u}\) : \(5-\sqrt{10}\) 
+<strong>f.</strong> \(-\frac{1}{1+\e^x}\) est une primitive : \(\frac{1}{1+\e^{-3}}-\frac{1}{1+\e^2}\).<p class="navigation-correction"><a href="#exercice-42">Retour à l’exercice</a></p></article><article class="reponse" id="correction-43"><h3>Exercice 43</h3> <strong>1.</strong> Réduire au même dénominateur.
+<strong>2.</strong> \(F(x)=\ln(x+1)+\frac{1}{x+1}\).
+<strong>3.</strong> \(\ln(2)-\frac14\).<p class="navigation-correction"><a href="#exercice-43">Retour à l’exercice</a></p></article><article class="reponse" id="correction-44"><h3>Exercice 44</h3> <strong>a.</strong> \(0\) 
+<strong>b.</strong> \(1-\frac{\sqrt2}{2}\) 
+<strong>c.</strong> \(\frac14\) 
+<strong>d.</strong> \(\big[\frac{\sin^4(x)}{4}\big]_0^\pi=0\) 
+<strong>e.</strong> \(\big[\frac{\sin(2x^2)}{4}\big]_0^{\sqrt\pi}=0\) 
+<strong>f.</strong> \(\frac{\sin(x)}{\cos^2(x)}=-\frac{u&#x27;}{u^2}\) avec \(u=\cos\) : \(\big[\frac{1}{\cos(x)}\big]_0^{\frac\pi4}=\sqrt2-1\).<p class="navigation-correction"><a href="#exercice-44">Retour à l’exercice</a></p></article><article class="reponse" id="correction-45"><h3>Exercice 45</h3> Les deux expressions valent \(0\) en \(-1\) (limites à gauche et à droite).
+Chasles : \(\frac{27}{2}+2=\frac{31}{2}\).<p class="navigation-correction"><a href="#exercice-45">Retour à l’exercice</a></p></article><article class="reponse" id="correction-46"><h3>Exercice 46</h3> La somme vaut \(\int_0^1 1\dd x=1\) et
+\(\int_0^1\frac{\e^x}{1+\e^x}\dd x=\ln\left(\frac{1+\e}{2}\right)\), donc
+\(\int_0^1\frac{1}{1+\e^x}\dd x=1-\ln\left(\frac{1+\e}{2}\right)=\ln\left(\frac{2\e}{1+\e}\right)\).<p class="navigation-correction"><a href="#exercice-46">Retour à l’exercice</a></p></article><article class="reponse" id="correction-47"><h3>Exercice 47</h3> <strong>1.</strong> \(u_{n+1}-u_n=\int_n^{n+1}\e^{-x^2}\dd x\geqslant0\) (Chasles, positivité).
+<strong>2.</strong> \((x-1)^2\geqslant0\), puis croissance de \(\exp\).
+<strong>3.</strong> \(u_n\leqslant\int_0^n\e^{-2x+1}\dd x=\frac{\e}{2}-\frac{\e^{-2n+1}}{2}\leqslant\frac\e2\).
+<strong>4.</strong> Croissante et majorée.<p class="navigation-correction"><a href="#exercice-47">Retour à l’exercice</a></p></article><article class="reponse" id="correction-48"><h3>Exercice 48</h3> L avant P : \(u=\ln\), \(v&#x27;(x)=x\), \(v(x)=\frac{x^2}{2}\) :
+\(\big[\frac{x^2}{2}\ln(x)\big]_1^4-\int_1^4\frac x2\dd x=8\ln(4)-\frac{15}{4}=16\ln(2)-\frac{15}{4}\).<p class="navigation-correction"><a href="#exercice-48">Retour à l’exercice</a></p></article><article class="reponse" id="correction-49"><h3>Exercice 49</h3> <strong>1.</strong> \(I=1\).
+<strong>2.</strong> \(u=\ln^2\), \(v&#x27;=1\) : \(J=\big[x\ln^2(x)\big]_1^{\e}-2\int_1^{\e}\ln(x)\dd x=\e-2I=\e-2\).<p class="navigation-correction"><a href="#exercice-49">Retour à l’exercice</a></p></article><article class="reponse" id="correction-50"><h3>Exercice 50</h3> \(u(x)=x^2\), \(v&#x27;=\exp\) : \(\e-2\int_0^1x\e^x\dd x\), et
+\(\int_0^1x\e^x\dd x=1\) (deuxième IPP). Résultat : \(\e-2\).<p class="navigation-correction"><a href="#exercice-50">Retour à l’exercice</a></p></article><article class="reponse" id="correction-51"><h3>Exercice 51</h3> <strong>1.</strong> \(I_0=\big[-\e^{1-x}\big]_0^1=\e-1\).
+<strong>2.</strong> \(u(x)=x^{n+1}\), \(v(x)=-\e^{1-x}\).
+<strong>3.</strong> \(I_1=\e-2\), \(I_2=2\e-5\).<p class="navigation-correction"><a href="#exercice-51">Retour à l’exercice</a></p></article><article class="reponse" id="correction-52"><h3>Exercice 52</h3> <strong>1.</strong> \(f&#x27;(x)=x(2-x)\e^{-x}\) ; \(f\) décroît sur \(\Intof{-\infty}{0}\), croît sur
+\(\Intff{0}{2}\), décroît sur \(\Intfo{2}{+\infty}\) ; \(f(0)=0\), \(f(2)=4\e^{-2}\) ; limites \(+\infty\) en
+\(-\infty\), \(0\) en \(+\infty\) (croissances comparées).
+<strong>2.</strong> \(m=0\), \(M=4\e^{-2}\).
+<strong>3.</strong> \(0\leqslant\int_0^4f\leqslant16\e^{-2}\approx2{,}17\).
+<strong>4.</strong> \(a=-1\), \(b=c=-2\) : \(\int_0^4f=2-26\e^{-4}\approx1{,}52\).
+<strong>5.</strong> \(\int_0^4x^2\e^{-x}\dd x=-16\e^{-4}+2\int_0^4x\e^{-x}\dd x\) et \(\int_0^4x\e^{-x}\dd x=1-5\e^{-4}\).<p class="navigation-correction"><a href="#exercice-52">Retour à l’exercice</a></p></article><article class="reponse" id="correction-53"><h3>Exercice 53</h3> A avant P : \(u=\arcsin\), \(v&#x27;=1\) :
+\(\big[x\arcsin(x)\big]_0^{\frac12}-\int_0^{\frac12}\frac{x}{\sqrt{1-x^2}}\dd x
+=\frac{\pi}{12}+\big[\sqrt{1-x^2}\big]_0^{\frac12}=\frac{\pi}{12}+\frac{\sqrt3}{2}-1\).<p class="navigation-correction"><a href="#exercice-53">Retour à l’exercice</a></p></article><article class="reponse" id="correction-54"><h3>Exercice 54</h3> <strong>1.</strong> IPP (\(u=\ln(1+x)\), \(v(x)=x\)) et \(\frac{x}{1+x}=1-\frac{1}{1+x}\) : \(I_0=2\ln(2)-1\).
+<strong>2.</strong> \(0\leqslant x^{n+1}\ln(1+x)\leqslant x^n\ln(1+x)\) sur \(\Intff{0}{1}\) : la suite converge.
+<strong>3.</strong> <strong>a.</strong> \(0\leqslant\ln(1+x)\leqslant\ln(2)\leqslant1\).
+<strong>b.</strong> \(\int_0^1x^n\dd x=\frac{1}{n+1}\). <strong>c.</strong> Gendarmes : \(0\).
+<strong>4.</strong> <strong>a.</strong> \(u(x)=\ln(1+x)\), \(v(x)=\frac{x^{n+1}}{n+1}\).
+<strong>b.</strong> \(\frac{x^{n+1}}{2}\leqslant\frac{x^{n+1}}{1+x}\leqslant x^{n+1}\), donc l&#x27;intégrale tend vers \(0\) ;
+\(nI_n\to\ln(2)\).<p class="navigation-correction"><a href="#exercice-54">Retour à l’exercice</a></p></article><article class="reponse" id="correction-55"><h3>Exercice 55</h3> <strong>1.</strong> \(\frac15\int_{-2}^3(3x+2)\dd x=\frac72\).
+<strong>2.</strong> \(\frac14\int_0^4(-x^2+4x)\dd x=\frac14\times\frac{32}{3}=\frac83\).<p class="navigation-correction"><a href="#exercice-55">Retour à l’exercice</a></p></article><article class="reponse" id="correction-56"><h3>Exercice 56</h3> Avec \(f(x)=mx+p\) :
+\(\frac{1}{b-a}\left[\frac{mx^2}{2}+px\right]_a^b=\frac{m(a+b)}{2}+p=\frac{f(a)+f(b)}{2}\).<p class="navigation-correction"><a href="#exercice-56">Retour à l’exercice</a></p></article><article class="reponse" id="correction-57"><h3>Exercice 57</h3> <strong>1.</strong> \(\left(\ln^2\right)&#x27;=2\frac{\ln}{x}\), donc \(F&#x27;=f\).
+<strong>2.</strong> \(\frac12\big(F(4)-F(2)\big)=3+\frac{15\ln^2(2)}{4}\approx4{,}80\), soit environ 4 800 euros.<p class="navigation-correction"><a href="#exercice-57">Retour à l’exercice</a></p></article><article class="reponse" id="correction-58"><h3>Exercice 58</h3> <strong>1.</strong> Dérivée d&#x27;un produit.
+<strong>2.</strong> \(f(x)-g(x)=\big(\sin(x)+1\big)\e^{-x}\), donc l&#x27;aire vaut
+\(H\left(\frac{3\pi}{2}\right)-H\left(-\frac\pi2\right)=\frac{\e^{\frac\pi2}-\e^{-\frac{3\pi}{2}}}{2}\approx2{,}40\).<p class="navigation-correction"><a href="#exercice-58">Retour à l’exercice</a></p></article><article class="reponse" id="correction-59"><h3>Exercice 59</h3> <strong>1.</strong> \(F&#x27;(t)=\frac{I_{\max}^2}{2}\big(1-\cos^2(\omega t)+\sin^2(\omega t)\big)=I_{\max}^2\sin^2(\omega t)\)
+(avec \(\cos^2+\sin^2=1\)).
+<strong>2.</strong> \(\sqrt{\frac{\omega}{2\pi}\left(F\left(\frac{2\pi}{\omega}\right)-F(0)\right)}
+=\sqrt{\frac{\omega}{2\pi}\times\frac{\pi I_{\max}^2}{\omega}}=\frac{I_{\max}}{\sqrt2}\).<p class="navigation-correction"><a href="#exercice-59">Retour à l’exercice</a></p></article></section></div></div></main></body></html>

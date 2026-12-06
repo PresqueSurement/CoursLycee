@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon cours de révision · Fonctions – Limites et dérivation</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
@@ -11,11 +11,534 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:false},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["[#1\\pv #2]", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["\\mathopen{[}#1\\pv #2\\mathclose{[}", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["\\mathopen{]}#1\\pv #2\\mathclose{]}", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "limx": ["\\lim\\limits_{x\\to#1}", 1], "limX": ["\\lim\\limits_{X\\to#1}", 1], "limn": "\\lim\\limits_{n\\to+\\infty}", "suiten": ["(#1_n)", 1], "limg": ["\\lim\\limits_{\\substack{x\\to#1\\\\x<#1}}", 1], "limd": ["\\lim\\limits_{\\substack{x\\to#1\\\\x>#1}}", 1], "Cf": "\\mathscr{C}_f"}},startup:{typeset:false},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut"><header class="bandeau"><div class="titre"><div>
 <p class="niveau">Terminale spécialité · Chapitre 5</p><h1>Mon cours ciblé sur mes erreurs</h1></div></div>
 <nav class="actions" aria-label="Liens de révision"><a href="reviser.html">Revenir au QCM</a><a id="cours-complet" href="Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html">Ouvrir mon cours</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <p id="synthese" role="status"></p><div id="extraits-cours"></div></main>
-<template data-extrait="relecture-1"><div id="relecture-1"><h2><span>1</span> Limites d’une fonction et asymptotes</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="91" alt="Limites d’une fonction et asymptotes · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1229" alt="Limites d’une fonction et asymptotes · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1270" alt="Limites d’une fonction et asymptotes · page 3 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-2"><div id="relecture-2"><h2><span>2</span> Limites : somme et produit</h2><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1147" alt="Limites : somme et produit · page 4 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1266" alt="Limites : somme et produit · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1104" alt="Limites : somme et produit · page 6 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-3"><div id="relecture-3"><h2><span>3</span> Limites : quotient et composée</h2><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="1149" alt="Limites : quotient et composée · page 7 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="1175" alt="Limites : quotient et composée · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1165" alt="Limites : quotient et composée · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="1156" alt="Limites : quotient et composée · page 10 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-4"><div id="relecture-4"><h2><span>4</span> Théorèmes de comparaison et croissances comparées</h2><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="1128" alt="Théorèmes de comparaison et croissances comparées · page 11 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="1258" alt="Théorèmes de comparaison et croissances comparées · page 12 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-014.png" width="878" height="1262" alt="Théorèmes de comparaison et croissances comparées · page 13 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-5"><div id="relecture-5"><h2><span>5</span> Compléments de dérivation</h2><figure class="document-source "><img src="extraits-pdf/cours-015.png" width="878" height="1142" alt="Compléments de dérivation · page 14 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-016.png" width="878" height="1250" alt="Compléments de dérivation · page 15 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-017.png" width="878" height="1251" alt="Compléments de dérivation · page 16 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-018.png" width="878" height="590" alt="Compléments de dérivation · page 17 du PDF" loading="lazy" decoding="async"></figure></div></template><template data-extrait="relecture-6"><div id="relecture-6"><h2><span>6</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-019.png" width="878" height="480" alt="Mémo · page 17 du PDF" loading="lazy" decoding="async"></figure></div></template><script defer src="../../commun/cours-de-revision.js"></script></body></html>
+<template data-extrait="relecture-1"><div id="relecture-1"><h2><span>1</span> <b>Limites d&#x27;une fonction et asymptotes</b></h2>Dans tout le chapitre, \(\ell\), \(\ell&#x27;\), \(A\) et \(a\) désignent des réels, \(f\), \(g\), \(h\), \(u\) et \(v\) des
+fonctions, et \(\Cf\) la courbe représentative de \(f\) dans un repère. Les définitions prolongent celles du
+chapitre 4 : « à partir d&#x27;un certain rang  »y est remplacé par « dès que \(x\) est assez grand  ».<h3>Limite finie ou infinie en \(+\infty\) ou en \(-\infty\)</h3><div class="encadre bleu"><h3>Définition 1 · limite en \(+\infty\)</h3>
+Soit \(f\) une fonction définie sur un intervalle de la forme \(\intfo{\alpha}{+\infty}\).
+
+  <ul><li> \(f\) <strong>a pour limite \(\ell\) en \(+\infty\)</strong> si tout intervalle ouvert contenant \(\ell\) contient
+        toutes les valeurs \(f(x)\) dès que \(x\) est assez grand. On écrit \(\limx{+\infty}f(x)=\ell\).
+  </li><li> \(f\) <strong>a pour limite \(+\infty\) en \(+\infty\)</strong> si, pour tout réel \(A\), l&#x27;intervalle
+        \(\intoo{A}{+\infty}\) contient toutes les valeurs \(f(x)\) dès que \(x\) est assez grand.
+        On écrit \(\limx{+\infty}f(x)=+\infty\).
+  </li><li> \(f\) <strong>a pour limite \(-\infty\) en \(+\infty\)</strong> si, pour tout réel \(A\), l&#x27;intervalle
+        \(\intoo{-\infty}{A}\) contient toutes les valeurs \(f(x)\) dès que \(x\) est assez grand.
+        On écrit \(\limx{+\infty}f(x)=-\infty\).
+</li></ul>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> De gauche à droite : \(\limx{+\infty}f(x)=\ell\), \(\limx{+\infty}f(x)=+\infty\) et
+\(\limx{+\infty}f(x)=-\infty\). Dès que \(x\geqslant x_0\) (en rouge sur l&#x27;axe), \(f(x)\) est dans la bande bleue.</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> « Dès que \(x\) est assez grand  »signifie : il existe un réel \(x_0\) tel que la propriété est
+        vraie pour tout \(x\geqslant x_0\) de l&#x27;ensemble de définition.
+  </li><li> Comme pour les suites, \(\limx{+\infty}f(x)=\ell\) équivaut à : pour tout réel \(\varepsilon&gt;0\),
+        \(|f(x)-\ell|&lt;\varepsilon\) dès que \(x\) est assez grand (même démonstration qu&#x27;au chapitre 4).
+  </li><li> Pour les limites en \(-\infty\), on remplace « dès que \(x\) est assez grand  »par « dès que
+        \(x\) est négatif et assez grand en valeur absolue  », c&#x27;est-à-dire pour tout \(x\leqslant x_0\).
+</li></ul>
+</div><div class="encadre bleu"><h3>Définition 2 · asymptote horizontale</h3>
+La droite d&#x27;équation \(y=\ell\) est <strong>asymptote horizontale</strong> à \(\Cf\) en \(+\infty\) (respectivement en
+\(-\infty\)) si \(\limx{+\infty}f(x)=\ell\) (respectivement \(\limx{-\infty}f(x)=\ell\)).
+</div><h3>Limite finie ou infinie en un réel \(a\)</h3><div class="encadre bleu"><h3>Définition 3 · limite en un réel</h3>
+Soit \(r&gt;0\) et \(f\) une fonction définie sur \(\intoo{a-r}{a}\), sur \(\intoo{a}{a+r}\) ou sur leur réunion.
+
+  <ul><li> \(f\) <strong>a pour limite \(\ell\) en \(a\)</strong> si tout intervalle ouvert contenant \(\ell\) contient
+        toutes les valeurs \(f(x)\) dès que \(x\) est suffisamment proche de \(a\). On écrit \(\limx{a}f(x)=\ell\).
+  </li><li> \(f\) <strong>a pour limite \(+\infty\) en \(a\)</strong> si, pour tout réel \(A\), l&#x27;intervalle \(\intoo{A}{+\infty}\)
+        contient toutes les valeurs \(f(x)\) dès que \(x\) est suffisamment proche de \(a\).
+        On écrit \(\limx{a}f(x)=+\infty\).
+  </li><li> \(f\) <strong>a pour limite \(-\infty\) en \(a\)</strong> : même définition avec l&#x27;intervalle \(\intoo{-\infty}{A}\).
+</li></ul>
+</div><div class="encadre gris"><h3>Remarque</h3>
+« Dès que \(x\) est suffisamment proche de \(a\)  »signifie : il existe un réel \(\delta&gt;0\) tel que la
+propriété est vraie pour tout \(x\) de l&#x27;ensemble de définition vérifiant \(|x-a|&lt;\delta\).
+Lorsqu&#x27;on se limite aux réels \(x&lt;a\), on parle de <strong>limite à gauche</strong> en \(a\), notée \(\limg{a}f(x)\) ;
+pour \(x&gt;a\), de <strong>limite à droite</strong>, notée \(\limd{a}f(x)\).
+</div><div class="encadre bleu"><h3>Définition 4 · asymptote verticale</h3>
+La droite d&#x27;équation \(x=a\) est <strong>asymptote verticale</strong> à \(\Cf\) si la limite de \(f\) en \(a\) (ou
+seulement à gauche, ou seulement à droite) est égale à \(+\infty\) ou à \(-\infty\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> La droite d&#x27;équation \(x=a\) est asymptote verticale à \(\Cf\) : à gauche de \(a\), la courbe
+« plonge  »vers le bas ; à droite, elle « monte  »vers le haut.</p>
+</div><div class="encadre vert"><h3>Méthode · lire des asymptotes dans un tableau de variation</h3>
+
+  <ul><li> Une limite <strong>finie</strong> \(\ell\) en \(+\infty\) ou en \(-\infty\) donne une asymptote
+        <strong>horizontale</strong> d&#x27;équation \(y=\ell\).
+  </li><li> Une limite <strong>infinie</strong> en un réel \(a\) (souvent une valeur interdite, signalée par une double
+        barre) donne une asymptote <strong>verticale</strong> d&#x27;équation \(x=a\).
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 1 · lire un tableau de variation</h3>
+Une fonction \(f\) définie sur \(\intoo{-1}{3}\cup\intoo{3}{+\infty}\) a le tableau de variation ci-dessous.
+Quelles asymptotes la courbe \(\Cf\) admet-elle ?
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>En \(-1\)</strong>.  \(\limd{-1}f(x)=+\infty\), donc la droite d&#x27;équation \(x=-1\) est asymptote verticale à \(\Cf\).<br><br><strong>En \(3\)</strong>.  \(\limg{3}f(x)=-\infty\) (et \(\limd{3}f(x)=+\infty\)), donc la droite d&#x27;équation \(x=3\) est
+asymptote verticale à \(\Cf\).<br><br><strong>En \(+\infty\)</strong>.  \(\limx{+\infty}f(x)=1\), donc la droite d&#x27;équation \(y=1\) est asymptote horizontale
+à \(\Cf\) en \(+\infty\).
+</div></div></template><template data-extrait="relecture-2"><div id="relecture-2"><h2><span>2</span> <b>Limites : somme et produit</b></h2><h3>Limites des fonctions de référence</h3><div class="encadre vert"><h3>Proposition 5 · puissances, inverses, racine carrée</h3>
+<span id="prop:reference"></span>
+Soit \(n\) un entier naturel non nul.
+
+  <ol><li> \(\limx{+\infty}x^n=+\infty\) ; \(\limx{-\infty}x^n=+\infty\) si \(n\) est pair, \(-\infty\) si \(n\) est impair.
+  </li><li> \(\limx{+\infty}\dfrac{1}{x^n}=\limx{-\infty}\dfrac{1}{x^n}=0\).
+  </li><li> \(\limd{0}\dfrac{1}{x^n}=+\infty\) ; \(\limg{0}\dfrac{1}{x^n}=+\infty\) si \(n\) est pair, \(-\infty\) si \(n\) est impair.
+  </li><li> \(\limx{+\infty}\sqrt{x}=+\infty\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Pour \(x\geqslant 1\), \(x^n\geqslant x\). Soit \(A\) un réel : dès que \(x&gt;\max(1\pv A)\), on a
+\(x^n\geqslant x&gt;A\). Donc \(\limx{+\infty}x^n=+\infty\). Pour \(x&lt;0\), posons \(t=-x&gt;0\) : \(x^n=(-1)^nt^n\). Soit \(A\) un
+réel : dès que \(x&lt;-\max(1\pv|A|)\), on a \(t&gt;\max(1\pv|A|)\), donc \(t^n\geqslant t&gt;|A|\) ; ainsi
+\(x^n=t^n&gt;A\) si \(n\) est pair, et \(x^n=-t^n&lt;-|A|\leqslant A\) si \(n\) est impair.<br><br>(2) Soit \(\varepsilon&gt;0\). Dès que \(|x|&gt;\max\left(1\pv\dfrac{1}{\varepsilon}\right)\), on a
+\(|x^n|=|x|^n\geqslant|x|&gt;\dfrac{1}{\varepsilon}\), donc \(\left|\dfrac{1}{x^n}-0\right|&lt;\varepsilon\).<br><br>(3) Soit \(A&gt;0\). Si \(0&lt;x&lt;\min\left(1\pv\dfrac{1}{A}\right)\), alors \(0&lt;x^n\leqslant x&lt;\dfrac{1}{A}\), donc
+\(\dfrac{1}{x^n}&gt;A\). Pour \(x&lt;0\), \(\dfrac{1}{x^n}=\dfrac{(-1)^n}{|x|^n}\) et on conclut de même.<br><br>(4) Soit \(A\) un réel. Dès que \(x&gt;A^2\) (et \(x\geqslant 0\)), \(\sqrt{x}&gt;\sqrt{A^2}=|A|\geqslant A\), car la
+fonction racine carrée est strictement croissante.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-007.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-008.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-009.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> Les fonctions \(x\mapsto x^n\) et \(x\mapsto\dfrac{1}{x^n}\) pour \(n=2\) (pair) et \(n=3\) ou \(n=1\)
+(impair). L&#x27;axe des abscisses est asymptote horizontale aux courbes des fonctions inverses en \(+\infty\) et
+en \(-\infty\), l&#x27;axe des ordonnées est asymptote verticale.</p>
+</div><div class="encadre rouge"><h3>Théorème 6 · exponentielle en \(+\infty\)</h3>
+<span id="th:expinfini"></span>
+\(\limx{+\infty}\e^x=+\infty\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Comme \(\e&gt;1\), la suite géométrique \((\e^n)\) a pour limite \(+\infty\) (chapitre 4, limite de \((q^n)\)).
+Soit \(A\) un réel : il existe un entier \(n_0\) tel que \(\e^{n_0}&gt;A\). La fonction exponentielle étant
+croissante, pour tout réel \(x\geqslant n_0\), \(\e^x\geqslant\e^{n_0}&gt;A\). Donc \(\limx{+\infty}\e^x=+\infty\).
+</div><h3>Théorèmes généraux pour la somme et le produit</h3>Dans les tableaux, \(a\) désigne un réel, \(+\infty\) ou \(-\infty\), et toutes les limites sont prises quand \(x\)
+tend vers \(a\). Comme au chapitre 4, <abbr title="Forme indéterminée">F. I.</abbr> signifie « forme indéterminée  »et, lorsque \(\infty\) n&#x27;est pas
+signé, on obtient \(+\infty\) ou \(-\infty\) par la <strong>règle des signes</strong>.<div class="encadre vert"><h3>Proposition 7 · limite d&#x27;une somme</h3>
+<span id="prop:somme"></span>
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>Si \(u\) a pour limite          </td><td> \(\ell\)       </td><td> \(\ell\)       </td><td> \(\ell\)       </td><td> \(+\infty\) </td><td> \(-\infty\) </td><td> \(+\infty\)</td></tr><tr><td>Si \(v\) a pour limite          </td><td> \(\ell&#x27;\)      </td><td> \(+\infty\) </td><td> \(-\infty\) </td><td> \(+\infty\) </td><td> \(-\infty\) </td><td> \(-\infty\)</td></tr><tr><td>alors \(u+v\) a pour limite </td><td> \(\ell+\ell&#x27;\) </td><td> \(+\infty\) </td><td> \(-\infty\) </td><td> \(+\infty\) </td><td> \(-\infty\) </td><td> <abbr title="Forme indéterminée">F. I.</abbr></td></tr></tbody></table></div>
+</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Les démonstrations sont celles du chapitre 4, en remplaçant « à partir d&#x27;un certain rang  »par
+« dès que \(x\) est assez grand  »(ou « assez proche de \(a\)  »). Faisons-le pour \(a=+\infty\).<br><br><strong>Cas \(\ell+\ell&#x27;\).</strong> Soit \(\varepsilon&gt;0\). Dès que \(x\) est assez grand, \(|u(x)-\ell|&lt;\dfrac{\varepsilon}{2}\) et
+\(|v(x)-\ell&#x27;|&lt;\dfrac{\varepsilon}{2}\), donc, par l&#x27;inégalité triangulaire,
+\(|u(x)+v(x)-(\ell+\ell&#x27;)|\leqslant|u(x)-\ell|+|v(x)-\ell&#x27;|&lt;\varepsilon\).<br><br><strong>Cas \(\ell+(+\infty)\) et \((+\infty)+(+\infty)\).</strong> Il existe un réel \(m\) tel que \(u(x)&gt;m\) dès que \(x\) est
+assez grand (\(m=\ell-1\) ou \(m=0\)). Soit \(A\) un réel : dès que \(x\) est assez grand, \(v(x)&gt;A-m\), donc
+\(u(x)+v(x)&gt;A\). Les cas avec \(-\infty\) s&#x27;en déduisent en remplaçant \(u\) et \(v\) par \(-u\) et \(-v\).<br><br><strong>Forme indéterminée.</strong> En \(+\infty\), avec \(u(x)=x\) : \(x+(-x)\) tend vers \(0\), \(x+(1-x)\) vers \(1\).
+</div><div class="encadre vert"><h3>Proposition 8 · limite d&#x27;un produit</h3>
+<span id="prop:produit"></span>
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>Si \(u\) a pour limite              </td><td> \(\ell\)             </td><td> \(\ell\neq 0\) </td><td> \(0\)      </td><td> \(\infty\)</td></tr><tr><td>Si \(v\) a pour limite              </td><td> \(\ell&#x27;\)            </td><td> \(\infty\)     </td><td> \(\infty\) </td><td> \(\infty\)</td></tr><tr><td>alors \(u\times v\) a pour limite </td><td> \(\ell\times\ell&#x27;\) </td><td> \(\infty\)     </td><td> <abbr title="Forme indéterminée">F. I.</abbr> </td><td> \(\infty\)</td></tr></tbody></table></div>
+</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Comme au chapitre 4, le cas \(\ell\times\ell&#x27;\) est admis. Pour \(a=+\infty\), \(u\) de limite \(\ell&gt;0\) ou \(+\infty\) et
+\(\limx{+\infty}v(x)=+\infty\) : il existe un réel \(m&gt;0\) tel que \(u(x)&gt;m\) dès que \(x\) est assez grand
+(\(m=\dfrac{\ell}{2}\) ou \(m=1\)). Soit \(A&gt;0\) : dès que \(x\) est assez grand, \(v(x)&gt;\dfrac{A}{m}\), donc
+\(u(x)v(x)&gt;m\times\dfrac{A}{m}=A\). Les autres cas s&#x27;en déduisent par la règle des signes.<br><br><strong>Forme indéterminée.</strong> En \(+\infty\) : \(\dfrac{1}{x}\times x=1\) et \(\dfrac{1}{x}\times x^2=x\), qui tend vers \(+\infty\).
+</div><div class="encadre orange"><h3>Exemple 2 · sommes et produits</h3>
+Calculer \(\limx{-\infty}(7x^3-9x^2+2)\), \(\limg{0}\left(\dfrac{1}{x}+2x+3\right)\) et
+\(\limx{+\infty}\sqrt{x}\,(2-x)\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Première limite</strong>.  \(\limx{-\infty}x^3=-\infty\) donc, par produit, \(\limx{-\infty}7x^3=-\infty\) ;
+\(\limx{-\infty}x^2=+\infty\) donc \(\limx{-\infty}(-9x^2)=-\infty\). Par somme, \(\limx{-\infty}(7x^3-9x^2+2)=-\infty\).<br><br><strong>Deuxième limite</strong>.  \(\limg{0}\dfrac{1}{x}=-\infty\) et \(\limx{0}(2x+3)=3\), donc, par somme,
+\(\limg{0}\left(\dfrac{1}{x}+2x+3\right)=-\infty\).<br><br><strong>Troisième limite</strong>.  \(\limx{+\infty}\sqrt{x}=+\infty\) et \(\limx{+\infty}(2-x)=-\infty\), donc, par
+produit, \(\limx{+\infty}\sqrt{x}\,(2-x)=-\infty\).
+</div><h3>Limite en un réel</h3><div class="encadre vert"><h3>Proposition 9 · fonction dérivable</h3>
+<span id="prop:derivable"></span>
+Si \(f\) est dérivable en \(a\), alors \(\limx{a}f(x)=f(a)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Pour \(x\neq a\), \(f(x)=f(a)+(x-a)\times\dfrac{f(x)-f(a)}{x-a}\). Par définition du nombre dérivé, le taux de
+variation \(\dfrac{f(x)-f(a)}{x-a}\) a pour limite \(f&#x27;(a)\) quand \(x\) tend vers \(a\) ; de plus
+\(\limx{a}(x-a)=0\). Par produit, le second terme tend vers \(0\times f&#x27;(a)=0\) et, par somme,
+\(\limx{a}f(x)=f(a)\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+Les fonctions polynômes, les quotients de polynômes (là où le dénominateur ne s&#x27;annule pas), la fonction
+racine carrée en \(a&gt;0\) et la fonction exponentielle sont dérivables : leur limite en \(a\) est donc leur
+valeur en \(a\). Par exemple \(\limx{a}x^n=a^n\), \(\limx{a}\e^x=\e^a\) et \(\limx{2}(x^2-3x)=-2\). De plus
+\(\limd{0}\sqrt{x}=0\), car \(0\leqslant\sqrt{x}&lt;\varepsilon\) dès que \(0\leqslant x&lt;\varepsilon^2\).
+</div><div class="encadre vert"><h3>Méthode · lever l&#x27;indétermination pour un polynôme en l&#x27;infini</h3>
+En \(+\infty\) ou en \(-\infty\), on factorise un polynôme par son <strong>terme de plus haut degré</strong> : la
+parenthèse restante tend vers \(1\).
+</div><div class="encadre orange"><h3>Exemple 3 · un polynôme en \(-\infty\)</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2+5x+2\). Calculer les limites de \(f\) en \(+\infty\) et
+en \(-\infty\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>En \(+\infty\)</strong>.  \(\limx{+\infty}x^2=+\infty\) et \(\limx{+\infty}(5x+2)=+\infty\) donc, par somme,
+\(\limx{+\infty}f(x)=+\infty\).<br><br><strong>En \(-\infty\)</strong>.  \(\limx{-\infty}x^2=+\infty\) et \(\limx{-\infty}(5x+2)=-\infty\) : forme
+« \(\infty-\infty\)  ». Pour tout réel \(x\neq 0\), \(f(x)=x^2\left(1+\dfrac{5}{x}+\dfrac{2}{x^2}\right)\).
+Or \(\limx{-\infty}\dfrac{5}{x}=\limx{-\infty}\dfrac{2}{x^2}=0\), donc la parenthèse tend vers \(1\) et,
+par produit, \(\limx{-\infty}f(x)=+\infty\).
+</div></div></template><template data-extrait="relecture-3"><div id="relecture-3"><h2><span>3</span> <b>Limites : quotient et composée</b></h2><h3>Théorèmes généraux pour le quotient</h3><div class="encadre bleu"><h3>Définition 10 · notations \(0^+\) et \(0^-\)</h3>
+On écrit \(\limx{a}v(x)=0^+\) (respectivement \(0^-\)) lorsque \(\limx{a}v(x)=0\) et que \(v(x)&gt;0\)
+(respectivement \(v(x)&lt;0\)) dès que \(x\) est assez proche de \(a\) (ou assez grand si \(a=\pm\infty\)).
+</div><div class="encadre vert"><h3>Proposition 11 · limite d&#x27;un quotient</h3>
+<span id="prop:quotient"></span>
+On suppose que \(v\) ne s&#x27;annule pas. Dans le cas \(\dfrac{\ell}{0}\), on suppose de plus que la limite de \(v\)
+est \(0^+\) ou \(0^-\).
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>Si \(u\) a pour limite </td><td> \(\ell\) </td><td> \(\ell\neq 0\) </td><td> \(0\) </td><td> \(\ell\) </td><td> \(\infty\) </td><td> \(\infty\)</td></tr><tr><td>Si \(v\) a pour limite </td><td> \(\ell&#x27;\neq 0\) </td><td> \(0\) </td><td> \(0\) </td><td> \(\infty\) </td><td> \(\ell&#x27;\) </td><td> \(\infty\)</td></tr><tr><td>alors \(\dfrac{u}{v}\) a pour limite </td><td> \(\dfrac{\ell}{\ell&#x27;}\) </td><td> \(\infty\) </td><td> <abbr title="Forme indéterminée">F. I.</abbr> </td><td> \(0\) </td><td> \(\infty\) </td><td> <abbr title="Forme indéterminée">F. I.</abbr></td></tr></tbody></table></div>
+</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Comme \(\dfrac{u}{v}=u\times\dfrac{1}{v}\), il suffit de connaître la limite de \(\dfrac{1}{v}\) et d&#x27;appliquer la
+proposition <a href="#prop:produit">8</a>. Comme au chapitre 4, le cas \(\dfrac{1}{v}\to\dfrac{1}{\ell&#x27;}\) est admis.
+Faisons-le pour \(a=+\infty\).<br><br><strong>Si \(\limx{+\infty}v(x)=+\infty\)</strong>, alors \(\limx{+\infty}\dfrac{1}{v(x)}=0\) : pour \(\varepsilon&gt;0\), dès
+que \(x\) est assez grand, \(v(x)&gt;\dfrac{1}{\varepsilon}&gt;0\), donc \(0&lt;\dfrac{1}{v(x)}&lt;\varepsilon\).<br><br><strong>Si \(\limx{+\infty}v(x)=0^+\)</strong>, alors \(\limx{+\infty}\dfrac{1}{v(x)}=+\infty\) : pour \(A&gt;0\), dès que \(x\)
+est assez grand, \(0&lt;v(x)&lt;\dfrac{1}{A}\), donc \(\dfrac{1}{v(x)}&gt;A\). Le cas \(0^-\) est analogue.<br><br><strong>Formes indéterminées.</strong> En \(+\infty\) : \(\dfrac{x}{x}=1\) et \(\dfrac{x^2}{x}=x\) ;
+\(\dfrac{1/x}{1/x}=1\) et \(\dfrac{1/x}{1/x^2}=x\).
+</div><div class="encadre orange"><h3>Exemple 4 · un quotient en un réel</h3>
+Soit \(f\) et \(g\) les fonctions définies sur \(\intoo{4}{+\infty}\) par \(f(x)=\dfrac{1}{-x+4}\) et
+\(g(x)=\dfrac{3x}{-x+4}\). Calculer leurs limites en \(4\) et en \(+\infty\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Limites en \(4\)</strong>.  \(\limx{4}(-x+4)=0\) et, pour \(x&gt;4\), \(-x+4&lt;0\) : donc \(\limd{4}(-x+4)=0^-\).
+Par quotient, \(\limd{4}f(x)=-\infty\). De même, \(\limx{4}3x=12&gt;0\), donc \(\limd{4}g(x)=-\infty\).<br><br><strong>Limites en \(+\infty\)</strong>.  \(\limx{+\infty}(-x+4)=-\infty\), donc \(\limx{+\infty}f(x)=0\).
+Pour \(g\), on a une forme « \(\dfrac{\infty}{\infty}\)  ». Pour \(x&gt;4\), on factorise par \(x\) :
+<div class="formule">\[g(x)=\frac{3x}{x\left(-1+\frac{4}{x}\right)}=\frac{3}{-1+\frac{4}{x}}.\]</div>
+Or \(\limx{+\infty}\left(-1+\dfrac{4}{x}\right)=-1\), donc, par quotient, \(\limx{+\infty}g(x)=-3\).<br><br><strong>Interprétation</strong>.  Les deux courbes ont pour asymptote verticale la droite d&#x27;équation \(x=4\) ;
+en \(+\infty\), celle de \(f\) a pour asymptote horizontale l&#x27;axe des abscisses, celle de \(g\) la droite d&#x27;équation
+\(y=-3\).
+</div><h3>Fonction composée</h3><div class="encadre bleu"><h3>Définition 12 · fonction composée</h3>
+Soit \(u\) une fonction définie sur un intervalle \(I\) et \(v\) une fonction définie sur un intervalle \(J\), telles
+que, pour tout réel \(x\) de \(I\), \(u(x)\) appartient à \(J\). La <strong>composée de \(u\) suivie de \(v\)</strong> est la
+fonction, notée \(v\circ u\) (lire « \(v\) rond \(u\)  »), définie sur \(I\) par \(v\circ u(x)=v\big(u(x)\big)\).
+</div><div class="encadre orange"><h3>Exemple 5 · une racine carrée</h3>
+La fonction \(f\) définie sur \(\intof{-\infty}{1}\) par \(f(x)=\sqrt{1-x}\) est la composée \(v\circ u\), avec
+\(u(x)=1-x\) sur \(\intof{-\infty}{1}\) et \(v(X)=\sqrt{X}\) sur \(\intfo{0}{+\infty}\) :
+<div class="formule">\[x\ \xmapsto{\ u\ }\ 1-x=X\ \xmapsto{\ v\ }\ \sqrt{X}=\sqrt{1-x}.\]</div>
+Les fonctions \(x\mapsto g(ax+b)\) étudiées en Première sont aussi des fonctions composées.
+</div><div class="encadre attention"><h3>Attention · l&#x27;ordre compte</h3>
+En général \(v\circ u\neq u\circ v\) : avec \(u(x)=1-x\) et \(v(X)=X^2\), on a \(v\circ u(x)=(1-x)^2\) mais
+\(u\circ v(x)=1-x^2\).
+</div><h3>Limite d&#x27;une fonction composée</h3><div class="encadre rouge"><h3>Théorème 13 · limite d&#x27;une composée</h3>
+<span id="th:compo"></span>
+Soient \(a\), \(b\) et \(c\) des réels, \(+\infty\) ou \(-\infty\). Si \(\limx{a}u(x)=b\) et \(\limX{b}v(X)=c\),
+alors \(\limx{a}v\big(u(x)\big)=c\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Faisons-le pour \(b=+\infty\). Soit \(I\) un intervalle ouvert contenant \(c\) si \(c\) est réel, ou un intervalle
+\(\intoo{A}{+\infty}\) si \(c=+\infty\), ou \(\intoo{-\infty}{A}\) si \(c=-\infty\). Comme \(\limX{+\infty}v(X)=c\), il existe
+un réel \(B\) tel que \(v(X)\in I\) pour tout \(X&gt;B\). Comme \(\limx{a}u(x)=+\infty\), l&#x27;intervalle \(\intoo{B}{+\infty}\)
+contient toutes les valeurs \(u(x)\) dès que \(x\) est assez proche de \(a\) (ou assez grand). Pour ces \(x\), on
+a \(X=u(x)&gt;B\), donc \(v\big(u(x)\big)\in I\). D&#x27;après les définitions, \(\limx{a}v\big(u(x)\big)=c\).
+Les autres cas se démontrent de la même façon, en remplaçant \(\intoo{B}{+\infty}\) par \(\intoo{-\infty}{B}\) ou
+par un intervalle \(\intoo{b-\delta}{b+\delta}\).
+</div><div class="encadre rouge"><h3>Théorème 14 · exponentielle en \(-\infty\)</h3>
+<span id="th:expmoinsinfini"></span>
+\(\limx{-\infty}\e^x=0\). Plus précisément, \(\limx{-\infty}\e^x=0^+\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Pour tout réel \(x\), \(\e^x=\dfrac{1}{\e^{-x}}\). Or \(\limx{-\infty}(-x)=+\infty\) et \(\limX{+\infty}\e^X=+\infty\)
+(théorème <a href="#th:expinfini">6</a>), donc, d&#x27;après le théorème <a href="#th:compo">13</a>, \(\limx{-\infty}\e^{-x}=+\infty\). Par
+quotient (proposition <a href="#prop:quotient">11</a>), \(\limx{-\infty}\e^x=0\), et \(\e^x&gt;0\) pour tout \(x\).
+</div><div class="encadre vert"><h3>Méthode · calculer la limite d&#x27;une composée</h3>
+On écrit la fonction sous la forme \(v\big(u(x)\big)\), on calcule la limite \(b\) de \(u(x)\), puis la limite de
+\(v(X)\) quand \(X\) tend vers \(b\).
+</div><div class="encadre orange"><h3>Exemple 6 · deux composées</h3>
+Calculer les limites en \(-\infty\) et en \(+\infty\) des fonctions définies sur \(\R\) par \(g(x)=\e^{2-3x}\) et
+\(h(x)=(2-3x)^4\), puis \(\limx{-\infty}\dfrac{2+\e^x}{\e^x}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Fonction \(g\)</strong>.  \(g=v\circ u\) avec \(u(x)=2-3x\) et \(v(X)=\e^X\). On a \(\limx{-\infty}(2-3x)=+\infty\) et
+\(\limX{+\infty}\e^X=+\infty\), donc \(\limx{-\infty}g(x)=+\infty\). De même, \(\limx{+\infty}(2-3x)=-\infty\) et
+\(\limX{-\infty}\e^X=0\), donc \(\limx{+\infty}g(x)=0\).<br><br><strong>Fonction \(h\)</strong>.  \(h=w\circ u\) avec \(w(X)=X^4\). Comme \(\limX{+\infty}X^4=\limX{-\infty}X^4=+\infty\)
+(\(4\) est pair), \(\limx{-\infty}h(x)=\limx{+\infty}h(x)=+\infty\).<br><br><strong>Quotient</strong>.  \(\limx{-\infty}(2+\e^x)=2\) et \(\limx{-\infty}\e^x=0^+\) donc, par quotient,
+\(\limx{-\infty}\dfrac{2+\e^x}{\e^x}=+\infty\).
+</div><h3>Limite d&#x27;une suite de la forme \(f(n)\)</h3>On peut utiliser ces résultats sur les fonctions pour calculer des limites de suites.<div class="encadre vert"><h3>Proposition 15 · suite de terme général \(f(n)\)</h3>
+<span id="prop:fn"></span>
+Soit \(f\) une fonction définie sur un intervalle \(\intfo{\alpha}{+\infty}\) et \(\suiten{u}\) la suite définie
+pour tout entier \(n\geqslant\alpha\) par \(u_n=f(n)\). Si \(\limx{+\infty}f(x)=\ell\) (où \(\ell\) est un réel,
+\(+\infty\) ou \(-\infty\)), alors \(\limn u_n=\ell\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Faisons-le pour \(\ell\) réel. Soit \(I\) un intervalle ouvert contenant \(\ell\). Comme \(\limx{+\infty}f(x)=\ell\), il
+existe un réel \(B\) tel que \(f(x)\in I\) pour tout réel \(x&gt;B\). Soit \(N\) un entier strictement supérieur à \(B\) :
+pour tout entier \(n\geqslant N\), on a \(n&gt;B\), donc \(u_n=f(n)\in I\). Donc \(\limn u_n=\ell\).
+Les cas \(\ell=\pm\infty\) se traitent de la même façon avec les intervalles \(\intoo{A}{+\infty}\) et
+\(\intoo{-\infty}{A}\).
+</div><div class="encadre attention"><h3>Attention · la réciproque est fausse</h3>
+La suite de terme général \(\sin(2\pi n)\) est constante égale à \(0\), donc converge vers \(0\), alors que la
+fonction \(x\mapsto\sin(2\pi x)\) n&#x27;a pas de limite en \(+\infty\).
+</div><div class="encadre orange"><h3>Exemple 7 · une limite de suite par composition</h3>
+Déterminer la limite de la suite définie pour tout entier \(n\geqslant 1\) par \(u_n=\sqrt{4+\dfrac1n}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+Pour tout entier \(n\geqslant1\), \(u_n=f(n)\) avec \(f(x)=\sqrt{4+\dfrac1x}\) sur \(\intoo{0}{+\infty}\).
+\(f=v\circ u\) avec \(u(x)=4+\dfrac1x\) et \(v(X)=\sqrt X\). On a \(\limx{+\infty}\left(4+\dfrac1x\right)=4\) et
+\(\limX{4}\sqrt X=\sqrt4=2\), donc, par composition, \(\limx{+\infty}f(x)=2\).
+Comme \(u_n=f(n)\), on en déduit que \(\limn u_n=2\).
+</div><div class="encadre vert"><h3>Proposition 16 · limite de \(f(u_n)\)</h3>
+<span id="prop:fun"></span>
+Soient \(b\) et \(c\) des réels, \(+\infty\) ou \(-\infty\), et \(f\) une fonction définie sur un intervalle contenant
+tous les termes de la suite \(\suiten{u}\). Si \(\limn u_n=b\) et \(\limX{b}f(X)=c\), alors \(\limn f(u_n)=c\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Faisons-le pour \(b\) et \(c\) réels. Soit \(I\) un intervalle ouvert contenant \(c\). Comme \(\limX{b}f(X)=c\), il existe
+un réel \(\delta&gt;0\) tel que \(f(X)\in I\) pour tout \(X\) de \(\intoo{b-\delta}{b+\delta}\) où \(f\) est définie. Comme
+\(\limn u_n=b\), il existe un entier \(N\) tel que \(u_n\in\intoo{b-\delta}{b+\delta}\) pour tout \(n\geqslant N\) ; pour
+ces \(n\), \(f(u_n)\in I\). Donc \(\limn f(u_n)=c\). Les autres cas se démontrent de la même façon, avec les
+intervalles \(\intoo{A}{+\infty}\) et \(\intoo{-\infty}{A}\), comme pour le théorème <a href="#th:compo">13</a>.
+</div><div class="encadre vert"><h3>Méthode · limite de \(f(u_n)\)</h3>
+On calcule la limite \(b\) de la suite « intérieure  »\(\suiten{u}\), puis la limite de \(f(X)\) quand \(X\) tend
+vers \(b\). Inutile de passer par une fonction de la variable \(x\).
+</div><div class="encadre orange"><h3>Exemple 8 · deux limites de la forme \(f(u_n)\)</h3>
+Déterminer les limites des suites définies pour tout entier \(n\geqslant 1\) par
+\(v_n=\sqrt{4+\dfrac1n}\) et \(w_n=\e^{-n^2}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Suite \(\suiten{v}\)</strong>.  \(\limn\left(4+\dfrac1n\right)=4\) et \(\limX{4}\sqrt X=2\), donc, par composition,
+\(\limn v_n=2\).<br><br><strong>Suite \(\suiten{w}\)</strong>.  \(\limn\left(-n^2\right)=-\infty\) et \(\limX{-\infty}\e^X=0\), donc, par composition,
+\(\limn w_n=0\).
+</div></div></template><template data-extrait="relecture-4"><div id="relecture-4"><h2><span>4</span> <b>Théorèmes de comparaison et croissances comparées</b></h2><h3>Théorèmes de comparaison</h3>Les théorèmes sont énoncés en \(+\infty\) ; ils restent vrais en \(-\infty\) (sur un intervalle
+\(\intof{-\infty}{\beta}\)) et en un réel \(a\) (sur un intervalle \(\intoo{a-r}{a}\) ou \(\intoo{a}{a+r}\)), avec
+les mêmes démonstrations.<div class="encadre rouge"><h3>Théorème 17 · comparaison</h3>
+<span id="th:comparaison"></span>
+Soient \(f\) et \(g\) deux fonctions définies sur un intervalle \(I=\intfo{\alpha}{+\infty}\) telles que, pour tout réel
+\(x\) de \(I\), \(f(x)\leqslant g(x)\).
+
+  <ol><li> Si \(\limx{+\infty}f(x)=+\infty\), alors \(\limx{+\infty}g(x)=+\infty\).
+  </li><li> Si \(\limx{+\infty}g(x)=-\infty\), alors \(\limx{+\infty}f(x)=-\infty\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Soit \(A\) un réel. Comme \(\limx{+\infty}f(x)=+\infty\), il existe un réel \(x_0\) tel que \(f(x)&gt;A\) pour tout
+\(x\geqslant x_0\). Pour ces réels, \(g(x)\geqslant f(x)&gt;A\) : l&#x27;intervalle \(\intoo{A}{+\infty}\) contient toutes les
+valeurs \(g(x)\) dès que \(x\geqslant x_0\). Donc \(\limx{+\infty}g(x)=+\infty\).<br><br>(2) On applique (1) aux fonctions \(-g\) et \(-f\) : \(-g(x)\leqslant -f(x)\) et \(\limx{+\infty}(-g(x))=+\infty\).
+</div><div class="encadre rouge"><h3>Théorème 18 · des gendarmes</h3>
+<span id="th:gendarmes"></span>
+Soient \(f\), \(g\) et \(h\) trois fonctions définies sur \(I=\intfo{\alpha}{+\infty}\) telles que, pour tout réel \(x\) de
+\(I\), \(f(x)\leqslant g(x)\leqslant h(x)\). Si \(\limx{+\infty}f(x)=\limx{+\infty}h(x)=\ell\), alors
+\(\limx{+\infty}g(x)=\ell\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(\varepsilon&gt;0\). Il existe un réel \(x_1\) tel que \(\ell-\varepsilon&lt;f(x)&lt;\ell+\varepsilon\) pour tout \(x\geqslant x_1\),
+et un réel \(x_2\) tel que \(\ell-\varepsilon&lt;h(x)&lt;\ell+\varepsilon\) pour tout \(x\geqslant x_2\). Pour \(x\) supérieur à
+\(x_1\) et à \(x_2\),
+<div class="formule">\[\ell-\varepsilon&lt;f(x)\leqslant g(x)\leqslant h(x)&lt;\ell+\varepsilon,\]</div>
+donc \(|g(x)-\ell|&lt;\varepsilon\). Ainsi \(\limx{+\infty}g(x)=\ell\).
+</div><div class="encadre vert"><h3>Méthode · choisir le bon théorème</h3>
+Lorsque l&#x27;expression contient \(\cos(x)\), \(\sin(x)\) ou \((-1)^n\), qui n&#x27;ont pas de limite, on les encadre
+entre \(-1\) et \(1\). Pour une limite infinie, on utilise une seule des deux inégalités (comparaison) ; pour
+une limite finie, on encadre des deux côtés (gendarmes).
+</div><div class="encadre orange"><h3>Exemple 9 · encadrer pour conclure</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x+\cos(x)\). Montrer que, pour tout réel \(x\),
+\(x-1\leqslant f(x)\leqslant x+1\), puis calculer \(\limx{+\infty}f(x)\) et \(\limx{+\infty}\dfrac{f(x)}{x}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Encadrement</strong>.  Pour tout réel \(x\), \(-1\leqslant\cos(x)\leqslant 1\), donc \(x-1\leqslant f(x)\leqslant x+1\).<br><br><strong>Limite de \(f\)</strong>.  \(\limx{+\infty}(x-1)=+\infty\) et \(x-1\leqslant f(x)\) : d&#x27;après le théorème de
+comparaison, \(\limx{+\infty}f(x)=+\infty\). (L&#x27;inégalité \(f(x)\leqslant x+1\) ne permet pas de conclure.)<br><br><strong>Limite de \(\dfrac{f(x)}{x}\)</strong>.  On se place sur \(\intoo{0}{+\infty}\) pour diviser par \(x&gt;0\) sans changer
+le sens des inégalités : \(1-\dfrac{1}{x}\leqslant\dfrac{f(x)}{x}\leqslant 1+\dfrac{1}{x}\). Les deux fonctions qui
+encadrent ont pour limite \(1\) en \(+\infty\) ; d&#x27;après le théorème des gendarmes, \(\limx{+\infty}\dfrac{f(x)}{x}=1\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-010.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> La courbe de \(f:x\mapsto x+\cos(x)\) (en bleu) reste entre les droites d&#x27;équations \(y=x-1\) et
+\(y=x+1\) (en vert).</p>
+</div><h3>Croissances comparées</h3><div class="encadre vert"><h3>Proposition 19 · une inégalité</h3>
+<span id="prop:inegexp"></span>
+Pour tout réel \(x\), \(\e^x\geqslant 1+x\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(\varphi\) la fonction définie sur \(\R\) par \(\varphi(x)=\e^x-x-1\). Elle est dérivable et
+\(\varphi&#x27;(x)=\e^x-1\). Comme la fonction exponentielle est strictement croissante et \(\e^0=1\),
+\(\varphi&#x27;(x)&lt;0\) pour \(x&lt;0\) et \(\varphi&#x27;(x)&gt;0\) pour \(x&gt;0\) : \(\varphi\) est décroissante sur \(\intof{-\infty}{0}\)
+et croissante sur \(\intfo{0}{+\infty}\). Elle admet donc un minimum en \(0\), égal à \(\varphi(0)=0\). Ainsi
+\(\varphi(x)\geqslant 0\), c&#x27;est-à-dire \(\e^x\geqslant 1+x\), pour tout réel \(x\).
+</div><div class="encadre rouge"><h3>Théorème 20 · croissances comparées</h3>
+<span id="th:croissances"></span>
+Soit \(n\) un entier naturel non nul.
+<div class="formule">\[\text{(1)}\ \ \limx{+\infty}\frac{\e^x}{x^n}=+\infty\qquad\quad
+   \text{(2)}\ \ \limx{-\infty}x^n\e^x=0\qquad\quad
+   \text{(3)}\ \ \limx{+\infty}\frac{\e^x}{\sqrt{x}}=+\infty\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) <strong>Cas \(n=1\).</strong> Soit \(g\) la fonction définie sur \(\intfo{0}{+\infty}\) par \(g(x)=\e^x-\dfrac{x^2}{2}\). Elle
+est dérivable et \(g&#x27;(x)=\e^x-x\geqslant 1&gt;0\) d&#x27;après la proposition <a href="#prop:inegexp">19</a>. Donc \(g\) est croissante
+sur \(\intfo{0}{+\infty}\) et \(g(x)\geqslant g(0)=1&gt;0\), soit \(\e^x&gt;\dfrac{x^2}{2}\). Pour \(x&gt;0\), on en déduit
+\(\dfrac{\e^x}{x}&gt;\dfrac{x}{2}\). Comme \(\limx{+\infty}\dfrac{x}{2}=+\infty\), le théorème <a href="#th:comparaison">17</a>
+donne \(\limx{+\infty}\dfrac{\e^x}{x}=+\infty\).<br><br><strong>Cas \(n\geqslant 2\).</strong> Pour \(x&gt;0\), \(\e^x=\left(\e^{\frac{x}{n}}\right)^n\) et \(x^n=n^n\left(\dfrac{x}{n}\right)^n\), donc
+<div class="formule">\[\frac{\e^x}{x^n}=\frac{1}{n^n}\left(\frac{\e^{\frac{x}{n}}}{\frac{x}{n}}\right)^n.\]</div>
+Or \(\limx{+\infty}\dfrac{x}{n}=+\infty\) et \(\limX{+\infty}\dfrac{\e^X}{X}=+\infty\) (cas \(n=1\)), donc, par
+composition, \(\limx{+\infty}\dfrac{\e^{x/n}}{x/n}=+\infty\) ; puis, comme \(\limX{+\infty}X^n=+\infty\), par
+composition à nouveau, la parenthèse élevée à la puissance \(n\) tend vers \(+\infty\). Comme \(\dfrac{1}{n^n}&gt;0\),
+par produit, \(\limx{+\infty}\dfrac{\e^x}{x^n}=+\infty\).<br><br>(2) Posons \(X=-x\). Pour \(x&lt;0\), \(x^n\e^x=(-1)^nX^n\e^{-X}=(-1)^n\times\dfrac{1}{\e^X/X^n}\). D&#x27;après (1),
+\(\limX{+\infty}\dfrac{\e^X}{X^n}=+\infty\), donc, par quotient, \(\limX{+\infty}\dfrac{1}{\e^X/X^n}=0\). Comme
+\(\limx{-\infty}(-x)=+\infty\), par composition et produit, \(\limx{-\infty}x^n\e^x=0\).<br><br>(3) Pour \(x&gt;0\), \(\dfrac{\e^x}{\sqrt{x}}=\dfrac{\e^x}{x}\times\dfrac{x}{\sqrt{x}}=\dfrac{\e^x}{x}\times\sqrt{x}\),
+produit de deux fonctions de limite \(+\infty\) en \(+\infty\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+On dit qu&#x27;en \(+\infty\) « l&#x27;exponentielle l&#x27;emporte sur les puissances  ». En particulier
+\(\limx{+\infty}\dfrac{\e^x}{x}=+\infty\) et \(\limx{-\infty}x\e^x=0\).
+</div><div class="encadre vert"><h3>Méthode · utiliser les croissances comparées</h3>
+Face à une forme indéterminée mêlant \(\e^x\) et des puissances de \(x\), on transforme l&#x27;écriture (factorisation,
+développement) pour faire apparaître \(\dfrac{\e^x}{x^n}\) ou \(x^n\e^x\), éventuellement après un changement de
+variable (composition).
+</div><div class="encadre orange"><h3>Exemple 10 · croissances comparées</h3>
+Calculer \(\limx{-\infty}(2-x\e^x)\), \(\limx{+\infty}(\e^x-x)\), \(\limx{-\infty}(-x^2+1)\e^x\) et
+\(\limx{+\infty}\dfrac{\e^{3x}}{x}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Première limite</strong>.  \(\limx{-\infty}x\e^x=0\) (croissances comparées), donc \(\limx{-\infty}(2-x\e^x)=2\).<br><br><strong>Deuxième limite</strong>.  Forme « \(\infty-\infty\)  ». Pour \(x\neq 0\), \(\e^x-x=x\left(\dfrac{\e^x}{x}-1\right)\).
+Or \(\limx{+\infty}\dfrac{\e^x}{x}=+\infty\), donc la parenthèse tend vers \(+\infty\) et, par produit,
+\(\limx{+\infty}(\e^x-x)=+\infty\).<br><br><strong>Troisième limite</strong>.  Forme « \(\infty\times 0\)  ». On développe : \((-x^2+1)\e^x=-x^2\e^x+\e^x\). Or
+\(\limx{-\infty}x^2\e^x=0\) et \(\limx{-\infty}\e^x=0\), donc la limite cherchée est \(0\).<br><br><strong>Quatrième limite</strong>.  Pour \(x&gt;0\), \(\dfrac{\e^{3x}}{x}=3\times\dfrac{\e^{3x}}{3x}\). Comme
+\(\limx{+\infty}3x=+\infty\) et \(\limX{+\infty}\dfrac{\e^X}{X}=+\infty\), par composition
+\(\limx{+\infty}\dfrac{\e^{3x}}{3x}=+\infty\), puis, par produit, \(\limx{+\infty}\dfrac{\e^{3x}}{x}=+\infty\).
+</div></div></template><template data-extrait="relecture-5"><div id="relecture-5"><h2><span>5</span> <b>Compléments de dérivation</b></h2><div class="encadre bleu"><h3>À retenir</h3>
+<strong>Rappels de Première.</strong> Sur tout intervalle où elles sont définies :
+<div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>\(f(x)\)  </td><td> \(k\) (constante) </td><td> \(x^n\) (\(n\in\N^*\)) </td><td> \(\dfrac{1}{x}\) </td><td> \(\sqrt{x}\) </td><td> \(\e^x\)</td></tr><tr><td>\(f&#x27;(x)\) </td><td> \(0\) </td><td> \(nx^{n-1}\) </td><td> \(-\dfrac{1}{x^2}\) </td><td> \(\dfrac{1}{2\sqrt{x}}\) </td><td> \(\e^x\)</td></tr></tbody></table></div>
+</div>
+\((u+v)&#x27;=u&#x27;+v&#x27;\),   \((ku)&#x27;=ku&#x27;\),   \((uv)&#x27;=u&#x27;v+uv&#x27;\),  
+\(\left(\dfrac{1}{v}\right)&#x27;=-\dfrac{v&#x27;}{v^2}\),   \(\left(\dfrac{u}{v}\right)&#x27;=\dfrac{u&#x27;v-uv&#x27;}{v^2}\),  
+\(\big(g(ax+b)\big)&#x27;=a\,g&#x27;(ax+b)\).
+</div><h3>Dérivée d&#x27;une fonction composée</h3><div class="encadre rouge"><h3>Théorème 21 · dérivée d&#x27;une composée</h3>
+<span id="th:derivcompo"></span>
+Soit \(v\) une fonction dérivable sur un intervalle \(J\) et \(u\) une fonction dérivable sur un intervalle \(I\)
+telle que, pour tout réel \(x\) de \(I\), \(u(x)\) appartient à \(J\). Alors \(v\circ u\) est dérivable sur \(I\) et
+<div class="formule">\[(v\circ u)&#x27;=(v&#x27;\circ u)\times u&#x27;,\qquad\text{c&#x27;est-à-dire}\qquad
+   \big(v(u(x))\big)&#x27;=v&#x27;\big(u(x)\big)\times u&#x27;(x).\]</div>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On le démontre dans le cas où \(u\) est <strong>strictement monotone</strong> sur \(I\) ; le cas général est admis.<br><br>Soit \(a\) un réel de \(I\). Pour tout \(x\) de \(I\) tel que \(x\neq a\), on a \(u(x)\neq u(a)\) car \(u\) est strictement
+monotone. On peut donc écrire
+<div class="formule">\[\frac{v\big(u(x)\big)-v\big(u(a)\big)}{x-a}
+   =\frac{v\big(u(x)\big)-v\big(u(a)\big)}{u(x)-u(a)}\times\frac{u(x)-u(a)}{x-a}.\]</div><strong>Second facteur</strong>.  Comme \(u\) est dérivable en \(a\), \(\limx{a}\dfrac{u(x)-u(a)}{x-a}=u&#x27;(a)\).<br><br><strong>Premier facteur</strong>.  On pose \(X=u(x)\) et \(b=u(a)\), qui appartient à \(J\). Comme \(u\) est dérivable en \(a\),
+\(\limx{a}u(x)=u(a)=b\) (proposition <a href="#prop:derivable">9</a>). Comme \(v\) est dérivable en \(b\),
+\(\limX{b}\dfrac{v(X)-v(b)}{X-b}=v&#x27;(b)\). D&#x27;après le théorème <a href="#th:compo">13</a> (limite d&#x27;une composée),
+<div class="formule">\[\limx{a}\frac{v\big(u(x)\big)-v\big(u(a)\big)}{u(x)-u(a)}=v&#x27;(b)=v&#x27;\big(u(a)\big).\]</div><strong>Conclusion</strong>.  Par produit, le taux de variation de \(v\circ u\) en \(a\) a pour limite \(v&#x27;\big(u(a)\big)\times u&#x27;(a)\) :
+\(v\circ u\) est dérivable en \(a\) et \((v\circ u)&#x27;(a)=v&#x27;\big(u(a)\big)\times u&#x27;(a)\). Ceci vaut pour tout \(a\) de \(I\).<br><br>Sans la stricte monotonie, \(u(x)-u(a)\) peut s&#x27;annuler pour des \(x\) aussi proches de \(a\) que l&#x27;on veut, et on
+ne peut plus diviser par \(u(x)-u(a)\) : c&#x27;est pour cela que le cas général demande une autre méthode.
+</div><div class="encadre gris"><h3>Remarque</h3>
+Avec \(u(x)=ax+b\), on retrouve la formule de Première : \(u&#x27;(x)=a\), donc \(\big(g(ax+b)\big)&#x27;=a\,g&#x27;(ax+b)\).
+Attention : \(v&#x27;\big(u(x)\big)\) est l&#x27;image de \(u(x)\) par la fonction \(v&#x27;\), et non la dérivée de \(v(u(x))\).
+</div><div class="encadre vert"><h3>Proposition 22 · dérivée de \(u^n\)</h3>
+<span id="prop:un"></span>
+Soit \(n\) un entier relatif non nul et \(u\) une fonction dérivable sur un intervalle \(I\), qui ne s&#x27;annule
+pas sur \(I\) lorsque \(n&lt;0\). Alors \(u^n\) est dérivable sur \(I\) et \((u^n)&#x27;=n\,u&#x27;\,u^{n-1}\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>Cas \(n\geqslant 1\)</strong>, par récurrence. On note \(P(n)\) : « \(u^n\) est dérivable sur \(I\) et
+\((u^n)&#x27;=n\,u&#x27;\,u^{n-1}\)  ».<br><br><strong>Initialisation</strong>.  \(u^1=u\) et \(1\times u&#x27;\times u^0=u&#x27;\) : \(P(1)\) est vraie.<br><br><strong>Hérédité</strong>.  Soit \(n\geqslant 1\) tel que \(P(n)\) est vraie. Comme \(u^{n+1}=u^n\times u\), produit de deux
+fonctions dérivables, \(u^{n+1}\) est dérivable et
+\((u^{n+1})&#x27;=(u^n)&#x27;u+u^nu&#x27;=n\,u&#x27;\,u^{n-1}u+u^nu&#x27;=(n+1)\,u&#x27;\,u^n\) : \(P(n+1)\) est vraie.<br><br><strong>Conclusion</strong>.  D&#x27;après le principe de récurrence, \(P(n)\) est vraie pour tout entier \(n\geqslant 1\).<br><br><strong>Cas \(n&lt;0\).</strong> On pose \(m=-n\geqslant 1\). Comme \(u\) ne s&#x27;annule pas, \(u^n=\dfrac{1}{u^m}\) est dérivable et
+<div class="formule">\[(u^n)&#x27;=-\frac{(u^m)&#x27;}{(u^m)^2}=-\frac{m\,u&#x27;\,u^{m-1}}{u^{2m}}=-m\,u&#x27;\,u^{-m-1}=n\,u&#x27;\,u^{n-1}.\]</div>
+</div><div class="encadre gris"><h3>Remarque</h3>
+On peut aussi l&#x27;obtenir avec le théorème <a href="#th:derivcompo">21</a> : \(u^n=v\circ u\) avec \(v(X)=X^n\) et
+\(v&#x27;(X)=nX^{n-1}\).
+</div><div class="encadre vert"><h3>Proposition 23 · dérivée de \(\sqrt{u}\)</h3>
+<span id="prop:racineu"></span>
+Si \(u\) est une fonction strictement positive et dérivable sur un intervalle \(I\), alors \(\sqrt{u}\) est
+dérivable sur \(I\) et \(\left(\sqrt{u}\right)&#x27;=\dfrac{u&#x27;}{2\sqrt{u}}\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(a\in I\). Pour \(x\in I\), \(x\neq a\), on multiplie par la quantité conjuguée :
+<div class="formule">\[\frac{\sqrt{u(x)}-\sqrt{u(a)}}{x-a}
+   =\frac{u(x)-u(a)}{(x-a)\left(\sqrt{u(x)}+\sqrt{u(a)}\right)}
+   =\frac{u(x)-u(a)}{x-a}\times\frac{1}{\sqrt{u(x)}+\sqrt{u(a)}}.\]</div>
+Le premier facteur tend vers \(u&#x27;(a)\) quand \(x\) tend vers \(a\). Comme \(u\) est dérivable en \(a\),
+\(\limx{a}u(x)=u(a)\) (proposition <a href="#prop:derivable">9</a>) ; comme \(u(a)&gt;0\), \(\limX{u(a)}\sqrt{X}=\sqrt{u(a)}\), donc,
+par composition, \(\limx{a}\sqrt{u(x)}=\sqrt{u(a)}\). Par somme et quotient, le second facteur tend vers
+\(\dfrac{1}{2\sqrt{u(a)}}\). Par produit, le taux de variation tend vers \(\dfrac{u&#x27;(a)}{2\sqrt{u(a)}}\) : \(\sqrt{u}\) est
+dérivable en \(a\) et \(\left(\sqrt{u}\right)&#x27;(a)=\dfrac{u&#x27;(a)}{2\sqrt{u(a)}}\).
+</div><div class="encadre vert"><h3>Proposition 24 · dérivée de \(\e^u\)</h3>
+<span id="prop:expu"></span>
+Si \(u\) est une fonction dérivable sur un intervalle \(I\), alors \(\e^u\) est dérivable sur \(I\) et
+\(\left(\e^u\right)&#x27;=u&#x27;\,\e^u\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+\(\e^u=v\circ u\) avec \(v(X)=\e^X\), dérivable sur \(\R\), et \(v&#x27;(X)=\e^X\). D&#x27;après le
+théorème <a href="#th:derivcompo">21</a>, pour tout \(x\) de \(I\), \(\left(\e^{u(x)}\right)&#x27;=v&#x27;\big(u(x)\big)\times u&#x27;(x)=u&#x27;(x)\,\e^{u(x)}\).
+</div><div class="encadre orange"><h3>Exemple 11 · dériver des fonctions composées</h3>
+Calculer la dérivée des fonctions définies sur \(\R\) par
+<div class="formule">\[f(x)=\sqrt{x^2+3x+5},\qquad g(x)=(2x-1)^4,\qquad h(x)=\frac{1}{\left(x^2+1\right)^2}\qquad\text{et}\qquad k(x)=\e^{3x^2+1}.\]</div>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Fonction \(f\)</strong>.  \(f=\sqrt{u}\) avec \(u(x)=x^2+3x+5\), strictement positif sur \(\R\) (discriminant
+\(9-20&lt;0\)) et \(u&#x27;(x)=2x+3\). Donc \(f&#x27;(x)=\dfrac{2x+3}{2\sqrt{x^2+3x+5}}\).<br><br><strong>Fonction \(g\)</strong>.  \(g=u^4\) avec \(u(x)=2x-1\) et \(u&#x27;(x)=2\). Donc \(g&#x27;(x)=4\times 2\times(2x-1)^3=8(2x-1)^3\).<br><br><strong>Fonction \(h\)</strong>.  \(h=u^{-2}\) avec \(u(x)=x^2+1\), qui ne s&#x27;annule pas, et \(u&#x27;(x)=2x\). Donc
+\(h&#x27;(x)=-2\times 2x\times\left(x^2+1\right)^{-3}=\dfrac{-4x}{\left(x^2+1\right)^3}\).<br><br><strong>Fonction \(k\)</strong>.  \(k=\e^u\) avec \(u(x)=3x^2+1\) et \(u&#x27;(x)=6x\). Donc \(k&#x27;(x)=6x\,\e^{3x^2+1}\).
+</div><h3>Dérivée seconde</h3><div class="encadre bleu"><h3>Définition 25 · dérivée seconde</h3>
+Soit \(f\) une fonction dérivable sur un intervalle \(I\) dont la dérivée \(f&#x27;\) est elle-même dérivable sur \(I\).
+La <strong>dérivée seconde</strong> de \(f\) est la fonction dérivée de \(f&#x27;\) ; on la note \(f&#x27;&#x27;\).
+</div><div class="encadre orange"><h3>Exemple 12 · une dérivée seconde</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^4-3x^3+x^2+1\). Pour tout réel \(x\),
+\(f&#x27;(x)=4x^3-9x^2+2x\) et \(f&#x27;&#x27;(x)=12x^2-18x+2\).
+</div><div class="encadre gris"><h3>Remarque</h3>
+En physique, si \(f(t)\) est la position d&#x27;un objet à l&#x27;instant \(t\), alors \(f&#x27;(t)\) est sa vitesse et \(f&#x27;&#x27;(t)\)
+son accélération à l&#x27;instant \(t\). La dérivée seconde servira au chapitre 7 pour étudier la convexité.
+</div><div class="encadre orange"><h3>Exemple 13 · étudier une fonction</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x\,\e^{-2x}\). Calculer \(f&#x27;(x)\), les limites de \(f\) en
+\(-\infty\) et en \(+\infty\), puis dresser le tableau de variation de \(f\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Dérivée</strong>.  \(f=uv\) avec \(u(x)=x\) et \(v(x)=\e^{-2x}\), donc \(u&#x27;(x)=1\) et \(v&#x27;(x)=-2\e^{-2x}\)
+(proposition <a href="#prop:expu">24</a>). Pour tout réel \(x\), \(f&#x27;(x)=\e^{-2x}-2x\,\e^{-2x}=(1-2x)\,\e^{-2x}\).<br><br><strong>Limite en \(-\infty\)</strong>.  \(\limx{-\infty}(-2x)=+\infty\) et \(\limX{+\infty}\e^X=+\infty\), donc, par
+composition, \(\limx{-\infty}\e^{-2x}=+\infty\). Comme \(\limx{-\infty}x=-\infty\), par produit,
+\(\limx{-\infty}f(x)=-\infty\).<br><br><strong>Limite en \(+\infty\)</strong>.  Forme « \(\infty\times 0\)  ». Pour tout réel \(x\),
+\(f(x)=-\dfrac{1}{2}\times(-2x)\,\e^{-2x}\). Or \(\limx{+\infty}(-2x)=-\infty\) et \(\limX{-\infty}X\e^X=0\)
+(croissances comparées), donc, par composition, \(\limx{+\infty}(-2x)\e^{-2x}=0\) et \(\limx{+\infty}f(x)=0\) :
+l&#x27;axe des abscisses est asymptote horizontale à \(\Cf\) en \(+\infty\).<br><br><strong>Variations</strong>.  \(\e^{-2x}&gt;0\), donc \(f&#x27;(x)\) a le signe de \(1-2x\), positif si et seulement si
+\(x\leqslant\dfrac{1}{2}\). De plus \(f\left(\dfrac{1}{2}\right)=\dfrac{1}{2}\e^{-1}=\dfrac{1}{2\e}\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-011.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</div></div></template><template data-extrait="relecture-6"><div id="relecture-6"><h2><span>6</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(\limx{\pm\infty}f(x)=\ell\) : asymptote \(y=\ell\) ;<br> \(\limx{a}f(x)=\pm\infty\) : asymptote \(x=a\).
+  </li><li> \(\frac{1}{x^n}\to 0\) en \(\pm\infty\).
+  </li><li> \(\e^x\to+\infty\) en \(+\infty\) ; \(\e^x\to 0\) en \(-\infty\).
+  </li><li> Formes indéterminées : « \(\infty-\infty\)  », « \(0\times\infty\)  », « \(\frac{\infty}{\infty}\)  », « \(\frac{0}{0}\)  ».
+  </li><li> Composée : \(u(x)\to b\) et \(v(X)\to c\) quand \(X\to b\) donnent \(v(u(x))\to c\).
+  </li><li> Suites : si \(\limx{+\infty}f(x)=\ell\), alors \(\limn f(n)=\ell\).
+  </li><li> Si \(u_n\to b\) et \(f(X)\to c\) quand \(X\to b\), alors \(f(u_n)\to c\).
+  </li><li> \(\frac{\e^x}{x^n}\to+\infty\) en \(+\infty\) ; \(x^n\e^x\to 0\) en \(-\infty\).
+  </li><li> \((v\circ u)&#x27;=(v&#x27;\circ u)\times u&#x27;\) ; \((u^n)&#x27;=n\,u&#x27;\,u^{n-1}\) ;<br> \(\left(\sqrt{u}\right)&#x27;=\dfrac{u&#x27;}{2\sqrt{u}}\) ; \(\left(\e^u\right)&#x27;=u&#x27;\,\e^u\).
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Conclure sur une forme indéterminée</strong> : il faut transformer l&#x27;écriture.
+  </li><li> <strong>Oublier le signe du dénominateur</strong> dans le cas « \(\frac{\ell}{0}\)  »: \(0^+\) ou \(0^-\) ?
+  </li><li> <strong>Confondre les asymptotes</strong> : limite finie en \(\pm\infty\) (horizontale), limite infinie en \(a\) (verticale).
+  </li><li> <strong>Diviser une inégalité par \(x\)</strong> sans connaître son signe.
+  </li><li> <strong>Oublier le facteur \(u&#x27;\)</strong> : \(\left(\e^u\right)&#x27;\neq\e^u\) et \((u^n)&#x27;\neq n\,u^{n-1}\).
+</li></ul></div></div></div></template><script defer src="../../commun/cours-de-revision.js"></script></body></html>

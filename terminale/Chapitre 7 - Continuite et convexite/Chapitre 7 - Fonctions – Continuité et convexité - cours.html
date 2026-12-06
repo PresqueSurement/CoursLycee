@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr" data-page="cours"><head>
+<html lang="fr" data-page="cours" data-niveau="terminale" data-menu-chapitres><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonctions – Continuité et convexité · Cours</title>
+<title>Fonctions – Continuité et convexité</title>
 <link rel="stylesheet" href="../../commun/typographie.css"><link rel="stylesheet" href="../../commun/cours.css"><link rel="stylesheet" href="../../commun/supports-chapitres.css"><link rel="stylesheet" href="../../commun/charte.css"><link rel="stylesheet" href="../../commun/sommaire.css"><link rel="stylesheet" href="../../commun/renvois.css"><link rel="stylesheet" href="../../commun/entrainement-cours.css">
 <style>
 .contenu-chapitre{min-width:0}
@@ -11,27 +11,456 @@
 .source-fiche{margin-bottom:1.15rem}
 .lien-revision-final{margin:1.5rem 0}
 .actions a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.illustration img { width: auto; max-width: 100%; margin-inline: auto; }
+.portrait { width: 7rem; max-width: 40%; margin: .4rem 1rem .5rem 0; }
+.formule, .tableau { overflow-x: auto; }
+.centre { text-align: center; }
+.encadre, .exercice, .reponse, .activite { margin-block: 1rem; }
+.partie h2 > span:first-child { flex-shrink: 0; }
+.partie h2 > b { min-width: 0; }
 </style>
 <script src="../../commun/theme.js"></script>
-<script>window.MathJax={startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<script>window.MathJax={tex:{macros:{"R": "\\mathbb R", "N": "\\mathbb N", "Z": "\\mathbb Z", "D": "\\mathbb D", "Q": "\\mathbb Q", "e": "\\mathrm e", "ee": "\\mathrm e", "dd": "\\,\\mathrm d", "pv": "\\,;\\,", "vecteur": ["\\overrightarrow{#1}", 1], "norme": ["\\left\\lVert#1\\right\\rVert", 1], "np": ["#1", 1], "Card": "\\operatorname{Card}", "ds": "\\displaystyle", "oij": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath})", "oijk": "(O\\,;\\,\\vec{\\imath},\\vec{\\jmath},\\vec{k})", "Int": ["\\int\\limits_{#1}^{#2}", 2], "angl": ["\\widehat{#1}", 1], "degree": "{}^\\circ", "EUR": "\\text{€}", "xmapsto": ["\\overset{#1}{\\longmapsto}", 1], "Intff": ["[#1\\pv #2]", 2], "intff": ["\\mathopen{[}#1\\pv #2\\mathclose{]}", 2], "Intfo": ["[#1\\pv #2[", 2], "intfo": ["\\mathopen{[}#1\\pv #2\\mathclose{[}", 2], "Intof": ["]#1\\pv #2]", 2], "intof": ["\\mathopen{]}#1\\pv #2\\mathclose{]}", 2], "Intoo": ["]#1\\pv #2[", 2], "intoo": ["\\mathopen{]}#1\\pv #2\\mathclose{[}", 2], "limx": ["\\lim\\limits_{x\\to#1}", 1], "limn": "\\lim\\limits_{n\\to+\\infty}", "limg": ["\\lim\\limits_{\\substack{x\\to#1\\\\x<#1}}", 1], "limd": ["\\lim\\limits_{\\substack{x\\to#1\\\\x>#1}}", 1], "Cf": "\\mathscr{C}_f"}},startup:{typeset:true},svg:{fontCache:"global"}};</script><script defer src="../../commun/mathjax/tex-svg.js"></script>
+<link rel="stylesheet" href="../../commun/niveaux.css">
 </head><body><main id="haut">
 <header class="bandeau"><div class="titre"><div><p class="niveau">Terminale spécialité · Chapitre 7 · Cours</p>
 <h1>Fonctions – Continuité et convexité</h1></div></div><nav class="actions" aria-label="Liens du chapitre"><a href="Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20exercice.html" target="_blank" rel="noopener">Voir les exercices<svg class="icone-nouvel-onglet" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5H5v14h14v-7M13 5h6v6m0-6-9 9"/></svg></a><a href="cours_continuite_convexite.pdf">PDF original</a><button type="button" id="basculer-theme" aria-pressed="false">Mode sombre</button></nav></header>
 <div class="disposition-chapitre"><nav class="sommaire" aria-label="Sommaire"><details open>
-<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Continuité et applications</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Équation \(f(x)=k\) avec \(f\) continue</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Convexité d’une fonction</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
-<div class="contenu-chapitre"><figure class="document-source "><img src="extraits-pdf/cours-001.png" width="878" height="791" alt="Introduction et objectifs · page 1 du PDF" loading="lazy" decoding="async"></figure><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> Continuité et applications</h2><figure class="document-source "><img src="extraits-pdf/cours-002.png" width="878" height="279" alt="Continuité et applications · page 1 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-003.png" width="878" height="1253" alt="Continuité et applications · page 2 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-004.png" width="878" height="1188" alt="Continuité et applications · page 3 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-005.png" width="878" height="1270" alt="Continuité et applications · page 4 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<summary><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Sommaire</summary><ol><li><a href="#partie-1"><span class="sommaire-numero">1</span><span>Continuité et applications</span></a></li><li><a href="#partie-2"><span class="sommaire-numero">2</span><span>Équation \(f(x)=k\) avec \(f\) continue</span></a></li><li><a href="#partie-3"><span class="sommaire-numero">3</span><span>Convexité d&#x27;une fonction</span></a></li><li><a href="#partie-4"><span class="sommaire-numero">4</span><span>Mémo</span></a></li><li><a href="reviser.html"><span class="sommaire-numero">✓</span><span>QCM de révision</span></a></li></ol></details></nav>
+<div class="contenu-chapitre">
+<div class="encadre histoire"><h3>Note historique · « sans lever le crayon  »</h3>
+
+
+  <img class="portrait" src="figures-web/bolzano.png" alt="Portrait historique" loading="lazy"><br>
+   Bernard Bolzano (1781--1848)
+
+
+Pendant longtemps, une fonction « continue  »était simplement une fonction dont on pouvait
+tracer la courbe sans lever le crayon, et il semblait évident qu&#x27;une telle courbe, passant d&#x27;un côté à
+l&#x27;autre d&#x27;une droite horizontale, devait la couper. En 1817, à Prague, le prêtre et mathématicien
+<strong>Bernard Bolzano</strong> est le premier à donner une définition de la continuité qui n&#x27;utilise plus le
+dessin, et à démontrer ce résultat « évident  »: c&#x27;est notre <strong>théorème des valeurs
+intermédiaires</strong>. Cauchy le redémontre en 1821 ; Weierstrass donnera vers 1860 la définition rigoureuse
+utilisée aujourd&#x27;hui.<br><br> Source : Wikipédia, article « Bernard Bolzano  ».
+
+</div><div class="encadre vert objectifs"><h3>Objectifs du chapitre</h3>
+
+
+  <ul class="liste-objectifs"><li> Reconnaître graphiquement une fonction continue.
+  </li><li> Étudier la limite d&#x27;une suite définie par \(u_{n+1}=f(u_n)\).
+  </li><li> Appliquer le théorème des valeurs intermédiaires et son corollaire.
+</li></ul>
+
+
+
+  <ul class="liste-objectifs"><li> Encadrer une solution par balayage ou par dichotomie.
+  </li><li> Étudier la convexité d&#x27;une fonction à l&#x27;aide de \(f&#x27;\) ou de \(f&#x27;&#x27;\).
+  </li><li> Trouver les points d&#x27;inflexion ; démontrer une inégalité par convexité.
+</li></ul>
+
+</div><section class="partie partie-1" id="partie-1"><div id="relecture-1"><h2><span>1</span> <b>Continuité et applications</b></h2>Dans tout le chapitre, \(I\) désigne un intervalle de \(\R\), \(f\) une fonction définie sur \(I\) et \(\Cf\) sa
+courbe représentative dans un repère.<h3>Continuité</h3><div class="encadre bleu"><h3>Définition 1 · continuité</h3>
+<span id="def:continue"></span>
+
+  <ul><li> Soit \(a\) un réel de \(I\). La fonction \(f\) est <strong>continue en \(a\)</strong> si \(f\) a une limite en \(a\)
+        égale à \(f(a)\) : \(\limx{a}f(x)=f(a)\).
+  </li><li> La fonction \(f\) est <strong>continue sur \(I\)</strong> si elle est continue en tout réel \(a\) de \(I\).
+</li></ul>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-001.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-002.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 1.</strong> À gauche, \(f\) est continue en \(a\). À droite, \(f\) n&#x27;est pas continue en \(a\) : la courbe fait un
+« saut  »vers le haut et, quand \(x\) s&#x27;approche de \(a\) par la droite, \(f(x)\) ne s&#x27;approche pas de \(f(a)\).
+La droite d&#x27;équation \(y=k\) ne coupe pas la courbe : la valeur \(k\) n&#x27;est jamais prise par \(f\).</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+Graphiquement, une fonction est continue sur un intervalle lorsqu&#x27;on peut tracer sa courbe
+« sans lever le crayon  ». Dans un tableau de variation, on convient qu&#x27;une flèche traduit à la fois la
+<strong>continuité</strong> et la <strong>stricte monotonie</strong> de la fonction sur l&#x27;intervalle correspondant.
+</div><div class="encadre vert"><h3>Proposition 2 · dérivable implique continue</h3>
+<span id="prop:derivcontinue"></span>
+Si \(f\) est dérivable en \(a\), alors \(f\) est continue en \(a\). Si \(f\) est dérivable sur \(I\), alors \(f\) est
+continue sur \(I\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+C&#x27;est la proposition « fonction dérivable  »du chapitre 5 : si \(f\) est dérivable en \(a\), alors
+\(\limx{a}f(x)=f(a)\), c&#x27;est-à-dire que \(f\) est continue en \(a\). La seconde phrase s&#x27;en déduit en
+l&#x27;appliquant en chaque réel \(a\) de \(I\).
+</div><div class="encadre attention"><h3>Attention · la réciproque est fausse</h3>
+La fonction valeur absolue est continue en \(0\) (car \(|x-0|=|x|&lt;\varepsilon\) dès que \(|x|&lt;\varepsilon\)), mais
+elle n&#x27;est pas dérivable en \(0\) : son taux de variation \(\dfrac{|x|-|0|}{x-0}\) vaut \(1\) pour \(x&gt;0\) et \(-1\) pour
+\(x&lt;0\), il n&#x27;a donc pas de limite en \(0\). Sa courbe a un « point anguleux  »en l&#x27;origine.
+</div><div class="encadre vert"><h3>Proposition 3 · fonctions continues usuelles</h3>
+<span id="prop:usuelles"></span>
+
+  <ol><li> Les fonctions polynômes et la fonction exponentielle sont continues sur \(\R\) ; un quotient de deux
+        polynômes est continu sur tout intervalle où son dénominateur ne s&#x27;annule pas.
+  </li><li> La fonction racine carrée est continue sur \(\intfo{0}{+\infty}\) et la fonction valeur absolue est
+        continue sur \(\R\).
+  </li><li> Si \(u\) et \(v\) sont continues sur \(I\), alors \(u+v\), \(\lambda u\) (\(\lambda\) réel) et \(uv\) sont
+        continues sur \(I\), ainsi que \(\dfrac{u}{v}\) si \(v\) ne s&#x27;annule pas sur \(I\).
+  </li><li> Si \(u\) est continue sur \(I\), à valeurs dans un intervalle \(J\), et si \(v\) est continue sur \(J\),
+        alors \(v\circ u\) est continue sur \(I\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Ces fonctions sont dérivables sur les intervalles indiqués (cours de Première) : on applique la
+proposition <a href="#prop:derivcontinue">2</a>.<br><br>(2) La fonction racine carrée est dérivable, donc continue, sur \(\intoo{0}{+\infty}\), et
+\(\limd{0}\sqrt{x}=0=\sqrt{0}\) (chapitre 5) : elle est continue en \(0\). Pour la valeur absolue, elle est égale
+à \(x\mapsto x\) sur \(\intfo{0}{+\infty}\) et à \(x\mapsto -x\) sur \(\intof{-\infty}{0}\), qui sont continues ; la
+continuité en \(0\) a été vue ci-dessus.<br><br>(3) Soit \(a\in I\). Par hypothèse \(\limx{a}u(x)=u(a)\) et \(\limx{a}v(x)=v(a)\). Par les théorèmes sur la
+limite d&#x27;une somme, d&#x27;un produit et d&#x27;un quotient (chapitre 5), \(\limx{a}(u+v)(x)=u(a)+v(a)\),
+\(\limx{a}(uv)(x)=u(a)v(a)\) et, si \(v(a)\neq 0\), \(\limx{a}\dfrac{u(x)}{v(x)}=\dfrac{u(a)}{v(a)}\).<br><br>(4) Soit \(a\in I\) et \(b=u(a)\). On a \(\limx{a}u(x)=b\) et, \(v\) étant continue en \(b\), \(\lim\limits_{X\to b}v(X)=v(b)\).
+D&#x27;après le théorème de la limite d&#x27;une composée (chapitre 5), \(\limx{a}v\big(u(x)\big)=v(b)=v\big(u(a)\big)\).
+</div><div class="encadre orange"><h3>Exemple 1 · une fonction définie par morceaux</h3>
+Soit \(m\) un réel et \(f\) la fonction définie sur \(\R\) par \(f(x)=x^2+1\) si \(x\leqslant 1\) et \(f(x)=mx+3\) si
+\(x&gt;1\). Pour quelle valeur de \(m\) la fonction \(f\) est-elle continue sur \(\R\) ?
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Hors de \(1\)</strong>.  Sur \(\intoo{-\infty}{1}\) et sur \(\intoo{1}{+\infty}\), \(f\) coïncide avec une fonction
+polynôme : elle y est continue (proposition <a href="#prop:usuelles">3</a>).<br><br><strong>En \(1\)</strong>.  \(f(1)=1^2+1=2\) et \(\limg{1}f(x)=2\). De plus \(\limd{1}f(x)=\limd{1}(mx+3)=m+3\). La fonction \(f\)
+est continue en \(1\) si et seulement si \(m+3=2\), c&#x27;est-à-dire \(m=-1\).<br><br><strong>Conclusion</strong>.  \(f\) est continue sur \(\R\) si et seulement si \(m=-1\).
+</div><h3>Image d&#x27;une suite par une fonction continue</h3><div class="encadre rouge"><h3>Théorème 4 · suite et fonction continue</h3>
+<span id="th:suitecontinue"></span>
+Soit \((u_n)\) une suite de réels de \(I\) qui converge vers un réel \(\ell\) de \(I\). Si \(f\) est continue en
+\(\ell\), alors la suite \(\big(f(u_n)\big)\) converge vers \(f(\ell)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(J\) un intervalle ouvert contenant \(f(\ell)\). Comme \(\limx{\ell}f(x)=f(\ell)\), il existe un réel \(\delta&gt;0\)
+tel que \(f(x)\in J\) pour tout \(x\) de \(I\) vérifiant \(|x-\ell|&lt;\delta\). Comme \((u_n)\) converge vers \(\ell\),
+l&#x27;intervalle ouvert \(\intoo{\ell-\delta}{\ell+\delta}\) contient tous les termes \(u_n\) à partir d&#x27;un certain
+rang. À partir de ce rang, \(|u_n-\ell|&lt;\delta\), donc \(f(u_n)\in J\). Ainsi tout intervalle ouvert contenant
+\(f(\ell)\) contient tous les termes \(f(u_n)\) à partir d&#x27;un certain rang : \(\limn f(u_n)=f(\ell)\).
+</div><div class="encadre rouge"><h3>Théorème 5 · théorème du point fixe</h3>
+<span id="th:pointfixe"></span>
+Soit \(f\) une fonction continue sur \(I\) et \((u_n)\) une suite de réels de \(I\) telle que \(u_{n+1}=f(u_n)\) pour
+tout entier naturel \(n\). Si \((u_n)\) converge vers un réel \(\ell\) <strong>de \(I\)</strong>, alors \(f(\ell)=\ell\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+D&#x27;une part, la suite \((u_{n+1})\) a les mêmes termes que \((u_n)\) à partir du rang \(1\) : elle converge aussi
+vers \(\ell\). D&#x27;autre part, \(f\) est continue en \(\ell\), donc, d&#x27;après le théorème <a href="#th:suitecontinue">4</a>, la
+suite \(\big(f(u_n)\big)\) converge vers \(f(\ell)\). Comme \(u_{n+1}=f(u_n)\) pour tout \(n\), ces deux suites sont
+égales ; par unicité de la limite (chapitre 4), \(f(\ell)=\ell\).
+</div><div class="encadre attention"><h3>Attention · l&#x27;ordre du raisonnement</h3>
+Le théorème <a href="#th:pointfixe">5</a> ne dit pas que la suite converge : il faut d&#x27;abord <strong>démontrer</strong>
+qu&#x27;elle converge (par exemple avec le théorème de la limite monotone du chapitre 4). Il dit seulement que
+la limite, si elle existe et appartient à \(I\), est une solution de l&#x27;équation \(f(x)=x\).
+</div><div class="encadre vert"><h3>Méthode · représenter les premiers termes d&#x27;une suite \(u_{n+1}=f(u_n)\)</h3>
+On trace \(\Cf\) et la droite \(d\) d&#x27;équation \(y=x\). On place \(u_0\) sur l&#x27;axe des abscisses, puis :
+
+  <ul><li> on monte (ou on descend) verticalement jusqu&#x27;à \(\Cf\) : on obtient le point d&#x27;ordonnée \(f(u_0)=u_1\) ;
+  </li><li> on se déplace horizontalement jusqu&#x27;à \(d\) : ce point a pour abscisse \(u_1\) ;
+  </li><li> on recommence à partir de \(u_1\) pour obtenir \(u_2\), et ainsi de suite.
+</li></ul>
+</div><div class="encadre orange"><h3>Exemple 2 · une suite récurrente</h3>
+Soit \(f\) la fonction définie sur \(I=\intfo{-\frac{4}{3}}{+\infty}\) par \(f(x)=\sqrt{3x+4}\) et \((u_n)\) la suite
+définie par \(u_0=-1\) et \(u_{n+1}=f(u_n)\) pour tout entier naturel \(n\).
+
+  <ol><li> Représenter les premiers termes de la suite.
+  </li><li> Démontrer que, pour tout entier naturel \(n\), \(-1\leqslant u_n\leqslant u_{n+1}\leqslant 4\).
+  </li><li> En déduire que \((u_n)\) converge, puis déterminer sa limite.
+</li></ol>
+</div>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-003.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 2.</strong> Les pointillés verticaux vont de l&#x27;axe des abscisses à \(\Cf\), les segments horizontaux de \(\Cf\) à
+la droite \(d\) d&#x27;équation \(y=x\). Les termes semblent croître vers l&#x27;abscisse \(4\) du point d&#x27;intersection.</p>
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Variations de \(f\)</strong>.  \(f=\sqrt{u}\) avec \(u(x)=3x+4\), donc, pour \(x&gt;-\frac{4}{3}\),
+\(f&#x27;(x)=\dfrac{3}{2\sqrt{3x+4}}&gt;0\) : \(f\) est croissante sur \(I\).<br><br><strong>Récurrence</strong>.  Soit \(P(n)\) : « \(-1\leqslant u_n\leqslant u_{n+1}\leqslant 4\)  ».
+<em>Initialisation :</em> \(u_0=-1\) et \(u_1=\sqrt{1}=1\), donc \(P(0)\) est vraie.
+<em>Hérédité :</em> supposons \(P(k)\) vraie pour un entier naturel \(k\) fixé. Comme \(f\) est croissante sur \(I\),
+\(f(-1)\leqslant f(u_k)\leqslant f(u_{k+1})\leqslant f(4)\), soit \(1\leqslant u_{k+1}\leqslant u_{k+2}\leqslant 4\), donc
+\(P(k+1)\) est vraie. <em>Conclusion :</em> \(P(n)\) est vraie pour tout entier naturel \(n\).<br><br><strong>Convergence</strong>.  La suite \((u_n)\) est croissante et majorée par \(4\) : d&#x27;après le théorème de la limite
+monotone (chapitre 4), elle converge vers un réel \(\ell\). Comme \(u_1\leqslant u_n\leqslant 4\) pour \(n\geqslant 1\), on a
+\(1\leqslant\ell\leqslant 4\), donc \(\ell\in I\).<br><br><strong>Limite</strong>.  \(f\) est continue sur \(I\) (proposition <a href="#prop:usuelles">3</a>), donc, d&#x27;après le
+théorème <a href="#th:pointfixe">5</a>, \(f(\ell)=\ell\), soit \(\sqrt{3\ell+4}=\ell\). Les deux membres étant positifs, cela
+équivaut à \(3\ell+4=\ell^2\), soit \(\ell^2-3\ell-4=0\), dont les solutions sont \(-1\) et \(4\). Comme \(\ell\geqslant 1\),
+\(\ell=4\) : la suite \((u_n)\) converge vers \(4\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="2"><legend>1. Si \(u_n\to 2\) et \(f\) est continue en \(2\), vers quoi tend \(f(u_n)\) ?</legend><label><input type="radio" name="partie-1-1" value="0" required><span>\(2\)</span></label><label><input type="radio" name="partie-1-1" value="1" required><span>\(f(0)\)</span></label><label><input type="radio" name="partie-1-1" value="2" required><span>\(f(2)\)</span></label><label><input type="radio" name="partie-1-1" value="3" required><span>\(0\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La continuité permet de passer à la limite par \(f\).</div></fieldset><fieldset data-reponse="0"><legend>2. Si \(u_{n+1}=f(u_n)\), que la suite converge et que \(f\) est continue en sa limite, celle-ci est un point fixe de \(f\).</legend><label><input type="radio" name="partie-1-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les limites de \(u_n\) et \(u_{n+1}\) coïncident.</div></fieldset><fieldset data-reponse="0"><legend>3. Toute fonction polynôme est continue sur \(\mathbb R\).</legend><label><input type="radio" name="partie-1-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les polynômes sont obtenus par des opérations qui préservent la continuité.</div></fieldset><fieldset data-reponse="1"><legend>4. Toute fonction continue admet une dérivée.</legend><label><input type="radio" name="partie-1-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La valeur absolue est continue en zéro et n’y est pas dérivable.</div></fieldset><fieldset data-reponse="1"><legend>5. Une solution de \(f(x)=x\) est toujours la limite de la suite définie par itération de \(f\).</legend><label><input type="radio" name="partie-1-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-1-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un point fixe est une limite possible, sous réserve de convergence vers lui.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> Équation \(f(x)=k\) avec \(f\) continue</h2><figure class="document-source "><img src="extraits-pdf/cours-006.png" width="878" height="1028" alt="Équation $f(x)=k$ avec $f$ continue · page 5 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-007.png" width="878" height="1264" alt="Équation $f(x)=k$ avec $f$ continue · page 6 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-008.png" width="878" height="1259" alt="Équation $f(x)=k$ avec $f$ continue · page 7 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-2" id="partie-2"><div id="relecture-2"><h2><span>2</span> <b>Équation \(f(x)=k\) avec \(f\) continue</b></h2><h3>Théorème des valeurs intermédiaires</h3><div class="encadre rouge"><h3>Théorème 6 · des valeurs intermédiaires</h3>
+<span id="th:TVI"></span>
+Soit \(f\) une fonction <strong>continue</strong> sur un intervalle \(I\), et \(a\) et \(b\) deux réels de \(I\). Pour tout réel
+\(k\) compris entre \(f(a)\) et \(f(b)\), il existe <strong>au moins</strong> un réel \(c\) compris entre \(a\) et \(b\) tel que
+\(f(c)=k\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Admis.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-004.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 3.</strong> Ici \(f\) est continue et \(k\) est compris entre \(f(a)\) et \(f(b)\) : l&#x27;équation \(f(x)=k\) a trois
+solutions \(c_1\), \(c_2\) et \(c_3\) entre \(a\) et \(b\). Le théorème garantit qu&#x27;il y en a au moins une.</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> L&#x27;hypothèse de continuité est indispensable : sur la figure 1 de la partie 1 (à droite), \(k\) est
+        compris entre deux valeurs prises par \(f\), mais la fonction
+        « saute  »par-dessus \(k\) en \(a\) : \(k\) n&#x27;a pas d&#x27;antécédent.
+  </li><li> Le théorème affirme l&#x27;<strong>existence</strong> d&#x27;une solution, sans dire combien il y en a ni comment les
+        calculer.
+</li></ul>
+</div><div class="encadre rouge"><h3>Corollaire 7 · solution unique</h3>
+<span id="cor:TVI"></span>
+Soit \(f\) une fonction <strong>continue</strong> et <strong>strictement monotone</strong> sur un intervalle \(\intff{a}{b}\). Pour
+tout réel \(k\) compris entre \(f(a)\) et \(f(b)\), l&#x27;équation \(f(x)=k\) admet une <strong>unique</strong> solution dans
+\(\intff{a}{b}\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+<strong>Existence.</strong> \(f\) est continue sur \(\intff{a}{b}\) et \(k\) est compris entre \(f(a)\) et \(f(b)\) : d&#x27;après le
+théorème <a href="#th:TVI">6</a>, l&#x27;équation \(f(x)=k\) admet au moins une solution \(c\) dans \(\intff{a}{b}\).<br><br><strong>Unicité.</strong> Supposons que \(f\) est strictement croissante et que l&#x27;équation a deux solutions distinctes
+\(c_1\) et \(c_2\) dans \(\intff{a}{b}\), par exemple \(c_1&lt;c_2\). Alors \(f(c_1)&lt;f(c_2)\), ce qui contredit
+\(f(c_1)=k=f(c_2)\). Donc la solution est unique. Si \(f\) est strictement décroissante, on obtient de même
+\(f(c_1)&gt;f(c_2)\), d&#x27;où la même contradiction.
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-005.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 4.</strong> \(f\) est continue et strictement croissante sur \(\intff{a}{b}\) : chaque valeur \(k\) comprise entre \(f(a)\)
+et \(f(b)\) est atteinte une et une seule fois.</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+<strong>Cas particulier \(k=0\).</strong> Si \(f\) est continue et strictement monotone sur \(\intff{a}{b}\) et si \(f(a)\) et
+\(f(b)\) sont de signes contraires, alors l&#x27;équation \(f(x)=0\) admet une unique solution dans \(\intoo{a}{b}\)
+(ni \(a\) ni \(b\) ne conviennent, puisque \(f(a)\neq 0\) et \(f(b)\neq 0\)).
+</div><div class="encadre vert"><h3>Proposition 8 · intervalles ouverts ou non bornés</h3>
+<span id="prop:extension"></span>
+Soit \(f\) une fonction continue et strictement croissante sur un intervalle \(\intoo{a}{b}\), où \(a\) peut valoir
+\(-\infty\) et \(b\) peut valoir \(+\infty\). On suppose que \(\limx{a}f(x)=\alpha\) et \(\limx{b}f(x)=\beta\) (réels ou
+infinis). Alors, pour tout réel \(k\) de \(\intoo{\alpha}{\beta}\), l&#x27;équation \(f(x)=k\) admet une unique solution
+dans \(\intoo{a}{b}\). Le résultat est le même pour une fonction strictement décroissante, avec \(k\) dans
+\(\intoo{\beta}{\alpha}\), et pour des intervalles semi-ouverts comme \(\intfo{a}{b}\), en remplaçant la limite en
+\(a\) par \(f(a)\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Soit \(k\in\intoo{\alpha}{\beta}\). Comme \(k&gt;\alpha\), l&#x27;intervalle ouvert \(\intoo{-\infty}{k}\) contient \(\alpha\)
+(ou est de la forme \(\intoo{-\infty}{A}\) si \(\alpha=-\infty\)) : par définition de la limite, il contient
+\(f(x)\) dès que \(x\) est assez proche de \(a\). On peut donc choisir un réel \(x_1\) de \(\intoo{a}{b}\) tel que
+\(f(x_1)&lt;k\). De même, comme \(k&lt;\beta\), il existe un réel \(x_2\) de \(\intoo{a}{b}\) tel que \(f(x_2)&gt;k\). Comme \(f\)
+est croissante, \(x_1&lt;x_2\). On applique le corollaire <a href="#cor:TVI">7</a> sur \(\intff{x_1}{x_2}\) : l&#x27;équation
+\(f(x)=k\) y a une solution. Elle n&#x27;en a pas d&#x27;autre dans \(\intoo{a}{b}\), car \(f\) est strictement croissante
+sur \(\intoo{a}{b}\) (même raisonnement que pour l&#x27;unicité dans le corollaire <a href="#cor:TVI">7</a>).
+</div><div class="encadre vert"><h3>Méthode · démontrer qu&#x27;une équation a une unique solution</h3>
+On rédige en trois temps : <strong>continuité</strong> de \(f\) sur l&#x27;intervalle, <strong>stricte monotonie</strong> (souvent par
+le signe de \(f&#x27;\)), puis <strong>position de \(k\)</strong> entre les valeurs (ou les limites) aux bornes. On conclut
+« d&#x27;après le corollaire du théorème des valeurs intermédiaires  ». Un tableau de variation complet
+permet de tout voir d&#x27;un coup.
+</div><div class="encadre orange"><h3>Exemple 3 · une équation de degré 3</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^3+x-1\). Démontrer que l&#x27;équation \(f(x)=0\) admet une unique
+solution \(\alpha\) dans \(\R\), puis que \(0&lt;\alpha&lt;1\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Continuité</strong>.  \(f\) est une fonction polynôme, donc continue sur \(\R\).<br><br><strong>Monotonie</strong>.  Pour tout réel \(x\), \(f&#x27;(x)=3x^2+1&gt;0\) : \(f\) est strictement croissante sur \(\R\).<br><br><strong>Limites</strong>.  \(\limx{-\infty}f(x)=-\infty\) et \(\limx{+\infty}f(x)=+\infty\) (terme de plus haut degré,
+chapitre 5), et \(0\in\intoo{-\infty}{+\infty}\).<br><br><strong>Conclusion</strong>.  D&#x27;après la proposition <a href="#prop:extension">8</a>, l&#x27;équation \(f(x)=0\) admet une unique solution
+\(\alpha\) dans \(\R\). Enfin \(f(0)=-1&lt;0\) et \(f(1)=1&gt;0\) : d&#x27;après le cas particulier ci-dessus, la solution de
+\(f(x)=0\) dans \(\intff{0}{1}\) existe et appartient à \(\intoo{0}{1}\) ; par unicité, c&#x27;est \(\alpha\), donc
+\(0&lt;\alpha&lt;1\).
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-006.svg" alt="Figure du document source" loading="lazy"></figure>
+</div>
+</div><h3>Encadrer une solution</h3>On ne sait en général pas calculer la valeur exacte de la solution \(\alpha\) ; on en cherche un
+<strong>encadrement</strong>. On reprend la fonction \(f:x\mapsto x^3+x-1\), strictement croissante sur \(\R\), et la
+solution \(\alpha\in\intoo{0}{1}\) de \(f(x)=0\).<h3>Méthode par balayage.</h3> À la calculatrice, on dresse un tableau de valeurs de \(f\) sur \(\intff{0}{1}\)
+avec un pas de \(0{,}1\) : on lit \(f(0{,}6)\approx -0{,}18&lt;0\) et \(f(0{,}7)\approx 0{,}04&gt;0\), donc \(0{,}6&lt;\alpha&lt;0{,}7\).
+On recommence sur \(\intff{0{,}6}{0{,}7}\) avec un pas de \(0{,}01\) : \(f(0{,}68)\approx -0{,}006&lt;0\) et
+\(f(0{,}69)\approx 0{,}019&gt;0\), donc \(0{,}68&lt;\alpha&lt;0{,}69\) (encadrement d&#x27;amplitude \(0{,}01\)).<h3>Méthode par dichotomie.</h3> On part d&#x27;un intervalle \(\intff{a}{b}\) contenant la solution. On calcule
+le milieu \(m=\dfrac{a+b}{2}\) : si \(f(a)\) et \(f(m)\) sont de signes contraires, la solution est dans
+\(\intff{a}{m}\) et on remplace \(b\) par \(m\) ; sinon, elle est dans \(\intff{m}{b}\) et on remplace \(a\) par \(m\).
+L&#x27;amplitude de l&#x27;intervalle est divisée par \(2\) à chaque étape ; on s&#x27;arrête quand elle est inférieure à la
+précision \(e\) voulue. (« Dichotomie  »vient du grec et signifie « couper en deux  ».)<div class="encadre orange"><h3>Exemple 4 · dichotomie en Python</h3>
+
+La fonction <code>dichotomie</code> ci-contre renvoie un encadrement d&#x27;amplitude inférieure à <code>e</code> de la
+solution, pour une fonction continue strictement monotone sur \(\intff{a}{b}\) telle que \(f(a)\) et \(f(b)\) sont
+de signes contraires. Le test <code>f(a)*f(m) &lt; 0</code> vérifie que \(f(a)\) et \(f(m)\) sont de signes contraires.
+L&#x27;appel <code>dichotomie(0, 1, 0.1)</code> renvoie <code>(0.625, 0.6875)</code>.
+
+
+<pre><code>def f(x):
+    return x**3 + x - 1
+
+def dichotomie(a, b, e):
+    while b - a &gt;= e:
+        m = (a + b) / 2
+        if f(a) * f(m) &lt; 0:
+            b = m
+        else:
+            a = m
+    return a, b</code></pre>
+
+</div><div class="centre">
+
+<div class="tableau"><table><tbody><tr><td>Étape </td><td> \(m\) </td><td> \(f(a)\) </td><td> \(f(m)\) </td><td> signe de \(f(a)f(m)\) </td><td> \(a\) </td><td> \(b\) </td><td> \(b-a\)</td></tr><tr><td>départ </td><td> </td><td> </td><td> </td><td> </td><td> \(0\) </td><td> \(1\) </td><td> \(1\)</td></tr><tr><td>1 </td><td> \(0{,}5\) </td><td> \(-1\) </td><td> \(-0{,}375\) </td><td> \(+\) </td><td> \(0{,}5\) </td><td> \(1\) </td><td> \(0{,}5\)</td></tr><tr><td>2 </td><td> \(0{,}75\) </td><td> \(-0{,}375\) </td><td> \(\approx 0{,}172\) </td><td> \(-\) </td><td> \(0{,}5\) </td><td> \(0{,}75\) </td><td> \(0{,}25\)</td></tr><tr><td>3 </td><td> \(0{,}625\) </td><td> \(-0{,}375\) </td><td> \(\approx -0{,}131\) </td><td> \(+\) </td><td> \(0{,}625\) </td><td> \(0{,}75\) </td><td> \(0{,}125\)</td></tr><tr><td>4 </td><td> \(0{,}6875\) </td><td> \(\approx -0{,}131\) </td><td> \(\approx 0{,}012\) </td><td> \(-\) </td><td> \(0{,}625\) </td><td> \(0{,}6875\) </td><td> \(0{,}0625\)</td></tr></tbody></table></div><p class="centre legende"><strong>Figure 5.</strong> Exécution de <code>dichotomie(0, 1, 0.1)</code> : après 4 étapes, \(b-a&lt;0{,}1\) et \(0{,}625&lt;\alpha&lt;0{,}6875\).</p>
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="1"><legend>1. Pour \(f\) continue sur \([a;b]\), quelle condition suffit pour garantir une solution de \(f(x)=0\) dans \([a;b]\) ?</legend><label><input type="radio" name="partie-2-1" value="0" required><span>\(f(a)f(b)&gt;0\)</span></label><label><input type="radio" name="partie-2-1" value="1" required><span>\(f(a)f(b)\le 0\)</span></label><label><input type="radio" name="partie-2-1" value="2" required><span>\(f(a)=f(b)&gt;0\)</span></label><label><input type="radio" name="partie-2-1" value="3" required><span>\(f\) est positive</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Zéro se trouve entre les deux valeurs prises aux bornes.</div></fieldset><fieldset data-reponse="1"><legend>2. La continuité seule garantit l’unicité d’une solution de \(f(x)=k\).</legend><label><input type="radio" name="partie-2-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La stricte monotonie est une condition suffisante d’unicité.</div></fieldset><fieldset data-reponse="0"><legend>3. Un changement de signe aux bornes et la continuité garantissent au moins une racine.</legend><label><input type="radio" name="partie-2-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le théorème des valeurs intermédiaires s’applique.</div></fieldset><fieldset data-reponse="0"><legend>4. Une fonction strictement décroissante prend au plus une fois une valeur fixée.</legend><label><input type="radio" name="partie-2-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La stricte monotonie interdit de répéter une valeur.</div></fieldset><fieldset data-reponse="1"><legend>5. Le théorème des valeurs intermédiaires suppose que la fonction est croissante.</legend><label><input type="radio" name="partie-2-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-2-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La continuité suffit pour l’existence d’un antécédent entre les bornes.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> Convexité d’une fonction</h2><figure class="document-source "><img src="extraits-pdf/cours-009.png" width="878" height="1161" alt="Convexité d’une fonction · page 8 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-010.png" width="878" height="1260" alt="Convexité d’une fonction · page 9 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-011.png" width="878" height="1167" alt="Convexité d’une fonction · page 10 du PDF" loading="lazy" decoding="async"></figure><figure class="document-source "><img src="extraits-pdf/cours-012.png" width="878" height="1185" alt="Convexité d’une fonction · page 11 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-3" id="partie-3"><div id="relecture-3"><h2><span>3</span> <b>Convexité d&#x27;une fonction</b></h2><h3>Fonction convexe, fonction concave</h3><div class="encadre bleu"><h3>Définition 9 · convexité</h3>
+<span id="def:convexe"></span>
+
+  <ul><li> \(f\) est <strong>convexe</strong> sur \(I\) si, pour tous points \(A\) et \(B\) de \(\Cf\) d&#x27;abscisses dans \(I\), la
+        partie de \(\Cf\) comprise entre \(A\) et \(B\) est située <strong>en dessous</strong> du segment \([AB]\).
+  </li><li> \(f\) est <strong>concave</strong> sur \(I\) si, pour tous points \(A\) et \(B\) de \(\Cf\) d&#x27;abscisses dans \(I\), la
+        partie de \(\Cf\) comprise entre \(A\) et \(B\) est située <strong>au-dessus</strong> du segment \([AB]\).
+</li></ul>
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-007.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-008.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 6.</strong> À gauche, une fonction convexe : la courbe est sous chacune de ses cordes. À droite, une fonction
+concave : la courbe est au-dessus de chacune de ses cordes. Dans les deux cas, la fonction n&#x27;est pas monotone.</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+
+  <ul><li> \(f\) est concave sur \(I\) si et seulement si \(-f\) est convexe sur \(I\) (on retourne la figure).
+  </li><li> Une fonction affine est à la fois convexe et concave : sa courbe est confondue avec ses cordes.
+</li></ul>
+</div><h3>Convexité et dérivées</h3><div class="encadre rouge"><h3>Théorème 10 · caractérisations de la convexité</h3>
+<span id="th:convexe"></span>
+Soit \(f\) une fonction deux fois dérivable sur un intervalle \(I\). Les propositions suivantes sont équivalentes :
+
+  <ol><li> \(f\) est convexe sur \(I\) ;
+  </li><li> \(f&#x27;\) est croissante sur \(I\) ;
+  </li><li> \(f&#x27;&#x27;\) est positive sur \(I\) ;
+  </li><li> \(\Cf\) est située au-dessus de chacune de ses tangentes sur \(I\).
+</li></ol>
+De même, \(f\) est concave sur \(I\) si et seulement si \(f&#x27;\) est décroissante sur \(I\), si et seulement si \(f&#x27;&#x27;\) est
+négative sur \(I\), si et seulement si \(\Cf\) est située en dessous de chacune de ses tangentes sur \(I\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+On montre (2)\(\iff\)(3), puis (1)\(\Rightarrow\)(2)\(\Rightarrow\)(1) et (2)\(\Rightarrow\)(4)\(\Rightarrow\)(2).<br><br><strong>(2)\(\iff\)(3).</strong> \(f&#x27;&#x27;\) est la dérivée de \(f&#x27;\) : d&#x27;après le cours de Première, \(f&#x27;\) est croissante sur \(I\)
+si et seulement si sa dérivée \(f&#x27;&#x27;\) est positive sur \(I\).<br><br><strong>(1)\(\Rightarrow\)(2).</strong> Soient \(a&lt;b\) deux réels de \(I\), et \(p=\dfrac{f(b)-f(a)}{b-a}\) la pente de la corde
+\([AB]\), d&#x27;équation \(y=f(a)+p(x-a)\), ou encore \(y=f(b)+p(x-b)\). Pour tout \(x\) de \(\intoo{a}{b}\), la courbe est
+sous la corde : \(f(x)\leqslant f(a)+p(x-a)\) et \(f(x)\leqslant f(b)+p(x-b)\). En divisant par \(x-a&gt;0\) puis par
+\(x-b&lt;0\) :
+<div class="formule">\[\frac{f(x)-f(a)}{x-a}\leqslant p\qquad\text{et}\qquad\frac{f(x)-f(b)}{x-b}\geqslant p.\]</div>
+Quand \(x\) tend vers \(a\), le premier taux de variation tend vers \(f&#x27;(a)\) ; quand \(x\) tend vers \(b\), le second
+tend vers \(f&#x27;(b)\). Par passage à la limite dans les inégalités (comme pour les suites au chapitre 4),
+\(f&#x27;(a)\leqslant p\leqslant f&#x27;(b)\). Donc \(f&#x27;\) est croissante sur \(I\).<br><br><strong>(2)\(\Rightarrow\)(1).</strong> Soient \(a&lt;b\) deux réels de \(I\), \(p\) la pente de la corde comme ci-dessus, et \(g\)
+la fonction définie sur \(\intff{a}{b}\) par \(g(x)=f(x)-\big(f(a)+p(x-a)\big)\) : il s&#x27;agit de montrer que
+\(g\leqslant 0\). On a \(g(a)=0\), \(g(b)=f(b)-f(a)-p(b-a)=0\), et \(g&#x27;(x)=f&#x27;(x)-p\) : \(g&#x27;\) est croissante.
+
+  <ul><li> Si \(g&#x27;\geqslant 0\) sur \(\intff{a}{b}\), \(g\) est croissante, donc \(g(x)\leqslant g(b)=0\).
+  </li><li> Si \(g&#x27;\leqslant 0\) sur \(\intff{a}{b}\), \(g\) est décroissante, donc \(g(x)\leqslant g(a)=0\).
+  </li><li> Sinon, comme \(g&#x27;\) est croissante, il existe un réel \(x_0\) de \(\intoo{a}{b}\) tel que \(g&#x27;\leqslant 0\) sur
+        \(\intff{a}{x_0}\) et \(g&#x27;\geqslant 0\) sur \(\intff{x_0}{b}\). Alors \(g\) est décroissante sur \(\intff{a}{x_0}\),
+        donc \(g(x)\leqslant g(a)=0\) sur cet intervalle, et croissante sur \(\intff{x_0}{b}\), donc \(g(x)\leqslant g(b)=0\).
+</li></ul>
+Dans tous les cas, \(g\leqslant 0\) sur \(\intff{a}{b}\) : la courbe est sous la corde \([AB]\), et \(f\) est convexe.<br><br><strong>(2)\(\Rightarrow\)(4).</strong> Soit \(a\in I\). La tangente à \(\Cf\) au point d&#x27;abscisse \(a\) a pour équation
+\(y=f&#x27;(a)(x-a)+f(a)\). Soit \(h\) la fonction définie sur \(I\) par \(h(x)=f(x)-\big(f&#x27;(a)(x-a)+f(a)\big)\). Elle est
+dérivable et \(h&#x27;(x)=f&#x27;(x)-f&#x27;(a)\). Comme \(f&#x27;\) est croissante, \(h&#x27;(x)\leqslant 0\) pour \(x\leqslant a\) et
+\(h&#x27;(x)\geqslant 0\) pour \(x\geqslant a\) : \(h\) admet un minimum en \(a\), égal à \(h(a)=0\). Donc \(h\geqslant 0\) sur \(I\) : la
+courbe est au-dessus de sa tangente en \(a\).<br><br><strong>(4)\(\Rightarrow\)(2).</strong> Soient \(a&lt;b\) deux réels de \(I\). La courbe est au-dessus de ses tangentes en \(a\) et
+en \(b\) : \(f(b)\geqslant f(a)+f&#x27;(a)(b-a)\) et \(f(a)\geqslant f(b)+f&#x27;(b)(a-b)\). Ainsi
+\(f&#x27;(a)(b-a)\leqslant f(b)-f(a)\leqslant f&#x27;(b)(b-a)\) et, en divisant par \(b-a&gt;0\), \(f&#x27;(a)\leqslant f&#x27;(b)\).<br><br><strong>Cas concave.</strong> On applique ce qui précède à \(-f\), dont les dérivées sont \(-f&#x27;\) et \(-f&#x27;&#x27;\).
+</div><div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-009.svg" alt="Figure du document source" loading="lazy"></figure>
+<figure class="document-source illustration"><img src="figures-web/cours-010.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 7.</strong> Fonction convexe : la courbe est au-dessus de ses tangentes et leur pente augmente (\(f&#x27;\)
+croissante). Fonction concave : la courbe est en dessous de ses tangentes et leur pente diminue.</p>
+</div><div class="encadre gris"><h3>Remarque</h3>
+Une fonction convexe croissante croît de plus en plus vite ; une fonction convexe décroissante décroît de
+plus en plus lentement. Pour une fonction concave, c&#x27;est l&#x27;inverse.
+</div><div class="encadre orange"><h3>Exemple 5 · fonctions de référence</h3>
+
+  <ul><li> \(x\mapsto x^2\) et \(x\mapsto\e^x\) sont convexes sur \(\R\) : leurs dérivées secondes \(2\) et \(\e^x\) sont positives.
+  </li><li> \(x\mapsto\dfrac{1}{x}\) est convexe sur \(\intoo{0}{+\infty}\) et concave sur \(\intoo{-\infty}{0}\) : sa dérivée
+        seconde est \(\dfrac{2}{x^3}\).
+  </li><li> \(x\mapsto\sqrt{x}\) est concave sur \(\intoo{0}{+\infty}\) : sa dérivée \(\dfrac{1}{2\sqrt{x}}\) est décroissante.
+  </li><li> \(x\mapsto x^3\) est concave sur \(\intof{-\infty}{0}\) et convexe sur \(\intfo{0}{+\infty}\) : \(f&#x27;&#x27;(x)=6x\).
+</li></ul>
+</div><div class="encadre vert"><h3>Méthode · étudier la convexité d&#x27;une fonction</h3>
+
+  <ul><li> <strong>Par le calcul :</strong> on calcule \(f&#x27;&#x27;(x)\) et on étudie son signe ; \(f\) est convexe là où
+        \(f&#x27;&#x27;\geqslant 0\), concave là où \(f&#x27;&#x27;\leqslant 0\).
+  </li><li> <strong>Sur la courbe de \(f\) :</strong> on regarde si la courbe est au-dessus ou en dessous de ses tangentes.
+  </li><li> <strong>Sur la courbe de \(f&#x27;\) :</strong> \(f\) est convexe là où \(f&#x27;\) est croissante, concave là où \(f&#x27;\) est
+        décroissante.
+</li></ul>
+</div><h3>Point d&#x27;inflexion</h3><div class="encadre bleu"><h3>Définition 11 · point d&#x27;inflexion</h3>
+<span id="def:inflexion"></span>
+Soit \(f\) une fonction dérivable sur \(I\) et \(a\) un réel de \(I\) qui n&#x27;en est pas une borne. Le point
+\(A\big(a\pv f(a)\big)\) est un <strong>point d&#x27;inflexion</strong> de \(\Cf\) si la convexité de \(f\) change en \(a\) :
+il existe un réel \(r&gt;0\) tel que \(f\) est concave sur \(\intff{a-r}{a}\) et convexe sur \(\intff{a}{a+r}\), ou
+l&#x27;inverse.
+</div><div class="encadre vert"><h3>Proposition 12 · la courbe traverse sa tangente</h3>
+<span id="prop:traverse"></span>
+Si \(f\) est deux fois dérivable sur \(I\) et si \(A\big(a\pv f(a)\big)\) est un point d&#x27;inflexion de \(\Cf\), alors
+la courbe \(\Cf\) traverse sa tangente en \(A\).
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+Supposons \(f\) concave sur \(\intff{a-r}{a}\) et convexe sur \(\intff{a}{a+r}\). D&#x27;après le
+théorème <a href="#th:convexe">10</a> appliqué sur chacun de ces deux intervalles, la courbe est en dessous de sa
+tangente en \(A\) sur \(\intff{a-r}{a}\) et au-dessus sur \(\intff{a}{a+r}\) : elle traverse la tangente en \(A\).
+L&#x27;autre cas est symétrique.
+</div><div class="encadre vert"><h3>Proposition 13 · point d&#x27;inflexion et dérivée seconde</h3>
+<span id="prop:inflexion"></span>
+Soit \(f\) une fonction deux fois dérivable sur \(I\) et \(a\) un réel de \(I\) qui n&#x27;en est pas une borne.
+
+  <ol><li> Si \(f&#x27;&#x27;\) s&#x27;annule en \(a\) <strong>en changeant de signe</strong>, alors \(A\big(a\pv f(a)\big)\) est un point
+        d&#x27;inflexion de \(\Cf\).
+  </li><li> Réciproquement, si \(A\) est un point d&#x27;inflexion de \(\Cf\), alors \(f&#x27;&#x27;(a)=0\).
+</li></ol>
+</div>
+
+<div class="encadre preuve"><h3>Preuve</h3>
+(1) Si \(f&#x27;&#x27;\leqslant 0\) sur \(\intff{a-r}{a}\) et \(f&#x27;&#x27;\geqslant 0\) sur \(\intff{a}{a+r}\) (ou l&#x27;inverse), le
+théorème <a href="#th:convexe">10</a> montre que \(f\) est concave sur le premier intervalle et convexe sur le second (ou
+l&#x27;inverse) : \(A\) est un point d&#x27;inflexion.<br><br>(2) Si \(f\) est concave sur \(\intff{a-r}{a}\) et convexe sur \(\intff{a}{a+r}\), alors, d&#x27;après le
+théorème <a href="#th:convexe">10</a>, \(f&#x27;\) est décroissante sur \(\intff{a-r}{a}\) et croissante sur \(\intff{a}{a+r}\) : \(f&#x27;\)
+admet un minimum en \(a\) sur \(\intoo{a-r}{a+r}\). Comme \(f&#x27;\) est dérivable en \(a\), sa dérivée y est nulle (cours de
+Première) : \(f&#x27;&#x27;(a)=0\). L&#x27;autre cas est symétrique (maximum de \(f&#x27;\)).
+</div><div class="encadre attention"><h3>Attention · \(f&#x27;&#x27;(a)=0\) ne suffit pas</h3>
+Pour \(f(x)=x^4\), on a \(f&#x27;&#x27;(x)=12x^2\), donc \(f&#x27;&#x27;(0)=0\) ; mais \(f&#x27;&#x27;\) ne change pas de signe en \(0\) : \(f\) est
+convexe sur \(\R\) et l&#x27;origine n&#x27;est pas un point d&#x27;inflexion. Il faut que \(f&#x27;&#x27;\) <strong>change de signe</strong>.
+</div><div class="encadre orange"><h3>Exemple 6 · convexité et points d&#x27;inflexion</h3>
+Soit \(f\) la fonction définie sur \(\R\) par \(f(x)=x^4-6x^2\). Étudier la convexité de \(f\) et déterminer les
+points d&#x27;inflexion de \(\Cf\), ainsi que les tangentes en ces points.
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Dérivées</strong>.  Pour tout réel \(x\), \(f&#x27;(x)=4x^3-12x\) et \(f&#x27;&#x27;(x)=12x^2-12=12(x-1)(x+1)\).<br><br><strong>Signe de \(f&#x27;&#x27;\)</strong>.  \(f&#x27;&#x27;(x)\) est un trinôme de racines \(-1\) et \(1\), positif à l&#x27;extérieur des racines :
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-011.svg" alt="Figure du document source" loading="lazy"></figure>
+</div><strong>Points d&#x27;inflexion</strong>.  \(f&#x27;&#x27;\) s&#x27;annule en changeant de signe en \(-1\) et en \(1\) : d&#x27;après la
+proposition <a href="#prop:inflexion">13</a>, les points \(A(-1\pv -5)\) et \(B(1\pv -5)\) sont des points d&#x27;inflexion de
+\(\Cf\) (car \(f(-1)=f(1)=1-6=-5\)). Ce sont les seuls, puisque \(f&#x27;&#x27;\) ne s&#x27;annule qu&#x27;en \(-1\) et \(1\).<br><br><strong>Tangentes</strong>.  \(f&#x27;(1)=4-12=-8\), donc la tangente en \(B\) a pour équation \(y=-8(x-1)-5\), soit \(y=-8x+3\). De
+même \(f&#x27;(-1)=8\) et la tangente en \(A\) a pour équation \(y=8x+3\).
+</div>
+<div class="centre">
+<figure class="document-source illustration"><img src="figures-web/cours-012.svg" alt="Figure du document source" loading="lazy"></figure><p class="centre legende"><strong>Figure 8.</strong> La courbe de \(f:x\mapsto x^4-6x^2\) : en bleu les parties convexes, en rouge la partie concave. En \(A\) et
+en \(B\), la courbe traverse sa tangente (en vert).</p>
+</div><h3>Inégalités de convexité</h3><div class="encadre vert"><h3>Méthode · démontrer une inégalité par convexité</h3>
+Si \(f\) est convexe sur \(I\), sa courbe est au-dessus de ses tangentes : pour tous réels \(a\) et \(x\) de \(I\),
+\(f(x)\geqslant f&#x27;(a)(x-a)+f(a)\). Si \(f\) est concave, l&#x27;inégalité est dans l&#x27;autre sens.
+</div><div class="encadre orange"><h3>Exemple 7 · deux inégalités classiques</h3>
+Démontrer que, pour tout réel \(x\), \(\e^x\geqslant 1+x\) et que, pour tout réel \(x\geqslant 0\),
+\(\sqrt{x}\leqslant\dfrac{x+1}{2}\).
+</div>
+<div class="encadre preuve"><h3>Rédaction</h3>
+<strong>Exponentielle</strong>.  \(x\mapsto\e^x\) est convexe sur \(\R\), donc sa courbe est au-dessus de sa tangente au point
+d&#x27;abscisse \(0\), d&#x27;équation \(y=\e^0(x-0)+\e^0=x+1\). Ainsi \(\e^x\geqslant 1+x\) pour tout réel \(x\) (on retrouve
+l&#x27;inégalité démontrée autrement au chapitre 5).<br><br><strong>Racine carrée</strong>.  \(x\mapsto\sqrt{x}\) est concave sur \(\intoo{0}{+\infty}\), donc sa courbe est en dessous de
+sa tangente au point d&#x27;abscisse \(1\), d&#x27;équation \(y=\dfrac{1}{2}(x-1)+1=\dfrac{x+1}{2}\). Ainsi
+\(\sqrt{x}\leqslant\dfrac{x+1}{2}\) pour tout \(x&gt;0\), et l&#x27;inégalité est aussi vraie pour \(x=0\).
+</div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="3"><legend>1. Si \(f&#x27;&#x27;&gt;0\) sur un intervalle, comment qualifier \(f\) sur cet intervalle ?</legend><label><input type="radio" name="partie-3-1" value="0" required><span>Affine</span></label><label><input type="radio" name="partie-3-1" value="1" required><span>Concave</span></label><label><input type="radio" name="partie-3-1" value="2" required><span>Constante</span></label><label><input type="radio" name="partie-3-1" value="3" required><span>Convexe</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée est croissante, ce qui donne la convexité.</div></fieldset><fieldset data-reponse="1"><legend>2. L’annulation de \(f&#x27;&#x27;\) en un point suffit à prouver qu’il s’agit d’un point d’inflexion.</legend><label><input type="radio" name="partie-3-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Il faut un changement de convexité. La seule annulation ne suffit pas.</div></fieldset><fieldset data-reponse="0"><legend>3. Une fonction convexe dérivable a une dérivée croissante au sens large.</legend><label><input type="radio" name="partie-3-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les pentes des tangentes augmentent avec l’abscisse.</div></fieldset><fieldset data-reponse="1"><legend>4. La courbe d’une fonction convexe dérivable est en dessous de chacune de ses tangentes.</legend><label><input type="radio" name="partie-3-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle se trouve au-dessus de ses tangentes.</div></fieldset><fieldset data-reponse="0"><legend>5. Une dérivée seconde strictement négative sur un intervalle donne une fonction concave sur cet intervalle.</legend><label><input type="radio" name="partie-3-5" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-3-5" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> La dérivée première y décroît.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>
-<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> Mémo</h2><figure class="document-source "><img src="extraits-pdf/cours-013.png" width="878" height="384" alt="Mémo · page 12 du PDF" loading="lazy" decoding="async"></figure></div><aside class="entrainement-cours"><details class="entrainement-volet">
+<button type="reset">Réinitialiser mes réponses</button></div><p class="entrainement-score" role="status"></p></form></details></aside></section><section class="partie partie-4" id="partie-4"><div id="relecture-4"><h2><span>4</span> <b>Mémo</b></h2><div class="grille-memo"><div class="encadre bleu"><h3>À retenir</h3>
+
+  <ul><li> \(f\) continue en \(a\) : \(\limx{a}f(x)=f(a)\). Dérivable \(\Rightarrow\) continue.
+  </li><li> \(u_{n+1}=f(u_n)\), \(u_n\to\ell\in I\), \(f\) continue : \(f(\ell)=\ell\).
+  </li><li> TVI : \(f\) continue, \(k\) entre \(f(a)\) et \(f(b)\) : au moins une solution de \(f(x)=k\).
+  </li><li> Continue <strong>et</strong> strictement monotone : une unique solution.
+  </li><li> Convexe \(\iff\) \(f&#x27;\) croissante \(\iff\) \(f&#x27;&#x27;\geqslant 0\) \(\iff\) courbe au-dessus des tangentes (et sous les cordes).
+  </li><li> Point d&#x27;inflexion : la convexité change ; \(f&#x27;&#x27;\) s&#x27;annule en changeant de signe.
+</li></ul></div><div class="encadre attention"><h3>Erreurs à éviter</h3>
+
+  <ul><li> <strong>Oublier la continuité</strong> en appliquant le théorème des valeurs intermédiaires.
+  </li><li> <strong>Conclure à l&#x27;unicité</strong> sans la stricte monotonie.
+  </li><li> <strong>Utiliser \(f(\ell)=\ell\)</strong> sans avoir démontré que la suite converge.
+  </li><li> <strong>Inverser</strong> : convexe = sous les cordes, mais au-dessus des tangentes.
+  </li><li> <strong>Se contenter de \(f&#x27;&#x27;(a)=0\)</strong> pour un point d&#x27;inflexion : \(f&#x27;&#x27;\) doit changer de signe.
+</li></ul></div></div></div><aside class="entrainement-cours"><details class="entrainement-volet">
 <summary>Vérifier que j’ai compris <span class="entrainement-nombre">QCM et vrai-faux · 5 questions</span></summary>
 <form class="entrainement-formulaire"><fieldset data-reponse="0"><legend>1. Si \(u_{n+1}=f(u_n)\), que la suite converge et que \(f\) est continue en sa limite, celle-ci est un point fixe de \(f\).</legend><label><input type="radio" name="partie-4-1" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-1" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Les limites de \(u_n\) et \(u_{n+1}\) coïncident.</div></fieldset><fieldset data-reponse="0"><legend>2. Un changement de signe aux bornes et la continuité garantissent au moins une racine.</legend><label><input type="radio" name="partie-4-2" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-2" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Le théorème des valeurs intermédiaires s’applique.</div></fieldset><fieldset data-reponse="1"><legend>3. La courbe d’une fonction convexe dérivable est en dessous de chacune de ses tangentes.</legend><label><input type="radio" name="partie-4-3" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-3" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Elle se trouve au-dessus de ses tangentes.</div></fieldset><fieldset data-reponse="1"><legend>4. Une solution de \(f(x)=x\) est toujours la limite de la suite définie par itération de \(f\).</legend><label><input type="radio" name="partie-4-4" value="0" required><span>Vrai</span></label><label><input type="radio" name="partie-4-4" value="1" required><span>Faux</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Un point fixe est une limite possible, sous réserve de convergence vers lui.</div></fieldset><fieldset data-reponse="0"><legend>5. Pour \(f\) continue sur \([a;b]\), quelle condition suffit pour garantir une solution de \(f(x)=0\) dans \([a;b]\) ?</legend><label><input type="radio" name="partie-4-5" value="0" required><span>\(f(a)f(b)\le 0\)</span></label><label><input type="radio" name="partie-4-5" value="1" required><span>\(f\) est positive</span></label><label><input type="radio" name="partie-4-5" value="2" required><span>\(f(a)f(b)&gt;0\)</span></label><label><input type="radio" name="partie-4-5" value="3" required><span>\(f(a)=f(b)&gt;0\)</span></label><div class="entrainement-correction" hidden><strong class="entrainement-verdict"></strong> Zéro se trouve entre les deux valeurs prises aux bornes.</div></fieldset>
 <div class="entrainement-actions"><button type="submit">Vérifier mes réponses</button>

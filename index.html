@@ -8,495 +8,118 @@
 <style>
 :root {
   color-scheme: light;
-  --fond: #eef3f0;
-  --papier: #fff;
-  --texte: #192e27;
-  --secondaire: #4a6257;
-  --trait: #d6e1d9;
-  --fond-tableau: #e8efe8;
-  --opacite-tableau: .12;
+  --fond: #e9f0e9;
+  --papier: #fdfefa;
+  --texte: #1b3028;
+  --note: #52665c;
+  --trait: #ccdad0;
+  --vert: #154434;
+  --ligne: #94c3a9;
+  --ombre: #18392a26;
+  --fond-survol: #edf4ee;
 }
 * { box-sizing: border-box; }
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  margin: 0;
-  background: var(--fond);
-  color: var(--texte);
-  font: 1.04rem/1.53 var(--police-chapitre, system-ui, sans-serif);
-}
-.largeur { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
-header {
-  padding-block: clamp(2rem, 6vw, 4.2rem);
-  color: white;
-  background: linear-gradient(112deg, #123b2e 20%, #205340);
-  border-bottom: 4px solid #90bd9a;
-}
-h1 { margin: 0; font: 700 clamp(2rem, 6vw, 3.8rem)/1.05 Georgia, serif; }
-header p { margin: .8rem 0 0; color: #e3efe7; }
-.zone-corps {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  position: relative;
-  isolation: isolate;
-  background: var(--fond-tableau);
-}
-.zone-corps::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url("fond-tableau-photo.png") center / cover no-repeat;
-  opacity: var(--opacite-tableau);
-  pointer-events: none;
-}
-main { padding-block: clamp(1.5rem, 4.5vh, 3.25rem); }
-.enseignements {
-  display: grid;
-  align-items: start;
-  width: min(100%, 38rem);
-  margin-inline: auto;
-  gap: .85rem;
-}
-.enseignement {
-  --accent: #286349;
-  background: var(--papier);
-  border: 1px solid var(--trait);
-  border-inline-start: .4rem solid var(--accent);
-  border-radius: .65rem 1.1rem 1.1rem .65rem;
-  box-shadow: 0 .25rem .7rem #173d2914;
-}
-.premiere { --accent: #97612d; }
-.terminale { --accent: #416591; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--fond); color: var(--texte); font: 1rem/1.5 var(--police-chapitre, system-ui, sans-serif); }
+.largeur { width: min(68rem, calc(100% - 2.5rem)); margin-inline: auto; }
+header { background: linear-gradient(115deg,#11382e,#225341); color: #fff; padding-block: clamp(2rem, 5vw, 3.7rem); }
+h1 { margin: 0; font: 700 clamp(2.15rem, 6vw, 4rem)/1.07 Georgia, serif; }
+header p { margin: .65rem 0 0; color: #dcebe1; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.navigation { background: var(--papier); border-block: 1px solid var(--trait); position: relative; z-index: 1; }
+.onglets, .liste-chapitres, .niveaux { list-style: none; padding: 0; margin-block: 0; }
+.onglets { position: relative; display: flex; justify-content: space-between; gap: .45rem; }
+.onglet { flex: 1; }
+.intitule { display: flex; align-items: stretch; position: relative; height: 100%; }
+.intitule::after { content: ''; pointer-events: none; position: absolute; inset: auto .65rem 0; height: 3px; background: var(--accent); transform: scaleX(0); transition: transform .2s ease; }
+.onglet:hover .intitule::after, .onglet.actif .intitule::after, .intitule:focus-within::after { transform: scaleX(1); }
+.intitule > a { display: flex; align-items: center; flex: 1; text-decoration: none; line-height: 1.2; font-weight: 700; padding: .8rem 0 .8rem .7rem; min-height: 3.55rem; }
+.ouvrir { flex: 0 0 2.65rem; cursor: pointer; background: none; border: 0; color: var(--accent); place-items: center; display: none; }
+html.scripts .ouvrir { display: grid; }
+.ouvrir svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .58s ease; }
+.ouvrir[aria-expanded=true] svg { transform: rotate(180deg); }
+.seconde { --accent: #286349; }
+.premiere { --accent: #8d592b; }
+.terminale { --accent: #375f88; }
 .maths-expertes { --accent: #795885; }
-summary {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  min-height: clamp(4.5rem, 8vw, 6rem);
-  padding: clamp(1rem, 3vw, 1.8rem);
-  border-radius: inherit;
-  font-size: clamp(1.25rem, 2.7vw, 1.8rem);
-  font-family: Georgia, serif;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-summary .icone {
+.volet { position: absolute; inset: 100% 0 auto; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .58s ease; pointer-events: none; }
+.actif .volet { grid-template-rows: 1fr; pointer-events: auto; z-index: 1; }
+.volet-interieur { overflow: hidden; min-height: 0; }
+.panneau { background: var(--papier); border: 1px solid var(--trait); border-top: 3px solid var(--accent); box-shadow: 0 .75rem 1.35rem var(--ombre); border-radius: 0 0 .9rem .9rem; padding: 1.05rem 1.35rem; margin-bottom: 1.5rem; }
+.ligne { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding-bottom: .65rem; border-bottom: 1px solid var(--trait); }
+.ligne h2 { margin: 0; font-size: 1rem; }
+.ligne a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.ligne a:hover { text-decoration: underline; }
+.liste-chapitres { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-template-columns: repeat(3,minmax(0,1fr)); gap: .15rem 1rem; padding-top: .8rem; }
+.liste-chapitres a { display: flex; align-items: baseline; gap: .55rem; padding: .48rem .35rem; border-radius: .35rem; line-height: 1.25; text-decoration: none; }
+.liste-chapitres a:hover, .liste-chapitres a:focus-visible { background: var(--fond-survol); }
+.numero { color: var(--accent); font-size: .79em; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.2rem; }
+.zone-corps { flex: 1; display: flex; flex-direction: column; position: relative; isolation: isolate; }
+.zone-corps::before { content: ''; position: absolute; z-index: -1; inset: 0; background: center/cover no-repeat url("fond-tableau-photo.png"); opacity: .14; }
+main { padding-block: clamp(2rem, 6vw, 4rem); }
+.niveaux { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem; }
+.carte { display: flex; min-height: 6rem; align-items: center; gap: .9rem; padding: .9rem 1.1rem; background: var(--papier); border: 1px solid var(--trait); border-radius: .8rem; text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.carte:hover { border-color: var(--accent); box-shadow: 0 .35rem .75rem var(--ombre); }
+.icone { flex: 0 0 2.8rem; color: var(--accent); }
+.icone svg { display: block; width: 100%; max-height: 2.8rem; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.description { flex:1; display: grid; gap: .15rem; }
+.description strong { font: 700 clamp(1.05rem,2.4vw,1.4rem)/1.2 Georgia, serif; }
+.description > span { color: var(--note); font-size: .86rem; }
+.fleche {
   display: grid;
   place-items: center;
-  flex: 0 0 clamp(2.4rem, 5vw, 3.25rem);
-  aspect-ratio: 1;
-  border-inline-end: 1px solid currentColor;
-  padding-inline-end: .35rem;
+  flex: 0 0 1.8rem;
   color: var(--accent);
 }
-.icone svg {
-  width: 70%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.55;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.fleche svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  transition: transform .18s ease;
 }
-.maths-expertes .icone svg { width: 94%; }
-summary::-webkit-details-marker { display: none; }
-summary::after {
-  content: "";
-  flex: none;
-  width: .56em;
-  height: .56em;
-  margin-inline-end: .12em;
-  margin-inline-start: auto;
-  border: solid var(--accent);
-  border-width: 0 2px 2px 0;
-  transform: translateY(-20%) rotate(45deg);
+.carte:is(:hover, :focus-visible) .fleche svg { transform: translateX(3px); }
+footer { margin-top: auto; padding-block: 0 1.05rem; text-align: right; color: var(--note); font-size: .86rem; }
+@media (max-width: 49rem) {
+  .onglets { flex-direction: column; gap: 0; }
+  .onglet + .onglet { border-top: 1px solid var(--trait); }
+  .intitule > a { min-height: 2.85rem; padding-block: .6rem; }
+  .intitule::after { inset-inline: .7rem; }
+  .volet { position: static; }
+  .panneau { margin-bottom: .6rem; box-shadow: none; }
+  .liste-chapitres { grid-auto-flow: row; grid-template: auto / repeat(2, minmax(0,1fr)); }
 }
-details[open] > summary::after { transform: translateY(20%) rotate(225deg); }
-summary:hover { background: color-mix(in srgb, var(--accent) 8%, var(--papier)); }
-summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.chapitres { margin: 0; padding: 0 1rem .5rem; list-style: none; }
-.chapitres li { padding: .8rem 0; border-top: 1px solid var(--trait); }
-.chapitres h2 { margin: 0 0 .45rem; font-size: 1.04rem; }
-.chapitres h2 span {
-  display: inline-block;
-  min-width: 1.65rem;
-  margin-inline-end: .2rem;
-  border-radius: .3rem;
-  text-align: center;
-  background: var(--accent);
-  color: var(--papier);
+@media (max-width: 32rem) {
+  .largeur { width: calc(100% - 1.6rem); }
+  .niveaux, .liste-chapitres { grid-template-columns: 1fr; }
+  .carte { min-height: 4.9rem; }
 }
-.ressources { display: flex; flex-wrap: wrap; gap: .35rem; }
-.ressources a { padding: .35rem .65rem; border-radius: .4rem; font-size: .94rem; font-weight: 700; }
-.cours { color: #542d61; background: #eee3f1; }
-.exercices { color: #234b74; background: #e2ebf5; }
-.attente { margin: 0 1rem 1rem; padding-top: .75rem; border-top: 1px solid var(--trait); color: var(--secondaire); }
-footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(--secondaire); font-size: .85rem; }
-@media (min-width: 52rem) {
-  header { padding-block: clamp(1.25rem, 3.2vh, 2.4rem); }
-  h1 { font-size: clamp(2.4rem, 6.4vh, 3.8rem); }
-  main { padding-block: clamp(1.5rem, 4.5vh, 3.25rem) 1.65rem; }
-  .enseignements { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-  summary {
-    min-height: 7rem;
-    padding-inline: clamp(.85rem, 2vw, 1.35rem);
-    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
-    line-height: 1.2;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --fond: #17241e; --papier: #203229; --texte: #edf4ef; --secondaire: #b8c8be; --trait: #45584e; }
-  .seconde { --accent: #99d2a8; }
-  .premiere { --accent: #e7bf83; }
-  .terminale { --accent: #a8c9f2; }
-  .maths-expertes { --accent: #e0b5eb; }
-  :root { --fond-tableau: #1b2b23; --opacite-tableau: .15; }
-}
+:root[data-theme="sombre"] { color-scheme: dark; --fond: #182920; --papier: #20342b; --texte: #edf4ef; --note: #c1d3c7; --trait: #496156; --ombre: #0c1711a0; --fond-survol: #304b3e; }
+:root[data-theme="sombre"] .seconde { --accent: #99d2a8; }
+:root[data-theme="sombre"] .premiere { --accent: #e7bf83; }
+:root[data-theme="sombre"] .terminale { --accent: #a8c9f2; }
+:root[data-theme="sombre"] .maths-expertes { --accent: #e0b5eb; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 </style>
+<script src="commun/theme.js"></script>
+<link rel="stylesheet" href="commun/sommaire.css">
 </head>
 <body>
-<header>
-  <div class="largeur">
-    <h1>Mathématiques au lycée</h1>
-    <p>Choisis ton enseignement pour retrouver tes cours et tes fiches d’exercices.</p>
-  </div>
-</header>
+<header><div class="largeur"><h1>Mathématiques au lycée</h1><p>Cours, fiches d’exercices et QCM de révision</p></div></header>
+<nav class="navigation" aria-label="Niveaux et chapitres"><ul class="onglets largeur">
+<li class="onglet seconde"><div class="intitule"><a href="seconde/index.html">Seconde</a><button type="button" class="ouvrir" aria-label="Afficher les chapitres de Seconde" aria-controls="menu-seconde" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volet" id="menu-seconde" inert><div class="volet-interieur"><div class="panneau"><div class="ligne"><h2>Chapitres</h2><a href="seconde/index.html">Voir la page du niveau <span aria-hidden="true">→</span></a></div><ul class="liste-chapitres"><li><a href="seconde/index.html#chapitre-1"><span class="numero">01</span>Ensembles de nombres</a></li><li><a href="seconde/index.html#chapitre-2"><span class="numero">02</span>Fonctions : étude graphique</a></li><li><a href="seconde/index.html#chapitre-3"><span class="numero">03</span>Calculs algébriques</a></li><li><a href="seconde/index.html#chapitre-4"><span class="numero">04</span>Géométrie plane, vecteurs</a></li><li><a href="seconde/index.html#chapitre-5"><span class="numero">05</span>Variations d&#x27;une fonction</a></li><li><a href="seconde/index.html#chapitre-6"><span class="numero">06</span>Information chiffrée</a></li><li><a href="seconde/index.html#chapitre-7"><span class="numero">07</span>Équations de droite et fonctions affines</a></li><li><a href="seconde/index.html#chapitre-8"><span class="numero">08</span>Calcul algébrique (partie 2)</a></li><li><a href="seconde/index.html#chapitre-9"><span class="numero">09</span>Géométrie plane et repérage</a></li><li><a href="seconde/index.html#chapitre-10"><span class="numero">10</span>Statistiques</a></li><li><a href="seconde/index.html#chapitre-11"><span class="numero">11</span>Fonctions de référence (partie 1)</a></li><li><a href="seconde/index.html#chapitre-12"><span class="numero">12</span>Probabilités</a></li><li><a href="seconde/index.html#chapitre-13"><span class="numero">13</span>Fonctions de référence (partie 2)</a></li><li><a href="seconde/index.html#chapitre-14"><span class="numero">14</span>Arithmétique</a></li><li><a href="seconde/index.html#chapitre-15"><span class="numero">15</span>Équations de droite (alignement, position relative de droites)</a></li></ul></div></div></div></li>
+<li class="onglet premiere"><div class="intitule"><a href="premiere/index.html">Première spécialité</a><button type="button" class="ouvrir" aria-label="Afficher les chapitres de Première spécialité" aria-controls="menu-premiere" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volet" id="menu-premiere" inert><div class="volet-interieur"><div class="panneau"><div class="ligne"><h2>Chapitres</h2><a href="premiere/index.html">Voir la page du niveau <span aria-hidden="true">→</span></a></div><ul class="liste-chapitres"><li><a href="premiere/index.html#chapitre-1"><span class="numero">01</span>Second degré</a></li><li><a href="premiere/index.html#chapitre-2"><span class="numero">02</span>Probabilités conditionnelles</a></li><li><a href="premiere/index.html#chapitre-3"><span class="numero">03</span>Dérivation</a></li><li><a href="premiere/index.html#chapitre-4"><span class="numero">04</span>Trigonométrie</a></li><li><a href="premiere/index.html#chapitre-5"><span class="numero">05</span>Variations et Optimisation</a></li><li><a href="premiere/index.html#chapitre-6"><span class="numero">06</span>Produit scalaire</a></li><li><a href="premiere/index.html#chapitre-7"><span class="numero">07</span>Suites (partie 1)</a></li><li><a href="premiere/index.html#chapitre-8"><span class="numero">08</span>Application du produit scalaire</a></li><li><a href="premiere/index.html#chapitre-9"><span class="numero">09</span>Suites (partie 2)</a></li><li><a href="premiere/index.html#chapitre-10"><span class="numero">10</span>Fonction exponentielle</a></li><li><a href="premiere/index.html#chapitre-11"><span class="numero">11</span>Variables aléatoires</a></li></ul></div></div></div></li>
+<li class="onglet terminale"><div class="intitule"><a href="terminale/index.html">Terminale spécialité</a><button type="button" class="ouvrir" aria-label="Afficher les chapitres de Terminale spécialité" aria-controls="menu-terminale" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button></div><div class="volet" id="menu-terminale" inert><div class="volet-interieur"><div class="panneau"><div class="ligne"><h2>Chapitres</h2><a href="terminale/index.html">Voir la page du niveau <span aria-hidden="true">→</span></a></div><ul class="liste-chapitres"><li><a href="terminale/index.html#chapitre-1"><span class="numero">01</span>Le raisonnement par récurrence</a></li><li><a href="terminale/index.html#chapitre-2"><span class="numero">02</span>Combinatoire et dénombrement</a></li><li><a href="terminale/index.html#chapitre-3"><span class="numero">03</span>Géométrie dans l’espace (vecteurs, droites et plans)</a></li><li><a href="terminale/index.html#chapitre-4"><span class="numero">04</span>Suites</a></li><li><a href="terminale/index.html#chapitre-5"><span class="numero">05</span>Fonctions – Limites et dérivation</a></li><li><a href="terminale/index.html#chapitre-6"><span class="numero">06</span>Orthogonalité dans l’espace</a></li><li><a href="terminale/index.html#chapitre-7"><span class="numero">07</span>Fonctions – Continuité et convexité</a></li><li><a href="terminale/index.html#chapitre-8"><span class="numero">08</span>Loi binomiale</a></li><li><a href="terminale/index.html#chapitre-9"><span class="numero">09</span>Fonctions trigonométriques</a></li><li><a href="terminale/index.html#chapitre-10"><span class="numero">10</span>Fonction logarithme népérien</a></li><li><a href="terminale/index.html#chapitre-11"><span class="numero">11</span>Primitives et équations différentielles</a></li><li><a href="terminale/index.html#chapitre-12"><span class="numero">12</span>Intégration</a></li><li><a href="terminale/index.html#chapitre-13"><span class="numero">13</span>Variables aléatoires et loi des grands nombres</a></li></ul></div></div></div></li>
+<li class="onglet maths-expertes"><div class="intitule"><a href="maths-expertes/index.html">Terminale maths expertes</a></div></li>
+</ul></nav>
 <div class="zone-corps">
-<main class="largeur">
-  <div class="enseignements">
-  <details class="enseignement seconde">
-    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M3 24h26M16 3v26M4 5q12 37 24 0"/></svg></span><span>Seconde</span></summary>
-    <ul class="chapitres">
-      <li>
-        <h2><span>1</span> Ensembles de nombres</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%201%20-%20Ensembles%20de%20nombres/Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%201%20-%20Ensembles%20de%20nombres/Chapitre%201%20-%20Ensembles%20de%20nombres%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%201%20-%20Ensembles%20de%20nombres/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>2</span> Fonctions : étude graphique</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%202%20-%20Fonctions%2C%20etude%20graphique/Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%202%20-%20Fonctions%2C%20etude%20graphique/Chapitre%202%20-%20Fonctions%2C%20%C3%A9tude%20graphique%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%202%20-%20Fonctions%2C%20etude%20graphique/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>3</span> Calculs algébriques</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%203%20-%20Calculs%20alg%C3%A9briques/Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%203%20-%20Calculs%20alg%C3%A9briques/Chapitre%203%20-%20Calculs%20alg%C3%A9briques%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%203%20-%20Calculs%20alg%C3%A9briques/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>4</span> Géométrie plane, vecteurs</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%204%20-%20Geometrie%20plane%2C%20vecteurs/Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%204%20-%20Geometrie%20plane%2C%20vecteurs/Chapitre%204%20-%20G%C3%A9om%C3%A9trie%20plane%2C%20vecteurs%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%204%20-%20Geometrie%20plane%2C%20vecteurs/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>5</span> Variations d'une fonction</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%205%20-%20Variations%20d%27une%20fonction/Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%205%20-%20Variations%20d%27une%20fonction/Chapitre%205%20-%20Variations%20d%27une%20fonction%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%205%20-%20Variations%20d%27une%20fonction/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>6</span> Information chiffrée</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%206%20-%20Information%20chiffree/Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%206%20-%20Information%20chiffree/Chapitre%206%20-%20Information%20chiffr%C3%A9e%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%206%20-%20Information%20chiffree/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>7</span> Équations de droite et fonctions affines</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%207%20-%20Equations%20de%20droite%20et%20fonctions%20affines/Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%207%20-%20Equations%20de%20droite%20et%20fonctions%20affines/Chapitre%207%20-%20%C3%89quations%20de%20droite%20et%20fonctions%20affines%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%207%20-%20Equations%20de%20droite%20et%20fonctions%20affines/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>8</span> Calcul algébrique (partie 2)</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%208%20-%20Calcul%20algebrique%20%28partie%202%29/Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%208%20-%20Calcul%20algebrique%20%28partie%202%29/Chapitre%208%20-%20Calcul%20alg%C3%A9brique%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%208%20-%20Calcul%20algebrique%20%28partie%202%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>9</span> Géométrie plane et repérage</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%209%20-%20Geometrie%20plane%20et%20reperage/Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%209%20-%20Geometrie%20plane%20et%20reperage/Chapitre%209%20-%20G%C3%A9om%C3%A9trie%20plane%20et%20rep%C3%A9rage%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%209%20-%20Geometrie%20plane%20et%20reperage/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>10</span> Statistiques</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%2010%20-%20Statistiques/Chapitre%2010%20-%20Statistiques%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%2010%20-%20Statistiques/Chapitre%2010%20-%20Statistiques%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%2010%20-%20Statistiques/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>11</span> Fonctions de référence (partie 1)</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%2011%20-%20Fonctions%20de%20reference%20%28partie%201%29/Chapitre%2011%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%201%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%2011%20-%20Fonctions%20de%20reference%20%28partie%201%29/Chapitre%2011%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%201%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%2011%20-%20Fonctions%20de%20reference%20%28partie%201%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>12</span> Probabilités</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%2012%20-%20Probabilites/Chapitre%2012%20-%20Probabilit%C3%A9s%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%2012%20-%20Probabilites/Chapitre%2012%20-%20Probabilit%C3%A9s%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%2012%20-%20Probabilites/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>13</span> Fonctions de référence (partie 2)</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%2013%20-%20Fonctions%20de%20reference%20%28partie%202%29/Chapitre%2013%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%2013%20-%20Fonctions%20de%20reference%20%28partie%202%29/Chapitre%2013%20-%20Fonctions%20de%20r%C3%A9f%C3%A9rence%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%2013%20-%20Fonctions%20de%20reference%20%28partie%202%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>14</span> Arithmétique</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%2014%20-%20Arithmetique/Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%2014%20-%20Arithmetique/Chapitre%2014%20-%20Arithm%C3%A9tique%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%2014%20-%20Arithmetique/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>15</span> Équations de droite (alignement, position relative de droites)</h2>
-        <div class="ressources">
-          <a class="cours" href="seconde/Chapitre%2015%20-%20Equations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites/Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="seconde/Chapitre%2015%20-%20Equations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites/Chapitre%2015%20-%20%C3%89quations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="seconde/Chapitre%2015%20-%20Equations%20de%20droite%2C%20alignement%2C%20position%20relative%20de%20droites/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-    </ul>
-  </details>
-  <details class="enseignement premiere">
-    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M25 8V5H7l10 11L7 27h18v-3" stroke-width="2.15"/></svg></span><span>Première spécialité</span></summary>
-    <ul class="chapitres">
-      <li>
-        <h2><span>1</span> Second degré</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%201%20-%20Second%20degre/Chapitre%201%20-%20Second%20degr%C3%A9%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%201%20-%20Second%20degre/Chapitre%201%20-%20Second%20degr%C3%A9%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%201%20-%20Second%20degre/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>2</span> Probabilités conditionnelles</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%202%20-%20Probabilites%20conditionnelles/Chapitre%202%20-%20Probabilit%C3%A9s%20conditionnelles%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%202%20-%20Probabilites%20conditionnelles/Chapitre%202%20-%20Probabilit%C3%A9s%20conditionnelles%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%202%20-%20Probabilites%20conditionnelles/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>3</span> Dérivation (partie 1)</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%203%20-%20Derivation%20%28partie%201%29/Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%203%20-%20Derivation%20%28partie%201%29/Chapitre%203%20-%20D%C3%A9rivation%20%28partie%201%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%203%20-%20Derivation%20%28partie%201%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>4</span> Trigonométrie</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%204%20-%20Trigonometrie/Chapitre%204%20-%20Trigonom%C3%A9trie%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%204%20-%20Trigonometrie/Chapitre%204%20-%20Trigonom%C3%A9trie%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%204%20-%20Trigonometrie/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>5</span> Dérivation (partie 2)</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%205%20-%20Derivation%20%28partie%202%29/Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%205%20-%20Derivation%20%28partie%202%29/Chapitre%205%20-%20D%C3%A9rivation%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%205%20-%20Derivation%20%28partie%202%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>6</span> Produit scalaire</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%206%20-%20Produit%20scalaire/Chapitre%206%20-%20Produit%20scalaire%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%206%20-%20Produit%20scalaire/Chapitre%206%20-%20Produit%20scalaire%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%206%20-%20Produit%20scalaire/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>7</span> Suites (partie 1)</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%207%20-%20Suites%20%28partie%201%29/Chapitre%207%20-%20Suites%20%28partie%201%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%207%20-%20Suites%20%28partie%201%29/Chapitre%207%20-%20Suites%20%28partie%201%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%207%20-%20Suites%20%28partie%201%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>8</span> Application du produit scalaire</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%208%20-%20Application%20du%20produit%20scalaire/Chapitre%208%20-%20Application%20du%20produit%20scalaire%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%208%20-%20Application%20du%20produit%20scalaire/Chapitre%208%20-%20Application%20du%20produit%20scalaire%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%208%20-%20Application%20du%20produit%20scalaire/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>9</span> Suites (partie 2)</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%209%20-%20Suites%20%28partie%202%29/Chapitre%209%20-%20Suites%20%28partie%202%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%209%20-%20Suites%20%28partie%202%29/Chapitre%209%20-%20Suites%20%28partie%202%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%209%20-%20Suites%20%28partie%202%29/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>10</span> Fonction exponentielle</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%2010%20-%20Fonction%20exponentielle/Chapitre%2010%20-%20Fonction%20exponentielle%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%2010%20-%20Fonction%20exponentielle/Chapitre%2010%20-%20Fonction%20exponentielle%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%2010%20-%20Fonction%20exponentielle/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>11</span> Variables aléatoires</h2>
-        <div class="ressources">
-          <a class="cours" href="premiere/Chapitre%2011%20-%20Variables%20aleatoires/Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="premiere/Chapitre%2011%20-%20Variables%20aleatoires/Chapitre%2011%20-%20Variables%20al%C3%A9atoires%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="premiere/Chapitre%2011%20-%20Variables%20aleatoires/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-    </ul>
-  </details>
-  <details class="enseignement terminale">
-    <summary><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">
+<main class="largeur"><ul class="niveaux" aria-label="Choisir un niveau">
+<li class="seconde"><a class="carte" href="seconde/index.html"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M3 24h26M16 3v26M4 5q12 37 24 0"/></svg></span><span class="description"><strong>Seconde</strong><span>15 chapitres</span></span><span class="fleche" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m3.75 5 5 5-5 5m7.25-10 5 5-5 5"/></svg></span></a></li>
+<li class="premiere"><a class="carte" href="premiere/index.html"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M25 8V5H7l10 11L7 27h18v-3" stroke-width="2.15"/></svg></span><span class="description"><strong>Première spécialité</strong><span>11 chapitres</span></span><span class="fleche" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m3.75 5 5 5-5 5m7.25-10 5 5-5 5"/></svg></span></a></li>
+<li class="terminale"><a class="carte" href="terminale/index.html"><span class="icone" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">
       <path d="M1 27h30"/>
       <path fill="currentColor" stroke="none" d="M2 27v-1h3v1zM6 27v-6h3v6zM10 27V12h3v15zM14 27V7h3v20zM18 27V12h3v15zM22 27v-6h3v6zM26 27v-1h3v1z"/>
-    </svg></span><span>Terminale spécialité</span></summary>
-    <ul class="chapitres">
-      <li>
-        <h2><span>1</span> Le raisonnement par récurrence</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%201%20-%20Recurrence/Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%201%20-%20Recurrence/Chapitre%201%20-%20Le%20raisonnement%20par%20r%C3%A9currence%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>2</span> Combinatoire et dénombrement</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%202%20-%20Combinatoire%20et%20denombrement/Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%202%20-%20Combinatoire%20et%20denombrement/Chapitre%202%20-%20Combinatoire%20et%20d%C3%A9nombrement%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>3</span> Géométrie dans l’espace (vecteurs, droites et plans)</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%203%20-%20Geometrie%20dans%20l%27espace%2C%20vecteurs%2C%20droites%20et%20plans/Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%203%20-%20Geometrie%20dans%20l%27espace%2C%20vecteurs%2C%20droites%20et%20plans/Chapitre%203%20-%20G%C3%A9om%C3%A9trie%20dans%20l%E2%80%99espace%20%28vecteurs%2C%20droites%20et%20plans%29%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>4</span> Suites</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%204%20-%20Suites/Chapitre%204%20-%20Suites%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%204%20-%20Suites/Chapitre%204%20-%20Suites%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>5</span> Fonctions – Limites et dérivation</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%205%20-%20Fonctions%2C%20limite%20et%20derivation/Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%205%20-%20Fonctions%2C%20limite%20et%20derivation/Chapitre%205%20-%20Fonctions%20%E2%80%93%20Limites%20et%20d%C3%A9rivation%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%205%20-%20Fonctions%2C%20limite%20et%20derivation/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>6</span> Orthogonalité dans l’espace</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%206%20-%20Geometrie%20dans%20l%27espace%2C%20orthogonalite/Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%206%20-%20Geometrie%20dans%20l%27espace%2C%20orthogonalite/Chapitre%206%20-%20Orthogonalit%C3%A9%20dans%20l%E2%80%99espace%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%206%20-%20Geometrie%20dans%20l%27espace%2C%20orthogonalite/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>7</span> Fonctions – Continuité et convexité</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%207%20-%20Continuite%20et%20convexite/Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%207%20-%20Continuite%20et%20convexite/Chapitre%207%20-%20Fonctions%20%E2%80%93%20Continuit%C3%A9%20et%20convexit%C3%A9%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%207%20-%20Continuite%20et%20convexite/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>8</span> Loi binomiale</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%208%20-%20Loi%20binomiale/Chapitre%208%20-%20Loi%20binomiale%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%208%20-%20Loi%20binomiale/Chapitre%208%20-%20Loi%20binomiale%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%208%20-%20Loi%20binomiale/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>9</span> Fonctions trigonométriques</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques/Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques/Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%209%20-%20Fonctions%20trigonom%C3%A9triques/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>10</span> Fonction logarithme népérien</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%2010%20-%20Fonction%20logarithme/Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%2010%20-%20Fonction%20logarithme/Chapitre%2010%20-%20Fonction%20logarithme%20n%C3%A9p%C3%A9rien%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%2010%20-%20Fonction%20logarithme/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>11</span> Primitives et équations différentielles</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%2011%20-%20Equations%20differentielles%2C%20primitives/Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%2011%20-%20Equations%20differentielles%2C%20primitives/Chapitre%2011%20-%20Primitives%20et%20%C3%A9quations%20diff%C3%A9rentielles%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%2011%20-%20Equations%20differentielles%2C%20primitives/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>12</span> Intégration</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%2012%20-%20Int%C3%A9gration/Chapitre%2012%20-%20Int%C3%A9gration%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%2012%20-%20Int%C3%A9gration/Chapitre%2012%20-%20Int%C3%A9gration%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%2012%20-%20Int%C3%A9gration/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-      <li>
-        <h2><span>13</span> Variables aléatoires et loi des grands nombres</h2>
-        <div class="ressources">
-          <a class="cours" href="terminale/Chapitre%2013%20-%20Variables%20aleatoires%20et%20loi%20des%20grands%20nombres/Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20cours.html" target="_blank" rel="noopener">Cours</a>
-          <a class="exercices" href="terminale/Chapitre%2013%20-%20Variables%20aleatoires%20et%20loi%20des%20grands%20nombres/Chapitre%2013%20-%20Variables%20al%C3%A9atoires%20et%20loi%20des%20grands%20nombres%20-%20exercice.html" target="_blank" rel="noopener">Fiche d’exercices</a>
-          <a class="cours" href="terminale/Chapitre%2013%20-%20Variables%20aleatoires%20et%20loi%20des%20grands%20nombres/reviser.html" target="_blank" rel="noopener">QCM de révision</a>
-        </div>
-      </li>
-    </ul>
-  </details>
-  <details class="enseignement maths-expertes">
-    <summary>
-      <span class="icone" aria-hidden="true">
-        <svg viewBox="0 0 48 40" focusable="false">
+    </svg></span><span class="description"><strong>Terminale spécialité</strong><span>13 chapitres</span></span><span class="fleche" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m3.75 5 5 5-5 5m7.25-10 5 5-5 5"/></svg></span></a></li>
+<li class="maths-expertes"><a class="carte" href="maths-expertes/index.html"><span class="icone" aria-hidden="true"><svg viewBox="0 0 48 40" focusable="false">
           <circle cx="24" cy="8" r="6"/>
           <circle cx="38" cy="28" r="6"/>
           <circle cx="10" cy="28" r="6"/>
@@ -508,15 +131,59 @@ footer { margin-top: auto; padding-bottom: 1rem; text-align: right; color: var(-
             <text x="38" y="31">B</text>
             <text x="10" y="31">C</text>
           </g>
-        </svg>
-      </span>
-      <span>Terminale maths expertes</span>
-    </summary>
-    <p class="attente">Chapitres à venir.</p>
-  </details>
-  </div>
-</main>
+        </svg></span><span class="description"><strong>Terminale maths expertes</strong><span>Chapitres à venir</span></span><span class="fleche" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m3.75 5 5 5-5 5m7.25-10 5 5-5 5"/></svg></span></a></li>
+</ul></main>
 <footer class="largeur">Luc Pierrejean — Lycée Sainte-Anne</footer>
 </div>
+<script>
+  const navigation = document.querySelector('.navigation');
+  const survol = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 49.01rem)');
+  let actif = null;
+  let maintenu = false;
+
+  function afficher(onglet, garderOuvert = false) {
+    if (actif) {
+      actif.classList.remove('actif');
+      actif.querySelector('button').setAttribute('aria-expanded', 'false');
+      actif.querySelector('.volet').inert = true;
+    }
+    actif = onglet;
+    maintenu = garderOuvert;
+    if (actif) {
+      actif.classList.add('actif');
+      actif.querySelector('button').setAttribute('aria-expanded', 'true');
+      actif.querySelector('.volet').inert = false;
+    }
+  }
+
+  for (const onglet of navigation.querySelectorAll('.onglet')) {
+    const bouton = onglet.querySelector('button');
+    bouton?.addEventListener('click', () => afficher(actif === onglet && maintenu ? null : onglet, true));
+    onglet.addEventListener('pointerenter', event => {
+      if (survol.matches && event.pointerType === 'mouse') {
+        if (actif?.querySelector('.volet').contains(document.activeElement)) return;
+        if (actif !== onglet) afficher(bouton ? onglet : null);
+      }
+    });
+    onglet.addEventListener('pointerleave', () => {
+      if (survol.matches && actif === onglet && !maintenu && !onglet.contains(document.activeElement)) afficher(null);
+    });
+  }
+
+  navigation.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !actif) return;
+    event.preventDefault();
+    actif.querySelector('button').focus();
+    afficher(null);
+  });
+  navigation.addEventListener('focusout', event => {
+    if (actif?.contains(event.target) && !actif.contains(event.relatedTarget) && !actif.matches(':hover')) afficher(null);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!navigation.contains(event.target) && actif) afficher(null);
+  });
+  survol.addEventListener('change', () => afficher(null));
+  document.documentElement.classList.add('scripts');
+</script>
 </body>
 </html>

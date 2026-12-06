@@ -93,6 +93,47 @@ main:has(.disposition-chapitre) { max-width: 74rem; }
   }
   .sommaire ol { max-height: 55vh; }
 }
+.index-seconde .bandeau.entete-commandes { flex-direction: column; align-items: flex-start; }
+.entete-commandes .actions-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  margin-block-start: .65rem;
+}
+:root .entete-commandes .actions.actions-entete > :is(a, button),
+.theme-bandeau {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .8rem;
+  border: 1px solid var(--niveau-clair, #dcebe1);
+  border-radius: .5rem;
+  background: transparent;
+  color: #fff;
+  font: 700 .9rem/1.2 var(--police-chapitre, system-ui, sans-serif);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease;
+}
+:root .entete-commandes .actions.actions-entete > :is(a, button):hover,
+.theme-bandeau:hover { background: #ffffff26; }
+:root .entete-commandes .actions.actions-entete > button[aria-pressed="true"],
+.theme-bandeau[aria-pressed="true"] {
+  background: var(--niveau-clair, #dcebe1);
+  color: var(--niveau-bandeau, #143f36);
+}
+:root .entete-commandes .actions.actions-entete > button[aria-pressed="true"]:hover,
+.theme-bandeau[aria-pressed="true"]:hover { background: #fff; }
+:root .entete-commandes .actions.actions-entete > :is(a, button):focus-visible,
+.theme-bandeau:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.actions-entete .lien-tous-chapitres { gap: .45rem; }
+.lien-tous-chapitres svg { width: 1.15rem; height: 1.15rem; flex: none; transition: transform .18s ease; }
+.lien-tous-chapitres:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  :root .entete-commandes .actions.actions-entete > :is(a, button),
+  .theme-bandeau, .lien-tous-chapitres svg { transition: none; }
+}
 .retour-haut:not([hidden]) {
   position: fixed;
   inset-inline-end: max(.75rem, env(safe-area-inset-right));
@@ -102,18 +143,18 @@ main:has(.disposition-chapitre) { max-width: 74rem; }
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  border: 1px solid var(--bleu);
+  border: 1px solid var(--bleu, var(--texte, #245078));
   border-radius: .65rem;
-  background: var(--page);
-  color: var(--bleu);
+  background: var(--page, var(--papier, #fff));
+  color: var(--bleu, var(--texte, #245078));
   box-shadow: 0 .15rem .5rem #0003;
   font: 700 1.45rem/1 system-ui, sans-serif;
   text-decoration: none;
 }
 .retour-haut:hover, .retour-haut:focus-visible {
-  background: color-mix(in srgb, var(--bleu) 12%, var(--page));
+  background: color-mix(in srgb, var(--bleu, var(--texte, #245078)) 12%, var(--page, var(--papier, #fff)));
 }
 @media print {
-  .sommaire, .retour-haut:not([hidden]) { display: none; }
+  .sommaire, .entete-commandes .actions-entete, .theme-bandeau, .retour-haut:not([hidden]) { display: none; }
   .disposition-chapitre, .disposition-chapitre:has(.sommaire details[open]) { display: block; }
 }
