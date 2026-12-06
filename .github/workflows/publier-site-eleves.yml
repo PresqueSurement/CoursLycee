@@ -1,0 +1,52 @@
+name: Publier le site élèves
+
+on:
+  workflow_dispatch:
+    inputs:
+      selection:
+        description: Chemins des ressources à publier, au format JSON
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les sources privées
+        uses: actions/checkout@v5
+        with:
+          repository: PresqueSurement/CoursLycee-sources
+          ref: main
+          token: ${{ secrets.LECTURE_COURSLYCEE_SOURCES }}
+          persist-credentials: false
+      - name: Générer les fichiers publics
+        env:
+          SELECTION_JSON: ${{ inputs.selection }}
+        run: |
+          python3 -c 'import os; from pathlib import Path; Path("selection.json").write_text(os.environ["SELECTION_JSON"], encoding="utf-8")'
+          python3 preparer-site-eleves.py selection.json site-eleves
+      - name: Préparer le dossier GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site-eleves
+
+  publier:
+    needs: preparer
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deploiement
+        uses: actions/deploy-pages@v4
